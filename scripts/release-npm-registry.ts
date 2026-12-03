@@ -25,7 +25,9 @@ export function publishedPackageName(name: string): string {
   throw new Error(`Invalid ThestralUI release package name: ${name}`)
 }
 
-export function releaseNpmEnvironment(env: NodeJS.ProcessEnv = process.env) {
+export function releaseNpmEnvironment(
+  env: NodeJS.ProcessEnv = process.env
+): NodeJS.ProcessEnv {
   const registry = releaseRegistry(env.THESTRALUI_RELEASE_REGISTRY)
   return {
     ...env,
