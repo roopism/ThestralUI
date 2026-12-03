@@ -17025,7 +17025,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "64787c3d820a327a0aa642f2fa94bb6f8485cfac903d37200b5f40447ed176d0",
+      "fingerprint": "a347cb408e62cb05dfecba310058eb45382f3b42298d9bec65ebbe92bcfde7c3",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
@@ -17054,14 +17054,6 @@
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ display?: \"contents\" | \"flex\" | \"none\" | undefined; width?: DimensionValue |…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ec64a827d28140f110375e98fc2e985a63618d531e5a5ffe58d1a6037229e959",
-      "path": "code/core/web/src/createStyledHOC.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
       "expires": "2027-03-01"
     },
     {
@@ -17286,14 +17278,6 @@
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'GenericShorthands'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e34240c418d4d065ff93a78a8f5602df5117a293b50edc02e2e9535fbfb631f5",
-      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Partial<{ 100: { normal?: string | undefined; italic?: string | undefined; }; 200:…",
       "expires": "2027-03-01"
     },
     {
@@ -18350,30 +18334,6 @@
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__selectRenders' does not exist on type 'Window & typeof globalThis'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8fff97beea950d06ec082ed70a3a25fb6023145d18e7c836525602281b1ecfc2",
-      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. Parameter 'v' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "85bf3ce39f4cbec148d362855c0b06f2a73ddd5935df09eaba1c394ecb7cf73c",
-      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. Binding element 'selector' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "973dea814d0c6d3d1be7ff1146077dcd8b8bfe939dcd7640b8598c1817a2d994",
-      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. Binding element 'frames' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {

@@ -16,11 +16,7 @@ fact we recommend only setting it up once you're ready for production.
 The compiler analyzes JSX and `styled` definitions, resolves static styles,
 and lowers eligible components to platform-native primitives.
 The end result is less abstraction, such as a `div` on web or a plain React Native
-`View` on native:
-
-<br />
-<br />
-<ThestralUIExamplesCode />
+`View` on native.
 
 <Notice theme="blue">
   The compiler generates built versions of your components and config into a `.thestralui`
@@ -119,7 +115,7 @@ to compile in-place:
 npm install thestralui-loader@npm:@thestralui/thestralui-loader
 ```
 
-The [Remix starter](/docs/guides/create-thestralui-app) shows a complete Vite configuration.
+The [Webpack guide](/docs/guides/webpack/) shows the loader configuration in context.
 
 Add `thestralui-loader` and set up your `webpack.config.js`.
 

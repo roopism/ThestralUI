@@ -78,8 +78,13 @@ function findTestIDEvent(renderer: ReactTestRenderer, testID: string, event: str
   return matches.at(-1)!
 }
 
-async function executeCompiled(source: string, expectedDiagnostics: string[] = []) {
-  const output = await extractForNative(source)
+async function executeCompiled(
+  source: string,
+  expectedDiagnostics: string[] = [],
+  os = ReactNative.Platform.OS,
+  configPath?: string
+) {
+  const output = await extractForNative(source, { options: { config: configPath } })
   expect(output.diagnostics.map(({ code }) => code)).toEqual(expectedDiagnostics)
   const transformed = await transform(output.code, {
     format: 'cjs',
@@ -92,7 +97,9 @@ async function executeCompiled(source: string, expectedDiagnostics: string[] = [
   const localRequire = (specifier: string) => {
     if (specifier === 'react') return ReactModule
     if (specifier === 'react/jsx-runtime') return JSXRuntime
-    if (specifier === 'react-native') return ReactNative
+    if (specifier === 'react-native') {
+      return { ...ReactNative, Platform: { ...ReactNative.Platform, OS: os } }
+    }
     // the lowered file keeps its `html` import; every member of it throws, so a
     // tag the compiler failed to replace fails the test rather than rendering
     if (specifier === '@thestralui/core') return ThestralUICore
@@ -108,6 +115,51 @@ async function executeCompiled(source: string, expectedDiagnostics: string[] = [
   )(localRequire, compiledModule, compiledModule.exports)
   return compiledModule.exports
 }
+
+test.each([
+  ['ios', 'System'],
+  ['android', 'sans-serif'],
+] as const)('compiled text selects the system family on %s', async (os, family) => {
+  const compiled = await executeCompiled(
+    `
+    import { Text } from '@thestralui/core'
+    import { html, style } from '@thestralui/core/dom'
+    const families = ['heading', 'System']
+    const heading = style({ fontFamily: 'heading' })
+    export const Fixture = ({ system, index }) => <>
+      <Text testID="fixed" color="red" fontFamily="body">A</Text>
+      <Text testID="choice" color="red" fontFamily={system ? 'heading' : 'BrandSans'}>B</Text>
+      <Text testID="domain" color="red" fontFamily={families[index % 2]}>C</Text>
+      <html.span data-testid="dom" style={[heading]}>D</html.span>
+      <Text testID="fallback" color="red" fontFamily="editor" fontWeight="400">E</Text>
+      <Text testID="face" color="red" fontFamily="editor" fontWeight="700">F</Text>
+      <Text testID="literalFace" color="red" fontFamily="editor" fontWeight="700" fontStyle="italic">G</Text>
+    </>
+    `,
+    [],
+    os,
+    './tests/fixtures/native-fonts.config.cjs'
+  )
+  const Fixture = compiled.Fixture as ReactModule.ComponentType<{
+    system: boolean
+    index: number
+  }>
+  const system = render(<Fixture system index={0} />)
+  for (const id of ['fixed', 'choice', 'domain', 'dom', 'fallback']) {
+    expect(styleValue(findPrimitive(system, 'Text', id), 'fontFamily'), id).toBe(family)
+  }
+  expect(styleValue(findPrimitive(system, 'Text', 'face'), 'fontFamily')).toBe(
+    'Editor-Bold'
+  )
+  expect(styleValue(findPrimitive(system, 'Text', 'literalFace'), 'fontFamily')).toBe(
+    'System'
+  )
+  const custom = render(<Fixture system={false} index={1} />)
+  expect(styleValue(findPrimitive(custom, 'Text', 'choice'), 'fontFamily')).toBe(
+    'BrandSans'
+  )
+  expect(styleValue(findPrimitive(custom, 'Text', 'domain'), 'fontFamily')).toBe('System')
+})
 
 /**
  * Element defaults that reach the host only at runtime: the frame passes a

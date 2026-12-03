@@ -23,6 +23,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   W12Field: () => require('./W12Appearance.native').W12Field,
   StyleCompatCase: () => require('./StyleCompatCase').StyleCompatCase,
   ThemeUpdateCase: () => require('./ThemeUpdateCase').ThemeUpdateCase,
+  FirstThemeChangeCase: () => require('./FirstThemeChangeCase').FirstThemeChangeCase,
   ThemeUpdateNativeCase: () => require('./ThemeUpdateNativeCase').ThemeUpdateNativeCase,
   NativeRegistrySpikeCase: () =>
     require('./NativeRegistrySpikeCase').NativeRegistrySpikeCase,

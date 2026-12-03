@@ -30,13 +30,8 @@ export type ThemeWithState = [ThemeParsed, ThemeState]
 export const useThemeWithState = (
   props: UseThemeWithStateProps,
   isRoot = false,
-  // <Theme> components push their themeState.id into ThemeStateContext,
-  // so their descendants subscribe under this id; <Theme> needs to schedule
-  // descendant updates when its propsKey changes. Leaf styled components
-  // (createComponent, useTheme, animation hooks) do NOT push a
-  // context — listenersByParent[componentId] is always empty — so the
-  // schedule-update effect is a no-op for them and can be skipped to save
-  // one hook slot per styled component on mount. Theme.tsx passes true.
+  // Explicit Theme boundaries cascade in a layout effect. Styled hosts use
+  // their existing subscription effect only when their named scope changes.
   forThemeView = false
 ): ThemeWithState => {
   'use no memo'

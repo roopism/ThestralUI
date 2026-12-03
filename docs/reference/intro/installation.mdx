@@ -13,8 +13,7 @@ description: Install the private ThestralUI packages from GitHub Packages and mo
 - **React 19+**
 - **TypeScript 5+**
 - **React Native 0.81+** with the New Architecture enabled, for native apps.
-  ThestralUI uses newer style features such as `boxShadow` and `filter`. On web
-  there are no version restrictions.
+  ThestralUI uses native style features such as `boxShadow` and `filter`.
 
 ## Configure GitHub Packages
 
@@ -47,7 +46,7 @@ For a Remix app, the starter generates the registry configuration for you.
 
 ## Install the packages
 
-Install the full UI kit:
+For an existing application, use the registry that supplies your ThestralUI packages. Install the full UI kit:
 
 ```bash
 npm install --save-exact thestralui@npm:@thestralui/thestralui @thestralui/config
@@ -115,10 +114,10 @@ import { ThestralUIProvider, View, createThestralUI } from 'thestralui'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
-type Config = typeof config
+type AppConfig = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends Config {}
+  interface ThestralUICustomConfig extends AppConfig {}
 }
 
 export default () => (
@@ -148,10 +147,10 @@ import { View } from '@thestralui/tailwind'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
-type Config = typeof config
+type AppConfig = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends Config {}
+  interface ThestralUICustomConfig extends AppConfig {}
 }
 
 export default () => (
@@ -176,15 +175,11 @@ light and dark switch through media queries during SSR on web.
 
 That is the whole setup:
 
-<Preview>
-  <DemoButton />
-</Preview>
-
 ```tsx class=preview line=5
 import { Button } from 'thestralui'
 
 export default function Demo() {
-  return <Button theme="blue">Hello world</Button>
+  return <Button theme="accent">Hello world</Button>
 }
 ```
 
@@ -197,52 +192,12 @@ for smaller bundles and faster renders.
 ThestralUI itself needs no bundler setup. React Native and React Native Web
 tooling often does, so ThestralUI ships plugins that handle it:
 
-<Spacer />
-
-<Grid gap="4">
-  <LogoCard
-    title="Next.js"
-    img="/logos/next-js.svg"
-    link="/docs/guides/next-js"
-    subtitle="React framework for web applications."
-    colorOffset={2}
-  />
-  <LogoCard
-    title="Expo"
-    img="/logos/expo.svg"
-    link="/docs/guides/expo"
-    subtitle="Universal React Native application platform."
-    colorOffset={6}
-  />
-  <LogoCard
-    title="Vite"
-    img="/logos/vite.svg"
-    link="/docs/guides/vite"
-    subtitle="Frontend build tool and development server."
-    colorOffset={1}
-  />
-  <LogoCard
-    title="Webpack"
-    img="/logos/webpack.svg"
-    link="/docs/guides/webpack"
-    subtitle="Configurable JavaScript module bundler."
-    colorOffset={0}
-  />
-  <LogoCard
-    title="Metro"
-    img="/logos/metro.svg"
-    link="/docs/guides/metro"
-    subtitle="Default JavaScript bundler for React Native."
-    colorOffset={3}
-  />
-  <LogoCard
-    title="One"
-    img="/logos/one.svg"
-    link="/docs/guides/one"
-    subtitle="Universal React framework for web and native."
-    colorOffset={4}
-  />
-</Grid>
+- [Next.js](/docs/guides/next-js) — React framework for web applications.
+- [Expo](/docs/guides/expo) — Universal React Native application platform.
+- [Vite](/docs/guides/vite) — Frontend build tool and development server.
+- [Webpack](/docs/guides/webpack) — Configurable JavaScript module bundler.
+- [Metro](/docs/guides/metro) — Default JavaScript bundler for React Native.
+- [One](/docs/guides/one) — Universal React framework for web and native.
 
 ## Next steps
 

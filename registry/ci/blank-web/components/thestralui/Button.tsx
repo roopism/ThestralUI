@@ -160,15 +160,13 @@ const ButtonComponent = createStyledHOC(
     props: ButtonBehaviorProps & { size?: ButtonSize; theme?: ThemeProps['name'] },
     ref
   ) {
-    const { theme, ...buttonBehaviorProps } = props
-    const content = (
+    return (
       <Theme name="level2">
-        <ButtonInner ref={ref} buttonBehaviorProps={buttonBehaviorProps} />
+        <ButtonInner ref={ref} buttonBehaviorProps={props} />
       </Theme>
     )
-    return theme ? <Theme name={theme}>{content}</Theme> : content
   },
-  { disableTheme: true, staticConfig: { inlineProps: textParentInlineProps } }
+  { staticConfig: { inlineProps: textParentInlineProps } }
 )
 
 const ButtonInner = React.forwardRef<

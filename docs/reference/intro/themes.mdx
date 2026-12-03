@@ -18,7 +18,7 @@ For the recommended theme setup, see the [Config v6 docs](/docs/core/config-v6).
 See the [ThemeBuilder guide](/docs/guides/theme-builder) for generating
 custom theme suites.
 
-To style `bento` or `thestralui` components, see
+To style `thestralui` components, see
 [Styling `thestralui` UI components](#styling-thestralui-components).
 
 For a copy-paste custom palette and recipe tree, see the
@@ -407,32 +407,26 @@ which exports `addTheme`, `updateTheme`, and `replaceTheme`.
 
 ### addTheme
 
-<HeroContainer>
-  <AddThemeDemo />
-</HeroContainer>
+```ts
+import { addTheme } from '@thestralui/theme'
 
-```tsx hero template=AddTheme
-
+addTheme({ name: 'lavender', theme: { background: '#f6f2ff', color: '#292438' } })
 ```
 
 ### updateTheme
 
-<HeroContainer>
-  <UpdateThemeDemo />
-</HeroContainer>
+```ts
+import { updateTheme } from '@thestralui/theme'
 
-```tsx hero template=UpdateTheme
-
+updateTheme({ name: 'lavender', theme: { color: '#211c30' } })
 ```
 
 ### replaceTheme
 
-<HeroContainer>
-  <ReplaceThemeDemo />
-</HeroContainer>
+```ts
+import { replaceTheme } from '@thestralui/theme'
 
-```tsx hero template=ReplaceTheme
-
+replaceTheme({ name: 'lavender', theme: { background: '#292438', color: '#f6f2ff' } })
 ```
 
 ### Notes

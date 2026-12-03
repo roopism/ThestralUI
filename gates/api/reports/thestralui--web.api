@@ -656,6 +656,7 @@ ThemeProviderProps = export type ThemeProviderProps = {
     isSubtreeRoot?: boolean;
 };
 ThemeState = export type ThemeState = {
+    parentScope?: string | ThemeState;
     id: string;
     name: string;
     theme: ThemeParsed;

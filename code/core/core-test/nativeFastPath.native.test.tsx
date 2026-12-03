@@ -1051,10 +1051,48 @@ test('compiled scopes keep independent arrays and stable live refs', async () =>
   mounted.unmount()
 })
 
-// styled theme= wrappers push a distinct theme state without registering a live provider
-// owner, so compiled hosts beneath them take the reactive fallback instead of the engine.
-// an outer scheme switch must still repaint them with the right color and link nothing
-// into another scope.
+test('a compiled child keeps its host when its parent first gains and then drops a theme', () => {
+  const Compiled = _withNativeStyle(NativeView, {}, { backgroundColor: 'background' })
+  const child = (
+    <View>
+      <Compiled testID="compiled" />
+    </View>
+  )
+  const tree = (theme?: 'red' | 'blue') => (
+    <ThestralUIProvider config={config} defaultTheme="dark">
+      <View {...(theme ? { theme } : {})}>{child}</View>
+    </ThestralUIProvider>
+  )
+  const screen = render(tree(), { createNodeMock: () => ({}) })
+  const host = () =>
+    screen.root.find(
+      (node) => typeof node.type === 'string' && node.props.testID === 'compiled'
+    )
+  const original = host()
+  expect(original.props.style[1].backgroundColor).toBe('#000')
+  const rootScope = mock.links.at(-1)!.scopeId
+
+  screen.rerender(tree('red'))
+  expect(host().props.style[1].backgroundColor).toBe('darkred')
+  expect(host() === original).toBe(true)
+  const localScope = mock.links.at(-1)!.scopeId
+  expect(localScope).not.toBe(rootScope)
+  expect(mock.broadcasts).toContainEqual([localScope, 'dark_red'])
+
+  screen.rerender(tree('blue'))
+  expect(host().props.style[1].backgroundColor).toBe(
+    (config.themes.dark_blue.background as any).val
+  )
+  expect(host() === original).toBe(true)
+  expect(mock.broadcasts).toContainEqual([localScope, 'dark_blue'])
+
+  screen.rerender(tree())
+  expect(host().props.style[1].backgroundColor).toBe('#000')
+  expect(host() === original).toBe(true)
+  expect(mock.links.at(-1)!.scopeId).toBe(rootScope)
+})
+
+// An outer scheme switch updates the host props without creating another engine link.
 test('compiled host under a styled theme= scope repaints on an outer scheme switch', async () => {
   const styles: any[] = []
   const Host = forwardRef<any, any>((props, ref) => {
@@ -1084,7 +1122,7 @@ test('compiled host under a styled theme= scope repaints on an outer scheme swit
   flushNativeStyleLinks()
   expect(bgOf()).toBe((config.themes.red.background as any).val)
   expect(bgOf()).not.toBe((config.themes.dark_red.background as any).val)
-  // the fallback host never links into an engine scope
+  // the compiled host stays linked to the same styled scope
   expect(mock.links.length).toBe(linksBefore)
   mounted.unmount()
 })

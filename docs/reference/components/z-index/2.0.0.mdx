@@ -9,6 +9,8 @@ name: z-index
   overlays in the order they open.
 </IntroParagraph>
 
+[Try the live example](/components/z-index-stack/).
+
 ## How it works
 
 When you open overlay components, ThestralUI automatically assigns z-index values so that:
@@ -40,15 +42,15 @@ All overlay components use the automatic stacking system. Here's where to set `z
 
 | Component | Where to set zIndex |
 |-----------|---------------------|
-| [Dialog](/ui/dialog) | `<Dialog zIndex={...}>` |
-| [AlertDialog](/ui/alert-dialog) | `<AlertDialog zIndex={...}>` |
-| [Sheet](/ui/sheet) | `<Sheet zIndex={...}>` |
-| [Select](/ui/select) | `<Select zIndex={...}>` |
-| [Popover](/ui/popover) | `<Popover zIndex={...}>` |
-| [Tooltip](/ui/tooltip) | `<Tooltip zIndex={...}>` |
-| [Menu](/ui/menu) | `<Menu.Portal zIndex={...}>` |
-| [ContextMenu](/ui/context-menu) | `<ContextMenu.Portal zIndex={...}>` |
-| [Toast](/ui/toast) | Via `position` on `<Toast>` |
+| [Dialog](/docs/components/dialog) | `<Dialog zIndex={...}>` |
+| [AlertDialog](/docs/components/alert-dialog) | `<AlertDialog zIndex={...}>` |
+| [Sheet](/docs/components/sheet) | `<Sheet zIndex={...}>` |
+| [Select](/docs/components/select) | `<Select zIndex={...}>` |
+| [Popover](/docs/components/popover) | `<Popover zIndex={...}>` |
+| [Tooltip](/docs/components/tooltip) | `<Tooltip zIndex={...}>` |
+| [Menu](/docs/components/menu) | `<Menu.Portal zIndex={...}>` |
+| [ContextMenu](/docs/components/context-menu) | `<ContextMenu.Portal zIndex={...}>` |
+| [Toast](/docs/components/toast) | Via `position` on `<Toast>` |
 
 ## Stacking hierarchy
 
@@ -103,7 +105,7 @@ This ensures nested content is always visible above its parent, but sibling cont
 
 ## Portal component
 
-The [Portal](/ui/portal) component powers this stacking system. If building custom overlay components, you can use Portal's `stackZIndex` prop:
+The [Portal](/docs/components/portal) component powers this stacking system. If building custom overlay components, you can use Portal's `stackZIndex` prop:
 
 ```tsx
 import { Portal } from 'thestralui'
@@ -119,4 +121,4 @@ import { Portal } from 'thestralui'
 </Portal>
 ```
 
-See the [Portal documentation](/ui/portal) for more details.
+See the [Portal documentation](/docs/components/portal) for more details.

@@ -83,7 +83,7 @@ export async function verifyWebScreens(outputs: string[]) {
         },
       })
       try {
-        const page = await browser.newPage()
+        await using page = await browser.newPage()
         const errors: string[] = []
         page.on('pageerror', (error) => errors.push(error.message))
         const response = await page.goto(server.url.href)
@@ -92,11 +92,16 @@ export async function verifyWebScreens(outputs: string[]) {
         await expect(screen).toBeVisible()
         await expect(screen).toHaveText('Packed 0')
         await page.getByRole('button', { name: 'Increment' }).click({ timeout: 5000 })
+        // Increment is enabled after hydration and updates the count in its click handler.
+        assert.notDeepEqual(
+          await screen.allTextContents(),
+          ['Packed 0'],
+          `${output} must update after the click`
+        )
         await expect(screen, `${output} must update after the click`).toHaveText(
           'Packed 1'
         )
         assert.deepEqual(errors, [], 'Consumer threw during render in ' + output)
-        await page.close()
       } finally {
         await server.stop(true)
       }

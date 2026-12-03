@@ -1,3 +1,4 @@
+import { isAndroid } from '@thestralui/constants'
 import { setConfigFont } from './config'
 import { FONT_DATA_ATTRIBUTE_NAME } from './constants/constants'
 import { createFont } from './createFont'
@@ -35,6 +36,31 @@ export function insertFont<A extends GenericFont>(
 
 export const updateFont = insertFont
 
+function nativeFontFamily(stack: string) {
+  const list = stack.trimStart()
+  const quote = list[0] === '"' || list[0] === "'" ? list[0] : ''
+  const end = quote || ','
+  let family = ''
+  for (let i = quote ? 1 : 0; i < list.length; i++) {
+    if (list[i] === end) break
+    // Escaped punctuation is part of the registered font name.
+    if (list[i] === '\\' && i + 1 < list.length) i++
+    family += list[i]
+  }
+  if (!quote) family = family.trimEnd()
+  switch (family.toLowerCase()) {
+    case 'system':
+    case '-apple-system':
+    case 'blinkmacsystemfont':
+    case 'system-ui':
+    case 'ui-sans-serif':
+    case 'sans-serif':
+      return isAndroid ? 'sans-serif' : 'System'
+    default:
+      return family
+  }
+}
+
 export function parseFont<A extends GenericFont>(definition: A): DeepVariableObject<A> {
   const parsed: any = {}
   for (const attrKey in definition) {
@@ -50,6 +76,31 @@ export function parseFont<A extends GenericFont>(definition: A): DeepVariableObj
           val = val.val
         }
         parsed[attrKey][key] = val
+      }
+    }
+  }
+  if (
+    process.env.THESTRALUI_TARGET === 'native' &&
+    typeof parsed.family?.val === 'string'
+  ) {
+    const authored = parsed.family.val
+    const family = nativeFontFamily(authored)
+    if (family !== authored) {
+      parsed.family = { ...parsed.family, val: family }
+      if (parsed.face) {
+        // createFont fills missing weights with the authored family.
+        parsed.face = { ...parsed.face }
+        for (const weight in parsed.face) {
+          const face = parsed.face[weight]
+          for (const style in face) {
+            if (face[style]?.val === authored) {
+              parsed.face[weight] = {
+                ...parsed.face[weight],
+                [style]: { ...face[style], val: family },
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -49,6 +49,10 @@ describe('ShorthandVariables', () => {
     await expect(element(by.id('boxshadow-plain'))).toBeVisible()
   })
 
+  it('should render a Tailwind inset shadow with authored alpha', async () => {
+    await expect(element(by.id('boxshadow-tailwind-inset'))).toBeVisible()
+  })
+
   it('should render all four test boxes', async () => {
     // Verify all elements render together without layout issues
     await expect(element(by.id('boxshadow-var'))).toBeVisible()

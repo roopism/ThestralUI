@@ -216,6 +216,7 @@ export type ThemeProviderProps = {
     isSubtreeRoot?: boolean;
 };
 export type ThemeState = {
+    parentScope?: string | ThemeState;
     id: string;
     name: string;
     theme: ThemeParsed;
@@ -330,7 +331,6 @@ export type ThestralUIComponentStateRef = {
     didFinalizeInitialStyleFrame?: boolean;
     initialStyleFrameUnmounted?: ThestralUIComponentState['unmounted'];
     themeShallow?: boolean;
-    hasEverThemed?: boolean | 'wrapped';
     hasEverResetPresence?: boolean;
     hasHadEvents?: boolean;
     hasRealPressEvents?: boolean;
@@ -629,6 +629,7 @@ export interface ThemeProps {
     shallow?: boolean;
 }
 export type UseThemeWithStateProps = ThemeProps & {
+    _outerTheme?: ThemeProps['name'];
     deopt?: boolean;
     passThrough?: boolean;
     disable?: boolean;

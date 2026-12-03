@@ -1,5 +1,5 @@
 ---
-title: Image
+title: Image attributes
 description: Lightweight web-compatible image with ThestralUI style props
 name: thestralui-image
 component: Image
@@ -12,13 +12,7 @@ demoName: WebNativeImageDemo
   props and no react-native-web dependency.
 </IntroParagraph>
 
-<HeroContainer noPad>
-  <WebNativeImageDemo />
-</HeroContainer>
-
-```tsx hero template=WebNativeImage
-
-```
+[Try the live example](/components/image/).
 
 <Highlights
   features={[
@@ -39,16 +33,20 @@ npm install @thestralui/image
 ## Usage
 
 ```tsx
-export default () => <Image src="https://..." width={300} height={400} />
+import { Image } from 'thestralui'
+
+export function Cover({ uri }: { uri: string }) {
+  return <Image src={uri} alt="Book cover" width={300} height={400} />
+}
 ```
 
 ## API reference
 
 ### Image
 
-[ThestralUI props](/docs/intro/props) +
+[ThestralUI props](/docs/core/style-props) +
 [Web img props](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) +
-[React Native Image props](https://necolas.github.io/react-native-web/docs/image/).
+[React Native Image props](https://reactnative.dev/docs/image).
 
 <Notice>
   All web [img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)

@@ -48,3 +48,23 @@ test('styled HOC resolves its own styles in its theme prop (native)', () => {
     backgroundColor: 'darkred',
   })
 })
+
+test('a frame default resolves inside its HOC theme and follows the parent scheme', () => {
+  const TonedFrame = styled(View, { theme: 'alt2', backgroundColor: 'color' })
+  const Toned = createStyledHOC(TonedFrame, (props, ref) => (
+    <TonedFrame {...props} ref={ref} testID="toned" />
+  ))
+  const child = <Toned theme="red" />
+  const tree = (scheme: 'dark' | 'light') => (
+    <ThestralUIProvider config={config} defaultTheme={scheme}>
+      {child}
+    </ThestralUIProvider>
+  )
+  const screen = render(tree('dark'))
+  const frame = screen.root
+  expect(frame.props.testID).toBe('toned')
+  expect(frame.props.style.backgroundColor).toBe('#555')
+  screen.rerender(tree('light'))
+  expect(screen.root === frame).toBe(true)
+  expect(frame.props.style.backgroundColor).toBe('red')
+})

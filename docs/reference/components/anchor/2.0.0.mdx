@@ -9,17 +9,23 @@ component: Anchor
   Anchor adds ThestralUI style props and cross-platform behavior to links.
 </IntroParagraph>
 
+[Try the live example](/components/anchor/).
+
 <Highlights
   features={['Server rendering support', 'Native and web support', 'Full ThestralUI style props']}
 />
 
 ## Installation
 
-Anchor is already installed in `thestralui`:
+Import Anchor from `thestralui`:
+
+```tsx
+import { Anchor } from 'thestralui'
+```
 
 ## Usage
 
-Anchor extends [SizableText](/ui/text#sizabletext), adding the `href`, `target`, and `rel` attributes.
+Anchor extends [SizableText](/docs/components/text#sizabletext), adding the `href`, `target`, and `rel` attributes.
 
 On native, it uses React Native `Linking.openURL`. On web, it renders an `a` element with `href` set appropriately.
 
@@ -27,7 +33,7 @@ On native, it uses React Native `Linking.openURL`. On web, it renders an `a` ele
 
 ### Anchor
 
-Inherits [ThestralUI props](/docs/intro/props) as well as:
+Inherits [ThestralUI props](/docs/core/style-props) as well as:
 
 <PropsTable
   data={[

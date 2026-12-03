@@ -12,13 +12,7 @@ demoName: Group
   border radius where items meet, and passes disabled state to its children.
 </IntroParagraph>
 
-<HeroContainer>
-  <GroupDemo />
-</HeroContainer>
-
-```tsx hero template=Group
-
-```
+[Try the live example](/components/group/).
 
 <Highlights
   features={[
@@ -113,10 +107,6 @@ export default () => (
 
 The `disabled` property will pass to children.
 
-<HeroContainer>
-  <GroupDisabledDemo />
-</HeroContainer>
-
 ## Custom components & nested items
 
 Automatic index detection only works when `Group.Item` is a **direct child** of `Group`. If you wrap `Group.Item` inside a custom component, the automatic first/last detection won't work.
@@ -183,7 +173,7 @@ export default () => (
 
 ### Group
 
-`Group`, `XGroup` and `YGroup` extend [YStack](/ui/stacks), getting [ThestralUI standard props](/docs/intro/props), plus:
+`Group`, `XGroup` and `YGroup` extend [YStack](/docs/components/stacks), getting [ThestralUI standard props](/docs/core/style-props), plus:
 
 <PropsTable
   data={[
