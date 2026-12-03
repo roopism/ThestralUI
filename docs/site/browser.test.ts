@@ -59,7 +59,13 @@ test('mobile navigation opens on demand and closes after following a link', asyn
   await expect(nav).toBeHidden()
 })
 
-test('button counts presses and copies its displayed source', async ({ page }) => {
+test('button counts presses and copies its displayed source', async ({
+  page,
+  browserName,
+}) => {
+  // Headless Chromium denies clipboard writes that desktop Chrome allows after a click.
+  if (browserName === 'chromium')
+    await page.context().grantPermissions(['clipboard-write'])
   await page.goto('/components/button/')
   const preview = page.locator('#live-example')
   await preview.getByRole('button', { name: 'Record sighting' }).click()
