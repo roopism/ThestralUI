@@ -89,14 +89,14 @@ for (const target of wanted) {
     name: `@thestralui/${target.pkg}`,
     version: umbrella.version,
     description: `The ${target.os}-${target.cpu} binary for @thestralui/lsp`,
-    license: 'MIT',
+    license: umbrella.license,
     repository: umbrella.repository,
     // npm reads these to decide whether this optional dependency applies
     os: [target.os],
     cpu: [target.cpu],
     ...(target.libc ? { libc: [target.libc] } : {}),
     files: [exe],
-    publishConfig: { access: 'public' },
+    publishConfig: umbrella.publishConfig,
   }
   writeFileSync(join(outDir, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 

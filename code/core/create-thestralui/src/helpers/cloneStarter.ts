@@ -69,7 +69,9 @@ export const cloneStarter = async (
         const pkg = JSON.parse(await readFile(join(checkout, file), 'utf8'))
         if (pkg.name !== name || !pkg.version)
           throw new Error(`Invalid workspace manifest at ${file}`)
-        dependencies[name] = `^${pkg.version}`
+        const version = template.releaseVersion ?? `^${pkg.version}`
+        dependencies[name] =
+          name === 'thestralui' ? `npm:@thestralui/thestralui@${version}` : version
       }
     }
     await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')

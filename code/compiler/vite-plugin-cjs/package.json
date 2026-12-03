@@ -9,7 +9,8 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "dependencies": {
     "@thestralui/vite-plugin": "workspace:*"

@@ -2649,22 +2649,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "62a4f08158f9867b8f8f112158e290a87d834ed82dc2b421ba3deeba779fd735",
-      "path": "docs/reference/intro/installation.mdx",
-      "rule": "a11y-example-parse",
-      "owner": "thestral-ui",
-      "reason": "Published docs/intro/installation example is a partial code excerpt. Supply a parseable JSX example to check its accessibility. Parser diagnostic: An interface can only extend an identifier/qualified-name with optional type arguments..",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c6a5ee39ced937be6a8edd233d97fed8b27678ff3d76d993a39220453e76aca9",
-      "path": "docs/reference/intro/installation.mdx",
-      "rule": "a11y-example-parse",
-      "owner": "thestral-ui",
-      "reason": "Published docs/intro/installation example is a partial code excerpt. Supply a parseable JSX example to check its accessibility. Parser diagnostic: An interface can only extend an identifier/qualified-name with optional type arguments..",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "fafc4275f2203cc15784f8907a0edbc2fade65ea33ac504fce89c27822f8c136",
       "path": "code/ui/button/src/Button.tsx",
       "rule": "jsx-a11y/control-has-associated-label",

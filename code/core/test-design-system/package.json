@@ -13,7 +13,8 @@
   "module": "dist/esm/index.mjs",
   "types": "./types/index.d.ts",
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "scripts": {
     "build": "thestralui-build",

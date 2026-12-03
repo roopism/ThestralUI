@@ -1,5 +1,41 @@
 type RegistryFetch = typeof fetch
 
+const githubRegistry = 'https://npm.pkg.github.com'
+
+export function releaseRegistry(value = process.env.THESTRALUI_RELEASE_REGISTRY) {
+  const url = new URL(value ?? githubRegistry)
+  const loopback = ['127.0.0.1', '[::1]', 'localhost'].includes(url.hostname)
+  if (
+    (url.origin !== githubRegistry &&
+      !(loopback && ['http:', 'https:'].includes(url.protocol))) ||
+    url.pathname !== '/' ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error('Release registry must be GitHub Packages or a loopback registry')
+  }
+  return url.origin
+}
+
+export function publishedPackageName(name: string): string {
+  if (/^@thestralui\/[a-z0-9][a-z0-9._-]*$/.test(name)) return name
+  if (/^[a-z0-9][a-z0-9._-]*$/.test(name)) return `@thestralui/${name}`
+  throw new Error(`Invalid ThestralUI release package name: ${name}`)
+}
+
+export function releaseNpmEnvironment(env: NodeJS.ProcessEnv = process.env) {
+  const registry = releaseRegistry(env.THESTRALUI_RELEASE_REGISTRY)
+  return {
+    ...env,
+    'npm_config_@thestralui:registry': registry,
+    ...(env.NODE_AUTH_TOKEN && {
+      [`npm_config_//${new URL(registry).host}/:_authToken`]: env.NODE_AUTH_TOKEN,
+    }),
+  }
+}
+
 export function createNpmRegistryClient(
   registry: string,
   registryFetch: RegistryFetch = fetch

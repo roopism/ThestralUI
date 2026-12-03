@@ -1,5 +1,10 @@
 #!/usr/bin/env bun
 
+import {
+  publishedPackageName,
+  releaseNpmEnvironment,
+  releaseRegistry,
+} from './release-npm-registry'
 import { inspectPackedArchive } from './gates/packed-integrity.gate'
 import { tmpdir } from 'node:os'
 import { prepareLockedCanary } from './lib/locked-canary'
@@ -329,7 +334,7 @@ async function packRegistryOne(
   repoRoot: string,
   packedNames: ReadonlySet<string>
 ): Promise<PackedArtifact> {
-  const registrySpecifier = `${pkg.name}@${pkg.version}`
+  const registrySpecifier = `${publishedPackageName(pkg.name)}@${pkg.version}`
   const filename = `${safeName(pkg.name)}-${pkg.version}.tgz`
   const finalTarball = join(artifactDir, filename)
   const result = await runCommand(
@@ -337,12 +342,14 @@ async function packRegistryOne(
     [
       'pack',
       registrySpecifier,
+      '--registry',
+      releaseRegistry(),
       '--json',
       '--ignore-scripts',
       '--pack-destination',
       artifactDir,
     ],
-    { cwd: artifactDir, quiet: true }
+    { cwd: artifactDir, env: releaseNpmEnvironment(), quiet: true }
   )
   const npmTarball = npmPackFilename(result.stdout)
   if (!npmTarball) throw new Error(`npm pack did not download ${registrySpecifier}`)
@@ -386,9 +393,12 @@ async function auditPackedTarball(
   const extractedManifest = await readJson<PackageManifest>(
     join(extractedPackageDir, 'package.json')
   )
-  if (extractedManifest.name !== pkg.name || extractedManifest.version !== pkg.version) {
+  if (
+    extractedManifest.name !== publishedPackageName(pkg.name) ||
+    extractedManifest.version !== pkg.version
+  ) {
     throw new Error(
-      `${origin.source} artifact identity mismatch: expected ${pkg.name}@${pkg.version}, received ${extractedManifest.name}@${extractedManifest.version}`
+      `${origin.source} artifact identity mismatch: expected ${publishedPackageName(pkg.name)}@${pkg.version}, received ${extractedManifest.name}@${extractedManifest.version}`
     )
   }
   await auditExtractedPackage(extractedPackageDir, repoRoot, undefined, packedNames)
@@ -444,6 +454,7 @@ function isolatedEnvironment(): NodeJS.ProcessEnv {
     CI: '1',
     THESTRALUI_PACKED_CANARY: '1',
   }
+  delete environment.NODE_AUTH_TOKEN
   delete environment.NODE_PATH
   delete environment.BUN_INSTALL_CACHE_DIR
   return environment
@@ -721,9 +732,12 @@ async function main(): Promise<void> {
         join(installed.get(artifact.name)!, 'package.json')
       )
       installedManifests.set(artifact.name, installedManifest)
-      if (installedManifest.version !== artifact.version) {
+      if (
+        installedManifest.name !== publishedPackageName(artifact.name) ||
+        installedManifest.version !== artifact.version
+      ) {
         throw new Error(
-          `${artifact.name} installed ${installedManifest.version}, expected ${artifact.version}`
+          `${artifact.name} installed ${installedManifest.name}@${installedManifest.version}, expected ${publishedPackageName(artifact.name)}@${artifact.version}`
         )
       }
       assertInternalDependenciesArePacked(installedManifest, packedNames)
@@ -732,7 +746,7 @@ async function main(): Promise<void> {
     for (const pkg of ordered) {
       const manifest = installedManifests.get(pkg.name)!
       if (!hasRuntimeExport(manifest)) continue
-      const specifiers = exportSpecifiers(manifest)
+      const specifiers = exportSpecifiers({ ...manifest, name: pkg.name })
       for (const specifier of specifiers) {
         await runProbe(consumerDir, 'esm', specifier)
         probes.push({ package: pkg.name, condition: 'esm', specifier })

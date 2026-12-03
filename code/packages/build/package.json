@@ -21,7 +21,8 @@
     "teesx": "./teesx.sh"
   },
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "scripts": {
     "test": "vitest --run",

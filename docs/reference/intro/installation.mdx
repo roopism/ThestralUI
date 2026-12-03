@@ -1,18 +1,12 @@
 ---
-title: Installation
-description: Get ThestralUI set up, step by step
+title: Installing ThestralUI in an app
+description: Install the private ThestralUI packages from GitHub Packages and mount the provider
 ---
 
 <IntroParagraph>
   Install the UI kit, choose a config, and mount the provider. You can add the
   optimizing compiler after your components are running.
 </IntroParagraph>
-
-The fastest start is a starter template:
-
-```bash
-npm create thestralui@latest
-```
 
 ## Requirements
 
@@ -22,18 +16,44 @@ npm create thestralui@latest
   ThestralUI uses newer style features such as `boxShadow` and `filter`. On web
   there are no version restrictions.
 
-## Install
+## Configure GitHub Packages
+
+The private packages belong to the `@thestralui` scope. Add these lines to the
+`.npmrc` beside your app's `package.json`. Dependencies such as React and Expo
+continue to use your default npm registry.
+
+```ini fileName=".npmrc"
+@thestralui:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Commit the `.npmrc` with the literal environment variable reference. Supply
+`NODE_AUTH_TOKEN` through your shell's secret manager. For local installs, use
+a GitHub personal access token (classic) with `read:packages` from an account
+with read access to the packages. Authorize it for the organization if SSO is
+required. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
+
+For a new Expo app, run `npx create-expo-app@latest my-app`, enter `my-app`,
+then add the `.npmrc`. For a Remix app, the starter generates it for you.
+[Remix starter](/docs/guides/create-thestralui-app)
+
+## Install the packages
 
 Install the full UI kit:
 
 ```bash
-yarn add thestralui @thestralui/config
+npm install --save-exact thestralui@npm:@thestralui/thestralui @thestralui/config
 ```
+
+The npm alias installs the private `@thestralui/thestralui` package under the
+`thestralui` import name used by the compiler and the examples below.
+For a prerelease, use the exact version supplied by the owner on each package,
+including the alias target.
 
 To install only the style library:
 
 ```bash
-yarn add @thestralui/core @thestralui/config
+npm install --save-exact @thestralui/core @thestralui/config
 ```
 
 On native, the default config uses Reanimated 4.7.1 and Worklets 0.13.0.
@@ -44,6 +64,27 @@ Fabric theme updates in a native build, follow the [native runtime guide](/docs/
 To apply ThestralUI's optional global CSS reset, import
 `'@thestralui/web/reset.css'` for its side effects in your web entry point.
 The package includes the TypeScript declaration for this import.
+
+## Install in CI
+
+Grant the app repository read access to every required package under **Manage
+Actions access**. Its GitHub Actions install job can then use the repository
+token with read-only permissions. [Package access settings](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility#ensuring-workflow-access-to-your-package)
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+
+steps:
+  - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ github.token }}
+```
+
+On other CI services, store the read token in a secret named `NODE_AUTH_TOKEN`
+and expose it to the install step. Commit the app's lockfile for repeatable installs.
 
 ## Choose a styling frontend
 
@@ -66,9 +107,10 @@ import { ThestralUIProvider, View, createThestralUI } from 'thestralui'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
+type Config = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends typeof config {}
+  interface ThestralUICustomConfig extends Config {}
 }
 
 export default () => (
@@ -98,9 +140,10 @@ import { View } from '@thestralui/tailwind'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
+type Config = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends typeof config {}
+  interface ThestralUICustomConfig extends Config {}
 }
 
 export default () => (

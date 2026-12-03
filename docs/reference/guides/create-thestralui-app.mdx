@@ -9,6 +9,16 @@ description: Create a Remix web app with ThestralUI
 
 ## Create the project
 
+Use a directory with the client `.npmrc` and a `NODE_AUTH_TOKEN` that can read
+the private packages. Git also needs read access to the starter repository.
+[Installing ThestralUI in an app](/docs/intro/installation#configure-github-packages)
+
+After the first release, run:
+
+```bash
+npm exec --package=@thestralui/create-thestralui -- create-thestralui my-app --template remix
+```
+
 From a ThestralUI checkout, run:
 
 ```bash
@@ -20,8 +30,10 @@ The CLI prompts for the project name and template when you omit them.
 
 ## Install and start
 
-`--skip-install` lets you generate the project before configuring the private registry.
-Once Bun can resolve `thestralui` and `@thestralui/*` from that registry, run:
+`--skip-install` defers dependency installation. The starter generates a
+project-local `.npmrc` that reads `NODE_AUTH_TOKEN` and directs the
+`@thestralui` scope to GitHub Packages. It installs `@thestralui/thestralui`
+under the import name `thestralui`. With the read token in your environment, run:
 
 ```bash
 cd my-app
@@ -32,5 +44,6 @@ bun run dev
 ## Starter source
 
 The CLI copies [the Remix starter](https://github.com/thestralui/ThestralUI/tree/main/code/starters/remix)
-from `main`. Use `THESTRALUI_STARTER_SOURCE` for an alternative Git URL or local repository
+from its release source commit. The checkout CLI defaults to `main`.
+Use `THESTRALUI_STARTER_SOURCE` for an alternative Git URL or local repository
 and `THESTRALUI_STARTER_REF` for a branch, tag, or commit.

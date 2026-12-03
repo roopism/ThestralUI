@@ -7,13 +7,13 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { cwd } from 'node:process'
-import packageJson from '../package.json'
 import { IS_TEST } from './create-thestralui-constants'
 import { thestraluiDuckAsciiArt, thestraluiRainbowAsciiArt } from './helpers/asciiArts'
 import { cloneStarter } from './helpers/cloneStarter'
 import { getProjectName } from './helpers/getProjectName'
 import { getTemplateInfo } from './helpers/getTemplateInfo'
 import { validateNpmName } from './helpers/validateNpmPackage'
+import { packageJson } from './templates'
 
 let projectPath = ''
 
@@ -28,7 +28,7 @@ function exit() {
 process.on('SIGTERM', exit)
 process.on('SIGINT', exit)
 
-const program = new Commander.Command(packageJson.name)
+const program = new Commander.Command('create-thestralui')
   .version(packageJson.version)
   .arguments('<project-directory>')
   .action((name) => {
@@ -43,7 +43,7 @@ const program = new Commander.Command(packageJson.name)
 
 Example usage:
 
-${chalk.blueBright(`${packageJson.name} my-app --template remix --skip-install`)}`
+${chalk.blueBright('create-thestralui my-app --template remix --skip-install')}`
   )
   .parse(process.argv)
 
@@ -123,6 +123,11 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
     try {
       await cloneStarter(template, resolvedProjectPath, projectName)
       process.chdir(resolvedProjectPath)
+      const registry = fs.readFileSync(path.join(__dirname, '../.npmrc.example'), 'utf8')
+      const starterConfig = fs.existsSync('.npmrc')
+        ? fs.readFileSync('.npmrc', 'utf8')
+        : ''
+      fs.writeFileSync('.npmrc', registry + starterConfig)
       // space
       console.info()
     } catch (e) {
@@ -133,10 +138,10 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
       process.exit(1)
     }
 
+    const installHelp =
+      'Set NODE_AUTH_TOKEN to a GitHub Packages read token for the private registry, then run `bun install` in the project directory.'
     if (program.skipInstall) {
-      console.info(
-        'After configuring your private registry, run `bun install` in the project directory.'
-      )
+      console.info(installHelp)
     } else {
       try {
         console.info('Installing packages with ' + template.packageManager)
@@ -145,10 +150,7 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
           stdio: 'inherit',
         })
       } catch (error) {
-        console.error(
-          '[thestralui] Installation failed. Configure your private registry and run `bun install` in the project directory.',
-          error
-        )
+        console.error('[thestralui] Installation failed.', installHelp, error)
         process.exit(1)
       }
     }

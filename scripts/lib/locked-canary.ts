@@ -1,3 +1,4 @@
+import { publishedPackageName } from '../release-npm-registry'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -44,7 +45,7 @@ export async function prepareLockedCanary(
     if (createHash('sha256').update(archive).digest('hex') !== artifact.sha256)
       throw Error('Packed archive digest mismatch: ' + name)
     const pkg = readPackedManifest(artifact.tarball)
-    if (pkg.name !== name || pkg.version !== artifact.version)
+    if (pkg.name !== publishedPackageName(name) || pkg.version !== artifact.version)
       throw Error('Packed archive identity mismatch: ' + name)
     const ws = lock.packages[name]?.[0]?.split('@workspace:')[1]
     if (!ws || lock.workspaces[ws]?.name !== name)

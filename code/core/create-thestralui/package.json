@@ -7,12 +7,14 @@
   },
   "files": [
     "run.js",
+    ".npmrc.example",
     "dist"
   ],
   "sideEffects": false,
   "main": "dist/index.cjs",
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "scripts": {
     "start": "./run.js",

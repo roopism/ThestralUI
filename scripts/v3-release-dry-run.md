@@ -5,25 +5,25 @@ source-tree writes it permits are the package builds explicitly requested before
 all manifest rewriting, tarballs, extraction, installs, and reports live under a new
 directory in the operating-system temp root.
 
-## Automatic beta publishing
+## Private registry
 
-Successful push CI on `v3-beta` publishes an immutable
-`3.0.0-beta.<workflow-run>.<attempt>` version to the npm `beta` tag. The release uses
-GitHub OIDC through `.github/workflows/release.yml`; it does not write a version commit or
-tag back to `v3-beta`. GitHub evaluates `workflow_run` from the default branch, so the
-same release workflow must be present on `main` before beta automation can run.
+Release artifacts use the `@thestralui` scope, restricted access and
+`https://npm.pkg.github.com`. The package metadata links each artifact to
+`thestralui/ThestralUI`. Staging gives legacy unscoped packages a scoped name
+and preserves dependency import keys with npm aliases.
 
-Seven v3 public package names are absent from the current main release set. Check their
-one-time npm bootstrap and trusted-publisher setup without changing external state:
+Run `bun release --dry-run --version <candidate> --force-publish-all --ci` to
+build and verify the full release set. The command stops after the packed
+consumer checks and prints the path to the release preview. Use `--plan-only`
+for package selection alone. To rehearse with a local npm registry, set
+`THESTRALUI_RELEASE_REGISTRY` to its loopback origin and `NODE_AUTH_TOKEN` to
+a token issued by that local registry. Preview commands include the registry
+and access explicitly. Check tarball hashes against the report before importing
+them into the local registry.
 
-```sh
-bun scripts/bootstrap-v3-beta-oidc.ts
-```
-
-After reviewing the plan and explicitly approving the initial npm package claims, run
-the guarded interactive setup with `--execute`. It publishes missing names only under
-the `bootstrap` tag, then configures `roopism/thestralUI` and `release.yml` as the trusted
-publisher for all seven names.
+Publishing requires a confirmed manual release workflow. GitHub Actions supplies
+its package-write token as `NODE_AUTH_TOKEN`. Client apps use a package-read
+credential. See [Installing ThestralUI in an app](../docs/reference/intro/installation.mdx).
 
 ## Canary contract
 

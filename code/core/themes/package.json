@@ -80,7 +80,8 @@
     }
   },
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "scripts": {
     "generate": "node ./scripts/generate.mjs",

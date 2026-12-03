@@ -88,3 +88,43 @@ test('stable publishing waits for the read-only PR evidence job', async () => {
   )
   expect(jobs.publish_stable.permissions).not.toHaveProperty('pull-requests')
 })
+
+test('release workflows require explicit dispatch confirmation for publication', async () => {
+  for (const [file, publishers] of [
+    ['release.yml', ['beta', 'publish_canary', 'publish_stable']],
+    ['lsp-build.yml', ['publish']],
+    ['changelog.yml', ['tagged-release']],
+  ] as const) {
+    const workflow = Bun.YAML.parse(
+      await Bun.file('.github/workflows/' + file).text()
+    ) as {
+      on: { workflow_dispatch: { inputs: { confirm: { default?: string } } } }
+      jobs: Record<
+        (typeof publishers)[number],
+        {
+          if: string
+          permissions: Record<string, string>
+          steps: { with?: Record<string, string> }[]
+        }
+      >
+    }
+    expect(workflow.on.workflow_dispatch.inputs.confirm.default).not.toBe('publish')
+    if (file !== 'lsp-build.yml')
+      expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch'])
+    for (const publisher of publishers) {
+      const { if: condition, permissions, steps } = workflow.jobs[publisher]
+      expect(condition).toContain(
+        "github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish'"
+      )
+      if (file === 'changelog.yml') continue
+      expect(permissions.packages).toBe('write')
+      expect(
+        steps.some(
+          (step) =>
+            step.with?.scope === '@thestralui' &&
+            step.with['registry-url'] === 'https://npm.pkg.github.com'
+        )
+      ).toBe(true)
+    }
+  }
+})

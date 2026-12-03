@@ -4,7 +4,7 @@ name: LSP Binaries
 # support, and proves each one actually runs an LSP handshake.
 #
 # Building is continuous. PUBLISHING IS OPT-IN and never happens on a push:
-# it requires a manual dispatch with `publish: yes`, because releasing is the
+# it requires a manual dispatch with `confirm: publish`, because releasing is the
 # owner's decision, not CI's.
 #
 # The eight platform packages are the part of the release that cannot be
@@ -18,26 +18,12 @@ name: LSP Binaries
 # silently reports no server.
 
 on:
-  # release.yml DISPATCHES this for every beta so the language server ships at
-  # the same version as the other 169 packages. `skipPublish` keeps the umbrella
-  # out of the main lane's version pass, so without this it stayed on whatever
-  # was committed while everything else moved, which is how it ended up
-  # publishing 2.7.7 against a workspace on 3.0.0-beta.
-  #
-  # it is a dispatch and NOT `uses: ./.github/workflows/lsp-build.yml`, which is
-  # the obvious way to write it. npm's trusted publishing validates the OIDC
-  # `workflow_ref` claim, which names the workflow that STARTED the run, not the
-  # one holding the publish step. called from release.yml the claim would read
-  # release.yml, and all nine packages pin lsp-build.yml on npmjs.com, so every
-  # publish would 403. npm documents this exact limitation for workflow_call.
-  # dispatching keeps this file the entry workflow and the nine npm configs as
-  # they are.
   workflow_dispatch:
     inputs:
-      publish:
-        description: 'Publish the 8 leaves then the umbrella to npm. Type yes to confirm.'
+      confirm:
+        description: Type publish to release the eight binaries and umbrella to GitHub Packages.
         required: false
-        default: 'no'
+        default: ''
         type: string
       version:
         description: 'Version to publish all nine packages at. Set by release.yml; leave empty to publish whatever is committed.'
@@ -75,8 +61,8 @@ concurrency:
   # share `lsp-build-refs/heads/main` with ordinary pushes, so a push landing
   # while a release was partway through the eight leaves would cancel it, and
   # npm refuses to republish a version, so that version could never ship.
-  group: ${{ inputs.publish == 'yes' && format('lsp-publish-{0}', github.run_id) || format('lsp-build-{0}', github.ref) }}
-  cancel-in-progress: ${{ inputs.publish != 'yes' }}
+  group: ${{ inputs.confirm == 'publish' && format('lsp-publish-{0}', github.run_id) || format('lsp-build-{0}', github.ref) }}
+  cancel-in-progress: ${{ inputs.confirm != 'publish' }}
 
 jobs:
   build:
@@ -209,7 +195,9 @@ jobs:
       - name: Set the release version
         if: inputs.version != ''
         working-directory: code/lsp
-        run: node npm/set-version.mjs "${{ inputs.version }}"
+        env:
+          VERSION: ${{ inputs.version }}
+        run: node npm/set-version.mjs "$VERSION"
 
       - name: Stage the npm package
         working-directory: code/lsp
@@ -233,14 +221,14 @@ jobs:
               name,
               version: umbrella.version,
               description: \`The ${{ matrix.target }} binary for @thestralui/lsp\`,
-              license: 'MIT',
+              license: umbrella.license,
               repository: umbrella.repository,
               os: ['${{ runner.os }}'.toLowerCase().replace('macos', 'darwin').replace('windows', 'win32')],
               cpu: ['${{ matrix.target }}'.startsWith('aarch64') ? 'arm64' : 'x64'],
               ...('${{ matrix.target }}'.includes('musl') ? { libc: ['musl'] }
                 : '${{ matrix.target }}'.includes('linux') ? { libc: ['glibc'] } : {}),
               files: [\`$EXE_NAME\`],
-              publishConfig: { access: 'public' },
+              publishConfig: umbrella.publishConfig,
             }, null, 2) + '\n')
           "
           cat "$OUT/package.json"
@@ -252,36 +240,25 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: publish to npm
-    # opt-in only: a push or a pull request can never reach this, because
-    # `inputs` is empty for both. every publish, by hand or from release.yml,
-    # arrives as a dispatch saying `yes`.
-    if: inputs.publish == 'yes'
+    name: Publish to GitHub Packages
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish'
     needs: build
     runs-on: ubuntu-latest
-    # no environment: it adds an `environment` claim to the OIDC token that the
-    # npm trusted publisher config does not carry, and `npm-publish` was never
-    # created on this repo anyway. release.yml's publish lane declares none for
-    # the same reason.
     permissions:
       contents: read
-      # npm trusted publishing via OIDC; no npm token lives in this repo
-      id-token: write
+      packages: write
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
-      # no registry-url: it writes an .npmrc holding a placeholder NODE_AUTH_TOKEN
-      # when no real token exists, which npm sends instead of using OIDC, and the
-      # registry answers a PUT with 404. same defect that stopped release.yml.
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 22.23.5
-
-      # npm 11.5.1+ is required for trusted publishing
-      - run: npm install -g npm@latest
+          node-version-file: '.node-version'
+          package-manager-cache: false
+          registry-url: https://npm.pkg.github.com
+          scope: '@thestralui'
 
       # the pin check is a bun script, and this job runs on a bare node runner
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -298,7 +275,9 @@ jobs:
       - name: Set the release version
         if: inputs.version != ''
         working-directory: code/lsp
-        run: node npm/set-version.mjs "${{ inputs.version }}"
+        env:
+          VERSION: ${{ inputs.version }}
+        run: node npm/set-version.mjs "$VERSION"
 
       # no `|| <inline fallback>` here. this job had one, and it hid that bun was
       # never installed: the primary command died with "bun: command not found"
@@ -307,12 +286,14 @@ jobs:
       # fails is as broken as one that always passes, and a second copy of the
       # rule is how the two drift apart. this runs the one checked-in check.
       - name: Check the pins match before anything is published
-        run: bun ./scripts/check-lsp-version-pins.ts
+        run: bun run check:lsp-pins
 
       - name: Publish the eight leaves first
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || 'latest' }}
         run: |
           set -euo pipefail
-          TAG="${{ inputs.tag || 'latest' }}"
           UMBRELLA_VERSION=$(node -p "require('./code/lsp/npm/thestralui-lsp/package.json').version")
           for pkg in lsp-darwin-arm64 lsp-darwin-x64 lsp-linux-x64-gnu lsp-linux-arm64-gnu \
                      lsp-linux-x64-musl lsp-linux-arm64-musl lsp-win32-x64 lsp-win32-arm64; do
@@ -333,14 +314,18 @@ jobs:
               echo "@thestralui/$pkg@$LEAF_VERSION is already published, skipping"
               continue
             fi
+            # Artifact downloads reset file modes before npm packs the leaf.
+            if [[ "$pkg" != lsp-win32-* ]]; then chmod +x "$DIR/thestralui-lsp"; fi
             echo "publishing @thestralui/$pkg@$LEAF_VERSION"
-            npm publish "$DIR" --access public --provenance --tag "$TAG"
+            npm publish "$DIR" --registry https://npm.pkg.github.com --access restricted --tag "$TAG"
           done
 
       - name: Publish the umbrella only after every leaf resolved
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || 'latest' }}
         run: |
           set -euo pipefail
-          TAG="${{ inputs.tag || 'latest' }}"
           VERSION=$(node -p "require('./code/lsp/npm/thestralui-lsp/package.json').version")
           for pkg in lsp-darwin-arm64 lsp-darwin-x64 lsp-linux-x64-gnu lsp-linux-arm64-gnu \
                      lsp-linux-x64-musl lsp-linux-arm64-musl lsp-win32-x64 lsp-win32-arm64; do
@@ -374,4 +359,4 @@ jobs:
               sleep 10
             done
           done
-          npm publish code/lsp/npm/thestralui-lsp --access public --provenance --tag "$TAG"
+          npm publish code/lsp/npm/thestralui-lsp --registry https://npm.pkg.github.com --access restricted --tag "$TAG"

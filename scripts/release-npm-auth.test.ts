@@ -1,35 +1,34 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  ensureNpmAuthentication,
-  isTrustedPublishingEnvironment,
-} from './release-npm-auth'
+import { ensureNpmAuthentication } from './release-npm-auth'
 
 describe('npm release authentication', () => {
-  test('skips npm whoami only in GitHub Actions with an OIDC token request', async () => {
+  test('requires a package token even when GitHub Actions provides OIDC', async () => {
     let checks = 0
 
-    await ensureNpmAuthentication({
-      env: {
-        GITHUB_ACTIONS: 'true',
-        ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/token',
-        ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'token',
-      },
-      interactive: false,
-      check: async () => {
-        checks++
-      },
-      login: async () => {},
-    })
+    await expect(
+      ensureNpmAuthentication({
+        env: {
+          GITHUB_ACTIONS: 'true',
+          ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/token',
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'token',
+        },
+        interactive: false,
+        check: async () => {
+          checks++
+        },
+        login: async () => {},
+      })
+    ).rejects.toThrow('requires NODE_AUTH_TOKEN')
 
     expect(checks).toBe(0)
   })
 
-  test('does not treat --ci or a generic CI environment as trusted publishing', async () => {
+  test('checks the registry identity when CI supplies a token', async () => {
     let checks = 0
 
     await ensureNpmAuthentication({
-      env: { CI: 'true' },
+      env: { CI: 'true', NODE_AUTH_TOKEN: 'test-token' },
       interactive: false,
       check: async () => {
         checks++
@@ -38,7 +37,18 @@ describe('npm release authentication', () => {
     })
 
     expect(checks).toBe(1)
-    expect(isTrustedPublishingEnvironment({ GITHUB_ACTIONS: 'true' })).toBe(false)
+    await expect(
+      ensureNpmAuthentication({
+        env: { CI: 'true', NODE_AUTH_TOKEN: 'test-token' },
+        interactive: false,
+        check: async () => {
+          throw new Error('401 Unauthorized')
+        },
+        login: async () => {
+          throw new Error('unexpected login')
+        },
+      })
+    ).rejects.toThrow('authentication failed')
   })
 
   test('runs npm login and re-checks authentication after a failed whoami', async () => {

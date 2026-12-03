@@ -22,7 +22,8 @@
     }
   },
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "scripts": {
     "generate": "node --experimental-strip-types scripts/generate.ts",

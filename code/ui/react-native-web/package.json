@@ -1,6 +1,10 @@
 {
   "name": "@thestralui/react-native-web",
   "version": "3.3.3",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "license": "UNLICENSED",
   "files": [
     "src",
