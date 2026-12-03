@@ -1,0 +1,194 @@
+---
+title: Measuring ThestralUI in production
+description: Sample React render work, style-resolution cost and missed frame budgets in client apps.
+---
+
+Import probes from `@thestralui/helpers-thestralui/performance` in the client
+entry you want to measure. The normal ThestralUI entries never import them.
+Each probe delivers a small typed sample to a callback. The application owns
+sampling, aggregation and export.
+
+## Choose a budget before collecting data
+
+Start with one interaction, such as opening a search drawer. Compare the same
+interaction, device tier, refresh rate and release. These are example budgets
+to calibrate on your supported hardware.
+
+| Signal | Example target | Interpretation |
+| --- | --- | --- |
+| Component render | p95 update under 4 ms for the results list | React work in the selected subtree. Track mounts separately. |
+| Style resolution | p95 under 1 ms for the selected resolver | JavaScript spent resolving the style. This can be part of render time. |
+| Frame drops | Fewer than 1% of observed drawer openings miss a frame budget | Count every observed opening in the denominator, including those that emit zero drops. |
+
+A 60 Hz frame has 16.67 ms for all scheduling, JavaScript, layout and paint.
+At 120 Hz it has 8.33 ms. Do not add nested render durations or add style
+time to an enclosing render. Compare p95 to the previous release alongside
+the observation count.
+
+## Select the build and sample
+
+Keep a plain client entry and an instrumented client entry. For production
+render samples on the web, build the instrumented entry with the exact
+`react-dom/client` import aliased to `react-dom/profiling`. Select that build
+before React starts. A session flag cannot turn profiling on in an already
+loaded renderer. Style and frame probes also work with the standard production
+renderer. Native render timings require a profiling-enabled React Native
+renderer. [React profiling builds](https://react.dev/reference/dev-tools/react-performance-tracks#using-profiling-builds)
+
+Set the alias in the profiling build's Vite config.
+
+```ts
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  resolve: {
+    alias: [{ find: /^react-dom\/client$/, replacement: 'react-dom/profiling' }],
+  },
+})
+```
+
+Choose the cohort once per eligible session, after the app's consent check.
+At 100 million daily users and one eligible session per user, a 0.01% sample
+yields about 10,000 sessions a day. If each sends up to 20 observations, that
+is at most 200,000 observations before batching. Choose a cap your collector
+can accept. A random draw per render would overrepresent busy screens.
+
+Serve the profiling build only to its cohort. For a narrower style or frame
+study, dynamically import the measured screen after the session decision.
+An unsampled client avoids fetching that chunk. For a build that must contain
+zero instrumentation bytes, exclude the measured entry and its import
+altogether. Keep the build choice and the session sample rate in your
+deployment metadata.
+
+## Measure a component and its styles
+
+Use a static label for the component tree. React calls `onRenderTiming` after
+a commit. The sample's `duration` is React's actual render work in
+milliseconds. `commitTime - startTime` includes scheduling gaps. A zero
+duration is valid with coarse clocks or memoized children. [React Profiler](https://react.dev/reference/react/Profiler#onrender-callback)
+
+```tsx
+import { Profiler } from 'react'
+import {
+  logPerformance,
+  onRenderTiming,
+  useMeasuredStyle,
+} from '@thestralui/helpers-thestralui/performance'
+import { style } from '@thestralui/web'
+
+const onRender = onRenderTiming(logPerformance)
+const badgeStyle = style({ opacity: 0.8 })
+
+function ResultsBadge() {
+  const inline = useMeasuredStyle(badgeStyle, 'results.badge', logPerformance)
+  return <span style={{ opacity: Number(inline?.opacity ?? 1) }}>Results</span>
+}
+
+export function MeasuredResults() {
+  return (
+    <Profiler id="results.list" onRender={onRender}>
+      <ResultsBadge />
+    </Profiler>
+  )
+}
+```
+
+`logPerformance` writes samples to the development console. Supply your RUM
+callback in production. `useMeasuredStyle` times one call to the public
+`useStyle` path, including theme lookup and style resolution. It returns the
+same inline style and delivers its sample after commit. Missing pieces,
+unobserved sessions, abandoned renders and server renders emit no hook sample.
+
+For a component's own synchronous `.resolve` or `styled.dynamic` callback,
+wrap the existing computation in `measureStyle`. It invokes the resolver
+once and preserves its result and exceptions. This example times a measured
+screen's row resolver.
+
+```tsx
+import { measureStyle } from '@thestralui/helpers-thestralui/performance'
+
+const MeasuredRow = Row.resolve((props, env) =>
+  measureStyle('results.row', recordSample, () => resolveRowStyle(props, env))
+)
+```
+
+This callback reports successful resolver invocations synchronously. React
+can retry a render, so resolver invocation counts and commit counts can differ.
+Keep the sink independent of React state. Compiled CSS, browser style
+recalculation and layout fall outside these JavaScript timings.
+
+## Observe an animation window
+
+Start one observer at the actual animation start. Stop it on completion,
+cancellation or unmount. If an app has a dedicated animation-active state,
+an effect can own the observer lifetime.
+
+```tsx
+import { startFrameObserver } from '@thestralui/helpers-thestralui/performance'
+import { useEffect } from 'react'
+
+useEffect(() => {
+  if (sampled && animating) {
+    return startFrameObserver(recordSample, 1000 / targetHz)
+  }
+}, [sampled, animating, targetHz])
+```
+
+The first animation-frame callback establishes the start timestamp. Each
+later gap is compared to the chosen frame budget. A 50 ms gap at 60 Hz spans
+about three slots and reports two estimated misses. Healthy frames allocate
+no samples. Web observation pauses when the document is hidden and starts
+with a fresh timestamp when it becomes visible. On native, also tie the
+window to foreground `AppState`. Use a budget appropriate for the animation's
+intended cadence, especially on variable-refresh displays. This measures
+JavaScript frame delivery. A compositor or native UI-thread animation may
+remain smooth while JavaScript stalls. [Animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+
+## Connect a RUM collector
+
+Use the callback with your existing meter or telemetry queue. For example,
+with an OpenTelemetry-style meter supplied by your application, record a
+histogram for durations and a counter for missed frames.
+
+```ts
+import type { PerformanceSample } from '@thestralui/helpers-thestralui/performance'
+
+const timing = meter.createHistogram('thestralui.duration', { unit: 'ms' })
+const missed = meter.createCounter('thestralui.frame.missed', { unit: '{frame}' })
+
+export function recordSample(sample: PerformanceSample) {
+  if (sample.kind === 'frame-drop') {
+    missed.add(sample.droppedFrames)
+    timing.record(sample.duration, { signal: sample.kind })
+    return
+  }
+  const attributes = { signal: sample.kind, component: sample.label }
+  timing.record(
+    sample.duration,
+    sample.kind === 'render' ? { ...attributes, phase: sample.phase } : attributes
+  )
+}
+```
+
+For spans, timestamps are monotonic milliseconds relative to the client clock.
+On web, convert to epoch milliseconds with `performance.timeOrigin + startTime`.
+End a render span at the converted `commitTime` and record `duration` as
+an attribute. End a style or frame-gap span at the converted
+`startTime + duration`. Export in batches outside the render and frame
+callbacks. Bound the queue and discard excess samples when the sink is slow.
+Synchronous sink exceptions are isolated. An asynchronous exporter owns its
+retries and rejection handling. [OpenTelemetry JavaScript instrumentation](https://opentelemetry.io/docs/languages/js/instrumentation/)
+
+## Privacy and rollout
+
+Choose labels from a fixed allowlist, such as `results.list`. The probes
+collect timing, phase, the supplied label or an estimated frame count. Keep
+props, text, URLs, queries, account identifiers and session identifiers out
+of labels and span attributes. Prefer release, platform and coarse device
+tiers for grouping. Aggregate on device when possible, set retention for raw
+traces and stop observation when consent is withdrawn.
+
+Compare the instrumented cohort with a small plain-build control on matched
+hardware. A profiling renderer and an active frame loop have measurable
+cost. Stop the study when the sample count is sufficient for the budget
+decision.

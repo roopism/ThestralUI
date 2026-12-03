@@ -1,3 +1,5 @@
+import { deliver } from './timings'
+
 export type FrameDrop = {
   kind: 'frame-drop'
   startTime: number
@@ -35,11 +37,7 @@ export function startFrameObserver(
     const duration = timestamp - startTime
     const droppedFrames = Math.round(duration / frameBudgetMs) - 1
     if (droppedFrames > 0) {
-      try {
-        onDrop({ kind: 'frame-drop', startTime, duration, droppedFrames })
-      } catch {
-        // A failing telemetry consumer must not interrupt the animation.
-      }
+      deliver(onDrop, { kind: 'frame-drop', startTime, duration, droppedFrames })
     }
   }
 
