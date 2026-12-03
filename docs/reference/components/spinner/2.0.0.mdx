@@ -11,19 +11,13 @@ demoName: Spinner
   Spinner renders a theme-aware loading indicator in small and large sizes.
 </IntroParagraph>
 
-<HeroContainer>
-  <SpinnerDemo />
-</HeroContainer>
-
-```tsx hero template=Spinner
-
-```
+[Try the live example](/components/spinner/).
 
 <Highlights
   features={[
     'Small and large size options',
     'All theme colors supported',
-    'All YStack props supported',
+    'YStack layout props supported',
   ]}
 />
 
@@ -35,21 +29,21 @@ Spinner is already installed in `thestralui`, or you can install it independentl
 npm install @thestralui/spinner
 ```
 
-Spinner extends React Native's [ActivityIndicator](https://reactnative.dev/docs/activityindicator), which only accepts `small` or `large`, so those are the only sizes.
+Spinner draws an SVG on web and uses React Native’s [ActivityIndicator](https://reactnative.dev/docs/activityindicator) on native. Both platforms accept `small` and `large` and respect reduced motion.
 
 ## Usage
 
 ```tsx
-import { Button, Spinner } from 'thestralui'
+import { Spinner } from 'thestralui'
 
-export default () => <Spinner size="large" color="green-10" />
+export default () => <Spinner size="large" color="green-500" aria-label="Loading" />
 ```
 
 ## API reference
 
 ### Spinner
 
-Spinner extends [YStack](/docs/components/stacks), getting [ThestralUI standard props](/docs/intro/props), plus:
+Spinner extends [YStack](/docs/components/stacks), getting [ThestralUI standard props](/docs/core/style-props), plus:
 
 <PropsTable
   data={[

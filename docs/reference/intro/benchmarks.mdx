@@ -1,239 +1,51 @@
 ---
 title: Benchmarks
-description: Reproducible web and native performance comparisons
+description: Measure production bundle size, compiler graph evaluation, and native frame timing
 ---
 
-<IntroParagraph>
-  On the iOS uniwind-benchmarks app, ThestralUI 3.0.6 rendered 2,003 views in 39.5
-  ms and switched themes in 3.5 ms. Both times beat every other themed library,
-  Uniwind Pro included. In our Tailwind class suite, Uniwind was fastest in all
-  15 native cells and ThestralUI Tailwind was second. On web, Tailwind CSS was
-  fastest in 10 cells, ThestralUI Tailwind in three, and inline React in two.
-</IntroParagraph>
+## Web bundle size
 
-Green cells mark the lowest mean in each row. All values are mean milliseconds.
-Lower is faster.
+The web fixture renders a provider, tabs, a profile dialog and input, a select,
+and a sheet. The size check bundles the same app twice with production
+settings. It gzips the emitted JavaScript and CSS and sums their sizes.
 
-## Web results
+| Production build | Committed gzip baseline |
+| --- | ---: |
+| React and React DOM supplied by the host | 117,131 bytes |
+| React and React DOM included in the download | 186,409 bytes |
 
-The web fixture renders 200 items, or 60 in the heavy case. Mount starts with an
-empty root. Update changes fixture state without replacing the root. Remount
-replaces the tree. Timing starts before the React state change and ends in
-`useLayoutEffect`.
+The baseline records Node 24.22.3, the zlib version, and each file that
+contributed bytes. Run the check from a built repository checkout using the
+pinned Node version.
 
-Each production build ran in Chromium `151.0.7922.34` on an Apple M5 Pro with 18
-logical CPUs and 64 GiB of memory. The runner used Bun `1.3.14` on Darwin
-`25.5.0`. Two warmup rounds preceded 10 retained rounds. Seed `73129` shuffled
-every framework and scenario round. All 50 behavior checks passed before timing.
+```sh
+bun run gates:w08-default-app
+```
 
-Simple, rich, group, and heavy use ThestralUI `3.0.0-beta.901.1`. Animated uses
-ThestralUI `3.0.0-beta.917.1`. The animated compiler flattened all 14 candidates
-with zero bailouts. The other versions are Tailwind CSS `4.3.0`, NativeWind
-`5.0.0-preview.4`, React Native Web `0.21.2`, Uniwind `1.11.0`, React `19.2.3`,
-and React DOM `19.2.3`.
+Inspect the [fixture](https://github.com/thestralui/ThestralUI/blob/main/code/comparisons/default-app.tsx)
+and [bundle baseline](https://github.com/thestralui/ThestralUI/blob/main/code/comparisons/default-app-size-baseline.json).
 
-<Wide>
-  <SimpleTable
-    headers={[
-      'Scenario',
-      'Operation',
-      'ThestralUI Tailwind',
-      'Tailwind CSS',
-      'Inline React',
-      'NativeWind v5',
-      'Uniwind',
-    ]}
-    columnWidths={['10%', '10%', '22%', '15%', '15%', '14%', '14%']}
-    numericColumns={[2, 3, 4, 5, 6]}
-    minWidth={960}
-    highlightCells={[
-      [0, 3],
-      [1, 4],
-      [2, 3],
-      [3, 3],
-      [4, 3],
-      [5, 3],
-      [6, 2],
-      [7, 4],
-      [8, 2],
-      [9, 3],
-      [10, 2],
-      [11, 3],
-      [12, 3],
-      [13, 3],
-      [14, 3],
-    ]}
-    rows={[
-      ['Simple', 'Mount', '0.45', '**0.35**', '0.53', '1.60', '1.71'],
-      ['Simple', 'Update', '0.96', '0.98', '**0.90**', '2.43', '2.35'],
-      ['Simple', 'Remount', '0.55', '**0.44**', '0.63', '1.72', '1.80'],
-      ['Rich', 'Mount', '0.57', '**0.33**', '0.90', '1.73', '1.64'],
-      ['Rich', 'Update', '1.14', '**1.06**', '1.07', '2.39', '2.59'],
-      ['Rich', 'Remount', '0.67', '**0.43**', '0.98', '1.82', '2.11'],
-      ['Group', 'Mount', '**0.71**', '0.80', '1.38', '4.21', '5.24'],
-      ['Group', 'Update', '2.23', '2.53', '**2.18**', '6.00', '6.92'],
-      ['Group', 'Remount', '**0.92**', '1.10', '1.83', '5.75', '6.10'],
-      ['Heavy', 'Mount', '0.72', '**0.63**', '1.01', '2.95', '3.11'],
-      ['Heavy', 'Update', '**1.67**', '1.80', '1.70', '4.52', '4.42'],
-      ['Heavy', 'Remount', '1.06', '**0.93**', '1.34', '3.59', '4.00'],
-      ['Animated', 'Mount', '0.42', '**0.31**', '0.57', '1.21', '1.07'],
-      ['Animated', 'Update', '1.91', '**1.14**', '1.25', '1.96', '1.81'],
-      ['Animated', 'Remount', '2.01', '**1.98**', '2.35', '2.81', '2.95'],
-    ]}
-  />
-</Wide>
+## Compiler graph evaluation
 
-ThestralUI Tailwind mounted faster than NativeWind and Uniwind in all five web
-scenarios. The paired 95% confidence intervals favored ThestralUI in each of those
-10 comparisons. Tailwind CSS had lower means than ThestralUI in 10 of 15 cells.
-Inline React had the lowest simple and group update means.
+The compiler benchmark builds a synthetic graph of three modules and 100 JSX
+elements. It parses, links and evaluates the same input on two revisions and
+checks that their output hashes match. After three warmup rounds it records
+seven samples and reports the median.
 
-The ThestralUI arm uses `@thestralui/tailwind`. This table does not measure ThestralUI's
-component APIs.
+```sh
+node code/comparisons/bench-compiler-graph.mts --base=HEAD~1
+```
 
-## Native: uniwind-benchmarks
+Use a local Git revision for `--base`. The archived Node 24.16.0 run recorded
+median graph times of 522.58 ms before the change and 4.07 ms after it. The
+timer covers the compiler graph stage and excludes bundler startup, file
+discovery, and CSS generation. See the [benchmark](https://github.com/thestralui/ThestralUI/blob/main/code/comparisons/bench-compiler-graph.mts)
+and its [recorded samples and checksums](https://github.com/thestralui/ThestralUI/blob/main/docs/assets/v3-launch-2026-09-04/compiler-graph-reproducible.json).
 
-[uniwind-benchmarks](https://github.com/uni-stack/uniwind-benchmarks) is the
-benchmark app Uniwind publishes. It renders 2,003 views, then switches between
-light and dark themes. Render is the average of 10 re-renders. Theme switch is
-the average of 10 theme changes. Each published value is the median of six warm
-launches of a Release build with Hermes and the New Architecture.
+## Native frame timing
 
-The ThestralUI app uses `@thestralui/core` style props. It runs the compiler with the
-[native runtime](/docs/core/native) (`experimental.nativeFastPath`), as
-configured in that repository. Every row except ThestralUI comes from the
-repository's published results. Those were measured on an iPhone 18 Pro Max
-simulator running iOS `27.0`, hosted on an Apple M3 Pro. We measured ThestralUI
-`3.0.6` on the same app beside a StyleSheet control, taking medians over eight
-interleaved runs. Then we scaled our times to the published device using the
-ratio between the two StyleSheet runs.
-
-<Wide>
-  <SimpleTable
-    headers={['Library', 'Render (ms)', 'vs StyleSheet', 'Theme switch (ms)']}
-    columnWidths={['34%', '22%', '22%', '22%']}
-    numericColumns={[1, 2, 3]}
-    minWidth={640}
-    highlightCells={[
-      [1, 1],
-      [1, 3],
-    ]}
-    rows={[
-      ['StyleSheet 0.86.3', '37.3', '1.00x', 'no themes'],
-      ['ThestralUI 3.0.6', '**39.5**', '1.06x', '**3.5**'],
-      ['Uniwind Pro 1.8.1', '45.8', '1.23x', '7.7'],
-      ['Uniwind Pro 1.0.1', '48.8', '1.31x', '17.1'],
-      ['Unistyles 3.5.3', '53.2', '1.43x', '47.1'],
-      ['Uniwind 1.12.0', '56.7', '1.52x', '93.2'],
-      ['NativeWind 4.2.7', '138.1', '3.70x', '127.6'],
-      ['NativeWind 5.0.0-rc.0', '322.7', '8.66x', '211.7'],
-    ]}
-  />
-</Wide>
-
-Green cells mark the fastest themed library in each column. StyleSheet has no
-themes, so it is the render baseline.
-
-## Native: Tailwind class suite
-
-All three Release apps render the same `native-class-bench.tsx` fixture. They use
-the same class strings, component tree, item counts, state changes, and timing
-boundary. Simple, themed, rich, and group render 200 items. Heavy renders 60
-three-component groups.
-
-The fixture uses explicit point dimensions. An earlier smoke run found that
-`w-5` resolved to 52 points under the benchmark's ThestralUI config and 20 points
-in the other arms. That fixture was rejected. Fixture version 2 passed an
-independent 20 by 20 layout check in all three apps before timing.
-
-The campaign used ThestralUI Tailwind `3.0.0-beta.917.1`, NativeWind
-`5.0.0-preview.4`, and Uniwind `1.11.0`. NativeWind also used
-`react-native-css` `3.0.7`, Reanimated `4.5.1`, and Worklets `0.10.1`. Every app
-used Expo `57.0.15`, React `19.2.3`, and React Native `0.86.2`.
-
-The apps ran on an iOS `26.4` simulator on an Apple M5 Pro with 18 logical CPUs
-and 64 GiB of memory. The runner used Bun `1.4.0`, Node `26.3.0`, and
-XcodeBuildMCP `2.3.0` on Darwin `25.5.0`. It waited until three host samples were
-`71.8%`, `63.4%`, and `74.1%` idle. Two warmup rounds preceded 12 retained
-rounds. Seed `73129` shuffled every round.
-
-<Wide>
-  <SimpleTable
-    headers={['Scenario', 'Operation', 'ThestralUI Tailwind', 'NativeWind v5', 'Uniwind']}
-    columnWidths={['16%', '16%', '24%', '22%', '22%']}
-    numericColumns={[2, 3, 4]}
-    minWidth={960}
-    highlightCells={[
-      [0, 4],
-      [1, 4],
-      [2, 4],
-      [3, 4],
-      [4, 4],
-      [5, 4],
-      [6, 4],
-      [7, 4],
-      [8, 4],
-      [9, 4],
-      [10, 4],
-      [11, 4],
-      [12, 4],
-      [13, 4],
-      [14, 4],
-    ]}
-    rows={[
-      ['Simple', 'Mount', '19.18', '37.41', '**4.13**'],
-      ['Simple', 'Update', '15.00', '27.59', '**3.22**'],
-      ['Simple', 'Remount', '18.23', '71.99', '**4.03**'],
-      ['Themed', 'Mount', '17.91', '53.78', '**3.55**'],
-      ['Themed', 'Update', '14.54', '32.98', '**3.57**'],
-      ['Themed', 'Remount', '18.10', '48.37', '**3.87**'],
-      ['Rich', 'Mount', '39.44', '201.42', '**4.73**'],
-      ['Rich', 'Update', '31.41', '108.29', '**4.11**'],
-      ['Rich', 'Remount', '39.47', '199.20', '**4.83**'],
-      ['Group', 'Mount', '68.48', '516.28', '**15.10**'],
-      ['Group', 'Update', '37.35', '196.06', '**11.24**'],
-      ['Group', 'Remount', '73.19', '396.69', '**16.60**'],
-      ['Heavy', 'Mount', '38.73', '292.36', '**8.16**'],
-      ['Heavy', 'Update', '29.00', '68.76', '**5.02**'],
-      ['Heavy', 'Remount', '39.99', '318.57', '**8.23**'],
-    ]}
-  />
-</Wide>
-
-Uniwind had the lowest mean in every native cell. Its paired 95% confidence
-intervals also favored it over ThestralUI in all 15 cells. ThestralUI had lower means
-than NativeWind in all 15 cells. Several ThestralUI and NativeWind paired intervals
-overlapped zero because NativeWind's observations varied widely.
-
-## Source record
-
-The cross-framework harness began in `code/comparisons`. It was extracted from
-this monorepo in [commit `300a4db8de`](https://github.com/roopism/thestralUI)
-so NativeWind does not enter the main workspace dependency graph.
-
-The web values come from committed receipts `8b45f79809` and `9896f9c488`. The
-native values come from fixture source commit `84fc84bb5d` and receipt commit
-`352925a2ac`. The native receipt contains all 180
-retained observations, 30 warmups, confidence intervals, package versions,
-fixture hashes, bundle hashes, build identities, and behavior signatures. The
-comparison repository does not have a public remote yet. The web table is also
-retained in the [ThestralUI Tailwind post](/blog/tailwind-mode).
-
-The monorepo still contains ThestralUI's conformance harness, runtime
-microbenchmarks, compiler graph benchmark, bundle checks, and browser fixture.
-
-## What this does not measure
-
-- The web run covers production rendering after load. It does not measure server
-  rendering, hydration, interaction latency, or network cost.
-- The native run uses one simulator. It does not measure a physical device,
-  Android, startup, memory, GPU work, or energy use.
-- The timers end in `useLayoutEffect`. They include React reconciliation and the
-  synchronous native commit. They do not include the next fully drawn frame.
-- The behavior gate checks this fixture. It does not prove support or visual
-  equivalence for every utility.
-- Compiler acceptance and rendered pixels are separate questions.
-- Small differences can move with hardware, operating system, library version,
-  and application shape.
-- Bundle size and build time are tracked separately. Each library ships a
-  different mix of runtime and build tooling.
+The Android fixture measures a press and a scroll on the low-end device profile.
+The probes record frame durations and the interval from input to frame commit.
+The checked-in budget marks its reference as pending host measurement. See the
+[device fixture](https://github.com/thestralui/ThestralUI/blob/main/code/kitchen-sink/perf/FrameFixture.tsx)
+and the [budget and probe identities](https://github.com/thestralui/ThestralUI/blob/main/code/kitchen-sink/perf/low-end-budget.json).

@@ -12,13 +12,7 @@ demoName: Form
   the same component tree on web and native.
 </IntroParagraph>
 
-<HeroContainer>
-  <FormsDemo />
-</HeroContainer>
-
-```tsx hero template=Forms
-
-```
+[Try the live example](/components/form/).
 
 <Highlights
   features={[
@@ -29,7 +23,7 @@ demoName: Form
   ]}
 />
 
-Form coordinates registered [Fields](/ui/field). It validates synchronously,
+Form coordinates registered [Fields](/docs/components/field). It validates synchronously,
 projects their values by name, focuses the first invalid control, and then calls
 `onSubmit(values, details)`.
 
@@ -171,7 +165,7 @@ instead.
 
 ### Form
 
-Accepts [ThestralUI Props](/docs/intro/props), plus:
+Accepts [ThestralUI Props](/docs/core/style-props), plus:
 
 <PropsTable
   data={[
@@ -209,7 +203,7 @@ Accepts [ThestralUI Props](/docs/intro/props), plus:
 Submits the nearest scoped Form on web and native. We recommend `asChild` when
 you want to use a Button or another pressable component.
 
-Accepts [ThestralUI Props](/docs/intro/props), plus:
+Accepts [ThestralUI Props](/docs/core/style-props), plus:
 
 <PropsTable
   data={[

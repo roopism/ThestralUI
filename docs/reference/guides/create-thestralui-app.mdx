@@ -7,7 +7,16 @@ description: Create a Remix web app with ThestralUI
   Create a Remix web app with React Router, Vite, and ThestralUI.
 </IntroParagraph>
 
-## Create the project
+## Run the included starter
+
+From the repository root, install the workspace packages and start the Remix app:
+
+```bash
+bun install
+bun run --cwd code/starters/remix dev
+```
+
+## Create a separate project
 
 From a ThestralUI checkout, run:
 
@@ -20,8 +29,9 @@ The CLI prompts for the project name and template when you omit them.
 
 ## Install and start
 
-`--skip-install` lets you generate the project before configuring the private registry.
-Once Bun can resolve `thestralui` and `@thestralui/*` from that registry, run:
+`--skip-install` lets you generate the project before installing dependencies.
+Once Bun can resolve the generated manifest’s pinned `thestralui` and
+`@thestralui/*` versions from your package registry, run:
 
 ```bash
 cd my-app

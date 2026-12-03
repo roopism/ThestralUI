@@ -12,13 +12,7 @@ demoName: Field
   across web and native forms.
 </IntroParagraph>
 
-<HeroContainer>
-  <FieldDemo />
-</HeroContainer>
-
-```tsx hero template=Field
-
-```
+[Try the live example](/components/field/).
 
 <Highlights
   features={[
@@ -189,7 +183,7 @@ const FieldInput = styled(Input, {
   variants: {
     invalid: {
       true: {
-        borderColor: 'red-9',
+        borderColor: 'red-600',
       },
     },
   },
@@ -237,7 +231,7 @@ its own label and description while sharing the root field state.
 ### Field
 
 Contains the field state and validation behavior. It accepts
-[ThestralUI Props](/docs/intro/props), plus:
+[ThestralUI Props](/docs/core/style-props), plus:
 
 <PropsTable
   data={[
@@ -283,14 +277,14 @@ Contains the field state and validation behavior. It accepts
 An accessible label. It is associated with the current item control
 automatically. On native, pressing it focuses the registered control.
 
-Accepts [ThestralUI Props](/docs/intro/props).
+Accepts [ThestralUI Props](/docs/core/style-props).
 
 ### Field.Description
 
 Supporting text added to the control description. Associations continue to
 work when the message is rendered through a portal.
 
-Accepts [ThestralUI Props](/docs/intro/props).
+Accepts [ThestralUI Props](/docs/core/style-props).
 
 ### Field.Error
 

@@ -12,13 +12,7 @@ demoName: Tooltip
   accessible description.
 </IntroParagraph>
 
-<HeroContainer showAnimationDriverControl>
-  <TooltipDemo />
-</HeroContainer>
-
-```tsx hero template=Tooltip
-
-```
+[Try the live example](/components/tooltip/).
 
 <Highlights
   features={[
@@ -28,7 +22,7 @@ demoName: Tooltip
   ]}
 />
 
-Tooltip displays contextual information when hovering over an element. It waits for your mouse to stop moving before appearing, supports animations, and [automatically stacks](/ui/z-index) above other content.
+Tooltip displays contextual information when hovering over an element. It waits for your mouse to stop moving before appearing, supports animations, and [automatically stacks](/docs/components/z-index) above other content.
 
 <Notice>Note that Tooltip doesn't render on native platforms.</Notice>
 
@@ -149,21 +143,21 @@ Contains every component for the tooltip.
 
 <Notice theme="blue">
   On native, pair modal tooltips with [native portal
-  setup](/ui/portal#native-portal-setup-recommended) to preserve React context
+  setup](/docs/components/portal#native-portal-setup-recommended) to preserve React context
   inside Tooltip content.
 </Notice>
 
 ### Tooltip.Trigger
 
-Used to trigger opening of the tooltip when uncontrolled, see YStack in [Stacks](/ui/stacks).
+Used to trigger opening of the tooltip when uncontrolled, see YStack in [Stacks](/docs/components/stacks).
 
 ### Tooltip.Content
 
-Renders as a YStack (see [Stacks](/ui/stacks)); `size` sets width and height.
+Renders as a YStack (see [Stacks](/docs/components/stacks)); `size` sets width and height.
 
 ### Tooltip.Anchor
 
-Renders as YStack, see [Stacks](/ui/stacks).
+Renders as YStack, see [Stacks](/docs/components/stacks).
 
 When you want the Trigger to be in another location from where the Tooltip attaches, use Anchor. When used, Anchor is where the Tooltip will attach, while Trigger will open it.
 
