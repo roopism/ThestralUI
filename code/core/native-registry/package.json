@@ -18,7 +18,8 @@
     "!android/.cxx",
     "cpp",
     "nitro.json",
-    "ThestralUIRegistry.podspec"
+    "ThestralUIRegistry.podspec",
+    "react-native.config.js"
   ],
   "scripts": {
     "build": "thestralui-build",
