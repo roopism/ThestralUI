@@ -1,19 +1,19 @@
 import { Button, Popover, View } from 'thestralui'
 
-// a popover's first open must animate its enterStyle like every later open
 export function PopoverFirstOpenEnterCase() {
+  const panel = <View width={200} height={100} backgroundColor="color-7" />
   return (
-    <View padding="8">
+    <View p="8">
       <Popover>
         <Popover.Trigger asChild>
-          <Button testID="first-open-trigger">open</Button>
+          <Button testID="first-open-trigger">Inspect opacity</Button>
         </Popover.Trigger>
         <Popover.Content
-          testID="first-open-content"
-          transition="300ms"
           opacity="enter:0 exit:0"
+          transition="300ms"
+          testID="first-open-content"
         >
-          <View width={200} height={100} backgroundColor="red" />
+          {panel}
         </Popover.Content>
       </Popover>
     </View>

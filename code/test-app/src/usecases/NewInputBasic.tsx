@@ -1,22 +1,22 @@
-import { Input, TextArea } from '@thestralui/input'
 import { YStack } from 'thestralui'
+import { Input, TextArea } from 'thestralui/unstyled'
 
 export function NewInputBasic() {
   return (
-    <YStack gap="4" p="4">
-      <Input data-testid="basic-input" placeholder="Basic input" />
-      <Input data-testid="password-input" type="password" placeholder="Password input" />
-      <Input data-testid="email-input" type="email" placeholder="Email input" />
-      <Input data-testid="number-input" type="number" placeholder="Number input" />
-      <Input data-testid="disabled-input" disabled placeholder="Disabled input" />
-      <Input data-testid="readonly-input" readOnly value="Read only value" />
-      <TextArea data-testid="basic-textarea" placeholder="Basic textarea" rows={3} />
-      <TextArea
-        data-testid="disabled-textarea"
-        disabled
-        placeholder="Disabled textarea"
-        rows={3}
+    <YStack padding="3" gap="2">
+      <Input testID="basic-input" aria-label="Name" placeholder="Basic input" />
+      <TextArea testID="basic-textarea" aria-label="Notes" placeholder="Basic textarea" />
+      <Input type="email" testID="email-input" aria-label="Email" />
+      <Input type="number" testID="number-input" aria-label="Quantity" />
+      <Input type="password" testID="password-input" aria-label="Password" />
+      <Input
+        value="Read only value"
+        readOnly
+        testID="readonly-input"
+        aria-label="Reference"
       />
+      <Input disabled testID="disabled-input" aria-label="Unavailable field" />
+      <TextArea disabled testID="disabled-textarea" aria-label="Unavailable notes" />
     </YStack>
   )
 }

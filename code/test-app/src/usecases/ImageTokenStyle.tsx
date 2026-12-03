@@ -1,57 +1,45 @@
-import { Image } from '@thestralui/image'
-import { Text, View, XStack, YStack } from 'thestralui'
-
+import { Text, View, XStack, YStack, type ViewProps } from 'thestralui'
+import { Image } from 'thestralui/unstyled'
 import { TEST_IMAGE_WIDE } from './testImage'
 
-const cases = [
-  {
-    label: 'br="12"',
-    props: { width: 120, height: 120, borderRadius: '12' as any },
-  },
-  { label: 'br="4"', props: { width: 120, height: 120, borderRadius: '4' as any } },
-  { label: 'br={20}', props: { width: 120, height: 120, borderRadius: 20 } },
-  { label: 'no br', props: { width: 120, height: 120 } },
-  {
-    label: 'w/h="10" br="2"',
-    props: { width: '10' as any, height: '10' as any, borderRadius: '2' as any },
-  },
-]
+const samples = [
+  { name: 'Large radius', width: 96, height: 96, borderRadius: '12' },
+  { name: 'Token radius', width: 96, height: 96, borderRadius: '4' },
+  { name: 'Pixel radius', width: 96, height: 96, borderRadius: 20 },
+  { name: 'Default radius', width: 96, height: 96 },
+  { name: 'Token dimensions', width: '10', height: '10', borderRadius: '2' },
+] satisfies (Pick<ViewProps, 'width' | 'height' | 'borderRadius'> & { name: string })[]
 
 export function ImageTokenStyle() {
   return (
-    <YStack gap="4" padding="4">
-      <Text fontWeight="bold" fontSize="5">
-        Image token styles
-      </Text>
-
-      <XStack gap="4">
-        <View width={140} />
-        <View width={130}>
-          <Text fontWeight="bold" textAlign="center">
-            Image
-          </Text>
-        </View>
-        <View width={130}>
-          <Text fontWeight="bold" textAlign="center">
-            View (ref)
-          </Text>
-        </View>
+    <YStack padding="3" gap="2">
+      <Text>Corner and size comparisons</Text>
+      <XStack gap="3">
+        <YStack flex={1}>
+          <Text>Image sample</Text>
+        </YStack>
+        <YStack flex={1}>
+          <Text>View reference</Text>
+        </YStack>
       </XStack>
-
-      {cases.map((c, i) => (
-        <XStack key={i} gap="4" alignItems="center">
-          <View width={140}>
-            <Text fontSize="2">{c.label}</Text>
-          </View>
-
-          <YStack width={130} alignItems="center" overflow="hidden">
-            <Image id={`v2-image-${i}`} src={TEST_IMAGE_WIDE} {...c.props} />
-          </YStack>
-
-          <YStack width={130} alignItems="center" overflow="hidden">
-            <View id={`view-ref-${i}`} backgroundColor="blue-600" {...c.props} />
-          </YStack>
-        </XStack>
+      {samples.map(({ name, ...geometry }, index) => (
+        <YStack key={name} gap="1">
+          <Text>{name}</Text>
+          <XStack gap="3">
+            <YStack flex={1} items="flex-start">
+              <Image
+                id={`v2-image-${index}`}
+                src={TEST_IMAGE_WIDE}
+                alt={`${name} sample`}
+                {...geometry}
+              />
+            </YStack>
+            <YStack flex={1} items="flex-start">
+              <View id={`view-ref-${index}`} bg="color-7" {...geometry} />
+            </YStack>
+          </XStack>
+          <View height={1} bg="color-3" />
+        </YStack>
       ))}
     </YStack>
   )

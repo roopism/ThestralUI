@@ -1,33 +1,19 @@
-import { Button, createStyledHOC, styled, type GetProps } from 'thestralui'
+import { Button, createStyledHOC, styled } from 'thestralui'
 
-type ButtonProps = GetProps<typeof Button>
+const Frame = styled(Button.Frame, { maxWidth: 180 })
+const ButtonStyled = styled(Button, { maxWidth: 180 })
 
-const Frame = styled(Button.Frame, {
-  backgroundColor: 'red',
-})
+// A custom frame and a styled Button coexist in the same mounted tree.
+const FrameAction = createStyledHOC(Frame, (props, ref) => (
+  <Frame {...props} ref={ref} aria-label="Inspect record" />
+))
 
-const Text = styled(Button.Text, {
-  fontSize: '2',
-  lineHeight: '3',
-  textTransform: 'uppercase',
-  marginTop: 0,
-  marginBottom: 0,
-})
-
-const ButtonStyled = styled(Button, {})
-
-export const ButtonCustom = createStyledHOC(Frame, (props, ref) => {
+export function ButtonCustom() {
   return (
     <>
-      <Frame ref={ref} {...props} />
-
-      {/* saw an issue where defaultProps gets merged back onto styled(createStyledHOC(styled())) causing flexDir column overwriting row */}
-      <Button testID="button" width={200}>
-        test
-      </Button>
-      <ButtonStyled testID="button-styled" width={200}>
-        test
-      </ButtonStyled>
+      <FrameAction />
+      <Button testID="button">Open record</Button>
+      <ButtonStyled testID="button-styled">Close record</ButtonStyled>
     </>
-  ) as any
-})
+  )
+}

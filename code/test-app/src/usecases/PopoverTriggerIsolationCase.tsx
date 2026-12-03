@@ -1,77 +1,46 @@
-import { memo, useRef, useState } from 'react'
-import { Paragraph, Popover, XStack, YStack, Text, View } from 'thestralui'
+import { memo, useState } from 'react'
+import { Paragraph, Popover, Text, View, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
+import { useCommitReadout } from '../components/useCommitReadout'
 
-/**
- * Test case for Popover trigger render isolation
- *
- * With push-based registration, only the ACTIVE trigger re-renders when
- * the popover opens - other triggers stay untouched.
- */
-
-// component that tracks its render count - must be memoized to isolate from parent re-renders
-const RenderCountingTrigger = memo(function RenderCountingTrigger({
-  testId,
-  label,
-  scope,
-}: {
-  testId: string
-  label: string
-  scope: string
-}) {
-  const renderCountRef = useRef(0)
-  renderCountRef.current++
-
+const scope = 'shared-counted-triggers'
+const CountedControl = memo(function CountedControl({ number }: { number: number }) {
+  const id = 'isolated-trigger-' + number
+  const outputId = useCommitReadout(id)
   return (
     <View>
-      <Popover.Trigger scope={scope} asChild>
-        <Button data-testid={testId}>{label}</Button>
+      <Popover.Trigger asChild scope={scope}>
+        <Button testID={id}>Target {number}</Button>
       </Popover.Trigger>
-      <Text data-testid={`${testId}-render-count`} fontSize="1" textAlign="center">
-        renders: {renderCountRef.current}
+      <Text id={outputId} testID={outputId}>
+        renders: 0
       </Text>
     </View>
   )
 })
-
 export function PopoverTriggerIsolationCase() {
-  const [open, setOpen] = useState(false)
-
+  const [open, change] = useState(false)
   return (
-    <YStack flex={1} gap="6" p="4" bg="background">
-      <Text fontWeight="bold">Trigger isolation: only active trigger re-renders</Text>
-
-      <Popover scope="isolated" open={open} onOpenChange={setOpen}>
-        <XStack gap="4" justifyContent="center">
-          <RenderCountingTrigger
-            testId="isolated-trigger-1"
-            label="Trigger 1"
-            scope="isolated"
-          />
-          <RenderCountingTrigger
-            testId="isolated-trigger-2"
-            label="Trigger 2"
-            scope="isolated"
-          />
-          <RenderCountingTrigger
-            testId="isolated-trigger-3"
-            label="Trigger 3"
-            scope="isolated"
-          />
+    <YStack gap="6" p="4" flex={1} bg="background">
+      <Text>Trigger render counts</Text>
+      <Popover scope={scope} open={open} onOpenChange={change}>
+        <XStack gap="4" justify="center">
+          {[1, 2, 3].map((number) => (
+            <CountedControl key={number} number={number} />
+          ))}
         </XStack>
-
         <Popover.Content
-          scope="isolated"
-          data-testid="isolated-popover-content"
+          scope={scope}
+          testID="isolated-popover-content"
           y="enter:-10px exit:-10px"
           opacity="enter:0 exit:0"
           p="4"
         >
-          <Popover.Arrow scope="isolated" />
-          <Paragraph>Shared popover content</Paragraph>
-          <Popover.Close scope="isolated" asChild>
-            <Button data-testid="isolated-close" size="sm" mt="2">
-              Close
+          <Popover.Arrow scope={scope} />
+          <Paragraph>Active target details</Paragraph>
+          <Popover.Close scope={scope} asChild>
+            <Button testID="isolated-close" size="sm">
+              Dismiss
             </Button>
           </Popover.Close>
         </Popover.Content>

@@ -1,99 +1,66 @@
-import { Adapt, Dialog, Input, Label, Sheet, XStack, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { Button, Dialog, Input, Label, Sheet, YStack } from 'thestralui'
+
+type ScopeName = 'plain' | 'a' | 'b'
+
+function RecordPanel({ name, adapt }: { name: ScopeName; adapt: boolean }) {
+  return (
+    <>
+      {adapt && (
+        <Dialog.Adapt when>
+          <Sheet modal dismissOnSnapToBottom transition="medium">
+            <Sheet.Overlay id={`${name}-sheet-overlay`} />
+            <Sheet.Container testID={`${name}-sheet-contents`} padding="4">
+              <Sheet.Background />
+              <Dialog.Adapt.Contents />
+            </Sheet.Container>
+          </Sheet>
+        </Dialog.Adapt>
+      )}
+      <Dialog.Portal>
+        <Dialog.Overlay />
+        <Dialog.Content padding="4" width={360} maxWidth="90%">
+          <YStack testID={`${name}-dialog-content`} gap="3">
+            <Dialog.Title>{name} record</Dialog.Title>
+            <Dialog.Description>
+              Only this scope responds to its trigger.
+            </Dialog.Description>
+            <Label htmlFor={`name-${name}`}>Record name</Label>
+            <Input id={`name-${name}`} aria-label="Record name" />
+            <Dialog.Close asChild>
+              <Button testID={`${name}-dialog-close`}>Close record</Button>
+            </Dialog.Close>
+            <Button testID="dialog-save">Save record</Button>
+          </YStack>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </>
+  )
+}
 
 export function DialogScopedCase() {
-  const shouldAdapt = window.location.search.includes('adapt=true')
-
+  const adapt =
+    typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('adapt') === 'true'
   return (
-    <YStack padding="4" gap="4">
+    <YStack padding="4" gap="3">
       <Dialog modal>
-        <TestDialogContent name="plain" shouldAdapt={shouldAdapt} />
         <Dialog.Trigger asChild>
-          <Button data-testid={`plain-trigger`}>Open Plain</Button>
+          <Button testID="plain-trigger">Default scope</Button>
         </Dialog.Trigger>
+        <RecordPanel name="plain" adapt={adapt} />
       </Dialog>
-
-      <Dialog scope="DialogA" modal>
-        <TestDialogContent name="a" shouldAdapt={shouldAdapt} />
-
-        <Dialog scope="DialogB" modal>
-          <TestDialogContent name="b" shouldAdapt={shouldAdapt} />
-
-          <Dialog.Trigger asChild scope="DialogA">
-            <Button data-testid={`a-trigger`}>Open A</Button>
+      <Dialog modal scope="DialogA">
+        <RecordPanel name="a" adapt={adapt} />
+        <Dialog modal scope="DialogB">
+          <RecordPanel name="b" adapt={adapt} />
+          <Dialog.Trigger scope="DialogA" asChild>
+            <Button testID="a-trigger">First explicit scope</Button>
           </Dialog.Trigger>
-
-          <Dialog.Trigger asChild scope="DialogB">
-            <Button data-testid={`b-trigger`}>Open B</Button>
+          <Dialog.Trigger scope="DialogB" asChild>
+            <Button testID="b-trigger">Second explicit scope</Button>
           </Dialog.Trigger>
         </Dialog>
       </Dialog>
     </YStack>
-  )
-}
-
-const TestDialogContent = ({ name, shouldAdapt }) => {
-  return (
-    <>
-      <Dialog.Portal>
-        <Dialog.Overlay key="overlay" transition="quick" opacity="0.5 enter:0 exit:0" />
-
-        <Dialog.Content
-          bordered
-          elevate
-          key="content"
-          transition={{
-            preset: 'quick',
-            opacity: { preset: 'quick', spring: { overshootClamping: true } },
-          }}
-          x="enter:0 exit:0"
-          y="enter:-20px exit:10px"
-          opacity="enter:0 exit:0"
-          scale="enter:0.9 exit:0.95"
-          width={400}
-          height={300}
-          padding="6"
-          gap="4"
-        >
-          <YStack data-testid={`${name}-dialog-content`} gap="4">
-            <Dialog.Title>Dialog {name}</Dialog.Title>
-            <Dialog.Description>
-              This is a test dialog for scoped behavior - {name}
-            </Dialog.Description>
-
-            <YStack gap="3">
-              <Label htmlFor={`name-${name}`}>Name</Label>
-              <Input id={`name-${name}`} placeholder="Enter name" />
-            </YStack>
-
-            <XStack gap="3" justifyContent="flex-end">
-              <Dialog.Close asChild>
-                <Button variant="outlined" data-testid={`${name}-dialog-close`}>
-                  Cancel
-                </Button>
-              </Dialog.Close>
-              <Button data-testid={`dialog-save`}>Save</Button>
-            </XStack>
-          </YStack>
-        </Dialog.Content>
-      </Dialog.Portal>
-
-      {shouldAdapt && (
-        <Adapt when={true}>
-          <Sheet transition="medium" modal dismissOnSnapToBottom>
-            <Sheet.Container data-testid={`${name}-sheet-contents`} padding="4">
-              <Sheet.Background />
-              <Adapt.Contents />
-            </Sheet.Container>
-            <Sheet.Overlay
-              id={`${name}-sheet-overlay`}
-              backgroundColor="shadow-color"
-              transition="lazy"
-              opacity="enter:0 exit:0"
-            />
-          </Sheet>
-        </Adapt>
-      )}
-    </>
   )
 }

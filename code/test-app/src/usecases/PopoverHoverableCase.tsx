@@ -1,158 +1,126 @@
-import { Popover, YStack, SizableText, XStack } from 'thestralui'
+import type { ReactNode } from 'react'
+import { Popover, SizableText, XStack, YStack } from 'thestralui'
 
-// each case is isolated for clean testing
-
+type HoverMode = true | { delay?: number; restMs?: number }
+function PointerPopup({
+  id,
+  hover,
+  offset = 8,
+  exit = false,
+  trigger,
+  children,
+}: {
+  id: string
+  hover: HoverMode
+  offset?: number
+  exit?: boolean
+  trigger: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <Popover placement="bottom" hoverable={hover} offset={offset}>
+      <Popover.Trigger asChild>{trigger}</Popover.Trigger>
+      <Popover.Content
+        id={id + '-content'}
+        disableFocusScope
+        transition={{
+          duration: exit ? '500ms' : '200ms',
+          properties: 'opacity, transform',
+        }}
+        opacity={exit ? '1 enter:0 exit:0' : 'enter:0 exit:0'}
+        y="enter:-4px exit:-4px"
+        bg="color-4"
+        rounded="4"
+        px="4"
+        py="3"
+      >
+        {children}
+      </Popover.Content>
+    </Popover>
+  )
+}
+const anchor = {
+  render: 'button',
+  px: '4',
+  py: '2',
+  bg: 'color-3',
+  rounded: '4',
+  cursor: 'pointer',
+} as const
 export function PopoverHoverableDelayCase() {
   return (
-    <YStack padding="10" alignItems="center" gap="4">
-      <SizableText size="3" color="color-9">
-        Hover delay: open should delay 400ms, close should delay 400ms
-      </SizableText>
-      <Popover placement="bottom" hoverable={{ delay: 400 }} offset={8}>
-        <Popover.Trigger asChild>
-          <XStack
-            id="delay-trigger"
-            px="4"
-            py="2"
-            bg="color-3"
-            rounded="4"
-            cursor="pointer"
-          >
-            <SizableText>Hover me (delay: 400ms)</SizableText>
+    <YStack p="10" items="center" gap="4">
+      <SizableText>Pointer entry delay</SizableText>
+      <PointerPopup
+        id="delay"
+        hover={{ delay: 400 }}
+        trigger={
+          <XStack {...anchor} id="delay-trigger">
+            <SizableText>Open after delay</SizableText>
           </XStack>
-        </Popover.Trigger>
-        <Popover.Content
-          id="delay-content"
-          disableFocusScope
-          transition={{ duration: '200ms', properties: 'opacity, transform' }}
-          opacity="enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText>Popover content (delay test)</SizableText>
-        </Popover.Content>
-      </Popover>
+        }
+      >
+        <SizableText>Timed entry</SizableText>
+      </PointerPopup>
     </YStack>
   )
 }
-
 export function PopoverHoverableRestMsCase() {
   return (
-    <YStack padding="10" alignItems="center" gap="4">
-      <SizableText size="3" color="color-9">
-        restMs: opens after 400ms rest, exit should NOT have extra delay
-      </SizableText>
-      <Popover placement="bottom" hoverable={{ restMs: 400 }} offset={8}>
-        <Popover.Trigger asChild>
-          <XStack
-            id="restms-trigger"
-            px="4"
-            py="2"
-            bg="color-3"
-            rounded="4"
-            cursor="pointer"
-          >
-            <SizableText>Hover me (restMs: 400ms)</SizableText>
+    <YStack p="10" items="center" gap="4">
+      <SizableText>Motionless pointer</SizableText>
+      <PointerPopup
+        id="restms"
+        hover={{ restMs: 400 }}
+        trigger={
+          <XStack {...anchor} id="restms-trigger">
+            <SizableText>Rest to open</SizableText>
           </XStack>
-        </Popover.Trigger>
-        <Popover.Content
-          id="restms-content"
-          disableFocusScope
-          transition={{ duration: '200ms', properties: 'opacity, transform' }}
-          opacity="enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText>Popover content (restMs test)</SizableText>
-        </Popover.Content>
-      </Popover>
+        }
+      >
+        <SizableText>Timed rest</SizableText>
+      </PointerPopup>
     </YStack>
   )
 }
-
-// tests restMs re-hover and safePolygon (hovering content via the gap)
 export function PopoverHoverableSafePolygonCase() {
   return (
-    <YStack padding="10" alignItems="center" gap="4">
-      <SizableText size="3" color="color-9">
-        restMs: 60, offset: 20 - should be able to hover content through gap
-      </SizableText>
-      <Popover placement="bottom" hoverable={{ restMs: 260, delay: 0 }} offset={80}>
-        <Popover.Trigger asChild>
-          <XStack
-            id="safepoly-trigger"
-            px="4"
-            py="2"
-            bg="color-3"
-            rounded="4"
-            cursor="pointer"
-          >
-            <SizableText>Hover me (safePolygon test)</SizableText>
+    <YStack p="10" items="center" gap="4">
+      <SizableText>Cross the pointer corridor</SizableText>
+      <PointerPopup
+        id="safepoly"
+        offset={80}
+        hover={{ restMs: 260, delay: 0 }}
+        trigger={
+          <XStack {...anchor} id="safepoly-trigger">
+            <SizableText>Open across gap</SizableText>
           </XStack>
-        </Popover.Trigger>
-        <Popover.Content
-          id="safepoly-content"
-          disableFocusScope
-          transition={{ duration: '200ms', properties: 'opacity, transform' }}
-          opacity="enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText id="safepoly-text">Popover content (safePolygon)</SizableText>
-        </Popover.Content>
-      </Popover>
+        }
+      >
+        <SizableText id="safepoly-text">Pointer destination</SizableText>
+      </PointerPopup>
     </YStack>
   )
 }
-
 export function PopoverHoverableExitAnimCase() {
   return (
-    <YStack padding="10" alignItems="center" gap="4">
-      <SizableText size="3" color="color-9">
-        Exit animation: should animate out (not instant disappear)
-      </SizableText>
-
-      {/* target to move mouse to - far from popover */}
+    <YStack p="10" items="center" gap="4">
+      <SizableText>Pointer exit duration</SizableText>
       <XStack id="away-target" position="absolute" bottom="4" left="4" opacity={0.01}>
-        <SizableText>away</SizableText>
+        <SizableText>Outside target</SizableText>
       </XStack>
-
-      <Popover placement="bottom" hoverable offset={8}>
-        <Popover.Trigger asChild>
-          <XStack
-            id="exitanim-trigger"
-            px="4"
-            py="2"
-            bg="color-3"
-            rounded="4"
-            cursor="pointer"
-          >
-            <SizableText>Hover me (exit animation)</SizableText>
+      <PointerPopup
+        id="exitanim"
+        exit
+        hover={true}
+        trigger={
+          <XStack {...anchor} id="exitanim-trigger">
+            <SizableText>Inspect exit</SizableText>
           </XStack>
-        </Popover.Trigger>
-        <Popover.Content
-          id="exitanim-content"
-          disableFocusScope
-          transition={{ duration: '500ms', properties: 'opacity, transform' }}
-          opacity="1 enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText>Popover content (exit anim test)</SizableText>
-        </Popover.Content>
-      </Popover>
+        }
+      >
+        <SizableText>Fading layer</SizableText>
+      </PointerPopup>
     </YStack>
   )
 }

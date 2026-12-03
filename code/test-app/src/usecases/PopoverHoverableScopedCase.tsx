@@ -1,124 +1,97 @@
-import { useState, useCallback, useRef } from 'react'
-import { AnimatePresence, Popover, YStack, SizableText, XStack, styled } from 'thestralui'
+import { useState } from 'react'
+import { AnimatePresence, Popover, SizableText, XStack, YStack, styled } from 'thestralui'
 
-// mirrors the WebsiteHeader pattern:
-// - controlled open state
-// - scope + multiple triggers
-// - hoverable with delay/restMs
-// - animated content panels with AnimatePresence inside
-
-type NavId = 'about' | 'blog' | 'contact'
-const NAV_IDS: NavId[] = ['about', 'blog', 'contact']
-
-const PanelFrame = styled(YStack, {
+const targets = ['about', 'blog', 'contact']
+const caption = (id: string) => id.charAt(0).toUpperCase() + id.slice(1)
+const Panel = styled(YStack, {
   position: 'absolute',
   inset: 0,
-  padding: '4',
-  opacity: 1,
+  p: '4',
   x: 0,
+  opacity: 1,
   variants: {
-    going: styled.dynamic<number>((going) => ({
-      x: `enter:${going > 0 ? 80 : -80}px exit:${going < 0 ? 80 : -80}px`,
+    going: styled.dynamic<number>((direction) => ({
+      x: `enter:${direction > 0 ? 80 : -80}px exit:${direction < 0 ? 80 : -80}px`,
       opacity: 'enter:0 exit:0',
     })),
   } as const,
 })
-
 export function PopoverHoverableScopedCase() {
   const [open, setOpen] = useState(false)
-  const [activeId, setActiveId] = useState<NavId | null>(null)
-  const [going, setGoing] = useState(0)
-  const prevIdRef = useRef<NavId | null>(null)
-  const displayId = activeId || prevIdRef.current
-
-  const handleEnter = useCallback(
-    (id: NavId) => {
-      if (id !== activeId) {
-        if (activeId) {
-          const pi = NAV_IDS.indexOf(activeId)
-          const ni = NAV_IDS.indexOf(id)
-          setGoing(ni > pi ? 1 : -1)
-        }
-        prevIdRef.current = activeId
-        setActiveId(id)
-      }
-    },
-    [activeId]
-  )
-
+  const [panel, setPanel] = useState({ index: -1, going: 0 })
+  const active = targets[panel.index]
+  function hover(index: number) {
+    setPanel((previous) =>
+      previous.index === index
+        ? previous
+        : { index, going: previous.index === -1 ? 0 : index > previous.index ? 1 : -1 }
+    )
+  }
   return (
-    <YStack padding="4" gap="4">
-      <SizableText size="3" color="color-9">
-        Scoped hoverable popover - mirrors WebsiteHeader pattern
-      </SizableText>
-
-      {/* large spacer so popover content opens in a clear area below triggers */}
+    <YStack p="4" gap="4">
+      <SizableText>Scoped pointer targets</SizableText>
       <YStack height={60} />
-
       <Popover
         scope="nav"
+        placement="bottom"
+        offset={8}
         open={open}
         onOpenChange={setOpen}
         hoverable={{ delay: 300, restMs: 300 }}
-        offset={8}
-        placement="bottom"
       >
         <XStack gap="2" id="nav-triggers">
-          {NAV_IDS.map((id) => (
+          {targets.map((id, index) => (
             <Popover.Trigger
               key={id}
               scope="nav"
               display="contents"
               asChild="except-style"
-              onMouseEnter={() => handleEnter(id)}
+              onMouseEnter={() => hover(index)}
             >
               <XStack
-                id={`nav-trigger-${id}`}
+                id={'nav-trigger-' + id}
+                render="button"
                 px="4"
                 py="2"
-                bg={`${open && displayId === id ? 'color-4' : 'color-3'} hover:color-4`}
+                bg={`${open && active === id ? 'color-4' : 'color-3'} hover:color-4`}
                 rounded="4"
                 cursor="pointer"
               >
-                <SizableText>{id.charAt(0).toUpperCase() + id.slice(1)}</SizableText>
+                <SizableText>{caption(id)}</SizableText>
               </XStack>
             </Popover.Trigger>
           ))}
         </XStack>
-
         <Popover.Content
           id="nav-content"
           scope="nav"
-          disableFocusScope
           animatePosition
+          disableFocusScope
           transition={{ duration: '500ms', properties: 'transform, opacity' }}
           opacity="1 enter:0 exit:0"
           y="enter:-6px exit:4px"
           width={300}
           height={200}
         >
-          {/* bounding wrapper so position:absolute panels don't escape to the portal root */}
           <YStack
-            bg="color-2"
-            rounded="5"
-            outlineColor="color-4"
-            outlineWidth={1}
-            outlineStyle="solid"
             width={300}
             height={200}
-            overflow="hidden"
+            bg="color-2"
+            rounded="5"
             position="relative"
+            overflow="hidden"
+            outlineColor="color-4"
+            outlineStyle="solid"
+            outlineWidth={1}
           >
-            <AnimatePresence initial={false} custom={{ going }}>
-              {displayId && (
-                <PanelFrame key={displayId} going={going}>
-                  <SizableText id={`nav-panel-${displayId}`} size="5" fontWeight="600">
-                    {displayId.charAt(0).toUpperCase() + displayId.slice(1)} Panel
+            <AnimatePresence initial={false} custom={{ going: panel.going }}>
+              {active && (
+                <Panel key={active} going={panel.going}>
+                  <SizableText id={'nav-panel-' + active} size="5">
+                    {caption(active)} Panel
                   </SizableText>
-                  <SizableText size="3" color="color-9">
-                    Content for {displayId}
-                  </SizableText>
-                </PanelFrame>
+                  <SizableText size="3">Selected target {active}</SizableText>
+                </Panel>
               )}
             </AnimatePresence>
           </YStack>

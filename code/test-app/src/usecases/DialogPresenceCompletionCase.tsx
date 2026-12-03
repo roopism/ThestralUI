@@ -1,202 +1,153 @@
-import { useCallback, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { Button, Dialog, Paragraph, XStack, YStack } from 'thestralui'
 
-type DialogPresenceEvent = {
-  open: boolean
-  elapsed: number
-  /**
-   * frames between the open change and the completion callback. a driver that
-   * drops the authored animation completes within a frame or two of the state change
-   * no matter how loaded the machine is, while a driver waiting out a 1000ms
-   * transition takes tens of frames. milliseconds cannot tell those apart on a
-   * busy machine, and `elapsed` is only a reliable LOWER bound.
-   */
-  frames: number
-}
-
+type PresenceSample = { open: boolean; elapsed: number; frames: number }
 declare global {
   interface Window {
-    __dialogPresenceEvents: Record<string, DialogPresenceEvent[]>
+    __dialogPresenceEvents: Record<string, PresenceSample[]>
     __dialogPresenceUserEvents: Record<string, number>
   }
 }
 
-if (typeof window !== 'undefined') {
-  window.__dialogPresenceEvents ||= {}
-  window.__dialogPresenceUserEvents ||= {}
+const axes: Record<string, [string, string]> = {
+  perspective: ['600px', '400px'],
+  rotateX: ['0deg', '20deg'],
+  rotateY: ['0deg', '30deg'],
+  rotateZ: ['0deg', '15deg'],
+  skewX: ['0deg', '10deg'],
+  skewY: ['0deg', '5deg'],
+  translateZ: ['0px', '40px'],
 }
 
-export function DialogPresenceCompletionCase() {
-  return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold" fontSize="5">
-        Dialog presence completion
-      </Paragraph>
-
-      <XStack gap="6" items="flex-start">
-        <PresenceScenario id="portal" label="Portal" portal />
-        <PresenceScenario id="inline" label="Inline" />
-        <PresenceScenario id="nonmodal" label="Non-modal" modal={false} />
-      </XStack>
-    </YStack>
-  )
-}
-
-function PresenceScenario({
-  id,
-  label,
-  modal = true,
-  portal = false,
-}: {
-  id: string
-  label: string
-  modal?: boolean
-  portal?: boolean
-}) {
-  const searchParams =
-    typeof window === 'undefined' ? null : new URLSearchParams(window.location.search)
-  const transformCase = searchParams?.get('transformCase')
-  const explicitMounted = !!transformCase || searchParams?.has('explicitEnter')
-  const axisOptions: Record<string, string[]> = {
-    translateZ: ['0px', '40px'],
-    rotateX: ['0deg', '20deg'],
-    rotateY: ['0deg', '30deg'],
-    rotateZ: ['0deg', '15deg'],
-    skewX: ['0deg', '10deg'],
-    skewY: ['0deg', '5deg'],
-    perspective: ['600px', '400px'],
-  }
-  const axisValues = axisOptions[transformCase || '']
-  const transformProps =
-    transformCase === 'family'
-      ? {
-          x: '0px exit:40px' as const,
-          y: '0px exit:20px' as const,
-          scale: '1 exit:0.8' as const,
-          rotate: '0deg exit:45deg' as const,
-        }
-      : axisValues
-        ? {
-            y: undefined,
-            scale: undefined,
-            transform: {
-              default: `${transformCase}(${axisValues[0]})`,
-              exit: `${transformCase}(${axisValues[1]})`,
-            },
-          }
-        : transformCase === 'composition'
-          ? {
-              y: undefined,
-              scale: undefined,
-              transition: 'none exit:1000ms',
-              transform: { default: 'rotate(30deg) scale(1)', exit: 'scale(0.7)' },
-            }
-          : {}
-  const [open, setOpen] = useState(false)
-  const [eventCount, setEventCount] = useState(0)
-  const transitionStartedAt = useRef(0)
-  const framesSinceStart = useRef(0)
-  const frameHandle = useRef(0)
-
-  const handleOpenChange = useCallback((nextOpen: boolean) => {
-    transitionStartedAt.current = Date.now()
-    framesSinceStart.current = 0
-    cancelAnimationFrame(frameHandle.current)
-    const tick = () => {
-      framesSinceStart.current++
-      frameHandle.current = requestAnimationFrame(tick)
+function motion(query: URLSearchParams): ComponentProps<typeof Dialog.Content> {
+  const name = query.get('transformCase') ?? ''
+  const explicit = Boolean(name) || query.has('explicitEnter')
+  const fade = explicit ? '1 enter:0 exit:0' : 'enter:0 exit:0'
+  if (name === 'family')
+    return {
+      opacity: fade,
+      x: '0px exit:40px',
+      y: '0px exit:20px',
+      scale: '1 exit:0.8',
+      rotate: '0deg exit:45deg',
     }
-    frameHandle.current = requestAnimationFrame(tick)
-    setOpen(nextOpen)
-  }, [])
+  if (name === 'composition')
+    return {
+      opacity: fade,
+      transition: 'none exit:1000ms',
+      transform: { default: 'rotate(30deg) scale(1)', exit: 'scale(0.7)' },
+    }
+  const range = axes[name]
+  if (range)
+    return {
+      opacity: fade,
+      transform: { default: `${name}(${range[0]})`, exit: `${name}(${range[1]})` },
+    }
+  return {
+    opacity: fade,
+    y: explicit ? '0px enter:-20px exit:20px' : 'enter:-20px exit:20px',
+    scale: explicit ? '1 enter:0.96 exit:0.96' : 'enter:0.96 exit:0.96',
+  }
+}
 
-  const handleAnimationComplete = useCallback(
-    (info: { open: boolean }) => {
-      cancelAnimationFrame(frameHandle.current)
-      const event = {
-        open: info.open,
-        elapsed: Date.now() - transitionStartedAt.current,
-        frames: framesSinceStart.current,
-      }
-      if (typeof window !== 'undefined') {
-        window.__dialogPresenceEvents[id] ||= []
-        window.__dialogPresenceEvents[id].push(event)
-      }
-      setEventCount((count) => count + 1)
-    },
-    [id]
+function PresenceTrial({ mode }: { mode: 'portal' | 'inline' | 'nonmodal' }) {
+  const [open, setOpen] = useState(false)
+  const [completions, setCompletions] = useState(0)
+  const clock = useRef({ started: 0, frames: 0, request: 0 })
+  useEffect(() => () => cancelAnimationFrame(clock.current.request), [])
+
+  function change(next: boolean) {
+    const timer = clock.current
+    cancelAnimationFrame(timer.request)
+    timer.started = performance.now()
+    timer.frames = 0
+    function frame() {
+      timer.frames += 1
+      timer.request = requestAnimationFrame(frame)
+    }
+    timer.request = requestAnimationFrame(frame)
+    setOpen(next)
+  }
+
+  function record({ open: completed }: { open: boolean }) {
+    const timer = clock.current
+    cancelAnimationFrame(timer.request)
+    const history = (window.__dialogPresenceEvents[mode] ??= [])
+    history.push({
+      open: completed,
+      elapsed: performance.now() - timer.started,
+      frames: timer.frames,
+    })
+    setCompletions(history.length)
+  }
+
+  const search = new URLSearchParams(
+    typeof location === 'undefined' ? '' : location.search
   )
-
-  const handleTransition = useCallback(
-    (event: { phase: 'start' | 'end'; cause: 'enter' | 'exit' | 'update' }) => {
-      // count enter completions only, matching the prior enter-completion semantics
-      if (event.phase === 'end' && event.cause === 'enter') {
-        if (typeof window !== 'undefined') {
-          window.__dialogPresenceUserEvents[id] =
-            (window.__dialogPresenceUserEvents[id] || 0) + 1
-        }
-      }
-    },
-    [id]
-  )
-
-  const dialogParts = (
+  const surface = (
     <>
-      {/* testID + data-testid: the native driver renders rn-web animated views
-          which strip arbitrary data-* props, but map testID to data-testid */}
       <Dialog.Overlay
-        key={`${id}-overlay`}
-        testID={`${id}-overlay`}
-        data-testid={`${id}-overlay`}
+        key="scrim"
+        testID={`${mode}-overlay`}
+        data-testid={`${mode}-overlay`}
         opacity="0.4 enter:0 exit:0"
         transition="1000ms"
       />
       <Dialog.Content
-        key={`${id}-content`}
-        testID={`${id}-content`}
-        data-testid={`${id}-content`}
+        key="surface"
         width={320}
-        gap="3"
         padding="4"
+        gap="3"
+        testID={`${mode}-content`}
+        data-testid={`${mode}-content`}
         transition="1000ms"
-        opacity={explicitMounted ? '1 enter:0 exit:0' : 'enter:0 exit:0'}
-        y={
-          explicitMounted
-            ? ('0px enter:-20px exit:20px' as const)
-            : ('enter:-20px exit:20px' as const)
-        }
-        scale={
-          explicitMounted
-            ? ('1 enter:0.96 exit:0.96' as const)
-            : ('enter:0.96 exit:0.96' as const)
-        }
-        {...transformProps}
-        onTransition={handleTransition}
+        {...motion(search)}
+        onTransition={(event) => {
+          if (event.phase === 'end' && event.cause === 'enter') {
+            window.__dialogPresenceUserEvents[mode] =
+              (window.__dialogPresenceUserEvents[mode] ?? 0) + 1
+          }
+        }}
       >
-        <Dialog.Title>{label} dialog</Dialog.Title>
-        <Dialog.Description>Tracks Dialog onAnimationComplete timing.</Dialog.Description>
-        <Paragraph data-testid={`${id}-event-count`}>{eventCount}</Paragraph>
-        <Button data-testid={`${id}-close`} onPress={() => handleOpenChange(false)}>
-          Close
+        <Dialog.Title>{mode} presence</Dialog.Title>
+        <Dialog.Description>
+          Time and frames are measured at the driver callback.
+        </Dialog.Description>
+        <Paragraph testID={`${mode}-event-count`}>{completions}</Paragraph>
+        <Button testID={`${mode}-close`} onPress={() => change(false)}>
+          Finish trial
         </Button>
       </Dialog.Content>
     </>
   )
-
   return (
     <YStack gap="2">
       <Dialog
+        modal={mode !== 'nonmodal'}
         open={open}
-        onOpenChange={handleOpenChange}
-        onAnimationComplete={handleAnimationComplete}
-        modal={modal}
+        onOpenChange={change}
+        onAnimationComplete={record}
       >
         <Dialog.Trigger asChild>
-          <Button data-testid={`${id}-open`}>Open {label}</Button>
+          <Button testID={`${mode}-open`}>Start {mode}</Button>
         </Dialog.Trigger>
-        {portal ? <Dialog.Portal>{dialogParts}</Dialog.Portal> : dialogParts}
+        {mode === 'portal' ? <Dialog.Portal>{surface}</Dialog.Portal> : surface}
       </Dialog>
-      <Paragraph data-testid={`${id}-state`}>{open ? 'open' : 'closed'}</Paragraph>
+      <Paragraph testID={`${mode}-state`}>{open ? 'open' : 'closed'}</Paragraph>
     </YStack>
+  )
+}
+
+export function DialogPresenceCompletionCase() {
+  if (typeof window !== 'undefined') {
+    window.__dialogPresenceEvents ??= {}
+    window.__dialogPresenceUserEvents ??= {}
+  }
+  return (
+    <XStack flexWrap="wrap" gap="4" padding="4">
+      {(['portal', 'inline', 'nonmodal'] as const).map((mode) => (
+        <PresenceTrial key={mode} mode={mode} />
+      ))}
+    </XStack>
   )
 }

@@ -7185,22 +7185,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6d2c2c5bc19cafe02c270d3cec1c28e37d693c5238951b21cfa2195d65867dc2",
-      "path": "code/test-app/src/usecases/ButtonCustom.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "type ButtonProps = GetProps<typeof Button> — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0b72846e8666e1e323a5261a77eb306009d3dd0f69aca8b812b2d2d2e084c9ab",
-      "path": "code/test-app/src/usecases/ButtonCustom.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const Text = styled(Button.Text, { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "9c1945d98e13e380c811e4b9295bd2e26c2e624e3428df0184d85b17086991ee",
       "path": "code/test-app/src/usecases/CompilerExtraction.tsx",
       "rule": "react(purity)",
@@ -7305,14 +7289,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b3b953ec0678605956c8522df9b8ae76ac7957c50618bd9ed86bd66057a33eb1",
-      "path": "code/test-app/src/usecases/DialogSheetAdaptHandoffCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "const instance = useRef(++contentInstanceId).current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "0d1f0e1bcc6a20c5dab08194675753896f9745adb696573a8b7d5095414c44f3",
       "path": "code/test-app/src/usecases/ExitCompletionCase.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -7406,54 +7382,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "renders: {renderCountRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3c79923cdae0d0b6b8a84e092db6198711225fe7a93f89c9c7a5f951c201439f",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const { height, progress } = useReanimatedKeyboardAnimation() — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0e28346f9727d611327f1d82773f756170f1ff334c51f7a80a43274fbe37158e",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const { height, progress } = useReanimatedKeyboardAnimation() — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "01ef379be8673842a9be40672ef2b582ede1eb40fa61a9fabad9ab6edbca6e67",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "const { height, progress } = useReanimatedKeyboardAnimation() — This existing component or fixture needs a mode-transition test before moving the reported hook.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5a3668949c425c282f1a1cd25043ef2f32378e83c3bef56b75a66ea265adf6dc",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "react(error-boundaries)",
-      "owner": "thestral-ui",
-      "reason": "<Text style={styles.small}>(height/progress are Reanimated shared values)</Text> — This render constructs JSX inside a protected path. Cover rendering errors before changing its recovery behavior.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "610547f8a6f7b53605cc79044b7d750a237beac47b5ed8d133ba8f3f290f1e71",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "react(error-boundaries)",
-      "owner": "thestral-ui",
-      "reason": "<Text style={styles.status}>Reanimated hook available ✓</Text> — This render constructs JSX inside a protected path. Cover rendering errors before changing its recovery behavior.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6792eed95b1107764713b3dcc5d9a44d6625e7f62248a27ecff8f9a818372afe",
-      "path": "code/test-app/src/usecases/KeyboardControllerTest.tsx",
-      "rule": "react(error-boundaries)",
-      "owner": "thestral-ui",
-      "reason": "<View style={styles.statusBox}> — This render constructs JSX inside a protected path. Cover rendering errors before changing its recovery behavior.",
       "expires": "2027-03-01"
     },
     {
@@ -7721,46 +7649,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9c4b7aafe434e284408d52669fee8377f72bd8ce6e44f2bf2481f24ab12bf152",
-      "path": "code/test-app/src/usecases/PopoverHoverableRapidCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "{NAV_IDS.map((id) => ( — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a24567924580959d1a250e88dcb1a782585d7e9def4a20abaa0dea37d0d59d9c",
-      "path": "code/test-app/src/usecases/PopoverHoverableRapidCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "17351aebe18dd42aa5b3ab88cf5c04754bd55c3523001b1a2f29c694ba0696a4",
-      "path": "code/test-app/src/usecases/PopoverHoverableRapidCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b8725084521d1b86346d2c9e93346fd996018c0a0b07519254e8ac94030ffa31",
-      "path": "code/test-app/src/usecases/PopoverHoverableRapidCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dde27d1cde0b27fe030a611eabfaaf4f8ce474549712997e49b7911798416deb",
-      "path": "code/test-app/src/usecases/PopoverHoverableRapidCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "df66b0f4df7937a65e92ee1c2f0fed7ac561327356b163155a6100e276039414",
       "path": "code/test-app/src/usecases/PopoverHoverableScopedCase.tsx",
       "rule": "react(refs)",
@@ -7838,30 +7726,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e8e60bbadaffd0a410b5a332d4a81cdb25f9297716d79630f93ff8465c037edc",
-      "path": "code/test-app/src/usecases/PopoverTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "82310b2fe693021b73b70795f287177ee8667f4734627bed6ddf87deddce7b98",
-      "path": "code/test-app/src/usecases/PopoverTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b3980f7b1158dd3d8c3df74941191ae7de8d569804319f666f34fc10a0560d12",
-      "path": "code/test-app/src/usecases/PopoverTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renders: {renderCountRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
       "expires": "2027-03-01"
     },
     {

@@ -1,36 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
-import { Adapt, Button, Dialog, Paragraph, Sheet, XStack, YStack } from 'thestralui'
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { Button, Dialog, Paragraph, Sheet, XStack, YStack } from 'thestralui'
 
-let contentInstanceId = 0
+type Controls = {
+  setOpen: Dispatch<SetStateAction<boolean>>
+  setAdapted: Dispatch<SetStateAction<boolean>>
+  setRevision: Dispatch<SetStateAction<number>>
+}
 
-function AdaptedDialogContent({
-  revision,
-  setOpen,
-  setAdapted,
-  setRevision,
-}: {
-  revision: number
-  setOpen: (open: boolean) => void
-  setAdapted: (adapted: boolean) => void
-  setRevision: (fn: (value: number) => number) => void
-}) {
-  const instance = useRef(++contentInstanceId).current
+const host = globalThis as typeof globalThis & {
+  __dialogAdaptHandoff?: Controls
+  __dialogAdaptSheetAnim?: { open: boolean; t: number }[]
+}
+let nextInstance = 0
 
+function Inspection({ revision, controls }: { revision: number; controls: Controls }) {
+  const [instance] = useState(() => ++nextInstance)
+  const { setOpen, setAdapted, setRevision } = controls
   return (
     <YStack testID="dialog-adapt-content" gap="3">
-      <Dialog.Title testID="dialog-adapt-title">Adapt handoff dialog</Dialog.Title>
+      <Dialog.Title testID="dialog-adapt-title">Adapted record</Dialog.Title>
       <Dialog.Description testID="dialog-adapt-description">
-        Dialog content rendered through Adapt.Contents.
+        The record tracks its mount and updates across surfaces.
       </Dialog.Description>
-      <Paragraph testID="dialog-adapt-revision">revision: {revision}</Paragraph>
       <Paragraph testID="dialog-adapt-instance">instance: {instance}</Paragraph>
-
-      <XStack gap="2" flexWrap="wrap">
-        <Button testID="dialog-adapt-update" onPress={() => setRevision((x) => x + 1)}>
-          Update
+      <Paragraph testID="dialog-adapt-revision">revision: {revision}</Paragraph>
+      <XStack flexWrap="wrap" gap="2">
+        <Button
+          testID="dialog-adapt-update"
+          onPress={() => setRevision((previous) => previous + 1)}
+        >
+          Revise
         </Button>
         <Button testID="dialog-adapt-close" onPress={() => setOpen(false)}>
-          Close
+          Close record
         </Button>
         <Button
           testID="dialog-adapt-close-during-flip"
@@ -39,7 +41,7 @@ function AdaptedDialogContent({
             setTimeout(() => setOpen(false), 80)
           }}
         >
-          Close during flip
+          Close during transfer
         </Button>
         <Button
           testID="dialog-adapt-reopen-during-exit"
@@ -48,7 +50,7 @@ function AdaptedDialogContent({
             setTimeout(() => setOpen(true), 80)
           }}
         >
-          Reopen during exit
+          Interrupt close
         </Button>
       </XStack>
     </YStack>
@@ -59,108 +61,74 @@ export function DialogSheetAdaptHandoffCase() {
   const [open, setOpen] = useState(false)
   const [adapted, setAdapted] = useState(true)
   const [revision, setRevision] = useState(0)
-
   useEffect(() => {
-    ;(globalThis as any).__dialogAdaptHandoff = {
-      setOpen,
-      setAdapted,
-      setRevision,
-    }
-
+    host.__dialogAdaptHandoff = { setOpen, setAdapted, setRevision }
     return () => {
-      delete (globalThis as any).__dialogAdaptHandoff
+      delete host.__dialogAdaptHandoff
     }
   }, [])
-
   return (
-    <YStack p="4" gap="4" items="center">
-      <XStack gap="2" flexWrap="wrap" justify="center">
+    <YStack padding="4" gap="4">
+      <XStack flexWrap="wrap" gap="2">
         <Button testID="dialog-adapt-open" onPress={() => setOpen(true)}>
-          Open
+          Inspect
         </Button>
-        <Button testID="dialog-adapt-toggle" onPress={() => setAdapted((x) => !x)}>
-          Toggle adapt
+        <Button
+          testID="dialog-adapt-toggle"
+          onPress={() => setAdapted((previous) => !previous)}
+        >
+          Change surface
         </Button>
         <Button
           testID="dialog-adapt-update-external"
-          onPress={() => setRevision((x) => x + 1)}
+          onPress={() => setRevision((previous) => previous + 1)}
         >
-          Update
+          Revise from outside
         </Button>
       </XStack>
-
-      <Paragraph testID="dialog-adapt-state">
-        open: {String(open)}; adapted: {String(adapted)}; revision: {revision}
-      </Paragraph>
-
+      <Paragraph testID="dialog-adapt-state">{`open: ${open}; adapted: ${adapted}; revision: ${revision}`}</Paragraph>
       <Dialog modal open={open} onOpenChange={setOpen}>
-        <Adapt when={adapted}>
+        <Dialog.Adapt when={adapted}>
           <Sheet
-            transition="medium"
-            zIndex={250_000}
             modal
             snapPointsMode="fit"
-            dismissOnSnapToBottom
             unmountChildrenWhenHidden
-            onTransition={(e) => {
-              // expose sheet animation completion so tests can wait for the
-              // enter spring to settle before interrupting it (deterministic
-              // signal instead of timing assumptions)
-              if (e.phase !== 'end' || e.finished === false) return
-              const events = ((globalThis as any).__dialogAdaptSheetAnim ||= [])
-              events.push({ open: e.cause !== 'close', t: performance.now() })
+            dismissOnSnapToBottom
+            transition="medium"
+            onTransition={({ phase, cause, finished }) => {
+              if (phase === 'end' && finished !== false) {
+                const observations = (host.__dialogAdaptSheetAnim ??= [])
+                observations.push({ open: cause !== 'close', t: performance.now() })
+              }
             }}
           >
-            <Sheet.Overlay
-              testID="dialog-adapt-sheet-overlay"
-              bg="shadow-6"
-              opacity="enter:0 exit:0"
-            />
+            <Sheet.Overlay testID="dialog-adapt-sheet-overlay" opacity="enter:0 exit:0" />
             <Sheet.Container
               testID="dialog-adapt-sheet-frame"
-              paddingTop="4"
-              paddingRight="4"
-              paddingLeft="4"
+              padding="4"
               paddingBottom="8"
-              gap="4"
             >
-              <Sheet.Background
-                borderTopLeftRadius="6"
-                borderTopRightRadius="6"
-                bg="background"
-              />
+              <Sheet.Background />
               <YStack testID="dialog-adapt-target">
-                <Adapt.Contents />
+                <Dialog.Adapt.Contents />
               </YStack>
             </Sheet.Container>
           </Sheet>
-        </Adapt>
-
+        </Dialog.Adapt>
         <Dialog.Portal>
-          <Dialog.Overlay
-            key="overlay"
-            testID="dialog-adapt-dialog-overlay"
-            bg="shadow-6"
-            opacity="enter:0 exit:0"
-          />
+          <Dialog.Overlay testID="dialog-adapt-dialog-overlay" opacity="enter:0 exit:0" />
           <Dialog.Content
-            key="content"
             testID="dialog-adapt-dialog-content"
             width="90%"
             maxWidth={520}
-            p="4"
-            gap="3"
-            y="enter:-8px exit:8px"
+            padding="4"
             opacity="enter:0 exit:0"
+            y="enter:-8px exit:8px"
             scale="enter:0.98 exit:0.98"
-            bordered
-            elevate
           >
-            <AdaptedDialogContent
+            <Inspection
               revision={revision}
-              setOpen={setOpen}
-              setAdapted={setAdapted}
-              setRevision={setRevision}
+              controls={{ setOpen, setAdapted, setRevision }}
             />
           </Dialog.Content>
         </Dialog.Portal>

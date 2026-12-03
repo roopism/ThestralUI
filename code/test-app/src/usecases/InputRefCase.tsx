@@ -1,148 +1,117 @@
-import { Input, TextArea } from '@thestralui/input'
-import React from 'react'
+import {
+  useCallback,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ComponentRef,
+  type ElementType,
+} from 'react'
 import { Button, Dialog, Paragraph, Popover, YStack, styled } from 'thestralui'
+import { Input, TextArea } from 'thestralui/unstyled'
 
-const StyledInput = styled(Input, {
-  displayName: 'InputRefCaseStyledInput',
-})
+const StyledInput = styled(Input, { displayName: 'ReferenceField' })
+const StyledArea = styled(TextArea, { displayName: 'ReferenceNotes' })
+const NestedInput = styled(StyledInput, { displayName: 'NestedReferenceField' })
+const NestedArea = styled(StyledArea, { displayName: 'NestedReferenceNotes' })
 
-const StyledTextArea = styled(TextArea, {
-  displayName: 'InputRefCaseStyledTextArea',
-})
-
-const DoubleStyledInput = styled(
-  styled(Input, {
-    displayName: 'InputRefCaseDoubleStyledInputBase',
-  }),
-  {
-    displayName: 'InputRefCaseDoubleStyledInput',
-  }
-)
-
-const DoubleStyledTextArea = styled(
-  styled(TextArea, {
-    displayName: 'InputRefCaseDoubleStyledTextAreaBase',
-  }),
-  {
-    displayName: 'InputRefCaseDoubleStyledTextArea',
-  }
-)
-
-function ImperativeStyledInput(props: React.ComponentProps<typeof StyledInput>) {
-  const { ref, ...rest } = props
-  const innerRef = React.useRef<any>(null)
-
-  React.useImperativeHandle(ref, () => innerRef.current, [])
-
-  return <StyledInput {...rest} ref={innerRef} />
+function InputHandle({ ref, ...props }: ComponentProps<typeof StyledInput>) {
+  const field = useRef<ComponentRef<typeof StyledInput>>(null)
+  useImperativeHandle(ref, () => field.current!)
+  return <StyledInput ref={field} {...props} />
 }
 
-type RefProbeProps = {
-  Component: React.ElementType
+const inputs = [
+  { name: 'input-ref-plain', field: Input },
+  { name: 'textarea-ref-plain', field: TextArea, rows: 5 },
+  { name: 'input-ref-styled', field: StyledInput },
+  { name: 'textarea-ref-styled', field: StyledArea, rows: 5 },
+  { name: 'input-ref-callback', field: StyledInput, callback: true },
+  { name: 'textarea-ref-callback', field: StyledArea, callback: true },
+  { name: 'input-ref-double-styled', field: NestedInput },
+  { name: 'textarea-ref-double-styled', field: NestedArea },
+  { name: 'input-ref-imperative', field: InputHandle, autofocus: true },
+  { name: 'input-ref-as-child', field: Input, asChild: true },
+]
+
+type ReferenceFieldProps = {
+  field: ElementType
+  name: string
+  rows?: number
   callback?: boolean
-  children?: React.ReactNode
-  componentProps?: Record<string, unknown>
-  focusOnLayout?: boolean
-  id: string
+  asChild?: boolean
+  autofocus?: boolean
 }
 
-function RefProbe({
-  Component,
+function ReferenceField({
+  field: Field,
+  name,
+  rows,
   callback,
-  children,
-  componentProps,
-  focusOnLayout,
-  id,
-}: RefProbeProps) {
-  const objectRef = React.useRef<any>(null)
-  const [callbackNode, setCallbackNode] = React.useState<any>(null)
-  const callbackRef = React.useCallback((node: any) => setCallbackNode(node), [])
-  const [tagName, setTagName] = React.useState('NULL')
-
-  React.useLayoutEffect(() => {
-    const current = callback ? callbackNode : objectRef.current
-    if (!current) return
-
-    if (focusOnLayout) {
-      current.focus()
-    }
-    setTagName(current.tagName ?? 'NULL')
-  }, [callback, callbackNode, focusOnLayout])
-
+  asChild,
+  autofocus,
+}: ReferenceFieldProps) {
+  const node = useRef<HTMLElement | null>(null)
+  const [tag, setTag] = useState('')
+  const capture = useCallback((element: HTMLElement | null) => {
+    node.current = element
+  }, [])
+  useLayoutEffect(() => {
+    setTag(node.current?.tagName ?? '')
+    if (autofocus) node.current?.focus()
+  }, [autofocus])
+  const label = name.replace(/-/g, ' ')
   return (
-    <YStack gap="2">
-      <Component {...componentProps} id={id} ref={callback ? callbackRef : objectRef}>
-        {children}
-      </Component>
-      <Paragraph testID={`${id}-tag`}>{tagName}</Paragraph>
-      <Button
-        testID={`${id}-focus`}
-        onPress={() => (callback ? callbackNode : objectRef.current)?.focus()}
+    <YStack gap="1">
+      <Field
+        id={name}
+        aria-label={label}
+        rows={rows}
+        ref={callback ? capture : node}
+        asChild={asChild}
       >
-        Focus {id}
+        {asChild && <input aria-label={label} />}
+      </Field>
+      <Button testID={`${name}-focus`} onPress={() => node.current?.focus()}>
+        Focus field
       </Button>
+      <Paragraph testID={`${name}-tag`}>{tag}</Paragraph>
     </YStack>
   )
 }
 
 export function InputRefCase() {
-  const [dialogOpen, setDialogOpen] = React.useState(false)
-  const [popoverOpen, setPopoverOpen] = React.useState(false)
-
+  const [dialog, showDialog] = useState(false)
+  const [popover, showPopover] = useState(false)
   return (
-    <YStack gap="3" padding="4">
-      <RefProbe Component={Input} id="input-ref-plain" />
-      <RefProbe Component={StyledInput} id="input-ref-styled" />
-      <RefProbe
-        Component={TextArea}
-        componentProps={{ multiline: true, rows: 5 }}
-        id="textarea-ref-plain"
-      />
-      <RefProbe
-        Component={StyledTextArea}
-        componentProps={{ multiline: true, rows: 5 }}
-        id="textarea-ref-styled"
-      />
-
-      <RefProbe callback Component={StyledInput} id="input-ref-callback" />
-      <RefProbe callback Component={StyledTextArea} id="textarea-ref-callback" />
-      <RefProbe Component={DoubleStyledInput} id="input-ref-double-styled" />
-      <RefProbe Component={DoubleStyledTextArea} id="textarea-ref-double-styled" />
-      <RefProbe
-        Component={ImperativeStyledInput}
-        focusOnLayout
-        id="input-ref-imperative"
-      />
-      <RefProbe
-        Component={Input}
-        componentProps={{ asChild: true }}
-        id="input-ref-as-child"
-      >
-        <input />
-      </RefProbe>
-
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen} modal={false}>
+    <YStack gap="2" padding="3">
+      {inputs.map((input) => (
+        <ReferenceField key={input.name} {...input} />
+      ))}
+      <Dialog modal={false} open={dialog} onOpenChange={showDialog}>
         <Dialog.Trigger asChild>
-          <Button testID="input-ref-dialog-open">Open ref dialog</Button>
+          <Button testID="input-ref-dialog-open">Inspect dialog field</Button>
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Content>
-            <Dialog.Title>Input ref dialog</Dialog.Title>
-            <Dialog.Description>Portal ref coverage</Dialog.Description>
-            <RefProbe Component={StyledInput} id="input-ref-dialog" />
+            <Dialog.Title>Dialog field</Dialog.Title>
+            <Dialog.Description>
+              Focus the input through its forwarded reference.
+            </Dialog.Description>
+            <ReferenceField field={StyledInput} name="input-ref-dialog" />
             <Dialog.Close asChild>
-              <Button testID="input-ref-dialog-close">Close ref dialog</Button>
+              <Button testID="input-ref-dialog-close">Close dialog</Button>
             </Dialog.Close>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog>
-
-      <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+      <Popover open={popover} onOpenChange={showPopover}>
         <Popover.Trigger asChild>
-          <Button testID="textarea-ref-popover-open">Open ref popover</Button>
+          <Button testID="textarea-ref-popover-open">Inspect popover field</Button>
         </Popover.Trigger>
         <Popover.Content>
-          <RefProbe Component={StyledTextArea} id="textarea-ref-popover" />
+          <ReferenceField field={StyledArea} name="textarea-ref-popover" />
         </Popover.Content>
       </Popover>
     </YStack>

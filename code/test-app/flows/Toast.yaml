@@ -4,6 +4,7 @@ tags:
 ---
 - launchApp:
     arguments:
+      RCT_jsLocation: localhost:9034
       directUseCase: ToastFixture
 - waitForAnimationToEnd
 

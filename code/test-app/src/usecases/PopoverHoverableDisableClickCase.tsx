@@ -1,111 +1,86 @@
-import { useState } from 'react'
-import { Popover, YStack, SizableText, XStack } from 'thestralui'
+import { type ReactNode, useState } from 'react'
+import { Popover, SizableText, XStack, YStack } from 'thestralui'
 
-/**
- * Tests the disablePressTrigger prop on Popover.Trigger.
- *
- * Bug scenario: hoverable popover where user dismisses via onPressIn.
- * Without disablePressTrigger, the built-in onPress handler fires after onPressIn
- * and re-opens the popover (state oscillation: close → open → close).
- *
- * With disablePressTrigger, the trigger's built-in click toggle is suppressed,
- * so the user's onPressIn dismiss works cleanly.
- */
+const motion = { duration: '200ms', properties: 'opacity, transform' } as const
+function HoverPanel({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <Popover.Content
+      id={id}
+      disableFocusScope
+      transition={motion}
+      opacity="enter:0 exit:0"
+      y="enter:-4px exit:-4px"
+      bg="color-4"
+      px="4"
+      py="3"
+    >
+      {children}
+    </Popover.Content>
+  )
+}
 
 export function PopoverHoverableDisableClickCase() {
-  const [open, setOpen] = useState(false)
-  const [log, setLog] = useState<string[]>([])
-
-  const addLog = (msg: string) => {
-    setLog((prev) => [...prev.slice(-9), msg])
+  const [visible, setVisible] = useState(false)
+  const [events, setEvents] = useState<string[]>([])
+  function record(message: string) {
+    setEvents((previous) => [...previous.slice(-9), message])
   }
-
+  function handleChange(next: boolean) {
+    record('onOpenChange: ' + next)
+    setVisible(next)
+  }
+  function dismissOnPress() {
+    if (!visible) return
+    record('onPressIn: dismissing')
+    setVisible(false)
+  }
   return (
-    <YStack padding="10" alignItems="center" gap="4">
-      <SizableText size="3" color="color-9">
-        Hoverable popover with disablePressTrigger - clicking should dismiss via onPressIn
-        only
-      </SizableText>
-
+    <YStack p="10" items="center" gap="4">
+      <SizableText>Compare hover and press handling</SizableText>
       <Popover
-        placement="bottom"
         hoverable={{ delay: 0 }}
+        placement="bottom"
         offset={8}
-        open={open}
-        onOpenChange={(next) => {
-          addLog(`onOpenChange: ${next}`)
-          setOpen(next)
-        }}
+        open={visible}
+        onOpenChange={handleChange}
       >
-        <Popover.Trigger
-          asChild
-          disablePressTrigger
-          onPressIn={() => {
-            if (open) {
-              addLog('onPressIn: dismissing')
-              setOpen(false)
-            }
-          }}
-        >
+        <Popover.Trigger asChild disablePressTrigger onPressIn={dismissOnPress}>
           <XStack
+            render="button"
             id="disableclick-trigger"
             px="4"
             py="2"
             bg="color-3"
-            rounded="4"
             cursor="pointer"
           >
-            <SizableText>Hover me (disablePressTrigger)</SizableText>
+            <SizableText>Press to dismiss</SizableText>
           </XStack>
         </Popover.Trigger>
-        <Popover.Content
-          id="disableclick-content"
-          disableFocusScope
-          transition={{ duration: '200ms', properties: 'opacity, transform' }}
-          opacity="enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText>Popover content (disablePressTrigger test)</SizableText>
-        </Popover.Content>
+        <HoverPanel id="disableclick-content">
+          <SizableText>Controlled hover surface</SizableText>
+        </HoverPanel>
       </Popover>
-
-      {/* without disablePressTrigger for comparison */}
-      <Popover placement="bottom" hoverable={{ delay: 0 }} offset={8}>
+      <Popover hoverable={{ delay: 0 }} placement="bottom" offset={8}>
         <Popover.Trigger asChild>
           <XStack
+            render="button"
             id="withclick-trigger"
             px="4"
             py="2"
             bg="color-3"
-            rounded="4"
             cursor="pointer"
           >
-            <SizableText>Hover me (normal click)</SizableText>
+            <SizableText>Default pointer handling</SizableText>
           </XStack>
         </Popover.Trigger>
-        <Popover.Content
-          id="withclick-content"
-          disableFocusScope
-          transition={{ duration: '200ms', properties: 'opacity, transform' }}
-          opacity="enter:0 exit:0"
-          y="enter:-4px exit:-4px"
-          bg="color-4"
-          rounded="4"
-          px="4"
-          py="3"
-        >
-          <SizableText>Popover content (normal click)</SizableText>
-        </Popover.Content>
+        <HoverPanel id="withclick-content">
+          <SizableText>Default hover surface</SizableText>
+        </HoverPanel>
       </Popover>
-
-      <YStack id="open-state-log" gap="1" mt="4">
-        {log.map((entry, i) => (
-          <SizableText key={i} size="2" color="color-8" fontFamily="monospace">
-            {entry}
+      <YStack id="open-state-log" gap="1">
+        {events.map((event, index) => (
+          <SizableText key={index} size="2">
+            {event}
           </SizableText>
         ))}
       </YStack>

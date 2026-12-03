@@ -1,30 +1,30 @@
 import { Button, Theme, XStack, YStack } from 'thestralui'
 
-export const ButtonInverse = () => (
-  <YStack gap="4">
-    <XStack gap="2">
-      <Button>Normal</Button>
-      <Button theme="inverse" id="inverse">
-        Inverse
-      </Button>
-    </XStack>
-
-    <Theme name="red">
-      <XStack gap="2">
-        <Button>Red Normal</Button>
-        <Button theme="inverse" id="red-inverse">
-          Red Inverse
+export function ButtonInverse() {
+  return (
+    <YStack aria-label="Inverse button comparison" gap="2">
+      <XStack gap="1">
+        <Button>Default workspace</Button>
+        <Button id="inverse" theme="inverse">
+          Default workspace inverse
         </Button>
       </XStack>
-    </Theme>
-
-    <Theme name="blue">
-      <XStack gap="2">
-        <Button>Blue Normal</Button>
-        <Button theme="inverse" id="blue-inverse">
-          Blue Inverse
-        </Button>
+      <XStack gap="1">
+        <Theme name="blue">
+          <Button>Blue workspace</Button>
+          <Button id="blue-inverse" theme="inverse">
+            Blue workspace inverse
+          </Button>
+        </Theme>
       </XStack>
-    </Theme>
-  </YStack>
-)
+      <XStack gap="1">
+        <Theme name="red">
+          <Button>Red workspace</Button>
+          <Button id="red-inverse" theme="inverse">
+            Red workspace inverse
+          </Button>
+        </Theme>
+      </XStack>
+    </YStack>
+  )
+}

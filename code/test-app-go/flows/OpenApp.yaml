@@ -7,7 +7,7 @@ tags:
 
 # Open the project URL directly - this launches Expo Go and connects to Metro
 # disableOnboarding=1 skips the Expo Go developer menu dialog
-- openLink: exp://127.0.0.1:8081?disableOnboarding=1
+- openLink: exp://127.0.0.1:9034?disableOnboarding=1
 
 # Wait for app to load (60s timeout for CI where bundle download can be slow)
 - extendedWaitUntil:

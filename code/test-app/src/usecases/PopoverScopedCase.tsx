@@ -1,76 +1,79 @@
 import { Adapt, Paragraph, Popover, Sheet, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
-export function PopoverScopedCase() {
-  const shouldAdapt = window.location.search.includes('adapt=true')
+type Layer = 'a' | 'b' | 'plain'
+const placement = {
+  allowFlip: true,
+  stayInFrame: true,
+  offset: 15,
+  resize: true,
+} as const
+const scopes = { a: 'outer-layer', b: 'inner-layer', plain: undefined }
 
+function Open({ layer }: { layer: Layer }) {
   return (
-    <YStack padding="4" gap="4">
-      <Popover allowFlip stayInFrame offset={15} resize>
-        <TestPopoverContent shouldAdapt={shouldAdapt} name="plain" />
-        <Popover.Trigger asChild>
-          <Button data-testid={`plain-trigger`}>Open Plain</Button>
-        </Popover.Trigger>
-      </Popover>
-
-      <Popover scope="PopoverA" allowFlip stayInFrame offset={15} resize>
-        <TestPopoverContent shouldAdapt={shouldAdapt} name="a" />
-
-        <Popover scope="PopoverB" allowFlip stayInFrame offset={15} resize>
-          <TestPopoverContent shouldAdapt={shouldAdapt} name="b" />
-
-          <Popover.Trigger asChild scope="PopoverA">
-            <Button data-testid={`a-trigger`}>Open A</Button>
-          </Popover.Trigger>
-
-          <Popover.Trigger asChild scope="PopoverB">
-            <Button data-testid={`b-trigger`}>Open B</Button>
-          </Popover.Trigger>
-        </Popover>
-      </Popover>
-    </YStack>
+    <Popover.Trigger scope={scopes[layer]} asChild>
+      <Button testID={layer + '-trigger'}>Open {layer}</Button>
+    </Popover.Trigger>
   )
 }
-
-const TestPopoverContent = ({ name, shouldAdapt }) => {
+function Surface({ layer, adapt }: { layer: Layer; adapt: boolean }) {
   return (
     <>
       <Popover.Content
-        borderWidth={1}
-        borderColor="border-color"
-        backgroundColor="background"
-        boxShadow="0 4px 12px shadow-color"
         width={300}
         height={300}
+        borderWidth={1}
+        borderColor="border-color"
+        bg="background"
+        boxShadow="0 4px 12px shadow-color"
       >
         <Popover.Arrow borderWidth={1} borderColor="border-color" />
-
-        <YStack data-testid={`${name}-popover-content`} gap="3">
-          <XStack gap="3">
-            <Paragraph size="3">Popover {name}</Paragraph>
+        <YStack gap="3" testID={layer + '-popover-content'}>
+          <Paragraph size="3">Active layer {layer}</Paragraph>
+          <XStack>
+            <Popover.Close asChild>
+              <Button testID="popover-close">Close layer</Button>
+            </Popover.Close>
           </XStack>
-
-          <Popover.Close asChild>
-            <Button data-testid={`popover-close`}>Close</Button>
-          </Popover.Close>
         </YStack>
       </Popover.Content>
-
-      {shouldAdapt && (
+      {adapt && (
         <Adapt when={true}>
-          <Sheet transition="medium" modal dismissOnSnapToBottom>
-            <Sheet.Container data-testid={`${name}-sheet-contents`} padding="4">
-              <Sheet.Background />
-              <Adapt.Contents />
-            </Sheet.Container>
+          <Sheet modal transition="medium" dismissOnSnapToBottom>
             <Sheet.Overlay
               backgroundColor="shadow-color"
               transition="lazy"
               opacity="enter:0 exit:0"
             />
+            <Sheet.Container testID={layer + '-sheet-contents'} p="4">
+              <Sheet.Background />
+              <Adapt.Contents />
+            </Sheet.Container>
           </Sheet>
         </Adapt>
       )}
     </>
+  )
+}
+export function PopoverScopedCase() {
+  const adapt =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('adapt') === 'true'
+  return (
+    <YStack p="4" gap="4">
+      <Popover {...placement}>
+        <Open layer="plain" />
+        <Surface layer="plain" adapt={adapt} />
+      </Popover>
+      <Popover {...placement} scope={scopes.a}>
+        <Surface layer="a" adapt={adapt} />
+        <Popover {...placement} scope={scopes.b}>
+          <Open layer="a" />
+          <Open layer="b" />
+          <Surface layer="b" adapt={adapt} />
+        </Popover>
+      </Popover>
+    </YStack>
   )
 }

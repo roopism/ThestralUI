@@ -1,18 +1,13 @@
-import { Moon } from '@thestralui/local-icons'
+import { Search } from '@thestralui/local-icons'
 import { Button, ListItem, Theme, YStack } from 'thestralui'
 
 export function ButtonIconColor() {
   return (
-    <YStack gap="4" padding="4">
-      {/* button icon should get theme color */}
-      <Theme name="red">
-        <Button testID="button-themed" icon={Moon} />
-      </Theme>
-
-      {/* listitem icon should get theme color */}
-      <Theme name="red">
-        <ListItem testID="listitem-themed" icon={Moon} />
-      </Theme>
-    </YStack>
+    <Theme name="blue">
+      <Button aria-label="Find entries" icon={Search} testID="button-themed" />
+      <YStack role="list" aria-label="Matching entries" gap="2">
+        <ListItem icon={Search} testID="listitem-themed" title="Saved entry" />
+      </YStack>
+    </Theme>
   )
 }

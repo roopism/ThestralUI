@@ -14,7 +14,12 @@ export function TabsFixture() {
       <Root defaultValue={sections[0]} orientation={vertical ? 'vertical' : 'horizontal'}>
         <Tabs.List aria-label="Settings sections">
           {sections.map((section) => (
-            <Tabs.Tab key={section} value={section} activeStyle={selectedTab}>
+            <Tabs.Tab
+              key={section}
+              testID={`settings-tab-${section}`}
+              value={section}
+              activeStyle={selectedTab}
+            >
               {section}
             </Tabs.Tab>
           ))}
@@ -22,7 +27,7 @@ export function TabsFixture() {
         <Separator vertical={vertical} />
         {sections.map((section) => (
           <Tabs.Content key={section} value={section}>
-            <Text>{section}</Text>
+            <Text testID={`settings-content-${section}`}>{section}</Text>
           </Tabs.Content>
         ))}
       </Root>

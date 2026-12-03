@@ -2,42 +2,34 @@ import { Button, styled } from 'thestralui'
 
 const PlainButton = styled(Button, {
   variants: {
-    plain: {
+    minimal: {
       true: {
-        backgroundColor: 'transparent hover:transparent press:transparent',
         padding: 0,
         borderWidth: 0,
-        borderColor: 'hover:transparent press:transparent',
+        backgroundColor: 'transparent hover:transparent press:transparent',
+        borderColor: 'transparent hover:transparent press:transparent',
       },
     },
   } as const,
 })
 
-const PlainStyled = styled(PlainButton, {
-  plain: true,
-})
-
-const PlainMerged = styled(PlainButton, {
-  plain: true,
-
+const DefaultAction = styled(PlainButton, { minimal: true })
+const OutlinedAction = styled(PlainButton, {
+  minimal: true,
   variants: {
-    plain: {
-      true: {
-        borderWidth: 2,
-        borderColor: 'green',
-      },
-    },
-  },
+    minimal: { true: { borderColor: 'green', borderWidth: 2 } },
+  } as const,
 })
 
-export const ButtonUnstyled = () => (
-  <>
-    <PlainButton id="plain-inline" plain>
-      hi
-    </PlainButton>
-
-    <PlainStyled id="plain-styled">hi</PlainStyled>
-
-    <PlainMerged id="plain-merged">hi</PlainMerged>
-  </>
-)
+export function ButtonUnstyled() {
+  return (
+    <fieldset>
+      <legend>Inherited button variants</legend>
+      <OutlinedAction id="plain-merged">Review</OutlinedAction>
+      <PlainButton id="plain-inline" minimal>
+        Inspect
+      </PlainButton>
+      <DefaultAction id="plain-styled">Continue</DefaultAction>
+    </fieldset>
+  )
+}

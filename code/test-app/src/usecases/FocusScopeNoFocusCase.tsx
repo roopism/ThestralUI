@@ -1,26 +1,25 @@
 import { FocusScope } from '@thestralui/focus-scope'
-import React from 'react'
+import { useState } from 'react'
 import { Button, Input, YStack } from 'thestralui'
 
 export function FocusScopeNoFocusCase() {
-  const [noFocus, setNoFocus] = React.useState(true)
-
+  const [blocked, setBlocked] = useState(true)
   return (
-    <YStack padding="4" gap="4" maxWidth={400}>
-      <Button data-testid="toggle-no-focus" onPress={() => setNoFocus((x) => !x)}>
-        {noFocus ? 'noFocus: on' : 'noFocus: off'}
+    <YStack gap="3" padding="4">
+      <Button
+        testID="toggle-no-focus"
+        onPress={() => setBlocked((previous) => !previous)}
+      >
+        {`noFocus: ${blocked ? 'on' : 'off'}`}
       </Button>
-
-      <Input data-testid="outside-input" placeholder="Outside input" />
-
-      <FocusScope noFocus={noFocus}>
-        <YStack gap="3" data-testid="scope-content">
-          <Input data-testid="inside-input" placeholder="Inside input" />
-          <Button data-testid="inside-button">Inside button</Button>
+      <Input testID="outside-input" aria-label="Outside scope" />
+      <FocusScope noFocus={blocked}>
+        <YStack testID="scope-content" gap="2">
+          <Input testID="inside-input" aria-label="Inside scope" />
+          <Button testID="inside-button">Inside action</Button>
         </YStack>
       </FocusScope>
-
-      <Button data-testid="outside-button">Outside button</Button>
+      <Button testID="outside-button">Outside action</Button>
     </YStack>
   )
 }

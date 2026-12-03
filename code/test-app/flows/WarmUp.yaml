@@ -6,6 +6,8 @@ tags:
 # subsequent test launches skip clearState so bytecode cache persists = fast restarts
 - launchApp:
     clearState: true
+    arguments:
+      RCT_jsLocation: localhost:9034
 
 - tapOn:
     text: 'Not Now'

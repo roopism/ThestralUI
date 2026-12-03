@@ -4,8 +4,15 @@ tags:
 ---
 - launchApp:
     arguments:
+      RCT_jsLocation: localhost:9034
       directUseCase: TabsFixture
-- assertVisible: 'Profile'
-# Test: tabs are clickable
-- tapOn: 'Notifications'
-- tapOn: 'Profile'
+- assertVisible:
+    id: 'settings-content-Profile'
+- tapOn:
+    id: 'settings-tab-Notifications'
+- assertVisible:
+    id: 'settings-content-Notifications'
+- tapOn:
+    id: 'settings-tab-Profile'
+- assertVisible:
+    id: 'settings-content-Profile'

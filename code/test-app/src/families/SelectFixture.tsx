@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { Adapt, Select, Sheet } from 'thestralui'
 
 const options = Array.from({ length: 40 }, (_, i) => 'Record ' + (i + 1))
 export function SelectFixture() {
+  const [value, setValue] = useState(options[0])
   return (
-    <Select defaultValue={options[0]} renderValue={(value) => value}>
-      <Select.Trigger id="long-select" width={220} aria-label="Record">
+    <Select value={value} onValueChange={setValue} renderValue={(value) => value}>
+      <Select.Trigger id="long-select" width={220} aria-label={value}>
         <Select.Value placeholder="Choose a record" />
         <Select.Icon />
       </Select.Trigger>

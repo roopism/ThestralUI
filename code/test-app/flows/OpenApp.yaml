@@ -2,7 +2,9 @@ appId: com.thestralui.thestraluitestapp
 tags:
   - util
 ---
-- launchApp
+- launchApp:
+    arguments:
+      RCT_jsLocation: localhost:9034
 
 # Dismiss any system dialogs (Apple Account Verification, etc.)
 - tapOn:

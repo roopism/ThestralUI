@@ -1,111 +1,84 @@
-import { Menu } from '@thestralui/menu'
-import { memo, useRef } from 'react'
+import { memo } from 'react'
+import {
+  Menu,
+  Paragraph,
+  Popover,
+  SizableText,
+  Text,
+  View,
+  XStack,
+  YStack,
+} from 'thestralui'
 import { Button } from '../components/Button'
-import { Paragraph, Popover, SizableText, Text, View, XStack, YStack } from 'thestralui'
+import { useCommitReadout } from '../components/useCommitReadout'
 
-// tracks render count — must be memoized to isolate from parent re-renders
-const RenderCountingPopoverTrigger = memo(function RenderCountingPopoverTrigger({
-  testId,
-  label,
-  scope,
-}: {
-  testId: string
-  label: string
-  scope: string
-}) {
-  const renderCountRef = useRef(0)
-  renderCountRef.current++
+const anchors = [1, 2, 3]
+const popScope = 'multi-anchor-popover'
+const PopAnchor = memo(function PopAnchor({ index }: { index: number }) {
+  const id = 'pop-trigger-' + index
+  const readout = useCommitReadout(id)
   return (
     <View>
-      <Popover.Trigger scope={scope} asChild>
-        <Button data-testid={testId}>{label}</Button>
+      <Popover.Trigger asChild scope={popScope}>
+        <Button testID={id}>Open layer {index}</Button>
       </Popover.Trigger>
-      <Text data-testid={`${testId}-render-count`} fontSize="1" textAlign="center">
-        renders: {renderCountRef.current}
+      <Text id={readout} testID={readout}>
+        renders: 0
       </Text>
     </View>
   )
 })
-
-const RenderCountingMenuTrigger = memo(function RenderCountingMenuTrigger({
-  testId,
-  label,
-}: {
-  testId: string
-  label: string
-}) {
-  const renderCountRef = useRef(0)
-  renderCountRef.current++
+const MenuAnchor = memo(function MenuAnchor({ index }: { index: number }) {
+  const id = 'menu-trigger-' + index
+  const readout = useCommitReadout(id)
   return (
     <View>
       <Menu.Trigger asChild>
-        <Button data-testid={testId}>{label}</Button>
+        <Button testID={id}>Open menu {index}</Button>
       </Menu.Trigger>
-      <Text data-testid={`${testId}-render-count`} fontSize="1" textAlign="center">
-        renders: {renderCountRef.current}
+      <Text id={readout} testID={readout}>
+        renders: 0
       </Text>
     </View>
   )
 })
-
 export function PopoverAndMenuMultiTriggerCase() {
   return (
-    <YStack flex={1} gap="8" p="4" bg="background">
-      {/* popover section */}
+    <YStack flex={1} p="4" gap="8" bg="background">
       <YStack gap="2">
-        <SizableText fontWeight="bold" data-testid="popover-section-label">
-          Popover multi-trigger
-        </SizableText>
-        <Popover scope="shared-pop" placement="bottom-start" offset={4}>
+        <SizableText testID="popover-section-label">Popover anchor counts</SizableText>
+        <Popover scope={popScope} placement="bottom-start" offset={4}>
           <XStack gap="4">
-            <RenderCountingPopoverTrigger
-              testId="pop-trigger-1"
-              label="Pop 1"
-              scope="shared-pop"
-            />
-            <RenderCountingPopoverTrigger
-              testId="pop-trigger-2"
-              label="Pop 2"
-              scope="shared-pop"
-            />
-            <RenderCountingPopoverTrigger
-              testId="pop-trigger-3"
-              label="Pop 3"
-              scope="shared-pop"
-            />
+            {anchors.map((index) => (
+              <PopAnchor key={index} index={index} />
+            ))}
           </XStack>
-
           <Popover.Content
-            scope="shared-pop"
-            data-testid="pop-content"
+            scope={popScope}
+            testID="pop-content"
             p="3"
             minWidth={160}
-            y="enter:-8px exit:-8px"
             opacity="enter:0 exit:0"
+            y="enter:-8px exit:-8px"
           >
-            <Popover.Arrow scope="shared-pop" />
-            <Paragraph data-testid="pop-content-text">Shared popover</Paragraph>
-            <Popover.Close scope="shared-pop" asChild>
-              <Button data-testid="pop-close" size="sm" mt="2">
-                Close
+            <Popover.Arrow scope={popScope} />
+            <Paragraph testID="pop-content-text">Shared popover</Paragraph>
+            <Popover.Close scope={popScope} asChild>
+              <Button testID="pop-close" size="sm">
+                Dismiss layer
               </Button>
             </Popover.Close>
           </Popover.Content>
         </Popover>
       </YStack>
-
-      {/* menu section */}
       <YStack gap="2">
-        <SizableText fontWeight="bold" data-testid="menu-section-label">
-          Menu multi-trigger
-        </SizableText>
+        <SizableText testID="menu-section-label">Menu anchor counts</SizableText>
         <Menu placement="bottom-start" offset={4}>
           <XStack gap="4">
-            <RenderCountingMenuTrigger testId="menu-trigger-1" label="Menu 1" />
-            <RenderCountingMenuTrigger testId="menu-trigger-2" label="Menu 2" />
-            <RenderCountingMenuTrigger testId="menu-trigger-3" label="Menu 3" />
+            {anchors.map((index) => (
+              <MenuAnchor key={index} index={index} />
+            ))}
           </XStack>
-
           <Menu.Portal>
             <Menu.Content
               data-testid="menu-content"
@@ -115,12 +88,15 @@ export function PopoverAndMenuMultiTriggerCase() {
               borderColor="border-color"
               boxShadow="0 4px 12px shadow-color"
             >
-              <Menu.Item data-testid="menu-item-a" key="a" textValue="Alpha">
-                <Menu.ItemTitle>Alpha</Menu.ItemTitle>
-              </Menu.Item>
-              <Menu.Item data-testid="menu-item-b" key="b" textValue="Beta">
-                <Menu.ItemTitle>Beta</Menu.ItemTitle>
-              </Menu.Item>
+              {['Alpha', 'Beta'].map((title, i) => (
+                <Menu.Item
+                  key={title}
+                  data-testid={'menu-item-' + (i === 0 ? 'a' : 'b')}
+                  textValue={title}
+                >
+                  <Menu.ItemTitle>{title}</Menu.ItemTitle>
+                </Menu.Item>
+              ))}
             </Menu.Content>
           </Menu.Portal>
         </Menu>

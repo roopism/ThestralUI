@@ -146,6 +146,8 @@ All compiler and CSS generation tests live in `code/compiler/static-tests`.
 
 Playwright suites live in `code/test-app/tests`, Detox suites in `code/test-app/e2e`, and Maestro flows in `code/test-app/flows`.
 
+The Expo Go companion exercises shadow tokens, sheet opening and toast dismissal. With Expo Go installed in an iOS simulator, run `bun run --cwd code/test-app-go test:native:maestro`. The runner starts Metro on port 9034.
+
 A variety of core tests live in `code/core/core-test`.
 
 Before submitting a PR, please check everything works across every combination of environments.

@@ -1,62 +1,67 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Button, Paragraph, Popover, YStack } from 'thestralui'
 
-// exercises D2: the trigger wires aria-controls to the content id while open.
-// covers generated-id, controlled, force-mounted (keepChildrenMounted), and
-// explicit-content-id cases.
-export function PopoverAriaControlsCase() {
-  const [controlledOpen, setControlledOpen] = useState(false)
-
+function Relation({
+  trigger,
+  children,
+  id,
+  keepMounted,
+  open,
+  change,
+}: {
+  trigger: ReactNode
+  children: ReactNode
+  id?: string
+  keepMounted?: boolean
+  open?: boolean
+  change?: (open: boolean) => void
+}) {
   return (
-    <YStack gap="6" padding="4">
-      {/* uncontrolled, content uses the generated content id */}
-      <Popover>
-        <Popover.Trigger asChild>
-          <Button id="generated-trigger">generated</Button>
-        </Popover.Trigger>
-        <Popover.Content>
-          <Paragraph>generated content</Paragraph>
-          <Popover.Close asChild>
-            <Button id="generated-close">close</Button>
-          </Popover.Close>
-        </Popover.Content>
-      </Popover>
+    <Popover
+      {...(open === undefined ? {} : { open, onOpenChange: change })}
+      keepChildrenMounted={keepMounted}
+    >
+      <Popover.Trigger asChild>{trigger}</Popover.Trigger>
+      <Popover.Content {...(id === undefined ? {} : { id })}>{children}</Popover.Content>
+    </Popover>
+  )
+}
 
-      {/* controlled open state */}
-      <Popover open={controlledOpen} onOpenChange={setControlledOpen}>
-        <Popover.Trigger asChild>
-          <Button id="controlled-trigger">controlled</Button>
-        </Popover.Trigger>
-        <Popover.Content>
-          <Paragraph>controlled content</Paragraph>
-        </Popover.Content>
-      </Popover>
+export function PopoverAriaControlsCase() {
+  const [open, change] = useState(false)
+  return (
+    <YStack p="4" gap="5">
+      <Relation trigger={<Button id="generated-trigger">Generated target</Button>}>
+        <Paragraph>generated content</Paragraph>
+        <Popover.Close asChild>
+          <Button id="generated-close">Dismiss target</Button>
+        </Popover.Close>
+      </Relation>
+      <Relation
+        open={open}
+        change={change}
+        trigger={<Button id="controlled-trigger">Controlled target</Button>}
+      >
+        <Paragraph>controlled content</Paragraph>
+      </Relation>
       <Button
         id="controlled-external-toggle"
-        onPress={() => setControlledOpen((v) => !v)}
+        onPress={() => change((current) => !current)}
       >
-        external toggle
+        Change controlled target
       </Button>
-
-      {/* force-mounted content stays in the dom even while closed */}
-      <Popover keepChildrenMounted>
-        <Popover.Trigger asChild>
-          <Button id="forcemount-trigger">force mounted</Button>
-        </Popover.Trigger>
-        <Popover.Content>
-          <Paragraph>force mounted content</Paragraph>
-        </Popover.Content>
-      </Popover>
-
-      {/* user-supplied content id must round-trip to the trigger */}
-      <Popover>
-        <Popover.Trigger asChild>
-          <Button id="explicit-trigger">explicit id</Button>
-        </Popover.Trigger>
-        <Popover.Content id="explicit-content-id">
-          <Paragraph>explicit content</Paragraph>
-        </Popover.Content>
-      </Popover>
+      <Relation
+        keepMounted
+        trigger={<Button id="forcemount-trigger">Persistent target</Button>}
+      >
+        <Paragraph>force mounted content</Paragraph>
+      </Relation>
+      <Relation
+        id="explicit-content-id"
+        trigger={<Button id="explicit-trigger">Named target</Button>}
+      >
+        <Paragraph>explicit content</Paragraph>
+      </Relation>
     </YStack>
   )
 }

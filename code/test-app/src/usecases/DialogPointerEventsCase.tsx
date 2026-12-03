@@ -1,50 +1,33 @@
 import { useState } from 'react'
-import { Button, Dialog, View, YStack } from 'thestralui'
+import { Button, Dialog, Text, YStack } from 'thestralui'
 
-/**
- * Test case for dialog pointer events unlock timing
- * Uses a slow exit animation to verify that pointer events on elements
- * behind the dialog are restored immediately when the dialog closes,
- * NOT after the animation completes.
- */
 export function DialogPointerEventsCase() {
-  const [open, setOpen] = useState(false)
-  const [clickCount, setClickCount] = useState(0)
-
+  const [presses, setPresses] = useState(0)
+  const [isOpen, setIsOpen] = useState(false)
   return (
-    <YStack padding="4" gap="4">
-      <Button data-testid="background-button" onPress={() => setClickCount((c) => c + 1)}>
-        Background Button (clicked: {clickCount})
+    <YStack gap="3" items="flex-start" padding="4">
+      <Button testID="background-button" onPress={() => setPresses((value) => value + 1)}>
+        Record a press
       </Button>
-
-      <View data-testid="click-count">{clickCount}</View>
-
-      <Dialog open={open} onOpenChange={setOpen} modal>
+      <Text testID="click-count">{presses}</Text>
+      <Dialog open={isOpen} onOpenChange={setIsOpen} modal>
         <Dialog.Trigger asChild>
-          <Button data-testid="dialog-trigger">Open Dialog</Button>
+          <Button testID="dialog-trigger">Cover the button</Button>
         </Dialog.Trigger>
         <Dialog.Portal>
-          <Dialog.Overlay key="overlay" transition="lazy" opacity="0.5 enter:0 exit:0" />
+          <Dialog.Overlay transition="lazy" opacity="0.5 enter:0 exit:0" />
           <Dialog.Content
-            key="content"
-            bordered
-            elevate
+            width={360}
+            padding="4"
             transition="lazy"
-            x="enter:0 exit:0"
-            y="enter:-20px exit:10px"
             opacity="enter:0 exit:0"
-            scale="enter:0.9 exit:0.95"
-            width={400}
-            padding="6"
-            gap="4"
           >
-            <Dialog.Title>Slow Animation Dialog</Dialog.Title>
+            <Dialog.Title>Pointer capture</Dialog.Title>
             <Dialog.Description>
-              This dialog has a slow exit animation. When closed, the background button
-              should be clickable immediately, not after the animation finishes.
+              Closing this dialog releases the button underneath.
             </Dialog.Description>
             <Dialog.Close asChild>
-              <Button data-testid="dialog-close">Close</Button>
+              <Button testID="dialog-close">Release</Button>
             </Dialog.Close>
           </Dialog.Content>
         </Dialog.Portal>

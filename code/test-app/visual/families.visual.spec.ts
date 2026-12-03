@@ -34,6 +34,11 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
   async Avatar(page) {
     await expect(page.getByRole('img', { name: 'First profile' })).toBeVisible()
     await expect(page.getByRole('img', { name: 'Second profile' })).toBeVisible()
+    const first = await page.getByRole('img', { name: 'First profile' }).boundingBox()
+    const second = await page.getByRole('img', { name: 'Second profile' }).boundingBox()
+    expect(first!.width).toBeGreaterThan(second!.width)
+    expect(first!.width).toBe(first!.height)
+    expect(second!.width).toBe(second!.height)
   },
   async Button(page) {
     const button = page.getByRole('button', { name: 'Outlined', exact: true })
@@ -109,6 +114,8 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await expect(input).toBeFocused()
   },
   async Label(page) {
+    await page.getByText('Notify on review', { exact: true }).click()
+    await expect(page.getByRole('switch', { name: 'Notify on review' })).toBeChecked()
     await page.getByText('Name', { exact: true }).click()
     await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused()
   },
@@ -125,10 +132,34 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
           )
       )
       .toBe(2)
+    for (const [id, variables] of [
+      ['palette-gradient', ['--c-color-teal-700', '--c-color-teal-200']],
+      ['theme-gradient', ['--background', '--color']],
+    ] as const) {
+      const { image, stops } = await page
+        .getByTestId(id)
+        .evaluate((frame, properties) => {
+          const image = getComputedStyle(frame.firstElementChild!).backgroundImage
+          const sample = document.createElement('span')
+          frame.appendChild(sample)
+          const stops = properties.map((property) => {
+            sample.style.color = `var(${property})`
+            return getComputedStyle(sample).color
+          })
+          sample.remove()
+          return { image, stops }
+        }, variables)
+      expect(stops[0]).not.toBe(stops[1])
+      for (const stop of stops) expect(image).toContain(stop)
+    }
   },
   async ListItem(page) {
     await page.getByText('Record one').hover()
     await expect(page.getByText('Record two', { exact: true }).first()).toBeVisible()
+    const first = page.getByRole('listitem').first()
+    await expect(first.locator('svg')).toHaveCount(2)
+    await expect(first.getByText('Review available')).toBeVisible()
+    await expect(page.getByText('Awaiting review')).toBeVisible()
   },
   async Menu(page) {
     await page.getByRole('button', { name: 'Open', exact: true }).click()

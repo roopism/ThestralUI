@@ -17753,38 +17753,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7443c74ef2bc198b0d6014ca204f8c1aac36ef7e3d38696a0d937de5fc8f4243",
-      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "32669552117fafe45f57d6af47d8c30671582ec732ebe2d483107a1ada4a2532",
-      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'shouldAdapt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "12fb9393ffe1f840ae7dc9aa9c4903fa00d57bcfecb204502350b3cc53be01a9",
-      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'shouldAdapt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8304624c7698b10f911b35a25afda2949a9ccd0e5fa6ec799a34eadf5f9634b2",
-      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "0643aefab47fedae1fc2fa41df83fe8e4ab53b8806abeb8f1870aba06cde913c",
       "path": "code/test-app/src/usecases/PublicAnimatedNumberCase.tsx",
       "rule": "TS7053",

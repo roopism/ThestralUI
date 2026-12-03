@@ -14,4 +14,8 @@ test(`copied skin default circular button is square`, async ({ page }) => {
   expect(styles.width).toBe(`38px`)
   expect(styles.height).toBe(styles.width)
   expect(styles.borderRadius).toBe(`1000px`)
+  const control = page.getByRole('button', { name: 'Pin workspace' })
+  await expect(control).toHaveAttribute('aria-pressed', 'false')
+  await control.press('Space')
+  await expect(control).toHaveAttribute('aria-pressed', 'true')
 })

@@ -1,111 +1,121 @@
 import { useState } from 'react'
-import { Text, View, XStack, YStack } from 'thestralui'
-
+import { Text, View, XStack, YStack, type GetProps } from 'thestralui'
 import { Button } from '../components/Button'
 
-const LeadingIcon = ({ color, size }: { color?: any; size?: number }) => (
-  <View
-    testID="button-skin-leading-icon"
-    backgroundColor={color}
-    borderRadius={1000}
-    height={size}
-    width={size}
-  />
-)
+type MarkerProps = { color?: GetProps<typeof View>['backgroundColor']; size?: number }
 
-const TrailingIcon = ({ color, size }: { color?: any; size?: number }) => (
-  <View
-    testID="button-skin-trailing-icon"
-    backgroundColor={color}
-    borderRadius={1000}
-    height={size}
-    width={size}
-  />
-)
-
-const CircleIcon = ({ color, size }: { color?: any; size?: number }) => (
-  <View
-    testID="button-skin-circle-icon"
-    backgroundColor={color}
-    borderRadius={1000}
-    height={size}
-    width={size}
-  />
-)
-
-export const ButtonSkin = () => {
-  const [presses, setPresses] = useState(0)
-  const [nestedOuterPresses, setNestedOuterPresses] = useState(0)
-  const [nestedInnerPresses, setNestedInnerPresses] = useState(0)
-
+function LeadingMark({ color, size }: MarkerProps) {
   return (
-    <YStack gap="4" padding="4">
-      <Text testID="button-skin-press-count">presses:{presses}</Text>
+    <View
+      testID="button-skin-leading-icon"
+      borderRadius={0}
+      backgroundColor={color}
+      width={size}
+      height={size}
+    />
+  )
+}
 
-      <XStack flexWrap="wrap" gap="3" items="flex-start">
-        <Button
-          testID="button-skin-default"
-          onPress={() => setPresses((value) => value + 1)}
-        >
-          Default
-        </Button>
+function TrailingMark({ color, size }: MarkerProps) {
+  return (
+    <View
+      testID="button-skin-trailing-icon"
+      backgroundColor={color}
+      width={size}
+      height={size}
+      borderRadius="1"
+    />
+  )
+}
 
-        <Button
-          testID="button-skin-disabled"
-          disabled
-          onPress={() => setPresses((value) => value + 1)}
-        >
-          Disabled
-        </Button>
+function RoundMark({ color, size }: MarkerProps) {
+  return (
+    <View
+      testID="button-skin-circle-icon"
+      backgroundColor={color}
+      width={size}
+      height={size}
+      borderRadius={1000}
+    />
+  )
+}
 
-        <Button testID="button-skin-leading" icon={LeadingIcon}>
-          Leading icon
-        </Button>
+function Activation() {
+  const [count, setCount] = useState(0)
+  const increment = () => setCount((previous) => previous + 1)
+  return (
+    <>
+      <Button testID="button-skin-default" onPress={increment}>
+        Apply changes
+      </Button>
+      <Button testID="button-skin-disabled" onPress={increment} disabled>
+        Unavailable
+      </Button>
+      <Text testID="button-skin-press-count">presses:{count}</Text>
+    </>
+  )
+}
 
-        <Button testID="button-skin-trailing" iconAfter={TrailingIcon}>
-          Trailing icon
-        </Button>
-
-        <Button
-          testID="button-skin-circular"
-          aria-label="Circular button"
-          circular
-          icon={CircleIcon}
-          size="lg"
-        />
-
-        <Button testID="button-skin-wide" size="lg" minWidth={180}>
-          Custom wide size
-        </Button>
-      </XStack>
-
+function ButtonParts() {
+  return (
+    <XStack flexWrap="wrap" gap="2">
+      <Button icon={LeadingMark} testID="button-skin-leading">
+        Leading icon
+      </Button>
+      <Button iconAfter={TrailingMark} testID="button-skin-trailing">
+        Trailing icon
+      </Button>
+      <Button
+        testID="button-skin-circular"
+        aria-label="Mark reviewed"
+        icon={RoundMark}
+        circular
+        size="lg"
+      />
+      <Button testID="button-skin-wide" size="lg" minWidth={180}>
+        Wide action
+      </Button>
       <Button testID="button-skin-wrapped">Wrapped string text</Button>
-
       <Button testID="button-skin-explicit">
         <Button.Text testID="button-skin-explicit-text">Explicit text part</Button.Text>
       </Button>
+    </XStack>
+  )
+}
 
-      <XStack gap="3">
-        <Button testID="button-skin-nested-before">Before</Button>
+function NestedActivation() {
+  const [parent, setParent] = useState(0)
+  const [child, setChild] = useState(0)
+  return (
+    <>
+      <XStack gap="2">
+        <Button testID="button-skin-nested-before">Previous action</Button>
         <Button
           testID="button-skin-nested-outer"
-          variant="outlined"
-          onPress={() => setNestedOuterPresses((value) => value + 1)}
+          onPress={() => setParent((value) => value + 1)}
         >
-          Outer
+          Record
           <Button
             testID="button-skin-nested-inner"
-            size="sm"
-            variant="quiet"
-            onPress={() => setNestedInnerPresses((value) => value + 1)}
+            onPress={() => setChild((value) => value + 1)}
           >
-            Inner
+            Details
           </Button>
         </Button>
-        <Button testID="button-skin-nested-after">After</Button>
+        <Button testID="button-skin-nested-after">Next action</Button>
       </XStack>
-      <Text testID="button-skin-nested-outer-presses">outer:{nestedOuterPresses}</Text>
-      <Text testID="button-skin-nested-inner-presses">inner:{nestedInnerPresses}</Text>
+      <Text testID="button-skin-nested-inner-presses">inner:{child}</Text>
+      <Text testID="button-skin-nested-outer-presses">outer:{parent}</Text>
+    </>
+  )
+}
+
+export function ButtonSkin() {
+  return (
+    <YStack gap="3">
+      <Activation />
+      <ButtonParts />
+      <NestedActivation />
     </YStack>
   )
 }

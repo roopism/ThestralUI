@@ -1,266 +1,110 @@
-import { Dialog, Input, Label, XStack, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import type { ReactNode } from 'react'
+import { Button, Dialog, Input, Label, XStack, YStack } from 'thestralui'
 
-export function DialogFocusScopeCase() {
-  return (
-    <YStack padding="4" gap="4">
-      {/* Modal Dialog - Should trap focus */}
-      <Dialog modal>
-        <Dialog.Trigger asChild>
-          <Button data-testid="modal-dialog-trigger">Open Modal Dialog</Button>
-        </Dialog.Trigger>
-        <DialogContent
-          testId="modal"
-          title="Modal Dialog (Focus Trapped)"
-          description="Focus should be trapped within this dialog. Tab key should cycle through elements."
-        />
-      </Dialog>
-
-      {/* Non-Modal Dialog - Should NOT trap focus */}
-      <Dialog modal={false}>
-        <Dialog.Trigger asChild>
-          <Button data-testid="non-modal-dialog-trigger">Open Non-Modal Dialog</Button>
-        </Dialog.Trigger>
-        <DialogContent
-          testId="non-modal"
-          title="Non-Modal Dialog (Focus Not Trapped)"
-          description="Focus can leave this dialog. Click outside to close."
-        />
-      </Dialog>
-
-      {/* Nested Dialogs */}
-      <Dialog modal>
-        <Dialog.Trigger asChild>
-          <Button data-testid="parent-dialog-trigger">
-            Open Dialog with Nested Dialog
-          </Button>
-        </Dialog.Trigger>
-        <Dialog.Portal>
-          <Dialog.Overlay
-            key="parent-overlay"
-            transition="quick"
-            opacity="0.5 enter:0 exit:0"
-          />
-          <Dialog.Content
-            key="parent-content"
-            bordered
-            elevate
-            transition={{
-              preset: 'quick',
-              opacity: { preset: 'quick', spring: { overshootClamping: true } },
-            }}
-            x="enter:0 exit:0"
-            y="enter:-20px exit:10px"
-            opacity="enter:0 exit:0"
-            scale="enter:0.9 exit:0.95"
-            width={500}
-            padding="6"
-            gap="4"
-          >
-            <YStack data-testid="parent-dialog-content" gap="4">
-              <Dialog.Title>Parent Dialog</Dialog.Title>
-              <Dialog.Description>
-                This dialog contains another dialog. Focus should be managed correctly.
-              </Dialog.Description>
-
-              <YStack gap="3">
-                <Label htmlFor="parent-input">Parent Input</Label>
-                <Input id="parent-input" placeholder="Type here..." />
-              </YStack>
-
-              {/* Nested Dialog */}
-              <Dialog modal>
-                <Dialog.Trigger asChild>
-                  <Button data-testid="nested-dialog-trigger">Open Nested Dialog</Button>
-                </Dialog.Trigger>
-                <Dialog.Portal>
-                  <Dialog.Overlay
-                    key="nested-overlay"
-                    transition="quick"
-                    opacity="0.5 enter:0 exit:0"
-                  />
-                  <Dialog.Content
-                    key="nested-content"
-                    bordered
-                    elevate
-                    transition="quick"
-                    x="enter:0 exit:0"
-                    y="enter:-20px exit:10px"
-                    opacity="enter:0 exit:0"
-                    scale="enter:0.9 exit:0.95"
-                    width={400}
-                    padding="6"
-                    gap="4"
-                  >
-                    <YStack data-testid="nested-dialog-content" gap="4">
-                      <Dialog.Title>Nested Dialog</Dialog.Title>
-                      <Dialog.Description>
-                        Focus should be trapped in this nested dialog.
-                      </Dialog.Description>
-
-                      <YStack gap="3">
-                        <Label htmlFor="nested-input">Nested Input</Label>
-                        <Input
-                          id="nested-input"
-                          data-testid="nested-input"
-                          placeholder="Focus trapped here..."
-                        />
-                      </YStack>
-
-                      <XStack gap="3" justifyContent="flex-end">
-                        <Dialog.Close asChild>
-                          <Button data-testid="nested-close-button">Close Nested</Button>
-                        </Dialog.Close>
-                      </XStack>
-                    </YStack>
-                  </Dialog.Content>
-                </Dialog.Portal>
-              </Dialog>
-
-              <XStack gap="3" justifyContent="flex-end">
-                <Dialog.Close asChild>
-                  <Button variant="outlined" data-testid="parent-close-button">
-                    Close Parent
-                  </Button>
-                </Dialog.Close>
-              </XStack>
-            </YStack>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog>
-    </YStack>
-  )
-}
-
-function DialogContent({
-  testId,
-  title,
-  description,
-  disableOutsidePointerEvents,
-}: {
-  testId: string
-  title: string
-  description: string
-  disableOutsidePointerEvents?: boolean
-}) {
+function FocusPanel({ name, children }: { name: string; children: ReactNode }) {
   return (
     <Dialog.Portal>
-      <Dialog.Overlay key="overlay" transition="quick" opacity="0.5 enter:0 exit:0" />
+      <Dialog.Overlay key="scrim" transition="quick" opacity="0.5 enter:0 exit:0" />
       <Dialog.Content
-        key="content"
-        bordered
-        elevate
-        disableOutsidePointerEvents={disableOutsidePointerEvents}
-        transition={{
-          preset: 'quick',
-          opacity: { preset: 'quick', spring: { overshootClamping: true } },
-        }}
-        x="enter:0 exit:0"
-        y="enter:-20px exit:10px"
-        opacity="enter:0 exit:0"
-        scale="enter:0.9 exit:0.95"
-        width={450}
-        maxHeight="20"
-        padding="6"
-        gap="4"
+        key="panel"
+        y="0px enter:-12px exit:12px"
+        scale="1 enter:0.96 exit:0.96"
+        width={420}
+        maxWidth="90%"
+        padding="4"
+        transition="quick"
+        opacity="1 enter:0 exit:0"
       >
-        <YStack data-testid={`${testId}-dialog-content`} gap="4">
-          <Dialog.Title>{title}</Dialog.Title>
-          <Dialog.Description>{description}</Dialog.Description>
-
-          <YStack gap="3" render="form">
-            <YStack gap="3">
-              <Label htmlFor={`${testId}-first`}>First Name</Label>
-              <Input
-                id={`${testId}-first`}
-                data-testid={`first-input`}
-                placeholder="Enter your first name"
-                autoComplete="given-name"
-              />
-            </YStack>
-
-            <YStack gap="3">
-              <Label htmlFor={`${testId}-second`}>Last Name</Label>
-              <Input
-                id={`${testId}-second`}
-                data-testid={`second-input`}
-                placeholder="Enter your last name"
-                autoComplete="family-name"
-              />
-            </YStack>
-
-            <YStack gap="3">
-              <Label htmlFor={`${testId}-email`}>Email</Label>
-              <Input
-                id={`${testId}-email`}
-                data-testid={`email-input`}
-                placeholder="your@email.com"
-                autoComplete="email"
-              />
-            </YStack>
-
-            <YStack gap="3">
-              <Label htmlFor={`${testId}-select`}>Country</Label>
-              <select
-                id={`${testId}-select`}
-                data-testid={`country-select`}
-                style={{
-                  padding: '8px',
-                  borderRadius: '4px',
-                  border: '1px solid #ccc',
-                  backgroundColor: 'transparent',
-                  fontSize: '14px',
-                }}
-              >
-                <option value="">Select a country</option>
-                <option value="us">United States</option>
-                <option value="uk">United Kingdom</option>
-                <option value="ca">Canada</option>
-              </select>
-            </YStack>
-
-            <YStack gap="3">
-              <Label htmlFor={`${testId}-textarea`}>Comments</Label>
-              <textarea
-                id={`${testId}-textarea`}
-                data-testid={`comments-textarea`}
-                placeholder="Additional comments..."
-                rows={3}
-                style={{
-                  padding: '8px',
-                  borderRadius: '4px',
-                  border: '1px solid #ccc',
-                  backgroundColor: 'transparent',
-                  fontSize: '14px',
-                  resize: 'vertical',
-                }}
-              />
-            </YStack>
-
-            <XStack gap="3" alignItems="center">
-              <input
-                type="checkbox"
-                id={`${testId}-checkbox`}
-                data-testid={`terms-checkbox`}
-              />
-              <Label htmlFor={`${testId}-checkbox`} size="3">
-                I agree to the terms and conditions
-              </Label>
-            </XStack>
-          </YStack>
-
-          <XStack gap="3" justifyContent="flex-end">
-            <Dialog.Close asChild>
-              <Button variant="outlined" data-testid={`cancel-button`}>
-                Cancel
-              </Button>
-            </Dialog.Close>
-            <Button theme="blue" data-testid={`save-button`}>
-              Save Changes
-            </Button>
-          </XStack>
+        <YStack testID={`${name}-dialog-content`} gap="2">
+          <Dialog.Title>{name} focus scope</Dialog.Title>
+          <Dialog.Description>
+            Use the keyboard to visit the controls in order.
+          </Dialog.Description>
+          {children}
         </YStack>
       </Dialog.Content>
     </Dialog.Portal>
+  )
+}
+
+function RecordFields({ scope }: { scope: string }) {
+  return (
+    <>
+      <YStack render="form" gap="2">
+        {(['first', 'second', 'email'] as const).map((field) => (
+          <YStack key={field}>
+            <Label htmlFor={`${scope}-${field}`}>{field}</Label>
+            <Input
+              id={`${scope}-${field}`}
+              aria-label={field}
+              testID={`${field}-input`}
+              keyboardType={field === 'email' ? 'email-address' : 'default'}
+            />
+          </YStack>
+        ))}
+        <label>
+          Country
+          <select aria-label="Country" data-testid="country-select">
+            <option>Canada</option>
+            <option>India</option>
+          </select>
+        </label>
+        <label>
+          Comments
+          <textarea aria-label="Comments" data-testid="comments-textarea" />
+        </label>
+        <label>
+          <input aria-label="Accept terms" data-testid="terms-checkbox" type="checkbox" />{' '}
+          Accept terms
+        </label>
+      </YStack>
+      <XStack gap="2">
+        <Dialog.Close asChild>
+          <Button testID="cancel-button">Cancel</Button>
+        </Dialog.Close>
+        <Button testID="save-button">Save</Button>
+      </XStack>
+    </>
+  )
+}
+
+export function DialogFocusScopeCase() {
+  return (
+    <YStack gap="3" padding="4">
+      {(['modal', 'non-modal'] as const).map((scope) => (
+        <Dialog key={scope} modal={scope === 'modal'}>
+          <Dialog.Trigger asChild>
+            <Button testID={`${scope}-dialog-trigger`}>Open {scope}</Button>
+          </Dialog.Trigger>
+          <FocusPanel name={scope}>
+            <RecordFields scope={scope} />
+          </FocusPanel>
+        </Dialog>
+      ))}
+      <Dialog modal>
+        <Dialog.Trigger asChild>
+          <Button testID="parent-dialog-trigger">Open parent</Button>
+        </Dialog.Trigger>
+        <FocusPanel name="parent">
+          <Label htmlFor="parent-input">Parent record</Label>
+          <Input id="parent-input" aria-label="Parent record" />
+          <Dialog modal>
+            <Dialog.Trigger asChild>
+              <Button testID="nested-dialog-trigger">Open child</Button>
+            </Dialog.Trigger>
+            <FocusPanel name="nested">
+              <Label htmlFor="nested-input">Child record</Label>
+              <Input testID="nested-input" id="nested-input" aria-label="Child record" />
+              <Dialog.Close asChild>
+                <Button testID="nested-close-button">Close child</Button>
+              </Dialog.Close>
+            </FocusPanel>
+          </Dialog>
+          <Dialog.Close asChild>
+            <Button testID="parent-close-button">Close parent</Button>
+          </Dialog.Close>
+        </FocusPanel>
+      </Dialog>
+    </YStack>
   )
 }
