@@ -6219,6 +6219,8 @@
         "a separately compiled Text leaf retains inherited semantic lineHeight",
         "compiled JSX and createElement literals render with inherited text styles",
         "compiled native mouse and scroll handlers coexist with runtime hover state",
+        "compiled text selects the system family on android",
+        "compiled text selects the system family on ios",
         "native runtime tag matches compiled output",
         "the compiled native platform fixture renders hosts, styles and interaction"
       ],
@@ -11603,6 +11605,34 @@
         "Button sizing > lets child variants override size dynamic geometry",
         "Button sizing > lets circular resolver geometry override the size dynamic",
         "Button sizing > sizes sm off the default and defaults to md"
+      ],
+      "code/ui/components-test/fontFamilies.android.native.test.tsx": [
+        "custom > $alternate selects its own face when native families coincide",
+        "custom > a weight without a registered face falls back to the native family",
+        "custom > alternate reaches every native text host",
+        "custom > alternate selects its own face when native families coincide",
+        "custom > body reaches every native text host",
+        "custom > body selects its own face when native families coincide",
+        "v5 > body reaches every native text host",
+        "v5 > heading reaches every native text host",
+        "v6 > body reaches every native text host",
+        "v6 > heading reaches every native text host",
+        "v6 web fonts > body reaches every native text host",
+        "v6 web fonts > heading reaches every native text host"
+      ],
+      "code/ui/components-test/fontFamilies.ios.native.test.tsx": [
+        "custom > $alternate selects its own face when native families coincide",
+        "custom > a weight without a registered face falls back to the native family",
+        "custom > alternate reaches every native text host",
+        "custom > alternate selects its own face when native families coincide",
+        "custom > body reaches every native text host",
+        "custom > body selects its own face when native families coincide",
+        "v5 > body reaches every native text host",
+        "v5 > heading reaches every native text host",
+        "v6 > body reaches every native text host",
+        "v6 > heading reaches every native text host",
+        "v6 web fonts > body reaches every native text host",
+        "v6 web fonts > heading reaches every native text host"
       ],
       "code/ui/components-test/v6DefaultSize.web.test.tsx": [
         "v6 default component size on web > keeps Tailwind numeric tokens",

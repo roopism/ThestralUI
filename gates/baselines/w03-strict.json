@@ -17289,14 +17289,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e34240c418d4d065ff93a78a8f5602df5117a293b50edc02e2e9535fbfb631f5",
-      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Partial<{ 100: { normal?: string | undefined; italic?: string | undefined; }; 200:…",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e8234d739dfd1e332c483a3992850fbf4cc4e09c4179abd5d64903afa8722bf7",
       "path": "code/core/web/src/helpers/getSplitStyles.tsx",
       "rule": "TS7053",
