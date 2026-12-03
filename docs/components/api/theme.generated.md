@@ -10,6 +10,7 @@
 
 | Property | Type |
 | --- | --- |
+| `_outerTheme?` | `string \| null \| undefined` |
 | `_themeUpdate?` | `ThemeUpdateState \| undefined` |
 | `children?` | `any` |
 | `className?` | `string \| undefined` |
