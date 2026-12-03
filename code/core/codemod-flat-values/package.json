@@ -11,10 +11,6 @@
     "src",
     "dist"
   ],
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --skip-native --skip-types",
     "watch": "bun run build --watch",

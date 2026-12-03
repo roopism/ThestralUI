@@ -12,10 +12,6 @@
   ],
   "sideEffects": false,
   "main": "dist/index.cjs",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "start": "./run.js",
     "//": "disabling for now need to migrate to new stack",

@@ -104,7 +104,7 @@ test('release workflows require explicit dispatch confirmation for publication',
         {
           if: string
           permissions: Record<string, string>
-          steps: { with?: Record<string, string> }[]
+          steps: { run?: string; with?: Record<string, string> }[]
         }
       >
     }
@@ -125,6 +125,16 @@ test('release workflows require explicit dispatch confirmation for publication',
             step.with['registry-url'] === 'https://npm.pkg.github.com'
         )
       ).toBe(true)
+      if (file === 'lsp-build.yml') {
+        const commands = steps.flatMap(
+          (step) => step.run?.match(/^\s*npm publish .+$/gm) ?? []
+        )
+        expect(commands).toHaveLength(2)
+        for (const command of commands)
+          expect(command).toContain(
+            '--registry https://npm.pkg.github.com --access restricted'
+          )
+      }
     }
   }
 })

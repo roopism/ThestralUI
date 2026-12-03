@@ -123,10 +123,6 @@
       "default": "./dist/esm/reactNativeTypes.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "afterBuild": "node bundle-native.mjs",

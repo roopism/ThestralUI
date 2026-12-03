@@ -46,10 +46,6 @@
       "default": "./dist/esm/vite.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "audit:coverage": "bun scripts/audit-coverage.ts",
     "build": "thestralui-build --exclude __tests__",

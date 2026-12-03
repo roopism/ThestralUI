@@ -55,10 +55,6 @@
       "default": "./dist/esm/index.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "subset": "node -r esbuild-register subset.ts",

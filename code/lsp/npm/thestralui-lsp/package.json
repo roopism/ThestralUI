@@ -38,9 +38,5 @@
     "@thestralui/lsp-linux-x64-musl": "2.7.7",
     "@thestralui/lsp-win32-arm64": "2.7.7",
     "@thestralui/lsp-win32-x64": "2.7.7"
-  },
-  "publishConfig": {
-    "access": "restricted",
-    "registry": "https://npm.pkg.github.com"
   }
 }

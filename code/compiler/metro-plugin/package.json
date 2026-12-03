@@ -29,10 +29,6 @@
       "default": "./dist/cjs/transformer.cjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --skip-native",
     "test:web": "vitest --run --config vitest.config.ts",

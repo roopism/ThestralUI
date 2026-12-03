@@ -27,10 +27,6 @@
       "default": "./dist/cjs/css.cjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "thestralui-build --skip-native --watch",

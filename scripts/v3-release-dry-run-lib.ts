@@ -361,7 +361,8 @@ export function createTemporaryPackManifest(
   if (output.private === true) throw new Error(`${output.name ?? 'package'} is private`)
   if (!output.name) throw new Error('Release package is missing a name')
   output.name = publishedPackageName(output.name)
-  output.publishConfig = { registry: releaseRegistry(), access: 'restricted' }
+  // Registry and access belong to the verified publish command.
+  delete output.publishConfig
   output.repository = {
     type: 'git',
     url: 'git+https://github.com/thestralui/ThestralUI.git',

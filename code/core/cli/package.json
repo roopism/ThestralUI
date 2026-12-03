@@ -40,10 +40,6 @@
       "default": "./metro.cjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "bun run build --skip-native --watch",

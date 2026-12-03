@@ -172,10 +172,6 @@
       "default": "./dist/esm/setup-burnt.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

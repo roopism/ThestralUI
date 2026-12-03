@@ -220,7 +220,7 @@ describe('G1 temporary manifests', () => {
     const packed = createTemporaryPackManifest(
       {
         name: 'thestralui-loader',
-        publishConfig: { access: 'public' },
+        publishConfig: { access: 'public', registry: 'https://registry.npmjs.org' },
         dependencies: { thestralui: 'workspace:~', react: '^19' },
         peerDependencies: { thestralui: '>=3' },
       },
@@ -229,10 +229,7 @@ describe('G1 temporary manifests', () => {
       'code/compiler/loader'
     )
     expect(packed.name).toBe('@thestralui/thestralui-loader')
-    expect(packed.publishConfig).toEqual({
-      registry: 'https://npm.pkg.github.com',
-      access: 'restricted',
-    })
+    expect(packed).not.toHaveProperty('publishConfig')
     expect(packed.dependencies).toEqual({
       thestralui: 'npm:@thestralui/thestralui@~4.0.0',
       react: '^19',

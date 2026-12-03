@@ -7,8 +7,9 @@ directory in the operating-system temp root.
 
 ## Private registry
 
-Release artifacts use the `@thestralui` scope, restricted access and
-`https://npm.pkg.github.com`. The package metadata links each artifact to
+Release artifacts use the `@thestralui` scope. The publish command sets
+`--registry https://npm.pkg.github.com --access restricted` at upload time.
+The package metadata links each artifact to
 `thestralui/ThestralUI`. Staging gives legacy unscoped packages a scoped name
 and preserves dependency import keys with npm aliases.
 

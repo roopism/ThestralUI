@@ -229,7 +229,6 @@ jobs:
               ...('${{ matrix.target }}'.includes('musl') ? { libc: ['musl'] }
                 : '${{ matrix.target }}'.includes('linux') ? { libc: ['glibc'] } : {}),
               files: [\`$EXE_NAME\`],
-              publishConfig: umbrella.publishConfig,
             }, null, 2) + '\n')
           "
           cat "$OUT/package.json"

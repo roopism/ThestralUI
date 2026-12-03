@@ -26,10 +26,6 @@
     "./dist/*": "./dist/*",
     "./types/*": "./types/*"
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

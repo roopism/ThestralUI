@@ -60,10 +60,6 @@
       "default": "./dist/esm/v6.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

@@ -67,7 +67,7 @@ interface CliOptions {
   versionOverrides?: string
   planOnly: boolean
   releasePreview: boolean
-  skipBuild: boolean
+  build: 'fresh' | 'built-release' | 'skip'
   packOnly: boolean
 }
 
@@ -92,6 +92,7 @@ Execution:
   --out-dir </tmp/path>     New output directory; must be under the OS temp root
   --pack-only               Pack artifacts without consumer installs or runtime probes
   --skip-build              Reuse existing package outputs (not recommended for final G1)
+  --built-release           Pack a previously built release and rebuild the CI reference
   --plan-only               Resolve package closure and commands; no writes/build/pack/install
   --release-preview         Verify everything, write publish commands, and STOP before publish
   --tag <tag>               Preview publish tag (default: beta)
@@ -109,7 +110,7 @@ function parseArgs(argv: readonly string[]): CliOptions {
     tag: 'beta',
     planOnly: false,
     releasePreview: false,
-    skipBuild: false,
+    build: 'fresh',
     packOnly: false,
   }
   const value = (index: number, flag: string): string => {
@@ -158,7 +159,9 @@ function parseArgs(argv: readonly string[]): CliOptions {
     } else if (flag === '--pack-only') {
       options.packOnly = true
     } else if (flag === '--skip-build') {
-      options.skipBuild = true
+      options.build = 'skip'
+    } else if (flag === '--built-release') {
+      options.build = 'built-release'
     } else {
       throw new Error(`Unknown option ${flag}`)
     }
@@ -625,7 +628,7 @@ async function main(): Promise<void> {
   for (const pkg of ordered) {
     originalManifestHashes.set(pkg.name, await sha256File(join(pkg.dir, 'package.json')))
   }
-  if (!options.skipBuild) {
+  if (options.build === 'fresh') {
     for (const pkg of ordered) {
       if (versionOverrides.has(pkg.name)) continue
       if (!pkg.manifest.scripts?.build) continue
@@ -715,12 +718,22 @@ async function main(): Promise<void> {
       new Set(packages.map((pkg) => pkg.name))
     )
     assertInternalDependenciesArePacked(isolatedManifest, packedNames)
+    const reviewed = options.canary === join(options.repoRoot, 'code/tests/v3-canary')
+    if (reviewed && options.build !== 'skip') {
+      // The staged release retains full declaration maps. The reviewed lock pins CI's JS build.
+      console.info('\n[G1 build] reviewed CI workspace archives')
+      await runCommand(
+        'bun',
+        ['run', 'build:js', ...ordered.flatMap((pkg) => ['--filter', pkg.name])],
+        { cwd: options.repoRoot, env: isolatedEnvironment() }
+      )
+    }
     await prepareLockedCanary(
       options.repoRoot,
       consumerDir,
       isolatedManifest,
       artifacts,
-      options.canary === join(options.repoRoot, 'code/tests/v3-canary')
+      reviewed
     )
     await writeFile(join(consumerDir, 'package.json'), stableJson(isolatedManifest))
     await runCommand('bun', ['install', '--frozen-lockfile', '--ignore-scripts'], {

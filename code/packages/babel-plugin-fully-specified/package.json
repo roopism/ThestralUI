@@ -29,10 +29,6 @@
       "require": "./permanent/cjs/commonjs.js"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "test": "vitest --run"

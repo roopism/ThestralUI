@@ -1,10 +1,6 @@
 {
   "name": "@thestralui/helpers-icon",
   "version": "3.3.3",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "description": "Utilities for icon packages",
   "license": "UNLICENSED",
   "source": "src/index.ts",

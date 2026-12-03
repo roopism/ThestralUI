@@ -676,6 +676,10 @@ async function run() {
 
     const stagedReleaseArtifacts = new Map<string, PackedArtifact>()
     if (dryRun || (!shouldFinish && !skipPublish)) {
+      const stageBuildArgs = []
+      if (skipAll || process.argv.includes('--skip-build')) stageBuildArgs.push('--skip-build')
+      else if (!dryRun) stageBuildArgs.push('--built-release')
+      else if (skipBuild) stageBuildArgs.push('--skip-build')
       const g1Root = await mkdtemp(join(tmpdir(), 'thestralui-release-g1-'))
       const g1Output = join(g1Root, 'preview')
       const packageList = join(g1Root, 'publish-packages.json')
@@ -708,7 +712,7 @@ async function run() {
           versionOverrides,
           '--tag',
           publishTag,
-          ...(!dryRun || skipBuild ? ['--skip-build'] : []),
+          ...stageBuildArgs,
           ...(canary && !dryRun ? ['--pack-only'] : []),
         ],
         { stdio: 'inherit' }

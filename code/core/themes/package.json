@@ -79,10 +79,6 @@
       "default": "./dist/esm/v5-tokens.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "generate": "node ./scripts/generate.mjs",
     "check:v5-color-scales": "bun ./scripts/generate-v5-color-scales.ts --check",

@@ -21,10 +21,6 @@
       "types": "./src/index.d.ts"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "generate": "node --experimental-strip-types scripts/generate.ts",
     "test:web": "vitest --typecheck --run && tsc -p tsconfig.entry-test.json && tsc -p tsconfig.legacy-test.json"

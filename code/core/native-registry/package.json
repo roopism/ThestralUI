@@ -75,9 +75,5 @@
     "url": "https://github.com/roopism/thestralUI",
     "directory": "code/core/native-registry"
   },
-  "license": "UNLICENSED",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  }
+  "license": "UNLICENSED"
 }

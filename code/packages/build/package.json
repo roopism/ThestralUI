@@ -20,10 +20,6 @@
     "thestralui-tsgo": "thestralui-tsgo.js",
     "teesx": "./teesx.sh"
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "test": "vitest --run",
     "test:web": "bun run test"

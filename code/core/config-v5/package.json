@@ -41,10 +41,6 @@
       "default": "./dist/esm/builder.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build",
     "test": "bun test tests/v5.test.ts",

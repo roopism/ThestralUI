@@ -96,7 +96,6 @@ for (const target of wanted) {
     cpu: [target.cpu],
     ...(target.libc ? { libc: [target.libc] } : {}),
     files: [exe],
-    publishConfig: umbrella.publishConfig,
   }
   writeFileSync(join(outDir, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 

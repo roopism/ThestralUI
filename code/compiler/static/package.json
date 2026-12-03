@@ -34,10 +34,6 @@
       "default": "./dist/esm/extractor/loadThestralUI.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --skip-native --keep-env-target",
     "watch": "thestralui-build --skip-native --keep-env-target --watch",

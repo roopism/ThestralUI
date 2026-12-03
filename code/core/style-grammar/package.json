@@ -71,10 +71,6 @@
       "default": "./dist/esm/v6ThemeNames.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "bench": "bun bench/parse-cost.mjs",
     "generate:rust": "bun scripts/generateRustGrammar.ts",

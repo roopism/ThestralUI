@@ -3,9 +3,5 @@
   "version": "3.3.3",
   "license": "UNLICENSED",
   "sideEffects": true,
-  "main": "index.js",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  }
+  "main": "index.js"
 }

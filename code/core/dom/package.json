@@ -33,10 +33,6 @@
       "default": "./dist/esm/index.mjs"
     }
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
-  },
   "scripts": {
     "build": "thestralui-build --exclude __tests__",
     "watch": "thestralui-build --exclude __tests__ --watch",
