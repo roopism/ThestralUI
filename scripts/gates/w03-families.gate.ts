@@ -152,16 +152,13 @@ async function inspect(writeApi = false) {
         if (binding?.component) components.push(binding)
       }
       if (!components.length) continue
-      const demo = f.doc
-        ? (/^demoName:\s*([^\n]+)/m.exec(has(f.doc))?.[1]?.trim() ?? '')
-        : ''
       const related = (path: string, b: Binding) => {
         if (
           ![...(aliases.get(b.symbol) ?? [])].some((key) => evidence.get(path)?.has(key))
         )
           return false
         if (!titles.has(path)) titles.set(path, scenarioTitles(path))
-        return coversFamily(path, f.id, b.key, demo, titles.get(path)!)
+        return coversFamily(path, f.id, b.key, titles.get(path)!)
       }
       for (const [kind, files, pattern] of [
         ['story', f.stories, storyPattern],

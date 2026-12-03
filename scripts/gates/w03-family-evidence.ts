@@ -201,21 +201,20 @@ export function scenarioTitles(path: string) {
 }
 
 // A layout wrapper or provider may appear in an unrelated scenario. The file or an
-// executed test title must also name the family, its binding, or its documented demo.
+// executed test title must also name the family or its binding.
 export function coversFamily(
   path: string,
   family: string,
   binding: string,
-  demo: string,
   titles: Iterable<string>
 ) {
-  const names = [family, demo, binding.split(':').pop()!].filter(
+  const names = [family, binding.split(':').pop()!].filter(
     (s) => s && !['Root', 'Item'].includes(s)
   )
   const words = [
     basename(path)
       .replace(/\.test\..+$/, '')
-      .replace(/Demo\.tsx?$/, ''),
+      .replace(/Fixture\.tsx?$/, ''),
     ...titles,
   ]
   const normal = (value: string) => value.replace(/[^a-z0-9]/gi, '').toLowerCase()

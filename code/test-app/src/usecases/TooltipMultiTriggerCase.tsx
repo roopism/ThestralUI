@@ -1,7 +1,6 @@
 import { useState, useCallback, useRef } from 'react'
 import { Tooltip, TooltipGroup, YStack, SizableText, XStack } from 'thestralui'
 
-// test case: matches production PromoLinksRow on github.com/roopism/thestralUI
 // single scoped tooltip with multiple triggers, animatePosition, TooltipGroup
 // rapidly hovering between them should:
 // 1. keep the arrow centered on the tooltip content (no displacement)

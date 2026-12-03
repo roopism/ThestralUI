@@ -1,4 +1,5 @@
 import { ContextMenu, Text } from 'thestralui'
+import { RecordMenuItems } from './RecordMenuItems'
 
 export function ContextMenuFixture() {
   return (
@@ -8,9 +9,11 @@ export function ContextMenuFixture() {
       </ContextMenu.Trigger>
       <ContextMenu.Portal>
         <ContextMenu.Content bg="background" p="3">
-          <ContextMenu.Item key="inspect" textValue="Inspect record">
-            <ContextMenu.ItemTitle>Inspect record</ContextMenu.ItemTitle>
-          </ContextMenu.Item>
+          <ContextMenu.Arrow />
+          <ContextMenu.Preview>
+            <Text>Selected record</Text>
+          </ContextMenu.Preview>
+          <RecordMenuItems context />
         </ContextMenu.Content>
       </ContextMenu.Portal>
     </ContextMenu>

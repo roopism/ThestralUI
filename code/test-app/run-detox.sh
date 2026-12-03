@@ -21,7 +21,7 @@
 #   SKIP_BUILD=1        - Skip build check entirely
 #   SKIP_METRO=1        - Don't start Metro (assume it's running)
 #   DETOX_DEVICE=name   - iOS simulator device type (default: iPhone 16)
-#   DETOX_METRO_PORT=n  - Metro port reserved for Detox (default: 8082 on iOS, 8081 on Android)
+#   DETOX_METRO_PORT=n  - Metro port reserved for Detox (default: 9034)
 #
 
 set -e

@@ -1,6 +1,20 @@
 import { expect, test, type Page } from '@playwright/test'
 import { families, schemes, viewports } from './matrix'
 
+async function expectRecordActions(page: Page) {
+  const inspect = page.getByRole('menuitem', { name: 'Inspect record' })
+  await expect(inspect).toBeVisible()
+  await expect(inspect.locator('svg')).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Read only' })).toBeDisabled()
+  await expect(page.getByRole('menuitem', { name: 'Remove record' })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Move to' })).toHaveAttribute(
+    'aria-haspopup',
+    'menu'
+  )
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Pinned' })).toBeChecked()
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Archived' })).not.toBeChecked()
+}
+
 const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
   async Accordion(page) {
     const trigger = page.getByRole('button', { name: /Inspection details/ })
@@ -28,19 +42,37 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await expect(
       page.getByRole('button', { name: 'Disabled', exact: true })
     ).toBeDisabled()
+    for (const name of ['Leading icon', 'Trailing icon', 'Composed icon']) {
+      await expect(page.getByRole('button', { name }).locator('svg')).toBeVisible()
+    }
+    const large = await page.getByRole('button', { name: 'Leading icon' }).boundingBox()
+    const compact = await page.getByRole('button', { name: 'Compact' }).boundingBox()
+    expect(large!.height).toBeGreaterThan(compact!.height)
   },
   async Card(page) {
     await page.getByRole('button', { name: 'Inspect entries' }).first().focus()
     await expect(page.getByText('Record summary').first()).toBeVisible()
+    await expect(page.getByText('Review summary')).toBeVisible()
+    await expect(page.getByRole('img', { name: 'Record chart' })).toHaveCount(2)
+    const first = await page.getByTestId('summary-card-md').boundingBox()
+    const second = await page.getByTestId('summary-card-lg').boundingBox()
+    if (page.viewportSize()!.width === viewports.phone.width) {
+      expect(second!.y).toBeGreaterThan(first!.y + first!.height)
+    } else {
+      expect(second!.x).toBeGreaterThan(first!.x + first!.width)
+    }
   },
   async Checkbox(page) {
     const checkbox = page.getByRole('checkbox').first()
     await checkbox.click()
     await expect(checkbox).toBeChecked()
+    await expect(page.getByRole('checkbox', { name: 'Reviewed' })).toBeChecked()
+    await expect(page.getByRole('checkbox', { name: 'Locked' })).toBeDisabled()
   },
   async ContextMenu(page) {
     await page.getByText('Context target').click({ button: 'right' })
     await expect(page.getByText('Inspect record')).toBeVisible()
+    await expectRecordActions(page)
   },
   async Dialog(page) {
     await page.getByRole('button', { name: 'Show Dialog' }).click()
@@ -101,6 +133,7 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
   async Menu(page) {
     await page.getByRole('button', { name: 'Open', exact: true }).click()
     await expect(page.getByText('Inspect record')).toBeVisible()
+    await expectRecordActions(page)
   },
   async Popover(page) {
     await page.getByRole('button', { name: 'Open editor' }).click()
@@ -186,6 +219,15 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     const toggle = page.getByLabel('Center aligned').first()
     await toggle.click()
     await expect(toggle).toHaveAttribute('data-state', 'on')
+    for (const orientation of ['horizontal', 'vertical']) {
+      const flags = page.getByRole('group', { name: orientation + ' flags' })
+      const pin = flags.getByRole('button', { name: 'Pin' })
+      const watch = flags.getByRole('button', { name: 'Watch' })
+      await pin.click()
+      await watch.click()
+      await expect(pin).toHaveAttribute('data-state', 'on')
+      await expect(watch).toHaveAttribute('data-state', 'on')
+    }
   },
   async Tooltip(page) {
     await page.getByRole('button').first().hover()

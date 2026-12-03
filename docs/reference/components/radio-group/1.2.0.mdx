@@ -4,7 +4,6 @@ description: A group of radio buttons
 name: radio-group
 component: RadioGroup
 package: radio-group
-demoName: RadioGroup
 ---
 
 # RadioGroup
@@ -28,31 +27,18 @@ demoName: RadioGroup
 
 <HeroContainer showAnimationDriverControl>
   <Tabs.Content value="styled" justifyContent="center" alignItems="center" width="100%">
-    <RadioGroupDemo />
   </Tabs.Content>
   <Tabs.Content value="unstyled" justifyContent="center" alignItems="center" width="100%">
-    <RadioGroupCustomDemo />
   </Tabs.Content>
   <Tabs.Content value="headless" justifyContent="center" alignItems="center" width="100%">
-    <RadioGroupHeadlessDemo />
   </Tabs.Content>
 </HeroContainer>
 
 <Tabs.Content value="styled">
-```tsx hero template=RadioGroup
-
-```
 </Tabs.Content>
 <Tabs.Content value="unstyled">
-```tsx hero template=RadioGroupCustom
-
-```
-
 </Tabs.Content>
 <Tabs.Content value="headless">
-```tsx hero template=RadioGroupHeadless
-
-```
 </Tabs.Content>
 
 <Highlights
@@ -125,19 +111,11 @@ a bit further. It doesn't add any types for `size` or `unstyled`, and it won't
 automatically apply the `active` theme. If does pass the `checked` prop down as
 indicated in the types of `createRadioGroup`.
 
-```tsx template=RadioGroupCustom
-
-```
-
 </Tabs.Content>
 
 <Tabs.Content value="headless">
 
 Using the `useRadioGroup` and `useRadioGroupItem` API, you can make your own RadioGroup from scratch.
-
-```tsx template=RadioGroupHeadless
-
-```
 
 </Tabs.Content>
 

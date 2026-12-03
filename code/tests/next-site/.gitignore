@@ -4,3 +4,4 @@
 .turbo
 out
 .env*.local
+public/thestralui.generated.css

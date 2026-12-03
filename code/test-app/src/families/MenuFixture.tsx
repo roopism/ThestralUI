@@ -1,4 +1,5 @@
 import { Button, Menu } from 'thestralui'
+import { RecordMenuItems } from './RecordMenuItems'
 
 export function MenuFixture() {
   return (
@@ -8,9 +9,10 @@ export function MenuFixture() {
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Content bg="background" p="3">
-          <Menu.Item key="inspect" textValue="Inspect record">
-            <Menu.ItemTitle>Inspect record</Menu.ItemTitle>
-          </Menu.Item>
+          <Menu.Arrow />
+          <Menu.ScrollView>
+            <RecordMenuItems />
+          </Menu.ScrollView>
         </Menu.Content>
       </Menu.Portal>
     </Menu>

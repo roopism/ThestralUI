@@ -554,9 +554,8 @@ jobs:
           arch: x86_64
           profile: pixel_4
           avd-name: test
-          # 4G ram + 1G heap (was 2G/512M) - the test-app JS bundle eagerly imports
-          # all 192 test cases, so first launch under software graphics needs more headroom
-          # to let the main looper idle within AndroidX's 45s startActivitySync timeout.
+          # Allow the main looper to idle within AndroidX's 45s startActivitySync
+          # timeout when the emulator first launches the harness under software graphics.
           ram-size: 4096M
           heap-size: 1024M
           disk-size: 4G

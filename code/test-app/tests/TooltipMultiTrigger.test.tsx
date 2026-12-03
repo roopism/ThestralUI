@@ -45,7 +45,9 @@ test.describe('Tooltip multi-trigger rapid hover', () => {
     await expect(content).toBeVisible({ timeout: 2000 })
 
     const label = page.locator('#tip-label')
-    await expect(label).toContainText('Expert', { timeout: 2000 })
+    await expect(label).toHaveText('Advance to the following workspace', {
+      timeout: 2000,
+    })
   })
 
   test('arrow stays aligned with hovered trigger after switch', async ({ page }) => {
