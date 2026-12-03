@@ -14,7 +14,6 @@ const toolPackages = new Set([
   '@thestralui/native-bundle',
   '@thestralui/native-ci',
   '@thestralui/vite-plugin-internal',
-  'bento-get',
   'create-thestralui',
   'thestralui-language-service',
 ])
@@ -31,7 +30,7 @@ const componentPackages = new Set(['@thestralui/logo', '@thestralui/local-icons'
 const testPath =
   /(?:^|\/)(?:catalog|tests?|fixtures?|__tests__|__fixtures__|__mocks__|test-utils(?:-[^/.]+)?|\.storybook|demos?)(?:\/|\.|$)|\.(?:test(?:-d)?|spec|stories)(?:\.|$)/
 const testWorkspace =
-  /(?:^code\/(?:tests|demos|kitchen-sink(?:-go|-shared)?)(?:\/|$)|\/(?:[^/]+-tests?|test-design-system)$)/
+  /(?:^code\/(?:tests|test-app(?:-go)?)(?:\/|$)|\/(?:[^/]+-tests?|test-design-system)$)/
 
 function layer(pkg: Workspace) {
   if (testWorkspace.test(pkg.dir) || toolPackages.has(pkg.name)) return 4

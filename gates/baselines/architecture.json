@@ -545,184 +545,176 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cf205643238b5259725a4769d2dde7b9f889686a6f2da5c993cc2fd38ef47c5a",
-      "path": "code/demos/src/useOnIntersecting.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: new IntersectionObserver((entries) => { currentEntries = refs.map((ref, index) => { return ( entries.find((x) => x.target === ref.current) ?? currentEntries[index] ?? null ) }) dispose?.() dispose = onIntersectEvent(currentEntries) || null }, options)",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3f146e224699f07a95165a56af9ed29d7cf93d9973cc38e8f4556a07b0dfed7d",
-      "path": "code/kitchen-sink/src/components/TimedRender.tsx",
+      "fingerprint": "9ccaf3109ebb3cb3787d0d1d8bacf4aa1803a98021cb23a8219538f3434b2749",
+      "path": "code/test-app/src/components/TimedRender.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0c9405d8abc8aefd98504ec761ce272e1cfd3d3084e7c81c637c98efddd9deba",
-      "path": "code/kitchen-sink/src/usecases/AnimationComprehensiveCase.tsx",
+      "fingerprint": "9bcbc831944d1d99cbb27ef6cca9a86ef4a19d65de0ce880846a120e433a52a6",
+      "path": "code/test-app/src/usecases/AnimationComprehensiveCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: getComputedStyle(elementRef.current)",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6422c8fd2a2464f7f8e6c35b0ee9d7ab3069242407d97a3ac337de3d6e5651eb",
-      "path": "code/kitchen-sink/src/usecases/Benchmark.tsx",
+      "fingerprint": "c54c140f76680a50d69b483cc1f9a7e14a3e029a19fb2b8f1bf54157a012f6e4",
+      "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d1ecb13c3170212c41feac7fc4668a0fc574b258ab427c08c8f95354954b5355",
-      "path": "code/kitchen-sink/src/usecases/CrashAdaptSheet.tsx",
+      "fingerprint": "96a3d43f8a8f283c76cc3db11b4487693f5cd19dfc26017600ee431ef8f5b755",
+      "path": "code/test-app/src/usecases/CrashAdaptSheet.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3f1fd4616ac33eb148414f8dc2883f4205adf1582415a361a8403572d27626fe",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeDebug.tsx",
+      "fingerprint": "dbd32fab0bfc6f150093a1fa05accf016e7a45d10dd401e636c97adc2cad41d1",
+      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: document.addEventListener",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "aceebc480b3eb66c0000d8c8a65fe186b6267b16ab5162d42915b735da00fc1a",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeDebug.tsx",
+      "fingerprint": "50003a81ebba01619978405734f7ba482779307e1a3b0c2159ad05d55fcf590a",
+      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: document.removeEventListener",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ac3db53571902b39f70fd74b02ce1abbcd03eb2fdbe07c3b21a57044b7e67785",
-      "path": "code/kitchen-sink/src/usecases/DialogScopedCase.tsx",
+      "fingerprint": "6c44ee4bdd12816051627b9ec6828cc1c3cd98fbb14c2a60c7b822b512d71005",
+      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: window.location",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cfddf380203f570ca46c19b2166053147451b5c37a3fcd439bc125b94663a02f",
-      "path": "code/kitchen-sink/src/usecases/MediaQueries.tsx",
+      "fingerprint": "909b5f6466e972d1e87fa4e17bf636ecf797fc84457d29fef5e0055b9641f8db",
+      "path": "code/test-app/src/usecases/MediaQueries.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "16a94d74faafafb4cb3b62b287dcad13dba515442e246a988618f045adf3b227",
-      "path": "code/kitchen-sink/src/usecases/NestedPressExclusive.tsx",
+      "fingerprint": "0e3a0a974b58baab1d559237b8bf872cad698f1854471fbbe4f366fc9e1181b8",
+      "path": "code/test-app/src/usecases/NestedPressExclusive.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "136bb25b0e0f31d88bbf8cb3f2b547ceec1f9d7948630218715cc2bd5c8fb2a1",
-      "path": "code/kitchen-sink/src/usecases/PopoverScopedCase.tsx",
+      "fingerprint": "ad8b043863cf54d1770b8f7f8516de7619995a0d4221c8039e0b4400c8336753",
+      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: window.location",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "066718af29cc048a4c0efed01c8957352ae2faed407785549d9b853262085117",
-      "path": "code/kitchen-sink/src/usecases/PressStyleScrollStuck.tsx",
+      "fingerprint": "01e75f170e862c42abd3d6c20c0fc92ca427776fc9ea3c929df54b37ad363257",
+      "path": "code/test-app/src/usecases/PressStyleScrollStuck.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "818b4633032060526c00433f9549bf42a4a6ddacdddb76cdf4f478bf5bb7aadc",
-      "path": "code/kitchen-sink/src/usecases/RawAnimatedValueCase.tsx",
+      "fingerprint": "71421e597d5aa3ebda80dc55529b63697b5dd5c349bc4ac2b7c75b093e938262",
+      "path": "code/test-app/src/usecases/RawAnimatedValueCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "be27ed5343f785031e813223f33443f23141d39f979cdca9fff6c0503a670e19",
-      "path": "code/kitchen-sink/src/usecases/ScrollViewRefCase.tsx",
+      "fingerprint": "9e42c05eae28b8fa2fd3e19bc615ed039b8302156e7a1ba9bc87dd0240ddc93f",
+      "path": "code/test-app/src/usecases/ScrollViewRefCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: node instanceof HTMLElement",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fda92724e610baa5cad44a6fd2d94a7144509381bb192a24e2702d42bebb917f",
-      "path": "code/kitchen-sink/src/usecases/SheetScrollableDrag.tsx",
+      "fingerprint": "c6c4701a27ef0b5017f06ef5bec0deaab003f1be653bb08b701b95324f24750b",
+      "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports @thestralui/native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "89c96ba361b7ad62fde4c2398ea3671d5a6a0a114300ef6bf8d21d1b1b0c5ed8",
-      "path": "code/kitchen-sink/src/usecases/SheetScrollableDrag.tsx",
+      "fingerprint": "53273c84080ab39a1a5203e541ce2de42cd0db663b506b06e6e2b264d8c9d665",
+      "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "58f651768724516af16dd8156a08d09566b79ff2d235ca6aa8945f71a2d7c4d5",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
+      "fingerprint": "5bf88834300b73b06dfcaf3a91dcc76c6c9da9818ea87c52bbcbf8add3cf44cf",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "94034e3cd5906c625223255d6905dc387392ca159489362113912bf99b670fa0",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardCase.tsx",
+      "fingerprint": "8988833dcde71f19ccce81d5e073c0da11456ae1e210880e698a8020972b511b",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "572ab4189bba99d008b2e8dab411e2a30da2c336c8d8e8333368327c3e6ff717",
-      "path": "code/kitchen-sink/src/usecases/SlowThemeReRender.tsx",
+      "fingerprint": "bfcd48ec6e0c9788d77339676b3915254197543bd720274cfae409ce1b4a6819",
+      "path": "code/test-app/src/usecases/SlowThemeReRender.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4e0af0a0443d15bbeee2b20b522b5643c40e05ec5997dd92757c533cd357fa29",
-      "path": "code/kitchen-sink/src/usecases/StyleStabilityBench.tsx",
+      "fingerprint": "838ba8c8c65c0a5c61f0bba95f428c5d6600dcf1043b8b8ed5b672403fef8cba",
+      "path": "code/test-app/src/usecases/StyleStabilityBench.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7092eeac58ac53b479f0ee1e628c8df769d871ddcaef9391ce04eacc21cbbec9",
-      "path": "code/kitchen-sink/src/usecases/ThemeMutation.tsx",
+      "fingerprint": "4d8f6599f5734c3cbdd37d4fb27947e3b5cb3e4d3f78dcc8bf5f5736502f00b8",
+      "path": "code/test-app/src/usecases/ThemeMutation.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0c4f933d9180f26964857cf26b9c7ad0bafba78d9821ec641c5613bde6e62162",
-      "path": "code/kitchen-sink/src/usecases/ThemeUpdateNativeCase.tsx",
+      "fingerprint": "c27b336ab12c927d5b709449ac694e6e6a116fb5dc1c1e79d9fa9f5235e32ed8",
+      "path": "code/test-app/src/usecases/ThemeUpdateNativeCase.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6faa51c67e0c60c58394814ff594c2ea231a950899c3297ba4cbb8b3ce6a3011",
-      "path": "code/kitchen-sink/src/usecases/ZIndex.tsx",
+      "fingerprint": "acc87d646d2eb3853becd0c70f12165d083cc039b4dfd7d223c3e8156cc89523",
+      "path": "code/test-app/src/usecases/ZIndex.tsx",
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",

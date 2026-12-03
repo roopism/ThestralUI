@@ -1,0 +1,11 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      directUseCase: TabsFixture
+- assertVisible: 'Profile'
+# Test: tabs are clickable
+- tapOn: 'Notifications'
+- tapOn: 'Profile'

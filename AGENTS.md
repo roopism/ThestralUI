@@ -1,7 +1,6 @@
 # ThestralUI — agent operating contract
 
-`CLAUDE.md` is a symlink to this file, so Claude, Codex, and every other agent
-read the same rules. Put durable, repo-wide agent guidance here.
+Keep durable, repository-wide guidance in this file.
 
 ## Finish what you start, then merge it back
 
@@ -88,72 +87,30 @@ keep commits to one line, add a trailing "Fixes #" if associated with a GH issue
 
 ## Running Tests
 
-### Kitchen Sink Tests
+### Web and native integration tests
 
-The kitchen-sink package contains the main integration tests for ThestralUI components. To run these tests:
+The private Expo app in `code/test-app` hosts library regression fixtures. Run these commands in that directory.
 
-1. **Start the web server** (in the background):
+```sh
+bun run test:web:setup
+bun run test:web
+```
 
-   ```bash
-   cd code/kitchen-sink
-   bun run start:web
-   ```
+Playwright starts the test server on port 9000. To inspect a fixture separately, run `bun run start:web` and open `http://localhost:7979/?test=SelectFocusScopeCase`.
 
-   To open a specific test case in the browser:
+```sh
+bun run test:web:driver tests/PopoverFocusScope.test.tsx --project=default
+bun run test:web:driver --project=animated-css
+bun run detox:run:ios
+bun run detox:run:android
+bun run test:native:maestro
+```
 
-   ```bash
-   open "http://localhost:7979/?test=YourTestCaseName"
-   ```
-
-   Test case names match the file names in `code/kitchen-sink/src/usecases/` (e.g., `SelectFocusScopeCase`).
-
-   To open a component demo:
-
-   ```bash
-   open "http://localhost:7979/?demo=Select"
-   ```
-
-   Demo names match files in `code/demos/src/` without the `Demo` suffix (e.g., `Select` for `SelectDemo.tsx`).
-
-2. **Run all web tests** with different animation drivers:
-
-   ```bash
-   bun run test:web
-   ```
-
-   This uses `run-tests-parallel.ts` which first runs `default` + `webkit` projects sequentially, then runs the three animated web driver projects (`css`, `reanimated`, `motion`) in parallel against a single shared dev server.
-
-3. **Run tests with a specific animation driver**:
-
-   ```bash
-   # Using env var + playwright --project flag
-   cd code/kitchen-sink
-   NODE_ENV=test THESTRALUI_TEST_ANIMATION_DRIVER=css npx playwright test --project=animated-css
-
-   # Available projects: animated-css, animated-reanimated, animated-motion
-   ```
-
-4. **Run a specific test file**:
-
-   ```bash
-   # Using playwright directly
-   cd code/kitchen-sink
-   npx playwright test tests/PopoverFocusScope.test.tsx
-
-   # Or with a specific driver
-   NODE_ENV=test THESTRALUI_TEST_ANIMATION_DRIVER=css npx playwright test tests/YourTest.animated.test.tsx --project=animated-css
-   ```
-
-5. **Debug tests**:
-   ```bash
-   bun run test:web:debug
-   # or
-   npx playwright test --debug
-   ```
+The full web run exercises the default and WebKit suites and the CSS, Reanimated and Motion projects. Case modules live in `code/test-app/src/usecases`.
 
 ### Test Structure
 
-Tests are located in `code/kitchen-sink/tests/` and follow these naming conventions:
+Tests are located in `code/test-app/tests/` and follow these naming conventions:
 
 - `ComponentName.test.tsx` - Standard tests that run ONCE with the default animation driver
 - `ComponentName.animated.test.tsx` - Animation-dependent tests that run with all web animation drivers (css, reanimated, motion)

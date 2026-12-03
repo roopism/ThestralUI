@@ -40,17 +40,17 @@ Is a bit easier but runs on One (the One framework, `one dev`).
 If you are ok to build the native apps, then:
 
 ```bash
-bun run kitchen-sink
+bun run test-app
 ```
 
 That requires building the native apps:
 
 ```bash
 # Android
-bun run kitchen-sink:build:android
+bun run test-app:build:android
 
 # iOS
-bun run kitchen-sink:build:ios
+bun run test-app:build:ios
 ```
 
 ### Running web
@@ -104,11 +104,13 @@ second parse is convenient.
 Install browser binaries before first run:
 
 ```bash
-cd code/kitchen-sink
-bun run test:web:setup   # installs chromium
-bun run start:web        # start dev server (background)
-bun run test:web         # run all web tests
+cd code/test-app
+bun run test:web:setup   # install Chromium, Firefox and WebKit
+bun run test:web         # start the test server on port 9000 and run all web projects
 ```
+
+To inspect one fixture, run `bun run start:web` from the app and open
+`http://localhost:7979/?test=SelectFocusScopeCase`.
 
 #### Detox (iOS E2E tests)
 
@@ -126,7 +128,7 @@ The `run-detox.sh` script will automatically:
 - Build the app if the binary is missing or outdated
 
 ```bash
-cd code/kitchen-sink
+cd code/test-app
 bun run detox:run:ios                              # run all iOS tests
 bun run detox:run:ios "Sheet"                      # filter by test name
 DETOX_DEVICE="iPhone 16 Pro" bun run detox:run:ios # override simulator device
@@ -142,7 +144,7 @@ npx detox clean-framework-cache && npx detox build-framework-cache
 
 All compiler and CSS generation tests live in `code/compiler/static-tests`.
 
-There are many native tests in `code/kitchen-sink/tests`.
+Playwright suites live in `code/test-app/tests`, Detox suites in `code/test-app/e2e`, and Maestro flows in `code/test-app/flows`.
 
 A variety of core tests live in `code/core/core-test`.
 

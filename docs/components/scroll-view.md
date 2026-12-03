@@ -30,7 +30,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| ScrollView ref has scrollTo method | [ScrollViewRef.test.tsx](../../code/kitchen-sink/tests/ScrollViewRef.test.tsx) |
+| ScrollView ref has scrollTo method | [ScrollViewRef.test.tsx](../../code/test-app/tests/ScrollViewRef.test.tsx) |
 
 ## Tokens
 
@@ -42,5 +42,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ScrollViewDemo.tsx](../../code/demos/src/ScrollViewDemo.tsx)
-- Test — [ScrollViewRef.test.tsx](../../code/kitchen-sink/tests/ScrollViewRef.test.tsx)
+- Fixture — [ScrollViewRefCase.tsx](../../code/test-app/src/usecases/ScrollViewRefCase.tsx)
+- Test — [ScrollViewRef.test.tsx](../../code/test-app/tests/ScrollViewRef.test.tsx)

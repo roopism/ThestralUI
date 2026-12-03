@@ -13,7 +13,7 @@
 #
 # configuration (env vars, all optional):
 #   FLOWS_DIR      directory of flow .yaml files            (default: ./flows)
-#   BUNDLE_ID      app to terminate between attempts        (default: com.thestralui.thestraluikitchensink)
+#   BUNDLE_ID      app to terminate between attempts        (default: com.thestralui.thestraluitestapp)
 #   MAX_ATTEMPTS   local attempts per flow (CI records only the first)
 #   SKIP_FLOWS     space-separated basenames to skip; these are util
 #                  sub-flows / warm-ups, not standalone tests
@@ -36,7 +36,7 @@
 set -uo pipefail
 
 FLOWS_DIR="${FLOWS_DIR:-./flows}"
-BUNDLE_ID="${BUNDLE_ID:-com.thestralui.thestraluikitchensink}"
+BUNDLE_ID="${BUNDLE_ID:-com.thestralui.thestraluitestapp}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-3}"
 SKIP_FLOWS="${SKIP_FLOWS-OpenApp.yaml WarmUp.yaml}"
 METRO_PID_FILE="${METRO_PID_FILE:-/tmp/metro-pid}"

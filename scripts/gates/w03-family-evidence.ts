@@ -2,21 +2,19 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import ts from 'typescript-api'
 
-export const storyPattern = /^code\/demos\/src\/.+Demo\.tsx?$/
+export const storyPattern = /^code\/test-app\/src\/(?:families|usecases)\/.+\.tsx?$/
 export const testPattern =
-  /^code\/(?:ui\/components-test|kitchen-sink\/(?:tests|e2e))\/.+\.test\.[cm]?[jt]sx?$/
+  /^code\/(?:ui\/components-test|test-app\/(?:tests|e2e))\/.+\.test\.[cm]?[jt]sx?$/
 
 export function evidenceFiles() {
-  const stories = [...new Bun.Glob('code/demos/src/**/*Demo.tsx').scanSync('.')].sort()
-  const tests = [
-    'code/ui/components-test',
-    'code/kitchen-sink/tests',
-    'code/kitchen-sink/e2e',
-  ]
+  const stories = [
+    ...new Bun.Glob('code/test-app/src/families/**/*Fixture.tsx').scanSync('.'),
+  ].sort()
+  const tests = ['code/ui/components-test', 'code/test-app/tests', 'code/test-app/e2e']
     .flatMap((dir) => [...new Bun.Glob(dir + '/**/*.test.{ts,tsx,js,jsx}').scanSync('.')])
     .sort()
   const cases = [
-    ...new Bun.Glob('code/kitchen-sink/src/usecases/**/*.{ts,tsx}').scanSync('.'),
+    ...new Bun.Glob('code/test-app/src/usecases/**/*.{ts,tsx}').scanSync('.'),
   ].sort()
   return { stories, tests, cases }
 }
@@ -86,8 +84,7 @@ export function evidenceIndex(paths: string[], fixtures: string[]) {
           ) ?? []
         )
         const name = strings.get('name')
-        const fixture =
-          name && byName.get(strings.get('type') === 'demo' ? name + 'Demo' : name)
+        const fixture = name && byName.get(name)
         if (fixture) cases.add(fixture)
       }
       if (
@@ -104,9 +101,8 @@ export function evidenceIndex(paths: string[], fixtures: string[]) {
             if (fixture) cases.add(fixture)
           }
           if (ts.isStringLiteralLike(n)) {
-            const match = /[?&](test|demo)=([\w]+)/.exec(n.text)
-            const fixture =
-              match && byName.get(match[2] + (match[1] === 'demo' ? 'Demo' : ''))
+            const match = /[?&]test=([\w]+)/.exec(n.text)
+            const fixture = match && byName.get(match[1])
             if (fixture) cases.add(fixture)
           }
           ts.forEachChild(n, urls)

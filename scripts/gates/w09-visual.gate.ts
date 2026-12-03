@@ -1,15 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  engines,
-  families,
-  schemes,
-  viewports,
-} from '../../code/kitchen-sink/visual/matrix'
+import { engines, families, schemes, viewports } from '../../code/test-app/visual/matrix'
 import type { Gate } from './run'
 
-const visualDir = 'code/kitchen-sink/visual'
+const visualDir = 'code/test-app/visual'
 
 export function compareScreenshots(root: string) {
   execFileSync(

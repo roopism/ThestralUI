@@ -50,7 +50,7 @@ export function rosterSuites(root = process.cwd()): Suite[] {
     const pkg = relative(root, cwd)
     let path = relative(cwd, join(root, file))
     const runner: Runner | undefined =
-      pkg === 'code/kitchen-sink' && path.startsWith('e2e/')
+      pkg === 'code/test-app' && path.startsWith('e2e/')
         ? 'detox'
         : /['"](?:@playwright\/test|playwright\/test)['"]/.test(content)
           ? 'playwright'
@@ -117,12 +117,6 @@ export function rosterSuites(root = process.cwd()): Suite[] {
       if (file.includes('.test-d.')) options.push('--typecheck')
     }
     if (runner === 'playwright' && pkg === 'code/sandbox') env.TEST_MODE = 'both'
-    if (
-      runner === 'playwright' &&
-      pkg === 'code/kitchen-sink' &&
-      path.startsWith('screenshots/')
-    )
-      options.push('--config', 'playwright-screenshot.config.ts')
     for (const project of runner === 'detox'
       ? ['ios', 'android']
       : [runner === 'vitest' ? 'unit' : '']) {

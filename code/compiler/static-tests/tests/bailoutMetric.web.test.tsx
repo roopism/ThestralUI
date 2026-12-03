@@ -1,4 +1,4 @@
-// the decision-24 standing metric: how much of kitchen-sink compiles to the
+// the decision-24 standing metric: how much of test-app compiles to the
 // static fast path. run on demand:
 //   bun run test:bailout-metric
 // found/lowered/flattened/bailed come from the compiler's own LoweredModuleStats;
@@ -62,10 +62,10 @@ const structuralClassJustifications = {
 } as const
 
 test.skipIf(!process.env.BAILOUT_METRIC)(
-  'kitchen-sink usecase bailout rate',
+  'test-app usecase bailout rate',
   { timeout: 300_000 },
   async () => {
-    const dir = resolve(process.cwd(), '../../kitchen-sink/src/usecases')
+    const dir = resolve(process.cwd(), '../../test-app/src/usecases')
     const files = readdirSync(dir)
       .filter((name) => name.endsWith('.tsx'))
       .sort()

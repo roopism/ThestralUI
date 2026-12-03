@@ -218,8 +218,8 @@ interface SheetProps {
 3. `code/core/native/src/setup-keyboard-controller.web.ts`
 4. `code/ui/sheet/src/useKeyboardControllerSheet.ts`
 5. `code/ui/sheet/src/useKeyboardControllerSheet.native.ts`
-6. `code/kitchen-sink/src/usecases/SheetKeyboardDragCase.tsx`
-7. `code/kitchen-sink/e2e/SheetKeyboardDrag.test.ts`
+6. `code/test-app/src/usecases/SheetKeyboardDragCase.tsx`
+7. `code/test-app/e2e/SheetKeyboardDrag.test.ts`
 
 ### Modify
 
@@ -268,7 +268,7 @@ describe('SheetKeyboardDrag - Keyboard Controller Integration', () => {
 
 ```bash
 # 1. Start metro in background
-cd code/kitchen-sink && yarn start > /tmp/metro.log 2>&1 &
+cd code/test-app && bun run start > /tmp/metro.log 2>&1 &
 
 # 2. Build app once
 detox build -c ios.sim.debug

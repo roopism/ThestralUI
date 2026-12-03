@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import {
   checkFlow,
   devices,
-  kitchen,
+  testApp,
   readRoster,
   requireProfileOwner,
   verifyParity,
@@ -37,23 +37,20 @@ export default {
     readRoster(process.cwd())
     const policy = readFileSync('.github/CODEOWNERS', 'utf8')
     for (const file of [
-      kitchen + '/e2e/android-profiles.json',
+      testApp + '/e2e/android-profiles.json',
       'scripts/native-lanes/android.ts',
       'scripts/native-lanes/ios.ts',
     ]) {
       requireProfileOwner(policy, file)
     }
-    const app = JSON.parse(readFileSync(kitchen + '/app.json', 'utf8')).expo
+    const app = JSON.parse(readFileSync(testApp + '/app.json', 'utf8')).expo
     assert.equal(app.android.package, app.ios.bundleIdentifier)
-    const kitchenIds = collectIds([kitchen + '/src', 'code/demos/src'])
-    const registry = readFileSync(kitchen + '/src/usecases/index.native.ts', 'utf8')
-    const navigation = readFileSync(
-      kitchen + '/src/features/testcases/screen.tsx',
-      'utf8'
-    )
+    const appIds = collectIds([testApp + '/src'])
+    const registry = readFileSync(testApp + '/src/usecases/index.native.ts', 'utf8')
+    const navigation = readFileSync(testApp + '/src/App.native.tsx', 'utf8')
     if (navigation.includes('testID={`test-case-${page}`}')) {
       for (const match of registry.matchAll(/^\s+(\w+): \(\) =>/gm))
-        kitchenIds.add('test-case-' + match[1])
+        appIds.add('test-case-' + match[1])
     }
     const consumer = 'scripts/native-lanes/consumer'
     const consumerId = JSON.parse(readFileSync(consumer + '/app.json', 'utf8')).expo
@@ -64,7 +61,7 @@ export default {
       for (const snippet of checkFlow(
         readFileSync(path, 'utf8'),
         packed ? consumerId.android.package : app.android.package,
-        packed ? consumerIds : kitchenIds
+        packed ? consumerIds : appIds
       )) {
         violations.push({ path, rule: 'maestro-flow', snippet })
       }
@@ -119,7 +116,7 @@ export default {
       )
       run(['scripts/native-lanes/maestro.ts', W12_MAESTRO_ZIP, W12_MAESTRO_DIR])
     } else if (lane === 'web') {
-      run(['x', 'playwright', 'test', '-c', 'playwright.w12.config.ts'], kitchen)
+      run(['x', 'playwright', 'test', '-c', 'playwright.w12.config.ts'], testApp)
     } else if (lane === 'parity' || devices.some((profile) => profile === lane)) {
       const evidence = process.env.W12_EVIDENCE_DIR
       assert(evidence, 'W12_EVIDENCE_DIR is required for ' + lane)

@@ -3,17 +3,17 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import type { JSONReport, JSONReportSuite } from '@playwright/test/reporter'
-import { browserMatrixProjects } from '../../code/kitchen-sink/browser-matrix-setup'
+import { browserMatrixProjects } from '../../code/test-app/browser-matrix-setup'
 import type { Violation } from '../lib/exceptions'
 import type { Gate } from './run'
 
 export default {
   name: 'w09-browser',
   description:
-    'Run the full non-animated kitchen-sink roster on Chromium, Firefox and WebKit.',
+    'Run the full non-animated test-app roster on Chromium, Firefox and WebKit.',
   async run() {
     const projects = browserMatrixProjects()
-    const kitchen = resolve('code/kitchen-sink')
+    const testApp = resolve('code/test-app')
     const temp = await mkdtemp(join(tmpdir(), 'thestralui-browser-matrix-'))
     const reportPath = join(temp, 'results.json')
     try {
@@ -31,7 +31,7 @@ export default {
           join(temp, 'artifacts'),
         ],
         {
-          cwd: kitchen,
+          cwd: testApp,
           env: {
             ...process.env,
             NODE_ENV: 'test',
@@ -78,7 +78,7 @@ export default {
             if (test.status !== 'expected' || result.status !== 'passed') {
               const snippet = engine + ' | ' + title + ' | ' + result.status
               violations.push({
-                path: 'code/kitchen-sink/tests/' + spec.file,
+                path: 'code/test-app/tests/' + spec.file,
                 line: spec.line,
                 rule: 'engine',
                 snippet,
@@ -94,7 +94,7 @@ export default {
       if (!cases.size) throw Error('Playwright discovered no browser cases')
       for (const file of new Bun.Glob(
         '**/*.{test,spec}.{ts,tsx,js,jsx,mjs,cjs,mts,cts}'
-      ).scanSync(join(kitchen, 'tests'))) {
+      ).scanSync(join(testApp, 'tests'))) {
         if (!/\.animated\.test\./.test(file) && !files.has(file))
           throw Error('Browser matrix omitted ' + file)
       }

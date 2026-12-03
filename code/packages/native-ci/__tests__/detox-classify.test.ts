@@ -137,9 +137,9 @@ FAIL e2e/TabsOnInteraction.test.ts (240.123 s)
   ● TabsOnInteraction › should fire onInteraction with layout for the default selected tab
 
     An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
-    Simulator device failed to launch com.thestralui.thestraluikitchensink.
+    Simulator device failed to launch com.thestralui.thestraluitestapp.
     Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
-    	The request to open "com.thestralui.thestraluikitchensink" failed.
+    	The request to open "com.thestralui.thestraluitestapp" failed.
 `
 
 // June 17: teardown timeout causing cascading worker failure
@@ -214,7 +214,7 @@ FAIL e2e/CompilerExtraction.test.ts (208.657 s)
 
       at Timeout.<anonymous> (e2e/utils/detox.ts:84:43)
 
-15:55:37.032 detox[35782] i "/usr/bin/xcrun simctl get_app_container 1556EED5 com.thestralui.thestraluikitchensink" failed with error = Error: Command failed: /usr/bin/xcrun simctl get_app_container 1556EED5 com.thestralui.thestraluikitchensink
+15:55:37.032 detox[35782] i "/usr/bin/xcrun simctl get_app_container 1556EED5 com.thestralui.thestraluitestapp" failed with error = Error: Command failed: /usr/bin/xcrun simctl get_app_container 1556EED5 com.thestralui.thestraluitestapp
 15:55:37.038 detox[35782] i An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
 15:57:19.359 detox[35782] i safeLaunchApp: attempt 1 failed (connect timeout), retrying after 3000ms timed out after 70000ms
 FAIL e2e/SheetFitKeyboardSafeArea.test.ts (235.322 s)

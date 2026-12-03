@@ -217,8 +217,8 @@ describe('G1 temporary manifests', () => {
   })
 
   test('normalizes bin metadata while preserving V3 executable targets', () => {
-    const bentoSource: PackageManifest = {
-      name: 'bento-get',
+    const unscopedCliSource: PackageManifest = {
+      name: 'sample-cli',
       version: '3.0.0-beta.0',
       bin: 'dist/cli.mjs',
     }
@@ -235,14 +235,14 @@ describe('G1 temporary manifests', () => {
         thestralui: './dist/index.cjs',
       },
     }
-    const bentoOriginal = structuredClone(bentoSource)
+    const unscopedCliOriginal = structuredClone(unscopedCliSource)
     const nativeCiOriginal = structuredClone(nativeCiSource)
     const cliOriginal = structuredClone(cliSource)
     const normalize = (source: PackageManifest, directory: string) =>
       createTemporaryPackManifest(source, new Map(), '/repo', directory)
 
-    expect(normalize(bentoSource, 'code/packages/bento-get').bin).toEqual({
-      'bento-get': 'dist/cli.mjs',
+    expect(normalize(unscopedCliSource, 'code/packages/sample-cli').bin).toEqual({
+      'sample-cli': 'dist/cli.mjs',
     })
     expect(normalize(nativeCiSource, 'code/packages/native-ci').bin).toEqual({
       'native-ci': 'dist/cli.mjs',
@@ -251,7 +251,7 @@ describe('G1 temporary manifests', () => {
       tama: 'dist/index.cjs',
       thestralui: 'dist/index.cjs',
     })
-    expect(bentoSource).toEqual(bentoOriginal)
+    expect(unscopedCliSource).toEqual(unscopedCliOriginal)
     expect(nativeCiSource).toEqual(nativeCiOriginal)
     expect(cliSource).toEqual(cliOriginal)
   })

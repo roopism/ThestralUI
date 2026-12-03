@@ -1,334 +1,6 @@
 {
   "entries": [
     {
-      "fingerprint": "0a6b0b6ac564d5ab10fd65a28652aef48ead38b188b4a289375ef4b819e7a83c",
-      "path": "code/bento/src/animation/microinteractions/InteractiveCard.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "InteractiveCard Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "47f33a25fd07f34501531fa642fa5c6fe37021748749ab2437376b3a87f6abe5",
-      "path": "code/bento/src/ecommerce/payment/Paywall.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "Paywall Bento example uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "82ebc6c3fa09ae40a7230b4f1cb9bf0ebc657118759ca1aba819b1f0a9fb1646",
-      "path": "code/bento/src/ecommerce/productpage/ProductWithReview.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "ProductWithReview Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c6d891da2b2ea8f7f8195b307211678614d54b9f8520ec7ceed74d5c0f08cda7",
-      "path": "code/bento/src/ecommerce/productpage/ProductWithReview.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "ProductWithReview Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "35bb1f68a5167edf497eaf5c1a667b985e6beb05a1e6be74937d78148e9b7f42",
-      "path": "code/bento/src/elements/datepickers/common/dateParts.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "dateParts Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "01b6678da2ad43be7dbc23a6d664fc60b3b0cadcfdd9547ffc54b76818c3417e",
-      "path": "code/bento/src/elements/dialogs/IosStyleAlert.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "IosStyleAlert Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "aee35b78830840d5e47812df1d0d503a9ed084a9908c58802871eb99e1f57cad",
-      "path": "code/bento/src/elements/list/Chat.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "Chat Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a2d782d13b5c5e75f08ef08b257e68b7e443ae9494257c197b6ab6729c1c8b5b",
-      "path": "code/bento/src/elements/list/Chat.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "Chat Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0113f9baec0374fbb7702f410c41e3e969c25c824be8cb27f095bdef5189a886",
-      "path": "code/bento/src/elements/list/components/Chat/BubbleChat.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "BubbleChat Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "76909c4d2bcfd4e01a96c88d69e6bfacfefd51d8b032e3d64623c6b97b8cec90",
-      "path": "code/bento/src/elements/list/MasonryListExample.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "MasonryListExample Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7a02a1ecc6f538ff67ff5a351d77c808909b9632269933869eca82f6287e13b7",
-      "path": "code/bento/src/elements/pickers/ImagePicker.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "ImagePicker Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c03f574b888b1292f2e45d32cc369f99bdde09fc99fc8d93d5003eab803d58ce",
-      "path": "code/bento/src/forms/inputs/InputGroupedIcons.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputGroupedIcons Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "daeca61eabb840da61c507ad702fc3b5b62e8b08a7584b0afc870251f61a9608",
-      "path": "code/bento/src/forms/inputs/InputWithError.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputWithError Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1539c2722463340b28560bfd84f51a5838405447131733ed928f1a9eee2cd009",
-      "path": "code/bento/src/forms/inputs/OneTimeCodeInput.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "OneTimeCodeInput Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2b3d8df9f49a862713852ef2086befb8e2607b323ba030ee5c4d0ff57f2d56e1",
-      "path": "code/bento/src/forms/inputs/PhoneInput.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "PhoneInput Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "74615c2739c6b5f7b36dc4b37320c3c49011c299f02ee17a6b5fdb5dde2eee4f",
-      "path": "code/bento/src/forms/inputs/PhoneInput.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "PhoneInput Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "689b30f752985247fcfa56c777575b9b99254009960d7391fe1dc64985dd631a",
-      "path": "code/bento/src/forms/layouts/SignInRightImage.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignInRightImage Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "9654bf8c032e098bd44dcef699137f7fa37053345ca83ec1a10888b99cff6cdf",
-      "path": "code/bento/src/forms/layouts/SignInRightImage.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignInRightImage Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "943986578011054457f9edfb9ce080f3be866d13802eefdf0df3c88dcbfc81ea",
-      "path": "code/bento/src/forms/layouts/SignInRightImage.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "SignInRightImage Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "36ba29b42bac68dfc1f66125fee45e3e3030f146da6a89405be65baf83fc0a98",
-      "path": "code/bento/src/forms/layouts/SignInRightImage.tsx",
-      "rule": "jsx-a11y/anchor-is-valid",
-      "owner": "thestral-ui",
-      "reason": "SignInRightImage Bento example retains this existing anchor-is-valid finding for review with its surrounding content. Use of incorrect `href` for the 'a' element.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6509cb3c2b2228ee79c2f2384d63c2f3c7ccf6dbef768d275c0a56d1c1fc1bea",
-      "path": "code/bento/src/forms/layouts/SignInRightImage.tsx",
-      "rule": "jsx-a11y/anchor-is-valid",
-      "owner": "thestral-ui",
-      "reason": "SignInRightImage Bento example retains this existing anchor-is-valid finding for review with its surrounding content. Use of incorrect `href` for the 'a' element.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e5cd762b6008ceb73ad3a6573856c92a70548a1122b634446d46f69bf9b8f285",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b8e158a1d8f91cbf79e5b66a1d140a1258b03dd08fd596a3ec3448227cb62cd0",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "531f9f2bcc01c49b4a04102d8878ce2f79d847ce4fe8a94524b5964c9a886563",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "05eda628d8707d60ff1dbefed2e68467120c78a1fd05c69e3bb9f3808ecb0078",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a220d538733b34b658ec832f04a3544090d622211323b5614f46e25e8dde61d5",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "19267d4257cef9018a0f82c67f67c0c500955ac97f316ba3861520307cef7502",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f8fdac62570f999d69ac98e2cd4a7857df108924292fe3a77d3a33e33c586645",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1eb3521a1723dda144a84a9491513c8e74af36284575b74100dfe38a194715b0",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7c0de793565ccf7976a5a7ef52061cd27469a8713b3e227a34a683f3e7c72de0",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "05e442d85f49338d6d50970e2a451e2df47cbb4a3658ab562c92584660bee7c6",
-      "path": "code/bento/src/forms/layouts/SignUpTwoSide.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "SignUpTwoSide Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "23d9869d56eebd59413ed33536aa94f0a2fb1b7e0da7145ac810b75c4b5f9d68",
-      "path": "code/bento/src/forms/layouts/SignupValidatedHookForm.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignupValidatedHookForm Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0a46e49651669dd45180cde691a8dc276e7e6c53424b3e53fd0909a9c248afa5",
-      "path": "code/bento/src/forms/layouts/SignupValidatedHookForm.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SignupValidatedHookForm Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a75c3aa585b3dc792241abbfc1368c8c3b7f2392b7664abae03f1bc83a3361f3",
-      "path": "code/bento/src/forms/radiogroups/RadioCards.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "RadioCards Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6e887c46bd0bf20d34a97e4bb4d773a7882adc00869fca084b2b6d358dae72db",
-      "path": "code/bento/src/forms/radiogroups/RadioList.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "RadioList Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "05f63e87022c2c36ffbf7466dd22361d71b1bc0d9c35b2d25610e68db48ac138",
-      "path": "code/bento/src/forms/switches/SwitchCustomIcons.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SwitchCustomIcons Bento example uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0d74f313fd3bd5130b9cc3cafb31485f4045754f0c8feec2cbddf173e03829bd",
-      "path": "code/bento/src/user/preferences/LocationNotification.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "LocationNotification Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b65d1fc6adf050de42af7e2da6ef423cf3c532d5f49153dc5246d0435a279e3b",
-      "path": "code/bento/src/user/preferences/LocationNotification.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "LocationNotification Bento example uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d5b03fc929f1f0da7106dec3d92d169617b5c4762db796cb27d046c530e0f98f",
-      "path": "code/bento/src/user/preferences/LocationNotification.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "LocationNotification Bento example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "22482710dfe405fe8c9d4ede08e3877453c930b24a24a7dd926fa9e729724117",
-      "path": "code/bento/src/user/preferences/LocationNotification.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "LocationNotification Bento example retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "af333f5e01ef687ccccdfe76cc5cb7d55dd725793220f382597b7234582cf052",
-      "path": "code/bento/src/user/preferences/LocationNotification.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "LocationNotification Bento example uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "8f69a68a2b86ff66c093a67ffc79600e5381ab911817191d0a80b755126c0c3b",
       "path": "code/core/native/src/expoUIMenuView.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
@@ -337,1171 +9,915 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "259c6115b91682aca22d953065786a71f4253510c9ff2a8f7b1fcc0fa5edf4f7",
-      "path": "code/demos/src/AnimationsDemo.tsx",
+      "fingerprint": "90fefb131d6f94987febf94029e95a2af9a1342285c49016348734abcd0fcde1",
+      "path": "code/test-app/src/usecases/AdaptFirstCommitCase.tsx",
+      "rule": "local/form-control-has-label",
+      "owner": "thestral-ui",
+      "reason": "AdaptFirstCommitCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bbcf3111c805e3d03a4fdb0598b11f6002e5124433f619d8e5f61a7e2b4eb84f",
+      "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "AnimationsDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "Benchmark test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c56706941735185e8f65522e0a3b7bd7c5a2872cb83533741356dcd347b263c1",
-      "path": "code/demos/src/AnimationsPresenceDemo.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "AnimationsPresenceDemo component demo retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "96a90259c2d06debe6bcc71a9aa9b4bb73da15c7ef2665be2f62ecf1432d4bf2",
-      "path": "code/demos/src/CardDemo.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "CardDemo component demo retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6b08afc6a6eec11c36c10c6bc4cf30508e4cdc2f4cf6a82779ab8367381eadaa",
-      "path": "code/demos/src/CheckboxDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "CheckboxDemo component demo uses Checkbox without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3c5544841f821691cae7891f7d4df0786cfabc5ab8d5cad624821b532152a5ab",
-      "path": "code/demos/src/DialogDemo.tsx",
+      "fingerprint": "d76cd2aaaf12ec56e0144ab854b5f82c59cca0362f5cb61a942ce82b67ef365e",
+      "path": "code/test-app/src/usecases/ButtonCircular.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "DialogDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "ButtonCircular test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6ac4ae6bed19cb7715aefe8ad20898811e9c4d30d812e91d28ebdb9f813568f2",
-      "path": "code/demos/src/ImageDemo.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "ImageDemo component demo retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "050b694ef2facb60d139148c9a670f6dcf07cfeb6d0356539346fefbf6488d03",
-      "path": "code/demos/src/InputsDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputsDemo component demo uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "37b3ac67d3dd191eb099ddf542347669e248d050bb99dc117139ed0a37c3f88e",
-      "path": "code/demos/src/InputsDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputsDemo component demo uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f69e8f22c0aae09aaa620b3ec23089b441e552b6dc10845f7f3521a995e8c9be",
-      "path": "code/demos/src/LucideIconsDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "LucideIconsDemo component demo uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cc86a5b92b44dfc2497ccc8cb20ac812b72a21400268eadb963425708447f5d9",
-      "path": "code/demos/src/NewInputsDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "NewInputsDemo component demo uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2b8c36fffae4e3e381dc4e03f7bcd32a76d0fd531789c4267c552e0aa47f5372",
-      "path": "code/demos/src/NewInputsDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "NewInputsDemo component demo uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "29bf63c45c7e525e13cd4c8085ba09801f1b4e752445e7c07bf8e6a4f1b49f6f",
-      "path": "code/demos/src/PopoverDemo.tsx",
+      "fingerprint": "3e197586f5bffcd73365db479137bdb6d355a23ebfef7ae07c8546d183191546",
+      "path": "code/test-app/src/usecases/ButtonIconColor.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "PopoverDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "ButtonIconColor test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "93787737d5155a2a0aeebb402f15b7f12eb779fe661089f12190680c6a70e221",
-      "path": "code/demos/src/PopoverDemo.tsx",
+      "fingerprint": "76a67cbbe16eccb22f9292de2176145c9f967827da504ab62a095a6227e91680",
+      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PopoverDemo component demo uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "ControlSizesCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3896029f16a98ff02b4d00df74cdb63e1c8edb9e4b6839fd73cf92c26c9796b0",
-      "path": "code/demos/src/ProgressDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ProgressDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ef06ffbc910008b019dcf09481de8dc4f6d822a0c2bc5f5667ed92661843d807",
-      "path": "code/demos/src/ProgressDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ProgressDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d71cdf4e1104f79ace2fdc55e50dd0b2a5d81ba1c3f5407e592197a20398ebdb",
-      "path": "code/demos/src/RadioGroupDemo.tsx",
+      "fingerprint": "4475ac9ab1bdb066f736d6424bae150e044cebbcaf7ae76cbc6574fb95530048",
+      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "RadioGroupDemo component demo uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "ControlSizesCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6b7a810f8dfcda34b6ba44ed97eade2cc71943e925f0d3573f5e1ed785f471b6",
-      "path": "code/demos/src/SelectDemo.tsx",
+      "fingerprint": "4fb56ef90a90dd84a9901c1ce94cc74f15de54b6f41ce087dc031ef752107539",
+      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectDemo component demo uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "ControlSizesCase test-app fixture uses Checkbox without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "619993d8f52e9a91d1e56d4285f65f1537db6ff5229e60d10699faccb6ef4d5a",
-      "path": "code/demos/src/SheetDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "SheetDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c6421db75fcdb38ea0accdac52a86d9132eeef0b99935a9f1185ca425feb0e17",
-      "path": "code/demos/src/SheetDemo.tsx",
+      "fingerprint": "779fa95ec82dca67db638c27cd1cc536128d6acf68797bb4bfb4f7fc2783bf22",
+      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetDemo component demo uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "ControlSizesCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7e6bb9dfe7b9dca6cb676a46caa33c88e04b1ffd330333be6c3dd263e0b809d2",
-      "path": "code/demos/src/SheetDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "SheetDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "978522cb008c32f1741d14e448d7ce944580d8d07683f1c61b9f1ff3a7fe61e2",
-      "path": "code/demos/src/SheetDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "SheetDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ddd87a8bc115714dbc5576c738eb2db1d388bd73d2613b2c250b36ac8dadfe78",
-      "path": "code/demos/src/SliderDemo.tsx",
+      "fingerprint": "e8ab14d1535d1476d3a826f8c8b8977ba0f90d9a7414fbeeb24175dce513dd9d",
+      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SliderDemo component demo uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "ControlSizesCase test-app fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "03c8411161c3898f6a91bc47a3886ff6ec445afefb4f676091e346b8366df44e",
-      "path": "code/demos/src/SwitchDemo.tsx",
+      "fingerprint": "dcebf9671a924bb38f12286d5335cbdd97c6aa43b512f862ebb80492b429f64e",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SwitchDemo component demo uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a655c8b2596c122ed53ce957805adc6eb0201f7c0e2c7288566abbaa445e0de2",
-      "path": "code/demos/src/ToastDemo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ToastDemo component demo uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3d5b96052aef48fa8f6471fb3d304311bc830fe54ea0d013bb81302d3cf8b5eb",
-      "path": "code/demos/src/ToastDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ToastDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "af37a840648df0b96b0e7c1f26dc4bec0e640231b1ddf3cbae69db98dbb34f45",
-      "path": "code/demos/src/TooltipDemo.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "TooltipDemo component demo retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2b2bc76acfeb60762f28e884caf5279d1f81c182e43b8f008616a0d64998a721",
-      "path": "code/demos/src/WebNativeImageDemo.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "WebNativeImageDemo component demo retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dc94527fc3ce77615fcd5952eb4a251b150c29efcb3e1e36881b9ad1806823b8",
-      "path": "code/kitchen-sink/src/AnimationDemos.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "AnimationDemos kitchen-sink fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "11fc16666516f3bafc9f07c7df750eebd5bcad7f89e1b13e45425e60a6df3798",
-      "path": "code/kitchen-sink/src/TestNativeSheet.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "TestNativeSheet kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c9f93c8d6b761e7cb2b40ebabb6f71b702623b44a22bd4786c7e78baa27cdb66",
-      "path": "code/kitchen-sink/src/TestNativeSheet.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "TestNativeSheet kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ba1ea494feece71e95d216ec4c526c098868176137efe5dd7a41cb29d86ecce5",
-      "path": "code/kitchen-sink/src/TestNativeSheet.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "TestNativeSheet kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0ce0187a9b178110ee76861a71f5d2a18df771347bbb64c6e747996bbf1fb026",
-      "path": "code/kitchen-sink/src/TestNativeSheet.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "TestNativeSheet kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6c7d18ff29329c036cc3e50cc8698e2dfbca685c037ef018da2ec5edd0bbba0c",
-      "path": "code/kitchen-sink/src/usecases/AdaptFirstCommitCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "AdaptFirstCommitCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4438899db3b14b5bc7640b2e00be2f0a78ad217139bc7db7f00ea5afa61664b3",
-      "path": "code/kitchen-sink/src/usecases/Benchmark.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "Benchmark kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "892fdb47c3bd0d2011e713d760409fd0a66783da42d61d31cf91a37db56680c1",
-      "path": "code/kitchen-sink/src/usecases/ButtonCircular.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ButtonCircular kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "bccc029d3914090f86a2ea7c05e13ef7886cb3a993ceee24ad4e3a1937aebe83",
-      "path": "code/kitchen-sink/src/usecases/ButtonIconColor.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ButtonIconColor kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "24a06badd46430826b0c06c3b879fd98a5f6f2cf1f79307b27d28c806343b38b",
-      "path": "code/kitchen-sink/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f82bbd3b00fff40a4eac02a501922f39425966cda902046f705c89875746ea25",
-      "path": "code/kitchen-sink/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e03b1dfc82f58d39a405386c32c76801228caadb5bb6253a758155d2b08dcc2a",
-      "path": "code/kitchen-sink/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase kitchen-sink fixture uses Checkbox without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0a972b6af8b9eb737f99c0ce6df66712ed256aba3fadbad9a853229839290e01",
-      "path": "code/kitchen-sink/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase kitchen-sink fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0ffe411158d144bd17d439054a9653ac60014c709bfd2fccb2eb7d7f9c048718",
-      "path": "code/kitchen-sink/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase kitchen-sink fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "80ee8e4fc4ead3705ecc9a2625eec69aa6b7590d4090cc31283c627c2b278ab3",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "015efd7077d136cb2a7cee3c469358a6162025eb4a3647be84e98e816f0d32b6",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "b4bcb76c5ec8369322b19777b10bd1990aeace0a1656680126b568aea96df3bf",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "jsx-a11y/autocomplete-valid",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture retains this existing autocomplete-valid finding for review with its surrounding content. `given-name` is not a valid value for `autocomplete`.",
+      "reason": "DialogFocusScopeCase test-app fixture retains this existing autocomplete-valid finding for review with its surrounding content. `given-name` is not a valid value for `autocomplete`.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "412c1b5027f4d6503173138910b873e909adbf667b9340035dcae7a2923da1ff",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "0049ccffba7bf82a89dbad463623c976bb8f8ed752c7baf55c5c0be32b428d38",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fc7668ca8636a5ee66ed8f458eed5762bd51eefdea4b5af2030eb7b33559c374",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "e01347b5ab0172d82a1b58933f4fe92f60005811f746332c75753c7ea73c72db",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "jsx-a11y/autocomplete-valid",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture retains this existing autocomplete-valid finding for review with its surrounding content. `family-name` is not a valid value for `autocomplete`.",
+      "reason": "DialogFocusScopeCase test-app fixture retains this existing autocomplete-valid finding for review with its surrounding content. `family-name` is not a valid value for `autocomplete`.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b4b3adc930a207f47c1c33fd6c79bbc57c2003071d163b450e37630f2e88320f",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "544845c10f6bc91fb01af2cbcec23407257fd4915ac20bda2d55a2f4e142abe0",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3f9c25e4f11fc1ffc16f8e6354c68de89a881e52623bebe90e17738c2d0b4c97",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "28de5d0ec3e3d9f70978974220a767bceeb340a4322eeb3b358c220e9692ca0f",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses select without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses select without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c7ac6c028e8c749a2951387e981c279ea6ced7822929daca9342d9c5e52a51cd",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "c0e9eca77c345e8a0692a416f247782decbf86c29ec65f571f7826c7dc658812",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses textarea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses textarea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ff5da16223826160312eb688f904cc0d96709cb27f6d2502988ffa3752e3c60d",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeCase.tsx",
+      "fingerprint": "05fe186d142fbcabcddd8b6fc73f81a7f2b343ac07f512d9069ea02413e0329b",
+      "path": "code/test-app/src/usecases/DialogFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeCase kitchen-sink fixture uses input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeCase test-app fixture uses input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c1b47f96b968c275bd7a415fc6fec5c9b394ddad956ad0a7c154164fd8a203f3",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeDebug.tsx",
+      "fingerprint": "62f50a34f781edda320ba35de210c7d68ba6fa2adda053dd8267ac8a3c2dc687",
+      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeDebug kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeDebug test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6d9c09e073e012242912f106fa0bf5559876ef5ca9b4d7ef3ccb8ffc33973e3d",
-      "path": "code/kitchen-sink/src/usecases/DialogFocusScopeDebug.tsx",
+      "fingerprint": "0994e91ddab84d7b2e6d2f203d515d45ce729dcdf6467992640c6ca3dbb5783f",
+      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogFocusScopeDebug kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogFocusScopeDebug test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c3da2b185d11073a1cee0336a14da5ad7c30e43ab0e5c4ab53cab8870a3be3c8",
-      "path": "code/kitchen-sink/src/usecases/DialogNestedCase.tsx",
+      "fingerprint": "8168e7637f9db81700cab71732ac1e610bf19f484cd91e17b32a4a3a5cf30c1e",
+      "path": "code/test-app/src/usecases/DialogNestedCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "DialogNestedCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "DialogNestedCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "66c58f5843b42570b12e1bfb4c12b72e7235958b174ae59aad963fa2684e1302",
-      "path": "code/kitchen-sink/src/usecases/DialogScopedCase.tsx",
+      "fingerprint": "7cf87837832b783439187e660920e7fb11c401a206bc2208bf0b0e1bed0d5bbe",
+      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogScopedCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogScopedCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a1704d36516e5975a9944684c18fae15ae11cbc6cd52f6b8c6064b64eff8805e",
-      "path": "code/kitchen-sink/src/usecases/DialogSheetAdaptCase.tsx",
+      "fingerprint": "ed7056d8b18764229449a600669660ba32e4cd406965d828726ee3ed55d9b5d0",
+      "path": "code/test-app/src/usecases/DialogSheetAdaptCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DialogSheetAdaptCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DialogSheetAdaptCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a53c641b997a722aaa4a110b14c2d9d863b156f84eb60819ae166692aefa5c21",
-      "path": "code/kitchen-sink/src/usecases/DismissLayerStackingCase.tsx",
+      "fingerprint": "e9841bd7af1e21b12ad023b439650a80bc6d1cd1c6e9c36e21d2f128a8b2e0d7",
+      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DismissLayerStackingCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3848be00e3d2cb0feff075c42debe4bb76166bee83204256826054afa481e042",
-      "path": "code/kitchen-sink/src/usecases/DismissLayerStackingCase.tsx",
+      "fingerprint": "ae2f666386e7349cef7fb2d94f24846f7625763e3a936c8abaa27d411dd27a56",
+      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DismissLayerStackingCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1b0a7e896a82876b252809d48125e1a9fed67adbeb5105d32a7ca3f1486f683a",
-      "path": "code/kitchen-sink/src/usecases/DismissLayerStackingCase.tsx",
+      "fingerprint": "ef22dd600713d844d128a0f32ef0739a278a8c837ab49abfc11cb2afe04e4260",
+      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DismissLayerStackingCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "97d4a2fa4375e870ef757721058a2ddda3603fea36238ebc8e842ffe84d91ec7",
-      "path": "code/kitchen-sink/src/usecases/DismissLayerStackingCase.tsx",
+      "fingerprint": "67fe8d67252ae5c28e6a7accb83ef73dd5aadd913b5b5dad1ebcc364833d91ce",
+      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DismissLayerStackingCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e13c938bd41fda2b300ac6124d9217ac720a8d34da86ec6773787234735ef2b7",
-      "path": "code/kitchen-sink/src/usecases/DOMNodeAPIs.tsx",
+      "fingerprint": "72778068fcb647427a9deb7eed38f940ea8d59d77cc9d10932bfff33605b4b0a",
+      "path": "code/test-app/src/usecases/DOMNodeAPIs.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "DOMNodeAPIs kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "DOMNodeAPIs test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "df9e3ded14bafdcce42064b46898c5bc56bc25d4d7f8f3d68319e3740c7cc154",
-      "path": "code/kitchen-sink/src/usecases/FocusScopeNoFocusCase.tsx",
+      "fingerprint": "506255d5537598c42b074c8e8ef2c7f8a65eddc153c0a0e86587ab20343d3664",
+      "path": "code/test-app/src/usecases/FocusScopeNoFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FocusScopeNoFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FocusScopeNoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ef4ab25d94d5185e604df9afa216f1d62ebf60875a02637530850296ba150759",
-      "path": "code/kitchen-sink/src/usecases/FocusScopeNoFocusCase.tsx",
+      "fingerprint": "71bed94c4c9672ce55ab812e62749801c79fd2056ce27315b5a15e410c0fcef0",
+      "path": "code/test-app/src/usecases/FocusScopeNoFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FocusScopeNoFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FocusScopeNoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "47687152638f038bd7e8dc82158a2313dc17164ae0b493481ec85f977574c5be",
-      "path": "code/kitchen-sink/src/usecases/FocusVisibleButton.tsx",
+      "fingerprint": "3eafdc510bb5fcca58092b5dd7b321d56879037133cab71a60471f362e5e5890",
+      "path": "code/test-app/src/usecases/FocusVisibleButton.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "FocusVisibleButton kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "FocusVisibleButton test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6f0156472d8cf5524f892be0cd204a3ccf1f8b1f8f56607d5783f89f74f3632e",
-      "path": "code/kitchen-sink/src/usecases/FocusVisibleButtonPointer.tsx",
+      "fingerprint": "f0bfaf688a603c5169ac6158643288c04b29c487ca38a23c06f23f04bab9df50",
+      "path": "code/test-app/src/usecases/FocusVisibleButtonPointer.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "FocusVisibleButtonPointer kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "FocusVisibleButtonPointer test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4d95fad16e143b62c64adceaa01632c8dd03f1d45b2a50632ab98c08f5c693c0",
-      "path": "code/kitchen-sink/src/usecases/FocusVisibleButtonWithFocusStyle.tsx",
+      "fingerprint": "5347da1d375c108b0183d9cbbde0abf242c4e83b42670d14280a349d909852a8",
+      "path": "code/test-app/src/usecases/FocusVisibleButtonWithFocusStyle.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "FocusVisibleButtonWithFocusStyle kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "FocusVisibleButtonWithFocusStyle test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bdc7d000e60ab6518c1d95be1e0499093d38e8b23dbfe14a985274314f3488dd",
-      "path": "code/kitchen-sink/src/usecases/FocusWithinCase.tsx",
+      "fingerprint": "d2853c1f87c126239749bb246bd2972a59f4ef89a6617e9c929e83af9a1046b4",
+      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FocusWithinCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "978c81fdc637665390b3758d2c5d4dc19d9f073232c476c6f18d65020e34bf10",
-      "path": "code/kitchen-sink/src/usecases/FocusWithinCase.tsx",
+      "fingerprint": "edf5fc3f8852829550c9dda8794d88a999cbba0e9ef5e51b8172703da2b89ffb",
+      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FocusWithinCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a93c27d4e2a3253c97f2564ca9b9d7ae10f8601fd19220d9865ee53617d49c9e",
-      "path": "code/kitchen-sink/src/usecases/FocusWithinCase.tsx",
+      "fingerprint": "72285b4e401eef6e3761cfee73edfade17da0385c3dbbc3340c40a7ff3ceded8",
+      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FocusWithinCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8b45af4934a55951ad14f8a530bac30f0d947b2c5150a7d9d9d5c9e437f8d779",
-      "path": "code/kitchen-sink/src/usecases/FormButtonTypeCase.tsx",
+      "fingerprint": "7f91b0e091c2066a479cac172ee888dffc157b7e9660b686a4fc155a131908ff",
+      "path": "code/test-app/src/usecases/FormButtonTypeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "FormButtonTypeCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "FormButtonTypeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "06b0742e95649532eb85ab67f918e46a3e756fc0001df999b27e140057251bed",
-      "path": "code/kitchen-sink/src/usecases/ImageObjectFit.tsx",
+      "fingerprint": "18e03be58253ac235782129bf51afb73cf648b82a93b7e9e7e167007eb323fed",
+      "path": "code/test-app/src/usecases/ImageObjectFit.tsx",
       "rule": "jsx-a11y/alt-text",
       "owner": "thestral-ui",
-      "reason": "ImageObjectFit kitchen-sink fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
+      "reason": "ImageObjectFit test-app fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "462582aaacc273531a05fa306bc6b9d1cf770e6ff20dff4e8f2fe0b3a006f49c",
-      "path": "code/kitchen-sink/src/usecases/ImageObjectFit.tsx",
+      "fingerprint": "ba3f99225cdfa430987828e2c600bf1af0dccf89ef531fce704b774d81ddc519",
+      "path": "code/test-app/src/usecases/ImageObjectFit.tsx",
       "rule": "jsx-a11y/alt-text",
       "owner": "thestral-ui",
-      "reason": "ImageObjectFit kitchen-sink fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
+      "reason": "ImageObjectFit test-app fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8f93d516d1459b714c7dd61efa7be2df579a29aa11d62985233647f0a5896159",
-      "path": "code/kitchen-sink/src/usecases/ImageTokenStyle.tsx",
+      "fingerprint": "e7cca569dc4c0386e7e276664b9e38968d999b263172f721bfc495f4a841a858",
+      "path": "code/test-app/src/usecases/ImageTokenStyle.tsx",
       "rule": "jsx-a11y/alt-text",
       "owner": "thestral-ui",
-      "reason": "ImageTokenStyle kitchen-sink fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
+      "reason": "ImageTokenStyle test-app fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cf7628572054b0ca1d92ae84db294ba63cdfea033ad7bb39814a5ef931d4b21b",
-      "path": "code/kitchen-sink/src/usecases/InputAutoFocusAfterMenuCase.tsx",
+      "fingerprint": "07ebc0e5ba9112a6bd7f87e0aebf40a814ee259536801c57e94df00d7189ded7",
+      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a6fd653b8a7ece5f77cc7d9424d19d75146a8f8fc1eb82468d8dc46c9ab277c2",
-      "path": "code/kitchen-sink/src/usecases/InputAutoFocusAfterMenuCase.tsx",
+      "fingerprint": "fe2c828de214d9a8146200bee6d6937fd8fbd5fca8958b3d536945e02a0b17ee",
+      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "83689fae6bce2bebd76639ee6c818b465e8ad37bd3ae67d47442145b5f63ed4f",
-      "path": "code/kitchen-sink/src/usecases/InputAutoFocusAfterMenuCase.tsx",
+      "fingerprint": "beabef70a42f90044b8bb45efe43c60a00603c423f8e1d5c0d6989666b107110",
+      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "45167529db96ad9bcacb77aa3eefa372f3359287af3105d0d290a9f77c2f3c58",
-      "path": "code/kitchen-sink/src/usecases/InputAutoFocusStyledCase.tsx",
+      "fingerprint": "80822ffe0ebc52384dc6a603506f52e5c1ac663e449ce33f24caa0a3db285758",
+      "path": "code/test-app/src/usecases/InputAutoFocusStyledCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputAutoFocusStyledCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputAutoFocusStyledCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9e45dfe93e83698eae5e4c42e17b0296c56e6091ac1efe541619b2ba5ba18456",
-      "path": "code/kitchen-sink/src/usecases/InputRefCase.tsx",
+      "fingerprint": "03cdaed8ab14d08519a68b42bbcdb83e790dd46cbe84baa8a50ea2289dd5d763",
+      "path": "code/test-app/src/usecases/InputRefCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputRefCase kitchen-sink fixture uses input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputRefCase test-app fixture uses input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3f406942e023f3e30ef4fdd05b361d0e959aa2e4246b4a2a807ca5aa5b223b47",
-      "path": "code/kitchen-sink/src/usecases/InputTextShorthand.tsx",
+      "fingerprint": "247872730effbe6b093d42040db8a0249ed810fef217e5b39700505bf31fd965",
+      "path": "code/test-app/src/usecases/InputTextShorthand.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputTextShorthand kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputTextShorthand test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c1cd749391f8a65032dde4bdb87aa35f67632be75fe1b5995c5d1a0cc946b8be",
-      "path": "code/kitchen-sink/src/usecases/InputTextShorthand.tsx",
+      "fingerprint": "8b6be1f9e25d8a717baeec3e49b6447ca52db622c3a1c03c2321abcda6b4710f",
+      "path": "code/test-app/src/usecases/InputTextShorthand.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputTextShorthand kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputTextShorthand test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8ac0fe883fa51ae0576c2e659db95c140b0bed0e7361d37ceaf080c6a35e71c1",
-      "path": "code/kitchen-sink/src/usecases/InputTextShorthand.tsx",
+      "fingerprint": "c0ec58ebe97f62048b5e0673572926e089a011b5d7ed69d257346c21e56d839f",
+      "path": "code/test-app/src/usecases/InputTextShorthand.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "InputTextShorthand kitchen-sink fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "InputTextShorthand test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "45f5b55ca1a9c3b848276a03ec6537b34c47631819b8bcc8bb7df4bc60d9d96e",
-      "path": "code/kitchen-sink/src/usecases/MenuItemFocusCase.tsx",
+      "fingerprint": "afddfc6b6f623217feaf365755661ccad4342523b4fe6fb77f0941f03b851390",
+      "path": "code/test-app/src/usecases/MenuItemFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "MenuItemFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "MenuItemFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ef00d31af1e6ab310749a68cdf90724f180076fcba9c02c53af4f2215be2980f",
-      "path": "code/kitchen-sink/src/usecases/MenuItemFocusCase.tsx",
+      "fingerprint": "27636b5fd0b2a86c9aa6e2e470cfddbf84cec21a25eb6b41dd8a0b5a97ac6e40",
+      "path": "code/test-app/src/usecases/MenuItemFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "MenuItemFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "MenuItemFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b5d0fddb92caccdac3f1f2a8b0f90c755cd0a536e51e9e9c095a8d61e679f507",
-      "path": "code/kitchen-sink/src/usecases/NativePortalTest.tsx",
+      "fingerprint": "544e02c5f98bff170215173cc1f2cee50160eef02845923ac37809939a01e9ea",
+      "path": "code/test-app/src/usecases/NativePortalTest.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NativePortalTest kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NativePortalTest test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7082c2ef16fa6d806465438aab8d1c3de33e2f278c72f2816eda375efc5c244e",
-      "path": "code/kitchen-sink/src/usecases/NestedPressExclusive.tsx",
+      "fingerprint": "3679979684b07b27adadee243a24f33e053d86e330d999859b1d6aeb91e7d640",
+      "path": "code/test-app/src/usecases/NestedPressExclusive.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "NestedPressExclusive kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "NestedPressExclusive test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "571f30329e7fde6c40b38b3828eed06005956fae4f21eabd1f4f2bf8af4803e7",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "8527e095d9e2e27f1a4eb2e584a1aeb1e2ef41ffd2b2ea9a0b40cef54cc0decd",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "29ecd45d564d70d4dd75b5377682c23b134c8b74f242af50b5b50adb443090b3",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "7d06bd1d985921d288faf42e1266ca9b46347e087387c9a829deb65956b69ef4",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8cf1dae9200dcfdcf7952ad26a73e0f02fc55bc2dda08fee95b8b580784c2bb8",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "2f750599045417590b40612ddf53821baf8bf7b8ad882c3464087f1325fe8b53",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "61a1525846738474ce3da931acb5394bffa458d73d8ba591b0f35fe68798bc23",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "1f327e997640280ec8c43146f3709b7842bc8b9250c7ff308a5983eb5e1b523c",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "72963fbf4acce50a7c83668443d87c6266d3dbd42f2fdbb0fb1608f234f75c59",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "0784d61a1d276739d610736cd3285fdf2277f3835021e74e9f7bc47e5c93521e",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "115eee4b63d7dcb81613bd1405489a7c20ba87f3fc66ba94bf89eba1d3f7eb3c",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "c605e4d5a3c3942e7726596e6bb9102a433c47b30d42332bf02d5c604256c2e2",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4db42c9e34015e7257080bb9b0cdc02e8aec4a735eb8dec92ceed9506d52e4c6",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "1b49bcc0455ef1e196d6b48814efcef30befae7cb71206ad4481a0b776ceb3a5",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1b314ed927c82006b32150be4ee5716d58da9d5ebbc64e823ba82d2f0741a8bd",
-      "path": "code/kitchen-sink/src/usecases/NewInputBasic.tsx",
+      "fingerprint": "4f751ed9ec0fde17a937d620ffeede27ea7c22fa4319e51a81d5fec5b141914d",
+      "path": "code/test-app/src/usecases/NewInputBasic.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputBasic kitchen-sink fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputBasic test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "94e1ec602c1dc44e4355ae636f46652bea4a95484db51483d8c8669dc9c22c3d",
-      "path": "code/kitchen-sink/src/usecases/NewInputEvents.tsx",
+      "fingerprint": "2c42ee1c9ae7a7a06457eac7aa2841bb240ce307c3bd3c9c767f17ae83e54b77",
+      "path": "code/test-app/src/usecases/NewInputEvents.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "NewInputEvents kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "NewInputEvents test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "060d4279ec514b52474884ce9bd4c0407a13baf141480eb2776109b46b3b7ea6",
-      "path": "code/kitchen-sink/src/usecases/PlaceholderTextColor.tsx",
+      "fingerprint": "872aba4dfa6142ab0b9c060edc3240444a708dceca094b6c0b16414fda6e5dee",
+      "path": "code/test-app/src/usecases/PlaceholderTextColor.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PlaceholderTextColor kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PlaceholderTextColor test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b817a05a65ac59911bca38933565fa9f6d839d275262f89c91113e836040d54e",
-      "path": "code/kitchen-sink/src/usecases/PlaceholderTextColor.tsx",
+      "fingerprint": "ff10c7475fa78b847c93c7e411dafc9c32db23ac3a62d1a9260e645594fc8daa",
+      "path": "code/test-app/src/usecases/PlaceholderTextColor.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PlaceholderTextColor kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PlaceholderTextColor test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3a6f870ed81c41e04df37c7e9d35364adc15a2d528b2b8aa6e1da2ae588258f5",
-      "path": "code/kitchen-sink/src/usecases/PlaceholderTextColor.tsx",
+      "fingerprint": "03246ab7cf6f798c302205ba6251f14e4ec489706390ac20943843a32523ab13",
+      "path": "code/test-app/src/usecases/PlaceholderTextColor.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PlaceholderTextColor kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PlaceholderTextColor test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "967cc7ae7a0aa28ea2c8b009b4c97fd75a73bcec8d355057affb9101eb136a79",
-      "path": "code/kitchen-sink/src/usecases/PlaceholderTextColor.tsx",
+      "fingerprint": "793f55a05551455b61b7cad5c64154da16f703dd978bf1d9778308cebfcff116",
+      "path": "code/test-app/src/usecases/PlaceholderTextColor.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PlaceholderTextColor kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PlaceholderTextColor test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "707e0bb00c6a52349b9ce8f00a733e9113fed40fba6df85a2f9a90ce8c0a591f",
-      "path": "code/kitchen-sink/src/usecases/PlaceholderTextColor.tsx",
+      "fingerprint": "ef15013c8aff5f5d339820a0e90e791710bf1ff9549864feaf59c403cf3bf1ad",
+      "path": "code/test-app/src/usecases/PlaceholderTextColor.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PlaceholderTextColor kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PlaceholderTextColor test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6a5ba2a60c6f16a668093391a5eb69d1c634dc3beb2e3d4c8f7591a6cb4a4191",
-      "path": "code/kitchen-sink/src/usecases/PopoverCase.tsx",
+      "fingerprint": "0746c911035425c549bd159fb29d0891efea56c2d7c4db6595b2c492e7c684f2",
+      "path": "code/test-app/src/usecases/PopoverCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "PopoverCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "PopoverCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "98a8e045aade0d98d515dca2952b1f946fc8c53447e677e07b6d22d504009e7b",
-      "path": "code/kitchen-sink/src/usecases/PopoverFocusScopeCase.tsx",
+      "fingerprint": "b0a301d6abb93a1cdb12234fd5b0d533b391be967b3b94d73368f5c65897dc30",
+      "path": "code/test-app/src/usecases/PopoverFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PopoverFocusScopeCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PopoverFocusScopeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ce3d66b4c8c299c2af9168a86237d315df726fe4bdb02b832126da866bd5ee8f",
-      "path": "code/kitchen-sink/src/usecases/PopupConformanceCase.tsx",
+      "fingerprint": "cc9bc4c1c538d2c4e377e6f9b1add3309ecd2e3ef5ca8d2191af049b35294214",
+      "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PopupConformanceCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PopupConformanceCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6f56b2a05e710126f179c20a8b58bfc80f4d0c78ea1db1772a28fdc3828765c4",
-      "path": "code/kitchen-sink/src/usecases/PopupConformanceCase.tsx",
+      "fingerprint": "41ba0413ed6fe39cd8f1dad7ed56c378ead672944d6ae9d331a16716784b16cf",
+      "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "PopupConformanceCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "PopupConformanceCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "12f55592cadefb87fa1611db32f15b7319dc6de7ffa62ba23a907a52322cf993",
-      "path": "code/kitchen-sink/src/usecases/RemoveScrollCase.tsx",
+      "fingerprint": "179cf31ad7e9b9700d87b99acae8e86259d7b91ea223edc530b28c3d3f6f2d51",
+      "path": "code/test-app/src/usecases/RemoveScrollCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "RemoveScrollCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "RemoveScrollCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7c6ff9bdc0ec0520df0e5a00aa0f3332cbd7100696c68f7ffa2d4ef0b37b5fd9",
-      "path": "code/kitchen-sink/src/usecases/RenderPropCase.tsx",
+      "fingerprint": "2773e63d84cf24f0517d7dbea17b17a90b8f112b0f287322f8ad85e4efe77a0d",
+      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
       "rule": "jsx-a11y/anchor-is-valid",
       "owner": "thestral-ui",
-      "reason": "RenderPropCase kitchen-sink fixture retains this existing anchor-is-valid finding for review with its surrounding content. Missing `href` attribute for the `a` element.",
+      "reason": "RenderPropCase test-app fixture retains this existing anchor-is-valid finding for review with its surrounding content. Missing `href` attribute for the `a` element.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ee83a838b8198f6231e62fb9d1f8a83304e46543516a0db9b23d45faee178877",
-      "path": "code/kitchen-sink/src/usecases/RenderPropCase.tsx",
+      "fingerprint": "e46566bf36c16ff94630dc56153efc58b30f5fa5655e38a2a2fcfd1b4670469b",
+      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "RenderPropCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "RenderPropCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "01a13d3d2a92520b14bbc1ba736a783e7e5ddfe5cb8564319dab017c68b066de",
-      "path": "code/kitchen-sink/src/usecases/RenderPropCase.tsx",
+      "fingerprint": "864655fd416ee61f68b0467c1b53b0824c1ac6fcfcd4a8134e6eed549901aabd",
+      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "RenderPropCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "RenderPropCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8975ea169fae620586c24f158595e9752ea21493ea2de5bd9dc77c882a63ca13",
-      "path": "code/kitchen-sink/src/usecases/RovingFocusCase.tsx",
+      "fingerprint": "27cb213735d3367708f525530ea199235710a28864a4e0d84235a1ddfa2e6fd9",
+      "path": "code/test-app/src/usecases/RovingFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "RovingFocusCase kitchen-sink fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "RovingFocusCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b785004acb7f96a08d22cb1da15328b3436e49bca1050a5b316ecddd8dfb9380",
-      "path": "code/kitchen-sink/src/usecases/RovingFocusCase.tsx",
+      "fingerprint": "6ad2e604ab8a44f894fa69f5927764e6fc255bc6cf6b2db14ed0d49c88260065",
+      "path": "code/test-app/src/usecases/RovingFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "RovingFocusCase kitchen-sink fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "RovingFocusCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1530e2958135687743b5f0065cdb5c33b6a031a46ee1eb4788444c7a9ff4331c",
-      "path": "code/kitchen-sink/src/usecases/SelectAdaptSheetUnmountCase.tsx",
+      "fingerprint": "f21e46f434777487c980c70e321ef2dca3dec48ffa6443577a107994a1c96c1b",
+      "path": "code/test-app/src/usecases/SelectAdaptSheetUnmountCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectAdaptSheetUnmountCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectAdaptSheetUnmountCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ba18cbde70914d24e10a500b925a533d400e46e6d54d6a108ed104ce2f9eac19",
-      "path": "code/kitchen-sink/src/usecases/SelectAndroidOnPress.tsx",
+      "fingerprint": "25a9051a75a57c3976c3011828e4ea50fa4395025a89c8c2cc9ccb6bb1eb5ad3",
+      "path": "code/test-app/src/usecases/SelectAndroidOnPress.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectAndroidOnPress kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectAndroidOnPress test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7792bf5cd715a32d0dee21f465bf8f4b51acb72a71331076d66f15275f371fe0",
-      "path": "code/kitchen-sink/src/usecases/SelectFocusScopeCase.tsx",
+      "fingerprint": "81befbf812c93e9bc8185d161ecf0bdc4770514d5c37ca2b5b1f9b6843c34297",
+      "path": "code/test-app/src/usecases/SelectFocusScopeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectFocusScopeCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectFocusScopeCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "75be248e8f95dcee77b2107cfc91ac2bd8bc84994c91ecc87b8427087348b17f",
-      "path": "code/kitchen-sink/src/usecases/SelectMultipleCase.tsx",
+      "fingerprint": "431f183ab974eec932c8cee8e2341b6281328a7d867a00e24418ee12739a1146",
+      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectMultipleCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c91ebb2409b6c7ba26e5afc17ea94679f4b26bedd5b4a0c1a5c052d6ea3e188b",
-      "path": "code/kitchen-sink/src/usecases/SelectMultipleCase.tsx",
+      "fingerprint": "82da9bf69e9bd4999b9bb5ebf13f775da0ce9a0ec5e0d58ae7fab60c53fce02c",
+      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectMultipleCase kitchen-sink fixture uses Select.Group without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectMultipleCase test-app fixture uses Select.Group without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6aefa2a982b8cb75119ccbf88459fe9b0f979b16d6bc76f380a10fcc699cfc06",
-      "path": "code/kitchen-sink/src/usecases/SelectMultipleCase.tsx",
+      "fingerprint": "93e07b683bed140be0a185501e82bbb59d130c07af1c722857017e85b7f1b404",
+      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectMultipleCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "31b2551545d1ba31f0a2cbd4f018d7a7354a57669c91d3695b4d918fd9880c79",
-      "path": "code/kitchen-sink/src/usecases/SelectMultipleCase.tsx",
+      "fingerprint": "e02ba54202e1a22e4d57b2b5bc6072ad2cd7b4d3139292e9dd89ca0161892fcd",
+      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectMultipleCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "71ff5143621b1665b388d2591daa26f2a63108bfffadbb14318147b0cde729ee",
-      "path": "code/kitchen-sink/src/usecases/SelectMultipleCase.tsx",
+      "fingerprint": "3d8d4aa751f1381be04e86d8ed79b9896634ff090e6a1c070e5bad3eafdf43dc",
+      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectMultipleCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ae08615cd3cbbe3acf2a926ff41e0789312894333a594c9d0aa078ef36908fa7",
-      "path": "code/kitchen-sink/src/usecases/SelectRenderProbeCase.tsx",
+      "fingerprint": "9ed38dcace31893f6146918b4db0cdabf568db094680d8c23836cba6dec2d038",
+      "path": "code/test-app/src/usecases/SelectRenderProbeCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectRenderProbeCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectRenderProbeCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d24c99628c3b0022bbbcea5906a5cc7dab4da015bb029d40536d572b112ce30c",
-      "path": "code/kitchen-sink/src/usecases/SelectRtlCase.tsx",
+      "fingerprint": "6fc51d6c53d34ae1282abf6574b3f5abb8eada42c6771b07968cd13a929fc12c",
+      "path": "code/test-app/src/usecases/SelectRtlCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectRtlCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectRtlCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9d94ac101f68bf14e4856ff785c08588fc752a4140df700a62d6f6222edf252b",
-      "path": "code/kitchen-sink/src/usecases/SelectRtlCase.tsx",
+      "fingerprint": "f4a8f069d69d5365c9222e6e2806353d67eb658ac4e750138d98e0f54ba0adb8",
+      "path": "code/test-app/src/usecases/SelectRtlCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectRtlCase kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectRtlCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "204ed1c6f5d6db313a869335c7b081c896dc372d0404d3614b456f35ff3c437d",
-      "path": "code/kitchen-sink/src/usecases/SelectSkin.tsx",
+      "fingerprint": "e30522c3c667c3bf9a361f554d1bbc42107d0083deded714f96a629b609da0e5",
+      "path": "code/test-app/src/usecases/SelectSkin.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectSkin kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectSkin test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f5307ec5e01b6cdee71eb6c3bf6b8e809b45061cf35eff8c903c61c8f6db9c54",
-      "path": "code/kitchen-sink/src/usecases/SelectSkin.tsx",
+      "fingerprint": "766fea6a9593e75db31c8ed2ace8e1e23242035ad5c2926ed7bfd115ecccbec5",
+      "path": "code/test-app/src/usecases/SelectSkin.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SelectSkin kitchen-sink fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SelectSkin test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e3ce7a62cc604b59910c4c649d9b50d67f8c86657055b4454459550ede1da554",
-      "path": "code/kitchen-sink/src/usecases/SheetFit3pcNativeRepro.tsx",
+      "fingerprint": "2aacbf2c68ab465f43d614d78fafddf162e4866320829473ba9aafa4a4bf97b3",
+      "path": "code/test-app/src/usecases/SheetFit3pcNativeRepro.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetFit3pcNativeRepro kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetFit3pcNativeRepro test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "264c199609f8d48f1c298218e46f2abbd277aab3e8048e712acf624a121d251f",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardDragCase.tsx",
+      "fingerprint": "fdba46f307811af40cf631dfea7e2a3b869c878098d19d76c8b7c01454fc54b3",
+      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "91618e2b5353ce5a7ae19edaca7ddbb85b2e01f27cfb88320de76e986d03bab1",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardDragCase.tsx",
+      "fingerprint": "f5ca49f5a3dc97ef18e5df238628ae417752f0ea96c0cce3b078e99c8338e321",
+      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "953d64eb3b433d7bc6601631e60d7ae396cee48aaa3161e3633b19cbc7aaa1dd",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardDragCase.tsx",
+      "fingerprint": "1e76d9b5369179001fdfefa078aa5d1d4675aa5434e558228cec7d0117b273b3",
+      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1e801745e4517e4509f3fcde9d1149c0a68add2fb043fa7c5df1357e661ba57a",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardDragCase.tsx",
+      "fingerprint": "8c7cf92cd719943011bc923b510b52c5da79127302c0625ef36dc598ea5e813e",
+      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "243e8a85d22fb6d3ecab666a23da50fe8eba115e10d7be41e2d268c7918d6e1c",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardFitContentCase.tsx",
+      "fingerprint": "d5b255db39b0d05ed82cf665f793cecf5089d8de52b224e8c1af02008696f574",
+      "path": "code/test-app/src/usecases/SheetKeyboardFitContentCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardFitContentCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetKeyboardFitContentCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2458fc975456da3ecba7e2664f6d9de3b11b9557371e14b5c07ca53e324636a0",
-      "path": "code/kitchen-sink/src/usecases/SheetKeyboardFitContentCase.tsx",
+      "fingerprint": "136098e6600a643fb4ddcb8f3d8943787a496af9c3eebbc98405dc7d335d4f22",
+      "path": "code/test-app/src/usecases/SheetKeyboardFitContentCase.tsx",
       "rule": "jsx-a11y/alt-text",
       "owner": "thestral-ui",
-      "reason": "SheetKeyboardFitContentCase kitchen-sink fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
+      "reason": "SheetKeyboardFitContentCase test-app fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6b6624769440602dfd361acd78a00a32e73ff7f6d2d06500f2205cf234eb92a1",
-      "path": "code/kitchen-sink/src/usecases/SheetPressRegressionCase.tsx",
+      "fingerprint": "be8f15c7b767cc27ffcc55c14085d5a8e96f6f4eb232e03614210f43f5ba513c",
+      "path": "code/test-app/src/usecases/SheetPressRegressionCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetPressRegressionCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetPressRegressionCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1cdc9f1558b51c646c6e1e04044c05d6518387f6043d4d89d8f1f02264cf003c",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
+      "fingerprint": "684d561f375bfd1b97979bfd28fcf727b7b76eaa12ddcccaf214dfe520d61b18",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d99f73d7da18db8df5b382864965e1ab8d2b9cfb42d5f4a66d54a7bb491d93ae",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
+      "fingerprint": "74765844dbadc5f612c89e6537bedb5920fd572bfd64473bd1c71172073c59a3",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c44844e0fe851cf2dbe61f70dce741622fb30e39479b88ed00adfdf352d4052b",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
+      "fingerprint": "cee551c1a88fcf83f674e072ac5f528f40b9c532a07be506d630a8434e225e0d",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase kitchen-sink fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f391871808c5924d0a0dfea2871d6f739bbe0acc0c7da974762e8f7a12ab0fdd",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardCase.tsx",
+      "fingerprint": "3a1380843207d21191ac722a527bc5cc5e19d868b03e98965063ca5a3d2ccd89",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2cc127e7fb3173997f14f31a8bed258c242662483c58f08503b3fb79da9daa7c",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardCase.tsx",
+      "fingerprint": "cf315656a8a9961eaec8b4ad25fa3b3cccb1a98057b61c90e1725b5fc0dd1091",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase kitchen-sink fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardCase test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ad036b967d6e60e47d98e5827f1d4a2f82b7478e1c7f10193ec343a50b0c7167",
-      "path": "code/kitchen-sink/src/usecases/SheetWebKeyboardCase.tsx",
+      "fingerprint": "8c5b1787ef332a2be06edab01412c553f38062bbc00fce0e8ea2b6082c5e3ee5",
+      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SheetWebKeyboardCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "11e48dfd86c8519435b825dc234758f9fc55accde4b376b788ddba1fa1b84fb0",
-      "path": "code/kitchen-sink/src/usecases/SliderFormCase.tsx",
+      "fingerprint": "adac1456887e979400a9c23e8ddfd6da15b1f26d49429cab0a767dd25135657a",
+      "path": "code/test-app/src/usecases/SliderFormCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SliderFormCase kitchen-sink fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SliderFormCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2485115177cee832f29ecec0cc2d7995db6a65a71a5beee7b8f1e2bd56242e6f",
-      "path": "code/kitchen-sink/src/usecases/SliderFormCase.tsx",
+      "fingerprint": "0975b915cbb429190833e670d0aefba5b4c1b448b2e652fb1db188d02d281cfc",
+      "path": "code/test-app/src/usecases/SliderFormCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SliderFormCase kitchen-sink fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SliderFormCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3fe719321b5449952945265db075646e9a9ec8b61b10c7605a30516f56208b39",
-      "path": "code/kitchen-sink/src/usecases/SliderScrollOffsetCase.tsx",
+      "fingerprint": "06dbfc6195d2a9c398418c9730c3e015dc3438867c78f82d3f5c61103d2cd1de",
+      "path": "code/test-app/src/usecases/SliderScrollOffsetCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SliderScrollOffsetCase kitchen-sink fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SliderScrollOffsetCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4c800ef01a36c32a215646ef165465951e6f0a0bd9d896664e6d51514b95da45",
-      "path": "code/kitchen-sink/src/usecases/SliderScrollOffsetCase.tsx",
+      "fingerprint": "99a722ba03cf48ade3fd81bdbdf28d4d57233ffea3c665975f6c4e018f780f5a",
+      "path": "code/test-app/src/usecases/SliderScrollOffsetCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "SliderScrollOffsetCase kitchen-sink fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "SliderScrollOffsetCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c7e9fb86f38294ab08b04acf678c1d4331f69c9a9dd2e1efd859b1ec1bc59ace",
-      "path": "code/kitchen-sink/src/usecases/SlowThemeReRender.tsx",
+      "fingerprint": "07379e7e10bf682824c097ef83eced22f5d595e5e2b3c9f11cf352327ef44dc7",
+      "path": "code/test-app/src/usecases/SlowThemeReRender.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "SlowThemeReRender kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "SlowThemeReRender test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e010c84fc4950b20026343f049cb18cdd81bbbee954b6eae3780eef1702d76dc",
-      "path": "code/kitchen-sink/src/usecases/SlowThemeReRender.tsx",
+      "fingerprint": "f986f4e0643f5ab13f3ad4f434558dbdae7350eef04520417495de1bb5beb02f",
+      "path": "code/test-app/src/usecases/SlowThemeReRender.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "SlowThemeReRender kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "SlowThemeReRender test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b37150fb46b052297c94b15ea0d7cbdc697bed0808d9b95855878c810ce30829",
-      "path": "code/kitchen-sink/src/usecases/StressPage.tsx",
+      "fingerprint": "08904c162aab4e193e9d2d46b0f10e048676218ce0623a604cefa24499c675cd",
+      "path": "code/test-app/src/usecases/StressPage.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "StressPage kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "StressPage test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4e7cb7dfa2e516c0dd1e97bb0cdcf4a684e888b933a47ffd6eaa24584cb2ff3b",
-      "path": "code/kitchen-sink/src/usecases/StressPage.tsx",
+      "fingerprint": "fe78b94a4e276d79994f1e78c9580e4906d80883e98efd3d7423b25420c41a62",
+      "path": "code/test-app/src/usecases/StressPage.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "StressPage kitchen-sink fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "StressPage test-app fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "80ddf4c20e293f0345d0956f2313c32959ead3218d51a12b50be74dd9bec5e2e",
-      "path": "code/kitchen-sink/src/usecases/StyledOverridePsuedo.tsx",
+      "fingerprint": "40fe4c65863cc3aa408696e66892f80306b6496a3486a89143cc747d7f0b3116",
+      "path": "code/test-app/src/usecases/StyledOverridePsuedo.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
-      "reason": "StyledOverridePsuedo kitchen-sink fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
+      "reason": "StyledOverridePsuedo test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a978ffefd356756c89d1f2215d4e603c5b8ff577e9110cc1956ad1e76c6bba85",
-      "path": "code/kitchen-sink/src/usecases/ToggleGroupXGroupCase.tsx",
+      "fingerprint": "a21c8e1ad31167e48e21dec0d2c010f0d3e4f99d655d58b4f54c6d0ca67275c2",
+      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "89b95d017a530b41ca5536d894715a3dc561221f906a4177c93d0faee232ab79",
-      "path": "code/kitchen-sink/src/usecases/ToggleGroupXGroupCase.tsx",
+      "fingerprint": "fce095d3ccfda49c3b2956451c36b0edd75ee872326cd0f5e8a6ba2f41f69225",
+      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0b91f0cc6a926aef1343c68059751c28e1e3a1edf4cd87248f67c63cc0a8975a",
-      "path": "code/kitchen-sink/src/usecases/ToggleGroupXGroupCase.tsx",
+      "fingerprint": "977837f5436d06f9039ee745f92bf3452ba97c024e2cfe9aeecee4e9836e9570",
+      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase kitchen-sink fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
+      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {

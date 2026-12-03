@@ -1,0 +1,11 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      directUseCase: SelectFixture
+- assertVisible: 'Record 1'
+# Test: select opens when tapped
+- tapOn: 'Record 1'
+- assertVisible: 'Record 2'

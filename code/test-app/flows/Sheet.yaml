@@ -1,0 +1,10 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      directUseCase: SheetFixture
+- assertVisible: 'Open'
+# Test: sheet opens when button tapped
+- tapOn: 'Open'

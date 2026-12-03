@@ -250,8 +250,7 @@ async function inspect(writeApi = false) {
         platforms.includes('native') &&
         !f.tests.some(
           (t) =>
-            t.startsWith('code/kitchen-sink/e2e/') &&
-            components.some((b) => related(t, b))
+            t.startsWith('code/test-app/e2e/') && components.some((b) => related(t, b))
         )
       )
         report(path, 'T-53-native-scenario', f.id)

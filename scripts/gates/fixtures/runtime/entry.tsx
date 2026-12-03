@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FlatList } from 'react-native'
 import { Button, Input, Text, Theme, View } from 'thestralui'
-import { Provider } from '../../../../code/kitchen-sink/src/provider'
-import { MotionLinkedBenchmarkCase } from '../../../../code/kitchen-sink/src/usecases/MotionLinkedBenchmarkCase'
-import { StressPage } from '../../../../code/kitchen-sink/src/usecases/StressPage'
+import { Provider } from '../../../../code/test-app/src/provider'
+import { MotionLinkedBenchmarkCase } from '../../../../code/test-app/src/usecases/MotionLinkedBenchmarkCase'
+import { StressPage } from '../../../../code/test-app/src/usecases/StressPage'
 
 const rows = Array.from({ length: 5000 }, (_, index) => `Event ${index + 1}`)
 const rowHeight = 32

@@ -12,7 +12,7 @@ export async function withRuntimeBuild<T>(run: (dir: string) => Promise<T>) {
   const dir = await mkdtemp(join(tmpdir(), 'thestralui-web-runtime-'))
   try {
     // The compiler writes .thestralui under its project root. Keep both the cache and bundle temporary.
-    const kitchen = resolve('code/kitchen-sink')
+    const testApp = resolve('code/test-app')
     for (const name of [
       'src',
       'package.json',
@@ -20,7 +20,7 @@ export async function withRuntimeBuild<T>(run: (dir: string) => Promise<T>) {
       'thestralui.build.ts',
       'index.html',
     ]) {
-      await symlink(join(kitchen, name), join(dir, name))
+      await symlink(join(testApp, name), join(dir, name))
     }
     await symlink(resolve('node_modules'), join(dir, 'node_modules'), 'dir')
     const output = join(dir, 'dist')
@@ -29,7 +29,7 @@ export async function withRuntimeBuild<T>(run: (dir: string) => Promise<T>) {
       [
         resolve('node_modules/.bin/webpack'),
         '--config',
-        join(kitchen, 'webpack.config.js'),
+        join(testApp, 'webpack.config.js'),
         '--context',
         dir,
         '--entry-reset',
@@ -232,7 +232,7 @@ async function measureTrial(url: string) {
         }
         return frames
       })
-    if (errors.length) throw Error('Kitchen-sink page errors: ' + errors.join('\n'))
+    if (errors.length) throw Error('Test-app page errors: ' + errors.join('\n'))
     const metrics = {
       openStressPageP95Ms: p95(samples.mounts),
       typingP95Ms: p95(samples.typing),

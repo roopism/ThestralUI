@@ -42,9 +42,9 @@
     "allowJs": true,
     "noEmit": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "noImplicitThis": true,
     "resolveJsonModule": true,
     "incremental": true,
@@ -68,7 +68,6 @@
   ],
   "exclude": [
     "node_modules",
-    "bento-output",
     ".next",
     ".turbo",
     "out"
