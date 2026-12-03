@@ -70,12 +70,12 @@ export function createStyledHOC<
   let out: any = function StyledHOCComponent(props: any) {
     'use no memo'
 
-    const { ref = null, ...rest } = props
     if (options?.disableTheme) {
+      const { ref = null, ...rest } = props
       return render(rest, ref)
     }
 
-    const { theme, ...themedRest } = rest
+    const { ref = null, theme, ...themedRest } = props
     const name = 'theme' in props ? theme : extendedConfig.defaultProps?.theme
     themedRest['data-disable-theme'] = true
     let element = render(themedRest, ref)

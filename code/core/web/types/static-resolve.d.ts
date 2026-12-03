@@ -10,7 +10,7 @@ import { createThestralUI, installThestralUIConfig } from './createThestralUI.js
 import { getSplitStyles } from './helpers/getSplitStyles.js';
 import type { StaticConfig, ThestralUIComponentState, ThestralUIInternalConfig, ThemeParsed } from './types.js';
 export { createThestralUI, getConfig, getConfigMaybe, getSplitStyles, getThemes, getToken, getTokens, getTokenValue, installThestralUIConfig, setConfig, updateConfig, };
-export type { StaticConfig, ThestralUIComponentState, ThestralUIInternalConfig, ThemeParsed, };
+export type { StaticConfig, ThestralUIComponentState, ThestralUIInternalConfig, ThemeParsed };
 export interface StaticResolveOptions {
     resolveValues?: 'variable' | 'except-theme' | 'value' | 'none';
     noClass?: boolean;

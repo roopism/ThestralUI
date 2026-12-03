@@ -38,33 +38,27 @@ export const forceUpdateThemes = () => {
 export const getThemeState = (id: ID) => states.get(id)
 
 const themeUpdateLayers = new Map<ID, ThemeUpdateState>()
-const themeProviderParents = new Map<
-  ID,
-  { parentId: ID; keys: MutableRefObject<Set<string> | null> }
->()
+const providerScopes = new Map<ID, MutableRefObject<Set<string> | null>>()
 
 export const getThemeUpdateLayer = (id: ID) => themeUpdateLayers.get(id)
-export const getThemeProviderParent = (id: ID) => themeProviderParents.get(id)?.parentId
+export const getThemeProviderParent = (id: ID) => states.get(id)?.parentId
 
 // the provider chain owns this hook identity from render through cleanup,
 // including effect replays. resolved theme states can be shared with a parent
 // and cannot identify a scope.
-export const getThemeProviderScope = (id: ID) => themeProviderParents.get(id)?.keys
+export const getThemeProviderScope = (id: ID) => providerScopes.get(id)
 
 export const getThemeProviderChainSizes = () => ({
   layers: themeUpdateLayers.size,
-  parents: themeProviderParents.size,
+  parents: providerScopes.size,
 })
 
 const registerThemeProviderChain = (
   id: ID,
-  parentId: ID,
   props: UseThemeWithStateProps,
   keys: MutableRefObject<Set<string> | null>
 ) => {
-  const scope = themeProviderParents.get(id)
-  if (scope) scope.parentId = parentId
-  else themeProviderParents.set(id, { parentId, keys })
+  providerScopes.set(id, keys)
   if (props._themeUpdate) {
     themeUpdateLayers.set(id, props._themeUpdate)
   } else {
@@ -110,7 +104,7 @@ export const useThemeState = (
 
   const providesTheme = !disable && (cascadeOnChange || !!props.name)
   if (providesTheme) {
-    registerThemeProviderChain(id, parentId, props, keys)
+    registerThemeProviderChain(id, props, keys)
   }
 
   const ref = useRef<ThemeStateRef>(null as any)
@@ -142,8 +136,8 @@ export const useThemeState = (
       r.state = r.lastSnap
     }
 
-    if (providesTheme && !themeProviderParents.has(r.id)) {
-      registerThemeProviderChain(r.id, r.parentId, r.props, r.keys)
+    if (providesTheme && !providerScopes.has(id)) {
+      registerThemeProviderChain(id, r.props, r.keys)
     }
 
     if (process.env.THESTRALUI_TARGET === 'native' && !cascadeOnChange && props.name) {
@@ -157,7 +151,7 @@ export const useThemeState = (
       // descendants even when their React elements were reused by the caller.
       if (r.committedName && props.name) scheduleUpdate(id)
       if (!props.name) {
-        themeProviderParents.delete(id)
+        providerScopes.delete(id)
         if (process.env.THESTRALUI_TARGET === 'native') removeNativeStyleScope(id)
       }
       r.committedName = nameKey
@@ -261,7 +255,7 @@ function cleanupThemeState(r: ThemeStateRef) {
   r.state = undefined
   states.delete(r.id)
   themeUpdateLayers.delete(r.id)
-  themeProviderParents.delete(r.id)
+  providerScopes.delete(r.id)
 }
 
 const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeState => {
@@ -311,16 +305,7 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
       r.committedKey === undefined ||
       (!canSkipForSchemeChange && (!!keys.current?.size || props.needsUpdate?.())))
 
-  const [rerender, nextRaw] = getNextState(
-    local,
-    props,
-    propsKey,
-    isRoot,
-    id,
-    parentId,
-    needsUpdate,
-    pendingUpdate
-  )
+  const [rerender, nextRaw] = getNextState(r, parentState, needsUpdate, pendingUpdate)
 
   let next = nextRaw
   if (props._themeUpdate && nextRaw?.theme) {
@@ -337,6 +322,7 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
   } else if (next !== local) {
     Object.assign(local, next)
   }
+  if (nextRaw === parentState && !props.passThrough) local.isNew = false
   local.id = id
   local.parentId = parentId
   local.parentName = parentState?.name
@@ -344,22 +330,18 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
   ;(local as any)._parentSchemeAuthored = parentState?.schemeAuthored
   ;(local as any)._propsKey = propsKey
   states.set(id, local)
+  if (isRoot) rootThemeState = local
 
   return local
 }
 
 const getNextState = (
-  lastState: ThemeState | undefined,
-  props: UseThemeWithStateProps,
-  propsKey: string,
-  isRoot = false,
-  id: string,
-  parentId: string,
+  r: SnapshotRef,
+  parentState: ThemeState | undefined,
   needsUpdate: boolean | undefined,
   pendingUpdate: boolean | 'force' | undefined
 ): [boolean, ThemeState] => {
-  const parentState = states.get(parentId)
-
+  const { props, isRoot, id, state: lastState } = r
   // passThrough adds no theme of its own, so it mirrors the parent's current
   // state. preferring lastState froze it, and every descendant, on its first theme
   if (props.passThrough) {
@@ -370,32 +352,23 @@ const getNextState = (
 
   const outer = props._outerTheme
   const outerName = outer && getNewThemeName(parentState?.name, { name: outer }, true)
-  const name =
-    !propsKey && (!lastState || !lastState.isNew)
-      ? null
-      : getNewThemeName(
-          outerName || parentState?.name,
-          props,
-          pendingUpdate === 'force' ? true : !!needsUpdate
-        )
   // explicit schemes pin even when resolution reuses the parent's theme name.
   const authoredName = props.name
+  const name =
+    authoredName &&
+    getNewThemeName(outerName || parentState?.name, props, pendingUpdate === 'force' || !!needsUpdate)
   const parentSchemeAuthored = !!parentState?.schemeAuthored
   const schemeAuthored = isRoot
     ? !!props.forceClassName
     : parentSchemeAuthored ||
       !!(authoredName && getScheme(authoredName) && authoredName in themes) ||
       !!(outer && getScheme(outer) && outer in themes)
-  const intentChanged = schemeAuthored !== parentSchemeAuthored
   const resolvedName = name || outerName || parentState?.name
   const sameAsLast =
     lastState &&
     lastState.name === resolvedName &&
     !!lastState.schemeAuthored === schemeAuthored
 
-  const isSameAsParent = Boolean(
-    parentState && resolvedName === parentState.name && !intentChanged
-  )
   const shouldRerender = Boolean(
     pendingUpdate === 'force' ||
     (needsUpdate &&
@@ -404,11 +377,8 @@ const getNextState = (
         !!lastState?.schemeAuthored !== schemeAuthored))
   )
 
-  if (isSameAsParent) {
-    if (!shouldRerender && sameAsLast) {
-      return [false, lastState]
-    }
-    return [shouldRerender, { ...parentState!, isNew: false }]
+  if (parentState && resolvedName === parentState.name && schemeAuthored === parentSchemeAuthored) {
+    return [shouldRerender, !shouldRerender && sameAsLast ? lastState : parentState]
   }
 
   if (!resolvedName) {
@@ -420,11 +390,7 @@ const getNextState = (
         theme: getConfig().themes.light,
       }
 
-    if (shouldRerender) {
-      return [true, parentState || next]
-    }
-
-    return [false, next]
+    return [shouldRerender, (shouldRerender && parentState) || next]
   }
 
   // a same-name pin still introduces its own scope.
@@ -438,16 +404,10 @@ const getNextState = (
     name: resolvedName,
     theme: themes[resolvedName],
     scheme,
-    parentId,
-    parentName: parentState?.name,
     inverses,
     isInverse,
     schemeAuthored,
     isNew: true,
-  }
-
-  if (isRoot) {
-    rootThemeState = nextState
   }
 
   return [pendingUpdate === 'force' || !sameAsLast, nextState]
