@@ -1,6 +1,7 @@
 import type { ColorTokens, ThemeTokens } from '@thestralui/core'
 import {
   createStyledHOC,
+  getTokens,
   useReducedMotion,
   useTheme,
   variableToString,
@@ -25,8 +26,9 @@ export const Spinner = createStyledHOC(YStack, (props: SpinnerProps, ref) => {
   const reducedMotion = useReducedMotion()
   const { diameter, radius } = spinnerSize(size)
   let color = colorProp as string
-  if (color && theme[color]) {
-    color = variableToString(theme[color])
+  const token = color ? (theme[color] ?? getTokens().color[color]) : undefined
+  if (token) {
+    color = variableToString(token)
   }
   return (
     <YStack ref={ref} role="progressbar" {...stackProps}>

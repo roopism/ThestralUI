@@ -26,6 +26,13 @@ export const SpinnerCustomColors = () => {
       </YStack>
 
       <YStack gap="4">
+        <SizableText id="palette-reference" color="green-600">
+          Palette Color Token
+        </SizableText>
+        <Spinner id="spinner-palette" color="green-600" />
+      </YStack>
+
+      <YStack gap="4">
         <SizableText>Test Something Different Color</SizableText>
         <Spinner id="spinner-test-different" color="testsomethingdifferent" />
       </YStack>

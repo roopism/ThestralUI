@@ -28,6 +28,14 @@ test('custom color tokens are applied to spinners', async ({ page }) => {
   expect(testDifferentStroke).toBe('rgb(255, 0, 0)') // testsomethingdifferent is also red (#ff0000)
 })
 
+test('palette color tokens resolve to a drawn stroke', async ({ page }) => {
+  const circle = page.locator('#spinner-palette circle').last()
+  const expected = (await getStyles(page.locator('#palette-reference'))).color
+  const stroke = (await getStyles(circle)).stroke
+  expect(stroke).not.toBe('none')
+  expect(stroke).toBe(expected)
+})
+
 test('custom color tokens are available in themes', async ({ page }) => {
   // Verify that custom colors are used through CSS variables
   const customColorVariables = await page.evaluate(() => {

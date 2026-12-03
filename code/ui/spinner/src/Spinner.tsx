@@ -1,6 +1,7 @@
 import type { ColorTokens, ThemeTokens } from '@thestralui/core'
 import {
   createStyledHOC,
+  getTokens,
   useReducedMotion,
   useTheme,
   variableToString,
@@ -34,8 +35,10 @@ export const Spinner = createStyledHOC(YStack, (props: SpinnerProps, ref) => {
   // svg's default stroke is `none`, so an unset color has to land on something.
   // react-native-web's ActivityIndicator picks this same blue
   let color = (colorProp as string) || '#1976D2'
-  if (theme[color]) {
-    color = variableToString(theme[color])
+  // svg attributes skip the style resolver, so theme keys and palette tokens resolve here
+  const token = theme[color] ?? getTokens().color[color]
+  if (token) {
+    color = variableToString(token)
   }
 
   const svg = React.useRef<SVGSVGElement>(null)
