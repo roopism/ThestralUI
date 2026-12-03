@@ -277,7 +277,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Playwright prefixes grep titles with the project name. Split the slow
+        # animated cases across three runners and run the default suite on its own.
         shard: [1/3, 2/3, 3/3]
+        project_pattern: ['^animated-']
+        include:
+          - shard: 1/1
+            project_pattern: '^default '
     env:
       NODE_OPTIONS: '--max-old-space-size=6144'
     steps:
@@ -303,10 +309,10 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.pw-version.outputs.version }}-chromium-webkit
 
-      # no `playwright install-deps` here: these shards are chromium-only and
+      # no `playwright install-deps` here: these projects are chromium-only and
       # chromium's libraries are already on the ubuntu-latest image. webkit is
       # what needs the 181-package apt install, and it lives in its own job
-      # below so 1708 of the 1738 tests never touch apt.
+      # below so the chromium projects never touch apt.
 
       - name: Restore Turbo cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -320,6 +326,7 @@ jobs:
         run: |
           cd code/kitchen-sink && NODE_ENV=test npx playwright test \
             --shard=${{ matrix.shard }} \
+            --grep='${{ matrix.project_pattern }}' \
             --project=default \
             --project=animated-css \
             --project=animated-reanimated \
@@ -338,8 +345,7 @@ jobs:
   # The four webkit projects are 30 tests across 6 files, and they are the only
   # reason anything in this workflow runs `playwright install-deps`. Splitting
   # them out keeps that apt call, which intermittently hangs on a slow Azure
-  # mirror, off the 1708 chromium tests. Unsharded: 30 tests do not need three
-  # runners.
+  # mirror, off the chromium tests. One runner handles all 30 webkit tests.
   integration-tests-webkit:
     needs: [changes, playwright-browsers]
     if: >-
