@@ -1181,6 +1181,13 @@ export function createThestralUIPlugins({
             define: {
               'process.env.THESTRALUI_IS_CLIENT': JSON.stringify(true),
               'process.env.THESTRALUI_ENVIRONMENT': '"client"',
+              // Let the browser bundler fold the native-test platform checks.
+              'process.env.TEST_NATIVE_PLATFORM':
+                userConfig.environments?.client?.define?.[
+                  'process.env.TEST_NATIVE_PLATFORM'
+                ] ??
+                userConfig.define?.['process.env.TEST_NATIVE_PLATFORM'] ??
+                JSON.stringify(process.env.TEST_NATIVE_PLATFORM ?? ''),
               // An enforced zero client and its SSR peer both receive 'zero', so
               // SSR never imports a runtime hydration removed.
               ...(zero?.isEnforcing && {
