@@ -213,6 +213,11 @@ for (const family of Object.keys(states) as (keyof typeof families)[]) {
           `/?${families[family]}&screenshot=true&theme=${scheme}&animationDriver=css`
         )
         await expect(page.locator(`.t_${scheme}`).first()).toBeAttached()
+        // screenshot mode makes the page transparent; paint the theme background so dark
+        // captures show text meant for a dark page instead of the browser's white canvas
+        await page.addStyleTag({
+          content: 'html:root { background-color: var(--background) !important; }',
+        })
         await states[family](page)
         await page.evaluate(async () => {
           await document.fonts.ready

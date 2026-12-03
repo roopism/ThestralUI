@@ -1,6 +1,6 @@
 # Kitchen-sink visual regression
 
-The roster in [matrix.ts](./matrix.ts) covers 36 component families on Chromium, Firefox and WebKit. Each engine captures 144 light and dark states at 390 × 844 and 1100 × 900. Accordion expands the shared Collapsible trigger and content. Avatar and Image load a checked-in SVG in place of their remote photos. The browser uses DPR 1, reduced motion, en-US and UTC. The spec waits for fonts and images, drives component state, then compares the entire viewport with a maximum differing pixel ratio of 0.001.
+The roster in [matrix.ts](./matrix.ts) covers 36 component families on Chromium, Firefox and WebKit. Each engine captures 144 light and dark states at 390 × 844 and 1100 × 900. Accordion expands the shared Collapsible trigger and content. Avatar and Image load a checked-in SVG in place of their remote photos. The browser uses DPR 1, reduced motion, en-US and UTC, and the page is painted with the theme background. The spec waits for fonts and images, drives component state, then compares the entire viewport with a maximum differing pixel ratio of 0.001.
 
 From the repository root on macOS 26 arm64, use the Playwright version in the lockfile. Build the workspace packages before starting the kitchen sink on a fresh checkout.
 
