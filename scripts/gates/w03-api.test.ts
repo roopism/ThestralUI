@@ -392,6 +392,12 @@ const patchCases = [
     ['Key'],
   ],
   [
+    'narrowed member inside a generic type',
+    'export type Box<T> = { value: T | undefined };',
+    'export type Box<T> = { value: T };',
+    ['Box'],
+  ],
+  [
     'tightened generic function constraint',
     'export declare function count<T extends string | number>(): number;',
     'export declare function count<T extends string>(): number;',
@@ -439,6 +445,55 @@ test('adding an optional prop alongside an unchanged nominal input is still an a
   const messages = findings.map(({ message }) => message).join('\n')
   expect(messages).toMatch(/\bWidget\b/)
   expect(messages).toMatch(/\bWidgetProps\b/)
+})
+
+const keyed = (symbol: string, members: string) =>
+  `export declare const ${symbol}: unique symbol;
+   export type Dynamic = { [${symbol}]: true };
+   export interface WidgetProps { id: string; variant?: Dynamic; ${members} }
+   export declare function Widget(props: WidgetProps): Element;`
+
+test('an addition in a file that declares a unique symbol key is still an addition', () => {
+  const findings = compareFixture(keyed('brand', ''), keyed('brand', 'label?: string;'))
+  expect([...new Set(findings.map(({ rule }) => rule))]).toEqual(['api-addition-version'])
+})
+
+const generic = (members: string) =>
+  `export interface Settings { id: string; ${members} }
+   export type Box<T extends string = string> = { value: T; read(): T; settings: Settings };
+   export interface WidgetProps { box?: Box }
+   export declare function Widget(props: WidgetProps): Element;`
+
+test('a generic type that uses its parameter keeps an optional addition to a type it references an addition', () => {
+  const findings = compareFixture(generic(''), generic('label?: string;'))
+  expect([...new Set(findings.map(({ rule }) => rule))]).toEqual(['api-addition-version'])
+})
+
+const conditional = (members: string) =>
+  `export interface Settings { id: string; ${members} }
+   export interface Driver<C> { settings: Settings; config: C }
+   export type Extract<E> = E extends { default: Driver<infer C> } ? C : never
+   export type Config<E> = { animations: Driver<Extract<E>> }
+   export declare function create<E>(input: E): Config<E>;`
+
+test('an unchanged generic conditional over a type that gained an optional field is an addition', () => {
+  const findings = compareFixture(conditional(''), conditional('label?: string;'))
+  expect(findings.map(({ rule }) => rule)).not.toContain('api-breaking')
+})
+
+test('an unchanged generic conditional over a narrowed type is breaking', () => {
+  const findings = compareFixture(
+    conditional('label?: string;'),
+    conditional('label: string;')
+  )
+  expect(findings.map(({ rule }) => rule)).toContain('api-breaking')
+  expect(findings.map(({ message }) => message).join('\n')).toMatch(/\bConfig\b/)
+})
+
+test('retargeting a unique symbol key to a new symbol is breaking', () => {
+  const findings = compareFixture(keyed('brand', ''), keyed('mark', ''))
+  expect(findings.map(({ rule }) => rule)).toContain('api-breaking')
+  expect(findings.map(({ message }) => message).join('\n')).toMatch(/\bWidget\b/)
 })
 
 const sourceConfig = `

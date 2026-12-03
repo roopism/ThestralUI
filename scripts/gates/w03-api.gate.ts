@@ -506,7 +506,12 @@ function unchangedDeclarations(
     p.edges = [...found]
     return true
   }
-  return (a: ts.Symbol, b: ts.Symbol) => {
+  // The referenced pairs of two textually equal declarations, or undefined when they differ.
+  const referencedPairs = (a: ts.Symbol, b: ts.Symbol) => {
+    const p = pair(a, b)
+    return p.edges || edges(p) ? p.edges!.map(({ a, b }) => [a, b] as const) : undefined
+  }
+  const unchanged = (a: ts.Symbol, b: ts.Symbol) => {
     const root = pair(a, b)
     const seen = new Set<Pair>()
     const stack = [root]
@@ -524,6 +529,7 @@ function unchangedDeclarations(
     for (const p of seen) p.same = true
     return true
   }
+  return Object.assign(unchanged, { referencedPairs })
 }
 
 type ReportRow = { label: string; signature?: string; prefix?: string }
@@ -741,7 +747,46 @@ export function compareContracts(
         shared.delete(file)
     }
   } while (shared.size !== size)
-  const program = shared.size ? compile() : packedProgram
+  // A `unique symbol` is nominal per declaration, so any edit to its file would make every type
+  // keyed by it incompatible with the released copy. Consumers install one copy: bind a symbol
+  // that kept its name to the released declaration. A renamed or removed symbol stays distinct.
+  const uniqueSymbols = (file: ts.SourceFile) =>
+    file.statements.flatMap((s) => {
+      if (!ts.isVariableStatement(s)) return []
+      const [decl, ...rest] = s.declarationList.declarations
+      const type = decl?.type
+      return !rest.length &&
+        type &&
+        ts.isTypeOperatorNode(type) &&
+        type.operator === ts.SyntaxKind.UniqueKeyword &&
+        ts.isIdentifier(decl.name) &&
+        s.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
+        ? [{ name: decl.name.text, start: s.getStart(file), end: s.end }]
+        : []
+    })
+  const aliased = new Map<string, string>()
+  for (const file of packedProgram.getSourceFiles()) {
+    const oldPath = releasePath(file.fileName)
+    const old = oldPath !== file.fileName && packedProgram.getSourceFile(oldPath)
+    if (!old || shared.has(file.fileName) || !file.isDeclarationFile) continue
+    const released = new Set(uniqueSymbols(old).map((s) => s.name))
+    let text = file.text
+    for (const s of uniqueSymbols(file).reverse())
+      if (released.has(s.name))
+        text =
+          text.slice(0, s.start) +
+          `import { ${s.name} } from ${JSON.stringify(oldPath.replace(/\.d\.[cm]?ts$/, ''))}; export { ${s.name} };` +
+          text.slice(s.end)
+    if (text !== file.text) aliased.set(file.fileName, text)
+  }
+  const getSourceFile = host.getSourceFile
+  host.getSourceFile = (fileName, version, ...rest) => {
+    const text = aliased.get(fileName)
+    return text === undefined
+      ? getSourceFile(fileName, version, ...rest)
+      : ts.createSourceFile(fileName, text, version, true)
+  }
+  const program = shared.size || aliased.size ? compile() : packedProgram
   const checker = program.getTypeChecker()
   const unchanged = unchangedDeclarations(checker, releasePath)
   const reportCache = new Map<ts.Symbol, string>()
@@ -801,6 +846,75 @@ export function compareContracts(
       return !!oldValue && !!nextValue && unchanged(oldValue, nextValue)
     })
   }
+  // The released and candidate copies of a generic declaration have distinct type parameters,
+  // which TypeScript relates by identity. Wrap each declared type in a nullary generic signature
+  // so the relation unifies the parameters. Constraint changes are checked separately below.
+  const internal = checker as unknown as {
+    createSignature?: (...args: unknown[]) => ts.Signature
+    createAnonymousType?: (...args: unknown[]) => ts.Type
+  }
+  function generic(symbol: ts.Symbol) {
+    const type = checker.getDeclaredTypeOfSymbol(symbol)
+    const decl = symbol.declarations?.find(
+      (d) =>
+        ts.isTypeAliasDeclaration(d) ||
+        ts.isInterfaceDeclaration(d) ||
+        ts.isClassDeclaration(d)
+    )
+    const params = (decl?.typeParameters ?? []).map((p) =>
+      checker.getDeclaredTypeOfSymbol(checker.getSymbolAtLocation(p.name)!)
+    )
+    if (!params.length) return type
+    if (!internal.createSignature || !internal.createAnonymousType)
+      throw Error(
+        'w03-api: this TypeScript no longer exposes createSignature/createAnonymousType'
+      )
+    const signature = internal.createSignature(
+      undefined,
+      params,
+      undefined,
+      [],
+      type,
+      undefined,
+      0,
+      0
+    )
+    return internal.createAnonymousType(undefined, new Map(), [signature], [], [])
+  }
+  // Two copies of a deferred conditional type are related only by identity, so a declaration
+  // whose text is unchanged can fail to relate to itself once a type it references changes. It
+  // can only break through those references: it is compatible when each referenced pair is
+  // unchanged, equivalent (mutually assignable, i.e. at most optional additions), or again an
+  // unchanged text over compatible references. A cycle is assumed compatible while in progress.
+  const compatibility = new Map<ts.Symbol, Map<ts.Symbol, boolean>>()
+  function equivalent(a: ts.Symbol, b: ts.Symbol) {
+    const values = a.flags & ts.SymbolFlags.Value
+    if (!!values !== !!(b.flags & ts.SymbolFlags.Value)) return false
+    if (!!(a.flags & ts.SymbolFlags.Type) !== !!(b.flags & ts.SymbolFlags.Type))
+      return false
+    const pairs: [ts.Type, ts.Type][] = []
+    if (values) pairs.push([checker.getTypeOfSymbol(a), checker.getTypeOfSymbol(b)])
+    if (a.flags & ts.SymbolFlags.Type) pairs.push([generic(a), generic(b)])
+    return (
+      pairs.every(
+        ([x, y]) => checker.isTypeAssignableTo(x, y) && checker.isTypeAssignableTo(y, x)
+      ) && !differences(a, b).breaks.size
+    )
+  }
+  function compatible(a: ts.Symbol, b: ts.Symbol): boolean {
+    let byB = compatibility.get(a)
+    if (!byB) compatibility.set(a, (byB = new Map()))
+    const known = byB.get(b)
+    if (known !== undefined) return known
+    byB.set(b, true)
+    const result =
+      a === b ||
+      unchanged(a, b) ||
+      equivalent(a, b) ||
+      !!unchanged.referencedPairs(a, b)?.every(([x, y]) => compatible(x, y))
+    byB.set(b, result)
+    return result
+  }
   type Changes = { breaks: Set<string>; optionalProps: Set<string> }
   const pairs = new Map<ts.Symbol, Map<ts.Symbol, Changes>>()
   function properties(types: ts.Type[]) {
@@ -823,6 +937,10 @@ export function compareContracts(
     const changes: Changes = { breaks: new Set(), optionalProps: new Set() }
     byAfter.set(after, changes)
     if (unchanged(before, after)) return changes
+    // Assignability is unreliable here (see compatible); key removals are still checked below.
+    const inherited = !!unchanged
+      .referencedPairs(before, after)
+      ?.every(([x, y]) => compatible(x, y))
     function compareProps(oldTypes: ts.Type[], nextTypes: ts.Type[], label: string) {
       if (!oldTypes.length || !nextTypes.length) return
       const old = properties(oldTypes),
@@ -839,7 +957,7 @@ export function compareContracts(
         !(after.flags & ts.SymbolFlags.Value) ||
         !beforeDecl ||
         !afterDecl ||
-        !compatibleValue(before, after)
+        (!inherited && !compatibleValue(before, after))
       )
         changes.breaks.add('Changed value contract')
       if (after.flags & ts.SymbolFlags.Value && beforeDecl && afterDecl)
@@ -849,21 +967,6 @@ export function compareContracts(
           'Changed value contract'
         )
     }
-    if (
-      before.flags & ts.SymbolFlags.Type &&
-      (!(after.flags & ts.SymbolFlags.Type) ||
-        !checker.isTypeAssignableTo(
-          checker.getDeclaredTypeOfSymbol(before),
-          checker.getDeclaredTypeOfSymbol(after)
-        ))
-    )
-      changes.breaks.add('Narrowed type')
-    if (before.flags & ts.SymbolFlags.Type && after.flags & ts.SymbolFlags.Type)
-      compareProps(
-        [checker.getDeclaredTypeOfSymbol(before)],
-        [checker.getDeclaredTypeOfSymbol(after)],
-        'Narrowed type'
-      )
     const typeParameters = (symbol: ts.Symbol) => {
       const decl = symbol.declarations?.find(
         (d) =>
@@ -874,6 +977,18 @@ export function compareContracts(
       )
       return decl?.typeParameters ?? []
     }
+    if (
+      before.flags & ts.SymbolFlags.Type &&
+      (!(after.flags & ts.SymbolFlags.Type) ||
+        (!inherited && !checker.isTypeAssignableTo(generic(before), generic(after))))
+    )
+      changes.breaks.add('Narrowed type')
+    if (before.flags & ts.SymbolFlags.Type && after.flags & ts.SymbolFlags.Type)
+      compareProps(
+        [checker.getDeclaredTypeOfSymbol(before)],
+        [checker.getDeclaredTypeOfSymbol(after)],
+        'Narrowed type'
+      )
     const a = typeParameters(before)
     const b = typeParameters(after)
     if (

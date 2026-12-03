@@ -13,8 +13,6 @@ LogoWords = LogoWords: React.MemoExoticComponent<({ downscale, animated, ...prop
 SeasonProvider = export declare function SeasonProvider({ children }: {
 	children: React.ReactNode;
 }): React.ReactNode;
-ThestralUIIconSvg = ThestralUIIconSvg: ({ color, ...props }: ThestralUIIconSvgProps) => JSX.Element
-ThestralUILogo = ThestralUILogo: ({ showWords, downscale, animated, color, ref, ...props }: LogoProps) => JSX.Element
 ThemeTint = ThemeTint: ({ disable, children, ...rest }: ThemeProps & {
 	disable?: boolean;
 }) => JSX.Element
@@ -22,6 +20,8 @@ ThemeTintAlt = ThemeTintAlt: ({ children, disable, offset, ...rest }: ThemeProps
 	disable?: boolean;
 	offset?: number;
 }) => JSX.Element
+ThestralUIIconSvg = ThestralUIIconSvg: ({ color, ...props }: ThestralUIIconSvgProps) => JSX.Element
+ThestralUILogo = ThestralUILogo: ({ showWords, downscale, animated, color, ref, ...props }: LogoProps) => JSX.Element
 TintFamily = export type TintFamily = keyof typeof families;
 getDisableTintTheme = getDisableTintTheme: () => boolean
 getDocsSection = export declare function getDocsSection(pathname: string): "compiler" | "ui" | "core" | null;

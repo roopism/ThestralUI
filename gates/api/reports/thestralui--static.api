@@ -227,6 +227,17 @@ StyleObject = export type StyleObject = [
     pseudo: 'hover' | 'focus' | 'focus-visible' | 'focus-within' | 'active' | undefined,
     rules: string[]
 ];
+ThemeBranch = export interface ThemeBranch {
+    test: string | null;
+    name: string;
+    isNew: boolean;
+    /** mirrors ThemeState.schemeAuthored: a scheme this node named outright. */
+    schemeAuthored: boolean;
+}
+ThemeNameOption = export interface ThemeNameOption {
+    test: string | null;
+    name: string | undefined;
+}
 ThestralUIBuildOptions = any
 ThestralUICompilerHostOptions = export interface ThestralUICompilerHostOptions {
     target: CompilerTarget;
@@ -264,17 +275,6 @@ ThestralUIProjectInfo = export type ThestralUIProjectInfo = {
     stampSources?: string[];
 };
 ThestralUIRuntimeLiteral = export type ThestralUIRuntimeLiteral = 'full' | 'zero' | 'island';
-ThemeBranch = export interface ThemeBranch {
-    test: string | null;
-    name: string;
-    isNew: boolean;
-    /** mirrors ThemeState.schemeAuthored: a scheme this node named outright. */
-    schemeAuthored: boolean;
-}
-ThemeNameOption = export interface ThemeNameOption {
-    test: string | null;
-    name: string | undefined;
-}
 ZERO_COMPILER_VERSION = ZERO_COMPILER_VERSION = "zero-1/plan-7"
 ZERO_INTEGRATION_SUPPORT = ZERO_INTEGRATION_SUPPORT: Record<ZeroIntegration, {
     base: boolean;

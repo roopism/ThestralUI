@@ -184,8 +184,8 @@ GenericSizing = export type GenericSizing = {
     sizes: Record<string, SizeRecipe>;
 };
 GenericStackVariants = export type GenericStackVariants = VariantDefinitionFromProps<StackNonStyleProps & StackStyle, any>;
-GenericThestralUIConfig = export type GenericThestralUIConfig = CreateThestralUIConfig<GenericTokens, GenericThemes, GenericShorthands, GenericMedia, GenericAnimations, GenericFonts>;
 GenericTextVariants = export type GenericTextVariants = VariantDefinitionFromProps<TextProps, any>;
+GenericThestralUIConfig = export type GenericThestralUIConfig = CreateThestralUIConfig<GenericTokens, GenericThemes, GenericShorthands, GenericMedia, GenericAnimations, GenericFonts>;
 GenericVariables = export type GenericVariables = {
     [key: string]: VariableValIn | {
         light: VariableValIn;
@@ -591,6 +591,87 @@ StyledHOCMergedProps = export type StyledHOCMergedProps<Props, CustomProps> = ke
 TamaDefer = export type TamaDefer = {
     __tamaDefer: true;
 };
+Text = export type Text = ThestralUITextElement;
+Text: import("../index.js").ThestralUIComponent<TextProps, ThestralUITextElement, TextNonStyleProps, TextStylePropsBase, {}>
+TextNonStyleProps = export interface TextNonStyleProps extends Omit<ReactTextProps, 'children' | keyof ThestralUIComponentPropsBase | RNOnlyProps | keyof ExtendBaseTextProps | 'style' | 'selectable' | 'numberOfLines' | 'pointerEvents'>, ExtendBaseTextProps, ThestralUIComponentPropsBase {
+    style?: StyleProp<LooseCombinedObjects<React.CSSProperties, RNTextStyle>>;
+}
+TextProps = export type TextProps = TextNonStyleProps & TextStyle;
+TextStyle = export type TextStyle = WithThemeAndShorthands<TextStylePropsBase>;
+TextStylePropsBase = export interface TextStylePropsBase extends Omit<RNTextStyle, keyof ExtendedBaseProps | 'fontVariant' | 'lineHeight' | 'includeFontPadding'>, ExtendedBaseProps, Omit<UnprefixedCSSProperties, keyof RNTextStyle | keyof ExtendedBaseProps | keyof ThestralUIComponentPropsBaseBase | 'textShadow' | 'textDecoration' | 'font'> {
+    lineHeight?: number | Px | `${number}`;
+    /**
+     * react-native types this as a mutable `FontVariant[]`, which an `as const` variant
+     * definition can't satisfy — and a variants object that misses its constraint is
+     * silently discarded whole, taking every variant on the component with it (#2787).
+     * react-native types `transform` as readonly for the same reason.
+     */
+    fontVariant?: readonly FontVariant[];
+    ellipsis?: boolean;
+    numberOfLines?: number;
+    textDecorationDistance?: number;
+    textOverflow?: Properties['textOverflow'];
+    whiteSpace?: Properties['whiteSpace'];
+    wordWrap?: Properties['wordWrap'];
+    /**
+     * CSS text-shadow string. Supports tokens: "2px 2px 4px shadow-color"
+     * On native, only a single shadow is supported.
+     */
+    textShadow?: string;
+    /**
+     * CSS text-decoration shorthand string ("underline dotted red").
+     * Splits to line/style/color; on native the three RN longhand props.
+     */
+    textDecoration?: string;
+    /**
+     * css font shorthand string, browser-only and dropped on native.
+     */
+    font?: string;
+}
+Theme = Theme: import("@thestralui/compose-refs").RefComponent<unknown, ThemeComponentPropsOnly>
+ThemeDefinition = export type ThemeDefinition = BaseThemeDefinitions extends never ? GenericThemeDefinition : BaseThemeDefinitions;
+ThemeKeys = export type ThemeKeys = keyof ThemeDefinition;
+ThemeName = export type ThemeName = Exclude<GetAltThemeNames<keyof Themes> | BuiltInSubThemeName, number>;
+ThemeParsed = export type ThemeParsed = {
+    [key in ThemeKeys]: CoerceToVariable<ThemeDefinition[key]>;
+};
+ThemeProps = export interface ThemeProps {
+    className?: string;
+    name?: Exclude<ThemeName, number> | null;
+    children?: any;
+    debug?: DebugProp;
+    forceClassName?: boolean;
+    shallow?: boolean;
+}
+ThemeProvider = ThemeProvider: (props: ThemeProviderProps) => import("react").JSX.Element
+ThemeProviderProps = export type ThemeProviderProps = {
+    className?: string;
+    defaultTheme: string | null | undefined;
+    children?: any;
+    /**
+     * This provider is mounted inside a page it does not own, so it must not write
+     * its theme class onto `html` or `body`. Its theme class goes on its own node
+     * instead. Set by the generated zero-runtime island entry.
+     */
+    isSubtreeRoot?: boolean;
+};
+ThemeState = export type ThemeState = {
+    id: string;
+    name: string;
+    theme: ThemeParsed;
+    parentName?: string;
+    isInverse?: boolean;
+    inverses?: number;
+    isNew?: boolean;
+    parentId?: string;
+    scheme?: 'light' | 'dark';
+    schemeAuthored?: boolean;
+};
+ThemeTokens = export type ThemeTokens = GetTokenString<ThemeKeys>;
+ThemeValueFallback = export type ThemeValueFallback = (ThestralUISettings extends {
+    allowedStyleValues: any;
+} ? never : UnionableString) | Variable;
+Themes = export type Themes = ThestralUIConfig['themes'];
 ThestralUI = ThestralUI: {
     Helpers: typeof Helpers;
     get mediaState(): {
@@ -814,87 +895,6 @@ ThestralUIRoot = export declare function ThestralUIRoot({ children, theme, isRoo
 ThestralUISettings = export type ThestralUISettings = ThestralUIConfig['settings'];
 ThestralUITextElement = export type ThestralUITextElement = (HTMLElement & ThestralUIElementMethods) | RNText;
 ThestralUIWebElement = export type ThestralUIWebElement<T extends HTMLElement = HTMLElement> = T & ThestralUIElementMethods;
-Text = export type Text = ThestralUITextElement;
-Text: import("../index.js").ThestralUIComponent<TextProps, ThestralUITextElement, TextNonStyleProps, TextStylePropsBase, {}>
-TextNonStyleProps = export interface TextNonStyleProps extends Omit<ReactTextProps, 'children' | keyof ThestralUIComponentPropsBase | RNOnlyProps | keyof ExtendBaseTextProps | 'style' | 'selectable' | 'numberOfLines' | 'pointerEvents'>, ExtendBaseTextProps, ThestralUIComponentPropsBase {
-    style?: StyleProp<LooseCombinedObjects<React.CSSProperties, RNTextStyle>>;
-}
-TextProps = export type TextProps = TextNonStyleProps & TextStyle;
-TextStyle = export type TextStyle = WithThemeAndShorthands<TextStylePropsBase>;
-TextStylePropsBase = export interface TextStylePropsBase extends Omit<RNTextStyle, keyof ExtendedBaseProps | 'fontVariant' | 'lineHeight' | 'includeFontPadding'>, ExtendedBaseProps, Omit<UnprefixedCSSProperties, keyof RNTextStyle | keyof ExtendedBaseProps | keyof ThestralUIComponentPropsBaseBase | 'textShadow' | 'textDecoration' | 'font'> {
-    lineHeight?: number | Px | `${number}`;
-    /**
-     * react-native types this as a mutable `FontVariant[]`, which an `as const` variant
-     * definition can't satisfy — and a variants object that misses its constraint is
-     * silently discarded whole, taking every variant on the component with it (#2787).
-     * react-native types `transform` as readonly for the same reason.
-     */
-    fontVariant?: readonly FontVariant[];
-    ellipsis?: boolean;
-    numberOfLines?: number;
-    textDecorationDistance?: number;
-    textOverflow?: Properties['textOverflow'];
-    whiteSpace?: Properties['whiteSpace'];
-    wordWrap?: Properties['wordWrap'];
-    /**
-     * CSS text-shadow string. Supports tokens: "2px 2px 4px shadow-color"
-     * On native, only a single shadow is supported.
-     */
-    textShadow?: string;
-    /**
-     * CSS text-decoration shorthand string ("underline dotted red").
-     * Splits to line/style/color; on native the three RN longhand props.
-     */
-    textDecoration?: string;
-    /**
-     * css font shorthand string, browser-only and dropped on native.
-     */
-    font?: string;
-}
-Theme = Theme: import("@thestralui/compose-refs").RefComponent<unknown, ThemeComponentPropsOnly>
-ThemeDefinition = export type ThemeDefinition = BaseThemeDefinitions extends never ? GenericThemeDefinition : BaseThemeDefinitions;
-ThemeKeys = export type ThemeKeys = keyof ThemeDefinition;
-ThemeName = export type ThemeName = Exclude<GetAltThemeNames<keyof Themes> | BuiltInSubThemeName, number>;
-ThemeParsed = export type ThemeParsed = {
-    [key in ThemeKeys]: CoerceToVariable<ThemeDefinition[key]>;
-};
-ThemeProps = export interface ThemeProps {
-    className?: string;
-    name?: Exclude<ThemeName, number> | null;
-    children?: any;
-    debug?: DebugProp;
-    forceClassName?: boolean;
-    shallow?: boolean;
-}
-ThemeProvider = ThemeProvider: (props: ThemeProviderProps) => import("react").JSX.Element
-ThemeProviderProps = export type ThemeProviderProps = {
-    className?: string;
-    defaultTheme: string | null | undefined;
-    children?: any;
-    /**
-     * This provider is mounted inside a page it does not own, so it must not write
-     * its theme class onto `html` or `body`. Its theme class goes on its own node
-     * instead. Set by the generated zero-runtime island entry.
-     */
-    isSubtreeRoot?: boolean;
-};
-ThemeState = export type ThemeState = {
-    id: string;
-    name: string;
-    theme: ThemeParsed;
-    parentName?: string;
-    isInverse?: boolean;
-    inverses?: number;
-    isNew?: boolean;
-    parentId?: string;
-    scheme?: 'light' | 'dark';
-    schemeAuthored?: boolean;
-};
-ThemeTokens = export type ThemeTokens = GetTokenString<ThemeKeys>;
-ThemeValueFallback = export type ThemeValueFallback = (ThestralUISettings extends {
-    allowedStyleValues: any;
-} ? never : UnionableString) | Variable;
-Themes = export type Themes = ThestralUIConfig['themes'];
 Token = export type Token = GetTokenString<keyof Tokens['radius']> | GetTokenString<keyof Tokens['zIndex']> | GetTokenString<keyof Tokens['color']> | GetTokenString<keyof Tokens['space']> | GetTokenString<keyof Tokens['size']>;
 TokenCategories = export type TokenCategories = 'color' | 'space' | 'size' | 'radius' | 'zIndex';
 Tokens = export type Tokens = ThestralUIConfig['tokens'];
@@ -996,9 +996,6 @@ createStyledHOC = export declare function createStyledHOC<Props, Ref, NonStyledP
     staticConfig: StaticConfig;
 }, render: (props: Omit<NoInfer<Props extends TamaDefer ? GetFinalProps<NonStyledProps, BaseStyles, VariantProps> : Props>, keyof CustomProps> & CustomProps, ref: ReactRef<NoInfer<Ref>> | null) => ReactNode, options?: StyledHOCOptions): ThestralUIComponent<Props extends TamaDefer ? string extends keyof NonStyledProps ? StyledHOCMergedProps<GetFinalProps<NonStyledProps, BaseStyles, VariantProps>, CustomProps> : TamaDefer : StyledHOCMergedProps<Props, CustomProps>, Ref, StyledHOCMergedProps<NonStyledProps, CustomProps>, BaseStyles, keyof CustomProps extends never ? VariantProps : Omit<VariantProps, keyof CustomProps>, ParentStaticProperties>;
 createThestralUI = export declare function createThestralUI<Conf extends CreateThestralUIProps>(configIn: Conf): InferThestralUIConfig<Conf>;
-export declare function createThestralUI<Conf extends CreateThestralUIProps & {
-    settings?: ConfigSettings;
-}>(configIn: Conf): InferThestralUIConfig<Conf>;
 createTokens = export declare function createTokens<T extends CreateTokens>(tokens: T): MakeTokens<T>;
 createVariable = createVariable: <A extends string | number | Variable = any>(props: VariableIn<A>, skipHash?: boolean) => Variable<A>
 cssShorthandLonghands = cssShorthandLonghands: {
@@ -4926,6 +4923,9 @@ StaticResolveRuleOutput = export interface StaticResolveRuleOutput {
     property?: string;
     rules: string[];
 }
+ThemeParsed = export type ThemeParsed = {
+    [key in ThemeKeys]: CoerceToVariable<ThemeDefinition[key]>;
+};
 ThestralUIComponentState = export type ThestralUIComponentState = {
     unmounted: boolean | 'should-enter';
     disabled?: boolean;
@@ -4960,13 +4960,7 @@ ThestralUIInternalConfig = export type ThestralUIInternalConfig<A extends Generi
     defaultFontToken: `${string}`;
     animationDrivers?: Record<string, AnimationDriverLike | null>;
 };
-ThemeParsed = export type ThemeParsed = {
-    [key in ThemeKeys]: CoerceToVariable<ThemeDefinition[key]>;
-};
 createThestralUI = export declare function createThestralUI<Conf extends CreateThestralUIProps>(configIn: Conf): InferThestralUIConfig<Conf>;
-export declare function createThestralUI<Conf extends CreateThestralUIProps & {
-    settings?: ConfigSettings;
-}>(configIn: Conf): InferThestralUIConfig<Conf>;
 getConfig = getConfig: () => ThestralUIInternalConfig
 getConfigMaybe = getConfigMaybe: () => ThestralUIInternalConfig | null
 getSplitStyles = getSplitStyles: StyleSplitter

@@ -521,7 +521,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e1ada102c129c01a1a9b620602a577eb3bd43b5ba85262017a3a8e93e5c05989",
+      "fingerprint": "7b0bf140999a7f2fcde05bb44b78b21b21ccdcec9709d6a37d70d0b2ac8c5f14",
       "path": "code/core/helpers-thestralui/package.json",
       "rule": "version-advance",
       "owner": "thestral-ui",
@@ -601,7 +601,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "46cc4b035dabb5bd531986d84c41081d7a3c81a2e0692830827382cd54f3785a",
+      "fingerprint": "c42bb8ae9ce0c3df35b34d01eed8942afd6ec2d4a28f7e340e49580119ad566e",
       "path": "code/lsp/npm/thestralui-lsp/package.json",
       "rule": "version-advance",
       "owner": "thestral-ui",
@@ -905,7 +905,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fb6d3f478ecf51408ee30b9be67709e867906c85a403ab83e42f39f312d0ba88",
+      "fingerprint": "3c4733d9a7e4210f9c5740ee5eda7f6355e439bb5591a1cc71d52af7b0f84994",
       "path": "code/packages/thestralui-dev-config/package.json",
       "rule": "version-advance",
       "owner": "thestral-ui",
@@ -1169,7 +1169,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bd9486b284ee7a8236c8c7011116fc75a457d7571f7b70212cd34e70e03d38d0",
+      "fingerprint": "9b14c4f2157e9ed4cb22ccec353cd4c64e0097418ec1727aa4652ccfa5755299",
       "path": "code/core/create-thestralui/package.json",
       "rule": "version-advance",
       "owner": "thestral-ui",

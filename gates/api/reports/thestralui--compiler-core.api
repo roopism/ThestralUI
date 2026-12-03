@@ -708,8 +708,8 @@ resolvedModuleId = export declare function resolvedModuleId(id: string): Resolve
 sourceContentHash = export declare function sourceContentHash(source: string): string;
 spanOf = export declare function spanOf(id: ResolvedModuleId, node: Pick<AstNode, 'start' | 'end'>): SourceSpan;
 stableStringify = export declare function stableStringify(value: unknown): string;
-thestraluiCacheRoot = export declare function thestraluiCacheRoot(projectRoot: string): string;
 textOfSpan = export declare function textOfSpan(source: string, span: Pick<SourceSpan, 'start' | 'end'>): string;
+thestraluiCacheRoot = export declare function thestraluiCacheRoot(projectRoot: string): string;
 unwrapExpression = export declare function unwrapExpression(node: AstNode): AstNode;
 validateSourceEdits = export declare function validateSourceEdits(source: string, edits: readonly SourceEdit[]): void;
 walkAst = export declare function walkAst(node: AstNode, visitor: (node: AstNode, parent: AstNode | null, key: string | null) => void, parent?: AstNode | null, key?: string | null): void;
