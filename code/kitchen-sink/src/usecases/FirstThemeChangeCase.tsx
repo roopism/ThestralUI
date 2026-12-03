@@ -19,6 +19,7 @@ export function FirstThemeChangeCase() {
   return (
     <YStack {...(theme ? { theme } : {})} padding="4" gap="2">
       <Input
+        theme={theme}
         ref={trackInput}
         testID="first-theme-input"
         aria-label="Draft"

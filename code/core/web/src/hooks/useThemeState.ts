@@ -356,7 +356,11 @@ const getNextState = (
   const authoredName = props.name
   const name =
     authoredName &&
-    getNewThemeName(outerName || parentState?.name, props, pendingUpdate === 'force' || !!needsUpdate)
+    getNewThemeName(
+      outerName || parentState?.name,
+      props,
+      pendingUpdate === 'force' || !!needsUpdate
+    )
   const parentSchemeAuthored = !!parentState?.schemeAuthored
   const schemeAuthored = isRoot
     ? !!props.forceClassName
@@ -377,7 +381,11 @@ const getNextState = (
         !!lastState?.schemeAuthored !== schemeAuthored))
   )
 
-  if (parentState && resolvedName === parentState.name && schemeAuthored === parentSchemeAuthored) {
+  if (
+    parentState &&
+    resolvedName === parentState.name &&
+    schemeAuthored === parentSchemeAuthored
+  ) {
     return [shouldRerender, !shouldRerender && sameAsLast ? lastState : parentState]
   }
 
