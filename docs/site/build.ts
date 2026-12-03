@@ -1,4 +1,4 @@
-import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
+import { chmod, cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { build } from 'esbuild'
 import { readCatalog } from './catalog'
@@ -65,16 +65,20 @@ export async function buildSite(output = join(site, 'dist')) {
       await cp(join(site, name), join(assets, name))
       files.add('/assets/' + name)
     }
-    checkLinks(pages, files)
+    const exampleLinks = examples.flatMap(({ id, links }) =>
+      links.map((value) => ({ from: '/components/' + id + '/', value }))
+    )
+    checkLinks(pages, files, exampleLinks)
     for (const [path, html] of pages) {
       const file = join(stage, path, 'index.html')
       await mkdir(dirname(file), { recursive: true })
       await writeFile(file, html)
     }
+    await chmod(stage, 0o755)
     await rm(output, { recursive: true, force: true })
     await rename(stage, output)
     console.info(
-      `Built ${pages.size} static pages (${references.length} references, ${examples.length} live examples) in docs/site/dist. Internal links verified.`
+      `Built ${pages.size} static pages (${references.length} references, ${examples.length} live examples) in ${relative(join(site, '../..'), output)}. Internal links verified.`
     )
   } finally {
     await rm(stage, { recursive: true, force: true })

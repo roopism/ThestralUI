@@ -26,3 +26,10 @@ test('static links resolve relative URLs, directory indexes, assets and fragment
   expect(() => checkLinks(pages, new Set())).toThrow(/missing/)
   expect(() => checkLinks(pages, new Set())).toThrow(/assets\/button.js/)
 })
+
+test('the build checks destinations embedded in client-rendered examples', () => {
+  const pages = new Map([['/components/anchor/', '<main id="usage"></main>']])
+  expect(() =>
+    checkLinks(pages, new Set(), [{ from: '/components/anchor/', value: '/gone/' }])
+  ).toThrow('/gone/')
+})

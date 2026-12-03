@@ -27,6 +27,16 @@ function readExample(id: string) {
     true,
     ts.ScriptKind.TSX
   )
+  const links: string[] = []
+  function visit(node: ts.Node) {
+    if (ts.isJsxAttribute(node) && ['href', 'src'].includes(node.name.getText(file))) {
+      const value = node.initializer
+      const text = value && ts.isJsxExpression(value) ? value.expression : value
+      if (text && ts.isStringLiteralLike(text)) links.push(text.text)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
   const notes = { summary: '', variants: '', accessibility: '' }
   const usage = []
   let demo = false
@@ -59,7 +69,7 @@ function readExample(id: string) {
   }
   if (!demo || metadata.some((key) => !notes[key].trim()))
     throw Error(`${path}: incomplete example`)
-  return { id, ...notes, usage: usage.join('').trim() }
+  return { id, links, ...notes, usage: usage.join('').trim() }
 }
 
 export function declarationTable(id: string) {

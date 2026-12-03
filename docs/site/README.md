@@ -14,3 +14,8 @@ default example function and the strings `summary`, `variants`, and
 `accessibility`. The site displays the same source it runs under the v6
 provider. The prop tables in `docs/components/api` come from the repository's
 packed declaration generator and are checked by `bun run gates w03-families`.
+
+Run the focused build checks with `bun test docs/site/site.test.ts`. For a
+headless browser pass, install the workspace Chromium build with
+`bunx playwright install chromium` and run `bun run --cwd docs/site test:browser`.
+The suite starts and stops its own server on port 19651.

@@ -366,7 +366,7 @@ inspect contrast where those two used to be distinct.
 Palette-specific steps such as `blue9` are a separate migration. The default v6
 config does not define `blue-9` or any other palette step; it defines absolute
 Tailwind tokens such as `blue-500`. Either replace the old name with an absolute
-token, enter `theme="blue"` and use an adaptive `color-N` value from that theme,
+token, use an adaptive `color-N` value inside the default `accent` theme,
 or opt into 12-step scales with `createV6Config({ scales })`, which adds
 `blue-1` through `blue-12` to the base themes.
 

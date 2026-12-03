@@ -2,10 +2,16 @@ import { parse, type DefaultTreeAdapterTypes } from 'parse5'
 
 type Node = DefaultTreeAdapterTypes.Node
 
-export function checkLinks(pages: Map<string, string>, assets: Set<string>) {
+type Link = { from: string; value: string }
+
+export function checkLinks(
+  pages: Map<string, string>,
+  assets: Set<string>,
+  exampleLinks: Link[] = []
+) {
   const origin = 'https://docs.invalid'
   const anchors = new Map<string, Set<string>>()
-  const links: { from: string; value: string }[] = []
+  const links = [...exampleLinks]
   for (const [path, html] of pages) {
     const ids = new Set<string>()
     function visit(node: Node) {

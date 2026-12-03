@@ -1,19 +1,19 @@
 ---
 title: ThestralUI Components
-description: React Native UI kit with copy-paste composable components
+description: Install and configure the ThestralUI component kit for web and native
 ---
 
 <IntroParagraph>
-  ThestralUI Components is a complete suite of copy-paste composable components that render nicely on
-  both React Native and React web, in both styled and unstyled forms.
+  ThestralUI provides composable components for React web and React Native.
+  Explore their live examples, source, and prop tables in the [component catalog](/components/).
 </IntroParagraph>
 
 ## Install
 
-You can install each component separately, or all of them at once with:
+Install the UI kit and the default configuration together:
 
 ```bash
-npm install thestralui
+npm install thestralui @thestralui/config
 ```
 
 ## Setup
@@ -24,7 +24,7 @@ You'll need to add a provider to the root of your app (unlike core, where that i
 
 ```tsx
 import { createThestralUI, ThestralUIProvider, View } from 'thestralui'
-import { defaultConfig } from '@thestralui/config/v6' // for quick config install this
+import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
 

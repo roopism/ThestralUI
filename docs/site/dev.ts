@@ -46,14 +46,16 @@ async function rebuild() {
   building = false
 }
 
+function onContentChange(_: string, name: string | null) {
+  if (!name || /^(dist|\.thestralui|node_modules|\.turbo)(\/|$)/.test(name)) return
+  clearTimeout(timer)
+  timer = setTimeout(rebuild, 200)
+}
+
 for (const folder of [
   import.meta.dir,
   join(import.meta.dir, '../reference'),
   join(import.meta.dir, '../components'),
 ]) {
-  watch(folder, { recursive: true }, (_, name) => {
-    if (!name || /^(dist|\.thestralui|node_modules|\.turbo)(\/|$)/.test(name)) return
-    clearTimeout(timer)
-    timer = setTimeout(rebuild, 200)
-  })
+  watch(folder, { recursive: true }, onContentChange)
 }

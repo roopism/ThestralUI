@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import { expect, test as base } from '@playwright/test'
 
 const test = base.extend({
-  page: async ({ page, baseURL }, use) => {
+  page: async ({ page, baseURL }, runTest) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => {
@@ -13,7 +13,7 @@ const test = base.extend({
       if (/^https?:$/.test(url.protocol) && url.origin !== baseURL)
         errors.push('External request ' + url.href)
     })
-    await use(page)
+    await runTest(page)
     expect(errors).toEqual([])
   },
 })
