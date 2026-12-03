@@ -1,7 +1,14 @@
-import { execSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { temporaryDirectory } from 'tempy'
+import {
+  createStarterSource,
+  readManifest,
+  starterPath,
+  workspaceManifests,
+} from './starter-fixture'
 
 const startersDir = path.join(__dirname, '../../../starters')
 describe('remix starter', () => {
@@ -42,51 +49,50 @@ describe('remix starter', () => {
 
 describe('workspace version rewriting', () => {
   it('rewrites workspace:* to real versions', () => {
-    const tmpDir = path.join(__dirname, '.tmp-rewrite-test')
-    fs.mkdirSync(tmpDir, { recursive: true })
-
+    const tmpDir = temporaryDirectory()
     try {
-      // create a fake package.json with workspace:* deps
-      const fakePkg = {
-        name: 'test',
-        dependencies: {
-          '@thestralui/config': 'workspace:*',
-          thestralui: 'workspace:*',
-          react: '19.1.0',
-        },
-        devDependencies: {
-          '@thestralui/vite-plugin': 'workspace:*',
-          typescript: '~5.9.2',
-        },
+      const { source, commit } = createStarterSource(tmpDir)
+      const starter = path.join(source, starterPath, 'package.json')
+      const pkg = readManifest(starter)
+      pkg.dependencies.react = '19.1.0'
+      pkg.devDependencies.typescript = '~5.9.2'
+      fs.writeFileSync(starter, JSON.stringify(pkg))
+      const releaseVersion = '6.1.0'
+      for (const manifest of Object.values(workspaceManifests)) {
+        const file = path.join(source, manifest)
+        fs.writeFileSync(
+          file,
+          JSON.stringify({ ...readManifest(file), version: releaseVersion })
+        )
       }
-      fs.writeFileSync(
-        path.join(tmpDir, 'package.json'),
-        JSON.stringify(fakePkg, null, 2)
-      )
+      commit()
 
-      // import and call the rewrite function via the built cloneStarter module
-      // instead, just inline the logic to test it
-      const ctPkg = JSON.parse(
-        fs.readFileSync(path.join(__dirname, '../package.json'), 'utf-8')
-      )
-      const version = `^${ctPkg.version}`
-
-      const pkg = JSON.parse(fs.readFileSync(path.join(tmpDir, 'package.json'), 'utf-8'))
-      for (const field of ['dependencies', 'devDependencies'] as const) {
-        const deps = pkg[field]
-        if (!deps) continue
-        for (const [key, val] of Object.entries(deps)) {
-          if (val === 'workspace:*') {
-            deps[key] = version
-          }
+      const directory = 'nested/test-project'
+      const output = execFileSync(
+        process.execPath,
+        [
+          path.join(__dirname, '../run.js'),
+          directory,
+          '--template',
+          'remix',
+          '--skip-install',
+        ],
+        {
+          cwd: tmpDir,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            THESTRALUI_STARTER_SOURCE: source,
+            THESTRALUI_STARTER_REF: 'main',
+            GIT_ALLOW_PROTOCOL: 'file',
+            FORCE_COLOR: '0',
+          },
         }
-      }
-      fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify(pkg, null, 2))
-
-      // verify
-      const result = JSON.parse(
-        fs.readFileSync(path.join(tmpDir, 'package.json'), 'utf-8')
       )
+      const result = readManifest(path.join(tmpDir, directory, 'package.json'))
+      const version = `^${releaseVersion}`
+      expect(output).toContain(`cd ${directory}`)
+      expect(result.name).toBe('test-project')
       expect(result.dependencies['@thestralui/config']).toBe(version)
       expect(result.dependencies['thestralui']).toBe(version)
       expect(result.dependencies['react']).toBe('19.1.0')

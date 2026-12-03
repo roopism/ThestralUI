@@ -8425,7 +8425,7 @@
         "create-thestralui CLI > should not contain any git errors",
         "create-thestralui CLI > should prompt for project name",
         "create-thestralui CLI > should provide instructions to visit the project",
-        "create-thestralui CLI with --template flag > should create essential files for starter-free project",
+        "create-thestralui CLI with --template flag > should create essential files for Remix project",
         "create-thestralui CLI with --template flag > should create the project directory",
         "create-thestralui CLI with --template flag > should indicate successful project creation",
         "create-thestralui CLI with --template flag > should not contain any errors",

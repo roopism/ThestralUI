@@ -3,21 +3,16 @@
 
 import chalk from 'chalk'
 import Commander from 'commander'
-import { detect } from 'detect-package-manager'
-import { existsSync, readFileSync, writeFileSync } from 'fs-extra'
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { cwd } from 'node:process'
-import open from 'opener'
-import prompts from 'prompts'
 import packageJson from '../package.json'
 import { IS_TEST } from './create-thestralui-constants'
 import { thestraluiDuckAsciiArt, thestraluiRainbowAsciiArt } from './helpers/asciiArts'
 import { cloneStarter } from './helpers/cloneStarter'
 import { getProjectName } from './helpers/getProjectName'
 import { getTemplateInfo } from './helpers/getTemplateInfo'
-import { installDependencies } from './helpers/installDependencies'
 import { validateNpmName } from './helpers/validateNpmPackage'
 
 let projectPath = ''
@@ -40,18 +35,15 @@ const program = new Commander.Command(packageJson.name)
     projectPath = name
   })
   .option(`--info`, 'Just shows the setup guide for the starter.')
-  .option(
-    `--template <template>, -t <template>`,
-    'Choose between four or more starter templates.',
-    ''
-  )
+  .option('-t, --template <template>', 'Use the Remix starter.')
+  .option('--skip-install', 'Create the project without installing dependencies.')
   .allowUnknownOption()
   .usage(
     `${chalk.green('<project-directory>')} [options]
 
 Example usage:
 
-${chalk.blueBright(`npx ${packageJson.name} next-expo`)}`
+${chalk.blueBright(`${packageJson.name} my-app --template remix --skip-install`)}`
   )
   .parse(process.argv)
 
@@ -64,31 +56,22 @@ const info = !!program.info
 async function run() {
   try {
     if (info) {
-      let template = await getTemplateInfo(program.template)
+      const template = await getTemplateInfo(program.template)
       if (template?.extraSteps) {
         await template.extraSteps({
           isFullClone: false,
-          projectName: path.basename(cwd()),
           projectPath: cwd(),
         })
       }
       process.exit(0)
     }
 
-    console.info()
-    console.info(
-      chalk.bold(
-        ' Note: You may need to run "npm create thestralui@latest" to get the latest version!'
-      )
-    )
-    console.info()
-
     console.info() // this newline prevents the ascii art from breaking
     console.info(thestraluiRainbowAsciiArt)
     console.info(chalk.bold('Creating thestralui app...'))
 
     const gitVersionString = Number.parseFloat(
-      execSync(`git --version`).toString().replace(`git version `, '').trim()
+      execFileSync('git', ['--version']).toString().replace(`git version `, '').trim()
     )
     if (gitVersionString < 2.27) {
       console.error(`\n\n ⚠️ ThestralUI can't install: Git version must be >= 2.27\n\n`)
@@ -97,25 +80,7 @@ async function run() {
 
     projectPath ||= await getProjectName(projectPath)
 
-    let template = await getTemplateInfo(program.template)
-
-    if (template.type === 'premium') {
-      const didPurchase = (
-        await prompts({
-          type: 'confirm',
-          name: 'purchased',
-          message: `Have you purchased Takeout on https://github.com/roopism/thestralUI`,
-        })
-      ).purchased
-
-      if (!didPurchase) {
-        open(`https://github.com/roopism/thestralUI`)
-        console.info(
-          `\nOpening Takeout website - once you purchase you can restart the create process. Thank you!\n`
-        )
-        process.exit(0)
-      }
-    }
+    const template = await getTemplateInfo(program.template)
 
     // space
     console.info()
@@ -155,9 +120,6 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
     console.info(
       `Creating a new thestralui app ${chalk.blueBright(resolvedProjectPath)}...`
     )
-    fs.mkdirSync(resolvedProjectPath)
-    console.info(chalk.green(`${projectName} folder created.`))
-
     try {
       await cloneStarter(template, resolvedProjectPath, projectName)
       process.chdir(resolvedProjectPath)
@@ -171,30 +133,29 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
       process.exit(1)
     }
 
-    // change root package.json's name to project name
-    updatePackageJsonName(projectName, resolvedProjectPath)
-
-    console.info('Installing packages. This might take a couple of minutes.')
-    console.info()
-
-    const packageManager =
-      ('packageManager' in template ? template.packageManager : undefined) ||
-      (await detect())
-
-    try {
-      console.info('installing with ' + packageManager)
-      await installDependencies(resolvedProjectPath, packageManager)
-    } catch (e: any) {
-      console.error(
-        '[thestralui] error installing with ' + packageManager + '\n' + `${e}`
+    if (program.skipInstall) {
+      console.info(
+        'After configuring your private registry, run `bun install` in the project directory.'
       )
-      process.exit(1)
+    } else {
+      try {
+        console.info('Installing packages with ' + template.packageManager)
+        execFileSync(template.packageManager, ['install'], {
+          cwd: resolvedProjectPath,
+          stdio: 'inherit',
+        })
+      } catch (error) {
+        console.error(
+          '[thestralui] Installation failed. Configure your private registry and run `bun install` in the project directory.',
+          error
+        )
+        process.exit(1)
+      }
     }
 
     await template?.extraSteps?.({
       isFullClone: true,
-      projectName,
-      projectPath: resolvedProjectPath,
+      projectPath,
     })
 
     console.info()
@@ -203,18 +164,6 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
   } catch (error) {
     console.error('An unexpected error occurred:', error)
     process.exit(1)
-  }
-}
-
-function updatePackageJsonName(projectName: string, dir: string) {
-  const packageJsonPath = path.join(dir, 'package.json')
-  if (existsSync(packageJsonPath)) {
-    const content = readFileSync(packageJsonPath).toString()
-    const contentWithUpdatedName = content.replace(
-      /("name": ")(.*)(",)/,
-      `$1${projectName}$3`
-    )
-    writeFileSync(packageJsonPath, contentWithUpdatedName)
   }
 }
 

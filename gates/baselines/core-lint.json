@@ -3489,30 +3489,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5c286f9bd11b20240f50c8fcc5019bc6e54b05fe2d035919e11c0bc970362670",
-      "path": "code/core/create-thestralui/run.js",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "} catch (err) { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7b969b146589cdeab8aaf0b726ce6b5bdde9efae321c4fbe0080812aec0dabc7",
-      "path": "code/core/create-thestralui/src/steps/takeout.ts",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "} catch (error) { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0d00f729fe98c240e2bd35b26c35a65dc630bbc0eed3672e42dd993b44536701",
-      "path": "code/core/create-thestralui/src/steps/takeout.ts",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "} catch (error) { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "0b304654adcbb23f119731d4fd0752e90e1a5b52143da4fa4ef80b19071f91f9",
       "path": "code/core/create-theme/tests/createThemes.test-d.ts",
       "rule": "eslint(no-unused-expressions)",
@@ -9502,14 +9478,6 @@
       "rule": "eslint(no-unused-vars)",
       "owner": "thestral-ui",
       "reason": "import { getStyles, getHoverStyle, getPressStyle } from './utils' — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6bb770bd01124f60d7a40149d97fda4f8fa325caf63c3316939dc288d9e40b27",
-      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
-      "rule": "eslint(no-promise-executor-return)",
-      "owner": "thestral-ui",
-      "reason": "if (!el) return resolve([]) — The executor currently returns a scheduling or callback result; verify its completion and cancellation paths before converting to a block.",
       "expires": "2027-03-01"
     },
     {

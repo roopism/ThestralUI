@@ -433,14 +433,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e2f3156520e1246875a08562f0986c94a50f2ada56820747e2b5be7b47a5dbca",
-      "path": "code/core/create-thestralui/src/templates.ts",
-      "rule": "unused-export",
-      "owner": "thestral-ui",
-      "reason": "Confirm consumers of thestraluiStarterReleaseRef in templates.ts across installed package subpaths before removing its export.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "57467487816c624c98d860b62f3cd37c57d2cd0720811e3c1d33ec539229fc31",
       "path": "code/core/eslint-plugin/src/validFlatValues.ts",
       "rule": "unused-file",

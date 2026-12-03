@@ -1,84 +1,97 @@
-import { type ChildProcess, spawn } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { temporaryDirectory } from 'tempy'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
+import {
+  createStarterSource,
+  root,
+  starterPath,
+  workspaceManifests,
+  readManifest,
+} from './starter-fixture'
+
+let tempDir: string
+let source: string
+const cliPath = path.resolve(__dirname, '../run.js')
+const essentialFiles = [
+  'package.json',
+  'tsconfig.json',
+  'app/root.tsx',
+  'app/routes/_index.tsx',
+  'thestralui.config.ts',
+]
+
+beforeAll(() => {
+  tempDir = temporaryDirectory()
+  const fixture = createStarterSource(tempDir)
+  source = fixture.source
+  const { git, commit } = fixture
+  git('switch', '-qc', 'test-ref')
+  fs.writeFileSync(path.join(source, starterPath, 'fixture-ref.txt'), 'test-ref\n')
+  const configFile = path.join(source, workspaceManifests.config)
+  fs.writeFileSync(
+    configFile,
+    JSON.stringify({ ...readManifest(configFile), version: '99.0.1' })
+  )
+  commit()
+})
+
+afterAll(() => {
+  if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true })
+})
+
+function runCli(
+  args: string[],
+  answers: [string, string][] = [],
+  ref = ''
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = execFile(
+      process.execPath,
+      [cliPath, ...args],
+      {
+        cwd: tempDir,
+        env: {
+          ...process.env,
+          THESTRALUI_STARTER_SOURCE: source,
+          THESTRALUI_STARTER_REF: ref,
+          GIT_ALLOW_PROTOCOL: 'file',
+          GIT_TERMINAL_PROMPT: '0',
+          FORCE_COLOR: '0',
+        },
+        timeout: 10_000,
+      },
+      (error, stdout, stderr) => {
+        if (error) reject(new Error(`${error.message}\n${stdout}\n${stderr}`))
+        else resolve(stdout + stderr)
+      }
+    )
+    let output = ''
+    child.stdout?.on('data', (chunk) => {
+      output += chunk
+      if (answers[0] && output.includes(answers[0][0])) {
+        child.stdin?.write(answers.shift()![1])
+      }
+    })
+  })
+}
+
 describe('create-thestralui CLI', () => {
-  let tempDir: string
-  let cli: ChildProcess
-  let projectName: string
+  const projectName = 'test-project'
   let projectPath: string
   let output: string
 
-  beforeAll(
-    async () => {
-      tempDir = temporaryDirectory()
-      projectName = 'test-project'
-      const cliPath = path.join(__dirname, '../dist/index.cjs')
-      projectPath = path.join(tempDir, projectName)
-
-      console.info(`Running: node ${cliPath}`)
-      console.info(` in dir: ${tempDir}`)
-      console.info(` then entering: ${projectName}`)
-
-      cli = spawn('node', [cliPath], {
-        cwd: tempDir,
-        stdio: ['pipe', 'pipe', 'pipe'],
-      })
-
-      output = ''
-
-      cli.stdout?.on('data', (data) => {
-        output += data.toString()
-        console.info(data.toString()) // Log output for debugging
-      })
-
-      cli.stderr?.on('data', (data) => {
-        output += data.toString()
-        console.error(`ERROR`, data.toString()) // Log errors for debugging
-      })
-
-      // Helper function to write input after a delay
-      const writeWithDelay = (input: string, delay: number) => {
-        return new Promise<void>((resolve) => {
-          setTimeout(() => {
-            cli.stdin?.write(input)
-            resolve()
-          }, delay)
-        })
-      }
-
-      // Simulate user input
-      await writeWithDelay(`${projectName}`, 300)
-      await writeWithDelay('\r', 300) // Enter
-      // select starter-free template (5th option)
-      await writeWithDelay('\x1B[B', 300) // Arrow down
-      await writeWithDelay('\x1B[B', 300) // Arrow down
-      await writeWithDelay('\x1B[B', 300) // Arrow down
-      await writeWithDelay('\x1B[B', 300) // Arrow down
-      await writeWithDelay('\r', 500) // Enter
-
-      // Wait for the process to finish
-      await new Promise<void>((resolve, reject) => {
-        cli.on('exit', (code) => {
-          if (code === 0) {
-            resolve()
-          } else {
-            reject(new Error(`CLI process exited with code ${code}`))
-          }
-        })
-      })
-    },
-    // timeout
-    120_000
-  )
-
-  afterAll(() => {
-    // Clean up the temporary directory after each test
-    if (tempDir && fs.existsSync(tempDir)) {
-      fs.rmSync(tempDir, { recursive: true, force: true })
-    }
+  beforeAll(async () => {
+    projectPath = path.join(tempDir, projectName)
+    output = await runCli(
+      ['--skip-install'],
+      [
+        ['Project name:', `${projectName}\r`],
+        ['Pick a template:', '\r'],
+      ]
+    )
   })
 
   it('should create the project directory', () => {
@@ -86,16 +99,23 @@ describe('create-thestralui CLI', () => {
   })
 
   it('should create essential files', () => {
-    const essentialFiles = [
-      'package.json',
-      'tsconfig.json',
-      'apps/expo/app.json',
-      'packages/config/src/thestralui.config.ts',
-    ]
-
     essentialFiles.forEach((file) => {
       expect(fs.existsSync(path.join(projectPath, file))).toBe(true)
     })
+    expect(fs.existsSync(path.join(projectPath, '.git'))).toBe(false)
+    expect(fs.existsSync(path.join(projectPath, 'fixture-ref.txt'))).toBe(false)
+    expect(fs.existsSync(path.join(projectPath, 'node_modules'))).toBe(false)
+    const pkg = readManifest(path.join(projectPath, 'package.json'))
+    expect(pkg.name).toBe(projectName)
+    expect(pkg.dependencies.thestralui).toBe(
+      `^${readManifest(path.join(root, workspaceManifests.thestralui)).version}`
+    )
+    expect(pkg.dependencies['@thestralui/config']).toBe(
+      `^${readManifest(path.join(root, workspaceManifests.config)).version}`
+    )
+    expect(pkg.devDependencies['@thestralui/vite-plugin']).toBe(
+      `^${readManifest(path.join(root, workspaceManifests.vitePlugin)).version}`
+    )
   })
 
   it('should prompt for project name', () => {
@@ -103,11 +123,14 @@ describe('create-thestralui CLI', () => {
   })
 
   it('should display the selected template', () => {
-    expect(output).toContain('Next + Expo')
+    expect(output).toContain('Remix')
   })
 
   it('should provide instructions to visit the project', () => {
     expect(output).toContain('visit your project')
+    expect(output).toContain('private registry')
+    expect(output).toContain('bun install')
+    expect(output).toContain('bun run dev')
   })
 
   it('should not contain any errors', () => {
@@ -128,63 +151,17 @@ describe('create-thestralui CLI', () => {
 })
 
 describe('create-thestralui CLI with --template flag', () => {
-  let tempDir: string
-  let cli: ChildProcess
-  let projectName: string
+  const projectName = 'remix-project'
   let projectPath: string
   let output: string
 
   beforeAll(async () => {
-    tempDir = temporaryDirectory()
-    projectName = 'starter-free-project'
-    const cliPath = path.join(__dirname, '../dist/index.cjs')
     projectPath = path.join(tempDir, projectName)
-
-    cli = spawn('node', [cliPath, '--template', 'starter-free'], {
-      cwd: tempDir,
-      stdio: ['pipe', 'pipe', 'pipe'],
-    })
-
-    output = ''
-
-    cli.stdout?.on('data', (data) => {
-      output += data.toString()
-      if (process.env.DEBUG === 'test') {
-        console.info(data.toString())
-      }
-    })
-
-    cli.stderr?.on('data', (data) => {
-      output += data.toString()
-      if (process.env.DEBUG === 'test') {
-        console.error(data.toString())
-      }
-    })
-
-    // Simulate user input for project name only
-    await new Promise<void>((resolve) => {
-      setTimeout(() => {
-        cli.stdin?.write(`${projectName}\r`)
-        resolve()
-      }, 1000)
-    })
-
-    // Wait for the process to finish
-    await new Promise<void>((resolve, reject) => {
-      cli.on('exit', (code) => {
-        if (code === 0) {
-          resolve()
-        } else {
-          reject(new Error(`CLI process exited with code ${code}`))
-        }
-      })
-    })
-  }, 60000) // 60 second timeout for the setup
-
-  afterAll(() => {
-    if (tempDir && fs.existsSync(tempDir)) {
-      fs.rmSync(tempDir, { recursive: true, force: true })
-    }
+    output = await runCli(
+      [projectName, '--template', 'remix', '--skip-install'],
+      [],
+      'test-ref'
+    )
   })
 
   it('should create the project directory', () => {
@@ -195,16 +172,18 @@ describe('create-thestralui CLI with --template flag', () => {
     expect(output).not.toContain('Pick a template:')
   })
 
-  it('should create essential files for starter-free project', () => {
-    const essentialFiles = [
-      'package.json',
-      'tsconfig.json',
-      'packages/config/src/thestralui.config.ts',
-    ]
-
+  it('should create essential files for Remix project', () => {
     essentialFiles.forEach((file) => {
       expect(fs.existsSync(path.join(projectPath, file))).toBe(true)
     })
+    expect(
+      readManifest(path.join(projectPath, 'package.json')).dependencies[
+        '@thestralui/config'
+      ]
+    ).toBe('^99.0.1')
+    expect(fs.readFileSync(path.join(projectPath, 'fixture-ref.txt'), 'utf8')).toBe(
+      'test-ref\n'
+    )
   })
 
   it('should indicate successful project creation', () => {

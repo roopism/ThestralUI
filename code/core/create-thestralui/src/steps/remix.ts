@@ -6,13 +6,16 @@ const packageManager = 'bun'
 
 const runCommand = (scriptName: string) => `${packageManager} run ${scriptName}`
 
-const main: ExtraSteps = async ({ isFullClone, projectName }) => {
+const main: ExtraSteps = async ({ isFullClone, projectPath }) => {
   if (isFullClone) {
+    const quotedPath = /^[\w./-]+$/.test(projectPath)
+      ? projectPath
+      : "'" + projectPath.replaceAll("'", "'\\''") + "'"
     console.info(`
-  ${chalk.green.bold('Done!')} created a new project under ./${projectName}
+  ${chalk.green.bold('Done!')} created a new project under ${projectPath}
 
 visit your project:
-  ${chalk.green('cd')} ${projectName}
+  ${chalk.green('cd')} ${quotedPath}
 `)
   }
   console.info(`
