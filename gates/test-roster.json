@@ -2525,7 +2525,8 @@
       "code/kitchen-sink/tests/SpinnerCustomColors.test.tsx": [
         "custom color tokens are applied to spinners",
         "custom color tokens are available in themes",
-        "custom color tokens have correct CSS variables"
+        "custom color tokens have correct CSS variables",
+        "palette color tokens resolve to a drawn stroke"
       ],
       "code/kitchen-sink/tests/StackZIndex.test.tsx": [
         "dialogs and portals stack their z-index automatically",
@@ -2656,10 +2657,10 @@
       "code/kitchen-sink/tests/TextNestedInheritance.test.tsx": [
         "explicit color override on nested text still works",
         "nested core Text inherits color from parent via CSS",
-        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "nested text inherits explicit whiteSpace from parent",
         "nested text inherits letterSpacing from parent",
         "nested text inherits whiteSpace from parent (for numberOfLines)",
+        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "styled nested text does NOT inherit color (sets own theme color)"
       ],
       "code/kitchen-sink/tests/ThemeChange.test.tsx": [
@@ -3904,7 +3905,8 @@
       "code/kitchen-sink/tests/SpinnerCustomColors.test.tsx": [
         "custom color tokens are applied to spinners",
         "custom color tokens are available in themes",
-        "custom color tokens have correct CSS variables"
+        "custom color tokens have correct CSS variables",
+        "palette color tokens resolve to a drawn stroke"
       ],
       "code/kitchen-sink/tests/StackZIndex.test.tsx": [
         "dialogs and portals stack their z-index automatically",
@@ -4035,10 +4037,10 @@
       "code/kitchen-sink/tests/TextNestedInheritance.test.tsx": [
         "explicit color override on nested text still works",
         "nested core Text inherits color from parent via CSS",
-        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "nested text inherits explicit whiteSpace from parent",
         "nested text inherits letterSpacing from parent",
         "nested text inherits whiteSpace from parent (for numberOfLines)",
+        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "styled nested text does NOT inherit color (sets own theme color)"
       ],
       "code/kitchen-sink/tests/ThemeChange.test.tsx": [
@@ -5085,7 +5087,8 @@
       "code/kitchen-sink/tests/SpinnerCustomColors.test.tsx": [
         "custom color tokens are applied to spinners",
         "custom color tokens are available in themes",
-        "custom color tokens have correct CSS variables"
+        "custom color tokens have correct CSS variables",
+        "palette color tokens resolve to a drawn stroke"
       ],
       "code/kitchen-sink/tests/StackZIndex.test.tsx": [
         "dialogs and portals stack their z-index automatically",
@@ -5216,10 +5219,10 @@
       "code/kitchen-sink/tests/TextNestedInheritance.test.tsx": [
         "explicit color override on nested text still works",
         "nested core Text inherits color from parent via CSS",
-        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "nested text inherits explicit whiteSpace from parent",
         "nested text inherits letterSpacing from parent",
         "nested text inherits whiteSpace from parent (for numberOfLines)",
+        "nested thestralui Text does NOT inherit color (sets own theme color)",
         "styled nested text does NOT inherit color (sets own theme color)"
       ],
       "code/kitchen-sink/tests/ThemeChange.test.tsx": [
@@ -8408,6 +8411,10 @@
         "createSystemFont > uses native defaults when targeting native",
         "createSystemFont > uses web defaults from the package"
       ],
+      "code/core/create-theme/tests/createThemes.test-d.ts": [
+        "createThemes types > derives recursively generated names and theme keys",
+        "createThemes types > rejects invalid values and keys"
+      ],
       "code/core/create-thestralui/test/cli.test.ts": [
         "create-thestralui CLI > should create essential files",
         "create-thestralui CLI > should create the project directory",
@@ -8434,10 +8441,6 @@
         "remix starter > imports from thestralui not @thestralui/web",
         "remix starter > uses v6 thestralui config",
         "workspace version rewriting > rewrites workspace:* to real versions"
-      ],
-      "code/core/create-theme/tests/createThemes.test-d.ts": [
-        "createThemes types > derives recursively generated names and theme keys",
-        "createThemes types > rejects invalid values and keys"
       ],
       "code/core/dom/src/__tests__/conformance.test.ts": [
         "element default styles > match react strict dom on both platforms",
@@ -8483,6 +8486,33 @@
         "React Strict DOM parity matrix > pins the same authoritative reference as executable conformance",
         "React Strict DOM parity matrix > resolves every native DOM alias to native runtime and declarations",
         "React Strict DOM parity matrix > separates mapped declarations from the executed upstream result"
+      ],
+      "code/core/eslint-plugin/test/guard.test.ts": [
+        "configs.app > turns every guard rule on as an error",
+        "no-foreign-ui > invalid > import styled from 'styled-components'",
+        "no-foreign-ui > invalid > import { Box } from 'legacy-kit/box'",
+        "no-foreign-ui > invalid > import { Button } from '@mui/material'",
+        "no-foreign-ui > invalid > import { View, Text as RNText, Platform } from 'react-native'",
+        "no-foreign-ui > valid > import helpers from 'my-mui-helpers'",
+        "no-foreign-ui > valid > import { Button } from '@mui/material'",
+        "no-foreign-ui > valid > import { FlatList, Platform, StyleSheet } from 'react-native'",
+        "no-foreign-ui > valid > import { View } from 'react-native'",
+        "no-foreign-ui > valid > import { YStack, Text } from 'thestralui'",
+        "no-host-elements > invalid > const a = <div><button>Go</button></div>",
+        "no-host-elements > valid > const a = <Theme.Provider />",
+        "no-host-elements > valid > const a = <YStack><Text>hi</Text></YStack>",
+        "no-host-elements > valid > const a = <svg><path d=\"M0\" /></svg>",
+        "no-style-overrides > invalid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button style={{ padding: 3 }} className=\"x\" />",
+        "no-style-overrides > invalid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <T.Card style={{}} />",
+        "no-style-overrides > invalid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <YStack p={13} marginTop=\"12px\" />",
+        "no-style-overrides > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button size=\"lg\">Save</Button>",
+        "no-style-overrides > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <YStack p=\"4\" gap=\"6\" bg=\"blue\" />",
+        "no-style-overrides > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <YStack width=\"100%\" />",
+        "no-style-overrides > valid > import { Local } from './local'; const a = <Local style={{ padding: 3 }} className=\"x\" />",
+        "strict-tokens > invalid > createThestralUI({ ...config })",
+        "strict-tokens > invalid > createThestralUI({ settings: { allowedStyleValues: 'somewhat-strict' } })",
+        "strict-tokens > valid > createThestralUI(config)",
+        "strict-tokens > valid > createThestralUI({ ...config, settings: { allowedStyleValues: 'strict' } })"
       ],
       "code/core/eslint-plugin/test/oxlint.test.ts": [
         "valid-flat-values > accepts real source whose static values match the configured grammar",

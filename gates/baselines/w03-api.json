@@ -313,14 +313,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "28ef6dd0318676c0789d7fa1ebf806738ce42fb6e98f6671373e1daaf7a07e8e",
-      "path": "code/core/eslint-plugin/package.json",
-      "rule": "version-advance",
-      "owner": "thestral-ui",
-      "reason": "The checkout matches its pinned npm stable version. The release preview requires a distinct staged version before producing publish commands.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "141db6a648889663cb4af7e86a1203688967feec195d87245b0726f0d6166152",
       "path": "code/packages/fake-react-native/package.json",
       "rule": "version-advance",

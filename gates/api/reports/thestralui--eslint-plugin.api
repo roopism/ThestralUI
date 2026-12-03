@@ -1,6 +1,13 @@
 # @thestralui/eslint-plugin
 
 [. types] types/index.d.ts
+ThestralUIEslintConfig = export interface ThestralUIEslintConfig {
+	name: string;
+	plugins: {
+		thestralui: ThestralUIEslintPlugin;
+	};
+	rules: Record<string, "error">;
+}
 ThestralUIEslintPlugin = export interface ThestralUIEslintPlugin {
 	meta: {
 		name: string;
@@ -10,6 +17,15 @@ ThestralUIEslintPlugin = export interface ThestralUIEslintPlugin {
 ThestralUIEslintRules = export interface ThestralUIEslintRules {
 	"valid-flat-values": Rule.RuleModule;
 }
+ThestralUIGuardRules = export interface ThestralUIGuardRules {
+	"no-foreign-ui": Rule.RuleModule;
+	"no-host-elements": Rule.RuleModule;
+	"no-style-overrides": Rule.RuleModule;
+	"strict-tokens": Rule.RuleModule;
+}
+configs = configs: {
+	app: ThestralUIEslintConfig;
+}
 default = plugin: ThestralUIEslintPlugin
-rules = rules: ThestralUIEslintRules
+rules = rules: ThestralUIEslintRules & ThestralUIGuardRules
 validFlatValues = validFlatValues: Rule.RuleModule

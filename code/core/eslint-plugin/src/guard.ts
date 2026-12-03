@@ -1,0 +1,252 @@
+import type { Rule } from 'eslint'
+
+// App guard rules: keep product code on ThestralUI components and tokens.
+
+const listOption = (extra: Record<string, unknown> = {}) => [
+  {
+    type: 'object',
+    properties: {
+      allow: { type: 'array', items: { type: 'string' } },
+      ...extra,
+    },
+    additionalProperties: false,
+  },
+]
+
+const allowed = (context: Rule.RuleContext) =>
+  new Set((context.options[0] as { allow?: string[] } | undefined)?.allow ?? [])
+
+// typescript-eslint adds importKind; plain ESTree types do not declare it
+const typeOnly = (node: object) => (node as { importKind?: string }).importKind === 'type'
+
+const inPackage = (source: string, pkg: string) =>
+  source === pkg || source.startsWith(pkg + '/')
+
+const isThestralUISource = (source: string) =>
+  inPackage(source, 'thestralui') || source.startsWith('@thestralui/')
+
+// React Native components that ThestralUI replaces. Lists, Platform and APIs stay usable.
+const rawPrimitives = new Set([
+  'ActivityIndicator',
+  'Button',
+  'Image',
+  'ImageBackground',
+  'KeyboardAvoidingView',
+  'Modal',
+  'Pressable',
+  'SafeAreaView',
+  'ScrollView',
+  'Switch',
+  'Text',
+  'TextInput',
+  'TouchableHighlight',
+  'TouchableNativeFeedback',
+  'TouchableOpacity',
+  'TouchableWithoutFeedback',
+  'View',
+])
+
+const foreignLibraries = [
+  '@chakra-ui',
+  '@emotion',
+  '@gluestack-style',
+  '@gluestack-ui',
+  '@headlessui',
+  '@mantine',
+  '@material-ui',
+  '@mui',
+  '@radix-ui',
+  '@rneui',
+  '@shopify/restyle',
+  '@ui-kitten',
+  'antd',
+  'native-base',
+  'nativewind',
+  'react-bootstrap',
+  'react-native-elements',
+  'react-native-paper',
+  'react-native-ui-lib',
+  'styled-components',
+]
+
+export const noForeignUi: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description: 'build product UI from ThestralUI, not raw primitives or other kits',
+    },
+    schema: listOption({ packages: { type: 'array', items: { type: 'string' } } }),
+    messages: {
+      rawPrimitive: 'use the ThestralUI component instead of react-native {{name}}',
+      foreignLibrary: 'use ThestralUI instead of the {{name}} UI library',
+    },
+  },
+  create(context) {
+    const allow = allowed(context)
+    const extra =
+      (context.options[0] as { packages?: string[] } | undefined)?.packages ?? []
+    const banned = [...foreignLibraries, ...extra]
+    return {
+      ImportDeclaration(node) {
+        if (typeOnly(node)) return
+        const source = String(node.source.value)
+        if (source === 'react-native' || source === 'react-native-web') {
+          for (const spec of node.specifiers) {
+            if (spec.type !== 'ImportSpecifier' || typeOnly(spec)) continue
+            const name =
+              spec.imported.type === 'Identifier'
+                ? spec.imported.name
+                : String(spec.imported.value)
+            if (rawPrimitives.has(name) && !allow.has(name))
+              context.report({ node: spec, messageId: 'rawPrimitive', data: { name } })
+          }
+          return
+        }
+        const pkg = banned.find((name) => inPackage(source, name))
+        if (pkg && !allow.has(pkg))
+          context.report({ node, messageId: 'foreignLibrary', data: { name: pkg } })
+      },
+    }
+  },
+}
+
+export const noHostElements: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'render ThestralUI components instead of DOM or host elements' },
+    schema: listOption(),
+    messages: { hostElement: 'use a ThestralUI component instead of <{{name}}>' },
+  },
+  create(context) {
+    const allow = allowed(context)
+    return {
+      JSXOpeningElement(node: any) {
+        const name = node.name.type === 'JSXIdentifier' ? node.name.name : undefined
+        if (name && /^[a-z]/.test(name) && !allow.has(name))
+          context.report({ node, messageId: 'hostElement', data: { name } })
+      },
+    }
+  },
+}
+
+const spacingProps = new Set([
+  'gap',
+  'columnGap',
+  'rowGap',
+  'm',
+  'mx',
+  'my',
+  'mt',
+  'mr',
+  'mb',
+  'ml',
+  'p',
+  'px',
+  'py',
+  'pt',
+  'pr',
+  'pb',
+  'pl',
+])
+const isSpacing = (name: string) =>
+  spacingProps.has(name) ||
+  /^(margin|padding)(Top|Right|Bottom|Left|Horizontal|Vertical|Inline|Block)?$/.test(name)
+const rawLength = /^-?\d+(\.\d+)?(px|rem|em)$/
+
+export const noStyleOverrides: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'style ThestralUI components with tokens, not escape hatches' },
+    schema: listOption(),
+    messages: {
+      escapeHatch: '{{name}} bypasses ThestralUI tokens; use style props or a variant',
+      rawSpacing: 'use a space token for {{name}} instead of a raw length',
+    },
+  },
+  create(context) {
+    const allow = allowed(context)
+    const components = new Set<string>()
+    const namespaces = new Set<string>()
+    const fromThestralUI = (name: any): boolean =>
+      name.type === 'JSXIdentifier'
+        ? components.has(name.name)
+        : name.type === 'JSXMemberExpression'
+          ? name.object.type === 'JSXIdentifier'
+            ? namespaces.has(name.object.name) || components.has(name.object.name)
+            : fromThestralUI(name.object)
+          : false
+    return {
+      ImportDeclaration(node) {
+        if (!isThestralUISource(String(node.source.value))) return
+        for (const spec of node.specifiers)
+          (spec.type === 'ImportNamespaceSpecifier' ? namespaces : components).add(
+            spec.local.name
+          )
+      },
+      JSXOpeningElement(node: any) {
+        if (!fromThestralUI(node.name)) return
+        for (const attr of node.attributes) {
+          if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue
+          const name: string = attr.name.name
+          if (allow.has(name)) continue
+          if (name === 'style' || name === 'className') {
+            context.report({ node: attr, messageId: 'escapeHatch', data: { name } })
+            continue
+          }
+          if (!isSpacing(name) || !attr.value) continue
+          const value =
+            attr.value.type === 'JSXExpressionContainer'
+              ? attr.value.expression
+              : attr.value
+          const raw =
+            value.type === 'Literal' &&
+            (typeof value.value === 'number' ||
+              (typeof value.value === 'string' && rawLength.test(value.value)))
+          if (raw) context.report({ node: attr, messageId: 'rawSpacing', data: { name } })
+        }
+      },
+    }
+  },
+}
+
+export const strictTokens: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description: "require settings.allowedStyleValues: 'strict' in createThestralUI",
+    },
+    schema: [],
+    messages: {
+      notStrict: "set settings.allowedStyleValues to 'strict' so only tokens type-check",
+    },
+  },
+  create(context) {
+    const key = (prop: any) =>
+      prop.type === 'Property' && !prop.computed
+        ? prop.key.type === 'Identifier'
+          ? prop.key.name
+          : prop.key.value
+        : undefined
+    return {
+      CallExpression(node) {
+        const callee = node.callee
+        const name =
+          callee.type === 'Identifier'
+            ? callee.name
+            : callee.type === 'MemberExpression' && callee.property.type === 'Identifier'
+              ? callee.property.name
+              : undefined
+        const arg = node.arguments[0]
+        // a config built elsewhere cannot be judged here
+        if (name !== 'createThestralUI' || arg?.type !== 'ObjectExpression') return
+        const settings = arg.properties.find((p) => key(p) === 'settings') as any
+        const value =
+          settings?.value.type === 'ObjectExpression'
+            ? settings.value.properties.find((p: any) => key(p) === 'allowedStyleValues')
+            : undefined
+        if (value?.value.type !== 'Literal' || value.value.value !== 'strict')
+          context.report({ node, messageId: 'notStrict' })
+      },
+    }
+  },
+}

@@ -66,3 +66,29 @@ with ESLint's normal autofix.
 
 Pass `strictPayloads: true` to enable strict validation of single-token clause payloads against configured tokens, theme values, and CSS keywords, catching typos like `bg="backgroun"` with did-you-mean suggestions.
 
+
+## App guard preset
+
+`configs.app` keeps product code on ThestralUI components and tokens. Add it to
+an app's flat config next to `valid-flat-values`:
+
+```ts
+// eslint.config.ts
+import thestralui, { configs } from '@thestralui/eslint-plugin'
+
+export default [
+  { files: ['**/*.{ts,tsx}'], ...configs.app },
+]
+```
+
+| Rule | Reports |
+| --- | --- |
+| `no-foreign-ui` | React Native UI primitives that ThestralUI replaces (`View`, `Text`, `Pressable`, `TextInput`, …) and imports from other UI kits. `allow` keeps named exceptions; `packages` bans more libraries. |
+| `no-host-elements` | Lowercase JSX such as `<div>` or `<button>`. `allow` lists permitted elements (for example SVG internals). |
+| `no-style-overrides` | `style` and `className` on ThestralUI components, and raw numbers or px/rem/em lengths in spacing props. Use tokens or a variant. |
+| `strict-tokens` | A `createThestralUI` call whose settings do not set `allowedStyleValues: 'strict'`, the setting that makes only tokens type-check. |
+
+Lists, `Platform`, `StyleSheet` and other React Native APIs stay available.
+Type-only imports are ignored. Record a reviewed exception with an ESLint
+disable comment that states the reason (`-- reason`) and turn on
+`linterOptions.reportUnusedDisableDirectives` so stale ones fail.
