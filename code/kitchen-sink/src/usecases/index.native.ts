@@ -156,6 +156,8 @@ const loaders: Record<string, () => ComponentType<any>> = {
     require('./SheetKeyboardFitContentCase').SheetKeyboardFitContentCase,
   KeyboardControllerTest: () =>
     require('./KeyboardControllerTest').KeyboardControllerTest,
+  KeyboardAvoidingViewCase: () =>
+    require('./KeyboardAvoidingViewCase').KeyboardAvoidingViewCase,
   SheetScrollableDrag: () => require('./SheetScrollableDrag').SheetScrollableDrag,
   SheetScrollLockCase: () => require('./SheetScrollLockCase').SheetScrollLockCase,
   SheetSnapPointsFitCase: () =>

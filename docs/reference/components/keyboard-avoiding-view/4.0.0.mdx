@@ -1,0 +1,56 @@
+---
+title: KeyboardAvoidingView
+description: Keep a form's submit button above the native software keyboard
+name: keyboardAvoidingView
+component: KeyboardAvoidingView
+package: keyboard-avoiding-view
+demoName: KeyboardAvoidingView
+---
+
+Use `KeyboardAvoidingView` for a form whose primary action needs to stay
+reachable while the user types. Import it from `thestralui` or install the
+standalone `@thestralui/keyboard-avoiding-view` package.
+
+## Scrollable form with a fixed action
+
+Give the form a bounded height, for example by placing it inside a screen
+that fills the window. Put the fields in a flexing `ScrollView` and the action
+in normal layout immediately below it. The fields can scroll while Save stays
+in reach. The same layout works with a numeric keypad or a multiline editor.
+
+```tsx
+import { useState } from 'react'
+import { Button, Input, KeyboardAvoidingView, ScrollView, TextArea, YStack } from 'thestralui'
+
+export function JobForm({ onSave }: { onSave: (pin: string, description: string) => void }) {
+  const [pin, setPin] = useState('')
+  const [description, setDescription] = useState('')
+
+  return (
+    <KeyboardAvoidingView padding="4" gap="3">
+      <ScrollView flex={1} keyboardShouldPersistTaps="handled">
+        <YStack gap="3">
+          <Input aria-label="PIN" inputMode="numeric" value={pin} onChangeText={setPin} />
+          <TextArea aria-label="Job description" value={description} onChangeText={setDescription} />
+        </YStack>
+      </ScrollView>
+      <Button onPress={() => onSave(pin, description)}>Save</Button>
+    </KeyboardAvoidingView>
+  )
+}
+```
+
+## Layout and safe area
+
+The container accepts stack props, including spacing tokens, and fills the
+available space by default. On iOS and Android it measures the overlap between
+its frame and the keyboard. An Android window that has already resized needs
+no additional keyboard space. Dismissing the keyboard restores the form's
+available height. On web, the browser manages the viewport and the component
+renders an ordinary stack.
+
+For edge-to-edge layouts, configure the native safe-area provider so the form
+can account for the home indicator. The container reserves the larger of the
+bottom safe-area overlap and the keyboard overlap. Its padding is additional
+spacing, so use a space token here when you want a gap above the keyboard.
+[Safe area setup](/docs/core/native#safe-area)

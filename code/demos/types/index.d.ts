@@ -28,6 +28,7 @@ export * from './ImageDemo';
 export * from './WebNativeImageDemo';
 export * from './InputsDemo';
 export * from './NewInputsDemo';
+export * from './KeyboardAvoidingViewDemo';
 export * from './LabelDemo';
 export * from './LinearGradientDemo';
 export * from './ListItemDemo';

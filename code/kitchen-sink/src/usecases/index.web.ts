@@ -8,6 +8,8 @@
 import type { ComponentType } from 'react'
 
 const loaders: Record<string, () => ComponentType<any>> = {
+  KeyboardAvoidingViewCase: () =>
+    require('./KeyboardAvoidingViewCase').KeyboardAvoidingViewCase,
   KeyboardContractsCase: () => require('./KeyboardContractsCase').KeyboardContractsCase,
   FieldModesCase: () => require('./KeyboardContractsCase').FieldModesCase,
   BrowserInteractionsCase: () =>

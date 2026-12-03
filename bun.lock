@@ -1421,6 +1421,9 @@
     "code/core/use-keyboard-visible": {
       "name": "@thestralui/use-keyboard-visible",
       "version": "3.4.0",
+      "dependencies": {
+        "@thestralui/react-native-types": "workspace:*",
+      },
       "devDependencies": {
         "@thestralui/build": "workspace:*",
         "react": "19.3.0",

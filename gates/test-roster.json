@@ -1995,6 +1995,9 @@
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
       ],
+      "code/kitchen-sink/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
+      ],
       "code/kitchen-sink/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
         "ListItem renders correctly with dark theme",
@@ -3375,6 +3378,9 @@
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
       ],
+      "code/kitchen-sink/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
+      ],
       "code/kitchen-sink/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
         "ListItem renders correctly with dark theme",
@@ -4556,6 +4562,9 @@
         "text shorthand applies textAlign on Input",
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
+      ],
+      "code/kitchen-sink/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
       ],
       "code/kitchen-sink/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
@@ -11257,6 +11266,15 @@
         "Input web type prop > should render with type=\"search\"",
         "Input web type prop > should render with type=\"tel\"",
         "Input web type prop > should render with type=\"url\""
+      ],
+      "code/ui/components-test/KeyboardAvoidingView.native.test.tsx": [
+        "Android accounts for the status bar when the window is not edge to edge",
+        "Android measures partial overlap and clears it when adjustResize shrinks the host",
+        "a delayed measurement cannot restore the inset after dismissal",
+        "a form mounted over an open keyboard measures its own overlap without a safe-area provider",
+        "iOS combines token padding with the larger of safe area and keyboard overlap",
+        "useKeyboardVisible follows completed show and hide events",
+        "useKeyboardVisible recognizes an already open keyboard on mount"
       ],
       "code/ui/components-test/ListItem.native.test.tsx": [
         "ListItem native composition > passes root text styles and shorthands to wrapped text",

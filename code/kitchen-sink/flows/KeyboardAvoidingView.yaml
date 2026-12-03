@@ -5,7 +5,7 @@ tags:
 ---
 - launchApp:
     arguments:
-      directUseCase: KeyboardAvoidingViewCase
+      initialTestCase: KeyboardAvoidingViewCase
 - assertVisible: 'Keyboard closed'
 - tapOn:
     id: keyboard-pin
@@ -14,6 +14,8 @@ tags:
 - assertVisible:
     id: keyboard-pin
     focused: true
+- assertVisible:
+    id: keyboard-save
 - tapOn:
     id: keyboard-save
 - assertVisible: 'Saved 1'
@@ -28,6 +30,8 @@ tags:
     id: keyboard-description
     focused: true
 - assertVisible: 'Keyboard open'
+- assertVisible:
+    id: keyboard-save
 - tapOn:
     id: keyboard-save
 - assertVisible: 'Saved 2'

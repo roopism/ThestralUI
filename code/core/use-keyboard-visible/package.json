@@ -33,6 +33,9 @@
     "clean": "thestralui-build clean",
     "clean:build": "thestralui-build clean:build"
   },
+  "dependencies": {
+    "@thestralui/react-native-types": "workspace:*"
+  },
   "devDependencies": {
     "@thestralui/build": "workspace:*",
     "react": "19.3.0",

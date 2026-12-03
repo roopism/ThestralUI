@@ -14,8 +14,14 @@ Exact entry-specific breaking changes and consumer instructions are in
 | `@thestralui/checkbox-headless` | `useCheckbox` returns `checkboxProps` with optional `accessible` and `aria-required`. |
 | `@thestralui/radio-headless` | `useRadioGroup` can return `aria-required` on the frame. `useRadioGroupItem` accepts and forwards `aria-label`. |
 | `@thestralui/switch-headless` | The native `useSwitch` props include `role` and `aria-checked`. The web props include optional `aria-required`. |
+| `@thestralui/use-keyboard-visible` | `useKeyboardFrame()` returns the native keyboard's end coordinates when available. On web it returns `undefined`. |
 
 ## Component contracts in 4.0.0
+
+The new `KeyboardAvoidingView` and its props type are available from both
+`thestralui` and `@thestralui/keyboard-avoiding-view`. Place a trailing action
+below a flexing scroll view to keep it reachable while typing.
+[Form example](../../docs/reference/components/keyboard-avoiding-view/4.0.0.mdx)
 
 | Package | Consumer change |
 | --- | --- |

@@ -32,6 +32,9 @@ export function TestScreen() {
   const testName = `${nameMap[name] || name}`
   const DemoComponent = UseCases[testName] ?? NotFound
 
+  // This case owns the screen's scroll area and pins its action to the viewport.
+  if (testName === 'KeyboardAvoidingViewCase') return <DemoComponent />
+
   return (
     <ScrollView style={{ height: '100%' }}>
       <YStack
