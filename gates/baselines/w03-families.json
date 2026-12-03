@@ -2489,22 +2489,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c975e30082f69ef5f60eb24dd2e134886f52a2c5d05634a33647fa7f90eccb34",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: @thestralui/ui:ContextMenu.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "87e3e0d3f441435172f4ff62fb520304512010befeb15a7c767035b1eaabfaed",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: thestralui:ContextMenu.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "ec99e8dbd79b089404bd9ade911d22add44f59ec4a922239f0d7fc913ed8b0ce",
       "path": "docs/reference/components/context-menu/2.0.0.mdx",
       "rule": "S-39-site-type",
@@ -5734,22 +5718,6 @@
       "rule": "T-06-missing-story",
       "owner": "thestral-ui",
       "reason": "No existing component demo imports and uses this packed binding: thestralui:Menu.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "25f9a47f6a14e6d602f05c4a9b88c97bc6cb230cf1b1a87b6ae7988689c9cd73",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: @thestralui/ui:Menu.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ad405ee204d5fd3b7718689300134ba77b03babc9e1aad7e5cc3666144c2f3a1",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: thestralui:Menu.",
       "expires": "2027-03-01"
     },
     {
@@ -13142,14 +13110,6 @@
       "rule": "T-06-missing-test",
       "owner": "thestral-ui",
       "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: @thestralui/ui:Strong.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0e9e9c0ed64deb0de6c76898c8b67e71456cd93c77dafa3311e02fb8d32db53f",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched kitchen-sink case imports and uses this packed binding: @thestralui/ui:Text.",
       "expires": "2027-03-01"
     },
     {

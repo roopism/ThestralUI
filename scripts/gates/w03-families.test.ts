@@ -41,8 +41,8 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
       await put(
         'code/' + id + '/index.d.ts',
         id === 'core'
-          ? 'export declare const token: string\n'
-          : 'export declare function Button(props: { mode: "small" | "large" }): null\n'
+          ? 'export declare const token: string\nexport declare function Button(props: { mode: "small" | "large" }): null\n'
+          : "export { Button } from '@thestralui/core'\n"
       )
     }
     const doc = 'docs/reference/components/button/1.0.0.mdx'
@@ -63,7 +63,11 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
       {
         id: 'button',
         owner: 'thestral-ui',
-        exports: ['thestralui:Button', '@thestralui/core:token'],
+        exports: [
+          'thestralui:Button',
+          '@thestralui/core:Button',
+          '@thestralui/core:token',
+        ],
         doc,
         stories: [story],
         tests: [suite],
@@ -101,7 +105,7 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
       [
         '# button public props',
         '',
-        '## `thestralui:Button`',
+        '## `thestralui:Button`, `@thestralui/core:Button`',
         '',
         '| Property | Type |',
         '| --- | --- |',
@@ -109,7 +113,10 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
         '',
       ].join('\n')
     )
-    const before = runFixtureGate(root, [name])
+    const tempAlias = join(root, 'temp-alias')
+    await symlink(tmpdir(), tempAlias, 'dir')
+    const env = { ...process.env, TMPDIR: tempAlias }
+    const before = runFixtureGate(root, [name], env)
     const unrelated = 'code/demos/src/SheetDemo.tsx'
     await put(unrelated, usage)
     await put(story, "import { Button } from 'elsewhere'\nButton({mode:'small'})\n")
@@ -138,7 +145,7 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
       doc,
       '---\ncomponent: Button\n---\n## Button\n<PropsTable data={[{name:"other",type:"any"}]} />\n'
     )
-    const after = runFixtureGate(root, [name])
+    const after = runFixtureGate(root, [name], env)
     expect(after.status).toBe(1)
     proveGateRejection(name, before, after, /S-38-unmapped-binding/)
     expect(after.output).toContain('button ' + unrelated)

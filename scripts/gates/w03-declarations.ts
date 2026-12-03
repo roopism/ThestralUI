@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, rmSync } from 'node:fs'
-import { mkdir, mkdtemp, readdir, rename, rm, symlink } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, realpath, rename, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import ts from 'typescript-api'
@@ -47,7 +47,8 @@ export async function withPackedPackages<T>(
     (pkg) => !pkg.relativeDir.split('/').includes('__tests__')
   )
   if (!workspaces.length) throw Error('No public workspace packages found')
-  const consumer = await mkdtemp(join(tmpdir(), 'thestralui-w03-'))
+  // TypeScript resolves re-exports by real path. Load their defining entries by the same path.
+  const consumer = await mkdtemp(join(await realpath(tmpdir()), 'thestralui-w03-'))
   const modulesDir = join(consumer, 'node_modules')
   try {
     await mkdir(modulesDir)
