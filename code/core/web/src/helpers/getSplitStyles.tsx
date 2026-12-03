@@ -23,7 +23,7 @@ import {
 import { getConfig, getConfigMaybe, getFont, getSetting } from '../config'
 import { isDevTools } from '../constants/isDevTools'
 import { defaultComponentStateMounted } from '../defaultComponentState'
-import { isVariable } from '../createVariable'
+import { getVariableValue, isVariable } from '../createVariable'
 import type {
   AllGroupContexts,
   AnimationDriver,
@@ -31,6 +31,7 @@ import type {
   ClassNamesObject,
   ComponentContextI,
   DebugProp,
+  FontWeightValues,
   GetStyleResult,
   GetStyleState,
   NativeTextMetrics,
@@ -779,6 +780,10 @@ function contributeProp(
         const key = disableExpandShorthands
           ? authoredKey
           : shorthands[authoredKey] || authoredKey
+        const nativeFontSource =
+          process.env.THESTRALUI_TARGET === 'native' && key === 'fontFamily'
+            ? styleOriginalValues.get(style)?.fontFamily
+            : undefined
         // the style prop is the inline style attribute, as in react: a plain
         // value never becomes an atomic class, so element.style reads it back
         // and it can change every frame without inserting a rule. a value that
@@ -793,7 +798,7 @@ function contributeProp(
             inline = false
           }
         }
-        if (inline) {
+        if (inline && nativeFontSource === undefined) {
           if (typeof value === 'string') {
             const [segments] = getConfigRevisionState(conf).parseFlatValue(value)
             for (let index = 4; index < segments.length; index += 5) {
@@ -813,7 +818,11 @@ function contributeProp(
           }
         }
         ;(styleState as DirectState).flatInlineStyleProp = inline
-        contributeValue(styleState, key, value, styleOriginals?.[authoredKey])
+        if (nativeFontSource !== undefined) {
+          emitProperty(styleState, key, value, null, nativeFontSource, false)
+        } else {
+          contributeValue(styleState, key, value, styleOriginals?.[authoredKey])
+        }
         ;(styleState as DirectState).flatInlineStyleProp = false
       }
     }
@@ -1654,6 +1663,7 @@ export const getSplitStyles: StyleSplitter = (
   }
 
   let nativeTextMetrics: NativeTextMetrics | undefined
+  let nativeSystemFont = false
   // native: swap out the right family based on weight/style
   if (process.env.THESTRALUI_TARGET === 'native') {
     // set accessible when tabIndex is 0 (issue #3350)
@@ -1703,17 +1713,32 @@ export const getSplitStyles: StyleSplitter = (
     }
     const style = styleState.style
     if (style?.fontFamily) {
-      const faceInfo = getFont(style.fontFamily as string)?.face
-      if (faceInfo) {
-        const overrideFace =
-          faceInfo[style.fontWeight as string]?.[style.fontStyle || 'normal']?.val
-        if (overrideFace) {
-          style.fontFamily = overrideFace
-          styleState.fontFamily = overrideFace
-          // If we pass both font family (e.g. InterBold) and a font weight (e.g. 900), android gets confused and just shows the default font, so we remove these:
-          delete style.fontWeight
-          delete style.fontStyle
-        }
+      const fonts = styleState.context?.language
+        ? getDynamicEnv(styleState).fonts
+        : conf.fontsParsed
+      const font = styleState.fontFamily ? fonts[styleState.fontFamily] : undefined
+      const faceInfo = (font ?? getFont(style.fontFamily as string))?.face
+      const weight = style.fontWeight as FontWeightValues
+      const faceStyle = (style.fontStyle || 'normal') as 'normal' | 'italic'
+      const overrideFace = getVariableValue(faceInfo?.[weight]?.[faceStyle])
+      if (
+        styleProps.isStatic &&
+        font &&
+        (style.fontFamily === 'System' || style.fontFamily === 'sans-serif')
+      ) {
+        // A fallback face follows the configured family. A registered face keeps its literal name.
+        const authored = conf.fonts[styleState.fontFamily!]
+        nativeSystemFont =
+          !overrideFace ||
+          getVariableValue(authored.face?.[weight]?.[faceStyle]) ===
+            getVariableValue(authored.family)
+      }
+      if (overrideFace) {
+        style.fontFamily = overrideFace
+        styleState.fontFamily = overrideFace
+        // If we pass both font family (e.g. InterBold) and a font weight (e.g. 900), android gets confused and just shows the default font, so we remove these:
+        delete style.fontWeight
+        delete style.fontStyle
       }
       if (
         !isProd &&
@@ -1830,6 +1855,8 @@ export const getSplitStyles: StyleSplitter = (
   }
   if (process.env.THESTRALUI_TARGET === 'native' && nativeTextMetrics)
     result.nativeTextMetrics = nativeTextMetrics
+  if (process.env.THESTRALUI_TARGET === 'native' && nativeSystemFont)
+    Object.assign(result, { nativeSystemFont: true })
   if (effectiveTransition != null) result.effectiveTransition = effectiveTransition
   if (conditionalStates) result.programStates = conditionalStates
   if (usesSafeArea) result.usesSafeArea = true
@@ -1893,7 +1920,12 @@ export const getSplitStyles: StyleSplitter = (
         }
       } else {
         if (style) {
-          // native assign styles
+          // A styled wrapper forwards a resolved RN family, which may contain CSS punctuation.
+          if (isHOC && style.fontFamily) {
+            styleOriginalValues.set(style, {
+              fontFamily: styleState.fontFamily ?? style.fontFamily,
+            })
+          }
           viewProps.style = style as any
         }
       }
@@ -2195,6 +2227,15 @@ function mergeStyle(
       !disableNormalize &&
       !styleProps.noNormalize
     let out = shouldNormalize ? normalizeValueWithProperty(val, key) : val
+    if (process.env.THESTRALUI_TARGET === 'native' && key === 'fontFamily') {
+      // Two tokens can share a native family but select different weight/style faces.
+      styleState.fontFamily = getFontFamilyFromNameOrVariable(
+        typeof originalVal === 'string' && originalVal.startsWith('$')
+          ? originalVal.slice(1)
+          : originalVal,
+        styleState.conf
+      )
+    }
     if (process.env.THESTRALUI_TARGET === 'native' && key === 'lineHeight') {
       // resolved variant records retain the font Variable as their original value.
       styleState.nativeLineHeight =

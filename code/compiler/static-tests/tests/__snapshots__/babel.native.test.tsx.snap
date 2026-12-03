@@ -86,14 +86,14 @@ const __ThestralUINativeView = require('react-native').View;
 exports[`conditional font family lowers per-branch with per-family size resolution 1`] = `
 "
   import { SizableText } from 'thestralui'
-function __ThestralUINativeStyle98() { return __ThestralUINativeStyle98._ ?? (__ThestralUINativeStyle98._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":21,"fontWeight":400,"letterSpacing":0,"lineHeight":31}); } __ThestralUINativeStyle98();
+function __ThestralUINativeStyle101() { return __ThestralUINativeStyle101._ ?? (__ThestralUINativeStyle101._ = {"fontFamily":(require('react-native').Platform.OS === 'android' ? 'sans-serif' : 'System'),"fontSize":21,"fontWeight":400,"letterSpacing":0,"lineHeight":31}); } __ThestralUINativeStyle101();
 const __ThestralUINativeText = require('react-native').Text;
-const __ThestralUIStableText98 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle98._ ?? __ThestralUINativeStyle98(), { "color": _theme["color"]?.get() }, expressions[0] ? {} : {"fontWeight":700,"lineHeight":29}], true, false);
+const __ThestralUIStableText101 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle101._ ?? __ThestralUINativeStyle101(), { "color": _theme["color"]?.get() }, expressions[0] ? {} : {"fontWeight":700,"lineHeight":29}], true, false);
   export function Test({ compact }) {
     return (
-      <__ThestralUIStableText98 _expressions={[compact]} >
+      <__ThestralUIStableText101 _expressions={[compact]} >
         Go
-      </__ThestralUIStableText98>
+      </__ThestralUIStableText101>
     )
   }
 "
@@ -252,11 +252,11 @@ exports[`ternary with mixed theme-token and non-token values preserves all props
 exports[`theme value extraction should work when no theme variables used 1`] = `
 "
     import { Paragraph } from 'thestralui'
-function __ThestralUINativeStyle93() { return __ThestralUINativeStyle93._ ?? (__ThestralUINativeStyle93._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":14,"lineHeight":20,"color":"red"}); } __ThestralUINativeStyle93();
+function __ThestralUINativeStyle96() { return __ThestralUINativeStyle96._ ?? (__ThestralUINativeStyle96._ = {"fontFamily":(require('react-native').Platform.OS === 'android' ? 'sans-serif' : 'System'),"fontSize":14,"lineHeight":20,"color":"red"}); } __ThestralUINativeStyle96();
 const __ThestralUINativeText = require('react-native').Text;
     export function Test() {
       return (
-        <__ThestralUINativeText style={__ThestralUINativeStyle93._ ?? __ThestralUINativeStyle93()}>hello world</__ThestralUINativeText>
+        <__ThestralUINativeText style={__ThestralUINativeStyle96._ ?? __ThestralUINativeStyle96()}>hello world</__ThestralUINativeText>
       )
     }
 "
@@ -265,12 +265,12 @@ const __ThestralUINativeText = require('react-native').Text;
 exports[`theme value extraction should work when theme variables used 1`] = `
 "
     import { Paragraph } from 'thestralui'
-function __ThestralUINativeStyle93() { return __ThestralUINativeStyle93._ ?? (__ThestralUINativeStyle93._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":14,"lineHeight":20}); } __ThestralUINativeStyle93();
+function __ThestralUINativeStyle96() { return __ThestralUINativeStyle96._ ?? (__ThestralUINativeStyle96._ = {"fontFamily":(require('react-native').Platform.OS === 'android' ? 'sans-serif' : 'System'),"fontSize":14,"lineHeight":20}); } __ThestralUINativeStyle96();
 const __ThestralUINativeText = require('react-native').Text;
-const __ThestralUIStableText93 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle93._ ?? __ThestralUINativeStyle93(), { "color": _theme["color"]?.get() }], true, false);
+const __ThestralUIStableText96 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle96._ ?? __ThestralUINativeStyle96(), { "color": _theme["color"]?.get() }], true, false);
     export function Test() {
       return (
-        <__ThestralUIStableText93>hello world</__ThestralUIStableText93>
+        <__ThestralUIStableText96>hello world</__ThestralUIStableText96>
       )
     }
 "
