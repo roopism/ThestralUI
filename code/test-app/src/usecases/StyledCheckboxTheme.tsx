@@ -1,43 +1,42 @@
 import { Check } from '@thestralui/local-icons'
-import {
-  Checkbox as ThestralUICheckbox,
-  styled,
-  Theme,
-  View,
-  withStaticProperties,
-} from 'thestralui'
+import { Checkbox, styled, Theme, View, withStaticProperties, YStack } from 'thestralui'
 
-export const Checkbox = withStaticProperties(
-  styled(ThestralUICheckbox, {
+const CheckFrame = withStaticProperties(
+  styled(Checkbox, {
     theme: 'green',
-    width: 20,
-    height: 20,
     backgroundColor: 'background',
-    borderColor: 'border-color',
-    borderWidth: 1,
+    width: 24,
+    height: 24,
   }),
   {
-    Indicator() {
-      return (
-        <ThestralUICheckbox.Indicator>
-          <Check color="color-11" />
-        </ThestralUICheckbox.Indicator>
-      )
-    },
+    Mark: () => (
+      <Checkbox.Indicator>
+        <Check />
+      </Checkbox.Indicator>
+    ),
   }
 )
 
-export const StyledCheckboxTheme = () => (
-  <>
-    <Checkbox testID="unchecked" theme="green">
-      <Checkbox.Indicator />
-    </Checkbox>
-    <Checkbox testID="checked" defaultChecked={true} theme="green">
-      <Checkbox.Indicator />
-    </Checkbox>
-    {/* what `activeTheme: 'brand'` is supposed to resolve to */}
-    <Theme name="brand">
-      <View testID="brand-reference" width={20} height={20} bg="background" />
-    </Theme>
-  </>
-)
+export function StyledCheckboxTheme() {
+  return (
+    <YStack gap="2">
+      {[false, true].map((checked) => {
+        const label = checked ? 'checked' : 'unchecked'
+        return (
+          <CheckFrame
+            key={label}
+            aria-label={label}
+            testID={label}
+            theme="green"
+            defaultChecked={checked}
+          >
+            <CheckFrame.Mark />
+          </CheckFrame>
+        )
+      })}
+      <Theme name="brand">
+        <View testID="brand-reference" width={24} height={24} bg="background" />
+      </Theme>
+    </YStack>
+  )
+}

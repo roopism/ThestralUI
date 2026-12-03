@@ -1,39 +1,23 @@
-import { Input } from '@thestralui/input'
 import { useState } from 'react'
-import { styled, Button, YStack } from 'thestralui'
+import { Button, Input, styled, YStack } from 'thestralui'
 
-const StyledInput = styled(Input, {
-  borderColor: 'blue-400',
-  borderWidth: 2,
-})
+const FramedInput = styled(Input, { borderWidth: 2, borderColor: 'blue-400' })
 
 export function InputAutoFocusStyledCase() {
-  const [view, setView] = useState<'plain' | 'styled' | null>(null)
-
+  const [target, open] = useState<'plain' | 'styled'>()
+  if (target === 'plain')
+    return <Input testID="plain-autofocus" aria-label="Plain input" autoFocus />
+  if (target === 'styled')
+    return <FramedInput testID="styled-autofocus" aria-label="Styled input" autoFocus />
   return (
-    <YStack padding="4" gap="4">
-      {view === null && (
-        <>
-          <Button data-testid="show-plain" onPress={() => setView('plain')}>
-            Show Plain
-          </Button>
-          <Button data-testid="show-styled" onPress={() => setView('styled')}>
-            Show Styled
-          </Button>
-        </>
-      )}
-
-      {view === 'plain' && (
-        <Input data-testid="plain-autofocus" placeholder="Plain autoFocus" autoFocus />
-      )}
-
-      {view === 'styled' && (
-        <StyledInput
-          data-testid="styled-autofocus"
-          placeholder="Styled autoFocus"
-          autoFocus
-        />
-      )}
+    <YStack gap="2">
+      {(['plain', 'styled'] as const).map((name) => (
+        <Button
+          key={name}
+          testID={`show-${name}`}
+          onPress={() => open(name)}
+        >{`Open ${name} input`}</Button>
+      ))}
     </YStack>
   )
 }

@@ -1,66 +1,55 @@
 import {
-  View,
-  Tooltip as ThestralUITooltip,
-  Text,
-  Theme,
+  Button,
+  Paragraph,
   styled,
+  Theme,
+  Tooltip,
   withStaticProperties,
+  YStack,
 } from 'thestralui'
 
-const StyledTooltip = styled(ThestralUITooltip, {
-  delay: 0,
-  restMs: 0,
-  allowFlip: true,
-  stayInFrame: {
-    mainAxis: true,
-  },
-  placement: 'top',
-})
-
-export const Tooltip = withStaticProperties(StyledTooltip, {
-  ...ThestralUITooltip,
-  Content: styled(ThestralUITooltip.Content, {
-    padding: 0,
-    px: 8,
-    zIndex: 1_000_000,
-    rounded: 6,
-    bg: 'color-1',
-    scale: '1 enter:0.9 exit:0.9',
-    x: '0 enter:0 exit:0',
-    y: '0 enter:5px exit:5px',
-    opacity: '1 enter:0 exit:0',
-    transition: {
-      preset: 'quick',
-      opacity: { preset: 'quick', spring: { overshootClamping: true } },
-    },
+const Hint = withStaticProperties(
+  styled(Tooltip, {
+    placement: 'top',
+    delay: 0,
+    restMs: 0,
+    allowFlip: true,
+    stayInFrame: { mainAxis: true },
   }),
-})
-
-const TriggerText = styled(Text, {
-  fontFamily: 'body',
-  bg: 'color-3',
-  p: '3',
-  color: 'color-10',
-})
+  {
+    Trigger: Tooltip.Trigger,
+    Bubble: styled(Tooltip.Content, {
+      bg: 'color-1',
+      padding: '2',
+      rounded: '2',
+      opacity: '1 enter:0 exit:0',
+      y: '0 enter:5px exit:5px',
+      scale: '1 enter:0.9 exit:0.9',
+      transition: {
+        preset: 'quick',
+        opacity: { preset: 'quick', spring: { overshootClamping: true } },
+      },
+    }),
+  }
+)
 
 export function CustomStyledAnimatedTooltip() {
   return (
-    <View flex={1} items="center" justify="center" gap="5">
-      <View theme="red">
-        <Tooltip>
-          <Tooltip.Trigger>
-            <TriggerText>No animation with styled()</TriggerText>
-          </Tooltip.Trigger>
-
+    <Theme name="red">
+      <YStack padding="4">
+        <Hint>
+          <Hint.Trigger asChild>
+            <Button testID="styled-tooltip-trigger">Show styled hint</Button>
+          </Hint.Trigger>
           <Theme name="accent">
-            <Tooltip.Content>
-              <Text theme="red" color="color-11">
-                Hey there!
-              </Text>
-            </Tooltip.Content>
+            <Hint.Bubble testID="styled-tooltip-content">
+              <Paragraph theme="red" color="color">
+                Animated hint
+              </Paragraph>
+            </Hint.Bubble>
           </Theme>
-        </Tooltip>
-      </View>
-    </View>
+        </Hint>
+      </YStack>
+    </Theme>
   )
 }

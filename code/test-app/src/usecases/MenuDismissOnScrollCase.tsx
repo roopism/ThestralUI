@@ -31,27 +31,36 @@ function AnchoredCommands() {
   )
 }
 
+function ScrollRows({ section }: { section: string }) {
+  return Array.from({ length: 30 }, (_, index) => (
+    <YStack key={index} height={40} justifyContent="center">
+      <Button size="sm" variant="quiet">
+        {section} row {index + 1}
+      </Button>
+    </YStack>
+  ))
+}
+
 export function MenuDismissOnScrollCase() {
   return (
     <YStack testID="page" minHeight={2000} padding="4" gap="4">
-      {['unrelated-scroll', 'trigger-scroll'].map((panel) => (
-        <ScrollView
-          key={panel}
-          testID={panel}
-          height={160}
-          borderWidth={1}
-          borderColor="border-color"
-        >
-          {panel === 'trigger-scroll' && <AnchoredCommands />}
-          {Array.from({ length: 30 }, (_, i) => (
-            <YStack key={i} height={40} justifyContent="center">
-              <Button size="sm" variant="quiet">
-                Row {i + 1}
-              </Button>
-            </YStack>
-          ))}
-        </ScrollView>
-      ))}
+      <ScrollView
+        testID="unrelated-scroll"
+        height={160}
+        borderWidth={1}
+        borderColor="border-color"
+      >
+        <ScrollRows section="Reference" />
+      </ScrollView>
+      <ScrollView
+        testID="trigger-scroll"
+        height={160}
+        borderWidth={1}
+        borderColor="border-color"
+      >
+        <AnchoredCommands />
+        <ScrollRows section="Entry" />
+      </ScrollView>
     </YStack>
   )
 }

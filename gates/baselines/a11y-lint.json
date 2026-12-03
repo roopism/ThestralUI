@@ -129,51 +129,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "07ebc0e5ba9112a6bd7f87e0aebf40a814ee259536801c57e94df00d7189ded7",
-      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fe2c828de214d9a8146200bee6d6937fd8fbd5fca8958b3d536945e02a0b17ee",
-      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "beabef70a42f90044b8bb45efe43c60a00603c423f8e1d5c0d6989666b107110",
-      "path": "code/test-app/src/usecases/InputAutoFocusAfterMenuCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputAutoFocusAfterMenuCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "80822ffe0ebc52384dc6a603506f52e5c1ac663e449ce33f24caa0a3db285758",
       "path": "code/test-app/src/usecases/InputAutoFocusStyledCase.tsx",
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "InputAutoFocusStyledCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "afddfc6b6f623217feaf365755661ccad4342523b4fe6fb77f0941f03b851390",
-      "path": "code/test-app/src/usecases/MenuItemFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "MenuItemFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "27636b5fd0b2a86c9aa6e2e470cfddbf84cec21a25eb6b41dd8a0b5a97ac6e40",
-      "path": "code/test-app/src/usecases/MenuItemFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "MenuItemFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
@@ -433,22 +393,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "07379e7e10bf682824c097ef83eced22f5d595e5e2b3c9f11cf352327ef44dc7",
-      "path": "code/test-app/src/usecases/SlowThemeReRender.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "SlowThemeReRender test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f986f4e0643f5ab13f3ad4f434558dbdae7350eef04520417495de1bb5beb02f",
-      "path": "code/test-app/src/usecases/SlowThemeReRender.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "SlowThemeReRender test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "08904c162aab4e193e9d2d46b0f10e048676218ce0623a604cefa24499c675cd",
       "path": "code/test-app/src/usecases/StressPage.tsx",
       "rule": "local/form-control-has-label",
@@ -462,14 +406,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "StressPage test-app fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "40fe4c65863cc3aa408696e66892f80306b6496a3486a89143cc747d7f0b3116",
-      "path": "code/test-app/src/usecases/StyledOverridePsuedo.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "StyledOverridePsuedo test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {

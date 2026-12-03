@@ -1,17 +1,14 @@
-import { View, styled } from 'thestralui'
+import { styled, View, YStack } from 'thestralui'
 
-// reproduces bug where variant's group-<name>-press opacity
-// doesn't override the base group-<name>-press opacity
-
-const Overlay = styled(View, {
-  position: 'absolute',
+const Swatch = styled(View, {
   pointerEvents: 'none',
-  inset: 0,
+  width: 80,
+  height: 48,
   backgroundColor: 'blue',
   opacity: '1 group-hover/testy:0.4 group-press/testy:0.6',
   variants: {
-    variant: {
-      action: {
+    activeColors: {
+      true: {
         backgroundColor: 'green group-hover/testy:yellow group-press/testy:red',
         opacity: 'group-hover/testy:1 group-press/testy:1',
       },
@@ -21,18 +18,12 @@ const Overlay = styled(View, {
 
 export function GroupPseudoVariantOverride() {
   return (
-    <View gap="4" padding="4">
-      {/* base: press should get opacity 0.6 */}
-      <View group="testy" padding="4" backgroundColor="gray-200" id="base-group">
-        <Overlay id="base-overlay" />
-        <View height={40} />
-      </View>
-
-      {/* action variant: press should get opacity 1 (overriding base 0.6) */}
-      <View group="testy" padding="4" backgroundColor="gray-200" id="action-group">
-        <Overlay id="action-overlay" variant="action" />
-        <View height={40} />
-      </View>
-    </View>
+    <YStack gap="3" padding="3">
+      {(['base', 'action'] as const).map((mode) => (
+        <View key={mode} id={`${mode}-group`} group="testy" width={80} height={48}>
+          <Swatch id={`${mode}-overlay`} activeColors={mode === 'action'} />
+        </View>
+      ))}
+    </YStack>
   )
 }

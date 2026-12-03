@@ -1,52 +1,30 @@
-import React from 'react'
-import { View as ThestralUIView, Theme } from '@thestralui/core'
-
-import { Button, View as RNView } from 'react-native'
-
-const newArray = Array.from(Array(10).keys())
+import { useState } from 'react'
+import { View as NativeView } from 'react-native'
+import { Button, Square, Theme, XStack, YStack } from 'thestralui'
 
 export function SlowThemeReRender() {
-  const [theme, setTheme] = React.useState<'light' | 'dark'>('light')
-
-  const [type, setType] = React.useState<'ThestralUI' | 'RN'>('ThestralUI')
+  const [dark, setDark] = useState(false)
+  const [platformViews, setPlatformViews] = useState(false)
   return (
-    <Theme name={theme}>
-      <Button
-        onPress={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        title={`Toggle Theme ${theme}`}
-      ></Button>
-      <Button
-        onPress={() => setType(type === 'ThestralUI' ? 'RN' : 'ThestralUI')}
-        title={
-          type === 'ThestralUI'
-            ? 'Using View from ThestralUI'
-            : 'Using View with inline styles'
-        }
-      />
-
-      <RNView
-        style={{
-          rowGap: 4,
-          flexDirection: 'row',
-          columnGap: 4,
-          flexWrap: 'wrap',
-        }}
-      >
-        {type === 'ThestralUI'
-          ? newArray.map((item) => (
-              <ThestralUIView key={item} backgroundColor="color" height={50} width={50} />
-            ))
-          : newArray.map((item) => (
-              <RNView
-                key={item}
-                style={{
-                  backgroundColor: theme === 'dark' ? 'red' : 'blue',
-                  height: 50,
-                  width: 50,
-                }}
+    <Theme name={dark ? 'dark' : 'light'}>
+      <YStack gap="2">
+        <Button onPress={() => setDark(!dark)}>Toggle scheme</Button>
+        <Button onPress={() => setPlatformViews(!platformViews)}>
+          Toggle view implementation
+        </Button>
+        <XStack flexWrap="wrap" gap="1">
+          {Array.from({ length: 10 }, (_, index) =>
+            platformViews ? (
+              <NativeView
+                key={index}
+                style={{ width: 50, height: 50, backgroundColor: dark ? 'red' : 'blue' }}
               />
-            ))}
-      </RNView>
+            ) : (
+              <Square key={index} size={50} bg="color" />
+            )
+          )}
+        </XStack>
+      </YStack>
     </Theme>
   )
 }

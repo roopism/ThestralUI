@@ -1,15 +1,21 @@
-import { type ComponentProps, type ComponentRef, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type ComponentRef,
+  type ReactElement,
+  useRef,
+  useState,
+} from 'react'
 import { Button, Input, Menu, Text, YStack } from 'thestralui'
 
 function FieldMenu({
-  triggerId,
+  children,
   itemId,
   title,
   contentId,
   onPress,
   onCloseAutoFocus,
 }: {
-  triggerId: string
+  children: ReactElement
   contentId: string
   itemId: string
   title: string
@@ -18,9 +24,7 @@ function FieldMenu({
 }) {
   return (
     <Menu placement="bottom-start">
-      <Menu.Trigger asChild>
-        <Button testID={triggerId}>{title}</Button>
-      </Menu.Trigger>
+      <Menu.Trigger asChild>{children}</Menu.Trigger>
       <Menu.Portal zIndex={100}>
         <Menu.Content
           testID={contentId}
@@ -52,12 +56,13 @@ export function InputAutoFocusAfterMenuCase() {
         placeholder="Working title"
       />
       <FieldMenu
-        triggerId="menu-trigger"
         contentId="menu-content"
         itemId="menu-item-show-input"
         title="Add caption"
         onPress={() => setVisible(true)}
-      />
+      >
+        <Button testID="menu-trigger">Caption options</Button>
+      </FieldMenu>
       {visible && (
         <Input
           testID="after-menu-input"
@@ -73,7 +78,6 @@ export function InputAutoFocusAfterMenuCase() {
         placeholder="Destination"
       />
       <FieldMenu
-        triggerId="prevent-default-trigger"
         contentId="prevent-default-menu-content"
         itemId="prevent-default-menu-item"
         title="Go to destination"
@@ -82,7 +86,9 @@ export function InputAutoFocusAfterMenuCase() {
           destination.current?.focus()
           setRedirected(true)
         }}
-      />
+      >
+        <Button testID="prevent-default-trigger">Destination options</Button>
+      </FieldMenu>
       <Text testID="input-visible">{visible ? 'input-visible' : 'input-hidden'}</Text>
       <Text testID="prevent-default-status">{redirected && 'custom-focused'}</Text>
     </YStack>

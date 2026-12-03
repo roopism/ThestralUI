@@ -12,8 +12,8 @@ const frame = {
   borderRadius: '2',
   cursor: 'default',
 } as const
-const longhand = { ...frame, backgroundColor: states }
-const shorthand = { ...frame, bg: states }
+const longhand = { ...frame, backgroundColor: states } as const
+const shorthand = { ...frame, bg: states } as const
 const ColoredCommand = styled(Menu.Item, longhand)
 
 function Palette({ name, children }: { name: string; children: ReactNode }) {

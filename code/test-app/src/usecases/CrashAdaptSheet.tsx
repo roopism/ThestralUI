@@ -1,100 +1,35 @@
 import { useWindowDimensions } from 'react-native'
-import { Button, H1, Dialog as TDialog, Sheet, YStack } from 'thestralui'
+import { Button, Dialog, H1, Sheet, YStack } from 'thestralui'
 
-/* Minimal test case for reproducing crashes */
-export function TestModal() {
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions()
-
+export function TestModal({ ordinal = 1 }: { ordinal?: number }) {
+  const viewport = useWindowDimensions()
   return (
-    <TDialog>
-      <TDialog.Trigger asChild>
-        <Button>hi2</Button>
-      </TDialog.Trigger>
-
-      <TDialog.Adapt when="md">
+    <Dialog>
+      <Dialog.Trigger asChild>
+        <Button>Open dialog {ordinal}</Button>
+      </Dialog.Trigger>
+      <Dialog.Adapt when="md">
         <Sheet modal snapPoints={[20, 40, 80]}>
-          <Sheet.Handle
-            h={10}
-            bg="background"
-            width="25%"
-            marginRight="0"
-            marginLeft="0"
-            mb="1"
-            mt="5"
-            alignSelf="center"
-            t={-40}
-            opacity={1}
-            position="absolute"
-          />
-
-          <Sheet.Overlay height={windowHeight} width={windowWidth} bg="background" />
-
-          {/* Uncommenting this causes a rare crash on native iOS Safari */}
+          <Sheet.Overlay width={viewport.width} height={viewport.height} bg="background" />
+          <Sheet.Handle position="absolute" top={-40} height={10} width="25%" alignSelf="center" />
           <Sheet.Container theme="red">
             <Sheet.Background />
-            <Sheet.ScrollView>
-              <TDialog.Adapt.Contents />
-            </Sheet.ScrollView>
+            <Sheet.ScrollView><Dialog.Adapt.Contents /></Sheet.ScrollView>
           </Sheet.Container>
         </Sheet>
-      </TDialog.Adapt>
-
-      <TDialog.Portal>
-        <TDialog.Content>
-          <YStack gap="4" p="4">
-            <H1>
-              Esse nulla magna reprehenderit sunt ea elit. Voluptate amet elit
-              reprehenderit tempor duis duis. Nostrud adipisicing duis in sunt adipisicing
-              nulla culpa. Est cillum esse reprehenderit officia incididunt ea aliquip
-              aliqua quis ex cillum.
-            </H1>
-
-            <H1>
-              Esse nulla magna reprehenderit sunt ea elit. Voluptate amet elit
-              reprehenderit tempor duis duis. Nostrud adipisicing duis in sunt adipisicing
-              nulla culpa. Est cillum esse reprehenderit officia incididunt ea aliquip
-              aliqua quis ex cillum.
-            </H1>
+      </Dialog.Adapt>
+      <Dialog.Portal>
+        <Dialog.Content>
+          <YStack padding="4" gap="4">
+            <H1>Adapted dialog {ordinal}</H1>
+            <H1>Scroll area for dialog {ordinal}</H1>
           </YStack>
-        </TDialog.Content>
-      </TDialog.Portal>
-    </TDialog>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog>
   )
 }
 
-/* Minimal test case for reproducing crashes */
-function TestModal10() {
-  return (
-    <>
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-      <TestModal />
-    </>
-  )
-}
-
-/* Minimal test case for reproducing crashes */
 export function CrashAdaptSheet() {
-  return (
-    <>
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-      <TestModal10 />
-    </>
-  )
+  return Array.from({ length: 100 }, (_, index) => <TestModal key={index} ordinal={index + 1} />)
 }

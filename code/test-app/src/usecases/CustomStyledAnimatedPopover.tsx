@@ -1,12 +1,9 @@
-import { Popover, View, Text, Theme, styled } from 'thestralui'
+import { Button, Paragraph, Popover, styled, Theme, YStack } from 'thestralui'
 
-export const Content = styled(Popover.Content, {
-  padding: 0,
-  zIndex: 1_000_000,
-  scale: '1 enter:0.9 exit:0.9',
-  x: '0 enter:0 exit:0',
-  y: '0 enter:5px exit:5px',
+const HintSurface = styled(Popover.Content, {
   opacity: '1 enter:0 exit:0',
+  y: '0 enter:5px exit:5px',
+  scale: '1 enter:0.9 exit:0.9',
   transition: {
     preset: 'quick',
     opacity: { preset: 'quick', spring: { overshootClamping: true } },
@@ -15,22 +12,21 @@ export const Content = styled(Popover.Content, {
 
 export function CustomStyledAnimatedPopover() {
   return (
-    <View flex={1} items="center" justify="center" gap="5">
-      <View theme="red">
+    <Theme name="red">
+      <YStack padding="4">
         <Popover>
-          <Popover.Trigger>
-            <Text>No animation with styled()</Text>
+          <Popover.Trigger asChild>
+            <Button testID="styled-popover-trigger">Open styled panel</Button>
           </Popover.Trigger>
-
           <Theme name="accent">
-            <Content>
-              <Text theme="red" color="color-11">
-                Hey there!
-              </Text>
-            </Content>
+            <HintSurface testID="styled-popover-content">
+              <Paragraph theme="red" color="color">
+                Animated panel
+              </Paragraph>
+            </HintSurface>
           </Theme>
         </Popover>
-      </View>
-    </View>
+      </YStack>
+    </Theme>
   )
 }

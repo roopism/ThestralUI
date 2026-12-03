@@ -1,76 +1,52 @@
-import { Paragraph, Tooltip, TooltipGroup, YStack, XStack } from 'thestralui'
-import { Button } from '../components/Button'
 import { useState } from 'react'
+import { Button, Paragraph, Tooltip, TooltipGroup, XStack, YStack } from 'thestralui'
 
-/**
- * Test case for "global tooltip" pattern: a single scoped tooltip with
- * triggers in opposite corners.
- *
- * Bug: when switching between far-apart triggers, the tooltip animates
- * across the screen instead of snapping to the new position.
- */
 export function TooltipGlobalPatternCase() {
   const [label, setLabel] = useState('')
-
   return (
-    <YStack flex={1} bg="background" p="4" minHeight={600} minWidth={800}>
-      <TooltipGroup delay={{ open: 0, close: 150 }}>
-        <Tooltip scope="global-tip" offset={12} placement="bottom">
-          <YStack flex={1} justifyContent="space-between">
-            <XStack justifyContent="space-between">
-              <Tooltip.Trigger
-                scope="global-tip"
-                asChild
-                onMouseEnter={() => setLabel('Top Left')}
-              >
-                <Button data-testid="trigger-tl">Top Left</Button>
-              </Tooltip.Trigger>
-
-              <Tooltip.Trigger
-                scope="global-tip"
-                asChild
-                onMouseEnter={() => setLabel('Top Right')}
-              >
-                <Button data-testid="trigger-tr">Top Right</Button>
-              </Tooltip.Trigger>
+    <TooltipGroup delay={{ open: 0, close: 150 }}>
+      <Tooltip placement="bottom" scope="corners" offset={12}>
+        <YStack
+          testID="corner-layout"
+          padding="4"
+          justify="space-between"
+          minHeight={600}
+          minWidth={800}
+        >
+          {(['Top', 'Bottom'] as const).map((row) => (
+            <XStack key={row} justify="space-between">
+              {(['Left', 'Right'] as const).map((column) => {
+                const name = `${row} ${column}`
+                const key = (row[0] + column[0]).toLowerCase()
+                return (
+                  <Tooltip.Trigger
+                    key={key}
+                    scope="corners"
+                    asChild
+                    onMouseEnter={() => setLabel(name)}
+                  >
+                    <Button testID={`trigger-${key}`}>{name}</Button>
+                  </Tooltip.Trigger>
+                )
+              })}
             </XStack>
-
-            <XStack justifyContent="space-between">
-              <Tooltip.Trigger
-                scope="global-tip"
-                asChild
-                onMouseEnter={() => setLabel('Bottom Left')}
-              >
-                <Button data-testid="trigger-bl">Bottom Left</Button>
-              </Tooltip.Trigger>
-
-              <Tooltip.Trigger
-                scope="global-tip"
-                asChild
-                onMouseEnter={() => setLabel('Bottom Right')}
-              >
-                <Button data-testid="trigger-br">Bottom Right</Button>
-              </Tooltip.Trigger>
-            </XStack>
-          </YStack>
-
-          <Tooltip.Content
-            data-testid="global-tip-content"
-            animatePosition
-            transition="200ms"
-            bg="background"
-            boxShadow="0 4px 12px shadow-color"
-            rounded="4"
-            px={10}
-            py="1"
-            y="enter:-4px exit:-4px"
-            opacity="enter:0 exit:0"
-          >
-            <Tooltip.Arrow />
-            <Paragraph size="3">{label}</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
-      </TooltipGroup>
-    </YStack>
+          ))}
+        </YStack>
+        <Tooltip.Content
+          testID="global-tip-content"
+          animatePosition
+          transition="200ms"
+          bg="background"
+          px={10}
+          py="1"
+          rounded="4"
+          y="enter:-4px exit:-4px"
+          opacity="enter:0 exit:0"
+        >
+          <Tooltip.Arrow />
+          <Paragraph size="3">{label}</Paragraph>
+        </Tooltip.Content>
+      </Tooltip>
+    </TooltipGroup>
   )
 }

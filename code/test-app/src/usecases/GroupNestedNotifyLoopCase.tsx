@@ -1,36 +1,30 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Text, YStack } from 'thestralui'
 
-const DEPTH = 64
-
-function NestedGroup({ index, active }: { index: number; active: boolean }) {
-  const group = `nested-${index}` as `nested-${number}`
-  const parent = index === 0 ? 'root' : `nested-${index - 1}`
-  return (
-    <YStack
-      group={group}
-      opacity={index === 0 ? undefined : `group-press/${parent}:${active ? 0.96 : 0.95}`}
-    >
-      {index >= DEPTH ? (
-        <Text testID="nested-group-ready">{active ? 'active' : 'idle'}</Text>
-      ) : (
-        <NestedGroup index={index + 1} active={active} />
-      )}
-    </YStack>
-  )
-}
-
 export function GroupNestedNotifyLoopCase() {
-  const [active, setActive] = useState(false)
-
+  const [active, update] = useState(false)
+  let subtree: ReactNode = (
+    <Text testID="nested-group-ready">{active ? 'active' : 'idle'}</Text>
+  )
+  for (let level = 64; level >= 0; level--) {
+    const parent =
+      level === 0
+        ? undefined
+        : (`group-press/nested-${level - 1}:${active ? 0.96 : 0.95}` as const)
+    subtree = (
+      <YStack group={`nested-${level}`} opacity={parent}>
+        {subtree}
+      </YStack>
+    )
+  }
   return (
     <YStack
       testID="nested-group-root"
       group="root"
       opacity="press:0.9"
-      onPress={() => setActive((x) => !x)}
+      onPress={() => update(!active)}
     >
-      <NestedGroup index={0} active={active} />
+      {subtree}
     </YStack>
   )
 }

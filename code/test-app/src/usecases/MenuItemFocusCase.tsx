@@ -1,17 +1,32 @@
 import { type ComponentRef, useRef, useState } from 'react'
 import { Button, Input, Menu, YStack } from 'thestralui'
 
+function FieldCommand({
+  id,
+  name,
+  onPress,
+}: {
+  id: string
+  name: string
+  onPress: () => void
+}) {
+  return (
+    <Menu.Item
+      testID={id}
+      textValue={name}
+      onPress={onPress}
+      px={8}
+      py={6}
+      bg="focus:background-hover"
+    >
+      <Menu.ItemTitle>{name}</Menu.ItemTitle>
+    </Menu.Item>
+  )
+}
+
 export function MenuItemFocusCase() {
   const existingField = useRef<ComponentRef<typeof Input>>(null)
   const [editing, startEditing] = useState(false)
-  const actions = [
-    { id: 'focus-input-item', name: 'Create note', select: () => startEditing(true) },
-    {
-      id: 'focus-existing-item',
-      name: 'Edit title',
-      select: () => existingField.current?.focus(),
-    },
-  ]
   return (
     <YStack gap="4" p="4">
       <Menu placement="bottom-start">
@@ -26,19 +41,16 @@ export function MenuItemFocusCase() {
             borderWidth={1}
             borderColor="border-color"
           >
-            {actions.map(({ id, name, select }) => (
-              <Menu.Item
-                key={id}
-                testID={id}
-                textValue={name}
-                onPress={select}
-                px={8}
-                py={6}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>{name}</Menu.ItemTitle>
-              </Menu.Item>
-            ))}
+            <FieldCommand
+              id="focus-input-item"
+              name="Create note"
+              onPress={() => startEditing(true)}
+            />
+            <FieldCommand
+              id="focus-existing-item"
+              name="Edit title"
+              onPress={() => existingField.current?.focus()}
+            />
           </Menu.Content>
         </Menu.Portal>
       </Menu>

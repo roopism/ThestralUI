@@ -1,326 +1,84 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Keyboard, Platform } from 'react-native'
-import ActionSheet, {
-  type ActionSheetRef,
-  ScrollView as ActionScrollView,
-} from 'react-native-actions-sheet'
-import { Button, Input, Sheet, Text, XStack, YStack } from 'thestralui'
+import ActionSheet, { type ActionSheetRef, ScrollView as ReferenceScroll } from 'react-native-actions-sheet'
 import { getGestureHandler, isKeyboardControllerEnabled } from '@thestralui/native'
+import { Button, Input, Sheet, Text, XStack, YStack } from 'thestralui'
 
-/**
- * Test case for Sheet + Keyboard + Drag interaction
- *
- * SMOOTH KEYBOARD HANDOFF requirements:
- * 1. Open keyboard (tap input) -> sheet moves up smoothly
- * 2. Drag sheet down while keyboard open -> keyboard dismisses FIRST, then sheet drags
- * 3. Dismiss keyboard (tap outside) -> sheet returns to original position
- * 4. Fast keyboard show/hide shouldn't cause jank
- */
 export function SheetKeyboardDragCase() {
-  const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState(0)
-  const actionsSheetRef = useRef<ActionSheetRef>(null)
-  const [keyboardHeight, setKeyboardHeight] = useState(0)
-  const [keyboardVisible, setKeyboardVisible] = useState(false)
+  const reference = useRef<ActionSheetRef>(null)
+  const [visible, show] = useState(false)
+  const [snap, setSnap] = useState(0)
+  const [height, setHeight] = useState(0)
   const [events, setEvents] = useState<string[]>([])
-  const [inputValue, setInputValue] = useState('')
-
-  const rnghEnabled = getGestureHandler().isEnabled
-  const kbcEnabled = isKeyboardControllerEnabled()
+  const [draft, setDraft] = useState('')
+  function record(value: string) { setEvents((prior) => prior.slice(-6).concat(value)) }
 
   useEffect(() => {
-    console.warn('[SheetKeyboardDrag] RNGH enabled:', rnghEnabled)
-    console.warn('[SheetKeyboardDrag] Keyboard Controller enabled:', kbcEnabled)
-  }, [rnghEnabled, kbcEnabled])
-
-  // track keyboard events for debugging
-  useEffect(() => {
-    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow'
-    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide'
-
-    const showListener = Keyboard.addListener(showEvent, (e) => {
-      const height = e.endCoordinates.height
-      setKeyboardHeight(height)
-      setKeyboardVisible(true)
-      addEvent(`kb-show:${height.toFixed(0)}`)
+    const early = Platform.OS === 'ios'
+    const opened = Keyboard.addListener(early ? 'keyboardWillShow' : 'keyboardDidShow', ({ endCoordinates }) => {
+      setHeight(endCoordinates.height)
+      record(`kb-show:${Math.round(endCoordinates.height)}`)
     })
-
-    const hideListener = Keyboard.addListener(hideEvent, () => {
-      setKeyboardHeight(0)
-      setKeyboardVisible(false)
-      addEvent('kb-hide')
+    const closed = Keyboard.addListener(early ? 'keyboardWillHide' : 'keyboardDidHide', () => {
+      setHeight(0)
+      record('kb-hide')
     })
-
-    return () => {
-      showListener.remove()
-      hideListener.remove()
-    }
+    return () => { opened.remove(); closed.remove() }
   }, [])
-
-  const addEvent = useCallback((event: string) => {
-    setEvents((prev) => [...prev.slice(-6), event])
-  }, [])
+  function dismiss() { Keyboard.dismiss(); record('manual-kb-dismiss') }
 
   return (
-    <YStack padding="4" gap="4" testID="sheet-keyboard-drag-screen">
-      <Text testID="sheet-keyboard-drag-title" fontSize="5" fontWeight="bold">
-        Sheet + Keyboard Drag Test
-      </Text>
-
+    <YStack testID="sheet-keyboard-drag-screen" padding="4" gap="3">
+      <Text testID="sheet-keyboard-drag-title" fontSize="5">Keyboard handoff during a drag</Text>
       <XStack gap="3">
-        <Text
-          testID="sheet-keyboard-drag-rngh-status"
-          fontSize="2"
-          color={`${rnghEnabled ? 'green-600' : 'red-600'}`}
-          fontWeight="bold"
-        >
-          RNGH: {rnghEnabled ? '✓' : '✗'}
-        </Text>
-        <Text
-          testID="sheet-keyboard-drag-kbc-status"
-          fontSize="2"
-          color={`${kbcEnabled ? 'green-600' : 'yellow-600'}`}
-          fontWeight="bold"
-        >
-          KBC: {kbcEnabled ? '✓' : '○'}
-        </Text>
+        <Text testID="sheet-keyboard-drag-rngh-status">RNGH: {getGestureHandler().isEnabled ? '✓' : '✗'}</Text>
+        <Text testID="sheet-keyboard-drag-kbc-status">KBC: {isKeyboardControllerEnabled() ? '✓' : '○'}</Text>
       </XStack>
-
-      <Text testID="sheet-keyboard-drag-instructions" fontSize="3" color="gray-700">
-        Test keyboard + sheet interaction: tap input to show keyboard, drag sheet while
-        keyboard is open.
-      </Text>
-
-      <YStack flexDirection="row" gap="2">
-        <Button
-          testID="sheet-keyboard-drag-trigger"
-          onPress={() => setOpen(true)}
-          flex={1}
-        >
-          Open Sheet
-        </Button>
-        <Button
-          testID="sheet-keyboard-drag-action-trigger"
-          onPress={() => actionsSheetRef.current?.show()}
-          theme="blue"
-        >
-          Open ActionSheet
-        </Button>
+      <Text testID="sheet-keyboard-drag-instructions">Focus either field, then pull the handle down.</Text>
+      <XStack gap="2">
+        <Button testID="sheet-keyboard-drag-trigger" onPress={() => show(true)}>Open Sheet</Button>
+        <Button testID="sheet-keyboard-drag-action-trigger" onPress={() => reference.current?.show()}>Open reference</Button>
+      </XStack>
+      <Button testID="sheet-keyboard-drag-reset" onPress={() => { setDraft(''); setEvents([]) }}>Reset observations</Button>
+      <YStack gap="1">
+        <Text testID="sheet-keyboard-drag-position">Sheet position: {snap}</Text>
+        <Text testID="sheet-keyboard-drag-kb-height">Keyboard height: {height}</Text>
+        <Text testID="sheet-keyboard-drag-kb-visible">Keyboard: {height > 0 ? 'visible' : 'hidden'}</Text>
+        <Text testID="sheet-keyboard-drag-events">Events: {events.join(', ') || '(none)'}</Text>
       </YStack>
-      <Button
-        testID="sheet-keyboard-drag-reset"
-        onPress={() => {
-          setEvents([])
-          setInputValue('')
-        }}
-        theme="red"
-      >
-        Reset
-      </Button>
-
-      <YStack gap="2" padding="3" bg="background-hover" borderRadius="2">
-        <Text testID="sheet-keyboard-drag-position">Sheet position: {position}</Text>
-        <Text testID="sheet-keyboard-drag-kb-height">
-          Keyboard height: {keyboardHeight}
-        </Text>
-        <Text testID="sheet-keyboard-drag-kb-visible">
-          Keyboard: {keyboardVisible ? 'visible' : 'hidden'}
-        </Text>
-        <Text testID="sheet-keyboard-drag-events">
-          Events: {events.join(', ') || '(none)'}
-        </Text>
-      </YStack>
-
-      <YStack gap="1" padding="2" bg="blue-100" borderRadius="2">
-        <Text fontSize="2" fontWeight="bold">
-          Expected behavior:
-        </Text>
-        <Text fontSize="2">
-          1. Tap input → keyboard shows → sheet moves up{'\n'}
-          2. Drag sheet down → keyboard dismisses FIRST{'\n'}
-          3. Tap outside input → keyboard hides → sheet restores
-        </Text>
-      </YStack>
-
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPoints={[80, 50]}
-        snapPointsMode="percent"
-        position={position}
-        onPositionChange={(pos) => {
-          setPosition(pos)
-          addEvent(`snap:${pos}`)
-        }}
-        dismissOnSnapToBottom
-        moveOnKeyboardChange
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          testID="sheet-keyboard-drag-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
+      <Sheet modal open={visible} onOpenChange={show} snapPointsMode="percent" snapPoints={[80,50]} position={snap}
+        onPositionChange={(index) => { setSnap(index); record(`snap:${index}`) }}
+        moveOnKeyboardChange dismissOnSnapToBottom transition="medium" zIndex={100000}>
+        <Sheet.Overlay testID="sheet-keyboard-drag-overlay" transition="lazy" bg="color" opacity="0.5 enter:0 exit:0" />
         <Sheet.Handle testID="sheet-keyboard-drag-handle" />
         <Sheet.Container testID="sheet-keyboard-drag-frame">
           <Sheet.Background />
-          <Sheet.ScrollView
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="interactive"
-          >
+          <Sheet.ScrollView keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
             <YStack gap="4" padding="4">
-              <Text
-                testID="sheet-keyboard-drag-sheet-title"
-                fontSize="5"
-                fontWeight="bold"
-              >
-                Keyboard Test Sheet
-              </Text>
-
-              <YStack gap="2" padding="3" bg="background-hover" borderRadius="2">
-                <Text fontSize="2">Position: {position}</Text>
-                <Text fontSize="2">KB Height: {keyboardHeight}</Text>
-                <Text fontSize="2">KB Visible: {keyboardVisible ? 'yes' : 'no'}</Text>
-              </YStack>
-
-              <YStack gap="2">
-                <Text fontSize="3" fontWeight="bold">
-                  Test Input (tap to show keyboard):
-                </Text>
-                <Input
-                  testID="sheet-keyboard-drag-input"
-                  placeholder="Type something..."
-                  value={inputValue}
-                  onChangeText={setInputValue}
-                  onFocus={() => addEvent('input-focus')}
-                  onBlur={() => addEvent('input-blur')}
-                />
-              </YStack>
-
-              <YStack gap="2">
-                <Text fontSize="3" fontWeight="bold">
-                  Second Input:
-                </Text>
-                <Input
-                  testID="sheet-keyboard-drag-input-2"
-                  placeholder="Another input..."
-                  onFocus={() => addEvent('input2-focus')}
-                  onBlur={() => addEvent('input2-blur')}
-                />
-              </YStack>
-
-              <Button
-                testID="sheet-keyboard-drag-dismiss-kb"
-                onPress={() => {
-                  Keyboard.dismiss()
-                  addEvent('manual-kb-dismiss')
-                }}
-              >
-                Dismiss Keyboard
-              </Button>
-
-              <Button testID="sheet-keyboard-drag-close" onPress={() => setOpen(false)}>
-                Close Sheet
-              </Button>
-
-              {/* spacer for testing scroll + keyboard */}
-              <YStack
-                height={300}
-                bg="gray-100"
-                borderRadius="2"
-                padding="4"
-                justifyContent="center"
-                alignItems="center"
-              >
-                <Text color="gray-700">Spacer area</Text>
-                <Text color="gray-700" fontSize="2">
-                  Drag here to test sheet drag
-                </Text>
-              </YStack>
+              <Text testID="sheet-keyboard-drag-sheet-title" fontSize="5">Edit details</Text>
+              <Input testID="sheet-keyboard-drag-input" aria-label="Name" value={draft} onChangeText={setDraft}
+                onFocus={() => record('input-focus')} onBlur={() => record('input-blur')} />
+              <Input testID="sheet-keyboard-drag-input-2" aria-label="Description"
+                onFocus={() => record('input2-focus')} onBlur={() => record('input2-blur')} />
+              <Button testID="sheet-keyboard-drag-dismiss-kb" onPress={dismiss}>Dismiss Keyboard</Button>
+              <Button testID="sheet-keyboard-drag-close" onPress={() => show(false)}>Close Sheet</Button>
+              <YStack height={300} justify="center"><Text>Drag surface</Text></YStack>
             </YStack>
           </Sheet.ScrollView>
         </Sheet.Container>
       </Sheet>
-
-      {/* ActionSheet for comparison */}
-      <ActionSheet
-        ref={actionsSheetRef}
-        snapPoints={[80, 50]}
-        initialSnapIndex={0}
-        gestureEnabled
-        keyboardHandlerEnabled
-        containerStyle={{ maxHeight: '100%', height: '100%' }}
-      >
-        <ActionScrollView
-          style={{ width: '100%', flexShrink: 1 }}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-        >
+      <ActionSheet ref={reference} initialSnapIndex={0} snapPoints={[80,50]} gestureEnabled keyboardHandlerEnabled
+        containerStyle={{ height: '100%', maxHeight: '100%' }}>
+        <ReferenceScroll keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" style={{ flexShrink: 1 }}>
           <YStack gap="4" padding="4">
-            <Text fontSize="5" fontWeight="bold">
-              ActionSheet (Reference)
-            </Text>
-            <Text fontSize="3" color="gray-700">
-              Compare keyboard + drag behavior
-            </Text>
-
-            <YStack gap="2" padding="3" bg="background-hover" borderRadius="2">
-              <Text fontSize="2">KB Height: {keyboardHeight}</Text>
-              <Text fontSize="2">KB Visible: {keyboardVisible ? 'yes' : 'no'}</Text>
-            </YStack>
-
-            <YStack gap="2">
-              <Text fontSize="3" fontWeight="bold">
-                Test Input (tap to show keyboard):
-              </Text>
-              <Input
-                placeholder="Type something..."
-                onFocus={() => addEvent('as-input-focus')}
-                onBlur={() => addEvent('as-input-blur')}
-              />
-            </YStack>
-
-            <YStack gap="2">
-              <Text fontSize="3" fontWeight="bold">
-                Second Input:
-              </Text>
-              <Input
-                placeholder="Another input..."
-                onFocus={() => addEvent('as-input2-focus')}
-                onBlur={() => addEvent('as-input2-blur')}
-              />
-            </YStack>
-
-            <Button
-              onPress={() => {
-                Keyboard.dismiss()
-                addEvent('as-manual-kb-dismiss')
-              }}
-            >
-              Dismiss Keyboard
-            </Button>
-
-            <Button onPress={() => actionsSheetRef.current?.hide()}>Close Sheet</Button>
-
-            {/* spacer for testing scroll + keyboard */}
-            <YStack
-              height={300}
-              bg="gray-100"
-              borderRadius="2"
-              padding="4"
-              justifyContent="center"
-              alignItems="center"
-            >
-              <Text color="gray-700">Spacer area</Text>
-              <Text color="gray-700" fontSize="2">
-                Drag here to test sheet drag
-              </Text>
-            </YStack>
+            <Text fontSize="5">Reference keyboard behavior</Text>
+            <Input aria-label="Reference name" onFocus={() => record('as-input-focus')} onBlur={() => record('as-input-blur')} />
+            <Input aria-label="Reference description" onFocus={() => record('as-input2-focus')} onBlur={() => record('as-input2-blur')} />
+            <Button onPress={() => { Keyboard.dismiss(); record('as-manual-kb-dismiss') }}>Dismiss Keyboard</Button>
+            <Button onPress={() => reference.current?.hide()}>Close Sheet</Button>
+            <YStack height={300} justify="center"><Text>Drag surface</Text></YStack>
           </YStack>
-        </ActionScrollView>
+        </ReferenceScroll>
       </ActionSheet>
     </YStack>
   )

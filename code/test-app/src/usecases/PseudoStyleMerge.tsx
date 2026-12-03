@@ -1,15 +1,19 @@
-import { View, Text, YStack, styled } from 'thestralui'
+import { styled, Text, YStack } from 'thestralui'
 
-const CustomYStack = styled(YStack, {
-  backgroundColor: 'yellow hover:red',
-})
+const HoverSurface = styled(YStack, { backgroundColor: 'yellow hover:red' })
 
 export function PseudoStyleMerge() {
   return (
-    <View flex={1} items="center" justify="center">
-      <CustomYStack width={100} height={100} scale="hover:2" transition="quick">
-        <Text>hi</Text>
-      </CustomYStack>
-    </View>
+    <YStack padding="4" items="flex-start">
+      <HoverSurface
+        testID="hover-merge"
+        width={100}
+        height={100}
+        transition="quick"
+        scale="hover:2"
+      >
+        <Text color="black">Hover sample</Text>
+      </HoverSurface>
+    </YStack>
   )
 }

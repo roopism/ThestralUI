@@ -7305,14 +7305,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "273fef9c686f09863e1fb6444f0b8dff1cd2d27edce9a538afb7c6d895a57731",
-      "path": "code/test-app/src/usecases/FieldValidatedSignupCase.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "import { Button, Field, Form, H2, Portal, Text, XStack, YStack } from 'thestralui' — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5614aae4be21b3cd5be4cd535919e1a8f71de0a71406e3c82c234c4597d9b036",
       "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
       "rule": "react(refs)",
@@ -7801,14 +7793,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ce92f8fc703f66cce66d59da57f48998fece00ac28756708ba019110ed3638e3",
-      "path": "code/test-app/src/usecases/StyledOverridePsuedo.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "import { Input, ThestralUIProvider, YStack, styled } from 'thestralui' — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "658d36125b583b0f50eefb3d642eca87136aa5bb96ed091035e6868e60713638",
       "path": "code/test-app/src/usecases/StyleStabilityBench.tsx",
       "rule": "eslint(no-unreachable-loop)",
@@ -7897,14 +7881,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6af775ede115bbb75ba0913673da1a6a90faac982f867603ca30c4dd33006fea",
-      "path": "code/test-app/src/usecases/ThemeUpdateCase.tsx",
-      "rule": "react(immutability)",
-      "owner": "thestral-ui",
-      "reason": "counts.child++ — This code mutates renderer or application state. Verify its ownership and update propagation before replacing the mutation.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "4236b3cf1cfa46be112967e2678343e23346524d103c3fbf4ff05fb8234871f4",
       "path": "code/test-app/src/usecases/ToastAboveDialogCase.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -7966,70 +7942,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a976697d08a5cc845d05098794655de9613ac9c3cb9326a44bc550141b2547f6",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const CustomButtonFrame = styled(Button.Frame, { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "69ee323109d09c69df0b3dc015e8df4e58591b7ff894f9ecf727cf0755000c25",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "function AnimationChangeTest() { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f6b02e74cad4adce01c468515c0428e7d055819582a6d2aed117b8afe081bff4",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const [x, setX] = React.useState(0) — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a1ba71113dc7da64c75b3921a96630f42e1e41d75a3bde9bfbf282a92516a538",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const [x, setX] = React.useState(0) — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f742c5a2fe778ac74b93b569a5683f39d5c2c36d1d7d3b51f33fcd9d085c69b5",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "getMedia, — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "692532108cff86ede10f07a9dfc97407f6e6721e1704125591dbba7fbc0d5aef",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "function UseThemeNameTest() { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "49dd00f8a62fe90c53b18e353e0365b215350932da5d578973a7fba36e2b1129",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "function PerformanceTest() { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e61d06d066bb69852b6fca3e921cbc1f1532b674bd0b40a2271b551c0b746a70",
-      "path": "code/test-app/src/usecases/UseCases.tsx",
-      "rule": "react(button-has-type)",
-      "owner": "thestral-ui",
-      "reason": "<button — Determine the intended form submission behavior and pin it in the component or fixture before setting the button type.",
       "expires": "2027-03-01"
     },
     {

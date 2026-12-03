@@ -2,58 +2,36 @@ import { Paragraph, Text, Tooltip, XStack, YStack } from 'thestralui'
 
 export function TooltipTriggerInlineCase() {
   return (
-    <YStack flex={1} gap="4" p="4" bg="background">
+    <YStack padding="4" gap="3">
       <Paragraph>
-        This tests that{' '}
+        Before{' '}
         <Tooltip>
-          <Tooltip.Trigger display="inline" data-testid="inline-tooltip-trigger">
+          <Tooltip.Trigger display="inline" testID="inline-tooltip-trigger">
             <Text
-              data-testid="inline-tooltip-text"
-              color="blue-600"
+              color="color"
               textDecorationLine="underline"
+              testID="inline-tooltip-text"
             >
-              inline tooltip triggers
+              inline target
             </Text>
           </Tooltip.Trigger>
           <Tooltip.Content>
-            <Paragraph data-testid="inline-tooltip-content">Tooltip content</Paragraph>
+            <Paragraph testID="inline-tooltip-content">Inline hint</Paragraph>
           </Tooltip.Content>
         </Tooltip>{' '}
-        work correctly within text.
+        after.
       </Paragraph>
-
-      <XStack gap="2" flexWrap="wrap">
-        <Text>Words:</Text>
-        <Tooltip>
-          <Tooltip.Trigger display="inline" data-testid="inline-word-1">
-            <Text color="green-600" textDecorationLine="underline">
-              hover
-            </Text>
-          </Tooltip.Trigger>
-          <Tooltip.Content>
-            <Paragraph>Word 1 tooltip</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
-        <Tooltip>
-          <Tooltip.Trigger display="inline" data-testid="inline-word-2">
-            <Text color="red-600" textDecorationLine="underline">
-              over
-            </Text>
-          </Tooltip.Trigger>
-          <Tooltip.Content>
-            <Paragraph>Word 2 tooltip</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
-        <Tooltip>
-          <Tooltip.Trigger display="inline" data-testid="inline-word-3">
-            <Text color="blue-600" textDecorationLine="underline">
-              these
-            </Text>
-          </Tooltip.Trigger>
-          <Tooltip.Content>
-            <Paragraph>Word 3 tooltip</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
+      <XStack gap="2">
+        {[1, 2, 3].map((number) => (
+          <Tooltip key={number}>
+            <Tooltip.Trigger display="inline" testID={`inline-word-${number}`}>
+              <Text>{`Word ${number}`}</Text>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <Paragraph>{`Hint ${number}`}</Paragraph>
+            </Tooltip.Content>
+          </Tooltip>
+        ))}
       </XStack>
     </YStack>
   )

@@ -1,29 +1,26 @@
-import React from 'react'
+import { useState } from 'react'
 import { View, styled } from 'thestralui'
 
-const StyledView = styled(View, {
-  borderColor: 'red',
+const FocusSample = styled(View, {
+  width: 48,
+  height: 48,
   borderWidth: 5,
-
+  borderColor: 'red',
   variants: {
-    testVariant: {
-      true: {
-        borderWidth: 'focus:10px',
-        borderColor: 'focus:blue',
-      },
-    },
+    indicateFocus: { true: { borderColor: 'focus:blue', borderWidth: 'focus:10px' } },
   } as const,
 })
 
 export function StyledViewOnFocus() {
-  const [onFocus, setOnFocus] = React.useState(false)
+  const [focused, setFocused] = useState(false)
   return (
-    <StyledView
-      testVariant
-      data-onfocus={onFocus}
+    <FocusSample
       id="onFocus"
-      onFocus={() => setOnFocus(true)}
       tabIndex={0}
+      indicateFocus
+      data-onfocus={focused}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
     />
   )
 }

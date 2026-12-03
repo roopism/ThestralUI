@@ -312,7 +312,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
     require('./SheetOnAnimationCompleteCase').SheetOnAnimationCompleteCase,
   SheetDragCase: () => require('./SheetDragCase').SheetDragCase,
   SheetDragFadeCase: () => require('./SheetDragFadeCase').SheetDragFadeCase,
-  SheetDragResistCase: () => require('./SheetDragResistCase.web').SheetDragResistCase,
+  SheetDragResistCase: () => require('./SheetDragResistCase.shared').SheetDragResistCase,
   SheetOverlayStyleCase: () => require('./SheetOverlayStyleCase').SheetOverlayStyleCase,
   SheetScrollableDrag: () => require('./SheetScrollableDrag').SheetScrollableDrag,
   SheetScrollLockCase: () => require('./SheetScrollLockCase').SheetScrollLockCase,

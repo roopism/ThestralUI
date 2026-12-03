@@ -17801,22 +17801,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8178409ede2ffa478f208a7ec54c8eba138ffeb6186d8832140dba06460f8a26",
-      "path": "code/test-app/src/usecases/ToggleGroupActiveProps.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'val' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ac2a6d0cbb6d8ef47f9fc32bbdfbd9f8be056ea38bd0490c378662778bbda3e0",
-      "path": "code/test-app/src/usecases/ToggleGroupFilledActiveCase.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'v' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "cdfdd520448897293b8c5c2bdb000b785e43365f0f520dc94486f9768797e2ba",
       "path": "code/test-app/src/usecases/ZIndex.tsx",
       "rule": "TS7031",

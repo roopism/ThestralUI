@@ -1,45 +1,20 @@
-import { View, Text, YStack } from 'thestralui'
+import { View, YStack } from 'thestralui'
 
-/**
- * Smoke test for the "safe" first-class value on inset/padding/margin props.
- *
- * On web each box should grow by `env(safe-area-inset-*)` on the indicated
- * side. On iOS, the same boxes should grow by the device's safe-area insets.
- *
- * Open with: ?test=SafeAreaValue
- */
 export function SafeAreaValue() {
   return (
-    <YStack padding="4" gap="4" flex={1}>
-      <Text fontSize="6" fontWeight="bold">
-        Safe area as a first-class value
-      </Text>
-
-      <Text fontSize="3" color="gray-700">
-        pt="safe", padding="safe", inset="safe" — see the brown boxes below.
-      </Text>
-
-      <View backgroundColor="blue-200" pt="safe" padding="4">
-        <Text>pt="safe" (paddingTop only)</Text>
+    <YStack gap="2" width={120}>
+      <View testID="safe-padding" height={48} padding="safe" />
+      <View testID="safe-padding-top" height={48} padding="4" pt="safe" />
+      <View
+        testID="safe-padding-x"
+        height={48}
+        paddingVertical="4"
+        paddingHorizontal="safe"
+      />
+      <View position="relative" height={48}>
+        <View testID="safe-inset" position="absolute" inset="safe" />
       </View>
-
-      <View backgroundColor="green-200" padding="safe">
-        <Text>padding="safe" (all four sides)</Text>
-      </View>
-
-      <View backgroundColor="pink-200" paddingHorizontal="safe" paddingVertical="4">
-        <Text>paddingHorizontal="safe"</Text>
-      </View>
-
-      <View position="relative" height={120} backgroundColor="gray-100">
-        <View position="absolute" backgroundColor="yellow-200" inset="safe" padding="2">
-          <Text>inset="safe" (absolute child)</Text>
-        </View>
-      </View>
-
-      <View backgroundColor="purple-200" top="safe" position="relative" padding="4">
-        <Text>top="safe" (single-edge)</Text>
-      </View>
+      <View testID="safe-top" position="relative" top="safe" height={48} />
     </YStack>
   )
 }

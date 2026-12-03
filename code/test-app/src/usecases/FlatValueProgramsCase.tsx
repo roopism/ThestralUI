@@ -1,36 +1,22 @@
-import { Text, Theme, View, YStack } from 'thestralui'
+import { Square, Text, Theme, View, YStack } from 'thestralui'
 
 export function FlatValueProgramsCase() {
   return (
-    <YStack gap="4" p="4">
-      <View
-        data-testid="flat-background"
-        width={100}
-        height={100}
-        backgroundColor="red hover:blue"
-      />
-
-      <View data-testid="flat-padding" p="4 max-sm:6">
-        <Text>Responsive padding</Text>
-      </View>
-
+    <YStack gap="2" padding="3">
+      <Square testID="flat-background" size={48} backgroundColor="red hover:blue" />
+      <View testID="flat-padding" p="4 max-sm:6" />
       <Theme name="dark">
-        <Text data-testid="flat-theme" color="red dark:blue">
-          Dark theme color
+        <Text testID="flat-theme" color="red dark:blue">
+          Theme clause
         </Text>
       </Theme>
-
-      <View
-        data-testid="flat-forward-merge"
-        width={100}
-        height={100}
+      <Square
+        testID="flat-forward-merge"
+        size={48}
         backgroundColor="red hover:blue"
         bg="green"
       />
-
-      <View data-testid="flat-opacity" opacity="0.5 hover:1">
-        <Text>Hover opacity</Text>
-      </View>
+      <Square testID="flat-opacity" size={48} opacity="0.5 hover:1" />
     </YStack>
   )
 }

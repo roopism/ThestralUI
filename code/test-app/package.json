@@ -58,7 +58,6 @@
     "@thestralui/menu": "workspace:*",
     "@thestralui/native": "workspace:*",
     "@thestralui/native-registry": "workspace:*",
-    "@thestralui/polyfill-dev": "workspace:*",
     "@thestralui/popover": "workspace:*",
     "@thestralui/react-native-svg": "workspace:*",
     "@thestralui/scroll-view": "workspace:*",

@@ -1,31 +1,16 @@
-import { View, Text, XStack, styled } from 'thestralui'
 import { Star } from '@thestralui/local-icons'
+import { styled, Text, XStack } from 'thestralui'
 
-const GroupContainer = styled(View, {
-  group: 'testy',
-  padding: '4',
-  backgroundColor: 'background',
-  borderRadius: '4',
-  cursor: 'pointer',
-})
-
-const GroupText = styled(Text, {
-  color: 'rgb(0, 0, 0) group-hover/testy:rgb(255, 0, 0)',
-})
-
-const GroupIcon = styled(Star, {
-  color: 'rgb(0, 0, 0) group-hover/testy:rgb(255, 0, 0)',
-})
+const parentColor = 'color group-hover/testy:red'
+const TouchLabel = styled(Text, { color: parentColor })
+const TouchIcon = styled(Star, { color: parentColor })
+const TouchTarget = styled(XStack, { group: 'testy', items: 'center', padding: '4' })
 
 export function GroupHoverMobile() {
   return (
-    <View padding="4" gap="4">
-      <GroupContainer id="group-hover-container">
-        <XStack gap="2" alignItems="center">
-          <GroupIcon id="group-hover-icon" size={24} />
-          <GroupText id="group-hover-text">Hover me</GroupText>
-        </XStack>
-      </GroupContainer>
-    </View>
+    <TouchTarget id="group-hover-container" gap="2">
+      <TouchLabel id="group-hover-text">Touch target</TouchLabel>
+      <TouchIcon id="group-hover-icon" size={24} />
+    </TouchTarget>
   )
 }

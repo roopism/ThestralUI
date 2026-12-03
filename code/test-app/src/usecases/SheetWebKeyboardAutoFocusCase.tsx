@@ -1,149 +1,101 @@
-import { useEffect, useRef, useState } from 'react'
-import type { TextInputInstance as TextInput } from 'react-native'
+import { useEffect, useRef, useState, type ComponentRef } from 'react'
 import { useWindowDimensions } from 'react-native'
 import { Button, Input, Sheet, Text, TextArea, XStack, YStack } from 'thestralui'
 import { reportSheetLayout, startSheetTracker } from './sheetFrameTracker'
 
-function SheetGeometryProbe() {
-  const { screenSize, snapOffsets, minY } = Sheet.useAnimatedPosition()
-
+function PositionReadout() {
+  const position = Sheet.useAnimatedPosition()
+  const evidence = {
+    screenSize: position.screenSize,
+    minY: position.minY,
+    snapOffset: position.snapOffsets[0],
+  }
   return (
-    <Text display="none" testID="sheet-web-kb-af-public-geometry">
-      {JSON.stringify({ screenSize, snapOffset: snapOffsets[0], minY })}
+    <Text testID="sheet-web-kb-af-public-geometry" display="none">
+      {JSON.stringify(evidence)}
     </Text>
   )
 }
 
-/**
- * Fixture for the mobile-web Sheet + soft-keyboard AUTOFOCUS bug.
- *
- * Mirrors SheetWebKeyboardCase (a fit-mode modal sheet with moveOnKeyboardChange
- * whose ScrollView is capped off window dimensions), but the title input
- * AUTOFOCUSES as the sheet animates in — exactly like the 3pc create-thread
- * sheet. The soft keyboard therefore rises SIMULTANEOUSLY with the open
- * animation, so the sheet never gets a keyboard-free layout pass to capture its
- * pre-keyboard frame baseline (handleAnimationViewLayout skips while the kb is
- * up). Without the fix the anchor freeze never engages: the frame collapses /
- * stays occluded and the "Post Thread" button hides under the keyboard.
- *
- * Used by SheetWebKeyboardAutoFocus.test.tsx. `?open=1` starts open; `?track=1`
- * enables the disk-persisted frame+gesture telemetry (see sheetFrameTracker.ts).
- */
 export function SheetWebKeyboardAutoFocusCase() {
-  const params =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search)
-      : new URLSearchParams()
-  const [open, setOpen] = useState(params.get('open') === '1')
+  const params = new URLSearchParams(
+    typeof window === 'undefined' ? '' : window.location.search
+  )
+  const [visible, setVisible] = useState(params.get('open') === '1')
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
-  const dimensions = useWindowDimensions()
-  const maxHeight = Math.round(dimensions.height * 0.7)
-  const titleRef = useRef<TextInput>(null)
-  const bodyRef = useRef<TextInput>(null)
-  const track = params.get('track') === '1'
-  // which field autofocuses on open. default 'title' (top of the sheet, already
-  // above the keyboard). 'body' autofocuses a field that STARTS BEHIND the
-  // keyboard, which is the real-world case (3pc's autofocused field isn't at the
-  // very top) and the one that exercises the auto-scroll-into-view on open.
-  const focusTarget = params.get('focus') === 'body' ? 'body' : 'title'
-  // optional focus-bait input on the underlying page (?bait=1). lets a driver
-  // raise the soft keyboard BEFORE opening the sheet, so the sheet's very first
-  // layout happens with the keyboard already up — the deterministic encoding of
-  // the autofocus seed race on a real device/sim (where synthetic open taps
-  // otherwise always land in the keyboard-rises-after-layout good path).
-  const bait = params.get('bait') === '1'
-
+  const titleInput = useRef<ComponentRef<typeof Input>>(null)
+  const bodyInput = useRef<ComponentRef<typeof TextArea>>(null)
+  const focusBody = params.get('focus') === 'body'
+  const tracking = params.get('track') === '1'
+  const viewport = useWindowDimensions()
   useEffect(() => {
-    if (track) startSheetTracker()
-  }, [track])
-
-  // autofocus an input as the sheet opens — the keyboard rises with the open
-  // animation. mirrors the 3pc create-thread sheet's autoFocus. focus
-  // synchronously (no setTimeout) so focusin fires during the open render,
-  // before the frame's first keyboard-free layout can land.
+    if (tracking) startSheetTracker()
+  }, [tracking])
   useEffect(() => {
-    if (!open) return
-    const ref = focusTarget === 'body' ? bodyRef : titleRef
-    ref.current?.focus?.()
-  }, [open, focusTarget])
-
+    if (visible) (focusBody ? bodyInput.current : titleInput.current)?.focus()
+  }, [focusBody, visible])
   return (
-    <YStack padding="4" gap="4" testID="sheet-web-kb-af-screen">
+    <YStack testID="sheet-web-kb-af-screen" padding="4" gap="4">
       <Text fontSize="5" fontWeight="bold">
-        Sheet + Web Keyboard (autofocus on open)
+        Focus during panel opening
       </Text>
-
-      {bait ? (
-        <Input
-          testID="sheet-web-kb-af-bait"
-          placeholder="focus me first (raises keyboard)"
-        />
-      ) : null}
-
-      <Button testID="sheet-web-kb-af-open" theme="blue" onPress={() => setOpen(true)}>
+      {params.get('bait') === '1' && (
+        <Input testID="sheet-web-kb-af-bait" aria-label="Focus before opening" />
+      )}
+      <Button testID="sheet-web-kb-af-open" onPress={() => setVisible(true)}>
         Open Sheet
       </Button>
-
       <Sheet
         modal
-        open={open}
-        onOpenChange={setOpen}
+        open={visible}
+        onOpenChange={setVisible}
         snapPointsMode="fit"
-        dismissOnSnapToBottom
         moveOnKeyboardChange
-        zIndex={100000}
         transition="medium"
+        dismissOnSnapToBottom
+        zIndex={100000}
       >
         <Sheet.Overlay transition="lazy" bg="color" opacity="0.5 enter:0 exit:0" />
         <Sheet.Container
           testID="sheet-web-kb-af-frame"
           rounded="6"
-          onLayout={track ? (e) => reportSheetLayout('frame', e) : undefined}
+          onLayout={tracking ? (event) => reportSheetLayout('frame', event) : undefined}
         >
           <Sheet.Background />
-          <SheetGeometryProbe />
+          <PositionReadout />
           <Sheet.ScrollView
             testID="sheet-web-kb-af-scrollview"
-            maxHeight={maxHeight}
             keyboardShouldPersistTaps="handled"
-            onLayout={track ? (e) => reportSheetLayout('scroll', e) : undefined}
+            maxHeight={Math.round(viewport.height * 0.7)}
+            onLayout={
+              tracking ? (event) => reportSheetLayout('scroll', event) : undefined
+            }
           >
-            <YStack gap="4" padding="4">
+            <YStack padding="4" gap="4">
               <Text fontSize="6" fontWeight="bold">
-                New Thread
+                Edit record
               </Text>
-
               <Input
-                ref={titleRef}
+                ref={titleInput}
                 testID="sheet-web-kb-af-title"
-                placeholder="Title (autofocused on open)"
+                aria-label="Record title"
                 value={title}
                 onChangeText={setTitle}
               />
-
               <TextArea
-                ref={bodyRef}
+                ref={bodyInput}
                 testID="sheet-web-kb-af-body"
-                placeholder="Body"
+                aria-label="Record notes"
+                minHeight={120}
                 value={body}
                 onChangeText={setBody}
-                minHeight={120}
               />
-
-              {/* spacer content to make the sheet tall */}
-              <YStack
-                height={220}
-                bg="background-hover"
-                rounded="4"
-                items="center"
-                justify="center"
-              >
-                <Text color="gray-700">filler content</Text>
+              <YStack height={220} bg="background-hover" items="center" justify="center">
+                <Text>Scroll to the action row</Text>
               </YStack>
-
               <XStack gap="3" justify="flex-end">
-                <Button testID="sheet-web-kb-af-cancel" onPress={() => setOpen(false)}>
+                <Button testID="sheet-web-kb-af-cancel" onPress={() => setVisible(false)}>
                   Cancel
                 </Button>
                 <Button testID="sheet-web-kb-af-post" theme="green">

@@ -1,5 +1,5 @@
 import { Square } from 'thestralui'
 
 export function SecondPage() {
-  return <Square zIndex={100_001} />
+  return <Square position="relative" testID="layer-surface" size={16} zIndex={100_001} />
 }

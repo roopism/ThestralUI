@@ -1,51 +1,48 @@
-import { useRef } from 'react'
-import { Input, Text, YStack, styled } from 'thestralui'
+import { Component } from 'react'
+import { Input, styled, Text, YStack } from 'thestralui'
 
-const FocusWithinContainer = styled(YStack, {
-  borderColor: '#ddd focus-within:blue',
+class FieldSample extends Component<{ id: string }> {
+  renders = 0
+  render() {
+    const { id } = this.props
+    this.renders++
+    return (
+      <>
+        <Text testID={`${id}-renders`}>{this.renders}</Text>
+        <Input aria-label={id} testID={`${id}-input`} />
+      </>
+    )
+  }
+}
+
+const Framed = styled(YStack, {
   borderWidth: '1px focus-within:2px',
+  borderColor: '#ddd focus-within:blue',
   padding: 20,
 })
 
-function RenderCounter({ id }: { id: string }) {
-  const count = useRef(0)
-  count.current++
-  return <Text data-testid={`${id}-renders`}>{count.current}</Text>
-}
-
 export function FocusWithinCase() {
   return (
-    <YStack gap={20}>
-      {/* direct prop path */}
+    <YStack gap="3">
       <YStack
-        data-testid="direct-parent"
+        testID="direct-parent"
+        padding={20}
+        borderWidth="1px focus-within:2px"
         borderColor="#ddd focus-within:red"
-        borderWidth="1px focus-within:2px"
-        padding={20}
       >
-        <RenderCounter id="direct" />
-        <Text>Direct prop</Text>
-        <Input data-testid="direct-input" placeholder="Focus me" />
+        <FieldSample id="direct" />
       </YStack>
-
-      {/* styled() path — exercises a focus-within clause in a styled definition */}
-      <FocusWithinContainer data-testid="styled-parent">
-        <RenderCounter id="styled" />
-        <Text>Styled component</Text>
-        <Input data-testid="styled-input" placeholder="Focus me" />
-      </FocusWithinContainer>
-
-      {/* animated path — exercises JS state via animation driver */}
+      <Framed testID="styled-parent">
+        <FieldSample id="styled" />
+      </Framed>
       <YStack
-        data-testid="animated-parent"
-        borderColor="#ddd focus-within:green"
-        borderWidth="1px focus-within:2px"
+        testID="animated-parent"
         padding={20}
+        borderWidth="1px focus-within:2px"
+        borderColor="#ddd focus-within:green"
         transition="quick"
       >
-        <RenderCounter id="animated" />
-        <Text>Animated</Text>
-        <Input data-testid="animated-input" placeholder="Focus me" />
+        <FieldSample id="animated" />
       </YStack>
     </YStack>
   )

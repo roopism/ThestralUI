@@ -1,39 +1,21 @@
 import { Heart, Star } from '@thestralui/local-icons'
-import { YStack, XStack, Text } from 'thestralui'
+import { XStack, YStack } from 'thestralui'
 
-// smoke case for SVG fill/stroke/strokeWidth on themed icons:
-// - plain colors pass through
-// - theme tokens (colorN) resolve via the themed() wrapper on both web and native
-export const IconFillStroke = () => (
-  <YStack gap="4" padding="4">
-    <XStack gap="3" alignItems="center">
-      <Text>plain stroke</Text>
-      <Heart stroke="red" testID="stroke-plain-red" />
-    </XStack>
-
-    <XStack gap="3" alignItems="center">
-      <Text>themed stroke</Text>
-      <Heart stroke="color-10" testID="stroke-token" />
-    </XStack>
-
-    <XStack gap="3" alignItems="center">
-      <Text>plain fill</Text>
-      <Star fill="orange" stroke="orange" testID="fill-plain" />
-    </XStack>
-
-    <XStack gap="3" alignItems="center">
-      <Text>themed fill</Text>
-      <Star fill="color-10" stroke="color-10" testID="fill-token" />
-    </XStack>
-
-    <XStack gap="3" alignItems="center">
-      <Text>strokeWidth (number)</Text>
-      <Heart strokeWidth={4} testID="strokeWidth-number" />
-    </XStack>
-
-    <XStack gap="3" alignItems="center">
-      <Text>strokeWidth (token)</Text>
-      <Heart strokeWidth="1" testID="strokeWidth-token" />
-    </XStack>
-  </YStack>
-)
+export function IconFillStroke() {
+  return (
+    <YStack gap="2">
+      <XStack gap="2">
+        <Heart testID="stroke-plain-red" stroke="red" />
+        <Heart testID="stroke-token" stroke="color-10" />
+      </XStack>
+      <XStack gap="2">
+        <Star testID="fill-plain" fill="orange" stroke="orange" />
+        <Star testID="fill-token" fill="color-10" stroke="color-10" />
+      </XStack>
+      <XStack gap="2">
+        <Heart testID="strokeWidth-number" strokeWidth={4} />
+        <Heart testID="strokeWidth-token" strokeWidth="1" />
+      </XStack>
+    </YStack>
+  )
+}

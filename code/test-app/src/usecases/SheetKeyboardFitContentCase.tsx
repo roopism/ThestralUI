@@ -4,250 +4,79 @@ import { Image, Input, Sheet, Text, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 import { TEST_IMAGE_WIDE } from './testImage'
 
-type ScrollMetrics = {
-  scrollY: number
-  maxScrollY: number
-}
-
-let scrollMetrics: ScrollMetrics = {
-  scrollY: 0,
-  maxScrollY: 0,
-}
-
-let eventMetrics: string[] = []
-
-const scrollMetricListeners = new Set<() => void>()
-const eventMetricListeners = new Set<() => void>()
-
-const subscribeScrollMetrics = (listener: () => void) => {
-  scrollMetricListeners.add(listener)
-  return () => {
-    scrollMetricListeners.delete(listener)
+function createProbe() {
+  const initial = { offset: 0, peak: 0, events: [] as string[] }
+  let reading = initial
+  const listeners = new Set<() => void>()
+  function publish(next: typeof initial) {
+    reading = next
+    listeners.forEach((notify) => notify())
+  }
+  return {
+    subscribe(notify: () => void) { listeners.add(notify); return () => { listeners.delete(notify) } },
+    read: () => reading,
+    clear: () => publish(initial),
+    event(name: string) { publish({ ...reading, events: [...reading.events.slice(-6), name] }) },
+    scroll(y: number) {
+      const offset = Math.max(0, Math.round(y))
+      if (reading.offset !== offset) publish({ ...reading, offset, peak: Math.max(offset, reading.peak) })
+    }
   }
 }
 
-const subscribeEventMetrics = (listener: () => void) => {
-  eventMetricListeners.add(listener)
-  return () => {
-    eventMetricListeners.delete(listener)
-  }
-}
-
-const getScrollMetrics = () => scrollMetrics
-const getEventMetrics = () => eventMetrics
-
-const emitScrollMetrics = () => {
-  scrollMetricListeners.forEach((listener) => listener())
-}
-
-const emitEventMetrics = () => {
-  eventMetricListeners.forEach((listener) => listener())
-}
-
-function resetTestMetrics() {
-  scrollMetrics = { scrollY: 0, maxScrollY: 0 }
-  eventMetrics = []
-  emitScrollMetrics()
-  emitEventMetrics()
-}
-
-function addEventMetric(event: string) {
-  eventMetrics = [...eventMetrics.slice(-6), event]
-  emitEventMetrics()
-}
-
-function updateScrollMetrics(y: number) {
-  const scrollY = Math.max(0, Math.round(y))
-  const maxScrollY = Math.max(scrollMetrics.maxScrollY, scrollY)
-
-  if (scrollY === scrollMetrics.scrollY && maxScrollY === scrollMetrics.maxScrollY) {
-    return
-  }
-
-  scrollMetrics = { scrollY, maxScrollY }
-  emitScrollMetrics()
-}
-
-function handleScrollMetrics(event: { nativeEvent: { contentOffset: { y: number } } }) {
-  updateScrollMetrics(event.nativeEvent.contentOffset.y)
-}
-
-function TestMetricsProbe() {
-  const { scrollY, maxScrollY } = useSyncExternalStore(
-    subscribeScrollMetrics,
-    getScrollMetrics,
-    getScrollMetrics
-  )
-  const events = useSyncExternalStore(
-    subscribeEventMetrics,
-    getEventMetrics,
-    getEventMetrics
-  )
-
+function ScrollProbe({ probe }: { probe: ReturnType<typeof createProbe> }) {
+  const { offset, peak, events } = useSyncExternalStore(probe.subscribe, probe.read, probe.read)
   return (
-    <YStack gap="2" padding="3" bg="background-hover" borderRadius="2">
+    <YStack gap="2">
+      <Text testID="sheet-kb-fit-scroll-y">Scroll Y: {offset}</Text>
+      <Text testID="sheet-kb-fit-max-scroll-y">Max scroll Y: {peak}</Text>
       <Text testID="sheet-kb-fit-events">Events: {events.join(', ') || '(none)'}</Text>
-      <Text testID="sheet-kb-fit-scroll-y">Scroll Y: {scrollY}</Text>
-      <Text testID="sheet-kb-fit-max-scroll-y">Max scroll Y: {maxScrollY}</Text>
     </YStack>
   )
 }
 
-/**
- * Test case for Sheet + Keyboard + Dynamic fit content
- *
- * Press a button to load a mock image URL. The image height is
- * taller or shorter than the placeholder, testing whether the
- * sheet adjusts its fit-content height correctly.
- */
 export function SheetKeyboardFitContentCase() {
-  const [open, setOpen] = useState(false)
-  const [caption, setCaption] = useState('')
-  const [imageSize, setImageSize] = useState<'tall' | 'short' | null>(null)
-
+  const [probe] = useState(createProbe)
+  const [visible, setVisible] = useState(false)
+  const [size, setSize] = useState<'tall' | 'short' | null>(null)
+  function choose(next: typeof size) {
+    setSize(next)
+    probe.event(next ? `load-${next}` : 'reset')
+  }
   return (
-    <YStack padding="4" gap="4" testID="sheet-kb-fit-screen">
-      <Text fontSize="5" fontWeight="bold">
-        Sheet + Keyboard + Fit Content
-      </Text>
-
-      <Text fontSize="3" color="color-10">
-        Load a mock image URL to change content height while keyboard may be open.
-      </Text>
-
-      <Button
-        testID="sheet-kb-fit-trigger"
-        theme="green"
-        onPress={() => {
-          resetTestMetrics()
-          setOpen(true)
-        }}
-      >
-        Open Sheet
-      </Button>
-
-      <TestMetricsProbe />
-
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPointsMode="fit"
-        dismissOnSnapToBottom
-        moveOnKeyboardChange
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay transition="lazy" bg="color" opacity="0.5 enter:0 exit:0" />
+    <YStack testID="sheet-kb-fit-screen" padding="4" gap="4">
+      <Text fontSize="5">Fit height while editing an image caption</Text>
+      <Text>Measure scroll position before and after the image changes size.</Text>
+      <Button testID="sheet-kb-fit-trigger" onPress={() => { probe.clear(); setVisible(true) }}>Open Sheet</Button>
+      <ScrollProbe probe={probe} />
+      <Sheet modal open={visible} onOpenChange={setVisible} snapPointsMode="fit" moveOnKeyboardChange
+        dismissOnSnapToBottom zIndex={100000} transition="medium">
+        <Sheet.Overlay bg="color" transition="lazy" opacity="0.5 enter:0 exit:0" />
         <Sheet.Container testID="sheet-kb-fit-frame">
           <Sheet.Background />
-          <Sheet.ScrollView
-            testID="sheet-kb-fit-scrollview"
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="interactive"
-            scrollEventThrottle={16}
-            onScroll={handleScrollMetrics}
-          >
+          <Sheet.ScrollView testID="sheet-kb-fit-scrollview" scrollEventThrottle={16}
+            onScroll={(event) => probe.scroll(event.nativeEvent.contentOffset.y)}
+            keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled">
             <YStack gap="4" padding="4">
-              <Text fontSize="5" fontWeight="bold">
-                Create Post
-              </Text>
-
-              <Input
-                testID="sheet-kb-fit-input"
-                placeholder="What's on your mind?"
-                value={caption}
-                onChangeText={setCaption}
-                onFocus={() => addEventMetric('focus')}
-                onBlur={() => addEventMetric('blur')}
-              />
-
-              {/* Image area — always rendered, height changes with the picked size */}
-              {imageSize ? (
-                <Image
-                  testID="sheet-kb-fit-image"
-                  source={{ uri: TEST_IMAGE_WIDE }}
-                  width="100%"
-                  height={imageSize === 'tall' ? 300 : 100}
-                  borderRadius="4"
-                  bg="background-hover"
-                />
-              ) : (
-                <YStack
-                  testID="sheet-kb-fit-placeholder"
-                  height={150}
-                  borderWidth={2}
-                  borderColor="border-color"
-                  borderStyle="dashed"
-                  borderRadius="4"
-                  alignItems="center"
-                  justifyContent="center"
-                  bg="background-hover"
-                >
-                  <Text color="color-10">No image loaded</Text>
+              <Text fontWeight="bold" fontSize="5">Image caption</Text>
+              <Input testID="sheet-kb-fit-input" aria-label="Caption"
+                onFocus={() => probe.event('focus')} onBlur={() => probe.event('blur')} />
+              {size === null ? (
+                <YStack testID="sheet-kb-fit-placeholder" height={150} justify="center" items="center" bg="background-hover">
+                  <Text>Select an image size</Text>
                 </YStack>
+              ) : (
+                <Image testID="sheet-kb-fit-image" source={{ uri: TEST_IMAGE_WIDE }}
+                  width="100%" height={size === 'tall' ? 300 : 100} />
               )}
-
               <XStack gap="2">
-                <Button
-                  testID="sheet-kb-fit-load-tall"
-                  theme="green"
-                  flex={1}
-                  onPress={() => {
-                    setImageSize('tall')
-                    addEventMetric('load-tall')
-                  }}
-                >
-                  Load Tall (300)
-                </Button>
-                <Button
-                  testID="sheet-kb-fit-load-short"
-                  theme="blue"
-                  flex={1}
-                  onPress={() => {
-                    setImageSize('short')
-                    addEventMetric('load-short')
-                  }}
-                >
-                  Load Short (100)
-                </Button>
-                <Button
-                  testID="sheet-kb-fit-reset"
-                  flex={1}
-                  onPress={() => {
-                    setImageSize(null)
-                    addEventMetric('reset')
-                  }}
-                >
-                  Reset (150)
-                </Button>
+                <Button flex={1} testID="sheet-kb-fit-load-tall" onPress={() => choose('tall')}>Tall</Button>
+                <Button flex={1} testID="sheet-kb-fit-load-short" onPress={() => choose('short')}>Short</Button>
+                <Button flex={1} testID="sheet-kb-fit-reset" onPress={() => choose(null)}>Clear</Button>
               </XStack>
-
-              <Button
-                testID="sheet-kb-fit-dismiss-kb"
-                onPress={() => {
-                  Keyboard.dismiss()
-                  addEventMetric('dismiss-kb')
-                }}
-              >
-                Dismiss Keyboard
-              </Button>
-
-              <Button
-                testID="sheet-kb-fit-post"
-                theme="green"
-                onPress={() => addEventMetric('post')}
-              >
-                Post
-              </Button>
-
-              <Button
-                testID="sheet-kb-fit-close"
-                theme="red"
-                onPress={() => setOpen(false)}
-              >
-                Close
-              </Button>
+              <Button testID="sheet-kb-fit-dismiss-kb" onPress={() => { Keyboard.dismiss(); probe.event('dismiss-kb') }}>Dismiss keyboard</Button>
+              <Button testID="sheet-kb-fit-post" onPress={() => probe.event('post')}>Post</Button>
+              <Button testID="sheet-kb-fit-close" onPress={() => setVisible(false)}>Close</Button>
             </YStack>
           </Sheet.ScrollView>
         </Sheet.Container>

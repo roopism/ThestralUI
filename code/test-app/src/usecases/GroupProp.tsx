@@ -1,42 +1,33 @@
-import { Square, View, XStack, styled } from 'thestralui'
+import { Square, styled, View, YStack } from 'thestralui'
 
-const GroupTest = styled(View, {
-  group: 'testy',
-  container: true,
-})
-
-const GroupChild = styled(View, {
-  width: 100,
-  height: 100,
+const Container = styled(View, { container: true, group: 'testy' })
+const background =
+  'red group-hover/testy:rgb(160,32,240) group-press/testy:yellow @max-md:lime @max-md:group-hover/testy:rgb(160,32,240) @max-md:group-press/testy:yellow'
+const Sample = styled(View, { width: 48, height: 48, backgroundColor: background })
+const PressSample = styled(Sample, {
   backgroundColor:
-    'rgb(255,0,0) press:rgb(0,0,0) group-hover/testy:rgb(160, 32, 240) group-press/testy:rgb(255,255,0) @max-md:rgb(0,255,0) @max-md:group-hover/testy:rgb(160, 32, 240) @max-md:group-press/testy:rgb(255,255,0)',
-})
-
-const GroupChildMedia = styled(GroupChild, {
-  width: 100,
-  height: 100,
-  backgroundColor:
-    'rgb(255,0,0) group-hover/testy:rgb(160, 32, 240) group-press/testy:rgb(255,255,0) @max-md:rgb(0,255,0) @max-md:group-hover/testy:rgb(160, 32, 240) @max-md:group-press/testy:rgb(255,255,0)',
+    'red press:black group-hover/testy:rgb(160,32,240) group-press/testy:yellow @max-md:lime @max-md:group-hover/testy:rgb(160,32,240) @max-md:group-press/testy:yellow',
 })
 
 export function GroupProp() {
   return (
-    <View margin={20}>
-      <GroupTest>
-        <GroupChild id="styled" />
-      </GroupTest>
-
-      <GroupTest width={1000}>
-        <GroupChildMedia id="styled-media-unmatched" />
-      </GroupTest>
-
-      <GroupTest width={200}>
-        <GroupChildMedia id="styled-media-matched" />
-      </GroupTest>
-
-      <XStack group="testy">
-        <Square id="inline" bg="rgb(0,0,255)" size={100} />
-      </XStack>
-    </View>
+    <YStack padding="4" gap="2">
+      <Container>
+        <PressSample id="styled" />
+      </Container>
+      {(
+        [
+          ['unmatched', 1000],
+          ['matched', 200],
+        ] as const
+      ).map(([key, width]) => (
+        <Container width={width} key={key}>
+          <Sample id={`styled-media-${key}`} />
+        </Container>
+      ))}
+      <View group="testy">
+        <Square id="inline" bg="blue" size={48} />
+      </View>
+    </YStack>
   )
 }

@@ -1,19 +1,16 @@
 import { Check } from '@thestralui/local-icons'
-import { styled, YStack } from 'thestralui'
+import { XStack, styled } from 'thestralui'
 
-const RedCheck = styled(Check, {
-  color: 'red',
-})
+const ErrorMark = styled(Check, { color: 'red' })
+const SuccessMark = styled(Check, { color: 'green' })
 
-const GreenCheck = styled(Check, {
-  color: 'green',
-})
-
-export const StyledIconColor = () => (
-  <YStack gap="4" padding="4">
-    <Check color="blue" testID="direct-blue" />
-    <RedCheck testID="styled-red" />
-    <GreenCheck testID="styled-green" />
-    <RedCheck color="purple" testID="override-purple" />
-  </YStack>
-)
+export function StyledIconColor() {
+  return (
+    <XStack gap="2">
+      <ErrorMark testID="styled-red" />
+      <ErrorMark testID="override-purple" color="purple" />
+      <SuccessMark testID="styled-green" />
+      <Check testID="direct-blue" color="blue" />
+    </XStack>
+  )
+}

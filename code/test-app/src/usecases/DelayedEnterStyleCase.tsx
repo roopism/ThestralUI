@@ -1,35 +1,25 @@
 import { useState } from 'react'
-import { Button, Paragraph, Square, XStack, YStack } from 'thestralui'
+import { Button, Square, YStack } from 'thestralui'
 
 export function DelayedEnterStyleCase() {
-  const [show, setShow] = useState(false)
-
+  const [visible, setVisible] = useState(false)
   return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold" fontSize="5">
-        Delayed Enter Style
-      </Paragraph>
-
-      <XStack gap="2">
-        <Button testID="delayed-enter-show" onPress={() => setShow(true)}>
-          Show
-        </Button>
-        <Button testID="delayed-enter-hide" onPress={() => setShow(false)}>
-          Hide
-        </Button>
-      </XStack>
-
-      <XStack height={120} items="center" justify="center">
-        {show ? (
-          <Square
-            testID="delayed-enter-target"
-            transition={{ preset: 'quick', delay: 1000 }}
-            size={80}
-            bg="blue-600"
-            opacity="1 enter:0"
-          />
-        ) : null}
-      </XStack>
+    <YStack gap="2" padding="3">
+      <Button testID="delayed-enter-show" onPress={() => setVisible(true)}>
+        Show target
+      </Button>
+      <Button testID="delayed-enter-hide" onPress={() => setVisible(false)}>
+        Hide target
+      </Button>
+      {visible && (
+        <Square
+          size={80}
+          bg="blue-600"
+          testID="delayed-enter-target"
+          opacity="1 enter:0"
+          transition={{ preset: 'quick', delay: 1000 }}
+        />
+      )}
     </YStack>
   )
 }

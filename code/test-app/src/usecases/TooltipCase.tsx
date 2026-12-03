@@ -2,42 +2,32 @@ import { Button, Paragraph, Tooltip, TooltipSimple, YStack } from 'thestralui'
 
 export function TooltipCase() {
   return (
-    <YStack flex={1} gap="8" p="4" bg="background">
-      <TooltipComp />
-
-      <Tooltip focus={{ enabled: true }} delay={0} restMs={0}>
-        <Tooltip.Trigger data-testid="focus-tooltip-trigger">
-          <Button>focus tooltip</Button>
+    <YStack gap="3" padding="3">
+      <Tooltip restMs={0} delay={0} focus={{ enabled: true }}>
+        <Tooltip.Trigger testID="focus-tooltip-trigger">
+          <Button>Keyboard hint</Button>
         </Tooltip.Trigger>
         <Tooltip.Content>
-          <Paragraph data-testid="focus-tooltip-content">focus tooltip content</Paragraph>
+          <Paragraph testID="focus-tooltip-content">Focused control</Paragraph>
         </Tooltip.Content>
       </Tooltip>
-
-      <TooltipSimple label="wtf">
-        <Button>simple tool</Button>
+      <TooltipSimple label="Simple hover hint">
+        <Button>Second control</Button>
       </TooltipSimple>
+      <Tooltip placement="bottom">
+        <Tooltip.Trigger asChild>
+          <Button>Animated hint</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content
+          transition="bouncy"
+          y="enter:-4px exit:-4px"
+          scale="enter:0.96 exit:0.96"
+          opacity="enter:0 exit:0"
+        >
+          <Tooltip.Arrow />
+          <Paragraph>Placement sample</Paragraph>
+        </Tooltip.Content>
+      </Tooltip>
     </YStack>
-  )
-}
-
-function TooltipComp() {
-  return (
-    <Tooltip placement="bottom">
-      <Tooltip.Trigger>
-        <Button>with tooltip</Button>
-      </Tooltip.Trigger>
-
-      <Tooltip.Content
-        x="enter:0 exit:0"
-        y="enter:-4px exit:-4px"
-        opacity="enter:0 exit:0"
-        scale="enter:0.96 exit:0.96"
-        transition="bouncy"
-      >
-        <Tooltip.Arrow />
-        <Paragraph>some tooltip</Paragraph>
-      </Tooltip.Content>
-    </Tooltip>
   )
 }

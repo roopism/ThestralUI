@@ -1,5 +1,5 @@
-import { Button, Field, Form, H2, Portal, Text, XStack, YStack } from 'thestralui'
-import * as React from 'react'
+import { useState } from 'react'
+import { Button, Form, Portal, Text } from 'thestralui'
 import {
   FixtureField,
   FixtureFieldDescription,
@@ -8,128 +8,72 @@ import {
   FixtureFieldLabel,
 } from './FieldFixtureParts'
 
-type SignupValues = {
-  firstName: string
-  lastName: string
-  email: string
-  username: string
+type Fields = Record<'firstName' | 'lastName' | 'email' | 'username', string>
+
+function checkUsername(value: unknown) {
+  if (String(value ?? '').length < 3) return 'Username must be at least 3 characters'
+  if (value === 'reserved') {
+    return new Promise<string>((done) => {
+      setTimeout(() => done('Username is reserved'), 500)
+    })
+  }
+  return null
 }
 
 export function FieldValidatedSignupCase() {
-  const [serverErrors, setServerErrors] = React.useState<
-    Record<string, string | string[]>
-  >({})
-  const [status, setStatus] = React.useState('idle')
-
+  const [status, setStatus] = useState('idle')
+  const [serverError, setServerError] = useState<Record<string, string>>({})
   return (
-    <YStack p="4" width="100%" maxW={560} self="center">
-      <Form<SignupValues>
-        gap="5"
-        errors={serverErrors}
-        onSubmit={(values, details) => {
-          if (values.email === 'used@example.com') {
-            setStatus('server error')
-            setTimeout(() => {
-              setServerErrors({
-                email: 'That email is already registered',
-              })
-            }, 25)
-            return
-          }
-
-          setStatus(`submitted: ${details.reason}`)
-        }}
-      >
-        <H2>Create an account</H2>
-
-        <XStack gap="4" flexWrap="wrap">
-          <FixtureField
-            name="firstName"
-            flex={1}
-            minW={220}
-            data-testid="signup-first-name-field"
+    <Form<Fields>
+      gap="3"
+      errors={serverError}
+      onSubmit={({ email }, { reason }) => {
+        if (email !== 'used@example.com') {
+          setStatus(`submitted: ${reason}`)
+          return
+        }
+        setStatus('server error')
+        setTimeout(
+          () => setServerError({ email: 'That email is already registered' }),
+          25
+        )
+      }}
+    >
+      <FixtureField name="firstName" testID="signup-first-name-field">
+        <FixtureFieldLabel>First name</FixtureFieldLabel>
+        <FixtureFieldInput required testID="signup-first-name" />
+        <FixtureFieldDescription>Shown on your profile</FixtureFieldDescription>
+        <Portal>
+          <FixtureFieldDescription
+            testID="signup-first-name-portaled-description"
+            display="none"
           >
-            <FixtureFieldLabel>First name</FixtureFieldLabel>
-            <FixtureFieldInput
-              data-testid="signup-first-name"
-              testID="signup-first-name"
-              required
-            />
-            <FixtureFieldDescription>Shown on your profile</FixtureFieldDescription>
-            <Portal>
-              <FixtureFieldDescription
-                data-testid="signup-first-name-portaled-description"
-                display="none"
-              >
-                This message is rendered through a portal.
-              </FixtureFieldDescription>
-            </Portal>
-            <FixtureFieldError />
-          </FixtureField>
-
-          <FixtureField name="lastName" flex={1} minW={220}>
-            <FixtureFieldLabel>Last name</FixtureFieldLabel>
-            <FixtureFieldInput
-              data-testid="signup-last-name"
-              testID="signup-last-name"
-              required
-            />
-            <FixtureFieldError />
-          </FixtureField>
-        </XStack>
-
-        <FixtureField name="email">
-          <FixtureFieldLabel>Email</FixtureFieldLabel>
-          <FixtureFieldInput
-            data-testid="signup-email"
-            testID="signup-email"
-            type="email"
-            required
-          />
-          <FixtureFieldDescription>
-            We only use this for account access.
+            Supplemental first-name description
           </FixtureFieldDescription>
-          <FixtureFieldError />
-        </FixtureField>
-
-        <FixtureField
-          name="username"
-          validationMode="onBlur"
-          validate={(value) => {
-            const username = String(value ?? '')
-            if (username.length < 3) {
-              return 'Username must be at least 3 characters'
-            }
-            if (username === 'reserved') {
-              return new Promise<string>((resolve) => {
-                setTimeout(() => resolve('Username is reserved'), 500)
-              })
-            }
-            return null
-          }}
-        >
-          <FixtureFieldLabel>Username</FixtureFieldLabel>
-          <FixtureFieldInput
-            data-testid="signup-username"
-            testID="signup-username"
-            required
-          />
-          <FixtureFieldDescription>
-            Checked asynchronously when you leave the field.
-          </FixtureFieldDescription>
-          <FixtureFieldError />
-        </FixtureField>
-
-        <Form.Trigger asChild>
-          <Button data-testid="signup-submit" testID="signup-submit" theme="accent">
-            Create account
-          </Button>
-        </Form.Trigger>
-
-        <Text data-testid="signup-status" testID="signup-status">
-          {status}
-        </Text>
-      </Form>
-    </YStack>
+        </Portal>
+        <FixtureFieldError />
+      </FixtureField>
+      <FixtureField name="lastName">
+        <FixtureFieldLabel>Last name</FixtureFieldLabel>
+        <FixtureFieldInput required testID="signup-last-name" />
+        <FixtureFieldError />
+      </FixtureField>
+      <FixtureField name="email">
+        <FixtureFieldLabel>Email</FixtureFieldLabel>
+        <FixtureFieldInput required type="email" testID="signup-email" />
+        <FixtureFieldDescription>Account email</FixtureFieldDescription>
+        <FixtureFieldError />
+      </FixtureField>
+      <FixtureField name="username" validationMode="onBlur" validate={checkUsername}>
+        <FixtureFieldLabel>Username</FixtureFieldLabel>
+        <FixtureFieldInput required testID="signup-username" />
+        <FixtureFieldDescription>Checked on blur</FixtureFieldDescription>
+        <FixtureFieldError />
+      </FixtureField>
+      <Form.Trigger asChild>
+        <Button testID="signup-submit">Submit</Button>
+      </Form.Trigger>
+      <Text testID="signup-status">{status}</Text>
+    </Form>
   )
 }

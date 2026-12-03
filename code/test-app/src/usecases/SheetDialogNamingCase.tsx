@@ -6,14 +6,14 @@ export function SheetDialogNamingCase() {
   const actions = (
     <YStack padding="2">
       <Button testID="close-dialog" onPress={() => changeVisibility(false)}>
-        Done
+        Close settings
       </Button>
     </YStack>
   )
   return (
     <YStack padding="3">
       <Button testID="open-dialog" onPress={() => changeVisibility(true)}>
-        Settings
+        Open settings
       </Button>
       <Dialog open={visible} onOpenChange={changeVisibility} modal>
         <Adapt when="max-md">

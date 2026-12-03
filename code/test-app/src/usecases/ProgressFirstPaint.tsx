@@ -10,7 +10,12 @@ export function ProgressFirstPaint() {
   }, [])
   return (
     <YStack width={300} padding="4" gap="2" data-phase={phase}>
-      <Progress testID="progress" theme="level3" value={value}>
+      <Progress
+        testID="progress"
+        aria-label="Upload progress"
+        theme="level3"
+        value={value}
+      >
         <Progress.Indicator
           testID="progress-indicator"
           bg="color"

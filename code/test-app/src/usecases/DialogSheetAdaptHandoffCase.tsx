@@ -1,5 +1,5 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
-import { Button, Dialog, Paragraph, Sheet, XStack, YStack } from 'thestralui'
+import { Adapt, Button, Dialog, Paragraph, Sheet, XStack, YStack } from 'thestralui'
 
 type Controls = {
   setOpen: Dispatch<SetStateAction<boolean>>
@@ -88,7 +88,7 @@ export function DialogSheetAdaptHandoffCase() {
       </XStack>
       <Paragraph testID="dialog-adapt-state">{`open: ${open}; adapted: ${adapted}; revision: ${revision}`}</Paragraph>
       <Dialog modal open={open} onOpenChange={setOpen}>
-        <Dialog.Adapt when={adapted}>
+        <Adapt when={adapted}>
           <Sheet
             modal
             snapPointsMode="fit"
@@ -110,11 +110,11 @@ export function DialogSheetAdaptHandoffCase() {
             >
               <Sheet.Background />
               <YStack testID="dialog-adapt-target">
-                <Dialog.Adapt.Contents />
+                <Adapt.Contents />
               </YStack>
             </Sheet.Container>
           </Sheet>
-        </Dialog.Adapt>
+        </Adapt>
         <Dialog.Portal>
           <Dialog.Overlay testID="dialog-adapt-dialog-overlay" opacity="enter:0 exit:0" />
           <Dialog.Content

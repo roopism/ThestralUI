@@ -1,101 +1,42 @@
-import {
-  Button,
-  Paragraph,
-  Tooltip,
-  TooltipGroup,
-  XStack,
-  YStack,
-  Text,
-} from 'thestralui'
+import { Button, Paragraph, Tooltip, TooltipGroup, XStack, YStack } from 'thestralui'
 
-/**
- * Test case for TooltipGroup behavior
- *
- * TooltipGroup should:
- * 1. Apply delay only to the first tooltip shown
- * 2. Show subsequent tooltips immediately when hovering between them
- */
+function Hint({ id, grouped }: { id: string; grouped?: boolean }) {
+  return (
+    <Tooltip
+      placement="bottom"
+      groupId={grouped ? id : undefined}
+      delay={grouped ? undefined : 1000}
+      restMs={0}
+    >
+      <Tooltip.Trigger asChild>
+        <Button testID={`tooltip-trigger-${id}`}>{`Target ${id}`}</Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content
+        testID={`tooltip-content-${id}`}
+        y="enter:-10px exit:-10px"
+        opacity="enter:0 exit:0"
+      >
+        <Tooltip.Arrow />
+        <Paragraph>{`Hint ${id}`}</Paragraph>
+      </Tooltip.Content>
+    </Tooltip>
+  )
+}
+
 export function TooltipGroupCase() {
   return (
-    <YStack flex={1} gap="6" p="4" bg="background">
-      <Text fontWeight="bold">Grouped (1s delay, skip on subsequent):</Text>
-      <TooltipGroup delay={{ open: 1000, close: 200 }} timeoutMs={500}>
-        <XStack gap="4" justifyContent="center">
-          <Tooltip groupId="1" placement="bottom" restMs={0}>
-            <Tooltip.Trigger data-testid="tooltip-trigger-1">
-              <Button>Group 1</Button>
-            </Tooltip.Trigger>
-            <Tooltip.Content
-              data-testid="tooltip-content-1"
-              y="enter:-10px exit:-10px"
-              opacity="enter:0 exit:0"
-            >
-              <Tooltip.Arrow />
-              <Paragraph size="2">Tooltip 1</Paragraph>
-            </Tooltip.Content>
-          </Tooltip>
-
-          <Tooltip groupId="2" placement="bottom" restMs={0}>
-            <Tooltip.Trigger data-testid="tooltip-trigger-2">
-              <Button>Group 2</Button>
-            </Tooltip.Trigger>
-            <Tooltip.Content
-              data-testid="tooltip-content-2"
-              y="enter:-10px exit:-10px"
-              opacity="enter:0 exit:0"
-            >
-              <Tooltip.Arrow />
-              <Paragraph size="2">Tooltip 2</Paragraph>
-            </Tooltip.Content>
-          </Tooltip>
-
-          <Tooltip groupId="3" placement="bottom" restMs={0}>
-            <Tooltip.Trigger data-testid="tooltip-trigger-3">
-              <Button>Group 3</Button>
-            </Tooltip.Trigger>
-            <Tooltip.Content
-              data-testid="tooltip-content-3"
-              y="enter:-10px exit:-10px"
-              opacity="enter:0 exit:0"
-            >
-              <Tooltip.Arrow />
-              <Paragraph size="2">Tooltip 3</Paragraph>
-            </Tooltip.Content>
-          </Tooltip>
+    <YStack gap="6" padding="4">
+      <TooltipGroup timeoutMs={500} delay={{ open: 1000, close: 200 }}>
+        <XStack gap="3">
+          {['1', '2', '3'].map((id) => (
+            <Hint key={id} id={id} grouped />
+          ))}
         </XStack>
       </TooltipGroup>
-
-      <Text fontWeight="bold" mt="4">
-        Standalone (1s delay each):
-      </Text>
-      <XStack gap="4" justifyContent="center">
-        <Tooltip placement="bottom" delay={1000} restMs={0}>
-          <Tooltip.Trigger data-testid="tooltip-trigger-standalone-a">
-            <Button>Standalone A</Button>
-          </Tooltip.Trigger>
-          <Tooltip.Content
-            data-testid="tooltip-content-standalone-a"
-            y="enter:-10px exit:-10px"
-            opacity="enter:0 exit:0"
-          >
-            <Tooltip.Arrow />
-            <Paragraph size="2">Standalone A</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
-
-        <Tooltip placement="bottom" delay={1000} restMs={0}>
-          <Tooltip.Trigger data-testid="tooltip-trigger-standalone-b">
-            <Button>Standalone B</Button>
-          </Tooltip.Trigger>
-          <Tooltip.Content
-            data-testid="tooltip-content-standalone-b"
-            y="enter:-10px exit:-10px"
-            opacity="enter:0 exit:0"
-          >
-            <Tooltip.Arrow />
-            <Paragraph size="2">Standalone B</Paragraph>
-          </Tooltip.Content>
-        </Tooltip>
+      <XStack gap="3">
+        {['standalone-a', 'standalone-b'].map((id) => (
+          <Hint key={id} id={id} />
+        ))}
       </XStack>
     </YStack>
   )

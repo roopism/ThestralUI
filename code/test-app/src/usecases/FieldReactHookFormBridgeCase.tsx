@@ -1,6 +1,6 @@
-import { Button, Form, H2, Text, YStack } from 'thestralui'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import * as React from 'react'
+import { Button, Form, Text } from 'thestralui'
 import {
   FixtureField,
   FixtureFieldError,
@@ -8,54 +8,30 @@ import {
   FixtureFieldLabel,
 } from './FieldFixtureParts'
 
-type Values = {
-  email: string
-}
-
 export function FieldReactHookFormBridgeCase() {
-  const [status, setStatus] = React.useState('idle')
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<Values>()
-
-  const formErrors = errors.email?.message
-    ? { email: String(errors.email.message) }
-    : undefined
-
+  const form = useForm<{ email: string }>()
+  const [submitted, setSubmitted] = useState(false)
+  const submitEmail = form.handleSubmit(() => setSubmitted(true))
+  const emailError = form.formState.errors.email?.message
   return (
-    <YStack p="4" width="100%" maxW={480} self="center">
-      <Form<Values>
-        gap="4"
-        errors={formErrors}
-        onSubmit={() => {
-          void handleSubmit(() => setStatus('submitted'))()
-        }}
-      >
-        <H2>React Hook Form bridge</H2>
-
-        <FixtureField name="email">
-          <FixtureFieldLabel>Email</FixtureFieldLabel>
-          <FixtureFieldInput
-            data-testid="rhf-email"
-            testID="rhf-email"
-            type="email"
-            {...register('email', {
-              required: 'Email is required',
-            })}
-          />
-          <FixtureFieldError />
-        </FixtureField>
-
-        <Form.Trigger asChild>
-          <Button data-testid="rhf-submit" testID="rhf-submit">
-            Submit
-          </Button>
-        </Form.Trigger>
-
-        <Text data-testid="rhf-status">{status}</Text>
-      </Form>
-    </YStack>
+    <Form
+      gap="3"
+      errors={emailError ? { email: emailError } : undefined}
+      onSubmit={() => void submitEmail()}
+    >
+      <FixtureField name="email">
+        <FixtureFieldLabel>Email</FixtureFieldLabel>
+        <FixtureFieldInput
+          testID="rhf-email"
+          type="email"
+          {...form.register('email', { required: 'Email is required' })}
+        />
+        <FixtureFieldError />
+      </FixtureField>
+      <Form.Trigger asChild>
+        <Button testID="rhf-submit">Submit</Button>
+      </Form.Trigger>
+      <Text testID="rhf-status">{submitted ? 'submitted' : 'idle'}</Text>
+    </Form>
   )
 }
