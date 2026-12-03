@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { logPerformance, measureStyle, onRenderTiming } from './timings'
+import { logPerformance, measureStyle, onRenderTiming } from '../src/performance/timings'
 
 afterEach(() => {
   vi.restoreAllMocks()

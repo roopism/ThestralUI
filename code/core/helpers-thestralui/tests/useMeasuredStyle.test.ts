@@ -4,8 +4,8 @@ import { createThestralUI, style, ThestralUIProvider, useStyle } from '@thestral
 import { createElement, Profiler, Suspense, type PropsWithChildren } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, expect, test, vi } from 'vitest'
-import { onRenderTiming } from './timings'
-import { useMeasuredStyle } from './useMeasuredStyle'
+import { onRenderTiming } from '../src/performance/timings'
+import { useMeasuredStyle } from '../src/performance/useMeasuredStyle'
 
 const config = createThestralUI({
   themes: { light: { color: 'red' } },

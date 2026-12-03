@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { startFrameObserver } from './frames'
+import { startFrameObserver } from '../src/performance/frames'
 
 afterEach(() => vi.unstubAllGlobals())
 
