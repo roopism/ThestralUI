@@ -84,7 +84,11 @@ export function productionSbom(
     const label = name + '@' + version
     if (!hash)
       violations.push({ path: 'bun.lock', rule: 'component-digest', snippet: label })
-    if (typeof license !== 'string' || !allowed.has(license))
+    // First-party packages are private and reserved by their owner; the list covers dependencies.
+    if (
+      typeof license !== 'string' ||
+      !(allowed.has(license) || (workspace && license === 'UNLICENSED'))
+    )
       violations.push({
         path: 'bun.lock',
         rule: 'component-license',

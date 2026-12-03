@@ -79,6 +79,17 @@ test('licence gate scans a packed workspace and rejects a new licence', async ()
   })
 }, 30000)
 
+test('licence gate accepts an owner-reserved first-party workspace', async () => {
+  await fixture(async (root, pkg) => {
+    writeFileSync(
+      join(root, 'code/stub/package.json'),
+      JSON.stringify({ ...pkg, license: 'UNLICENSED' })
+    )
+    const result = runFixtureGate(root, ['production-sbom'])
+    expect(result.status, result.output).toBe(0)
+  })
+}, 30000)
+
 test('rejects registry substitution of a scoped name, unsigned guest packages and manifest drift', async () => {
   await fixture(async (root, pkg, lock) => {
     const before = runFixtureGate(root, ['dependency-integrity'])

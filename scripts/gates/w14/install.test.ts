@@ -76,6 +76,14 @@ test('a packed install rejects nested registry substitutions', async () => {
   }
 }, 30000)
 
+test('first-party packages are licensed by the owner; their digest is still required', () => {
+  const findings = auditComponents(
+    [{ name: 'core', group: '@thestralui', version: '1.0.0' }],
+    'fixture'
+  )
+  expect(findings.map((f) => f.rule)).toEqual(['consumer-sbom-digest'])
+})
+
 test('SBOM rejects a missing digest and an unreviewed license', () => {
   const findings = auditComponents(
     [{ name: 'seed', version: '1.0.0', licenses: [{ license: { id: 'UNLICENSED' } }] }],

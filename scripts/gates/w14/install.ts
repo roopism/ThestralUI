@@ -92,7 +92,11 @@ export function auditComponents(components: Component[], id: string): Violation[
     const ids = component.licenses?.map(
       (l) => l.license?.id ?? l.license?.name ?? l.expression
     )
-    if (!ids?.length || ids.some((license) => !license || !licenses.has(license))) {
+    // npm's SBOM drops UNLICENSED; production-sbom checks first-party licences in their manifests.
+    if (
+      !isThestralUIPackage(name) &&
+      (!ids?.length || ids.some((license) => !license || !licenses.has(license)))
+    ) {
       violations.push({
         path,
         rule: 'consumer-license',
