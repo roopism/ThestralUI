@@ -390,6 +390,9 @@
       "path": "code/ui/input"
     },
     {
+      "path": "code/ui/keyboard-avoiding-view"
+    },
+    {
       "path": "code/ui/label"
     },
     {

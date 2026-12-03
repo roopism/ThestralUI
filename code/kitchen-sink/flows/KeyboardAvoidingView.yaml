@@ -1,0 +1,34 @@
+appId: com.thestralui.thestraluikitchensink
+name: Save with the numeric and multiline keyboards open
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      directUseCase: KeyboardAvoidingViewCase
+- assertVisible: 'Keyboard closed'
+- tapOn:
+    id: keyboard-pin
+- inputText: '1234'
+- assertVisible: 'Keyboard open'
+- assertVisible:
+    id: keyboard-pin
+    focused: true
+- tapOn:
+    id: keyboard-save
+- assertVisible: 'Saved 1'
+- assertVisible: 'Keyboard closed'
+- tapOn:
+    id: keyboard-pin
+- assertVisible: 'Keyboard open'
+- tapOn:
+    id: keyboard-description
+- inputText: 'Repair the roof'
+- assertVisible:
+    id: keyboard-description
+    focused: true
+- assertVisible: 'Keyboard open'
+- tapOn:
+    id: keyboard-save
+- assertVisible: 'Saved 2'
+- assertVisible: 'Keyboard closed'

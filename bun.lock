@@ -1420,7 +1420,7 @@
     },
     "code/core/use-keyboard-visible": {
       "name": "@thestralui/use-keyboard-visible",
-      "version": "3.3.3",
+      "version": "3.4.0",
       "devDependencies": {
         "@thestralui/build": "workspace:*",
         "react": "19.3.0",
@@ -1588,6 +1588,7 @@
         "@thestralui/themes": "workspace:*",
         "@thestralui/timer": "workspace:*",
         "@thestralui/toast": "workspace:*",
+        "@thestralui/use-keyboard-visible": "workspace:*",
         "@thestralui/web": "workspace:*",
         "burnt": "^0.13.0",
         "expo": "58.0.14",
@@ -2894,6 +2895,25 @@
         "react": ">=19",
       },
     },
+    "code/ui/keyboard-avoiding-view": {
+      "name": "@thestralui/keyboard-avoiding-view",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/compose-refs": "workspace:*",
+        "@thestralui/core": "workspace:*",
+        "@thestralui/native": "workspace:*",
+        "@thestralui/stacks": "workspace:*",
+        "@thestralui/use-keyboard-visible": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/label": {
       "name": "@thestralui/label",
       "version": "3.3.3",
@@ -3516,6 +3536,7 @@
         "@thestralui/helpers-thestralui": "workspace:*",
         "@thestralui/image": "workspace:*",
         "@thestralui/input": "workspace:*",
+        "@thestralui/keyboard-avoiding-view": "workspace:*",
         "@thestralui/label": "workspace:*",
         "@thestralui/linear-gradient": "workspace:*",
         "@thestralui/list-item": "workspace:*",
@@ -5167,6 +5188,8 @@
     "@thestralui/input": ["@thestralui/input@workspace:code/ui/input"],
 
     "@thestralui/is-equal-shallow": ["@thestralui/is-equal-shallow@workspace:code/packages/is-equal-shallow"],
+
+    "@thestralui/keyboard-avoiding-view": ["@thestralui/keyboard-avoiding-view@workspace:code/ui/keyboard-avoiding-view"],
 
     "@thestralui/kitchen-sink": ["@thestralui/kitchen-sink@workspace:code/kitchen-sink"],
 

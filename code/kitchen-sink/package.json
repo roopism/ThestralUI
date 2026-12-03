@@ -73,6 +73,7 @@
     "@thestralui/themes": "workspace:*",
     "@thestralui/timer": "workspace:*",
     "@thestralui/toast": "workspace:*",
+    "@thestralui/use-keyboard-visible": "workspace:*",
     "@thestralui/web": "workspace:*",
     "burnt": "^0.13.0",
     "expo": "58.0.14",

@@ -105,6 +105,9 @@
       "path": "../image"
     },
     {
+      "path": "../keyboard-avoiding-view"
+    },
+    {
       "path": "../label"
     },
     {
