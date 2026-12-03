@@ -34,7 +34,15 @@ with read access to the packages. Authorize it for the organization if SSO is
 required. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
 
 For a new Expo app, run `npx create-expo-app@latest my-app`, enter `my-app`,
-then add the `.npmrc`. For a Remix app, the starter generates it for you.
+then add the `.npmrc`. Install the Expo SDK's compatible safe-area package and
+React DOM before adding the UI kit. The native sheet uses safe-area insets, and
+the UI kit declares React DOM as a peer.
+
+```sh
+npx expo install react-native-safe-area-context react-dom
+```
+
+For a Remix app, the starter generates the registry configuration for you.
 [Remix starter](/docs/guides/create-thestralui-app)
 
 ## Install the packages

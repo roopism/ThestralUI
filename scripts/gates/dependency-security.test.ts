@@ -11,6 +11,7 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import type { PackageManifest } from '../v3-release-dry-run-lib'
 import { prepareLockedCanary } from '../lib/locked-canary'
 import { packWorkspace } from '../lib/workspace-archive'
 import { proveGateRejection, runFixtureGate } from './self-test'
@@ -119,6 +120,50 @@ test('rejects registry substitution of a scoped name, unsigned guest packages an
     expect(after.output).toContain('locked-dependencies')
   })
 }, 30000)
+
+test('a frozen release consumer roots the exact reviewed optional peer', async () => {
+  await fixture(async (root, pkg, lock) => {
+    const name = '@thestralui/stub'
+    const source = join(root, 'code/stub')
+    const peer = { name: 'guest', version: '2.1.0', license: 'MIT' }
+    const guestDir = join(root, 'node_modules/guest')
+    mkdirSync(guestDir, { recursive: true })
+    writeFileSync(join(guestDir, 'package.json'), JSON.stringify(peer))
+    Object.assign(pkg, {
+      peerDependencies: { guest: '^2' },
+      peerDependenciesMeta: { guest: { optional: true } },
+    })
+    writeFileSync(join(source, 'package.json'), JSON.stringify(pkg))
+    lock.packages.guest = [
+      'guest@2.1.0',
+      '',
+      {},
+      'sha512-' + Buffer.alloc(64, 1).toString('base64'),
+    ]
+    writeFileSync(join(root, 'bun.lock'), JSON.stringify(lock))
+    const dir = join(root, 'consumer'),
+      tarball = join(root, 'stub.tgz')
+    mkdirSync(dir)
+    packWorkspace(source, tarball)
+    const manifest: PackageManifest = {
+      name: 'consumer',
+      dependencies: {},
+      overrides: {},
+    }
+    await prepareLockedCanary(root, dir, manifest, [
+      {
+        name,
+        version: String(pkg.version),
+        tarball,
+        sha256: createHash('sha256').update(readFileSync(tarball)).digest('hex'),
+      },
+    ])
+    expect(manifest.devDependencies).toEqual({ guest: '2.1.0' })
+    const isolated = JSON.parse(readFileSync(join(dir, 'bun.lock'), 'utf8'))
+    expect(isolated.packages.guest).toEqual(lock.packages.guest)
+    expect(isolated.workspaces[''].devDependencies).toEqual(manifest.devDependencies)
+  })
+})
 
 test('the frozen canary installs a verified archive with the scope blocked and refuses altered bytes', async () => {
   await fixture(async (root) => {
