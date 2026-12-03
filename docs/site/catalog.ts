@@ -1,0 +1,86 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import ts from 'typescript-api'
+import { marked } from 'marked'
+
+const docs = join(import.meta.dir, '..', 'components')
+const exampleDir = join(import.meta.dir, 'examples')
+const metadata = ['summary', 'variants', 'accessibility'] as const
+
+export function checkExamples(expected: string[], actual: string[]) {
+  const missing = expected.filter((id) => !actual.includes(id))
+  const extra = actual.filter((id) => !expected.includes(id))
+  if (missing.length || extra.length) {
+    throw Error(
+      `Demo inventory mismatch. Missing [${missing.join(', ')}], extra [${extra.join(', ')}]`
+    )
+  }
+}
+
+function readExample(id: string) {
+  const path = join(exampleDir, id + '.tsx')
+  const source = readFileSync(path, 'utf8')
+  const file = ts.createSourceFile(
+    path,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  )
+  const notes = { summary: '', variants: '', accessibility: '' }
+  const usage = []
+  let demo = false
+  for (const statement of file.statements) {
+    if (ts.isImportDeclaration(statement)) {
+      const specifier = statement.moduleSpecifier
+      if (
+        !ts.isStringLiteral(specifier) ||
+        !/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text)
+      ) {
+        throw Error(`${path}: examples must use public ThestralUI components`)
+      }
+    }
+    if (ts.isVariableStatement(statement)) {
+      const decl = statement.declarationList.declarations[0]
+      const name = metadata.find((key) => key === decl.name.getText(file))
+      if (name) {
+        if (!decl.initializer || !ts.isStringLiteralLike(decl.initializer))
+          throw Error(`${path}: expected ${name} text`)
+        notes[name] = decl.initializer.text
+        continue
+      }
+    }
+    if (
+      ts.isFunctionDeclaration(statement) &&
+      statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)
+    )
+      demo = true
+    usage.push(statement.getFullText(file))
+  }
+  if (!demo || metadata.some((key) => !notes[key].trim()))
+    throw Error(`${path}: incomplete example`)
+  return { id, ...notes, usage: usage.join('').trim() }
+}
+
+export function declarationTable(id: string) {
+  const markdown = readFileSync(join(docs, 'api', id + '.generated.md'), 'utf8')
+  const body = markdown
+    .replace(/^#[^\n]*\n/, '')
+    .replace(/\((base-(?:view|text))\.generated\.md\)/g, '(/props/$1/)')
+  return marked.parse(body, { async: false })
+}
+
+export function readCatalog() {
+  const specs = readdirSync(docs)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => name.slice(0, -3))
+    .sort()
+  if (!specs.length) throw Error('Missing component contracts')
+  checkExamples(
+    specs,
+    readdirSync(exampleDir)
+      .filter((name) => name.endsWith('.tsx'))
+      .map((name) => name.slice(0, -4))
+  )
+  return specs.map((id) => ({ ...readExample(id), props: declarationTable(id) }))
+}

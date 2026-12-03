@@ -54,6 +54,9 @@ jobs:
       - name: Check
         run: bun run check
 
+      - name: Build static documentation
+        run: bun run docs:build
+
       - name: Typecheck
         run: bun run typecheck
 

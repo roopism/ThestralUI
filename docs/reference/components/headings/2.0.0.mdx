@@ -12,13 +12,7 @@ demoName: Headings
   on web and native.
 </IntroParagraph>
 
-<HeroContainer>
-  <HeadingsDemo />
-</HeroContainer>
-
-```tsx hero template=Headings
-
-```
+[Try the live example](/components/text/).
 
 <Highlights
   features={[
@@ -72,7 +66,7 @@ export const Heading = styled(Paragraph, {
 
 Note that Heading, and H1-H6 all default to the `heading` font family that must be defined in your thestralui.config.ts.
 
-Because [Paragraph](/ui/text#paragraph) extends [SizableText](/ui/text#sizabletext), you get automatic styles based on your font theme. Let's see how `SizableText` defines the size variant, roughly, which gives a good idea of how ThestralUI works, and how you could create or change your own headings at a lower level.
+Because [Paragraph](/docs/components/text#paragraph) extends [SizableText](/docs/components/text#sizabletext), you get automatic styles based on your font theme. Let's see how `SizableText` defines the size variant, roughly, which gives a good idea of how ThestralUI works, and how you could create or change your own headings at a lower level.
 
 ```tsx
 import { Text } from 'thestralui' // or '@thestralui/core'
@@ -113,4 +107,4 @@ const SizableText = styled(Text, {
 
 ### Heading
 
-Headings extend [SizableText props](/ui/text#sizabletext) inheriting all the [ThestralUI standard props](/docs/intro/props).
+Headings extend [SizableText props](/docs/components/text#sizabletext) inheriting all the [ThestralUI standard props](/docs/core/style-props).

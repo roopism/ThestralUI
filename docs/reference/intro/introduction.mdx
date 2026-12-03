@@ -2,9 +2,9 @@
 title: Introduction
 ---
 
-<DocsIntro />
-
-<GetStarted />
+ThestralUI provides styled components and a shared styling API for React web
+and React Native. Follow the [installation guide](/docs/intro/installation/)
+to configure your first application.
 
 ## Two ways to write styles
 
@@ -50,27 +50,13 @@ Cross-platform development often involves trade-offs between native feel, code r
 
 ThestralUI resolves this with `@thestralui/static`, an optimizing compiler that:
 
-<YStack py="4">
-  <Features
-    size="5"
-    items={[
-      `Extracts every style prop, media query, theme value, and interactive state into atomic CSS.`,
-      `Removes most inline styles through partial evaluation and hoisting.`,
-      `Flattens styled components into a plain div or View, so the tree gets shallower.`,
-      `Turns useMedia and useTheme expressions into media queries and CSS variables.`,
-    ]}
-  />
-</YStack>
+- Extracts style props, media queries, and theme values into atomic CSS.
+- Removes inline styles through partial evaluation and hoisting.
+- Flattens eligible styled components to a host element.
+- Turns eligible `useMedia` and `useTheme` expressions into media queries and CSS variables.
 
-Here is what that looks like in code:
-
-<ThestralUIExamplesCode />
-
-The `Text` became a `p` and the `YStack` became a `div`. On native the same
-pass produces `Text` and `View`. Flattening is where most of the speed comes
-from. Across real apps around a third to a half of components flatten, and the
-result on web is close to hand-written CSS. On native the output is within a
-few percent of hand-optimized React Native, with the whole feature set intact.
+On web, eligible `Text` and `YStack` components flatten to host elements. On
+native, the compiler emits `Text` and `View`.
 
 Everything still works at runtime. The compiler is an optimization you can add
 later, and a component it cannot optimize simply renders the normal way. See
@@ -79,8 +65,7 @@ later, and a component it cannot optimize simply renders the normal way. See
 
 ## Where to go next
 
-- [Installation](/docs/intro/installation) sets up a project or hands the job
-  to a coding agent.
+- [Installation](/docs/intro/installation) explains the dependencies and provider setup.
 - [Components](/docs/intro/components) covers `html.*`, `View`, `Text`, and how
   they render on each platform.
 - [Styling](/docs/intro/styles) explains style props, conditional values, and
@@ -96,7 +81,7 @@ later, and a component it cannot optimize simply renders the normal way. See
   disableTitle
   large
   features={[
-    `Core depends only on React and supports the full React Native View and Text APIs, style props, styled(), hooks, and typed design tokens in ~28KB on web.`,
+    `Core exports View, Text, styled(), theme and media hooks, and typed design tokens.`,
     `The optimizing compiler extracts styles into atomic CSS and flattens styled components at build time.`,
     `Every feature works with or without the compiler, with graceful fallback to runtime resolution.`,
     `useTheme and useMedia hooks provide fine-grained subscription updates.`,
@@ -108,11 +93,7 @@ later, and a component it cannot optimize simply renders the normal way. See
 
 ## Community
 
-Join us on:
-
-- [Discord](https://discord.gg/4qh6tdcVDa)
-- [X](https://x.com/thestralui_js)
-- [GitHub](https://github.com/roopism/thestralUI)
+Find source, report issues, and discuss changes in the [ThestralUI repository](https://github.com/thestralui/ThestralUI).
 
 ---
 
@@ -123,6 +104,6 @@ A big thanks to:
 - [Stitches](https://stitches.dev) for the variants pattern.
 - [JSXStyle](https://github.com/jsxstyle/jsxstyle) for providing the original
   version of the compiler.
-- [Modulz](https://github.com/modulz) for Radix, which inspired many of our component APIs, and for the initial structure of this website.
+- [Modulz](https://github.com/modulz) for Radix, which inspired many of the component APIs.
 - [Framer Motion](https://github.com/framer/motion) for the AnimatePresence
   implementation.
