@@ -192,6 +192,7 @@
         "SheetScrollableDrag - RNGH Integration > should show RNGH enabled"
       ],
       "code/kitchen-sink/e2e/ShorthandVariables.test.ts": [
+        "ShorthandVariables > should render a Tailwind inset shadow with authored alpha",
         "ShorthandVariables > should render all four test boxes",
         "ShorthandVariables > should render border with variable on native (via individual props)",
         "ShorthandVariables > should render boxShadow with multiple variables",
@@ -424,6 +425,7 @@
         "SheetScrollableDrag - RNGH Integration > should show RNGH enabled"
       ],
       "code/kitchen-sink/e2e/ShorthandVariables.test.ts": [
+        "ShorthandVariables > should render a Tailwind inset shadow with authored alpha",
         "ShorthandVariables > should render all four test boxes",
         "ShorthandVariables > should render border with variable on native (via individual props)",
         "ShorthandVariables > should render boxShadow with multiple variables",
@@ -9358,6 +9360,7 @@
         "claimed candidates resolve to native style values > gradient classes resolve to a native backgroundImage string",
         "claimed candidates resolve to native style values > inset fractions become percentages",
         "claimed candidates resolve to native style values > inset ring and shadow utilities render as native inset box shadows",
+        "claimed candidates resolve to native style values > inset shadow color overrides preserve authored alpha",
         "claimed candidates resolve to native style values > inset-x-0 pins left and right",
         "claimed candidates resolve to native style values > leading-0.5 uses Tailwind spacing points",
         "claimed candidates resolve to native style values > leading-4 uses Tailwind spacing points",
@@ -10791,6 +10794,7 @@
         "thestralui-build integration test > keeps dist unchanged during a types-only build",
         "thestralui-build integration test > keeps inferred native props strict in emitted consumers",
         "thestralui-build integration test > keeps the previous dist loadable when a build fails",
+        "thestralui-build integration test > makes a JS-only build independent of earlier declaration map output",
         "thestralui-build integration test > preserves a flat CommonJS entry when a package also ships ES modules",
         "thestralui-build integration test > prunes stale outputs only after a successful build",
         "thestralui-build integration test > rebuilds declarations when incremental state outlives the output",
@@ -11508,6 +11512,7 @@
         "T-58 self-test rejects a component that commits a vetoed request",
         "a most-recent-wins owner shows a new prop in the same commit",
         "checks ownership when a strategy switches back to prop-wins",
+        "commits the uncontrolled Switch state with the click",
         "keeps the active Popover trigger expanded when its owner vetoes closing",
         "preserves an edit when only the transition setting changes under most-recent-wins"
       ],

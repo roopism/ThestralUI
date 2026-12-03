@@ -51,6 +51,10 @@ export default () => (
 )
 ```
 
+On web, an uncontrolled Switch updates `aria-checked` with the click. The thumb can
+still animate while assistive technology reads the new state. A controlled Switch
+reflects the value passed to `checked`.
+
 ### Headless usage
 
 To use the headless switch without `@thestralui/core`, install `@thestralui/switch-headless`:
