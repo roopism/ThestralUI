@@ -77,7 +77,8 @@ export function createStyledHOC<
 
     const { theme, ...themedRest } = rest
     const name = 'theme' in props ? theme : extendedConfig.defaultProps?.theme
-    let element = render({ ...themedRest, 'data-disable-theme': true }, ref)
+    themedRest['data-disable-theme'] = true
+    let element = render(themedRest, ref)
     // A single styled frame can own both names without an intermediate Theme.
     if (
       !staticConfig.isHOC &&
@@ -97,20 +98,13 @@ export function createStyledHOC<
     const context = extendedConfig.context
     if (!context) return element
 
-    const contextValue = React.use(context)
-    let overriddenContextProps: object | undefined
-    for (const key in context.props) {
-      const value = props[key]
-      if (value !== undefined && ('theme' in props || name || 'debug' in props)) {
-        ;(overriddenContextProps ||= {})[key] = value
+    const values = { ...React.use(context) }
+    if ('theme' in props || name || 'debug' in props) {
+      for (const key in context.props) {
+        if (props[key] !== undefined) values[key] = props[key]
       }
     }
-    const Provider = context.Provider
-    return (
-      <Provider {...contextValue} {...overriddenContextProps}>
-        {element}
-      </Provider>
-    )
+    return <context.Provider {...values}>{element}</context.Provider>
   }
 
   if (extendedConfig.memo || process.env.THESTRALUI_MEMOIZE_STYLED_HOC) {

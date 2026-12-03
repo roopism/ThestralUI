@@ -24,6 +24,16 @@ export const Theme = createRefComponent(function Theme(
   return props.disable ? props.children : <ActiveTheme {...props} ref={ref} />
 })
 
+const useNativeThemeScope =
+  process.env.THESTRALUI_TARGET === 'native'
+    ? function useNativeThemeScope({ id, name, theme }: ThemeState) {
+        useIsomorphicLayoutEffect(() => {
+          updateNativeStyleScope(id, name, theme)
+          return () => removeNativeStyleScope(id)
+        }, [id, name, theme])
+      }
+    : () => {}
+
 const ActiveTheme = createRefComponent(function ActiveTheme(
   props: ThemeComponentPropsOnly,
   ref
@@ -52,11 +62,7 @@ const ActiveTheme = createRefComponent(function ActiveTheme(
   // under this id and need to be notified when our propsKey changes.
   const [, themeState] = useThemeWithState(props, isRoot, true)
 
-  useIsomorphicLayoutEffect(() => {
-    if (process.env.THESTRALUI_TARGET !== 'native') return
-    updateNativeStyleScope(themeState.id, themeState.name, themeState.theme)
-    return () => removeNativeStyleScope(themeState.id)
-  }, [themeState.id, themeState.name, themeState.theme])
+  useNativeThemeScope(themeState)
 
   const disableDirectChildTheme = props['disable-child-theme']
 
