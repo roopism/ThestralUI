@@ -1,0 +1,29 @@
+{
+  "id": "switch.toggle",
+  "fixture": "W12Switch",
+  "steps": [
+    {
+      "expect": "checked",
+      "target": {
+        "role": "switch",
+        "name": "Automatic updates"
+      },
+      "value": false
+    },
+    {
+      "act": "activate",
+      "target": {
+        "role": "switch",
+        "name": "Automatic updates"
+      }
+    },
+    {
+      "expect": "checked",
+      "target": {
+        "role": "switch",
+        "name": "Automatic updates"
+      },
+      "value": true
+    }
+  ]
+}

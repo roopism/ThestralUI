@@ -1,0 +1,6 @@
+# @thestralui/font-size
+
+[. types] types/index.d.ts
+getFontSize = getFontSize: (inSize: FontSizeTokens | true | null | undefined, opts?: GetFontSizeOpts) => number
+getFontSizeToken = getFontSizeToken: (inSize: FontSizeTokens | true | null | undefined, opts?: GetFontSizeOpts) => FontSizeTokens | null
+getFontSizeVariable = getFontSizeVariable: (inSize: FontSizeTokens | true | null | undefined, opts?: GetFontSizeOpts) => FontSizeTokens | Variable<string> | null | undefined

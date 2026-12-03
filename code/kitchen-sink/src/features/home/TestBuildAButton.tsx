@@ -1,0 +1,89 @@
+import { getSize, getSpace } from '@thestralui/get-token'
+import { Moon } from '@thestralui/local-icons'
+import type { GetProps, SizeTokens } from '@thestralui/web'
+import {
+  View,
+  Text,
+  createStyledContext,
+  styled,
+  useTheme,
+  withStaticProperties,
+} from '@thestralui/web'
+import React from 'react'
+
+export const TestBuildAButton = () => {
+  return (
+    <>
+      {new Array(1).fill(0).map((i) => (
+        <Button2 key={i}>
+          <Button2.Text>hi</Button2.Text>
+          <Button2.Icon>
+            <Moon />
+          </Button2.Icon>
+        </Button2>
+      ))}
+    </>
+  )
+}
+
+export const ButtonContext = createStyledContext({
+  size: '4' as SizeTokens,
+})
+
+export const ButtonFrame = styled(View, {
+  displayName: 'Button',
+  context: ButtonContext,
+  backgroundColor: 'background hover:background-hover press:background-press',
+  alignItems: 'center',
+  flexDirection: 'row',
+  variants: {
+    size: styled.dynamic<SizeTokens>((name, { tokens }) => {
+      const sizeToken = (name === true ? '4' : name) as Exclude<SizeTokens, true>
+
+      return {
+        height: tokens.size[sizeToken],
+        borderRadius: tokens.radius[sizeToken],
+        gap: tokens.space[sizeToken].val * 0.2,
+        paddingHorizontal: getSpace(sizeToken).val * 0.9,
+      }
+    }),
+  } as const,
+  defaultVariants: {
+    size: '4',
+  },
+})
+
+type ButtonProps = GetProps<typeof ButtonFrame>
+
+export const ButtonText = styled(Text, {
+  displayName: 'ButtonText',
+  context: ButtonContext,
+  color: 'color',
+  userSelect: 'none',
+  variants: {
+    size: styled.dynamic<SizeTokens>((name, { font }) => {
+      const sizeToken = (name === true ? '4' : name) as Exclude<typeof name, true>
+
+      return {
+        fontSize: font?.size[sizeToken],
+      }
+    }),
+  } as const,
+})
+
+const ButtonIcon = (props: { children: any }) => {
+  // @ts-ignore
+  const { size } = React.useContext(ButtonContext)
+  const smaller = getSize(size).val * 0.4
+  const theme = useTheme()
+  return React.cloneElement(props.children, {
+    size: smaller,
+    color: theme.color?.get(),
+  })
+}
+
+export const Button2 = withStaticProperties(ButtonFrame, {
+  Props: ButtonContext.Provider,
+  Text: ButtonText,
+  Icon: ButtonIcon,
+})

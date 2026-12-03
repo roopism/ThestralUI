@@ -1,0 +1,667 @@
+[
+  {
+    "package": "@thestralui/animations-reanimated",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed native peer requirements",
+    "note": "Install react-native-reanimated@4.7.1 and react-native-worklets@0.13.0 in the app and rebuild. Put react-native-worklets/plugin last in bare React Native Babel configurations. Expo SDK 58 configures it with babel-preset-expo."
+  },
+  {
+    "package": "@thestralui/config",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed platform animation defaults for ./v5, ./v5-subtle and ./v6",
+    "note": "Native defaults now use Reanimated and web defaults use CSS with the same named presets. Install the pinned native animation peers and configure Worklets. For RN Animated without Reanimated, compose createV6Config from ./v6-base with themes and tokens.color from @thestralui/themes, and pass animations from ./animations-rn."
+  },
+  {
+    "package": "@thestralui/config-default",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed native animation default for getDefaultThestralUIConfig",
+    "note": "Metro now selects the Reanimated driver for the native entry. Install react-native-reanimated@4.7.1 and react-native-worklets@0.13.0 and rebuild. The web entry keeps CSS and both platforms retain the existing presets."
+  },
+  {
+    "package": "@thestralui/menu",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/native-registry",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Required react-native-nitro-modules peer for native linking",
+    "note": "Include @thestralui/native-registry and react-native-nitro-modules@0.37.1 in the app dependencies for native autolinking. Install iOS pods and rebuild the native binary."
+  },
+  {
+    "package": "@thestralui/popover",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/radio-group",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "@thestralui/react-native-types",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Narrowed type . types ReadOnlyNode",
+    "note": "The default node keeps its string textContent getter. Use ReadOnlyNode<string | null> for code that accepts both ordinary nodes and ReactNativeDocument, and handle null before reading text."
+  },
+  {
+    "package": "@thestralui/scroll-view",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "@thestralui/scroll-view",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "@thestralui/select",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "@thestralui/select",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "@thestralui/select",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Narrowed type . types SelectValue",
+    "note": "Import SelectValue<Value, Multiple> from the upgraded entry when annotating stored selection values. Its single-value and array modes still apply. Derive display-component wrappers separately from typeof SelectValue, whose props now include separator."
+  },
+  {
+    "package": "@thestralui/sheet",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "@thestralui/sheet",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/sheet",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "@thestralui/ui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Narrowed type . types SelectValue",
+    "note": "Import SelectValue<Value, Multiple> from the upgraded entry when annotating stored selection values. Its single-value and array modes still apply. Derive display-component wrappers separately from typeof SelectValue, whose props now include separator."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Button",
+    "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types RadioGroupFrame",
+    "note": "Derive frame props from the new RadioGroupFrame export. When forwarding dir, use 'ltr' or 'rtl', or omit it to inherit direction."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract . types selectParts",
+    "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./button types Button",
+    "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types Button",
+    "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types RadioGroupFrame",
+    "note": "Derive frame props from the new RadioGroupFrame export. When forwarding dir, use 'ltr' or 'rtl', or omit it to inherit direction."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types selectParts",
+    "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types Button",
+    "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types RadioGroupFrame",
+    "note": "Derive frame props from the new RadioGroupFrame export. When forwarding dir, use 'ltr' or 'rtl', or omit it to inherit direction."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types selectParts",
+    "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./popover types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./radio-group types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./radio-group types RadioGroupFrame",
+    "note": "Derive frame props from the new RadioGroupFrame export. When forwarding dir, use 'ltr' or 'rtl', or omit it to inherit direction."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./select types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./select types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./select types selectParts",
+    "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./sheet types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./sheet types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./sheet types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./unstyled types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types Button",
+    "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types Menu",
+    "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types Popover",
+    "note": "Re-infer Popover.ScrollView's props from the installed Popover. Type its inherited innerViewRef against the native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types RadioGroup",
+    "note": "Derive wrapper props from the new RadioGroup export. Forward dir as 'ltr' or 'rtl', or omit it to inherit direction. Rebuild compound component annotations that include the old frame signature."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types RadioGroupFrame",
+    "note": "Derive frame props from the new RadioGroupFrame export. When forwarding dir, use 'ltr' or 'rtl', or omit it to inherit direction."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types ScrollView",
+    "note": "Type innerViewRef against InnerViewInstance (ViewInstance on native or HTMLDivElement on web). For scrollViewRef to the native instance, null-check getInnerViewRef() and narrow the returned platform handle. Re-infer wrapped ScrollView components from the installed version."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types Select",
+    "note": "Update typed wrappers that retain the compound Select.Value static to use typeof Select from this release. Forward its optional string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types SelectValue",
+    "note": "Derive value-display props from the current SelectValue component. Custom displays can pass a string separator or omit it to use the active message catalog."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types Sheet",
+    "note": "Re-infer Sheet's ScrollView member, and the matching member on Sheet.Controlled, from this release. Callers passing innerViewRef to those parts should use a native ViewInstance or web HTMLDivElement ref."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types SheetControlled",
+    "note": "Re-infer the ScrollView member on SheetControlled. Where you forward innerViewRef, accept a native ViewInstance or web HTMLDivElement."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types SheetScrollView",
+    "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types selectParts",
+    "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Enabled native style engine by default on native",
+    "note": "The native entry registers an available Nitro registry automatically. For React-driven theme updates set settings.nativeStyleEngine to false in createThestralUI. Binaries without the registry use React automatically."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Narrowed type ./unstyled types SelectValue",
+    "note": "Import SelectValue<Value, Multiple> from the upgraded entry when annotating stored selection values. Its single-value and array modes still apply. Derive display-component wrappers separately from typeof SelectValue, whose props now include separator."
+  }
+]

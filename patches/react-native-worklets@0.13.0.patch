@@ -1,0 +1,120 @@
+diff --git a/lib/module/mock.js b/lib/module/mock.js
+index 12962040210e9ba3f142710d7715d33e296b8198..f4ca540ee0b45308745546191132b381f31eede1 100644
+--- a/lib/module/mock.js
++++ b/lib/module/mock.js
+@@ -140,8 +140,51 @@ const WorkletAPI = {
+   UIRuntimeId: RuntimeKind.UI,
+   WorkletsModule: {}
+ };
+-module.exports = {
+-  __esModule: true,
+-  ...WorkletAPI
+-};
++export const {
++  callMicrotasks,
++  createSerializable,
++  createShareable,
++  createSynchronizable,
++  createWorkletRuntime,
++  executeOnUIRuntimeSync,
++  getDynamicFeatureFlag,
++  getRuntimeKind,
++  getStaticFeatureFlag,
++  getUIRuntimeHolder,
++  getUISchedulerHolder,
++  isBundleModeEnabled,
++  isRNRuntime,
++  isSerializableRef,
++  isShareable,
++  isShareableRef,
++  isSynchronizable,
++  isUIRuntime,
++  isWorkerRuntime,
++  isWorkletRuntime,
++  makeShareable,
++  makeShareableCloneOnUIRecursive,
++  makeShareableCloneRecursive,
++  registerCustomSerializable,
++  runOnJS,
++  runOnRuntime,
++  runOnRuntimeAsync,
++  runOnRuntimeAsyncWithId,
++  runOnRuntimeSync,
++  runOnRuntimeSyncWithId,
++  runOnUI,
++  runOnUIAsync,
++  runOnUISync,
++  scheduleOnRN,
++  scheduleOnRuntime,
++  scheduleOnRuntimeWithId,
++  scheduleOnUI,
++  serializableMappingCache,
++  setDynamicFeatureFlag,
++  shareableMappingCache,
++  toggleSlowAnimationsOnUIRuntime,
++  UIRuntimeId,
++  WorkletsModule,
++} = WorkletAPI;
++export { isWorkletFunction, RuntimeKind };
++export default WorkletAPI;
+ //# sourceMappingURL=mock.js.map
+\ No newline at end of file
+diff --git a/src/mock.ts b/src/mock.ts
+index 6a4671f8f8e75a24110bca8aac326007b3d365ae..750ec20ec63d2d474e559ec6285baa5414ea7baa 100644
+--- a/src/mock.ts
++++ b/src/mock.ts
+@@ -194,7 +194,50 @@ const WorkletAPI = {
+   WorkletsModule: {},
+ };
+ 
+-module.exports = {
+-  __esModule: true,
+-  ...WorkletAPI,
+-};
++export const {
++  callMicrotasks,
++  createSerializable,
++  createShareable,
++  createSynchronizable,
++  createWorkletRuntime,
++  executeOnUIRuntimeSync,
++  getDynamicFeatureFlag,
++  getRuntimeKind,
++  getStaticFeatureFlag,
++  getUIRuntimeHolder,
++  getUISchedulerHolder,
++  isBundleModeEnabled,
++  isRNRuntime,
++  isSerializableRef,
++  isShareable,
++  isShareableRef,
++  isSynchronizable,
++  isUIRuntime,
++  isWorkerRuntime,
++  isWorkletRuntime,
++  makeShareable,
++  makeShareableCloneOnUIRecursive,
++  makeShareableCloneRecursive,
++  registerCustomSerializable,
++  runOnJS,
++  runOnRuntime,
++  runOnRuntimeAsync,
++  runOnRuntimeAsyncWithId,
++  runOnRuntimeSync,
++  runOnRuntimeSyncWithId,
++  runOnUI,
++  runOnUIAsync,
++  runOnUISync,
++  scheduleOnRN,
++  scheduleOnRuntime,
++  scheduleOnRuntimeWithId,
++  scheduleOnUI,
++  serializableMappingCache,
++  setDynamicFeatureFlag,
++  shareableMappingCache,
++  toggleSlowAnimationsOnUIRuntime,
++  UIRuntimeId,
++  WorkletsModule,
++} = WorkletAPI;
++export { isWorkletFunction, RuntimeKind };
++export default WorkletAPI;

@@ -1,0 +1,78 @@
+{
+  "name": "@thestralui/native-registry",
+  "version": "4.0.0",
+  "description": "Generic native style registry: zero-re-render style updates via Fabric ShadowTree commits",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./types/index.d.ts",
+  "main": "dist/cjs",
+  "module": "dist/esm",
+  "files": [
+    "src",
+    "!src/__tests__",
+    "types",
+    "dist",
+    "nitrogen",
+    "android",
+    "!android/build",
+    "!android/.cxx",
+    "cpp",
+    "nitro.json",
+    "ThestralUIRegistry.podspec"
+  ],
+  "scripts": {
+    "build": "thestralui-build",
+    "watch": "thestralui-build --watch",
+    "clean": "thestralui-build clean",
+    "clean:build": "thestralui-build clean:build",
+    "codegen": "nitrogen",
+    "test": "vitest run"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "thestralui-compiler": "./dist/esm/index.mjs",
+      "react-native": {
+        "types": "./types/index.d.ts",
+        "module": "./dist/esm/index.native.js",
+        "import": "./dist/esm/index.native.js",
+        "require": "./dist/cjs/index.native.js"
+      },
+      "types": "./types/index.d.ts",
+      "browser": "./dist/esm/index.mjs",
+      "module": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/esm/index.mjs"
+    }
+  },
+  "devDependencies": {
+    "@thestralui/build": "workspace:*",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-nitro-modules": "0.37.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.11",
+    "nitrogen": "^0.36.5"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.81.0",
+    "react-native-nitro-modules": ">=0.36.0",
+    "react-native-web": "*"
+  },
+  "peerDependenciesMeta": {
+    "react-native-web": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roopism/thestralUI",
+    "directory": "code/core/native-registry"
+  },
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  }
+}

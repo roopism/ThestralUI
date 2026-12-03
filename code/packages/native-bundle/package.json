@@ -1,0 +1,27 @@
+{
+  "name": "@thestralui/native-bundle",
+  "version": "3.3.3",
+  "description": "Vite-based bundler for creating native CommonJS bundles for ThestralUI packages",
+  "license": "UNLICENSED",
+  "author": "roopism",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "vite": "^8.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

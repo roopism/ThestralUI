@@ -1,0 +1,70 @@
+---
+title: Avatar
+description: Display aspect-ratio-fixed images with a fallback while loading
+name: avatar
+component: Avatar
+package: avatar
+demoName: Avatar
+---
+
+<HeroContainer>
+  <AvatarDemo />
+</HeroContainer>
+
+```tsx hero template=Avatar
+
+```
+
+<Highlights
+  features={[
+    'Size matching across components',
+    'Full styling control for every element',
+    'Automatic fallback replacement on image load',
+  ]}
+/>
+
+## Installation
+
+Avatar is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/avatar
+```
+
+## Usage
+
+```tsx
+import { Avatar } from 'thestralui'
+
+export default () => (
+  <Avatar circular size="6">
+    <Avatar.Image src="http://picsum.photos/200/300" />
+    <Avatar.Fallback bc="red" />
+  </Avatar>
+)
+```
+
+## API Reference
+
+### Avatar
+
+Avatar extends [Square](/docs/components/shapes#shape-props), giving it all the [ThestralUI standard props](/docs/intro/props) as well as `size` and `circular`.
+
+### Avatar.Fallback
+
+Avatar.Fallback extends [YStack](/docs/components/stacks), plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'delayMs',
+      required: false,
+      type: 'number',
+      description: `Milliseconds to wait before showing the fallback, to prevent flicker.`,
+    },
+  ]}
+/>
+
+### Avatar.Image
+
+Avatar.Image extends [Image](/docs/components/image).

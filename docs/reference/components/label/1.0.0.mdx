@@ -1,0 +1,72 @@
+---
+title: Label
+description: Label form elements with accessibility.
+name: label
+component: Label
+package: label
+demoName: Label
+---
+
+<HeroContainer>
+  <LabelDemo />
+</HeroContainer>
+
+```tsx hero template=Label
+
+```
+
+<Highlights
+  features={[
+    `Nested and custom control support`,
+    `Inline sizing and styling`,
+    `Web accessibility with aria-labelledby`,
+  ]}
+/>
+
+## Installation
+
+Label is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/label
+```
+
+## Usage
+
+```tsx
+import { Label } from 'thestralui'
+
+export default () => (
+  <>
+    <Label htmlFor="name">Name</Label>
+    <Input id="name" defaultValue="Nate Wienert" />
+  </>
+)
+```
+
+## Accessibility
+
+Use with Input or other form elements to automatically get correct labelling by id and aria-labelledby. You can also use the provided `useLabelContext` hook to build your own controls.
+
+## API Reference
+
+### Label
+
+Labels extend View inheriting all the [ThestralUI standard props](/docs/intro/props), plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'htmlFor',
+      type: 'string',
+      required: true,
+      description: `Matching to a ThestralUI form element id.`,
+    },
+    {
+      name: 'unstyled',
+      required: false,
+      type: `boolean`,
+      description: `Removes all default ThestralUI styles.`,
+    },
+  ]}
+/>

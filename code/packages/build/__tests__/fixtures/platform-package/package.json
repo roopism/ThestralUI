@@ -1,0 +1,17 @@
+{
+  "name": "thestralui-build-test-platform-package",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "dist/cjs",
+  "module": "dist/esm",
+  "module:jsx": "dist/jsx",
+  "scripts": {
+    "build": "node ../../../thestralui-build.js"
+  },
+  "devDependencies": {
+    "@thestralui/build": "workspace:*",
+    "typescript": "7.0.2"
+  }
+}

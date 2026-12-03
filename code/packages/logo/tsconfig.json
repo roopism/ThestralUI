@@ -1,0 +1,27 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "isolatedDeclarations": true,
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "../../ui/shapes"
+    },
+    {
+      "path": "../../ui/stacks"
+    },
+    {
+      "path": "../../core/web"
+    },
+    {
+      "path": "../../core/use-element-layout"
+    }
+  ],
+  "exclude": [
+    "types",
+    "dist",
+    "**/__tests__"
+  ]
+}

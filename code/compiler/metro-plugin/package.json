@@ -1,0 +1,58 @@
+{
+  "name": "@thestralui/metro-plugin",
+  "version": "3.3.3",
+  "license": "UNLICENSED",
+  "type": "module",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "types",
+    "dist"
+  ],
+  "main": "dist/cjs/index.cjs",
+  "module": "dist/esm/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./types/index.d.ts",
+      "browser": "./dist/esm/index.mjs",
+      "module": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/cjs/index.cjs"
+    },
+    "./transformer": {
+      "types": "./types/transformer.d.ts",
+      "import": "./dist/esm/transformer.mjs",
+      "require": "./dist/cjs/transformer.cjs",
+      "default": "./dist/cjs/transformer.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "thestralui-build --skip-native",
+    "test:web": "vitest --run --config vitest.config.ts",
+    "watch": "thestralui-build --skip-native --watch",
+    "clean": "thestralui-build clean",
+    "clean:build": "thestralui-build clean:build"
+  },
+  "dependencies": {
+    "@jridgewell/trace-mapping": "0.3.31",
+    "@thestralui/compiler-core": "workspace:*",
+    "@thestralui/static": "workspace:*",
+    "get-tsconfig": "^4.14.0",
+    "ignore": "^5.3.2"
+  },
+  "devDependencies": {
+    "@thestralui/build": "workspace:*",
+    "metro": "0.84.4",
+    "metro-resolver": "0.84.4"
+  },
+  "peerDependencies": {
+    "metro": ">=0.84.4 <0.88.0",
+    "metro-resolver": ">=0.84.4 <0.88.0"
+  }
+}

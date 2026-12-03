@@ -1,0 +1,51 @@
+---
+{
+  "family": "checkbox",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# checkbox component contract
+
+## Purpose
+
+Toggle state in forms
+
+Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/components/checkbox/3.0.0.mdx).
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | An empty child list supplies no child elements. |
+| `Consumer` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Consumer element. |
+| `Indicator` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Indicator element. |
+| `Provider` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Provider element. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| toggles a directly styled checkbox on native | [Checkbox.native.test.tsx](../../code/ui/components-test/Checkbox.native.test.tsx) |
+| theme passes through createStyledHOC | [StyledCheckboxTheme.test.tsx](../../code/kitchen-sink/tests/StyledCheckboxTheme.test.tsx) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/checkbox.generated.md)
+
+## Evidence
+
+- Demo — [CheckboxDemo.tsx](../../code/demos/src/CheckboxDemo.tsx)
+- Test — [Checkbox.native.test.tsx](../../code/ui/components-test/Checkbox.native.test.tsx)
+- Test — [StyledCheckboxTheme.test.tsx](../../code/kitchen-sink/tests/StyledCheckboxTheme.test.tsx)

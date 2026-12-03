@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`native DOM elements lower to backing primitives and wrap literal text 1`] = `
+"
+    import { jsx, jsxs } from 'react/jsx-runtime'
+    import { html as h } from '@thestralui/core'
+function __ThestralUINativeStyle136() { return __ThestralUINativeStyle136._ ?? (__ThestralUINativeStyle136._ = {"boxSizing":"content-box","position":"static","alignItems":"stretch","display":"flex","flexBasis":"auto","flexDirection":"column","flexShrink":0,"flexWrap":"nowrap","justifyContent":"flex-start"}); } __ThestralUINativeStyle136();
+import { DOMView as __ThestralUIDOMView } from "@thestralui/core/dom"
+
+import { DOMText as __ThestralUIDOMText } from "@thestralui/core/dom"
+
+function __ThestralUINativeStyle181() { return __ThestralUINativeStyle181._ ?? (__ThestralUINativeStyle181._ = {"boxSizing":"content-box","position":"static"}); } __ThestralUINativeStyle181();
+function __ThestralUINativeStyle253() { return __ThestralUINativeStyle253._ ?? (__ThestralUINativeStyle253._ = {"boxSizing":"content-box","position":"static","alignItems":"stretch","display":"flex","flexBasis":"auto","flexDirection":"column","flexShrink":0,"flexWrap":"nowrap","justifyContent":"flex-start"}); } __ThestralUINativeStyle253();
+import { createElement as __ThestralUICreateElement } from "react"
+
+function __ThestralUINativeStyle317() { return __ThestralUINativeStyle317._ ?? (__ThestralUINativeStyle317._ = {"boxSizing":"content-box","position":"static","alignItems":"stretch","display":"flex","flexBasis":"auto","flexDirection":"column","flexShrink":0,"flexWrap":"nowrap","justifyContent":"flex-start"}); } __ThestralUINativeStyle317();
+function __ThestralUINativeStyle349() { return __ThestralUINativeStyle349._ ?? (__ThestralUINativeStyle349._ = {"boxSizing":"content-box","position":"static","fontWeight":"bold"}); } __ThestralUINativeStyle349();
+
+    export const JSXElement = (
+      <__ThestralUIDOMView style={__ThestralUINativeStyle136._ ?? __ThestralUINativeStyle136()} id="main"><__ThestralUIDOMText __inherit>
+        Hello </__ThestralUIDOMText><__ThestralUIDOMText __inherit>{7}</__ThestralUIDOMText>
+        <__ThestralUIDOMText style={__ThestralUINativeStyle181._ ?? __ThestralUINativeStyle181()} __inherit={true}>world</__ThestralUIDOMText>
+      </__ThestralUIDOMView>
+    )
+    export const JSXCall = jsx(__ThestralUIDOMView, { children: __ThestralUICreateElement(__ThestralUIDOMText, { __inherit: true }, 'jsx') , style: __ThestralUINativeStyle253._ ?? __ThestralUINativeStyle253() })
+    export const JSXSCall = jsxs(__ThestralUIDOMView, { children: [__ThestralUICreateElement(__ThestralUIDOMText, { __inherit: true }, 'one'), jsx(__ThestralUIDOMText, { children: 'two' , style: __ThestralUINativeStyle349._ ?? __ThestralUINativeStyle349(), "__inherit": true })] , style: __ThestralUINativeStyle317._ ?? __ThestralUINativeStyle317() })
+"
+`;

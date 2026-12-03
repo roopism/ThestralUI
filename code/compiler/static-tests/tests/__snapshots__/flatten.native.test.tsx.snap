@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`flatten-tests > flattened media queries 1`] = `
+"
+      import { YStack } from 'thestralui'
+      import { useMedia } from 'thestralui'
+
+      export function Test(isLoading) {
+        const media = useMedia()
+
+        return (
+          <YStack
+            y={10}
+            x={20}
+            rotate="10deg"
+            {...media.sm && {
+              scale: 2,
+              borderRadius: 10,
+              backgroundColor: isLoading ? 'red' : 'blue'
+            }}
+          />
+        )
+      }
+"
+`;
+
+exports[`flatten-tests > work with experimentalFlattenThemesOnNative + ternary 1`] = `
+"
+      import { View } from 'thestralui'
+
+      export function Test() {
+        return (
+          <View backgroundColor={showBackground ? 'color-1' : 'color-2'} />
+        )
+      }
+"
+`;
+
+exports[`flatten-tests > work with experimentalFlattenThemesOnNative 1`] = `
+"
+      import { YStack } from 'thestralui'
+function __ThestralUINativeStyle108() { return __ThestralUINativeStyle108._ ?? (__ThestralUINativeStyle108._ = {"flexDirection":"column","transform":[{"translateY":10},{"translateX":20},{"rotate":"10deg"}]}); } __ThestralUINativeStyle108();
+const __ThestralUINativeView = require('react-native').View;
+const __ThestralUIStableView108 = require('@thestralui/core')._withStableStyle(__ThestralUINativeView, (_theme, expressions) => [__ThestralUINativeStyle108._ ?? __ThestralUINativeStyle108(), { "backgroundColor": _theme["background"]?.get() }], true, false);
+
+      export function Test(isLoading) {
+        return (
+          <__ThestralUIStableView108
+
+
+
+
+          />
+        )
+      }
+"
+`;

@@ -1,0 +1,56 @@
+import { Activity, Airplay } from '@thestralui/local-icons'
+import { Button, Group, ListItem, Separator, XGroup, YGroup, YStack } from 'thestralui'
+
+export function GroupDemo() {
+  return (
+    <YStack p="3" gap="2" items="center">
+      <Group orientation="horizontal">
+        <Group.Item>
+          <Button>First</Button>
+        </Group.Item>
+        <Group.Item>
+          <Button>Second</Button>
+        </Group.Item>
+        <Group.Item>
+          <Button>Third</Button>
+        </Group.Item>
+      </Group>
+
+      {/* children control their own size and radius */}
+      <XGroup>
+        <XGroup.Item>
+          <Button size="sm" icon={Activity}>
+            First
+          </Button>
+        </XGroup.Item>
+        <XGroup.Item>
+          <Button size="sm" icon={Airplay}>
+            Second
+          </Button>
+        </XGroup.Item>
+      </XGroup>
+
+      {/* with separators - add them between items */}
+      <YGroup>
+        <YGroup.Item>
+          <ListItem rounded="6" theme="level2" title="First" />
+        </YGroup.Item>
+        <Separator />
+        <YGroup.Item>
+          <ListItem
+            rounded="6"
+            theme="level2"
+            title="Second"
+            subTitle="Second subtitle"
+          />
+        </YGroup.Item>
+        <Separator />
+        <YGroup.Item>
+          <ListItem rounded="6" theme="level2">
+            Third
+          </ListItem>
+        </YGroup.Item>
+      </YGroup>
+    </YStack>
+  )
+}

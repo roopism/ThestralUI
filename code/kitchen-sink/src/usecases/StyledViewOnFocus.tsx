@@ -1,0 +1,29 @@
+import React from 'react'
+import { View, styled } from 'thestralui'
+
+const StyledView = styled(View, {
+  borderColor: 'red',
+  borderWidth: 5,
+
+  variants: {
+    testVariant: {
+      true: {
+        borderWidth: 'focus:10px',
+        borderColor: 'focus:blue',
+      },
+    },
+  } as const,
+})
+
+export function StyledViewOnFocus() {
+  const [onFocus, setOnFocus] = React.useState(false)
+  return (
+    <StyledView
+      testVariant
+      data-onfocus={onFocus}
+      id="onFocus"
+      onFocus={() => setOnFocus(true)}
+      tabIndex={0}
+    />
+  )
+}

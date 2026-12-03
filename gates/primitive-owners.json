@@ -1,0 +1,489 @@
+[
+  {
+    "file": "code/core/animations-motion/src/createAnimations.tsx",
+    "symbol": "createAnimations",
+    "hosts": [
+      "div"
+    ]
+  },
+  {
+    "file": "code/core/core/src/createOptimizedView.native.tsx",
+    "symbol": "createOptimizedView",
+    "hosts": [
+      "RCTView"
+    ]
+  },
+  {
+    "file": "code/core/native/src/PressBoundary.native.tsx",
+    "symbol": "PressBoundary",
+    "hosts": [
+      "View"
+    ]
+  },
+  {
+    "file": "code/core/web/src/dom/primitives.native.tsx",
+    "symbol": "renderDOMImage",
+    "hosts": [
+      "Image"
+    ]
+  },
+  {
+    "file": "code/core/web/src/dom/primitives.native.tsx",
+    "symbol": "renderDOMText",
+    "hosts": [
+      "Text"
+    ]
+  },
+  {
+    "file": "code/core/web/src/dom/primitives.native.tsx",
+    "symbol": "renderDOMTextInput",
+    "hosts": [
+      "TextInput"
+    ]
+  },
+  {
+    "file": "code/core/web/src/dom/primitives.native.tsx",
+    "symbol": "renderDOMView",
+    "hosts": [
+      "Pressable"
+    ]
+  },
+  {
+    "file": "code/core/web/src/eventHandling.native.ts",
+    "symbol": "wrapWithGestureDetector",
+    "hosts": [
+      "View"
+    ]
+  },
+  {
+    "file": "code/core/web/src/helpers/wrapStyleTags.tsx",
+    "symbol": "getCachedStyleTag",
+    "hosts": [
+      "style"
+    ]
+  },
+  {
+    "file": "code/core/web/src/views/FontLanguage.tsx",
+    "symbol": "FontLanguage",
+    "hosts": [
+      "div"
+    ]
+  },
+  {
+    "file": "code/core/web/src/views/ThestralUIProvider.tsx",
+    "symbol": "ThestralUIProvider",
+    "hosts": [
+      "style"
+    ]
+  },
+  {
+    "file": "code/core/web/src/views/ThestralUIRoot.tsx",
+    "symbol": "ThestralUIRoot",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/core/web/src/views/Theme.tsx",
+    "symbol": "getThemedChildren",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/ui/button/src/Button.tsx",
+    "symbol": "ButtonFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/button/src/Button.tsx",
+    "symbol": "useButton",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/checkbox-headless/src/BubbleInput.tsx",
+    "symbol": "BubbleInput",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/checkbox/src/Checkbox.tsx",
+    "symbol": "CheckboxComponent",
+    "hosts": [
+      "button",
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/checkbox/src/Checkbox.tsx",
+    "symbol": "CheckboxFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/collapsible/src/Collapsible.tsx",
+    "symbol": "CollapsibleTriggerFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/dialog/src/Dialog.tsx",
+    "symbol": "DialogCloseFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/field/src/Field.tsx",
+    "symbol": "FieldDescriptionFrame",
+    "hosts": [
+      "p"
+    ]
+  },
+  {
+    "file": "code/ui/field/src/Field.tsx",
+    "symbol": "FieldErrorFrame",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/ui/field/src/Field.tsx",
+    "symbol": "FieldLabelFrame",
+    "hosts": [
+      "label"
+    ]
+  },
+  {
+    "file": "code/ui/focus-scope/src/FocusScope.tsx",
+    "symbol": "FocusScope",
+    "hosts": [
+      "div"
+    ]
+  },
+  {
+    "file": "code/ui/form/src/Form.tsx",
+    "symbol": "FormFrame",
+    "hosts": [
+      "form"
+    ]
+  },
+  {
+    "file": "code/ui/image/src/Image.tsx",
+    "symbol": "StyledImage",
+    "hosts": [
+      "img"
+    ]
+  },
+  {
+    "file": "code/ui/input/src/Input.native.tsx",
+    "symbol": "StyledInput",
+    "hosts": [
+      "TextInput"
+    ]
+  },
+  {
+    "file": "code/ui/input/src/TextArea.tsx",
+    "symbol": "TextAreaFrame",
+    "hosts": [
+      "textarea"
+    ]
+  },
+  {
+    "file": "code/ui/input/src/shared.tsx",
+    "symbol": "styledBody",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/label/src/Label.tsx",
+    "symbol": "LabelFrame",
+    "hosts": [
+      "label"
+    ]
+  },
+  {
+    "file": "code/ui/list-item/src/ListItem.tsx",
+    "symbol": "ListItemFrame",
+    "hosts": [
+      "li"
+    ]
+  },
+  {
+    "file": "code/ui/portal/src/GorhomPortal.tsx",
+    "symbol": "PortalHostWeb",
+    "hosts": [
+      "div"
+    ]
+  },
+  {
+    "file": "code/ui/radio-group/src/RadioGroup.tsx",
+    "symbol": "RadioGroupItemFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/radio-headless/src/BubbleInput.tsx",
+    "symbol": "BubbleInput",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/scroll-view/src/ScrollView.native.tsx",
+    "symbol": "ScrollViewNative",
+    "hosts": [
+      "ScrollView"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/Select.tsx",
+    "symbol": "NativeSelectFrame",
+    "hosts": [
+      "select"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/Select.tsx",
+    "symbol": "SelectInner",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/Select.tsx",
+    "symbol": "SelectLabel",
+    "hosts": [
+      "div"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/SelectItem.tsx",
+    "symbol": "SelectItem",
+    "hosts": [
+      "div",
+      "option"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/SelectTrigger.tsx",
+    "symbol": "SelectTrigger",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/SelectTrigger.tsx",
+    "symbol": "SelectTriggerFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/select/src/SelectViewport.tsx",
+    "symbol": "SelectViewport",
+    "hosts": [
+      "div",
+      "style"
+    ]
+  },
+  {
+    "file": "code/ui/sheet/src/SheetDragSurface.native.tsx",
+    "symbol": "SheetDragSurface",
+    "hosts": [
+      "View"
+    ]
+  },
+  {
+    "file": "code/ui/slider/src/Slider.tsx",
+    "symbol": "SliderComponent",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/slider/src/SliderResponder.native.tsx",
+    "symbol": "SliderResponder",
+    "hosts": [
+      "View"
+    ]
+  },
+  {
+    "file": "code/ui/spacer/src/Spacer.tsx",
+    "symbol": "Spacer",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/ui/spinner/src/Spinner.native.tsx",
+    "symbol": "Spinner",
+    "hosts": [
+      "ActivityIndicator"
+    ]
+  },
+  {
+    "file": "code/ui/spinner/src/Spinner.tsx",
+    "symbol": "Spinner",
+    "hosts": [
+      "circle",
+      "svg"
+    ]
+  },
+  {
+    "file": "code/ui/switch-headless/src/useSwitch.tsx",
+    "symbol": "BubbleInput",
+    "hosts": [
+      "input"
+    ]
+  },
+  {
+    "file": "code/ui/switch/src/Switch.tsx",
+    "symbol": "SwitchFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/switch/src/Switch.tsx",
+    "symbol": "createSwitch",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/switch/src/useSwitchNative.native.tsx",
+    "symbol": "useSwitchNative",
+    "hosts": [
+      "Switch"
+    ]
+  },
+  {
+    "file": "code/ui/thestralui/src/views/Anchor.native.tsx",
+    "symbol": "AnchorFrame",
+    "hosts": [
+      "a"
+    ]
+  },
+  {
+    "file": "code/ui/thestralui/src/views/Anchor.tsx",
+    "symbol": "AnchorFrame",
+    "hosts": [
+      "a"
+    ]
+  },
+  {
+    "file": "code/ui/thestralui/src/views/Fieldset.tsx",
+    "symbol": "Fieldset",
+    "hosts": [
+      "fieldset"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Emphasis.tsx",
+    "symbol": "Em",
+    "hosts": [
+      "em"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Emphasis.tsx",
+    "symbol": "Span",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Emphasis.tsx",
+    "symbol": "Strong",
+    "hosts": [
+      "strong"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H1",
+    "hosts": [
+      "h1"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H2",
+    "hosts": [
+      "h2"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H3",
+    "hosts": [
+      "h3"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H4",
+    "hosts": [
+      "h4"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H5",
+    "hosts": [
+      "h5"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "H6",
+    "hosts": [
+      "h6"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Headings.tsx",
+    "symbol": "Heading",
+    "hosts": [
+      "span"
+    ]
+  },
+  {
+    "file": "code/ui/text/src/Paragraph.tsx",
+    "symbol": "Paragraph",
+    "hosts": [
+      "p"
+    ]
+  },
+  {
+    "file": "code/ui/toast/src/ToastItemFrame.tsx",
+    "symbol": "ToastActionFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/toast/src/ToastItemFrame.tsx",
+    "symbol": "ToastCloseFrame",
+    "hosts": [
+      "button"
+    ]
+  },
+  {
+    "file": "code/ui/toggle-group/src/Toggle.tsx",
+    "symbol": "ToggleFrame",
+    "hosts": [
+      "button"
+    ]
+  }
+]

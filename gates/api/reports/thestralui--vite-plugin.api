@@ -1,0 +1,73 @@
+# @thestralui/vite-plugin
+
+[. types] types/index.d.ts
+ThestralUIInternalPluginOptions = export type ThestralUIInternalPluginOptions = ThestralUIVitePluginOptions & {
+    /**
+     * Wraps compiler-extracted ThestralUI CSS before it is served.
+     * `@thestralui/tailwind/vite` uses it to put those rules in `@layer thestralui`, which is
+     * what orders them against official Tailwind's `theme`/`utilities` layers.
+     */
+    wrapExtractedCSS?: (css: string) => string;
+    /**
+     * Set by the zero-runtime controller when this invocation is an island child
+     * build. The island keeps the full runtime and contributes its compiler atomic
+     * CSS to the parent's single artifact instead of injecting its own.
+     */
+    zeroIslandBuild?: ZeroIslandBuildContext;
+};
+ThestralUIVitePluginOptions = export type ThestralUIVitePluginOptions = ThestralUIOptions & {
+    disableResolveConfig?: boolean;
+};
+createThestralUIPlugins = export declare function createThestralUIPlugins({ disableResolveConfig, wrapExtractedCSS, zeroIslandBuild, ...thestraluiOptionsIn }?: ThestralUIInternalPluginOptions): {
+    plugins: PluginOption[];
+    loader: ViteThestralUILoader;
+};
+thestraluiAliases = export declare function thestraluiAliases(options?: AliasOptions): AliasEntry[];
+thestraluiNativePlugin = export declare function thestraluiNativePlugin(thestraluiOptionsIn?: ThestralUIOptions): Plugin;
+thestraluiPlugin = export declare function thestraluiPlugin(options?: ThestralUIVitePluginOptions): PluginOption;
+[./internal types] types/internal.d.ts
+ThestralUIInternalPluginOptions = export type ThestralUIInternalPluginOptions = ThestralUIVitePluginOptions & {
+    /**
+     * Wraps compiler-extracted ThestralUI CSS before it is served.
+     * `@thestralui/tailwind/vite` uses it to put those rules in `@layer thestralui`, which is
+     * what orders them against official Tailwind's `theme`/`utilities` layers.
+     */
+    wrapExtractedCSS?: (css: string) => string;
+    /**
+     * Set by the zero-runtime controller when this invocation is an island child
+     * build. The island keeps the full runtime and contributes its compiler atomic
+     * CSS to the parent's single artifact instead of injecting its own.
+     */
+    zeroIslandBuild?: ZeroIslandBuildContext;
+};
+ThestralUIVitePluginOptions = export type ThestralUIVitePluginOptions = ThestralUIOptions & {
+    disableResolveConfig?: boolean;
+};
+ViteThestralUILoader = export type ViteThestralUILoader = {
+    getEnvironment(): RunnableDevEnvironment | null;
+    getGeneration(): number;
+    getLoadPromise(): Promise<ThestralUIOptions> | null;
+    getThestralUIOptions(): ThestralUIOptions | null;
+    getThestralUIConfig(): Promise<ThestralUIProjectInfo['thestraluiConfig']>;
+    getCompilerProject(): Promise<Static.CompilerProject>;
+    getEvaluationDependencies(): string[];
+    isEvaluationDependency(id: string): boolean;
+    evaluateProjectModules(options: ThestralUIOptions): Promise<EvaluatedProjectModules>;
+    /**
+     * Evaluate one host-resolved module in the evaluation environment for the
+     * compiler's component discovery. Null when the environment is not ready or
+     * the module cannot run in node; the compiler then leaves its elements alone.
+     */
+    evaluateModule(id: string): Promise<Record<string, unknown> | null>;
+    loadThestralUIBuildConfig(): Promise<ThestralUIOptions>;
+    setEnvironment(next: RunnableDevEnvironment, options?: {
+        owned?: boolean;
+    }): void;
+    invalidate(file?: string): void;
+    ensureFullConfigLoaded(): Promise<string[]>;
+    cleanup(): Promise<void>;
+};
+createThestralUIPlugins = export declare function createThestralUIPlugins({ disableResolveConfig, wrapExtractedCSS, zeroIslandBuild, ...thestraluiOptionsIn }?: ThestralUIInternalPluginOptions): {
+    plugins: PluginOption[];
+    loader: ViteThestralUILoader;
+};

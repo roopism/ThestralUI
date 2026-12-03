@@ -1,0 +1,105 @@
+import { test } from 'bun:test'
+import { assertViolation } from './fixture'
+
+const foundation = 'code/core/helpers'
+const widget = 'code/ui/widget'
+const source = foundation + '/src/index.ts'
+const clean = {
+  [foundation + '/package.json']: JSON.stringify({ name: '@thestralui/helpers' }),
+  [source]: 'export const ok = true',
+  [widget + '/package.json']: JSON.stringify({
+    name: '@thestralui/widget',
+    exports: {
+      '.': './src/index.ts',
+      './parts/*': './src/*.ts',
+      './parts/private/*': null,
+    },
+  }),
+  [widget + '/src/index.ts']: 'export const visible = true',
+  [widget + '/src/private.ts']: 'export type Internal = boolean',
+}
+
+test('S-12 honors explicit, wildcard and excluded package exports', async () => {
+  const consumer = 'code/ui/consumer/src/index.ts'
+  await assertViolation(
+    'S-12',
+    {
+      ...clean,
+      'code/ui/consumer/package.json': '{"name":"@thestralui/consumer"}',
+      [consumer]: "import '@thestralui/widget/parts/public'",
+    },
+    {
+      [consumer]:
+        "export type { Internal } from '@thestralui/widget/parts/private/secret'",
+    },
+    /widget\/parts\/private\/secret/
+  )
+})
+
+test('S-12 rejects the private web types directory used by menus and portals', async () => {
+  const portal = 'code/ui/portal/src/index.ts'
+  await assertViolation(
+    'S-12',
+    {
+      ...clean,
+      'code/ui/portal/package.json': '{"name":"@thestralui/portal"}',
+      'code/core/web/package.json':
+        '{"name":"@thestralui/web","exports":{".":"./src/index.ts"}}',
+      'code/core/web/src/index.ts': 'export type ViewProps = { zIndex?: number }',
+      [portal]: "import type { ViewProps } from '@thestralui/web'",
+    },
+    { [portal]: "import type { ViewProps } from '@thestralui/web/types'" },
+    /@thestralui\/web\/types/
+  )
+})
+
+test('S-12 rejects cross-workspace relative imports', async () => {
+  await assertViolation(
+    'S-12',
+    clean,
+    { [widget + '/src/index.ts']: "import '../../../core/helpers/src/index'" },
+    /core\/helpers\/src\/index/
+  )
+})
+
+test('S-13 rejects fixture, demo and story imports from production', async () => {
+  await assertViolation(
+    'S-13',
+    {
+      ...clean,
+      [foundation + '/src/example.test.ts']: "import './__fixtures__/item'",
+    },
+    {
+      [source]:
+        "export * from './__fixtures__/item'; import '@thestralui/demos'; import './button.stories'",
+    },
+    /__fixtures__[\s\S]*@thestralui\/demos[\s\S]*button\.stories/
+  )
+})
+
+test('S-14 rejects product aliases, routers and application-owned I/O', async () => {
+  await assertViolation(
+    'S-14',
+    { ...clean, [source]: 'export const load = (fetch: () => string) => fetch()' },
+    {
+      [source]:
+        "import '@/server/account'; require('expo-router'); new globalThis.WebSocket(url)",
+    },
+    /server\/account[\s\S]*expo-router[\s\S]*WebSocket/
+  )
+})
+
+test('S-15 rejects upward source and package dependencies independently', async () => {
+  await assertViolation(
+    'S-15',
+    clean,
+    {
+      [source]: "import type { ButtonProps } from '@thestralui/widget'",
+      [foundation + '/package.json']: JSON.stringify({
+        name: '@thestralui/helpers',
+        peerDependencies: { '@thestralui/widget': '*' },
+      }),
+    },
+    /peerDependencies.*@thestralui\/widget[\s\S]*src\/index\.ts.*@thestralui\/widget/
+  )
+})

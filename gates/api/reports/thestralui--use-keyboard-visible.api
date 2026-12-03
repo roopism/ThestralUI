@@ -1,0 +1,4 @@
+# @thestralui/use-keyboard-visible
+
+[. types] types/index.d.ts
+useKeyboardVisible = useKeyboardVisible: () => boolean

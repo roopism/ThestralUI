@@ -1,0 +1,407 @@
+# @thestralui/language-service
+
+[. types] types/index.d.ts
+DocumentColor = export interface DocumentColor extends StyleValueColor {
+	site: StyleSite;
+}
+DocumentCompletions = export interface DocumentCompletions extends StyleValueCursorCompletions {
+	site: StyleSite;
+}
+DocumentDiagnostic = export interface DocumentDiagnostic extends StyleValueDiagnostic {
+	site: StyleSite;
+}
+DocumentDiagnosticOptions = export interface DocumentDiagnosticOptions {
+	strictPayloads?: boolean;
+}
+DocumentHover = export interface DocumentHover extends StyleValueHover {
+	site: StyleSite;
+}
+DocumentStyleTooling = export interface DocumentStyleTooling {
+	sites(source: string, fileName?: string): readonly StyleSite[];
+	/** completions at a file offset, spans mapped to file offsets */
+	completionsAt(source: string, offset: number, fileName?: string): DocumentCompletions | null;
+	/** every diagnostic in the file, spans mapped to file offsets */
+	diagnostics(source: string, fileName?: string, options?: DocumentDiagnosticOptions): readonly DocumentDiagnostic[];
+	/** hover at a file offset, span mapped to file offsets */
+	hoverAt(source: string, offset: number, fileName?: string): DocumentHover | null;
+	/** every color swatch in the file, spans mapped to file offsets */
+	colors(source: string, fileName?: string): readonly DocumentColor[];
+}
+DocumentStyleToolingOptions = export interface DocumentStyleToolingOptions {
+	strictPayloads?: boolean;
+}
+EstreeExtractorOptions = export interface EstreeExtractorOptions {
+	/** which prop names produce sites; default: every prop */
+	isStyleProp?: (name: string) => boolean;
+	/**
+	* which import sources mark components and `styled` as thestralui's.
+	* default: `thestralui`, `thestralui/*`, `@thestralui/*`
+	*/
+	isThestralUIModule?: (source: string) => boolean;
+	/** treat every capitalized JSX element as a thestralui component */
+	allComponents?: boolean;
+}
+EstreeStyleSite = export interface EstreeStyleSite extends StyleSite {
+	/** the Literal or TemplateLiteral node holding the value, for reporters */
+	node: unknown;
+}
+ExtractStyleSites = export type ExtractStyleSites = (source: string, fileName?: string) => readonly StyleSite[];
+RgbaColor = export interface RgbaColor {
+	r: number;
+	g: number;
+	b: number;
+	a: number;
+}
+SerializedConfigFile = export interface SerializedConfigFile {
+	thestraluiConfig?: SerializedGrammarSourceConfig;
+	thestraluiConfigMetadata?: unknown;
+}
+StyleSite = export interface StyleSite {
+	/** the authored prop name (`bg`, `padding`) */
+	property: string;
+	/** the cooked string value */
+	value: string;
+	/** file offset of the value's first character (inside the quotes) */
+	start: number;
+	/** file offset just past the value's last character */
+	end: number;
+	/** how the site was authored, for hosts that filter */
+	kind: "jsx-attribute" | "styled-property";
+}
+StyleTooling = export interface StyleTooling {
+	/** every prop name treated as a flat style value site */
+	styleProps: ReadonlySet<string>;
+	/** engine options, for hosts that call @thestralui/style-grammar directly */
+	engine: DiagnoseStyleValueOptions;
+	isStyleProp(name: string): boolean;
+	/** the longhand a prop resolves to through the configured shorthands */
+	targetProperty(name: string): string;
+	/**
+	* cursor completions for one value slot, or null when the property takes no
+	* flat program (unknown props, legacy part props)
+	*/
+	completions(property: string, value: string, cursor: number): StyleValueCursorCompletions | null;
+	/** the complete static verdict for one authored value */
+	diagnostics(property: string, value: string, options?: {
+		strictPayloads?: boolean;
+	}): readonly StyleValueDiagnostic[];
+	/** classified spans: modifiers, tokens, keywords, literals */
+	annotations(property: string, value: string): readonly StyleValueAnnotation[];
+	/** hover content for the annotation under `offset`, or null */
+	hover(property: string, value: string, offset: number): StyleValueHover | null;
+	/** every span that resolves to a presentable color */
+	colors(property: string, value: string): readonly StyleValueColor[];
+	/** the modifier kind of a registered modifier name */
+	modifierKind(name: string): ModifierKind | undefined;
+	/** root theme names, preview themes first */
+	previewThemes: readonly string[];
+}
+StyleToolingOptions = export interface StyleToolingOptions {
+	strictPayloads?: boolean;
+}
+StyleValueAnnotation = export interface StyleValueAnnotation {
+	kind: StyleValueAnnotationKind;
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	/** the clause modifier chain owning this slot; empty for the base value */
+	modifiers?: readonly string[];
+	/** for kind `modifier` */
+	modifierKind?: ModifierKind;
+	/** for kind `token`: the category binding it to the target property */
+	tokenCategory?: TokenCategory;
+	/** the resolved target property, when the candidate or keyword targets it */
+	property?: string;
+	/** authored color opacity suffix percentage */
+	opacity?: number;
+}
+StyleValueColor = export interface StyleValueColor {
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	color: RgbaColor;
+	/** the theme the preview value came from, when theme-resolved */
+	theme?: string;
+}
+StyleValueCompletion = export interface StyleValueCompletion {
+	value: string;
+	kind: StyleValueCompletionKind;
+	insertText?: string;
+}
+StyleValueCursorCompletions = export interface StyleValueCursorCompletions {
+	replaceStart: number;
+	replaceLength: number;
+	completions: readonly StyleValueCompletion[];
+}
+StyleValueDiagnostic = export interface StyleValueDiagnostic {
+	code: StyleValueDiagnosticCode;
+	/** kept for compatibility; always equals `start` */
+	index: number;
+	/** character span within the authored value the diagnostic points at */
+	start: number;
+	end: number;
+	message: string;
+	candidate?: string;
+	property?: string;
+	contributedProperties?: readonly string[];
+	replacement?: string;
+}
+StyleValueHover = export interface StyleValueHover {
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	/** markdown suitable for an editor hover */
+	markdown: string;
+	/** a representative color for colorish targets */
+	color?: RgbaColor;
+}
+SucraseExtractorOptions = export interface SucraseExtractorOptions {
+	/** which prop names produce sites; default: every prop */
+	isStyleProp?: (name: string) => boolean;
+	/**
+	* which import sources mark components and `styled` as thestralui's.
+	* default: `thestralui`, `thestralui/*`, `@thestralui/*`
+	*/
+	isThestralUIModule?: (source: string) => boolean;
+	/** treat every capitalized JSX element as a thestralui component */
+	allComponents?: boolean;
+}
+SucraseParser = export interface SucraseParser {
+	parse(code: string, isJSXEnabled: boolean, isTypeScriptEnabled: boolean, isFlowEnabled: boolean): {
+		tokens: SucraseToken[];
+	};
+	TokenType: Readonly<Record<string, number>>;
+}
+SucraseToken = export interface SucraseToken {
+	type: number;
+	start: number;
+	end: number;
+}
+completionSortText = export declare function completionSortText(completion: StyleValueCompletion, modifierKind: ModifierKind | undefined): string;
+createDocumentStyleTooling = export declare function createDocumentStyleTooling(tooling: StyleTooling, extract: ExtractStyleSites, toolingOptions?: DocumentStyleToolingOptions): DocumentStyleTooling;
+createStyleTooling = export declare function createStyleTooling(file: SerializedConfigFile, toolingOptions?: StyleToolingOptions): StyleTooling | null;
+createSucraseStyleSiteExtractor = export declare function createSucraseStyleSiteExtractor(parser: SucraseParser, options?: SucraseExtractorOptions): ExtractStyleSites;
+extractStyleSitesFromEstree = export declare function extractStyleSitesFromEstree(program: unknown, options?: EstreeExtractorOptions): readonly EstreeStyleSite[];
+[./check types] types/check.d.ts
+CheckStyleFilesOptions = export interface CheckStyleFilesOptions {
+	/** project root; file discovery and relative display paths anchor here */
+	root: string;
+	/** path to the compiler's config artifact; default `<root>/.thestralui/thestralui.config.json` */
+	configPath?: string;
+	/** explicit files to check instead of walking the root */
+	files?: readonly string[];
+	/** validate clause payloads strictly against token and keyword vocabularies */
+	strict?: boolean;
+}
+CheckStyleFilesResult = export interface CheckStyleFilesResult {
+	files: readonly CheckedFile[];
+	checkedFileCount: number;
+	diagnosticCount: number;
+	/** root-relative ThestralUI projects omitted because they own another config */
+	skippedProjects: readonly string[];
+}
+CheckedFile = export interface CheckedFile {
+	/** root-relative display path */
+	file: string;
+	source: string;
+	diagnostics: readonly DocumentDiagnostic[];
+}
+MissingConfigArtifactError = export declare class MissingConfigArtifactError extends Error {
+	constructor(configPath: string);
+}
+checkStyleFiles = export declare function checkStyleFiles(options: CheckStyleFilesOptions): CheckStyleFilesResult;
+createProjectExtractor = export declare function createProjectExtractor(isStyleProp: (name: string) => boolean): ExtractStyleSites;
+formatCheckResults = export declare function formatCheckResults(result: CheckStyleFilesResult, options?: {
+	color?: boolean;
+}): string;
+[./core types] types/core.d.ts
+RgbaColor = export interface RgbaColor {
+	r: number;
+	g: number;
+	b: number;
+	a: number;
+}
+SerializedConfigFile = export interface SerializedConfigFile {
+	thestraluiConfig?: SerializedGrammarSourceConfig;
+	thestraluiConfigMetadata?: unknown;
+}
+StyleTooling = export interface StyleTooling {
+	/** every prop name treated as a flat style value site */
+	styleProps: ReadonlySet<string>;
+	/** engine options, for hosts that call @thestralui/style-grammar directly */
+	engine: DiagnoseStyleValueOptions;
+	isStyleProp(name: string): boolean;
+	/** the longhand a prop resolves to through the configured shorthands */
+	targetProperty(name: string): string;
+	/**
+	* cursor completions for one value slot, or null when the property takes no
+	* flat program (unknown props, legacy part props)
+	*/
+	completions(property: string, value: string, cursor: number): StyleValueCursorCompletions | null;
+	/** the complete static verdict for one authored value */
+	diagnostics(property: string, value: string, options?: {
+		strictPayloads?: boolean;
+	}): readonly StyleValueDiagnostic[];
+	/** classified spans: modifiers, tokens, keywords, literals */
+	annotations(property: string, value: string): readonly StyleValueAnnotation[];
+	/** hover content for the annotation under `offset`, or null */
+	hover(property: string, value: string, offset: number): StyleValueHover | null;
+	/** every span that resolves to a presentable color */
+	colors(property: string, value: string): readonly StyleValueColor[];
+	/** the modifier kind of a registered modifier name */
+	modifierKind(name: string): ModifierKind | undefined;
+	/** root theme names, preview themes first */
+	previewThemes: readonly string[];
+}
+StyleToolingOptions = export interface StyleToolingOptions {
+	strictPayloads?: boolean;
+}
+StyleValueAnnotation = export interface StyleValueAnnotation {
+	kind: StyleValueAnnotationKind;
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	/** the clause modifier chain owning this slot; empty for the base value */
+	modifiers?: readonly string[];
+	/** for kind `modifier` */
+	modifierKind?: ModifierKind;
+	/** for kind `token`: the category binding it to the target property */
+	tokenCategory?: TokenCategory;
+	/** the resolved target property, when the candidate or keyword targets it */
+	property?: string;
+	/** authored color opacity suffix percentage */
+	opacity?: number;
+}
+StyleValueColor = export interface StyleValueColor {
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	color: RgbaColor;
+	/** the theme the preview value came from, when theme-resolved */
+	theme?: string;
+}
+StyleValueCompletion = export interface StyleValueCompletion {
+	value: string;
+	kind: StyleValueCompletionKind;
+	insertText?: string;
+}
+StyleValueCursorCompletions = export interface StyleValueCursorCompletions {
+	replaceStart: number;
+	replaceLength: number;
+	completions: readonly StyleValueCompletion[];
+}
+StyleValueDiagnostic = export interface StyleValueDiagnostic {
+	code: StyleValueDiagnosticCode;
+	/** kept for compatibility; always equals `start` */
+	index: number;
+	/** character span within the authored value the diagnostic points at */
+	start: number;
+	end: number;
+	message: string;
+	candidate?: string;
+	property?: string;
+	contributedProperties?: readonly string[];
+	replacement?: string;
+}
+StyleValueHover = export interface StyleValueHover {
+	/** character span within the authored value */
+	start: number;
+	end: number;
+	text: string;
+	/** markdown suitable for an editor hover */
+	markdown: string;
+	/** a representative color for colorish targets */
+	color?: RgbaColor;
+}
+completionSortText = export declare function completionSortText(completion: StyleValueCompletion, modifierKind: ModifierKind | undefined): string;
+createStyleTooling = export declare function createStyleTooling(file: SerializedConfigFile, toolingOptions?: StyleToolingOptions): StyleTooling | null;
+[./document types] types/document.d.ts
+DocumentColor = export interface DocumentColor extends StyleValueColor {
+	site: StyleSite;
+}
+DocumentCompletions = export interface DocumentCompletions extends StyleValueCursorCompletions {
+	site: StyleSite;
+}
+DocumentDiagnostic = export interface DocumentDiagnostic extends StyleValueDiagnostic {
+	site: StyleSite;
+}
+DocumentDiagnosticOptions = export interface DocumentDiagnosticOptions {
+	strictPayloads?: boolean;
+}
+DocumentHover = export interface DocumentHover extends StyleValueHover {
+	site: StyleSite;
+}
+DocumentStyleTooling = export interface DocumentStyleTooling {
+	sites(source: string, fileName?: string): readonly StyleSite[];
+	/** completions at a file offset, spans mapped to file offsets */
+	completionsAt(source: string, offset: number, fileName?: string): DocumentCompletions | null;
+	/** every diagnostic in the file, spans mapped to file offsets */
+	diagnostics(source: string, fileName?: string, options?: DocumentDiagnosticOptions): readonly DocumentDiagnostic[];
+	/** hover at a file offset, span mapped to file offsets */
+	hoverAt(source: string, offset: number, fileName?: string): DocumentHover | null;
+	/** every color swatch in the file, spans mapped to file offsets */
+	colors(source: string, fileName?: string): readonly DocumentColor[];
+}
+DocumentStyleToolingOptions = export interface DocumentStyleToolingOptions {
+	strictPayloads?: boolean;
+}
+ExtractStyleSites = export type ExtractStyleSites = (source: string, fileName?: string) => readonly StyleSite[];
+StyleSite = export interface StyleSite {
+	/** the authored prop name (`bg`, `padding`) */
+	property: string;
+	/** the cooked string value */
+	value: string;
+	/** file offset of the value's first character (inside the quotes) */
+	start: number;
+	/** file offset just past the value's last character */
+	end: number;
+	/** how the site was authored, for hosts that filter */
+	kind: "jsx-attribute" | "styled-property";
+}
+createDocumentStyleTooling = export declare function createDocumentStyleTooling(tooling: StyleTooling, extract: ExtractStyleSites, toolingOptions?: DocumentStyleToolingOptions): DocumentStyleTooling;
+[./extract-estree types] types/extract-estree.d.ts
+EstreeExtractorOptions = export interface EstreeExtractorOptions {
+	/** which prop names produce sites; default: every prop */
+	isStyleProp?: (name: string) => boolean;
+	/**
+	* which import sources mark components and `styled` as thestralui's.
+	* default: `thestralui`, `thestralui/*`, `@thestralui/*`
+	*/
+	isThestralUIModule?: (source: string) => boolean;
+	/** treat every capitalized JSX element as a thestralui component */
+	allComponents?: boolean;
+}
+EstreeStyleSite = export interface EstreeStyleSite extends StyleSite {
+	/** the Literal or TemplateLiteral node holding the value, for reporters */
+	node: unknown;
+}
+extractStyleSitesFromEstree = export declare function extractStyleSitesFromEstree(program: unknown, options?: EstreeExtractorOptions): readonly EstreeStyleSite[];
+[./extract-sucrase types] types/extract-sucrase.d.ts
+SucraseExtractorOptions = export interface SucraseExtractorOptions {
+	/** which prop names produce sites; default: every prop */
+	isStyleProp?: (name: string) => boolean;
+	/**
+	* which import sources mark components and `styled` as thestralui's.
+	* default: `thestralui`, `thestralui/*`, `@thestralui/*`
+	*/
+	isThestralUIModule?: (source: string) => boolean;
+	/** treat every capitalized JSX element as a thestralui component */
+	allComponents?: boolean;
+}
+SucraseParser = export interface SucraseParser {
+	parse(code: string, isJSXEnabled: boolean, isTypeScriptEnabled: boolean, isFlowEnabled: boolean): {
+		tokens: SucraseToken[];
+	};
+	TokenType: Readonly<Record<string, number>>;
+}
+SucraseToken = export interface SucraseToken {
+	type: number;
+	start: number;
+	end: number;
+}
+createSucraseStyleSiteExtractor = export declare function createSucraseStyleSiteExtractor(parser: SucraseParser, options?: SucraseExtractorOptions): ExtractStyleSites;

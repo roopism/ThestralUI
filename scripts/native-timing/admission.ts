@@ -1,0 +1,289 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import {
+  closeSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { availableParallelism, hostname, loadavg } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
+
+export function save(path: string, record: unknown) {
+  writeFileSync(path + '.partial', JSON.stringify(record, null, 2) + '\n')
+  renameSync(path + '.partial', path)
+}
+export function json<T>(path: string): T {
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+type Sample = {
+  at: number
+  load: number
+  cpus: number
+  hidIdleMs: number | null
+  contenders: string[]
+}
+export type Observation = {
+  host: string
+  mode: 'local-mac' | 'hosted-linux'
+  wait: Sample[]
+  samples: Sample[]
+}
+const pollMs = 5000,
+  maxWait = 20 * 60000
+
+export function contenders(processes: string, emulatorPid?: number) {
+  const rows = processes
+    .trim()
+    .split(/\n/)
+    .map((line) => line.trim().match(/^(\d+)\s+(\d+)\s+(.+)$/))
+    .filter((row) => row !== null)
+  const parents = new Map(rows.map((row) => [+row[1], +row[2]]))
+  const owned = (pid: number) => {
+    while (pid > 1) {
+      if (pid === emulatorPid) return true
+      pid = parents.get(pid) ?? 0
+    }
+    return false
+  }
+  return rows
+    .filter(
+      (row) =>
+        !owned(+row[1]) &&
+        /(?:^|[\/\s])(?:qemu-system-\S+|VirtualBoxVM|VBoxHeadless|vmware-vmx|Virtualization\.VirtualMachine|com\.apple\.Virtualization\.VirtualMachine|vfkit|krunkit|Simulator|SimulatorTrampoline|launchd_sim|emulator|xcodebuild|swift-frontend|ninja|clang\+\+)(?:\s|$)|org\.gradle\.launcher\.daemon\.bootstrap\.GradleDaemon|GradleWorkerMain|org\.jetbrains\.kotlin\.daemon\.KotlinCompileDaemon|(?:^|\s)(?:[^\s]*\/)?(?:bun|npm|yarn|pnpm) (?:run )?(?:build(?::[\w-]+)?|typecheck)(?:\s|$)|(?:^|\/)(?:webpack(?:-cli)?|tsc)(?:\.js)?(?:\s|$)/.test(
+          row[3]
+        )
+    )
+    .map((row) => 'pid ' + row[1])
+}
+function sample(mode: Observation['mode'], emulatorPid?: number): Sample {
+  let hidIdleMs = null
+  if (mode === 'local-mac') {
+    const output = execFileSync(
+      '/usr/sbin/ioreg',
+      ['-r', '-c', 'IOHIDSystem', '-d', '1', '-l', '-w', '0'],
+      { encoding: 'utf8', timeout: 2000 }
+    )
+    const idle = [...output.matchAll(/"HIDIdleTime" = (\d+)/g)].map(
+      (m) => Number(m[1]) / 1e6
+    )
+    assert.ok(idle.length, 'HID idle unavailable')
+    hidIdleMs = Math.min(...idle)
+  }
+  const processes = execFileSync('ps', ['-axo', 'pid=,ppid=,command='], {
+    encoding: 'utf8',
+    timeout: 3000,
+    maxBuffer: 8 * 1024 * 1024,
+  })
+  return {
+    at: Date.now(),
+    load: loadavg()[0],
+    cpus: availableParallelism(),
+    hidIdleMs,
+    contenders: contenders(processes, emulatorPid),
+  }
+}
+function quiet(s: Sample, mode: Observation['mode']) {
+  assert.ok(
+    Number.isSafeInteger(s.at) &&
+      s.at > 0 &&
+      Number.isFinite(s.load) &&
+      s.load >= 0 &&
+      Number.isSafeInteger(s.cpus) &&
+      s.cpus > 0 &&
+      Array.isArray(s.contenders),
+    'Invalid host sample'
+  )
+  assert.ok(
+    mode === 'local-mac'
+      ? s.hidIdleMs !== null && Number.isFinite(s.hidIdleMs) && s.hidIdleMs >= 0
+      : s.hidIdleMs === null,
+    'Invalid HID sample'
+  )
+  return (
+    s.load / s.cpus < 1 &&
+    (s.hidIdleMs === null || s.hidIdleMs >= 60000) &&
+    s.contenders.length === 0
+  )
+}
+export function validateObservation(o: Observation, first: number, last: number) {
+  assert.ok(
+    o.host &&
+      ['local-mac', 'hosted-linux'].includes(o.mode) &&
+      o.wait.length &&
+      o.samples.length,
+    'Missing admission'
+  )
+  const start = o.wait[o.wait.length - 1]
+  assert.ok(
+    start.at - o.wait[0].at <= maxWait && quiet(start, o.mode),
+    'Busy at admission'
+  )
+  assert.ok(
+    Number.isSafeInteger(first) &&
+      Number.isSafeInteger(last) &&
+      start.at <= first &&
+      first <= last &&
+      last <= o.samples[o.samples.length - 1].at,
+    'Timing outside observed interval'
+  )
+  let prev = o.wait[0].at
+  for (const s of [...o.wait, ...o.samples]) {
+    quiet(s, o.mode)
+    assert.ok(s.at >= prev && s.at - prev <= 15000, 'Host sampling gap')
+    prev = s.at
+  }
+  for (const s of o.samples) {
+    assert.ok(!s.contenders.length, 'Another VM, simulator or build is running')
+    assert.ok(
+      quiet(s, o.mode) && (s.hidIdleMs === null || s.at - s.hidIdleMs < start.at),
+      'Contaminated host timing'
+    )
+  }
+}
+export function waitBudget() {
+  return { remainingMs: maxWait }
+}
+export function chargeWait(budget: ReturnType<typeof waitBudget>, ms: number) {
+  assert.ok(
+    Number.isFinite(ms) && ms >= 0 && ms <= budget.remainingMs,
+    'Quiet host admission timed out after 20 minutes'
+  )
+  budget.remainingMs -= ms
+}
+export async function admitted<T>(
+  dir: string,
+  measure: () => Promise<T>,
+  budget: ReturnType<typeof waitBudget>,
+  emulatorPid?: number
+) {
+  const mode = process.platform === 'darwin' ? 'local-mac' : 'hosted-linux'
+  assert.ok(
+    mode === 'local-mac' ||
+      (process.platform === 'linux' &&
+        process.env.GITHUB_ACTIONS === 'true' &&
+        process.env.RUNNER_ENVIRONMENT === 'github-hosted'),
+    'HID-less admission requires hosted Linux'
+  )
+  const o: Observation = { host: hostname(), mode, wait: [], samples: [] }
+  const path = join(dir, 'admission.json'),
+    began = performance.now()
+  let admitted = false
+  while (!admitted) {
+    const s = sample(mode, emulatorPid)
+    o.wait.push(s)
+    save(path, o)
+    if (performance.now() - began > budget.remainingMs)
+      throw Error('Quiet host admission timed out after 20 minutes')
+    admitted = quiet(s, mode)
+    if (!admitted)
+      await sleep(Math.min(pollMs, budget.remainingMs - (performance.now() - began)))
+  }
+  chargeWait(budget, performance.now() - began)
+  const observe = () => {
+    o.samples.push(sample(mode, emulatorPid))
+    save(path, o)
+  }
+  let samplingError: unknown
+  const clock = setInterval(() => {
+    try {
+      observe()
+    } catch (error) {
+      samplingError = error
+    }
+  }, pollMs)
+  const first = Date.now()
+  try {
+    return await measure()
+  } finally {
+    clearInterval(clock)
+    const last = Date.now()
+    observe()
+    if (samplingError) throw samplingError
+    validateObservation(o, first, last)
+  }
+}
+
+export function groupLeftovers(ps: string, leader: number) {
+  return ps
+    .trim()
+    .split(/\n/)
+    .map((l) => l.trim().match(/^(\d+)\s+(\d+)\s+(.+)$/))
+    .filter((m) => m && +m[2] === leader && +m[1] !== leader && !/(?:^|\/)ps$/.test(m[3]))
+    .map((m) => Number(m![1]))
+}
+
+// An interrupted host command leaves its exclusive claim in place for the owner to inspect.
+export async function reserved<T>(
+  dir: string,
+  run: () => Promise<T>,
+  lock = '/tmp/thestralui-w13-timing.lock'
+) {
+  mkdirSync(dir, { recursive: false })
+  const claim = {
+    pid: process.pid,
+    processGroup: 0,
+    host: hostname(),
+    directory: dir,
+    started: Date.now(),
+  }
+  let acquired = false
+  const failed = (error: unknown) =>
+    save(join(dir, 'final-budget-failure.json'), { ...claim, error: String(error) })
+  function interrupted(signal: NodeJS.Signals) {
+    failed('Interrupted by ' + signal)
+    process.exit(1)
+  }
+  const onInt = () => interrupted('SIGINT'),
+    onTerm = () => interrupted('SIGTERM')
+  try {
+    const fd = openSync(lock, 'wx', 0o600)
+    acquired = true
+    try {
+      claim.processGroup = Number(
+        execFileSync('ps', ['-o', 'pgid=', '-p', String(process.pid)], {
+          encoding: 'utf8',
+        }).trim()
+      )
+      assert.ok(
+        Number.isSafeInteger(claim.processGroup) && claim.processGroup === claim.pid,
+        'Timing needs its own process group'
+      )
+      writeFileSync(fd, JSON.stringify(claim))
+    } finally {
+      closeSync(fd)
+    }
+    save(join(dir, 'reservation.json'), claim)
+    process.once('SIGINT', onInt)
+    process.once('SIGTERM', onTerm)
+    return await run()
+  } catch (error) {
+    failed(error)
+    throw error
+  } finally {
+    process.off('SIGINT', onInt)
+    process.off('SIGTERM', onTerm)
+    if (acquired && existsSync(lock)) {
+      try {
+        const ps = execFileSync('ps', ['-axo', 'pid=,pgid=,comm='], { encoding: 'utf8' })
+        const leftovers = groupLeftovers(ps, claim.processGroup)
+        save(join(dir, 'reservation-end.json'), {
+          processGroup: claim.processGroup,
+          at: Date.now(),
+          leftovers,
+        })
+        assert.deepEqual(leftovers, [], 'Timing process group still has workers')
+        rmSync(lock)
+      } catch (error) {
+        failed(error)
+        throw error
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+export declare const Strong: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {}, import("@thestralui/web").StaticConfigPublic>;
+export declare const Span: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {}, import("@thestralui/web").StaticConfigPublic>;
+export declare const Em: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {}, import("@thestralui/web").StaticConfigPublic>;
+//# sourceMappingURL=Emphasis.d.ts.map

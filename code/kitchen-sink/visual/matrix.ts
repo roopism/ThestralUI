@@ -1,0 +1,46 @@
+export const engines = ['chromium', 'firefox', 'webkit'] as const
+export const schemes = ['light', 'dark'] as const
+export const viewports = {
+  phone: { width: 390, height: 844 },
+  desktop: { width: 1100, height: 900 },
+}
+
+// Values are the kitchen-sink's existing demo or test routes.
+export const families = {
+  Accordion: 'demo=Accordion',
+  AlertDialog: 'demo=AlertDialog',
+  Anchor: 'test=StyledAnchor',
+  Avatar: 'demo=Avatar',
+  Button: 'demo=Button',
+  Card: 'demo=Card',
+  Checkbox: 'demo=Checkbox',
+  ContextMenu: 'demo=ContextMenu',
+  Dialog: 'demo=Dialog',
+  Field: 'demo=Field',
+  Forms: 'demo=Forms',
+  Group: 'demo=Group',
+  Headings: 'demo=Headings',
+  Image: 'demo=Image',
+  Inputs: 'demo=Inputs',
+  Label: 'demo=Label',
+  LinearGradient: 'demo=LinearGradient',
+  ListItem: 'demo=ListItem',
+  Menu: 'demo=Menu',
+  Popover: 'demo=Popover',
+  Progress: 'test=ProgressFirstPaint',
+  RadioGroup: 'demo=RadioGroup',
+  ScrollView: 'test=ScrollViewRefCase',
+  Select: 'demo=Select',
+  Separator: 'demo=Separator',
+  Shapes: 'demo=Shapes',
+  Sheet: 'demo=Sheet',
+  Slider: 'demo=Slider',
+  Spinner: 'demo=Spinner',
+  Stacks: 'demo=Stacks',
+  Switch: 'demo=Switch',
+  Tabs: 'demo=Tabs',
+  Text: 'demo=Text',
+  Toast: 'test=ToastMultipleCase',
+  ToggleGroup: 'demo=ToggleGroup',
+  Tooltip: 'demo=Tooltip',
+}

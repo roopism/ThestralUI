@@ -1,0 +1,114 @@
+# provider public props
+
+## `@thestralui/animate-presence:PresenceContext`, `@thestralui/animate-presence:PresenceContext.Provider`, `@thestralui/ui:PresenceContext`, `@thestralui/ui:PresenceContext.Provider`, `thestralui:PresenceContext`, `thestralui:PresenceContext.Provider`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `value` | `PresenceContextProps \| null` |
+
+## `@thestralui/animate-presence:PresenceContext.Consumer`, `@thestralui/ui:PresenceContext.Consumer`, `thestralui:PresenceContext.Consumer`
+
+| Property | Type |
+| --- | --- |
+| `children` | `(value: PresenceContextProps \| null) => ReactNode` |
+
+## `@thestralui/animate-presence:ResetPresence`, `@thestralui/ui:ResetPresence`, `thestralui:ResetPresence`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `disable?` | `boolean \| undefined` |
+
+## `@thestralui/core:ClientOnly`, `@thestralui/ui:ClientOnly`, `thestralui:ClientOnly`
+
+| Property | Type |
+| --- | --- |
+| `enabled?` | `boolean \| undefined` |
+| `children` | `any` |
+
+## `@thestralui/core:ClientOnlyContext`, `@thestralui/core:ClientOnlyContext.Provider`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `value` | `boolean` |
+
+## `@thestralui/core:ClientOnlyContext.Consumer`
+
+| Property | Type |
+| --- | --- |
+| `children` | `(value: boolean) => ReactNode` |
+
+## `@thestralui/core:ComponentContext`, `@thestralui/ui:ComponentContext`, `thestralui:ComponentContext`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `value` | `ComponentContextI` |
+
+## `@thestralui/core:ComponentContext.Provider`, `@thestralui/ui:ComponentContext.Provider`, `thestralui:ComponentContext.Provider`
+
+| Property | Type |
+| --- | --- |
+| `animatedText?` | `AnimatedTextChannel \| null \| undefined` |
+| `animationDriver?` | `AnimationDriver<AnimationConfig> \| null \| undefined` |
+| `children?` | `ReactNode` |
+| `disableSSR?` | `boolean \| undefined` |
+| `inText?` | `boolean \| undefined` |
+| `insets?` | `{ top: number; right: number; bottom: number; left: number; } \| null \| undefined` |
+| `language?` | `Partial<{ [x: string]: FontLanguages; }> \| null \| undefined` |
+| `parentFontSize?` | `number \| undefined` |
+| `parentLineHeight?` | `` number \| "normal" \| `${number}px` \| undefined `` |
+| `scope?` | `string \| undefined` |
+| `setParentFocusState?` | `ComponentSetStateShallow \| null \| undefined` |
+| `value` | `ComponentContextI` |
+
+## `@thestralui/core:ComponentContext.Consumer`, `@thestralui/ui:ComponentContext.Consumer`, `thestralui:ComponentContext.Consumer`
+
+| Property | Type |
+| --- | --- |
+| `children` | `(value: ComponentContextI) => ReactNode` |
+
+## `@thestralui/core:Configuration`, `@thestralui/ui:Configuration`, `thestralui:Configuration`
+
+| Property | Type |
+| --- | --- |
+| `animationDriver?` | `AnimationDriver \| null \| undefined` |
+| `disableSSR?` | `boolean \| undefined` |
+| `children` | `ReactNode` |
+
+## `@thestralui/core:GroupContext`, `@thestralui/core:GroupContext.Provider`, `@thestralui/ui:GroupContext`, `@thestralui/ui:GroupContext.Provider`, `thestralui:GroupContext`, `thestralui:GroupContext.Provider`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `value` | `AllGroupContexts \| null` |
+
+## `@thestralui/core:GroupContext.Consumer`, `@thestralui/ui:GroupContext.Consumer`, `thestralui:GroupContext.Consumer`
+
+| Property | Type |
+| --- | --- |
+| `children` | `(value: AllGroupContexts \| null) => ReactNode` |
+
+## `@thestralui/core:ThestralUIProvider`
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `className?` | `string \| undefined` |
+| `config?` | `ThestralUIInternalConfig<GenericTokens, GenericThemes, GenericShorthands, GenericMedia, GenericAnimations, GenericFonts, GenericThestralUISettings, GenericSizing, string> \| undefined` |
+| `disableInjectCSS?` | `boolean \| undefined` |
+| `insets?` | `{ top: number; right: number; bottom: number; left: number; } \| undefined` |
+| `isSubtreeRoot?` | `boolean \| undefined` |
+| `defaultTheme` | `string \| null \| undefined` |
+
+## `@thestralui/core:ThestralUIRoot`
+
+| Property | Type |
+| --- | --- |
+| `isRootRoot?` | `boolean \| undefined` |
+| `passThrough?` | `boolean \| undefined` |
+| `style?` | `CSSProperties \| undefined` |
+| `children` | `ReactNode` |
+| `theme` | `string` |

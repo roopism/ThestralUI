@@ -1,0 +1,14 @@
+{
+  "name": "@thestralui/configs-test",
+  "version": "3.3.3",
+  "private": true,
+  "scripts": {
+    "generate": "thestralui generate",
+    "generate-prompt": "thestralui generate-prompt"
+  },
+  "dependencies": {
+    "@thestralui/cli": "workspace:*",
+    "@thestralui/config": "workspace:*",
+    "thestralui": "workspace:*"
+  }
+}

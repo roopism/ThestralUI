@@ -1,0 +1,11 @@
+appId: com.thestralui.thestraluikitchensink
+tags:
+  - component
+---
+- runFlow: OpenApp.yaml
+- scrollUntilVisible:
+    element: 'Sheet'
+- tapOn: 'Sheet'
+- assertVisible: 'Open'
+# Test: sheet opens when button tapped
+- tapOn: 'Open'

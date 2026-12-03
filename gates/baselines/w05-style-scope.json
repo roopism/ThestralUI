@@ -1,0 +1,292 @@
+{
+  "entries": [
+    {
+      "fingerprint": "bd43f41bec98a4cc10689dd1aaaa2a88d07da14f1583d8f0f40d3eef43e8155c",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f3dcc8476df1c2d1d5d50249c3c09d29f9288daa0a44fa4d904ae9cc0c761f43",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d1b2141fee2678e96af71e32615168f16e56a94d31e3c6958b41c2c2fbb8a4af",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "aaa126bf67941b2ea0032114f3dbaafdd0efb37969f8d8c7eddacc96de825fce",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dabb8287db853004107f9708b7c71a1f3d1bc7a1162c0d20819cbec6be7aa0c5",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f2311635bf26dfd64966774a4b02b1bcd4d014432e2e188cc701eb97b3098398",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5a69a4aea18eda9cc97cd8ebda743fab7d7183b428f01d3dc8f8a9d4c3407647",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "341b4c21a52cca6868dbcd170fe294b7c11dea5fbcfce7d649496b71839d8f73",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b8e21c31edcb077408ef45c27486546a1a2025527a7ed5e31b6b8f43c49738cc",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8b63aaea36ced6c59244b19df56dc884430eb8fc824924395ee9f8548169588f",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e92c478d6c01b3f197a681d2d4d88e0323064f75c3510035346766967eb4212e",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0c29e815b3731fcf317c3bcb096c40a591128f9c4bf5a9dd824f9af4d142040a",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0c07802700ea45bfe1015c8345ead78d49db3a90fc40fe8c23853124ed48aff6",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c665f2bbd2060f494480d8f1b42bfcb196f1a95248f29a886414646f38429cf3",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5ecb1dd8bcfc78993c98dd7403a0b36e8e79ce2d63abb4318e9d11dd5fa546a7",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "237e95153d8667d68ce0e1ad855b7c1153958c68c46aca075fb3384295ae8119",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "592ed57f2162292f672e3de902321962b9894c3ebf954aed728c6de90f7268a8",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "39eb2c3bfadd6777721182ff53ef9987f66b80898475fb7d4345572e4bbcf0ba",
+      "path": "code/core/core/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9f9f7946385ac971a57b8decd3b979a750c0339cded9ef66c831902be2618012",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "248c729fefb6ab71edde55737d980f07f62407072d0a9af365acc0b7b68c3081",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0aee3b2483342dbd5321b81fdbdae6b84c7bd20ad8fd08eced25ac33d2a38a90",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6f0d9a6951b381fcfd722ae96429a1a6aefa38a3689fc384d053974e95bbfa14",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "11732fa5209e5981d8c88dd73e827e3e354223c0b7ee4652e42aaef1b3ba72cd",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "50c0d6e720e8c0e13bda4af6cf7e33f8341219b2407acf39e87648cdc321b74c",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "690cda2a1ba264b7a603d8c2c15bb976aa0974973a3fa63a8d98a91308f24f52",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4661651d0e2ae326b988432e5a81a9d0863807d235ca9cbed4fb5c6f3bc6abf9",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "eefc620d637b4cfb6390ac2e2b59e8585b3e0f73c447eb63657297dcb73b58c3",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d6b64033f33fd0a5b4a723ea5cb942a072ee885582a914563b8efc7ea5e9e23b",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8317155e1201cb1f9a66938ff97794a344d263150838cb3d8f8af4dd1fd1fc6c",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8c1e8fc808f5c50beadf0b5511ee8a3eff7f09cc96f43f3026539bd8efce1a30",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "35481c774f8ff6cbfd3b9e941029e4da20173ea8252f5bf0b6589bbf60fe9530",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b9d77b68df70664afcb4330eadc84d72d21419fa034ec22849c0ebc7fc6a3879",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bf90b98b1b735a4ba2048c4f0576c39069b08269256b45a588912f9e755111b1",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "362fa9485efffdf074a550e415e92105451a3db4c191132fc6c5bf88421c4e03",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b46e013bdf1fb86248b9ad3227a74e7a10cdf7aef767216922e20e9df173414b",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "557bb5b3a73d2effa3fd52403325e8e888bcad6d28bd9bb89f76aeb8cfc70929",
+      "path": "code/core/web/reset.css",
+      "rule": "style-scope",
+      "owner": "thestral-ui",
+      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

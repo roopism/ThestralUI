@@ -1,0 +1,4 @@
+# @thestralui/react-native-media-driver
+
+[. types] types/index.d.ts
+matchMedia = matchMedia: MatchMedia

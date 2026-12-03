@@ -1,0 +1,126 @@
+import { expect, test, type Page } from '@playwright/test'
+import { getComputedScale, getComputedTranslateX, setupPage } from './test-utils'
+
+/**
+ * Tests for animated properties responding to media query changes.
+ *
+ * This tests the useStyleEmitter path which allows style updates without re-renders.
+ * When media queries change, the animation driver receives new styles and must
+ * update the DOM accordingly.
+ */
+
+async function getScale(page: Page, testId: string): Promise<number> {
+  return getComputedScale(page, `[data-testid="${testId}"]`)
+}
+
+// poll until scale reaches expected value (spring animations may be slow in CI)
+async function waitForScale(
+  page: Page,
+  testId: string,
+  expected: number,
+  tolerance = 0.05,
+  timeoutMs = process.env.CI ? 5000 : 2000
+): Promise<number> {
+  const start = Date.now()
+  let last = -1
+  while (Date.now() - start < timeoutMs) {
+    last = await getScale(page, testId)
+    if (Math.abs(last - expected) <= tolerance) return last
+    await page.waitForTimeout(50)
+  }
+  return last
+}
+
+async function getTranslateX(page: Page, testId: string): Promise<number> {
+  return getComputedTranslateX(page, `[data-testid="${testId}"]`)
+}
+
+test.describe('Animations With Media Queries', () => {
+  test.beforeEach(async ({ page }) => {
+    await setupPage(page, { name: 'AnimationsWithMediaQueriesCase', type: 'useCase' })
+  })
+
+  test('scale applies at large viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    const scale = await waitForScale(page, 'test-scale', 1)
+    expect(scale, 'scale should be 1 at large viewport').toBeCloseTo(1, 1)
+  })
+
+  test('scale applies at small viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 800 })
+    const scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'scale should be 0.75 at sm').toBeCloseTo(0.75, 1)
+  })
+
+  test('scale updates when resizing from large to small', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    let scale = await waitForScale(page, 'test-scale', 1)
+    expect(scale, 'large viewport: scale=1').toBeCloseTo(1, 1)
+
+    await page.setViewportSize({ width: 600, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'small viewport: scale=0.75').toBeCloseTo(0.75, 1)
+  })
+
+  test('scale updates when resizing from small to large', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 800 })
+    let scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'small viewport: scale=0.75').toBeCloseTo(0.75, 1)
+
+    await page.setViewportSize({ width: 1200, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 1)
+    expect(scale, 'large viewport: scale=1').toBeCloseTo(1, 1)
+  })
+
+  test('scale updates on multiple resize cycles', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    await waitForScale(page, 'test-scale', 1)
+
+    // cycle 1: large -> small -> large
+    await page.setViewportSize({ width: 600, height: 800 })
+    let scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'cycle 1 small: scale=0.75').toBeCloseTo(0.75, 1)
+
+    await page.setViewportSize({ width: 1200, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 1)
+    expect(scale, 'cycle 1 large: scale=1').toBeCloseTo(1, 1)
+
+    // cycle 2
+    await page.setViewportSize({ width: 600, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'cycle 2 small: scale=0.75').toBeCloseTo(0.75, 1)
+
+    await page.setViewportSize({ width: 1200, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 1)
+    expect(scale, 'cycle 2 large: scale=1').toBeCloseTo(1, 1)
+
+    // cycle 3
+    await page.setViewportSize({ width: 600, height: 800 })
+    scale = await waitForScale(page, 'test-scale', 0.75)
+    expect(scale, 'cycle 3 small: scale=0.75').toBeCloseTo(0.75, 1)
+  })
+
+  test('translateX updates on resize', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    await page.waitForTimeout(1000)
+
+    let x = await getTranslateX(page, 'test-translate')
+    expect(x, 'large viewport: x=10').toBeCloseTo(10, 0)
+
+    await page.setViewportSize({ width: 600, height: 800 })
+    await page.waitForTimeout(1000)
+
+    x = await getTranslateX(page, 'test-translate')
+    expect(x, 'small viewport: x=50').toBeCloseTo(50, -1) // precision -1 allows ±5
+  })
+
+  test('combined scale + translate updates on resize', async ({ page }) => {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    let scale = await waitForScale(page, 'test-combined', 1)
+    expect(scale, 'large viewport: scale=1').toBeCloseTo(1, 1)
+
+    await page.setViewportSize({ width: 600, height: 800 })
+    scale = await waitForScale(page, 'test-combined', 0.75)
+    expect(scale, 'small viewport: scale=0.75').toBeCloseTo(0.75, 1)
+  })
+})

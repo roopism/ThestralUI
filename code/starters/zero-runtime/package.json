@@ -1,0 +1,41 @@
+{
+  "name": "zero-runtime-starter",
+  "version": "3.3.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:vite": "NODE_ENV=production vite build --outDir dist-vite",
+    "build:next": "NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production next build --webpack",
+    "build:metro:island": "THESTRALUI_ZERO_ISLAND=DetailsIsland NODE_ENV=production metro build .thestralui/zero/DetailsIsland.entry.js --out public-metro/thestralui-islands/DetailsIsland.js --platform web --dev false --config metro.config.cjs",
+    "build:metro": "NODE_ENV=production metro build src/metro-main.tsx --out dist-metro/main.js --platform web --dev false --config metro.config.cjs",
+    "measure": "node scripts/measure.mjs",
+    "measure:update-baseline": "node scripts/measure.mjs --update-baseline",
+    "start:vite": "vite preview --outDir dist-vite --port 7890 --strictPort",
+    "start:next": "NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production next start --port 7891",
+    "start:metro": "node scripts/metro-serve.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@thestralui/config": "workspace:*",
+    "@thestralui/core": "workspace:*",
+    "@thestralui/sheet": "workspace:*",
+    "thestralui": "workspace:*"
+  },
+  "devDependencies": {
+    "@babel/preset-react": "^7.24.7",
+    "@babel/preset-typescript": "^7.26.0",
+    "@playwright/test": "1.65.2",
+    "@thestralui/metro-plugin": "workspace:*",
+    "@thestralui/next-plugin": "workspace:*",
+    "@thestralui/static": "workspace:*",
+    "@thestralui/vite-plugin": "workspace:*",
+    "metro": "0.84.4",
+    "metro-config": "0.84.4",
+    "next": "16.4.6",
+    "react-dom": "19.3.0",
+    "vite": "^8.2.2"
+  },
+  "peerDependencies": {
+    "react-dom": "*"
+  }
+}

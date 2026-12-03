@@ -1,0 +1,28 @@
+{
+  "id": "tabs.select-details",
+  "fixture": "W12Tabs",
+  "steps": [
+    {
+      "act": "activate",
+      "target": {
+        "role": "tab",
+        "name": "Details"
+      }
+    },
+    {
+      "expect": "selected",
+      "target": {
+        "role": "tab",
+        "name": "Details"
+      },
+      "value": true
+    },
+    {
+      "expect": "visible",
+      "target": {
+        "role": "text",
+        "name": "Workspace preferences"
+      }
+    }
+  ]
+}

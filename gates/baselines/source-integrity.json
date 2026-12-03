@@ -1,0 +1,532 @@
+{
+  "entries": [
+    {
+      "fingerprint": "7b41cd4039f0a5d6934a9a9595d6b3f563f121a8213bc1dd238a971520e45496",
+      "path": "code/compiler/static-tests/tests/babel.web.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native border shorthand support is pending and the compiler fixture currently uses separate border properties.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "00926da7bd8066cba51d6065b11eb894f9c1cf692ff43d621369c475169a933c",
+      "path": "code/compiler/static-tests/tests/bailoutMetric.web.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The compiler bailout metric requires the BAILOUT_METRIC profiling lane.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0d43eb48d17917f0cedea2db48ac73472f22283c697780f5ba8b9e6d8ed8872a",
+      "path": "code/compiler/static-tests/tests/domCompiledRuntime.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native runtime tag comparison is registered as an expected failure in the compiler convergence suite.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c081f02085abe4513b52834ec3e859055e79a6abfc94b6df8fe8691fc30ad623",
+      "path": "code/core/core-test/componentProps.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The legacy native animation-props suite disables these render cases pending a working native fixture.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f52b9c1e198160a4b639d589941035927ac76a2924c294a2ef136667555a723e",
+      "path": "code/core/core-test/componentProps.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The legacy native animation-props suite disables these render cases pending a working native fixture.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "855bf516d2b2b9a2d16f5ce965be2c61618bf2fc5ff263505b749496bd8f5d1b",
+      "path": "code/core/core-test/getCSSBench.web.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "CSS generation benchmarks run under the GETCSS_BENCH instrumentation flag.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "015cf498bf492100f18f7fd26d1c604e0fcbbc906ff3dfb214f015b423257b00",
+      "path": "code/core/core-test/renderLoopBench.web.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Render-loop measurements run under the RENDER_BENCH instrumentation flag.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fdaece90bac8b9e50131cb60ed9d0d72cbd5c8a1d498bab0a59cc14f48e7de5e",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "329cc734730d0258e4d4d72fc721cf8bebd7f8e21eacf04c619d1d5202ee7ab7",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4896ceb52386213dfa84e76f0e2056a6553988a246a545defadb8bdb95fa6f08",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ca7019046a2eb91a7bb8afc5e6a909acde50fb0908e9813f03be444b512f8620",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d644c7d11465b0e0df8e17aa5d5341fd7e686404f310c337cb48e84c3c24ce5f",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a34093f7d1eedd9726807be3c1ec3685fbd6f1ea0d27119184343f2e04d46675",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "334587f976077d052e0f1fb6b8f1bddc078ce4ef63186a8f745d72d895534ec4",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "Native event and shadow alignment cases record expected failures until the documented migration lands.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c7a9084f4ea022f48fb3f83bd8bdd11b7d18cca7193869e7171acb4e4d93afb6",
+      "path": "code/core/core-test/webAlignment.web.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The web alignment suite defers the deprecation assertion for legacy shadow properties.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5b56e4a5ec0c0d651952ea7d2ba311ccd106061e62fc2a50048709ea148ce3de",
+      "path": "code/kitchen-sink/.env.production",
+      "rule": "private-file",
+      "owner": "thestral-ui",
+      "reason": "The kitchen-sink build reads NODE_ENV and __DEV__ defaults from this tracked production fixture.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "df925c707c68e7b095815461bf08f2ec70710081d929fe2f36158e476ee530c6",
+      "path": "code/kitchen-sink/e2e/GroupPressNative.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The Detox fixture documents unreliable press event delivery in the iOS simulator.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b1d3d8f920fb367af53e767b160eadd2286a42e64b3ee6ed6e7a0ddc16c09f4f",
+      "path": "code/kitchen-sink/e2e/PointerEvents.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native drag and pointer-capture assertions depend on gestures the current Detox fixture does not reliably produce.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "951bff099f3e693161598b8c749c778a9e0ac28b29f41584a48ffea4e6b9fb1d",
+      "path": "code/kitchen-sink/e2e/PointerEvents.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native drag and pointer-capture assertions depend on gestures the current Detox fixture does not reliably produce.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ef0f54f5a3b27e4721af521cc368324495dfc1e8f580f058a0759bcaf6484f8c",
+      "path": "code/kitchen-sink/e2e/PressStyleNative.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The simulator press-style fixture awaits reliable native press event delivery.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b8fcce44e0d6a1cade79797196d91d6d4532f86966b1cdb2662df68010ef95fb",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native sheet fixture defers scroll-versus-drag gesture assertions pending simulator coverage.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5ea02bb201ae7d0004d3b424204a0c1343d7a259268a169fa4aaaf155f2b9ddc",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native sheet fixture defers scroll-versus-drag gesture assertions pending simulator coverage.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3f21706c1ceb9e75db62be4d5a66a360499f5586cbb61808186290234844bfc3",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native sheet fixture defers scroll-versus-drag gesture assertions pending simulator coverage.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1b7ff01c01ffde7a0159022de8e1e0bdb71ecf44da4fd341bcd56644d787f5ae",
+      "path": "code/kitchen-sink/e2e/SheetKeyboardDrag.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The native keyboard and sheet gesture fixture defers this simulator-dependent suite.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a841eb1557785b5b6e54090f8966af284efdbaff7ffe0055a02b6964749c46a7",
+      "path": "code/kitchen-sink/tests/AnimatedDOMProps.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing AnimatedDOMProps.animated fixture limits execution for the documented case “Only the Reanimated project uses the tested custom web wrapper”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "657430c414940c1bb0e4fe23e11b57e2df422d5b3afd6bbe3ec79b272ab12efb",
+      "path": "code/kitchen-sink/tests/AnimationBehavior.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing AnimationBehavior.animated case bypasses an unsupported configuration (driver !== 'css'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ad99b871e4e5d5e4a506fb101787eb067ce2b3226fd3585e52aa5e65b3bad062",
+      "path": "code/kitchen-sink/tests/CSSAnimatedNumberCompletion.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing CSSAnimatedNumberCompletion.animated fixture limits execution for the documented case “this is the H3 CSS-driver rAF completion contract”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "80b531d205e568fc49fa9f9277d3aafbfc4079c05129021a9390984549ceb81d",
+      "path": "code/kitchen-sink/tests/CSSAnimationLifecycle.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing CSSAnimationLifecycle.animated fixture limits execution for the documented case “CSS driver lifecycle contract”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b03a8c9245053880102e7b6e746682e8c930ccefecc4e7920373f20253c50bf3",
+      "path": "code/kitchen-sink/tests/ClickDuringEnter.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ClickDuringEnter.animated fixture limits execution for the documented case “CSS transitions handle mid-flight interruption differently — this tests WAAPI behavior”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4e2a1e98bb83b69e6f1c59cd76cf5b261f43cebfd63097ef55668311559ec79c",
+      "path": "code/kitchen-sink/tests/DriverConditionedDiscrete.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing DriverConditionedDiscrete.animated fixture limits execution for the documented case “only the motion driver receives conditioned values inline on web”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3b581d3e04fabd9b07267974ed26c61d21e2f50d8eba6d34cb400fd7ff7a93a6",
+      "path": "code/kitchen-sink/tests/DriverDisableAnimationProps.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing DriverDisableAnimationProps.animated fixture limits execution for the documented case “only motion driver benefits from this optimization on web”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "67fa6849b3a1ff67451680b979cef6226c20ff6555acbaab56ed97fc3cc35266",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ExitCompletion.animated case bypasses an unsupported configuration (driver === 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1c6ad9218ed70477fb55cce784954746a251ff4c0f1e46895a3623846b68cf34",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ExitCompletion.animated case bypasses an unsupported configuration (driver === 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "01cd3a3a3b12144390600eb0531f16d1d2a3eaaa476c3d861bbfe36bc6fd4afa",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ExitCompletion.animated case bypasses an unsupported configuration (driver !== 'css'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8e0de048270e572d6eb2504bc877529824d2c0b8cd18f61fb569ca9d3e12a51a",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ExitCompletion.animated case bypasses an unsupported configuration (driver !== 'css'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0de76f674b9d57d26c5a40edb25d7146f4816bf5afd4207385318e67e49ee06c",
+      "path": "code/kitchen-sink/tests/ExitTimingCheck.animated.test.ts",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing ExitTimingCheck.animated fixture limits execution for the documented case “native driver has element detection issues on web”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "965a91228f09535aa4c6fe20b5fda761e8121467c8876793fbf44cdb4c73864e",
+      "path": "code/kitchen-sink/tests/LogoDotInterrupt.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing LogoDotInterrupt.animated fixture limits execution for the documented case “Reanimated driver has larger frame jumps during rapid position changes on web”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "904f2d3f78c2f70a8bf6b5bfdeda4c5bf282362993a2908e94fb3a86440b74aa",
+      "path": "code/kitchen-sink/tests/MotionLinkedBenchmark.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing MotionLinkedBenchmark.animated fixture limits execution for the documented case “Motion driver linked-value profile”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b7da0c830542432889e28d44f16405c7f60460733bac8948e5016f623891ce09",
+      "path": "code/kitchen-sink/tests/MotionSSRHydration.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing MotionSSRHydration.animated fixture limits execution for the documented case “Reanimated hydrates through a different path (hasAnimationThatNeedsHydrate)”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bef5c20f67b2fd55577760b6fd7b6c786d8aef86969fe5638913ee3cf9a37e68",
+      "path": "code/kitchen-sink/tests/PopoverAnimatePosition.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The reopened popover positions correctly on the site but the fixture documents a test setup discrepancy.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a938f65423fa63d710c9d55cc85a4a4a9cba9f222de4d07b86613889f4a71e69",
+      "path": "code/kitchen-sink/tests/PopoverHoverableScoped.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing PopoverHoverableScoped.animated case bypasses an unsupported configuration (driver !== 'css' && driver !== 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2649c7f703692d4ca4ef5b8e3978af9c369699b1726f9e6ca0da6c0e2eaea6f2",
+      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing PopoverHoverableStress fixture limits execution for the documented case “flaky on slow CI runners”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "853170c4ce040037345a13289433ce3d5cb80d762eeb9a5a8004272e2f113ad7",
+      "path": "code/kitchen-sink/tests/PopoverMiddlewareSkipRegression.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing PopoverMiddlewareSkipRegression.animated case bypasses an unsupported configuration (driver !== 'css' && driver !== 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d4dff7387856f0dc69c26fe6c7412e7f852c291a14bad80b32baaef5f02e75d7",
+      "path": "code/kitchen-sink/tests/PopoverScopedPositionGlitch.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing PopoverScopedPositionGlitch.animated case bypasses an unsupported configuration (driver !== 'css' && driver !== 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3e32bba142231141b1cc258cc55c2bbefac677f7828ec65c63ebc2387852b690",
+      "path": "code/kitchen-sink/tests/PseudoTransition.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing PseudoTransition.animated fixture limits execution for the documented case “Reanimated-specific config cache regression coverage”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c61ab3f0612d21182af336206eb97c7e0a39941e4bc7e163c73de11db4271b43",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetAnimation.animated fixture limits execution for the documented case “transitionConfig prop works without animation prop”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "25ef53b3b11eb71591dbad2265931193179a959f337b2dc7b7a8836a2be05475",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetAnimation.animated fixture limits execution for the documented case “transitionConfig not supported by CSS animation driver”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "67c3902ab9c6ab2143515984493b756741d244d52c12997cb727c0c26b9ac2d3",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetAnimation.animated fixture limits execution for the documented case “transitionConfig not supported by CSS animation driver”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a010f0b317d8199e3612cb6e26dc008db7c8c02cde1dd2bc51c8db4060d1a6f1",
+      "path": "code/kitchen-sink/tests/SheetDrag.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetDrag.animated fixture limits execution for the documented case “dragging up from lower snap point returns to higher”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "112be2d6cf942043a71b0beb4b12ab96f2bd294813fcc6b8f062797db338e5c8",
+      "path": "code/kitchen-sink/tests/SheetDragResist.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetDragResist.animated case bypasses an unsupported configuration (driver === 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fdc049e520d15bda883066b6d961aa313cdfd66392efa2e8a7b83be94a4c504d",
+      "path": "code/kitchen-sink/tests/SheetScrollableDrag.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetScrollableDrag.animated fixture limits execution for the documented case “trusted touch dispatch uses Chromium CDP”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a61f1a833936f75f1eff131fa5f5fa2739e2e963b98e2b83bcb151ba2ec4f911",
+      "path": "code/kitchen-sink/tests/SheetScrollableDrag.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetScrollableDrag.animated fixture limits execution for the documented case “trusted touch dispatch uses Chromium CDP”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "518eee0dec1863f4198138b8ee1befa3718e1de70d2d5cd4bed620f7ae940f48",
+      "path": "code/kitchen-sink/tests/SheetSnapPointsFit.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing SheetSnapPointsFit.animated fixture limits execution for the documented case “dialog adapts to sheet on small screens and closes properly”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e433bf8c2aae9d7e06bf015a4a566c652aee6a70fd6f71873bfe79a396bd25ed",
+      "path": "code/kitchen-sink/tests/StyleValidation.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing StyleValidation fixture limits execution for the documented case “screenshot baseline committed for darwin only; linux bootstrap = tracked follow-up (add an artifact-upload of the snapshots dir, commit the png, remove this skip)”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "267f2b70e8e8a57c0b4253e99e84499f9bba9935b6e73ef4ea982ad0413e3828",
+      "path": "code/kitchen-sink/tests/StyledButtonVariantPseudoMerge.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing StyledButtonVariantPseudoMerge.animated fixture limits execution for the documented case “css”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "afb7679cd2744cb27a9bd71e8eed6ddfae5ffd97d9628ab975b4a490c956e966",
+      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TabHoverAnimation.animated fixture limits execution for the documented case “reanimated exit incomplete after rapid sweep”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4eec8ec13b49874689216855c8f7ece5107d0b5c13dbbc28c1f269bce65d9e81",
+      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TabHoverAnimation.animated fixture limits execution for the documented case “reanimated hover timing causes close events during trigger switch”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "757dc9484a4806589ca22134728eea37b5d8515c5c72c32940550ed98dcc058c",
+      "path": "code/kitchen-sink/tests/TabHoverPositionSmooth.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TabHoverPositionSmooth.animated fixture limits execution for the documented case “Reanimated driver has larger frame jumps during rapid position changes on web”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "02b6e693de0b102078638046d75501d183e4628aa4e1904890f05ccf40cfd531",
+      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TooltipAnimation.animated case bypasses an unsupported configuration (animationDriver && animationDriver !== 'css'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2cfd0a90294733f51de9586b305666e5e43b2963b330c408a10744b13ed509ce",
+      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TooltipAnimation.animated fixture limits execution for the documented case “arrow has proper size (not tiny)”.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "71aa9a33f7de4b58bbec39826a57a188caaafb7a253726e0667dabeb2d477771",
+      "path": "code/kitchen-sink/tests/TooltipGlobalPattern.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TooltipGlobalPattern.animated case bypasses an unsupported configuration (driver !== 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5fc055193576da466665a82200599bab4c9f4e6dd2f0eff3d8f4dea130e7f90b",
+      "path": "code/kitchen-sink/tests/TooltipPositionJump.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The existing TooltipPositionJump.animated case bypasses an unsupported configuration (driver !== 'motion'). Review its project matrix before enabling it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "54efc5e1fb7e60e1a3aa636eb5a697e29f2be76acfffb88643eaaf0d5fb36ea6",
+      "path": "code/kitchen-sink/tests/TransitionEnterExit.animated.test.tsx",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The enter/exit transition props suite is marked fixme pending its implementation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a2b6ca8f033773c47b223e01c763f96b37b0e5ce7db8077b30c30faaec69bb79",
+      "path": "code/tests/integration/tests/simple.integration.test.js",
+      "rule": "test-modifier",
+      "owner": "thestral-ui",
+      "reason": "The Tailwind integration suite defers its D3 layer contract during the DOM grammar migration.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c6f4800bdc4620222cf53870c5212fc2fe9885b6eb9bc009a3dbce595333b970",
+      "path": "code/tests/next-site/.env.development",
+      "rule": "private-file",
+      "owner": "thestral-ui",
+      "reason": "The Next.js integration fixture uses three development flags from this file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a9e1ef49501b62e3c2c5ec0c195fbf1881089c6e6f818a2417aaf15648fa6119",
+      "path": "code/tests/next-site/.env.local.example",
+      "rule": "private-file",
+      "owner": "thestral-ui",
+      "reason": "The Next.js integration fixture documents local service configuration in this dotenv example.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

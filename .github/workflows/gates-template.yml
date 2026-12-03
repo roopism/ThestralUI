@@ -1,0 +1,51 @@
+# Copy the following caller to gates-<slug>.yml and replace w00 with your workstream.
+# Keep each workstream's tests and gates in its root package script.
+#
+# name: W00 quality gates
+# on: [push, pull_request, merge_group]
+# permissions:
+#   contents: read
+# jobs:
+#   gates:
+#     uses: ./.github/workflows/gates-template.yml
+#     with:
+#       script: gates:w00
+
+name: Workstream quality gates
+on:
+  workflow_call:
+    inputs:
+      script:
+        description: Root package script for this workstream
+        required: true
+        type: string
+      retain-sbom:
+        description: Retain the production dependency inventory
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ (inputs.script == 'gates:w08' || inputs.script == 'gates') && '0' || '1' }}
+      - uses: ./.github/actions/install
+      - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08'
+        run: bunx --no-install playwright install --with-deps --only-shell chromium
+      - if: inputs.script == 'gates'
+        run: bunx --no-install playwright install --with-deps chromium firefox webkit
+      - run: bun run "$GATE_SCRIPT"
+        env:
+          GATE_SCRIPT: ${{ inputs.script }}
+          THESTRALUI_SBOM_PATH: ${{ inputs.retain-sbom && format('{0}/production.cdx.json', runner.temp) || '' }}
+          W08_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || format('origin/{0}', github.event.repository.default_branch) }}
+      - if: inputs.retain-sbom
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: production-sbom
+          path: ${{ runner.temp }}/production.cdx.json
+          if-no-files-found: error

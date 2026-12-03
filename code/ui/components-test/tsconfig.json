@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "include": [
+    "*.ts",
+    "*.tsx",
+    "../../kitchen-sink/src/usecases/CombinedFormScreen.tsx"
+  ],
+  "references": [{ "path": "../../demos" }],
+  "exclude": [
+    "types",
+    "dist"
+  ]
+}

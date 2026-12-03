@@ -1,0 +1,159 @@
+import { X } from '@thestralui/local-icons'
+import { useState } from 'react'
+import {
+  Adapt,
+  Button,
+  Dialog,
+  Fieldset,
+  Input,
+  Label,
+  Paragraph,
+  Sheet,
+  TooltipSimple,
+  View,
+  XGroup,
+  XStack,
+} from 'thestralui'
+import { SelectDemoContents } from './SelectDemo'
+
+type DialogMode = 'plain' | 'adapt' | 'keepMounted'
+
+export function DialogDemo() {
+  const [mode, setMode] = useState<DialogMode>('plain')
+
+  return (
+    <View gap="4" justify="center" items="center">
+      <XGroup>
+        <XGroup.Item>
+          <Button
+            size="sm"
+            theme={mode === 'plain' ? 'brand' : undefined}
+            onPress={() => setMode('plain')}
+          >
+            Plain
+          </Button>
+        </XGroup.Item>
+        <XGroup.Item>
+          <Button
+            size="sm"
+            theme={mode === 'adapt' ? 'brand' : undefined}
+            onPress={() => setMode('adapt')}
+          >
+            Adapt to Sheet
+          </Button>
+        </XGroup.Item>
+        <XGroup.Item>
+          <Button
+            size="sm"
+            theme={mode === 'keepMounted' ? 'brand' : undefined}
+            onPress={() => setMode('keepMounted')}
+          >
+            Keep Mounted
+          </Button>
+        </XGroup.Item>
+      </XGroup>
+
+      <DialogInstance mode={mode} />
+    </View>
+  )
+}
+
+function DialogInstance({ mode }: { mode: DialogMode }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Dialog
+      modal
+      keepChildrenMounted={mode === 'keepMounted'}
+      open={open}
+      onOpenChange={setOpen}
+    >
+      <Dialog.Trigger asChild>
+        <Button>
+          <Button.Text>Show Dialog</Button.Text>
+        </Button>
+      </Dialog.Trigger>
+
+      {mode === 'adapt' && (
+        <Adapt when="max-md" platform="touch">
+          <Sheet
+            transition="medium"
+            zIndex={200000}
+            modal
+            dismissOnSnapToBottom
+            unmountChildrenWhenHidden
+          >
+            <Sheet.Container p="4" gap="4">
+              <Sheet.Background />
+              <Adapt.Contents />
+            </Sheet.Container>
+            <Sheet.Overlay
+              bg="background"
+              opacity="0.5 enter:0 exit:0"
+              transition="lazy"
+            />
+          </Sheet>
+        </Adapt>
+      )}
+
+      <Dialog.Portal>
+        <Dialog.Overlay
+          bg="background"
+          opacity="0.5 enter:0 exit:0"
+          transition={{
+            preset: 'quicker',
+            properties: 'transform, opacity',
+            opacity: { preset: 'quicker', spring: { overshootClamping: true } },
+          }}
+        />
+
+        <Dialog.FocusScope focusOnIdle>
+          <Dialog.Content
+            transition={{
+              preset: 'quicker',
+              opacity: { preset: 'quicker', spring: { overshootClamping: true } },
+            }}
+            x="enter:0 exit:0"
+            y="enter:20px exit:10px"
+            opacity="enter:0 exit:0"
+            scale="exit:0.95"
+            gap="4"
+          >
+            <Dialog.Title>Edit profile</Dialog.Title>
+            <Dialog.Description>
+              Make changes to your profile here. Click save when you're done.
+            </Dialog.Description>
+
+            <Fieldset gap="4" horizontal>
+              <Label w={64} htmlFor="name">
+                Name
+              </Label>
+              <Input flex={1} id="name" defaultValue="Nate Wienert" />
+            </Fieldset>
+
+            <Fieldset gap="4" horizontal>
+              <Label w={64} htmlFor="username">
+                <TooltipSimple label="Pick your favorite" placement="bottom-start">
+                  <Paragraph>Food</Paragraph>
+                </TooltipSimple>
+              </Label>
+              <SelectDemoContents />
+            </Fieldset>
+
+            <XStack self="flex-end" gap="4">
+              <Dialog.Close displayWhenAdapted asChild>
+                <Button theme="brand" aria-label="Close">
+                  Save changes
+                </Button>
+              </Dialog.Close>
+            </XStack>
+
+            <Dialog.Close asChild>
+              <Button position="absolute" r="3" size="xs" circular icon={X} />
+            </Dialog.Close>
+          </Dialog.Content>
+        </Dialog.FocusScope>
+      </Dialog.Portal>
+    </Dialog>
+  )
+}

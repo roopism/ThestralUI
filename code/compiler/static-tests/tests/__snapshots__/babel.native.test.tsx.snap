@@ -1,0 +1,277 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a hover clause on native stays on the runtime path 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test() {
+      return (
+        <YStack backgroundColor="red hover:green" />
+      )
+    }
+"
+`;
+
+exports[`a named group hover clause on native stays on the runtime path 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test() {
+      return (
+        <YStack group="row">
+          <YStack
+            backgroundColor="red group-hover/row:green"
+          />
+        </YStack>
+      )
+    }
+"
+`;
+
+exports[`a named group press clause on native stays on the runtime path 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test() {
+      return (
+        <YStack group="row">
+          <YStack
+            backgroundColor="red group-press/row:green"
+          />
+        </YStack>
+      )
+    }
+"
+`;
+
+exports[`a theme clause on native de-opts to the runtime path 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test() {
+      return (
+        <YStack backgroundColor="red dark:green" />
+      )
+    }
+"
+`;
+
+exports[`basic conditional extraction 1`] = `
+"
+    import { YStack } from 'thestralui'
+function __ThestralUINativeStyle120() { return __ThestralUINativeStyle120._ ?? (__ThestralUINativeStyle120._ = {"flexDirection":"column"}); } __ThestralUINativeStyle120();
+const __ThestralUINativeView = require('react-native').View;
+const __ThestralUIStableView120 = require('@thestralui/core')._withStableStyle(__ThestralUINativeView, (_theme, expressions) => [__ThestralUINativeStyle120._ ?? __ThestralUINativeStyle120(), expressions[0] ? {"backgroundColor":"red"} : {"backgroundColor":"blue"}], false, false);
+    let x = true
+    export function Test() {
+      return (
+        <>
+          <__ThestralUIStableView120 _expressions={[x]} />
+          <YStack {...x && { backgroundColor: 'red' }} />
+        </>
+      )
+    }
+"
+`;
+
+exports[`basic extraction 1`] = `
+"
+    import { YStack } from 'thestralui'
+function __ThestralUINativeStyle90() { return __ThestralUINativeStyle90._ ?? (__ThestralUINativeStyle90._ = {"flexDirection":"column","backgroundColor":"red"}); } __ThestralUINativeStyle90();
+const __ThestralUINativeView = require('react-native').View;
+    export function Test() {
+      return (
+        <__ThestralUINativeView style={__ThestralUINativeStyle90._ ?? __ThestralUINativeStyle90()} />
+      )
+    }
+"
+`;
+
+exports[`conditional font family lowers per-branch with per-family size resolution 1`] = `
+"
+  import { SizableText } from 'thestralui'
+function __ThestralUINativeStyle98() { return __ThestralUINativeStyle98._ ?? (__ThestralUINativeStyle98._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":21,"fontWeight":400,"letterSpacing":0,"lineHeight":31}); } __ThestralUINativeStyle98();
+const __ThestralUINativeText = require('react-native').Text;
+const __ThestralUIStableText98 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle98._ ?? __ThestralUINativeStyle98(), { "color": _theme["color"]?.get() }, expressions[0] ? {} : {"fontWeight":700,"lineHeight":29}], true, false);
+  export function Test({ compact }) {
+    return (
+      <__ThestralUIStableText98 _expressions={[compact]} >
+        Go
+      </__ThestralUIStableText98>
+    )
+  }
+"
+`;
+
+exports[`do NOT flatten dynamic values with theme access 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test(props) {
+      return (
+        <YStack bg='color' height={props.height}/>
+      )
+    }
+"
+`;
+
+exports[`do NOT flatten dynamic values with theme access, dynamic values, and conditional 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test(props) {
+      return (
+        <YStack bg={props.isLoading ? 'color' : 'red'} height={props.height}/>
+      )
+    }
+"
+`;
+
+exports[`do NOT flatten multiple dynamic values with theme access and conditional 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test(props) {
+      return (
+        <YStack bg={props.isLoading ? 'color' : 'red'} height={props.height} width={props.width}/>
+      )
+    }
+"
+`;
+
+exports[`dynamic ternary lowers per-branch, only the test survives 1`] = `
+"
+  import { View } from 'thestralui'
+function __ThestralUINativeStyle85() { return __ThestralUINativeStyle85._ ?? (__ThestralUINativeStyle85._ = {}); } __ThestralUINativeStyle85();
+const __ThestralUINativeView = require('react-native').View;
+const __ThestralUIStableView85 = require('@thestralui/core')._withStableStyle(__ThestralUINativeView, (_theme, expressions) => [__ThestralUINativeStyle85._ ?? __ThestralUINativeStyle85(), expressions[0] ? {"marginBottom":12} : {"marginBottom":0}], false, false);
+  export function Test(props) {
+    return (
+      <__ThestralUIStableView85 _expressions={[props !== 123]} />
+    )
+  }
+"
+`;
+
+exports[`flat transform props 1`] = `
+"
+    import { YStack } from 'thestralui'
+function __ThestralUINativeStyle99() { return __ThestralUINativeStyle99._ ?? (__ThestralUINativeStyle99._ = {"flexDirection":"column","transform":[{"translateX":10},{"translateY":20},{"rotate":"10deg"}]}); } __ThestralUINativeStyle99();
+const __ThestralUINativeView = require('react-native').View;
+const __ThestralUIStableView99 = require('@thestralui/core')._withStableStyle(__ThestralUINativeView, (_theme, expressions) => [__ThestralUINativeStyle99._ ?? __ThestralUINativeStyle99(), expressions[0] ? {"transform":[{"scale":1},{"translateX":10},{"translateY":20},{"rotate":"10deg"}]} : {"transform":[{"scale":2},{"translateX":10},{"translateY":20},{"rotate":"10deg"}]}], false, false);
+    export function Test(isLoading) {
+      return (
+        <__ThestralUIStableView99
+          _expressions={[isLoading]}
+
+
+
+        />
+      )
+    }
+"
+`;
+
+exports[`handles style order merge properly 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test(props) {
+      return (
+        <YStack
+          scale={props.isLoading ? 1 : 2}
+          x={10}
+          {...props}
+          rotate="10deg"
+        />
+      )
+    }
+"
+`;
+
+exports[`normalize dynamic values with no theme access 1`] = `
+"
+    import { YStack } from 'thestralui'
+    const height = 200
+    export function Test(props) {
+      return (
+        <YStack height={height} width={props.width}/>
+      )
+    }
+"
+`;
+
+exports[`normalize dynamic values with theme access only 1`] = `
+"
+    import { YStack } from 'thestralui'
+function __ThestralUINativeStyle95() { return __ThestralUINativeStyle95._ ?? (__ThestralUINativeStyle95._ = {"flexDirection":"column"}); } __ThestralUINativeStyle95();
+const __ThestralUINativeView = require('react-native').View;
+const __ThestralUIStableView95 = require('@thestralui/core')._withStableStyle(__ThestralUINativeView, (_theme, expressions) => [__ThestralUINativeStyle95._ ?? __ThestralUINativeStyle95(), { "backgroundColor": _theme["color"]?.get() }], true, false);
+    export function Test(props) {
+      return (
+        <__ThestralUIStableView95 />
+      )
+    }
+"
+`;
+
+exports[`normalize ternaries with the conditional dynamic values 1`] = `
+"
+  import { View } from 'thestralui'
+  export function Test(props) {
+    return (
+      <View marginBottom={props !== 123 ? 12 : props.mb} />
+    )
+  }
+"
+`;
+
+exports[`string ternary and media prop remain distinct on the runtime component 1`] = `
+"
+    import { YStack } from 'thestralui'
+    export function Test({ someString }) {
+      return (
+        <YStack
+          width={someString ? 24 : 66}
+          height="sm:30px"
+        />
+      )
+    }
+"
+`;
+
+exports[`ternary with mixed theme-token and non-token values preserves all props 1`] = `
+"
+    import { Text } from 'thestralui'
+    export function Test({ isActive, label }) {
+      return (
+        <Text
+          fontSize="3"
+          fontWeight={isActive ? '600' : '400'}
+          color={isActive ? 'color-12' : 'color-11'}
+        >
+          {label}
+        </Text>
+      )
+    }
+"
+`;
+
+exports[`theme value extraction should work when no theme variables used 1`] = `
+"
+    import { Paragraph } from 'thestralui'
+function __ThestralUINativeStyle93() { return __ThestralUINativeStyle93._ ?? (__ThestralUINativeStyle93._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":14,"lineHeight":20,"color":"red"}); } __ThestralUINativeStyle93();
+const __ThestralUINativeText = require('react-native').Text;
+    export function Test() {
+      return (
+        <__ThestralUINativeText style={__ThestralUINativeStyle93._ ?? __ThestralUINativeStyle93()}>hello world</__ThestralUINativeText>
+      )
+    }
+"
+`;
+
+exports[`theme value extraction should work when theme variables used 1`] = `
+"
+    import { Paragraph } from 'thestralui'
+function __ThestralUINativeStyle93() { return __ThestralUINativeStyle93._ ?? (__ThestralUINativeStyle93._ = {"fontFamily":"-apple-system, system-ui, BlinkMacSystemFont, \\"Segoe UI\\", Roboto, Helvetica, Arial, sans-serif","fontSize":14,"lineHeight":20}); } __ThestralUINativeStyle93();
+const __ThestralUINativeText = require('react-native').Text;
+const __ThestralUIStableText93 = require('@thestralui/core')._withStableStyle(__ThestralUINativeText, (_theme, expressions) => [__ThestralUINativeStyle93._ ?? __ThestralUINativeStyle93(), { "color": _theme["color"]?.get() }], true, false);
+    export function Test() {
+      return (
+        <__ThestralUIStableText93>hello world</__ThestralUIStableText93>
+      )
+    }
+"
+`;

@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "noImplicitAny": true,
+    "types": [
+      "bun"
+    ]
+  },
+  "include": [
+    "*.ts",
+    "architecture/*.ts",
+    "../lib/exceptions*.ts",
+    "i18n/**/*.ts",
+    "i18n/**/*.tsx",
+    "fixtures/w09-ssr/*.tsx",
+    "w14/*.ts"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "fingerprint": "c36f85bc24eb5dd2a911ccb3b76318ac042a8b3a3b850dcccd3e72d4a7c37381",
+      "path": "code/tests/next-turbopack/public/thestralui.generated.css",
+      "rule": "generated-output-drift",
+      "owner": "thestral-ui",
+      "reason": "The Next/Turbopack fixture restores this historical checked-in sheet during optimization tests. Refresh it with the fixture’s consumer build and restore tests.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

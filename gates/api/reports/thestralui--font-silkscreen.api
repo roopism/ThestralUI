@@ -1,0 +1,4 @@
+# @thestralui/font-silkscreen
+
+[. types] types/index.d.ts
+createSilkscreenFont = createSilkscreenFont: <A extends GenericFont>(font?: Partial<A>) => FillInFont<A, keyof typeof size>

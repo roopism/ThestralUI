@@ -1,0 +1,16 @@
+{
+  "name": "@thestralui/kitchen-sink-shared",
+  "version": "3.3.3",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@thestralui/config": "workspace:*",
+    "@thestralui/demos": "workspace:*",
+    "@thestralui/local-icons": "workspace:*",
+    "@thestralui/toast": "workspace:*",
+    "thestralui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

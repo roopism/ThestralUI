@@ -1,0 +1,57 @@
+---
+title: Visually Hidden
+description: Hide content accessibly
+name: visually-hidden
+component: VisuallyHidden
+package: visually-hidden
+---
+
+<IntroParagraph>
+  VisuallyHidden removes content from the visual layout while keeping it
+  available to assistive technology.
+</IntroParagraph>
+
+<Highlights
+  features={[
+    'Visually hidden content available to assistive technology',
+    'Spacing preserved with the space prop',
+  ]}
+/>
+
+## Installation
+
+VisuallyHidden is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/visually-hidden
+```
+
+## Usage
+
+Simply wrap the content you want hidden in VisuallyHidden:
+
+```tsx
+import { VisuallyHidden, html } from 'thestralui'
+
+export default () => (
+  <VisuallyHidden>
+    <html.span>Add annotations here</html.span>
+  </VisuallyHidden>
+)
+```
+
+When using with the `space` property, it will avoid double-spacing:
+
+```tsx
+import { H1, VisuallyHidden, YStack, html } from 'thestralui'
+
+export default () => (
+  <YStack space>
+    <H1>Title</H1>
+
+    <VisuallyHidden>
+      <html.span>Add annotations here</html.span>
+    </VisuallyHidden>
+  </YStack>
+)
+```

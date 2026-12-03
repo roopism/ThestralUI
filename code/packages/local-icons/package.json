@@ -1,0 +1,57 @@
+{
+  "name": "@thestralui/local-icons",
+  "version": "3.3.3",
+  "description": "Generated Lucide icon components for ThestralUI",
+  "license": "UNLICENSED",
+  "source": "src/index.ts",
+  "files": [
+    "types",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/cjs",
+  "module": "dist/esm/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./types/index.d.ts",
+      "react-native": "./dist/esm/index.native.js",
+      "browser": "./dist/esm/index.mjs",
+      "module": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/esm/index.mjs"
+    },
+    "./all": {
+      "types": "./types/all.d.ts",
+      "react-native": "./dist/esm/all.native.js",
+      "browser": "./dist/esm/all.mjs",
+      "module": "./dist/esm/all.mjs",
+      "import": "./dist/esm/all.mjs",
+      "require": "./dist/cjs/all.cjs",
+      "default": "./dist/esm/all.mjs"
+    }
+  },
+  "scripts": {
+    "build": "thestralui-build",
+    "watch": "thestralui-build --watch",
+    "clean": "thestralui-build clean",
+    "clean:build": "thestralui-build clean:build",
+    "generate": "thestralui icons add --out src/icons $(node -p \"require('./icons.json').join(' ')\") && thestralui icons add figma --from backwards-compat --out src/icons && oxfmt src"
+  },
+  "dependencies": {
+    "@thestralui/core": "workspace:*",
+    "@thestralui/helpers-icon": "workspace:*"
+  },
+  "devDependencies": {
+    "@thestralui/build": "workspace:*",
+    "@thestralui/cli": "workspace:*",
+    "react": "19.3.0",
+    "react-native-svg": "15.16.0"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

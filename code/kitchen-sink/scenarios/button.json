@@ -1,0 +1,27 @@
+{
+  "id": "button.save-once",
+  "fixture": "W12Button",
+  "steps": [
+    {
+      "act": "activate",
+      "target": {
+        "role": "button",
+        "name": "Save workspace"
+      }
+    },
+    {
+      "expect": "visible",
+      "target": {
+        "role": "text",
+        "name": "Saved once"
+      }
+    },
+    {
+      "expect": "busy",
+      "target": {
+        "role": "button",
+        "name": "Sync workspace"
+      }
+    }
+  ]
+}

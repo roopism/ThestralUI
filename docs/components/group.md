@@ -1,0 +1,47 @@
+---
+{
+  "family": "group",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# group component contract
+
+## Purpose
+
+Arrange controls in horizontal or vertical groups
+
+Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/components/group/2.0.0.mdx).
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | An empty child list supplies no child elements. |
+| `Item` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Item element. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| single mode: clicking toggle item should toggle active state | [ToggleGroup.test.tsx](../../code/kitchen-sink/tests/ToggleGroup.test.tsx) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/group.generated.md)
+
+## Evidence
+
+- Demo — [GroupDemo.tsx](../../code/demos/src/GroupDemo.tsx)
+- Test — [ToggleGroup.test.tsx](../../code/kitchen-sink/tests/ToggleGroup.test.tsx)

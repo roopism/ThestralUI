@@ -1,0 +1,14 @@
+{
+  "id": "select.named-trigger",
+  "fixture": "W12Select",
+  "steps": [
+    {
+      "act": "activate",
+      "target": {
+        "role": "combobox",
+        "name": "Workspace region"
+      }
+    },
+    { "expect": "visible", "target": { "role": "text", "name": "Choosing region" } }
+  ]
+}

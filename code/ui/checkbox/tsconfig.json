@@ -1,0 +1,26 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "../../core/core"
+    },
+    {
+      "path": "../../core/use-controllable-state"
+    },
+    {
+      "path": "../checkbox-headless"
+    },
+    {
+      "path": "../focusable"
+    }
+  ],
+  "exclude": [
+    "types",
+    "dist",
+    "test",
+    "**/__tests__"
+  ]
+}

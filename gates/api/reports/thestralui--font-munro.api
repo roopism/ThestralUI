@@ -1,0 +1,4 @@
+# @thestralui/font-munro
+
+[. types] types/index.d.ts
+createMunroFont = createMunroFont: <A extends GenericFont>(font?: Partial<A>) => A

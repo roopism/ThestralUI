@@ -1,0 +1,235 @@
+---
+title: Expo Guide
+description: How to set up ThestralUI with Expo
+---
+
+<IntroParagraph>
+  Set up ThestralUI in an Expo project that targets iOS, Android, and web.
+</IntroParagraph>
+
+## Install
+
+<Notice theme="blue">
+  To support dark mode, update your `app.json` to `app.config.ts` and set
+  `userInterfaceStyle` to `"automatic"`.
+</Notice>
+
+### Native
+
+Create a new [Expo](https://docs.expo.dev/get-started/create-a-project/#initialize-a-new-project) project:
+
+```bash
+yarn dlx create-expo-app -t expo-template-blank-typescript
+```
+
+<Notice theme="blue">
+  This guide assumes Expo is configured with TypeScript support.
+</Notice>
+
+The v6 config uses Reanimated on native. Install the animation dependencies
+in the app. Expo's Babel preset configures the Worklets plugin automatically.
+
+```bash
+npx expo install react-native-reanimated@4.7.1 react-native-worklets@0.13.0
+```
+
+For Fabric theme updates, install the [native registry](/docs/core/native#native-runtime)
+and rebuild the development client. Expo Go renders theme changes through React.
+
+The following steps enable the optimizing compiler while preserving your existing Expo Babel configuration.
+
+Add `@thestralui/cli`, which carries the Metro plugin along with the CLI and the
+other bundler integrations:
+
+```bash
+yarn add -D @thestralui/cli
+```
+
+If Metro is the only bundler this project will ever use, `yarn add
+@thestralui/metro-plugin` on its own is a smaller install and exports exactly the
+same things.
+
+Wrap the Expo Metro config with `withThestralUI`. If you have a `thestralui.build.ts`
+(recommended; see
+[compiler install docs](/docs/intro/compiler-install#configuration-with-thestraluibuildts)),
+no options are needed. Otherwise, pass them inline:
+
+```js fileName="metro.config.js"
+const { getDefaultConfig } = require('expo/metro-config')
+const { withThestralUI } = require('@thestralui/cli/metro')
+
+module.exports = withThestralUI(getDefaultConfig(__dirname), {
+  components: ['thestralui'],
+  config: './thestralui.config.ts',
+})
+```
+
+If you're using a monorepo, see the [Metro guide](/docs/guides/metro).
+
+### Expo Router / Web
+
+- First, follow the [Metro guide](/docs/guides/metro) to enable web support.
+
+Add `@thestralui/config` and `thestralui` to your `package.json` and install them. Then create a `thestralui.config.ts`:
+
+```tsx fileName="thestralui.config.ts"
+import { defaultConfig } from '@thestralui/config/v6'
+import { createThestralUI } from 'thestralui'
+
+export const thestraluiConfig = createThestralUI(defaultConfig)
+
+export default thestraluiConfig
+
+export type Conf = typeof thestraluiConfig
+
+declare module 'thestralui' {
+  interface ThestralUICustomConfig extends Conf {}
+}
+```
+
+Then update `app/_layout.tsx`:
+
+```tsx showMore fileName="app/_layout.tsx"
+import '../thestralui.generated.css'
+
+import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native'
+import { Stack } from 'expo-router'
+import { useColorScheme } from 'react-native'
+import { ThestralUIProvider } from 'thestralui'
+
+import { thestraluiConfig } from '../thestralui.config'
+
+export default function RootLayout() {
+  const colorScheme = useColorScheme()
+
+  return (
+    // add this
+    <ThestralUIProvider config={thestraluiConfig} defaultTheme={colorScheme!}>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        </Stack>
+      </ThemeProvider>
+    </ThestralUIProvider>
+  )
+}
+```
+
+### Setup ThestralUI
+
+From here on out you can follow the [Installation](/docs/intro/installation) and [Configuration](/docs/core/configuration) docs.
+
+## Loading fonts
+
+Install the `expo-font` package:
+
+```bash
+npx expo install expo-font
+```
+
+Load your fonts so React Native can recognize them. There are several ways to do this:
+
+<Spacer size="6" />
+
+<InlineTabs id="font" defaultValue="thestralui">
+<InlineTabs.List>
+    <InlineTabs.Tab value="thestralui">ThestralUI</InlineTabs.Tab>
+    <InlineTabs.Tab value="expo">Expo Google Fonts</InlineTabs.Tab>
+</InlineTabs.List>
+
+<InlineTabs.Content value="thestralui">
+Use the `@thestralui/font-inter` package, a pre-configured version of the Inter font that works with ThestralUI:
+
+Import the `useFonts` hook and load the fonts:
+
+```tsx fileName="App.tsx"
+import { useFonts } from 'expo-font'
+
+function App() {
+  const [loaded] = useFonts({
+    Inter: require('@thestralui/font-inter/otf/Inter-Medium.otf'),
+    InterBold: require('@thestralui/font-inter/otf/Inter-Bold.otf'),
+  })
+
+  useEffect(() => {
+    if (loaded) {
+      // can hide splash screen here
+    }
+  }, [loaded])
+
+  if (!loaded) {
+    return null
+  }
+
+  return <MyApp />
+}
+```
+
+</InlineTabs.Content>
+
+<InlineTabs.Content value="expo">
+Use the `@expo-google-fonts` package, a collection of Google Fonts that work with Expo:
+
+You can find the [full list of
+fonts](https://github.com/expo/google-fonts/tree/master/font-packages) and usage
+instructions in the [Expo documentation](https://github.com/expo/google-fonts).
+
+Install the font package:
+
+```bash
+npx expo install @expo-google-fonts/inter
+```
+
+Import the `useFonts` hook and load the fonts:
+
+```tsx fileName="App.tsx"
+import { useFonts, Inter_400Regular, Inter_900Black } from '@expo-google-fonts/inter'
+
+function App() {
+  const [loaded] = useFonts({
+    Inter_400Regular,
+    Inter_900Black,
+  })
+
+  useEffect(() => {
+    if (loaded) {
+      // can hide splash screen here
+    }
+  }, [loaded])
+
+  if (!loaded) {
+    return null
+  }
+
+  return <MyApp />
+}
+```
+
+</InlineTabs.Content>
+</InlineTabs>
+
+For more information on loading fonts in Expo, see the [Expo
+documentation](https://docs.expo.dev/develop/user-interface/fonts/).
+
+## First time starting Expo
+
+The first time running your project with ThestralUI, be sure to clear the cache:
+
+```bash
+npx expo start -c
+```
+
+Your `package.json` scripts should look something like this:
+
+```json fileName="package.json"
+{
+  "scripts": {
+    "start-native": "expo start -c",
+    "start-web": "expo start -c",
+    "android": "yarn expo run:android",
+    "ios": "yarn expo run:ios",
+    "web": "expo start --web"
+  }
+}
+```

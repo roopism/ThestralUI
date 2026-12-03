@@ -1,0 +1,8 @@
+appId: com.thestralui.w12consumer
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Item clear"
+- tapOn:
+    id: "packed-check"
+- assertVisible: "Item selected"

@@ -1,0 +1,111 @@
+---
+title: Headings
+description: Heading components that mimic HTML equivalents
+name: html
+component: Headings
+package: text
+demoName: Headings
+---
+
+<HeroContainer>
+  <HeadingsDemo />
+</HeroContainer>
+
+```tsx hero template=Headings
+
+```
+
+<Highlights
+  features={[
+    'One size prop for all styles',
+    'Custom fonts with per-size styles',
+  ]}
+/>
+
+## Installation
+
+Headings is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/text
+```
+
+```tsx
+import { H1, H2, H3, H4, H5, H6, Heading } from 'thestralui'
+
+export default () => (
+  <>
+    <H1>Heading 1</H1>
+    <H2>Heading 2</H2>
+    <H3>Heading 3</H3>
+    <H4>Heading 4</H4>
+    <H5>Heading 5</H5>
+    <H6>Heading 6</H6>
+    <Heading>Heading</Heading>
+  </>
+)
+```
+
+The headings all extend from the base `Heading` component. Note, this is just our own theme for Inter headings, but you can change the styles for any font completely.
+
+ThestralUI expects for your [font.size](/docs/core/configuration#font-tokens) to have the keys 1-10 so headings work with your font tokens automatically.
+
+## How it works
+
+The `Heading` component is defined as follows:
+
+```tsx
+export const Heading = styled(Paragraph, {
+  tag: 'span',
+  displayName: 'Heading',
+  accessibilityRole: 'header',
+  fontFamily: 'heading',
+  size: '8',
+  margin: 0,
+})
+```
+
+Note that Heading, and H1-H6 all default to the `heading` font family that must be defined in your thestralui.config.ts.
+
+Because [Paragraph](/docs/components/text#paragraph) extends [SizableText](/docs/components/text#sizabletext), you get automatic styles based on your font theme. Let's see how `SizableText` defines the size variant, roughly, which gives a good idea of how ThestralUI works, and how you could create or change your own headings at a lower level.
+
+```tsx
+import { Text } from 'thestralui' // or '@thestralui/core'
+
+const SizableText = styled(Text, {
+  displayName: 'SizableText',
+  fontFamily: 'body',
+  color: 'color',
+
+  variants: {
+    size: {
+      '...fontSize': (val, { font, props }) => {
+        const fontSize = font.size[val]
+        const lineHeight = font.lineHeight[val]
+        const fontWeight = font.weight[val]
+        const letterSpacing = font.letterSpacing[val]
+        const fontStyle = font.style?.[val]
+        const textTransform = font.transform?.[val]
+        return {
+          fontStyle,
+          textTransform,
+          fontWeight,
+          letterSpacing,
+          fontSize,
+          lineHeight,
+        }
+      },
+    },
+  },
+
+  defaultVariants: {
+    size: true,
+  },
+})
+```
+
+## API Reference
+
+### Heading
+
+Headings extend [SizableText props](/docs/components/text#sizabletext) inheriting all the [ThestralUI standard props](/docs/intro/props).

@@ -1,0 +1,327 @@
+---
+title: Input & TextArea
+description: Single-line and multi-line text inputs with web-first API
+name: inputs
+component: Input
+package: input
+demoName: Inputs
+---
+
+<IntroParagraph>
+  Input and TextArea use web-standard form APIs and translate them to React
+  Native behavior on iOS and Android.
+</IntroParagraph>
+
+<HeroContainer demoMultiple>
+  <NewInputsDemo />
+</HeroContainer>
+
+```tsx hero template=Inputs
+
+```
+
+## Installation
+
+Input is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/input
+```
+
+## Usage
+
+A single-line text input:
+
+```tsx
+import { Input } from 'thestralui'
+
+export default () => <Input placeholder="Enter text..." size="md" />
+```
+
+For multi-line text input, use `TextArea`:
+
+```tsx
+import { TextArea } from 'thestralui'
+
+export default () => <TextArea placeholder="Enter long text..." rows={4} />
+```
+
+## Web-first API
+
+The v2 Input uses standard HTML input attributes.
+
+### Input types
+
+Use the standard HTML `type` attribute. On native, these automatically map to the appropriate keyboard and behavior:
+
+```tsx
+// Password input
+<Input type="password" />
+
+// Email input (shows email keyboard on native)
+<Input type="email" />
+
+// Phone number (shows phone pad on native)
+<Input type="tel" />
+
+// Number input (shows numeric keyboard on native)
+<Input type="number" />
+
+// URL input
+<Input type="url" />
+
+// Search input
+<Input type="search" />
+```
+
+**Cross-platform mapping:**
+
+| Web `type` | Native behavior                |
+| ---------- | ------------------------------ |
+| `password` | `secureTextEntry={true}`       |
+| `email`    | `keyboardType="email-address"` |
+| `tel`      | `keyboardType="phone-pad"`     |
+| `number`   | `keyboardType="numeric"`       |
+| `url`      | `keyboardType="url"`           |
+| `search`   | `inputMode="search"`           |
+
+### Enter key behavior
+
+Use `enterKeyHint` to control the enter/return key label on virtual keyboards:
+
+```tsx
+<Input enterKeyHint="search" />
+<Input enterKeyHint="send" />
+<Input enterKeyHint="done" />
+<Input enterKeyHint="go" />
+<Input enterKeyHint="next" />
+```
+
+On native, this automatically maps to `returnKeyType`.
+
+### Form attributes
+
+Standard HTML form attributes work:
+
+```tsx
+<Input
+  name="email"
+  placeholder="Enter email"
+  required
+  maxLength={100}
+  minLength={3}
+  pattern="[a-z@.]+"
+  autoComplete="email"
+  autoFocus
+  readOnly={false}
+  disabled={false}
+/>
+```
+
+### Events
+
+Use standard web events:
+
+```tsx
+<Input
+  onChange={(e) => console.log(e.target.value)}
+  onFocus={(e) => console.log('focused')}
+  onBlur={(e) => console.log('blurred')}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter') {
+      // handle enter
+    }
+  }}
+/>
+```
+
+For convenience, `onChangeText` is still supported but deprecated:
+
+```tsx
+// Deprecated - use onChange instead
+<Input onChangeText={(text) => setText(text)} />
+
+// Preferred
+<Input onChange={(e) => setText(e.target.value)} />
+```
+
+### Submit handling
+
+To handle form submission on enter:
+
+```tsx
+<Input
+  onSubmitEditing={(e) => {
+    console.log('Submitted:', e.nativeEvent.text)
+  }}
+/>
+```
+
+## Styling
+
+Input accepts all ThestralUI style props and supports the `size` prop for consistent scaling:
+
+```tsx
+<Input
+  size="md"
+  borderWidth={2}
+  borderColor="border-color hover:border-color-hover focus:border-color-focus"
+  borderRadius="4"
+  backgroundColor="background"
+  color="color"
+  placeholderTextColor="placeholder-color"
+  selectionColor="accent-color"
+/>
+```
+
+## Native-only props
+
+Some props only apply on native platforms and have no web equivalent:
+
+**keyboardAppearance (iOS)**: Controls the keyboard color scheme on iOS:
+
+```tsx
+<Input keyboardAppearance="dark" />
+<Input keyboardAppearance="light" />
+<Input keyboardAppearance="default" />
+```
+
+**textContentType (iOS)**: Provides hints for iOS autofill:
+
+```tsx
+<Input textContentType="emailAddress" />
+<Input textContentType="password" />
+<Input textContentType="newPassword" />
+<Input textContentType="oneTimeCode" />
+<Input textContentType="telephoneNumber" />
+<Input textContentType="username" />
+```
+
+For web autofill, use the standard `autoComplete` attribute instead.
+
+## Cross-platform text behavior
+
+These props work on both web and native with automatic value conversion:
+
+### autoCorrect
+
+Controls automatic spelling correction:
+
+```tsx
+// Boolean values (work everywhere)
+<Input autoCorrect={false} />
+<Input autoCorrect={true} />
+
+// String values (web-style, converted on native)
+<Input autoCorrect="off" />
+<Input autoCorrect="on" />
+```
+
+### autoCapitalize
+
+Controls automatic text capitalization. Native values provide more granular control:
+
+```tsx
+// Native-style values (recommended - work everywhere)
+<Input autoCapitalize="none" />        // No capitalization
+<Input autoCapitalize="sentences" />   // Capitalize first letter of sentences
+<Input autoCapitalize="words" />       // Capitalize first letter of each word
+<Input autoCapitalize="characters" />  // Capitalize all characters
+
+// Web-style values (mapped on native)
+<Input autoCapitalize="off" />  // Maps to "none" on native
+<Input autoCapitalize="on" />   // Maps to "sentences" on native
+```
+
+## Migration from v1
+
+If you're migrating from v1 Input, here are the key changes:
+
+| v1 (React Native style)        | v2 (Web style)               |
+| ------------------------------ | ---------------------------- |
+| `secureTextEntry`              | `type="password"`            |
+| `keyboardType="email-address"` | `type="email"`               |
+| `keyboardType="phone-pad"`     | `type="tel"`                 |
+| `keyboardType="numeric"`       | `type="number"`              |
+| `keyboardType="url"`           | `type="url"`                 |
+| `returnKeyType="search"`       | `enterKeyHint="search"`      |
+| `editable={false}`             | `readOnly` or `disabled`     |
+| `onChangeText`                 | `onChange`                   |
+| `multiline`                    | Use `TextArea` or `rows > 1` |
+| `numberOfLines`                | `rows`                       |
+
+The v1 props still work but are deprecated. We recommend updating to the web-standard props for better cross-platform consistency.
+
+## API reference
+
+### Input props
+
+Accepts all HTML `<input>` attributes plus ThestralUI style props.
+
+<PropsTable
+  data={[
+    {
+      name: 'size',
+      required: false,
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | SizeTokens",
+      description: 'Scale the input size consistently.',
+    },
+    {
+      name: 'type',
+      required: false,
+      type: '"text" | "password" | "email" | "tel" | "number" | "url" | "search"',
+      description: 'HTML input type. Automatically maps to native keyboard types.',
+    },
+    {
+      name: 'enterKeyHint',
+      required: false,
+      type: '"enter" | "done" | "go" | "next" | "previous" | "search" | "send"',
+      description: 'Hint for the enter key label. Maps to returnKeyType on native.',
+    },
+    {
+      name: 'placeholderTextColor',
+      required: false,
+      type: 'ColorTokens',
+      description: 'Color of placeholder text. Accepts ThestralUI color tokens.',
+    },
+    {
+      name: 'selectionColor',
+      required: false,
+      type: 'ColorTokens',
+      description: 'Color of text selection. Accepts ThestralUI color tokens.',
+    },
+    {
+      name: 'onSubmitEditing',
+      required: false,
+      type: '(e: { nativeEvent: { text: string } }) => void',
+      description: 'Called when enter/return is pressed.',
+    },
+    {
+      name: 'keyboardAppearance',
+      required: false,
+      type: '"default" | "light" | "dark"',
+      description: 'iOS only. Controls keyboard color scheme.',
+    },
+    {
+      name: 'textContentType',
+      required: false,
+      type: 'string',
+      description: 'iOS only. Hints for autofill. Use autoComplete for web.',
+    },
+  ]}
+/>
+
+### TextArea props
+
+Accepts all Input props plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'rows',
+      required: false,
+      type: 'number',
+      description: 'Number of visible text lines.',
+    },
+  ]}
+/>

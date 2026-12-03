@@ -1,0 +1,319 @@
+---
+title: Exports
+description: Constants, helpers, hooks, components, and types
+---
+
+<IntroParagraph>
+  Import core utilities from `thestralui` or `@thestralui/core`. Ref utilities are
+  also available from `@thestralui/element`.
+</IntroParagraph>
+
+## Constants
+
+[Constants are re-exported from @thestralui/constants](https://github.com/roopism/thestralUI):
+
+- `isWeb`: true if targeting the web (true for SSR and client)
+- `isBrowser`: true when both `navigator` and `location` are defined
+- `isServer`: `isWeb && !isBrowser`
+- `isClient`: `isWeb && isBrowser`
+- `isChrome`: client-side Chrome
+- `isWebTouchable`: web-only touch device (client side only)
+- `isTouchable`: true on native or touch-capable web clients
+
+---
+
+## Helpers
+
+### getConfig
+
+`getConfig` returns your fully parsed ThestralUI config. It avoids the circular
+imports that come with importing the config directly. Prefer `useTheme` for
+themes and `getTokens`/`getToken`/`getTokenValue` for tokens, and use this for
+other parts of the config.
+
+### insertFont
+
+```tsx
+type insertFont = (name: string, fontIn: GenericFont) => ParsedFont
+```
+
+Adds a new font after the initial `createThestralUI` call. `GenericFont` matches a
+font passed to `createThestralUI`, and `ParsedFont` is the font with subkeys
+turned into variable objects.
+
+### updateFont
+
+The same as insertFont, but will update an existing font.
+
+### isThestralUIComponent
+
+```tsx
+type isThestralUIComponent = (component: any, name?: string) => boolean
+```
+
+If no name given, true if a ThestralUI component, if name given ensures it's the
+specific named ThestralUI component.
+
+### isThestralUIElement
+
+```tsx
+type isThestralUIElement = (child: any, name?: string) => boolean
+```
+
+If no name given, true if a ThestralUI ReactElement, if name given ensures it's the
+specific named ThestralUI component element.
+
+### getTokens
+
+```tsx
+;() => TokensParsed
+```
+
+Returns the parsed ThestralUI config object of all your tokens, can be used at
+runtime to get values from tokens. If you are looking to get a single token
+value, prefer `getToken` or `getTokenValue`.
+
+### getToken
+
+```tsx
+;(name: Token, group?: keyof Tokens) => any
+```
+
+Given the specific name of a token or a name + group, will return the value as
+either a variable on the web, or raw value on native. So if you define a size
+token with key `small` and value of `14`:
+
+```tsx
+getToken('size.small') // returns on web var(--size-small), native 14
+getToken('small', 'size') // returns on web var(--size-small), native 14
+```
+
+### getTokenValue
+
+```tsx
+;(name: Token, group?: keyof Tokens) => any
+```
+
+Similar to getToken, but always returns the raw value rather than the variable
+name. If you define a size token with key `small` and value of `14`:
+
+```tsx
+getTokenValue('size.small') // returns 14
+getTokenValue('small', 'size') // returns 14
+```
+
+### getVariable
+
+```tsx
+type getVariable = (value: Variable) => string
+```
+
+Accepts a `Variable` from a parsed theme or token (returned by
+`createThestralUI`, `useTheme`, or `getTokens`).
+
+Calling `getVariable(useTheme().color)` returns `var(--color)` on web, and
+`#fff` on other platforms.
+
+### splitStyleProps
+
+`splitStyleProps` partitions an object in one pass and returns
+`[selectedProps, remainingProps]`. With no options, the first object contains
+style props and the second contains everything else. Props keep their authored
+keys by default. It is exported from `@thestralui/core`, `@thestralui/ui`, and
+`thestralui`:
+
+```tsx
+import { splitStyleProps } from 'thestralui'
+
+const [styleProps, regularProps] = splitStyleProps(props)
+```
+
+Pass `expandShorthands: true` to write selected shorthand props under their
+canonical keys:
+
+```tsx
+const [styleProps, regularProps] = splitStyleProps(props, {
+  expandShorthands: true,
+})
+```
+
+A filter map selects only its canonical keys. Style props excluded by the map
+remain in the second object. This also lets a component intentionally select
+non-style behavior props:
+
+```tsx
+import { splitStyleProps, stylePropsTextOnly } from '@thestralui/core'
+
+const [textProps, frameProps] = splitStyleProps(props, {
+  expandShorthands: true,
+  filter: {
+    ...stylePropsTextOnly,
+    ellipsis: true,
+    numberOfLines: true,
+  },
+})
+```
+
+For dynamic rules, `filter` can be a callback. It receives the canonical key,
+the value, the original authored key, and whether the canonical key is a known
+style prop:
+
+```tsx
+const [selectedProps, remainingProps] = splitStyleProps(props, {
+  filter: (key, value, originalKey, isStyleProp) => {
+    return (isStyleProp && key.startsWith('font')) || originalKey === 'numberOfLines'
+  },
+})
+```
+
+Filter maps infer the selected keys precisely. A callback can return a type
+predicate on `originalKey` when its rule narrows to a known key union.
+
+### getWebElement
+
+A runtime utility that narrows a `ThestralUIElement` to an `HTMLElement`. Throws if
+the element is not an HTMLElement. Useful for platform-specific code where you
+know you're on web.
+
+```tsx
+import { getWebElement } from 'thestralui' // or '@thestralui/element'
+
+// Narrows to HTMLElement
+const el = getWebElement(ref.current)
+
+// Or narrow to a specific element type
+const input = getWebElement<HTMLInputElement>(ref.current)
+input.selectionStart // typed correctly
+```
+
+---
+
+## Hooks
+
+See [useMedia](/docs/core/use-media) for media queries and
+[useTheme](/docs/core/use-theme) for theme values.
+
+### useIsomorphicLayoutEffect
+
+Uses `useEffect` on the server and `useLayoutEffect` on the client to avoid
+layout effect warnings during server rendering.
+
+### useWebRef
+
+For platform-specific files (`.tsx` and `.native.tsx`), this hook creates a
+properly typed ref for web that also composes with a forwarded ref. When you
+need to access `HTMLElement`-specific properties like `selectionStart` on
+inputs, this avoids needing `any` casts.
+
+```tsx
+import { useWebRef } from 'thestralui' // or '@thestralui/element'
+
+// In your .tsx (web) file:
+function MyInput(props, forwardedRef) {
+  const { ref, composedRef } = useWebRef<HTMLInputElement>(forwardedRef)
+
+  // ref.current is typed as HTMLInputElement
+  // Access web-specific properties safely:
+  const start = ref.current?.selectionStart
+
+  // composedRef forwards to both ref and forwardedRef
+  return <StyledInput ref={composedRef} />
+}
+```
+
+### useNativeRef
+
+For platform-specific files (`.native.tsx`), this hook creates a properly typed
+ref for React Native that also composes with a forwarded ref. Pairs with
+`useWebRef` for cross-platform component development.
+
+```tsx
+import { useNativeRef } from 'thestralui' // or '@thestralui/element'
+
+// In your .native.tsx file:
+function MyComponent(props, forwardedRef) {
+  const { ref, composedRef } = useNativeRef(forwardedRef)
+
+  // ref.current is typed as View
+  return <StyledView ref={composedRef} />
+}
+```
+
+For input components, use `useNativeInputRef` which types to `TextInput`:
+
+```tsx
+import { useNativeInputRef } from 'thestralui' // or '@thestralui/element'
+
+function MyInput(props, forwardedRef) {
+  const { ref, composedRef } = useNativeInputRef(forwardedRef)
+  // ref.current is typed as TextInput
+  return <StyledInput ref={composedRef} />
+}
+```
+
+### useThemeName
+
+Returns the string name of the current theme.
+
+### useIsTouchDevice
+
+SSR-friendly, only true if native touchable or web touchable device (client
+side, not server side).
+
+### useDidFinishSSR
+
+SSR-friendly, returns true if SSR has completed on the client, false before
+hydration done. On server it's always false.
+
+## Components
+
+### ClientOnly
+
+A component that opts its children out of SSR. When wrapped in `ClientOnly`,
+ThestralUI avoids double-renders in various places which results in faster
+client-side rendering.
+
+```tsx
+import { ClientOnly } from 'thestralui' // or '@thestralui/core'
+
+// Children will render only on the client, skipping SSR entirely
+<ClientOnly>
+  <MyClientOnlyComponent />
+</ClientOnly>
+
+// Can be conditionally enabled
+<ClientOnly enabled={shouldSkipSSR}>
+  <MyComponent />
+</ClientOnly>
+```
+
+---
+
+## Type helpers
+
+### GetProps
+
+Fetches the type of props for a ThestralUI component:
+
+```tsx
+import { View, GetProps, styled } from '@thestralui/core'
+
+const X = styled(View, {})
+
+type XProps = GetProps<typeof X>
+```
+
+### GetRef
+
+Fetches the type of a ref for a ThestralUI component, or any React component:
+
+```tsx
+import { View, GetRef, styled } from '@thestralui/core'
+
+const X = styled(View, {})
+
+const MyComponent = () => {
+  const ref = useRef<GetRef<typeof X>>()
+  return <X ref={ref} />
+}
+```

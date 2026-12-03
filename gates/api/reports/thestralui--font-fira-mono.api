@@ -1,0 +1,4 @@
+# @thestralui/font-fira-mono
+
+[. types] types/index.d.ts
+createFiraMonoFont = createFiraMonoFont: <A extends GenericFont<keyof typeof size>>(font?: Partial<A>) => A

@@ -1,0 +1,210 @@
+import { getThemedIconSize, useGetThemedIcon } from '@thestralui/helpers-thestralui'
+import { YStack } from '@thestralui/stacks'
+import type { TextParentStyles } from '@thestralui/text'
+import { SizableText, textParentProps, wrapChildrenInText } from '@thestralui/text'
+import type { ColorTokens, ComponentSize, GetProps } from '@thestralui/web'
+import {
+  createStyledContext,
+  getConfig,
+  resolveSizing,
+  splitStyleProps,
+  styled,
+  View,
+} from '@thestralui/web'
+import type { FunctionComponent, JSX, ReactNode } from 'react'
+
+type IconProp = JSX.Element | FunctionComponent<{ color?: any; size?: any }> | null
+
+/**
+ * The three props every part shares. A styled component that declares this
+ * context reads these from an ancestor and, for any it was passed directly,
+ * republishes them to its own descendants — which is the whole mechanism for
+ * getting size and color from a ListItem down to its text and icons.
+ */
+export const ListItemContext = createStyledContext<{
+  size?: string | boolean
+  variant?: 'outlined'
+  color?: ColorTokens | string
+}>({
+  size: undefined,
+  variant: undefined,
+  color: undefined,
+})
+
+// structural layout and the disabled pointer-event block. Sizing (padding,
+// font) lives in a skin — see thestralui's components/ListItem.tsx
+export const ListItemFrame = styled(View, {
+  context: ListItemContext,
+  displayName: 'ListItemFrame',
+  // role is the cross-platform one; render only lands on web
+  role: 'listitem',
+  render: 'li',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  flexWrap: 'nowrap',
+  width: '100%',
+  maxWidth: '100%',
+  overflow: 'hidden',
+  flexDirection: 'row',
+
+  variants: {
+    disabled: {
+      true: {
+        pointerEvents: 'none',
+      },
+    },
+  } as const,
+})
+
+export const ListItemText = styled(SizableText, {
+  context: ListItemContext,
+  displayName: 'ListItemText',
+  size: true,
+  flexGrow: 1,
+  flexShrink: 1,
+  ellipsis: true,
+  cursor: 'inherit',
+})
+
+export const ListItemSubtitle = styled(ListItemText, {
+  context: ListItemContext,
+  displayName: 'ListItemSubtitle',
+  opacity: 0.6,
+  maxWidth: '100%',
+})
+
+export const ListItemTitle = styled(ListItemText, {
+  context: ListItemContext,
+  displayName: 'ListItemTitle',
+})
+
+export type ListItemIconProps = {
+  children: ReactNode
+  size?: string | number | boolean
+  scaleIcon?: number
+}
+
+/**
+ * The props `useListItem` reads and replaces, so exactly what its result omits.
+ */
+type ListItemConsumedProps = {
+  children?: ReactNode
+  icon?: IconProp
+  iconAfter?: IconProp
+  iconSize?: string | number | boolean
+  scaleIcon?: number
+  subTitle?: ReactNode
+  title?: ReactNode
+}
+
+export type ListItemBehaviorProps = TextParentStyles &
+  ListItemConsumedProps & {
+    // read to theme an `icon` prop, then passed through untouched: the frame
+    // declares the styled context, so it is what publishes these to the parts
+    color?: ColorTokens | string
+    size?: string | boolean
+  }
+
+/**
+ * What `useListItem` returns: the caller's props minus the ones it consumed.
+ * Spelled out rather than cast, so a skin that spreads the result onto a frame
+ * is type-checked on exactly what it will receive.
+ */
+export type UseListItemProps<Props extends ListItemBehaviorProps> = Omit<
+  Omit<Props, keyof TextParentStyles | keyof typeof textParentProps>,
+  keyof ListItemConsumedProps
+> & {
+  children: ReactNode
+  color?: Props['color']
+}
+
+/**
+ * ListItem behavior: theming the icon props and assembling title, subtitle, and
+ * children into the frame's single child. Flat text styles are handed directly
+ * to generated text, while size and color still reach the parts through the
+ * styled context.
+ */
+// control names are not font keys ('md' is not on the type scale): translate
+// through the ladder before measuring. Numbers, booleans, and anything the
+// ladder does not name pass through to the font lookup as before.
+type IconSizeInput = string | number | boolean | null | undefined
+
+const toIconFontKey = (size: IconSizeInput): IconSizeInput => {
+  if (typeof size !== 'string') return size
+  const { sizing } = getConfig()
+  if (!sizing?.sizes?.[size]) return size
+  return resolveSizing(size as ComponentSize)?.fontSize ?? size
+}
+
+export function useListItem<Props extends ListItemBehaviorProps>(
+  propsIn: Props
+): { props: UseListItemProps<Props> } {
+  const [wrappedTextProps, listItemProps] = splitStyleProps(propsIn, {
+    expandShorthands: true,
+    filter: textParentProps,
+  })
+  const {
+    children,
+    icon,
+    iconAfter,
+    iconSize,
+    scaleIcon = 1,
+    subTitle,
+    title,
+    ...frameProps
+  } = listItemProps
+  const { noTextWrap, textProps, ...textStyleProps } = wrappedTextProps
+
+  // the frame publishes size and color to every part below it, but an `icon`
+  // prop is themed here, before the frame renders, so it reads them itself
+  const context = ListItemContext.useStyledContext()
+  const getThemedIcon = useGetThemedIcon({
+    size: getThemedIconSize(
+      toIconFontKey(iconSize ?? propsIn.size ?? context.size ?? true),
+      scaleIcon
+    ),
+    color: propsIn.color ?? context.color,
+  })
+
+  const wrappedChildren = wrapChildrenInText(
+    ListItemText,
+    { children, noTextWrap, textProps },
+    textStyleProps
+  )
+
+  return {
+    props: {
+      ...frameProps,
+      color: propsIn.color,
+      children: (
+        <>
+          {icon ? getThemedIcon(icon) : null}
+          {title || subTitle ? (
+            <YStack flex={1}>
+              {typeof title === 'string' ? (
+                <ListItemTitle {...textStyleProps} {...textProps}>
+                  {title}
+                </ListItemTitle>
+              ) : (
+                title
+              )}
+              {typeof subTitle === 'string' ? (
+                <ListItemSubtitle {...textStyleProps} {...textProps}>
+                  {subTitle}
+                </ListItemSubtitle>
+              ) : (
+                subTitle
+              )}
+              {wrappedChildren}
+            </YStack>
+          ) : (
+            wrappedChildren
+          )}
+          {iconAfter ? getThemedIcon(iconAfter) : null}
+        </>
+      ),
+    },
+  }
+}
+
+export type ListItemFrameProps = GetProps<typeof ListItemFrame>

@@ -1,0 +1,13 @@
+{
+  "id": "slider.named-control",
+  "fixture": "W12Slider",
+  "steps": [
+    {
+      "expect": "visible",
+      "target": {
+        "role": "slider",
+        "name": "Volume"
+      }
+    }
+  ]
+}

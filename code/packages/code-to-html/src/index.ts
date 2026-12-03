@@ -1,0 +1,17 @@
+import { toHtml } from 'hast-util-to-html'
+import rangeParser from 'parse-numeric-range'
+import { refractor } from 'refractor'
+import css from 'refractor/lang/css.js'
+import tsx from 'refractor/lang/tsx.js'
+
+import { highlightLine } from './highlightLine'
+import { highlightWord } from './highlightWord'
+
+refractor.register(tsx)
+refractor.register(css)
+
+export function codeToHTML(source: string, language: 'tsx' | 'css' | string, line = '0') {
+  const tokens = refractor.highlight(source, language)
+  const lines = highlightLine(tokens, rangeParser(line))
+  return toHtml(highlightWord(lines))
+}

@@ -1,0 +1,5 @@
+# @thestralui/use-force-update
+
+[. types] types/index.d.ts
+isServerSide = isServerSide: boolean
+useForceUpdate = export declare function useForceUpdate(): () => void;

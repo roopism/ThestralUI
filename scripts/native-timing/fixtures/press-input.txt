@@ -1,0 +1,16 @@
+--------- beginning of main
+11-25 21:29:41.393  2535  2535 I UldFrameProbe: inputToFrameCommitNs=36193284
+11-25 21:29:41.410  2535  2535 I UldFrameProbe: inputToFrameCommitNs=19284118
+11-25 21:29:41.427  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18469243
+11-25 21:29:41.444  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18828076
+11-25 21:29:41.877  2535  2535 I UldFrameProbe: inputToFrameCommitNs=23955409
+11-25 21:29:41.909  2535  2535 I UldFrameProbe: inputToFrameCommitNs=40276743
+11-25 21:29:41.942  2535  2535 I UldFrameProbe: inputToFrameCommitNs=34719618
+11-25 21:29:42.311  2535  2535 I UldFrameProbe: inputToFrameCommitNs=36609868
+11-25 21:29:42.327  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18851326
+11-25 21:29:42.344  2535  2535 I UldFrameProbe: inputToFrameCommitNs=20199535
+11-25 21:29:42.360  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18036368
+11-25 21:29:42.710  2535  2535 I UldFrameProbe: inputToFrameCommitNs=36135326
+11-25 21:29:42.726  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18479785
+11-25 21:29:42.743  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18645951
+11-25 21:29:42.760  2535  2535 I UldFrameProbe: inputToFrameCommitNs=18359577

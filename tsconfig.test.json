@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "useUnknownInCatchVariables": true,
+    "strictBuiltinIteratorReturn": true,
+    "alwaysStrict": true,
+    "noEmit": true
+  },
+  "include": [
+    "**/__tests__/**/*",
+    "**/test/**/*",
+    "**/tests/**/*",
+    "**/e2e/**/*",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/*.test-d.ts"
+  ],
+  "exclude": ["**/node_modules", "**/dist", "**/.next", "**/types"]
+}

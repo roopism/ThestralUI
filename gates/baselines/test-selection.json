@@ -1,0 +1,508 @@
+{
+  "entries": [
+    {
+      "fingerprint": "5ec4d47d8b66d4a33fc467ff06efedae7f7d04bf729ae9ec9b273379ffb2f7ce",
+      "path": "code/compiler/static-tests/tests/babel.web.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "React Native still requires separate border properties. Restore the shorthand extraction test when both targets support it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "16b19f62c2650ac623741dcac5a640ad63a082bc579260f0efc2677b08a15a8e",
+      "path": "code/compiler/static-tests/tests/bailoutMetric.web.test.tsx",
+      "rule": "test-selection/skipIf",
+      "owner": "thestral-ui",
+      "reason": "The compiler bailout census is opt-in via BAILOUT_METRIC and needs its own measurement invocation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dc043a0c52f4c89366cceacdaeadc0b2f85cca9127f2a383ab53d2c0835309b6",
+      "path": "code/compiler/static-tests/tests/domCompiledRuntime.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native html.img drops objectFit before mapping it to resizeMode. This expected failure tracks runtime and compiler tag parity.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5e7e6d3fdbbeff136eb1ddb9c748fffd433009d2e4f93cfaf1cbc09035002d4a",
+      "path": "code/core/core-test/componentProps.native.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The React Native 0.76 upgrade broke these component snapshots. Revalidate the native renderer and snapshot assertions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7c421b9468e4a12006016b4f240976ba3307ad454eea67dd70e3e88f680cd8ef",
+      "path": "code/core/core-test/componentProps.native.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The React Native 0.76 upgrade broke these component snapshots. Revalidate the native renderer and snapshot assertions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c628ba6a9ca611c834f805a4e29b13b52c10f189b4803ee92750eeadb2539e88",
+      "path": "code/core/core-test/getCSSBench.web.test.tsx",
+      "rule": "test-selection/runIf",
+      "owner": "thestral-ui",
+      "reason": "The getCSS timing benchmark writes a measurement log and currently runs with GETCSS_BENCH.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "402b86f657bdc80222b261406fdee6d804ef4bfbaa79a378e949bdd5676f0c0a",
+      "path": "code/core/core-test/renderLoopBench.web.test.tsx",
+      "rule": "test-selection/runIf",
+      "owner": "thestral-ui",
+      "reason": "The render-loop timing benchmark currently runs with RENDER_BENCH on a measurement host.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "913de9d1ff928350f627d4bde2519c932803502e39dbdb4b361894ff4d5a5a1f",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still filters web event properties. Complete the event-mapping migration before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "324eaf8902d29ca236d98d124b73e784fc8a4cbb8244ed4020cac50e7d1f16b6",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still filters web event properties. Complete the event-mapping migration before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b8d35756c69192f5289dfd7ee6dfe71a33452d834f4514ce0c2e9dfac6dea3c3",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still filters web event properties. Complete the event-mapping migration before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "df51aa24eb54e06123c4de4d7e185c7e7e3d16b6cdadad37a6551c2bdf00a795",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still accepts legacy shadow properties. The migration to boxShadow must land before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f23705ffdbffdac4fe25f6b11125beacaf765846c36532c2d9e270dba8b50ac1",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still accepts legacy shadow properties. The migration to boxShadow must land before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ae71cd3bd894af001027e587df6f034273c4f17e24f591b4417c772008a42a27",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still accepts legacy shadow properties. The migration to boxShadow must land before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4ae7dddbc456b2cbf013a4c1d01b42b10ef01d34ffeb4d0a792e162f195ab399",
+      "path": "code/core/core-test/webAlignment.native.test.tsx",
+      "rule": "test-selection/fails",
+      "owner": "thestral-ui",
+      "reason": "Native still accepts legacy shadow properties. The migration to boxShadow must land before enabling this assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7b92911e60776c957e3f0a757f277c832653109062880f5ffbd64b5bfbd8efc7",
+      "path": "code/core/core-test/webAlignment.web.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This documentation test awaits a decision on deprecating React Native shadow properties on web.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bdde8a18ab2a7735dc5368e97e3299581465d2795df7ade31fcd64d9fd1c1986",
+      "path": "code/kitchen-sink/e2e/GroupPressNative.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The Detox suite documents unreliable iOS simulator press delivery. Verify group press events before restoring it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a226816ee60a45767be7b9634001561f2b81ae6ba0c5407fa057ee1597c73d36",
+      "path": "code/kitchen-sink/e2e/PointerEvents.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The Detox drag destination crosses its visibility threshold. Verify pointer events with a gesture whose destination is hittable.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d8f6d124082b68b06fa488ec525887de69211ff62e27f23e45db8a10ad85e02e",
+      "path": "code/kitchen-sink/e2e/PointerEvents.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The Detox drag destination crosses its visibility threshold. Verify pointer events with a gesture whose destination is hittable.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3e5a5d5e04cb4c4d18510120ae5e56b446ab87f37587ebd3b0b41c4a5da4adc8",
+      "path": "code/kitchen-sink/e2e/PressStyleNative.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The Detox suite documents unreliable iOS simulator press delivery. Verify press-style events before restoring it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fe25cd83ad9a563b7c2026e05ec57da08d6f2a3c6510a9176be015336041d209",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Detox cannot drive the non-scrollable sheet gesture in these fixtures, including the actions-sheet comparison. See Detox issue 2886.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3a64fdcad09acb87bc4e5d88205b8c3c40cfe5ec28ed090cce8f6486bc63a174",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Detox cannot drive the non-scrollable sheet gesture in these fixtures, including the actions-sheet comparison. See Detox issue 2886.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4663fc37bea2725d0d6a772d0a83c5984d1510f1ced25eb17925a25610f8a82d",
+      "path": "code/kitchen-sink/e2e/SheetDragResist.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Detox cannot drive the non-scrollable sheet gesture in these fixtures, including the actions-sheet comparison. See Detox issue 2886.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "84a19fb7600a1993aeab079fa185cd2f5df740f92cbb139551fb5546df55a29d",
+      "path": "code/kitchen-sink/e2e/SheetKeyboardDrag.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The native keyboard fixture awaits Detox synchronization work for the keyboard polling loop.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "00dc06e8a52455ea57322721f1e0b09db11873e4c9460c3e89fec19efb18cc19",
+      "path": "code/kitchen-sink/tests/AnimatedDOMProps.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Only the Reanimated project installs the web wrapper under test.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "cf98aa5d4e22223b6fb5895b359106bf0829c71b5252d7cd1edb12a7f86744ac",
+      "path": "code/kitchen-sink/tests/AnimationBehavior.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The assertion describes CSS-driver property selection. Other drivers apply different transitions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "33cc606b8f4b69add5c786ca3382ecf1cde161c12793bbce6eaac143b076ecd6",
+      "path": "code/kitchen-sink/tests/CSSAnimatedNumberCompletion.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The requestAnimationFrame completion assertion exercises the CSS animation driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ca95fa96fbf52ee796f6b1f405799d2a3b2e7e81b42a165343a2405c9476728c",
+      "path": "code/kitchen-sink/tests/CSSAnimationLifecycle.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The lifecycle assertions use CSS transition events, specific to the CSS-driver project.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "063119e7a620efb262899f4ae42963d768577c892bfa2c20fa45efbf7a772396",
+      "path": "code/kitchen-sink/tests/ClickDuringEnter.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This mid-flight interruption case exercises WAAPI behavior. CSS transitions use separate interruption semantics.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a90a13d19880f2a2ce5ead03d77fc024db8aa393026471d6058fb873209d7812",
+      "path": "code/kitchen-sink/tests/DriverConditionedDiscrete.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Only the motion driver receives the conditioned values inline on web.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bea3c4cfb15747797f49337a89ab7bc0653528d178392ceb26ca166138246b8f",
+      "path": "code/kitchen-sink/tests/DriverDisableAnimationProps.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Only the motion driver applies the class-name optimization exercised by this web fixture.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dc8a7761467f98d12fe0ab51e34bc54bd8688b7f8a1c5cd06b189e9e480a62ff",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Motion combines transform sub-keys, preventing independent scale and opacity exit timing.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a3f196c73db630aa291b8e3de507db62ed05b179045153c7436d23e42ef4d298",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Motion combines transform sub-keys, preventing independent scale and opacity exit timing.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "601f49377a5f02eeb4f32de1149c0a0cb8898d155cc839126aa02b186b76f2ab",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This exit scenario uses duration strings currently supported only by the CSS driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f227c9dacce45a6f3ee95909608a9bc3debf710c847226323f9231d1eccc7287",
+      "path": "code/kitchen-sink/tests/ExitCompletion.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This exit scenario uses duration strings currently supported only by the CSS driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "163d10b3620d00e1012106859b984fbfac07b73028182952357af7dd129345f9",
+      "path": "code/kitchen-sink/tests/ExitTimingCheck.animated.test.ts",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The native driver has web element detection issues in the exit-timing fixture.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b862ac95644e39682a7e78dd7a4370cbb68a7dad3bb5f5c834b2b0f463da24a9",
+      "path": "code/kitchen-sink/tests/LogoDotInterrupt.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reanimated produces larger frame jumps on web during rapid logo position changes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "21e6a3fb72858cefdc7acd2e96720c1c12eaf52ba6c5d93e3a85ad995de4ff3b",
+      "path": "code/kitchen-sink/tests/MotionLinkedBenchmark.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The benchmark measures linked motion values and currently selects the motion driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1cf5ed0246fa26c112d2487a922397d1529da08853bc46648e3f490f03730240",
+      "path": "code/kitchen-sink/tests/MotionSSRHydration.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reanimated uses a separate hydration path from the SSR handoff under test.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bdbec9bd8b9966a8d69158aeb3bd8ee7646099df62b9980b4a685e4a1220d2a4",
+      "path": "code/kitchen-sink/tests/PopoverAnimatePosition.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reopening the popover passes on the site and fails in the fixture. Align the fixture before restoring this case.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "667456c27fb6e15521255f31ceb1a67c0cd0fd34cdfb14f2aa525b1bdce75e14",
+      "path": "code/kitchen-sink/tests/PopoverHoverableScoped.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The position transition scenario runs against CSS and motion. Validate a separate expectation for Reanimated.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f04d370f45e52d10ad01df9cbea19febb7f4427a1c06cc4a796c54f30fe6a5f9",
+      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The popover hover stress case is flaky on slower CI hosts. Establish a deterministic timing assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2870ebf5bb541fac5c4a13624e236e4df6008967f008000f38a4b06688cd51f9",
+      "path": "code/kitchen-sink/tests/PopoverMiddlewareSkipRegression.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The middleware regression fixture relies on position transitions supplied by CSS and motion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d59287e03e05299903ba81c752b8e566fb656ed8b6bc87282fbbb900588b6e08",
+      "path": "code/kitchen-sink/tests/PopoverScopedPositionGlitch.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The position glitch fixture exercises CSS and motion position transitions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f65dfa47177e5aca9bf177c11a8681aea8cb3b445f9598ec0ce5a5de15a481ee",
+      "path": "code/kitchen-sink/tests/PseudoTransition.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This repeated-hover regression targets Reanimated configuration caching.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d8625a3faeb9a86c0b3bcd27bd5c0f50afddbd7d1f6c4f554ea3edd88989c951",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The CSS driver does not implement the transitionConfig behavior used by these sheet assertions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ba9bac7405f0c6fa55bc5b58c690ef06c6f7330d45bcc9f48f2e79af51601eb4",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The CSS driver does not implement the transitionConfig behavior used by these sheet assertions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1b12073f152c932e4d786e55f4f3f78b2b4a191d28097b866a5e89ac0ba4c284",
+      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The CSS driver does not implement the transitionConfig behavior used by these sheet assertions.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fcc90668baf16733b42da83d4c21c981a8615b183bb4ba54277d71216c0a7adc",
+      "path": "code/kitchen-sink/tests/SheetDrag.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Sequential Playwright mouse drags do not consistently activate PanResponder on the next sheet drag.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "444e8c4db1df43cc5e47823d079d3619401014f98ed566ae7a794d8ef587cf43",
+      "path": "code/kitchen-sink/tests/SheetDragResist.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Motion layout shifts introduce scroll events during handle drag. The web resistance oracle needs driver-specific validation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dbd5093c94ef79fad00b5c5ca4c9d1eaa816e6df93435be5b14a78bc83b69f44",
+      "path": "code/kitchen-sink/tests/SheetScrollableDrag.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Trusted touch input in this sheet fixture uses the Chromium DevTools Protocol.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "848175ccdcaefe1a3a6e8bb1bedac055544be51ec3b2a2284dc39c72763e2566",
+      "path": "code/kitchen-sink/tests/SheetScrollableDrag.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Trusted touch input in this sheet fixture uses the Chromium DevTools Protocol.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3f006be1ba5b7c0b1d323f5f1d4dca6666c045cc7f6adde6fece37aeceeac281",
+      "path": "code/kitchen-sink/tests/SheetSnapPointsFit.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The adapted dialog sheet does not consistently activate at a 500px viewport on CI.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e82062814237ff3c0bc4e4c9186464be1a0a026596fb42d46ed0a6b3c479a258",
+      "path": "code/kitchen-sink/tests/StyleValidation.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Only the Darwin screenshot baseline exists. Capture and review the Linux image.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e924018fc70aa48140085d7861d27204135a80fb7441fe95b32c0fe056988825",
+      "path": "code/kitchen-sink/tests/StyledButtonVariantPseudoMerge.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The fixture inspects CSS-driver pseudo-style merging.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6ff96516a162585ceae23198f800f898480544f758e898a1dc9479b5d92854e6",
+      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reanimated web exits remain incomplete after a rapid hover sweep.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "090a14679711215e1613c9c7d0359b16f59d505954342d825b1baf98f3d6e5f0",
+      "path": "code/kitchen-sink/tests/TabHoverAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reanimated web hover timing can briefly close and reopen the trigger during switching.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8d3e8c4bc557f1c6e28565085fb6163034c2dbf2235699e7d5654646e1075827",
+      "path": "code/kitchen-sink/tests/TabHoverPositionSmooth.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "Reanimated has larger frame jumps during rapid position changes on web.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fe32abcd82635b76b6e675c2acc25fb1550718d08265ef0358c6cbf9bad2c3b3",
+      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The fixture inspects intermediate CSS transition states for the lazy transition.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3638d968205c8aa93dc2296712849f55d09ed4e1370f6fae884f286cbb243e96",
+      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The existing tooltip arrow-sizing regression must be resolved before enabling the size assertion.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3ee2d2a7f1dfb04a80de4dd3167b1b1362381b43c0faf99b7e824b14c061b4fd",
+      "path": "code/kitchen-sink/tests/TooltipGlobalPattern.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "This global tooltip regression is scoped to the motion animation driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2f455cd842356f9ecb74fd86446d0b1186cf97e1d27dc95014eb63746114aa05",
+      "path": "code/kitchen-sink/tests/TooltipPositionJump.animated.test.tsx",
+      "rule": "test-selection/skip",
+      "owner": "thestral-ui",
+      "reason": "The tooltip position jump being reproduced occurs with the motion driver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "79413a9b13d6d274be9a50e3d313aac57b00fc347b621bb375c36894f5dfe83b",
+      "path": "code/kitchen-sink/tests/TransitionEnterExit.animated.test.tsx",
+      "rule": "test-selection/fixme",
+      "owner": "thestral-ui",
+      "reason": "The enter/exit fixture is documented as flaky locally. Stabilize the transition oracle across environments.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5049a683bca18138a309e20fe9e619f634ea00dfdfe2ab4f857732a0bd0b840d",
+      "path": "code/tests/integration/tests/simple.integration.test.js",
+      "rule": "test-selection/fixme",
+      "owner": "thestral-ui",
+      "reason": "Runtime CSS layer interop must land before the Tailwind D3 layer-order contract can pass.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

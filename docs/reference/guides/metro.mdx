@@ -1,0 +1,105 @@
+---
+title: Metro Guide
+description: How to set up ThestralUI with Metro
+---
+
+<IntroParagraph>
+  Expo's default Metro configuration runs ThestralUI directly, with an optional
+  plugin for config loading and CSS extraction.
+</IntroParagraph>
+
+## Basic Setup
+
+The default Expo Metro configuration works out of the box:
+
+```js fileName="metro.config.js"
+const { getDefaultConfig } = require('expo/metro-config')
+
+module.exports = getDefaultConfig(__dirname)
+```
+
+## With Metro Plugin (Recommended)
+
+For better dev experience, use the Metro plugin, which loads your ThestralUI
+config and watches for changes. It ships inside `@thestralui/cli` along with the
+CLI and the other bundler integrations:
+
+```bash
+yarn add -D @thestralui/cli
+```
+
+If Metro is the only bundler this project will ever use, `yarn add
+@thestralui/metro-plugin` on its own is a smaller install and exports exactly the
+same things.
+
+If you have a `thestralui.build.ts` (recommended; see
+[compiler install docs](/docs/intro/compiler-install#configuration-with-thestraluibuildts)),
+no options are needed:
+
+```js fileName="metro.config.js"
+const { getDefaultConfig } = require('expo/metro-config')
+const { withThestralUI } = require('@thestralui/cli/metro')
+
+const config = getDefaultConfig(__dirname)
+
+// reads from thestralui.build.ts automatically
+module.exports = withThestralUI(config)
+```
+
+Or pass options inline:
+
+```js fileName="metro.config.js"
+const { getDefaultConfig } = require('expo/metro-config')
+const { withThestralUI } = require('@thestralui/cli/metro')
+
+const config = getDefaultConfig(__dirname)
+
+module.exports = withThestralUI(config, {
+  components: ['thestralui'],
+  config: './thestralui.config.ts',
+})
+```
+
+## Optimized Production Builds
+
+For maximum optimization, use the `thestralui build` command which pre-compiles
+your components:
+
+```bash
+# Optimize and build, then restore source files
+thestralui build --target web ./app -- expo export --platform web
+```
+
+The `--` syntax runs the command after optimization, then automatically restores
+your source files. Add this to your `package.json`:
+
+```json
+{
+  "scripts": {
+    "build:web": "expo export --platform web",
+    "build:web:optimized": "thestralui build --target web ./app -- expo export --platform web"
+  }
+}
+```
+
+## Debugging
+
+To debug the compiler output, add `// debug` at the top of a file:
+
+```tsx
+// debug
+import { YStack } from 'thestralui'
+
+export function MyComponent() {
+  return <YStack flex={1} bg="background" />
+}
+```
+
+This will print detailed compiler output showing what optimizations are
+happening:
+
+```
+[✅] flattened YStack div
+```
+
+Use `// debug-verbose` for even more detailed output.

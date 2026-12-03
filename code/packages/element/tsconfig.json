@@ -1,0 +1,20 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "../../core/compose-refs"
+    },
+    {
+      "path": "../../core/react-native-types"
+    }
+  ],
+  "exclude": [
+    "types",
+    "test",
+    "dist",
+    "**/__tests__"
+  ]
+}

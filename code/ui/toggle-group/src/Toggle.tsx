@@ -1,0 +1,88 @@
+import { createRefComponent } from '@thestralui/compose-refs'
+import { composeEventHandlers } from '@thestralui/helpers'
+import { useControllableState } from '@thestralui/use-controllable-state'
+import type { GetProps, StylePiece, ThestralUIElement } from '@thestralui/web'
+import { styled, View } from '@thestralui/web'
+import * as React from 'react'
+import { context } from './context'
+
+/* -------------------------------------------------------------------------------------------------
+ * Toggle
+ * -----------------------------------------------------------------------------------------------*/
+
+const NAME = 'Toggle'
+
+// Unstyled Toggle behavior frame: structural layout, the native button
+// render, and focus reset only. Hit-target dimensions live in the thestralui skin
+// (code/ui/thestralui/src/components/ToggleGroup.tsx). All theme decoration
+// (palette, border, hover/press/focus color styling) and the default "active"
+// appearance live there too. The frame still emits the discrete state
+// (aria-pressed / data-state) via the Toggle component below; the skins can
+// supply a plain style prop object that is applied while active.
+export const ToggleFrame = styled(View, {
+  displayName: NAME,
+  render: 'button',
+  context,
+  alignItems: 'center',
+  justifyContent: 'center',
+
+  variants: {
+    defaultActiveStyle: {
+      true: {},
+    },
+  } as const,
+})
+
+type ToggleFrameProps = GetProps<typeof ToggleFrame>
+
+type ToggleItemExtraProps = {
+  orientation?: 'horizontal' | 'vertical'
+  defaultValue?: string
+  disabled?: boolean
+  active?: boolean
+  defaultActive?: boolean
+  onActiveChange?(active: boolean): void
+  activeStyle?: StylePiece | null
+  activeTheme?: string | null
+}
+
+export type ToggleProps = ToggleFrameProps & ToggleItemExtraProps
+
+export const Toggle = createRefComponent<ThestralUIElement, ToggleProps>(
+  function Toggle(props, forwardedRef) {
+    const {
+      active: activeProp,
+      activeStyle,
+      defaultActive = false,
+      onActiveChange,
+      activeTheme,
+      ...buttonProps
+    } = props
+
+    const [active = false, setActive] = useControllableState({
+      prop: activeProp,
+      onChange: onActiveChange,
+      defaultProp: defaultActive,
+    })
+
+    return (
+      <ToggleFrame
+        theme={active ? (activeTheme ?? null) : null}
+        aria-pressed={active}
+        data-state={active ? 'on' : 'off'}
+        data-disabled={props.disabled ? '' : undefined}
+        {...(active && !activeStyle && { defaultActiveStyle: true })}
+        {...buttonProps}
+        style={[buttonProps.style, active && activeStyle]}
+        ref={forwardedRef}
+        onPress={composeEventHandlers(props.onPress ?? undefined, () => {
+          if (!props.disabled) {
+            setActive((prev) => !prev)
+          }
+        })}
+      />
+    )
+  }
+)
+
+/* ---------------------------------------------------------------------------------------------- */

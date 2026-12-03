@@ -1,0 +1,29 @@
+{
+  "id": "checkbox.toggle",
+  "fixture": "W12Checkbox",
+  "steps": [
+    {
+      "expect": "checked",
+      "target": {
+        "role": "checkbox",
+        "name": "Notifications"
+      },
+      "value": false
+    },
+    {
+      "act": "activate",
+      "target": {
+        "role": "checkbox",
+        "name": "Notifications"
+      }
+    },
+    {
+      "expect": "checked",
+      "target": {
+        "role": "checkbox",
+        "name": "Notifications"
+      },
+      "value": true
+    }
+  ]
+}

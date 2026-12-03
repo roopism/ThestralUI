@@ -1,0 +1,31 @@
+// The Expo project is generated. Attach the checked-in test harness to the release APK.
+allprojects { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            def root = project.rootDir.toPath().resolve('../../..').normalize().toFile()
+            def sources = new File(root, 'scripts/native-lanes/android-test')
+            project.repositories.exclusiveContent {
+                forRepository {
+                    project.repositories.maven { url = new File(root, 'node_modules/detox/Detox-android') }
+                }
+                filter { includeModule('com.wix', 'detox') }
+            }
+            project.android {
+                testBuildType 'release'
+                defaultConfig { testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }
+                // Only the instrumented release fixture opens the reversed local Detox WebSocket.
+                sourceSets.release {
+                    manifest.srcFile(new File(sources, 'release/AndroidManifest.xml'))
+                    res.srcDir(new File(sources, 'release/res'))
+                }
+                sourceSets.androidTest {
+                    java.srcDir(new File(sources, 'java'))
+                    manifest.srcFile(new File(sources, 'AndroidManifest.xml'))
+                }
+            }
+            def detox = new groovy.json.JsonSlurper().parse(new File(root, 'node_modules/detox/package.json'))
+            project.dependencies.add('androidTestImplementation', "com.wix:detox:${detox.version}")
+            project.dependencies.add('androidTestImplementation', 'junit:junit:4.13.2')
+        }
+    }
+}

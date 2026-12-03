@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "ThestralUI v3 Canary",
+    "slug": "thestralui-v3-canary",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"]
+  }
+}

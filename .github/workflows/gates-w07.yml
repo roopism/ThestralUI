@@ -1,0 +1,110 @@
+name: W07 test and gate integrity
+on: [push, pull_request, merge_group]
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: ./.github/workflows/gates-template.yml
+    with:
+      script: gates:w07
+
+  reports:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [vitest, playwright]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install
+      - name: Install the comparison fixture's pinned dependencies
+        if: matrix.runner == 'vitest'
+        run: npm ci --ignore-scripts --prefix code/comparisons/tailwind-coverage
+      - if: matrix.runner == 'playwright'
+        run: bunx playwright install --with-deps chromium firefox webkit
+      - name: Build the fixtures served by the browser suites
+        if: matrix.runner == 'playwright'
+        working-directory: code/tests/zero-runtime
+        run: bun run receipts
+      - name: Measure the starter and prepare its browser fixtures
+        if: "!cancelled() && matrix.runner == 'playwright'"
+        working-directory: code/starters/zero-runtime
+        run: bun run measure
+      - name: Start the documentation site for its browser tests
+        if: "!cancelled() && matrix.runner == 'playwright'"
+        working-directory: code/thestralui.dev
+        run: |
+          bun run dev --port 8081 > "$RUNNER_TEMP/w07-site.log" 2>&1 &
+          curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://localhost:8081/ --output /dev/null
+      - run: bun scripts/gates/test-reports.gate.ts run "$TEST_RUNNER"
+        if: "!cancelled()"
+        env:
+          TEST_RUNNER: ${{ matrix.runner }}
+          CI: 'true'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: "!cancelled()"
+        with:
+          name: test-reports-${{ matrix.runner }}-${{ github.sha }}
+          path: test-results/integrity/**/*.json
+          if-no-files-found: error
+
+  candidate-bundle:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/install
+      - name: Build the styled-view fixture with source maps
+        working-directory: code/comparisons/thestralui-bench
+        run: node "$GITHUB_WORKSPACE/node_modules/.bin/vite" build --mode baseline-styled-view --sourcemap --outDir "$RUNNER_TEMP/styled-view"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: styled-view-${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          path: ${{ runner.temp }}/styled-view/assets
+          if-no-files-found: error
+
+  trusted:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    needs: candidate-bundle
+    runs-on: ubuntu-24.04
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: trusted/.node-version
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: trusted/package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+        working-directory: trusted
+      - name: Compare candidate Git objects using the base judge
+        working-directory: trusted
+        run: bun scripts/gates/no-weakening.gate.ts --candidate ../candidate --base "$BASE_SHA" --head "$HEAD_SHA"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: styled-view-${{ env.HEAD_SHA }}
+          path: ${{ runner.temp }}/styled-view
+      - name: Check candidate bytes against the base ceiling
+        working-directory: trusted
+        run: |
+          git -C ../candidate log -1 --format='Size report commit=%H tree=%T'
+          node code/comparisons/check-styled-view-size.mts --assets "$RUNNER_TEMP/styled-view"

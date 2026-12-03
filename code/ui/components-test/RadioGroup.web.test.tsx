@@ -1,0 +1,77 @@
+import '@testing-library/jest-dom'
+
+import { getDefaultThestralUIConfig } from '@thestralui/config-default'
+import { ThestralUIProvider, createThestralUI } from '@thestralui/core'
+import { RadioGroup } from '@thestralui/radio-group'
+import { act, fireEvent, render, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+
+const config = createThestralUI(getDefaultThestralUIConfig())
+
+test('passes accessible names to the native HTML radio inputs', () => {
+  const { getByRole } = render(
+    <ThestralUIProvider config={config} defaultTheme="light">
+      <RadioGroup native aria-label="Notifications">
+        <RadioGroup.Item value="email" aria-label="Email" />
+        <span id="sms-label">SMS</span>
+        <RadioGroup.Item value="sms" aria-labelledby="sms-label" />
+      </RadioGroup>
+    </ThestralUIProvider>
+  )
+  expect(getByRole('radio', { name: 'Email' })).toHaveAttribute('type', 'radio')
+  expect(getByRole('radio', { name: 'SMS' })).toHaveAttribute('type', 'radio')
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
+
+test('a quick RTL arrow press checks the newly focused radio in the form', async () => {
+  const { getByRole } = render(
+    <ThestralUIProvider config={config} defaultTheme="light">
+      <form aria-label="Preferences">
+        <RadioGroup
+          name="choice"
+          dir="rtl"
+          orientation="horizontal"
+          defaultValue="middle"
+        >
+          {['first', 'middle', 'last'].map((value) => (
+            <RadioGroup.Item key={value} value={value} aria-label={value} />
+          ))}
+        </RadioGroup>
+      </form>
+    </ThestralUIProvider>
+  )
+
+  const first = getByRole('radio', { name: 'first' })
+  const middle = getByRole('radio', { name: 'middle' })
+  act(() => middle.focus())
+  fireEvent.keyDown(middle, { key: 'ArrowRight' })
+  fireEvent.keyUp(middle, { key: 'ArrowRight' })
+  await waitFor(() => expect(first).toBeChecked())
+  expect(first).toHaveFocus()
+  expect(new FormData(getByRole('form') as HTMLFormElement).get('choice')).toBe('first')
+})
+
+describe('RadioGroup indicator', () => {
+  test('does not forward theme interaction props to the DOM', () => {
+    const errors: string[] = []
+    vi.spyOn(console, 'error').mockImplementation((...args) => {
+      errors.push(args.join(' '))
+    })
+
+    const rendered = render(
+      <ThestralUIProvider config={config} defaultTheme="light">
+        <RadioGroup defaultValue="one" aria-label="choices">
+          <RadioGroup.Item value="one">
+            <RadioGroup.Indicator data-testid="radio-indicator" />
+          </RadioGroup.Item>
+        </RadioGroup>
+      </ThestralUIProvider>
+    )
+
+    expect(rendered.getByTestId('radio-indicator')).toBeVisible()
+    expect(errors.filter((message) => message.includes('pressTheme'))).toEqual([])
+  })
+})

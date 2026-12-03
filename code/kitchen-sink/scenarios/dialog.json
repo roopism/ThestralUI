@@ -1,0 +1,24 @@
+{
+  "id": "dialog.reading-order",
+  "fixture": "W12Dialog",
+  "steps": [
+    {
+      "act": "activate",
+      "target": {
+        "role": "button",
+        "name": "Open details"
+      }
+    },
+    {
+      "expect": "before",
+      "target": {
+        "role": "text",
+        "name": "Workspace details"
+      },
+      "other": {
+        "role": "text",
+        "name": "Team members can edit this workspace."
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# @thestralui/tailwind
+
+[. types] types/index.d.ts
+GetTailwindNonStyleProps = export type GetTailwindNonStyleProps<Component> = Component extends TailwindComponent<any, infer Props, any> ? Props : {};
+GetTailwindRef = export type GetTailwindRef<Component> = Component extends TailwindComponent<infer Ref, any, any> ? Ref : any;
+GetTailwindVariantProps = export type GetTailwindVariantProps<Component> = Component extends TailwindComponent<any, any, infer Variants> ? Variants : {};
+TailwindComponent = export interface TailwindComponent<Ref = any, NonStyleProps = {}, VariantProps = {}> extends FunctionComponent<NonStyleProps & TailwindStyleProps & VariantProps & {
+    ref?: ReactRef<Ref>;
+}> {
+    staticConfig: FrontendStaticConfig;
+    /** phantom carrier so `styled()` can recover the parts of a parent component */
+    __tailwind?: {
+        ref: Ref;
+        props: NonStyleProps;
+        variants: VariantProps;
+    };
+}
+TailwindElementMethods = export interface TailwindElementMethods {
+    measure(callback: MeasureOnSuccessCallback): void;
+    measureInWindow(callback: (x: number, y: number, width: number, height: number) => void): void;
+    measureLayout(relativeToNativeNode: ReactNativeView | HTMLElement, onSuccess: (left: number, top: number, width: number, height: number) => void, onFail?: () => void): void;
+    focus(): void;
+    blur(): void;
+}
+TailwindHTML = export type TailwindHTML = {
+    [Tag in FrontendHTMLTag]: TailwindComponent<HTMLElementTagNameMap[Tag], TailwindHTMLProps<Tag>>;
+};
+TailwindStyleProps = export type TailwindStyleProps = {
+    className?: string;
+};
+TailwindStyledOptions = export type TailwindStyledOptions<Variants extends TailwindVariantDefinitions> = {
+    displayName?: string;
+    variants?: Variants;
+    defaultVariants?: TailwindVariantProps<Variants>;
+};
+TailwindText = export type TailwindText = TailwindComponent<TailwindTextElement, TailwindTextNonStyleProps>;
+TailwindTextElement = export type TailwindTextElement = (HTMLElement & TailwindElementMethods) | ReactNativeText;
+TailwindTextNonStyleProps = export type TailwindTextNonStyleProps = Omit<ReactNativeTextProps, 'children' | 'style' | keyof WebEventProps> & TailwindCommonProps & {
+    style?: StyleProp<LooseCombinedObjects<CSSProperties, TextStyle>>;
+};
+TailwindTextProps = export type TailwindTextProps = TailwindTextNonStyleProps & TailwindStyleProps;
+TailwindVariantDefinitions = export type TailwindVariantDefinitions = {
+    [variantName: string]: {
+        [matcher: string]: string;
+    };
+};
+TailwindVariantProps = export type TailwindVariantProps<Variants> = Variants extends object ? {
+    [Key in keyof Variants]?: VariantAcceptedValue<keyof Variants[Key]>;
+} : {};
+TailwindView = export type TailwindView = TailwindComponent<TailwindViewElement, TailwindViewNonStyleProps>;
+TailwindViewElement = export type TailwindViewElement = (HTMLElement & TailwindElementMethods) | ReactNativeView;
+TailwindViewNonStyleProps = export type TailwindViewNonStyleProps = Omit<ReactNativeViewProps, 'children' | 'display' | 'hitSlop' | 'pointerEvents' | 'style' | keyof WebEventProps> & TailwindCommonProps & {
+    style?: StyleProp<LooseCombinedObjects<CSSProperties, ViewStyle>>;
+};
+TailwindViewProps = export type TailwindViewProps = TailwindViewNonStyleProps & TailwindStyleProps;
+Text = Text: TailwindText
+View = View: TailwindView
+html = html: TailwindHTML
+parseStaticStyle = export declare function parseStaticStyle(input: string, config: StyleFrontendConfig): Record<string, any>;
+styled = export declare function styled<Parent extends TailwindComponent<any, any, any>, Variants extends TailwindVariantDefinitions = {}>(Component: Parent, baseClassName: string, options?: TailwindStyledOptions<Variants>): TailwindComponent<GetTailwindRef<Parent>, GetTailwindNonStyleProps<Parent>, GetTailwindVariantProps<Parent> & TailwindVariantProps<Variants>>;
+export declare function styled<Parent extends TailwindComponent<any, any, any>, Variants extends TailwindVariantDefinitions = {}>(Component: Parent, options?: TailwindStyledOptions<Variants>): TailwindComponent<GetTailwindRef<Parent>, GetTailwindNonStyleProps<Parent>, GetTailwindVariantProps<Parent> & TailwindVariantProps<Variants>>;
+tailwindStyleFrontend = tailwindStyleFrontend: StyleFrontend
+[./vite types] types/vite.d.ts
+TAILWIND_RESOLVED_ID = TAILWIND_RESOLVED_ID = "\0virtual:thestralui-tailwind.css"
+TAILWIND_VERSION = TAILWIND_VERSION = "4.3.0"
+TAILWIND_VIRTUAL_ID = TAILWIND_VIRTUAL_ID = "virtual:thestralui-tailwind.css"
+thestraluiPlugin = export declare function thestraluiPlugin(options?: ThestralUIVitePluginOptions): PluginOption;

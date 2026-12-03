@@ -1,0 +1,8 @@
+appId: com.thestralui.w12consumer
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Alerts disabled"
+- tapOn:
+    id: "packed-switch"
+- assertVisible: "Alerts enabled"

@@ -1,0 +1,15 @@
+# @thestralui/eslint-plugin
+
+[. types] types/index.d.ts
+ThestralUIEslintPlugin = export interface ThestralUIEslintPlugin {
+	meta: {
+		name: string;
+	};
+	rules: ThestralUIEslintRules;
+}
+ThestralUIEslintRules = export interface ThestralUIEslintRules {
+	"valid-flat-values": Rule.RuleModule;
+}
+default = plugin: ThestralUIEslintPlugin
+rules = rules: ThestralUIEslintRules
+validFlatValues = validFlatValues: Rule.RuleModule

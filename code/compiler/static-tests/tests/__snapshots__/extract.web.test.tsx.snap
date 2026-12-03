@@ -1,0 +1,48 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`extract-tests > converts a style object to class names 1`] = `"._bg-red{background-color:red;}"`;
+
+exports[`extract-tests > converts a style object to class names 2`] = `"._tr-rotateY10de41674{transform:rotateY(10deg);}"`;
+
+exports[`extract-tests > converts a style object to class names 3`] = `"._bxsh-0px0px10pxr30539967{box-shadow:0px 0px 10px red;}"`;
+
+exports[`extract-tests > supports RTL properties 1`] = `
+[
+  [
+    "paddingStart",
+    "100px",
+    "_paddingStart-100px",
+    undefined,
+    [
+      "._paddingStart-100px{padding-start:100px;}",
+    ],
+  ],
+  [
+    "paddingEnd",
+    "10px",
+    "_paddingEnd-10px",
+    undefined,
+    [
+      "._paddingEnd-10px{padding-end:10px;}",
+    ],
+  ],
+  [
+    "marginStart",
+    "50px",
+    "_marginStart-50px",
+    undefined,
+    [
+      "._marginStart-50px{margin-start:50px;}",
+    ],
+  ],
+  [
+    "marginEnd",
+    "2px",
+    "_marginEnd-2px",
+    undefined,
+    [
+      "._marginEnd-2px{margin-end:2px;}",
+    ],
+  ],
+]
+`;

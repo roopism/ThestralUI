@@ -1,0 +1,161 @@
+---
+title: One Guide
+description: How to set up ThestralUI with One
+---
+
+<IntroParagraph>
+  [One](https://onestack.dev) is a Vite-based React framework for web, iOS, and
+  Android with built-in ThestralUI integration.
+</IntroParagraph>
+
+## Install
+
+First, create a new One project:
+
+```bash
+npx one
+```
+
+Add ThestralUI and its dependencies. `@thestralui/cli` carries the Vite plugin used
+below, alongside the CLI and the other bundler integrations:
+
+```bash
+yarn add thestralui @thestralui/config
+yarn add -D @thestralui/cli
+```
+
+## Configuration
+
+Create a `thestralui.config.ts` file in your project root:
+
+```tsx fileName="thestralui.config.ts"
+import { defaultConfig } from '@thestralui/config/v6'
+import { createThestralUI } from 'thestralui'
+
+const thestraluiConfig = createThestralUI(defaultConfig)
+
+export default thestraluiConfig
+
+// this is important!
+export type Conf = typeof thestraluiConfig
+
+declare module 'thestralui' {
+  interface ThestralUICustomConfig extends Conf {}
+}
+```
+
+Update your `vite.config.ts`:
+
+```tsx fileName="vite.config.ts"
+import { one } from 'one/vite'
+import { thestraluiPlugin } from '@thestralui/cli/vite'
+import type { UserConfig } from 'vite'
+
+export default {
+  plugins: [
+    one({
+      web: {
+        defaultRenderMode: 'ssg',
+      },
+    }),
+    thestraluiPlugin({
+      config: './thestralui.config.ts',
+      components: ['thestralui'],
+    }),
+  ],
+
+  // Vite 6 style configuration
+  ssr: {
+    noExternal: true,
+  },
+
+  optimizeDeps: {
+    include: ['@thestralui/core', '@thestralui/config'],
+  },
+
+  build: {
+    cssTarget: 'safari15',
+  },
+} satisfies UserConfig
+```
+
+## Setup ThestralUI Provider
+
+Update your root layout file (typically `app/_layout.tsx`):
+
+```tsx fileName="app/_layout.tsx"
+import { ThestralUIProvider } from 'thestralui'
+import { Slot } from 'one'
+import config from '../thestralui.config'
+
+export default function Layout() {
+  return (
+    <ThestralUIProvider config={config}>
+      <Slot />
+    </ThestralUIProvider>
+  )
+}
+```
+
+## Usage
+
+Now you can use ThestralUI components in your One app:
+
+```tsx fileName="app/index.tsx"
+import { Button, YStack, html } from 'thestralui'
+
+export default function Home() {
+  return (
+    <YStack flex={1} justify="center" items="center" p="4" gap="4">
+      <html.h1 fontSize="6">Welcome to ThestralUI with One!</html.h1>
+      <Button>Click me</Button>
+    </YStack>
+  )
+}
+```
+
+## Themes
+
+To support light and dark modes, use One's built-in color scheme support along with ThestralUI's theming system. Update your root layout:
+
+```tsx fileName="app/_layout.tsx"
+import { ThestralUIProvider, Theme } from 'thestralui'
+import { Slot } from 'one'
+import { useColorScheme } from 'react-native'
+import config from '../thestralui.config'
+
+export default function Layout() {
+  const colorScheme = useColorScheme()
+
+  return (
+    <ThestralUIProvider config={config} defaultTheme={colorScheme}>
+      <Theme name={colorScheme}>
+        <Slot />
+      </Theme>
+    </ThestralUIProvider>
+  )
+}
+```
+
+## Performance
+
+For better performance, use the `outputCSS` option in the ThestralUI Vite plugin:
+
+```tsx fileName="vite.config.ts"
+thestraluiPlugin({
+  config: './thestralui.config.ts',
+  components: ['thestralui'],
+  outputCSS: process.env.NODE_ENV === 'production' ? './public/thestralui.generated.css' : null,
+})
+```
+
+Then import the CSS in your root layout:
+
+```tsx fileName="app/_layout.tsx"
+import '../public/thestralui.generated.css'
+// ... rest of your imports and component
+```
+
+## Next Steps
+
+You now have ThestralUI set up with [One](https://onestack.dev).

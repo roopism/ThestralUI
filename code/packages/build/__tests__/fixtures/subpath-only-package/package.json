@@ -1,0 +1,24 @@
+{
+  "name": "thestralui-build-test-subpath-only-package",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./feature": {
+      "types": "./types/feature.d.ts",
+      "import": "./dist/esm/feature.mjs",
+      "require": "./dist/cjs/feature.cjs"
+    }
+  },
+  "thestralui-build": {
+    "outputs": [
+      "cjs",
+      "esm",
+      "types"
+    ]
+  },
+  "scripts": {
+    "build": "node ../../../thestralui-build.js"
+  }
+}

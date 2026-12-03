@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "fingerprint": "17b6b8dea90ec669c1f9fb72a65917f495e590e8cee33b43b88f843dbea74d53",
+      "path": "code/comparisons/default-app.tsx",
+      "rule": "libraryGzip-60kb",
+      "owner": "thestral-ui",
+      "reason": "The fixed six-component starter with default themes retains 117,131 B gzip with React external. Reducing its Dialog, Sheet and Select dependency graph needs component-level work. The basket ceiling enforces zero growth.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c9855bae8b1139e404aa93617a331053b1b0db4b78ab522b1a66431373c3638d",
+      "path": "code/comparisons/default-app.tsx",
+      "rule": "coldGzip-60kb",
+      "owner": "thestral-ui",
+      "reason": "The complete cold starter build is 186,409 B gzip including React and React DOM. The measured cold ceiling enforces zero growth while the starter and its dependency graph are reduced.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

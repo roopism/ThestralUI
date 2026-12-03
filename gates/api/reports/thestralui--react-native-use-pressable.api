@@ -1,0 +1,5 @@
+# @thestralui/react-native-use-pressable
+
+[. types] types/index.d.ts
+PressResponderConfig = export type PressResponderConfig = any;
+usePressEvents = export declare function usePressEvents(_: any, config?: any): any;

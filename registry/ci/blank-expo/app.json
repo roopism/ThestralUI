@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "ThestralUI Registry Blank Expo",
+    "slug": "thestralui-registry-blank-expo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"]
+  }
+}

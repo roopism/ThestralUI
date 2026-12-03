@@ -1,0 +1,6 @@
+# @thestralui/separator
+
+[. types] types/index.d.ts
+Separator = Separator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {
+    vertical?: boolean | undefined;
+}, import("@thestralui/core").StaticConfigPublic>

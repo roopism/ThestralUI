@@ -1,0 +1,45 @@
+---
+{
+  "family": "portal",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# portal component contract
+
+## Purpose
+
+Send items to other areas of the tree
+
+Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/components/portal/2.0.0.mdx).
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | Required by `thestralui:PortalProvider`, `@thestralui/portal:PortalProvider`, `@thestralui/ui:PortalProvider`. Other bindings accept an empty child list. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| clamps an out-of-range zIndex instead of letting it wrap negative | [Portal.native.test.tsx](../../code/ui/components-test/Portal.native.test.tsx) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/portal.generated.md)
+
+## Evidence
+
+- Test — [Portal.native.test.tsx](../../code/ui/components-test/Portal.native.test.tsx)

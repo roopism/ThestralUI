@@ -1,0 +1,123 @@
+---
+title: Errors
+description: Common error messages and how to resolve them
+---
+
+<IntroParagraph>
+  Find an error number below to see its cause and the steps that resolve it.
+</IntroParagraph>
+
+### Error 001
+
+Haven't called createThestralUI yet.
+
+This often happens due to having duplicate ThestralUI sub-dependencies.
+
+ThestralUI needs every `@thestralui/*` dependency to be on the exact same version.
+Starter kits include an upgrade script you can run with `yarn upgrade:thestralui` to
+align package versions.
+
+You can also remove `node_modules` and run a fresh install after upgrading.
+
+### Error 002
+
+Using global config fallback. This may indicate duplicate thestralui instances
+(e.g., from Vite SSR bundling). This is handled automatically, but may cause
+issues due to duplicate thestralui modules if ignored.
+
+### Error 003
+
+#### Static evaluation failed
+
+The compiler evaluates your ThestralUI config and configured component modules in
+Node during the build. The error names the module that could not be evaluated,
+the importing file, and the original failure. Fix that failure so the compiler
+can read the same config and component metadata as the application.
+
+If the module is only used at runtime and none of its exports create your
+ThestralUI config or components, ignore that module explicitly in
+`thestralui.build.ts`:
+
+```ts
+export default {
+  components: ['thestralui'],
+  dangerouslyIgnoreStaticEvaluationModules: ['runtime-only-package'],
+}
+```
+
+Ignored modules receive an empty object during static evaluation. Do not ignore
+a module whose exports contribute to `createThestralUI()` or a configured component.
+
+### Error 004
+
+#### Flat value clause condition depth exceeded
+
+A flat value clause supports at most 5 non-platform conditions (e.g. `hover:sm:focus:dark:`). Reduce the number of chained modifiers on a single clause.
+
+### Error 005
+
+#### Invalid variable name
+
+`createCSSVariable` expected a string variable name.
+
+### Error 006
+
+#### Missing component in styled()
+
+`styled()` was called without a target component. Pass a valid React component or host element tag.
+
+### Error 007
+
+#### createThestralUI in zero-runtime graph
+
+`createThestralUI` was invoked in a zero-runtime graph. In zero-runtime mode, config parsing and CSS generation happen at build time. Remove client config references or mark the module as full-runtime.
+
+### Error 008
+
+#### Reserved token name collision
+
+A token name collides with a reserved CSS-wide keyword (`initial`, `inherit`, `unset`, etc.). Rename the token to avoid collision with standard CSS identifiers.
+
+### Error 009
+
+#### Missing default font
+
+`settings.defaultFont` points to a font family that was not defined in the `fonts` configuration.
+
+### Error 010
+
+#### createComponent in zero-runtime graph
+
+A ThestralUI component renderer survived compilation in a zero-runtime bundle. Move the component to a declared full-runtime island or ensure static compilation extracts it.
+
+### Error 011
+
+#### Missing animation driver
+
+No animation driver was configured. Pass an `animations` driver to `createThestralUI()`.
+
+### Error 012
+
+#### Missing animated-number hooks in driver
+
+The configured animation driver does not support animated numbers. For CSS animations, use `@thestralui/animations-css/extras`.
+
+### Error 013
+
+#### Invalid matchMedia implementation
+
+`matchMedia` did not return a valid `MediaQueryList` object. Supply a compatible `matchMedia` polyfill on native platforms.
+
+### Error 014
+
+#### Missing parent theme for shallow render
+
+`<Theme shallow>` requires a mounted parent `<Theme>` component to derive its scoped theme hierarchy.
+
+### Warning 002
+
+You're rendering a ThestralUI <Adapt /> component without nesting it inside a
+parent that is able to adapt.
+
+Adapt must be a child of a Dialog, Popover or Select. If that parent uses a
+`scope` prop, the Adapt needs the matching adapt scope. See [Adapt](/ui/adapt).

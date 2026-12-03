@@ -1,0 +1,163 @@
+---
+title: Button
+description: An incredibly flexible button.
+name: button
+component: Button
+package: button
+demoName: Button
+---
+
+<HeroContainer demoMultiple>
+  <ButtonDemo />
+</HeroContainer>
+
+```tsx hero template=Button
+
+```
+
+<Highlights
+  features={[
+    'One size prop for all styles',
+    'Inverse themes with themeInverse',
+    'Icons before or after content',
+  ]}
+/>
+
+## Usage
+
+When using the simple Button API, it's as simple as this:
+
+```tsx
+import { Button } from 'thestralui'
+
+export default () => <Button>Lorem ipsum</Button>
+```
+
+### Sizing
+
+Sizing buttons provides a unique challenge especially for a compiler, because you need to adjust many different properties - not just on the outer frame, but on the text wrapped inside. ThestralUI supports adjusting the padding, border radius, font size and icons sizes all in one with the `size` prop.
+
+```tsx
+import { Button } from 'thestralui'
+
+export default () => <Button size="6">Lorem ipsum</Button>
+```
+
+Given your theme defines a size `6`, the button will adjust all of the properties appropriately. You can also pass a plain number to get an arbitrary size.
+
+### Icon Theming
+
+You can pass icons as either elements or components. If passing components, ThestralUI will automatically pass the `size` and `color` prop to them based on your theme.
+
+You can [use the source of Button itself](https://github.com/roopism/thestralUI) to see in more detail what variants you can override, and how we use this pattern internally to create our Button component.
+
+### Creating your own Button
+
+ThestralUI now has all the features necessary to make creating a custom Button easy enough that you may want to roll your own button. Learn how to do it with our dedicated guide, [How to Build a Button](/docs/guides/how-to-build-a-button).
+
+<Notice>
+  The previous `useButton` API is deprecated and will be removed in a future version. It's
+  brittle and is easily replaced with the new compound component APIs as described in the
+  guide.
+</Notice>
+
+## API Reference
+
+### Button
+
+Buttons extend View inheriting all the [ThestralUI standard props](/docs/intro/props), plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'size',
+      required: false,
+      type: 'string | tokens.size',
+      description: `Set a size, number or one of the size token values.`,
+    },
+    {
+      name: 'theme',
+      required: false,
+      type: 'string',
+      description: `Apply a theme just to the button and it's children`,
+    },
+    {
+      name: 'themeInverse',
+      required: false,
+      type: 'boolean',
+      description: `Helpful for "flipping" any theme between dark and light (including flipping a sub themes defined as [subtheme]-[dark/light]`,
+    },
+    {
+      name: 'noTextWrap',
+      required: false,
+      type: 'boolean',
+      description: `If true, Button won't wrap content with a Text element.`,
+    },
+    {
+      name: 'icon',
+      required: false,
+      type: 'JSX.Element',
+      description: `Pass any React element, appears before the text.`,
+    },
+    {
+      name: 'iconAfter',
+      required: false,
+      type: 'JSX.Element',
+      description: `Pass any React element, appears after the text.`,
+    },
+    {
+      name: 'scaleIcon',
+      required: false,
+      type: 'number',
+      description: `Scale the icon more than usual by this number.`,
+    },
+    {
+      name: 'scaleSpace',
+      required: false,
+      type: 'number',
+      description: `Scale the spacing more than usual by this number.`,
+    },
+    {
+      name: 'spaceFlex',
+      required: false,
+      type: `boolean`,
+      description: `Makes all space elements have a flex.`,
+    },
+    {
+      name: 'color',
+      required: false,
+      type: `SizableTextProps['color']`,
+      description: `Passes "color" down to the inner text component`,
+    },
+    {
+      name: 'fontWeight',
+      required: false,
+      type: `SizableTextProps['fontWeight']`,
+      description: `Passes "fontWeight" down to the inner text component`,
+    },
+    {
+      name: 'letterSpacing',
+      required: false,
+      type: `SizableTextProps['letterSpacing']`,
+      description: `Passes "letterSpacing" down to the inner text component`,
+    },
+    {
+      name: 'textAlign',
+      required: false,
+      type: `SizableTextProps['textAlign']`,
+      description: `Passes "textAlign" down to the inner text component`,
+    },
+    {
+      name: 'circular',
+      required: false,
+      type: `boolean`,
+      description: `Forces a circular button.`,
+    },
+    {
+      name: 'unstyled',
+      required: false,
+      type: `boolean`,
+      description: `Removes all default ThestralUI styles.`,
+    },
+  ]}
+/>

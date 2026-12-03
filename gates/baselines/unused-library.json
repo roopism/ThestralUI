@@ -1,0 +1,2316 @@
+{
+  "entries": [
+    {
+      "fingerprint": "00de3c233396139b8eb02c7781dd04781be08f2fae383a0a862be1468d4295f3",
+      "path": "code/core/animations-reanimated/src/textInputHost.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation textInputHost.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0e44161212d84bd822f7faa1dc5812ca75531a760939f5c967b2ce095395d1e6",
+      "path": "code/core/cli/run.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of run.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "81b8869f0407ef63cd7ce287ad7e7dad8c1aa86041632619ade7e241925d3aeb",
+      "path": "code/core/cli/src/add.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of generatedPackageTypes in add.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3b2d4c80e19a57f2be8b131bdc583eea2e662927e376787ed8c745efb46fcd72",
+      "path": "code/core/cli/src/generate.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of generate.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3c270f8e74bb184c1a378611b119a5d2a5efed57c819a5364680ba3ddc23dfef",
+      "path": "code/core/cli/src/icons.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of HEROICONS_VERSION in icons.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "857703139e25fc29c41ab9ea95b243ae47bea91ea2009c91ddca4f2060da24de",
+      "path": "code/core/cli/src/icons.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of LUCIDE_VERSION in icons.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ecc851f1f4c3755844607ae12ec93b1e23085dc23bacf3ceb2022bae52b6398a",
+      "path": "code/core/cli/src/icons.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of PHOSPHOR_VERSION in icons.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f1c109461e0e956baf77264bec3f154072413390902ccf88a6755a921e4636c6",
+      "path": "code/core/cli/src/icons.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of svgToComponent in icons.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a051b69dc8aeec9894f4e35185d80c4ccd7f867444004ed8581f21393c510f0b",
+      "path": "code/core/cli/src/migrate.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getMigrationPrompt in migrate.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6ef1ffd35734a1f3863ef0beea6adb200705573e320872ebd413b2927da373c5",
+      "path": "code/core/cli/src/setup-prompt.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setupPrompt in setup-prompt.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8697fb5c8253682b379fce562552080f864676e23296b9baa42287665c9e1433",
+      "path": "code/core/cli/src/update.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of update.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "12cbfa62d9f826a583ddd85d5388506bc9b426241e42809477b086e0535ccb0f",
+      "path": "code/core/cli/src/utils.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of registerDispose in utils.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6e3c13ec9ed1df4637eb16153a9be954f9c6b66d9bc0c751fa338549f0234515",
+      "path": "code/core/cli/src/utils.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of ensure in utils.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4b427c655adc2a0421efb14af2d71e7f51af1055268b1194b8c1b1f48247dc2c",
+      "path": "code/core/cli/src/utils.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of loadThestralUI in utils.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b2394466e1c5494726c5c056e8d6cb4522c2a46d14bbb3e92c2aa564abd197cf",
+      "path": "code/core/codemod-flat-values/src/builtInNames.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of v6CodemodBuiltInNameReplacements in builtInNames.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "66f95d8f1bdf5aee3864bc951d5fea72d27ef99f8f975f0d933f347a89f37b94",
+      "path": "code/core/codemod-flat-values/src/convert.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of sanitize in convert.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "08d9e1ba5c43b87847dbe22ed4437d12ba4d228206f1449a31ee748a51cfdb08",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of defaultMediaKeys in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5cb5ff87d56cdbb819b3823715414ee05f5c9de081407a19635038b727d19e08",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of legacyPartComposite in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "74671bde914e500b7e51754609a6bd1ff7200cb6005cab167690c2dddc860427",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of standaloneValueProps in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "76cd1c9c6ab0dd1e02c59eb53b301f4241e2bf31de712e21d08542fd528fe204",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of evaluateProgram in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d15809012f81c1667d5af6ff7b622ec4a50d6e3fb6b3914f02a30f59184b50b8",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of programEligibility in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d495729c7c6db4b4d6f172d5390b29c4175e4fc94a832ab3f9bbccb62f07fb21",
+      "path": "code/core/codemod-flat-values/src/grammar.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of grammarEntries in grammar.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1fe71d3d027238df9f47205f90075cf17cf070e9bc4649a0468e2eefdc0c6e90",
+      "path": "code/core/config-default/src/animations.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation animations.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "212a7facb5a34fd091adc93424203ebd9fce329f69df58fc63994b1aa97939da",
+      "path": "code/core/config-v5/src/create-theme/tests.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for tests.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "aad879bfdc04314d4c978eaf7215aeec5245c7fac021133df3c1cade45542cd1",
+      "path": "code/core/config-v5/src/theme-builder/createThemes.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getLastBuilder in createThemes.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c81b8b77150f437512f40a634f23aa2bef8bcd7c51274cbfb54d815815a206e3",
+      "path": "code/core/config-v5/src/theme-builder/createThemes.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getComponentThemes in createThemes.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "215b37969ffbc95a243eeb04ad8e04eeb4347a35a05c96f659a5fabc90ed2f6c",
+      "path": "code/core/config-v5/src/theme-builder/helpers.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of objectEntries in helpers.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6da9832dae1882289f884f17d22a8eeebd88af8dc844ed42377182c4426d1ffc",
+      "path": "code/core/config/animations-css.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-css.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2996f488981a63f2da2f4d634aff0b09ae45ca3a3a57cfe0ebc568684c0ea384",
+      "path": "code/core/config/animations-motion.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-motion.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7b4fddb8269cdc8d6203c1f1ce32ffe9ca951d8b577882dd336b64edd342482e",
+      "path": "code/core/config/animations-motion.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-motion.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "92c1c56ce6fe45ef39a74fb31491c6000dfc6807f797f1c3c456bc9de6270ecd",
+      "path": "code/core/config/animations-reanimated.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-reanimated.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4fe4009f5108c71ac2eccaa8e959c7afb90f96c80628fd97bdb76ceaf8f11f84",
+      "path": "code/core/config/animations-reanimated.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-reanimated.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8d14c1a5b4f9bb03920fda3fec11dd0605de04fdf65e8fe80c83bb1e7160feba",
+      "path": "code/core/config/animations-rn.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-rn.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "baaabe10b7a8a6854ab82fd0e4c33dbc3f044e522334390bbec071f5bcb07c21",
+      "path": "code/core/config/animations-rn.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-rn.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7b840130c4909dffec78af1447d9736c10f69ad1f7d60d0a1c538a08d82b5286",
+      "path": "code/core/config/v6-base.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v6-base.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0d189d69a6f9bb646c7bcf14f18acc8f19535043800359f865285cebf997b72d",
+      "path": "code/core/config/v6-base.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v6-base.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "22d056a928cba00b327d3c5fd1df378ade68544464e5bb7427dc3657ce2c6a5d",
+      "path": "code/core/config/v6-builder.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v6-builder.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c10637d2b059344b37fd079db790fd00fe4751ea3eb21bd222e8d935eb391dac",
+      "path": "code/core/config/v6-builder.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v6-builder.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d974cffd926e8c62d35861e023dd6666350deb9bb89c21b4168a5b31d1e5f780",
+      "path": "code/core/config/v6.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v6.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c712919cf31397a72b54ddab27d3682f07322338f3a8ec0de753404e40c5b05f",
+      "path": "code/core/constants/src/constants.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation constants.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "660d4e4e78341d568cb7903dda4e51348d66ac15e72afa2f6472f655e3d3c4a6",
+      "path": "code/core/core-test/flatValuePrecedenceFixtures.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for flatValuePrecedenceFixtures.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c92e1928f8a46b591564c358bccbabf8267664ed08b7ad4a2937aebf79ac2079",
+      "path": "code/core/core-test/mockAnimationDriver.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for mockAnimationDriver.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "195ca11393526424a93ac31c564d932e7213b3e51ce8b4e948938a43f30a71c8",
+      "path": "code/core/core-test/utils.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for utils.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "718e5afff2827495705e84c0ff9ae2dffdf666e58a75201c4373fc93f21f9ab0",
+      "path": "code/core/core/bundle-native.mjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of bundle-native.mjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b14e4f3b330bfb3e9b651d9d3bb5f54a9931775239f2b3f164a60b88c389face",
+      "path": "code/core/core/native-test.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for native-test.cjs before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0f7139db0b235311cc7408d7d96c178fe3e978c88fe5e813ee2620dc6d7c7e55",
+      "path": "code/core/core/native-test.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for native-test.d.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8fa9ddd651e61a91a8453b04ba8b798cfb1fdfac00317c40d1de3d8c2c86a79f",
+      "path": "code/core/core/native.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of native.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7dcaa381a38f9fbed4274986c2d6781e29606cbc3a134b67f83793f20ec52ad4",
+      "path": "code/core/core/native.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of native.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "89338c3c6fab7b92a8172c9886034175f7db7d327478d08b2e9ab749c310fbec",
+      "path": "code/core/core/reactNativeTypes.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of reactNativeTypes.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f85f015795abd8f17241d80d8e9b3901e6faf369aa985c8ea2cf788fc6ad6eb6",
+      "path": "code/core/core/src/createOptimizedView.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation createOptimizedView.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5ae1c104c7e4b85948e7297cd04875250a28e7793b0789ca9e71240a80e35104",
+      "path": "code/core/core/src/getBaseViews.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation getBaseViews.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ee4bf2739981e58fe1df9cd1767ade33a00a7c0753f771eec0080f46792353cf",
+      "path": "code/core/core/src/setupMedia.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation setupMedia.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "14931d583fefb25f307d368771eaf599f5c38682d6fb4fcbadbd8f42d0ccc93c",
+      "path": "code/core/create-thestralui/src/helpers/asciiArts.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of thestraluiAsciiArt in asciiArts.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "410d43b122d32de22637a16937eaea160e3c54953f3677fb9b9f4fd16e7166b9",
+      "path": "code/core/create-thestralui/src/helpers/rainbowChalk.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of makeRainbowChalk in rainbowChalk.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e2f3156520e1246875a08562f0986c94a50f2ada56820747e2b5be7b47a5dbca",
+      "path": "code/core/create-thestralui/src/templates.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of thestraluiStarterReleaseRef in templates.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "57467487816c624c98d860b62f3cd37c57d2cd0720811e3c1d33ec539229fc31",
+      "path": "code/core/eslint-plugin/src/validFlatValues.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of validFlatValues.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "747f5a3d27feec4c132a5273c23a0834d0543c639cd39eeb9c9305632400533c",
+      "path": "code/core/floating/src/Floating.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Floating.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "06667864d0f03943231716bb80e59720250638b09d7fd45307f019ccc726c7e0",
+      "path": "code/core/floating/src/interactions/useHover.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getDelay in useHover.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "de2248604002411433d0cc965cc0b54830bb2a24aab95fb9c53f87e86ef2dd4a",
+      "path": "code/core/floating/src/interactions/utils.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of isListIndexDisabled in utils.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a4def2f5efe8c80ae0f4f8a47a3be3452f0b564ca3aecc80be4a5e6bb69ec6c1",
+      "path": "code/core/font-cherry-bomb/subset.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of subset.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9fd7c2c095d74ba17e3c734739c351d232b1ab05d858e5586edc2a2049f35edf",
+      "path": "code/core/font-inter/subset.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of subset.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "201fdf6bae167d68d020e1fb949cc2d2dd9e1774f1e71bf61d1dbc50a69012c4",
+      "path": "code/core/native-registry/src/mirror.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of resetMirror in mirror.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4f91bed2af4df0157370e45458f1a465c1480d77b292eccdac2d58b408503840",
+      "path": "code/core/native/gesture-handler.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of gesture-handler.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9104673caa36d00d571679493e8732835dd8c4edb0be8ba0dc76f719ed5e6eb1",
+      "path": "code/core/native/setup-burnt.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-burnt.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8c03e5e6a0ad023eea59f06b8aafc692a81c733a0ab972e9077741ca489e0845",
+      "path": "code/core/native/setup-expo-ui-menu.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-expo-ui-menu.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f5d0709a2b49a98ee04d23362d7b789d7a4595c0fb3b52b8ac5bfbea7588c6f8",
+      "path": "code/core/native/setup-gesture-handler.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-gesture-handler.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "cadaf348137b680947b53d10f8edc8be7d59213c058a49919a7ec98cb7c0f6d7",
+      "path": "code/core/native/setup-keyboard-controller.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-keyboard-controller.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1e64a591411278f4a8d27624c3085a246c7ed5302f30563cc34d009ea8865ca1",
+      "path": "code/core/native/setup-one-portal.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-one-portal.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a3eebbbce01a025d6e037caa6ccc591cdf97dbe73327bf771309effe3df0a2d2",
+      "path": "code/core/native/setup-safe-area.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-safe-area.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9445f6f136beb1332675963761db2341e9e540d93b61f2d14589061f5fd6100e",
+      "path": "code/core/native/setup-teleport.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-teleport.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9411e5c26360a7662385df91bb83ba987d7b2309c3e3d1aeb575a30ea26e3d79",
+      "path": "code/core/native/setup-worklets.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-worklets.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7a4a48798a2f296bf1c8ee0840cdba64c2c638f7a5961e6908c376a4a1cf72b4",
+      "path": "code/core/native/setup-zeego.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of setup-zeego.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5e327e27977e932d8644b6d177bab8ac1b8f95620aa7c6294165a741cc1035aa",
+      "path": "code/core/native/src/PressBoundary.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation PressBoundary.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c58add6b2276ba9928a3b1a55bd530240cb3bf32d5b5d8e78a5e0e0c3e15e0c7",
+      "path": "code/core/native/src/setup-keyboard-controller.web.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation setup-keyboard-controller.web.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ed65289a29621d4963289ad707244d901605edad7deb9fbfa45c9bce6e4b64be",
+      "path": "code/core/native/src/setup-safe-area.web.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation setup-safe-area.web.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d9289e0f5289732b7166395c557e3b2f5615ef7dff753ab9a1ecb0f6907893a1",
+      "path": "code/core/react-native-media-driver/src/matchMedia.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation matchMedia.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "85944b8da776866057794158bff87a96fc89297b1ed3cb8161350868436954a4",
+      "path": "code/core/react-native-pan-responder/src/TouchHistoryMath.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of noCentroid in TouchHistoryMath.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d5518fb88996ae2f0605cc11ed38520f1d8afaf8fe0abda7071225a38cf5893e",
+      "path": "code/core/react-native-types/vitest.config.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for vitest.config.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "854d26121029aad514946d924d074c38a3e48ac962a6643bfddcad77620e572d",
+      "path": "code/core/react-native-use-responder-events/src/ResponderSystem.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of terminateResponder in ResponderSystem.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0943305feb3d82abc291785303f03910385c0be042d0ea114803269a45d0361a",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of TOUCH_MOVE in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1b2c7dae20e8ed57a7294662aa67c5897a427c908d7ec24278e17e896e5970a7",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of MOUSE_MOVE in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2564eaabbe55988bf526b3f4c4044c9920917e8bb364cb482f5ba70d014d8ace",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of CONTEXT_MENU in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "463eafe0837c59f0d3192cc037b56190c7228a95118152d40d175117e892c410",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SELECT in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5efc84a8a7a5dc2b22a36c905124760a41eb2e1f0eb6b363c2c3feb2e5bcb773",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of MOUSE_DOWN in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "63041329f13b9e8cdb1b7a71f6ca1a8ab7c62a0d32ef87db6e0b7acaaf497858",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of MOUSE_UP in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6b44657592520f67f45c9f1ef515552e679edc34bfccf27b5cfb913cd7040fd7",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of TOUCH_START in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "84e4d24ce05efe6d87a7dccc89717ee731f2f29843d01a06f022b53a316cd6b8",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of FOCUS_OUT in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8694d0b0976f5a091389710dbad9808db8185f42b31ff5a1bcf29b5437a58a9d",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SCROLL in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ac7ad36f1a6ffcfe4c43d99859f13acb0d068fc097d0d084e82b8236a3b629d4",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of TOUCH_END in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d23076a178cf344090e8edc325301a8ca51a34baf3cd6b5846eca4578ec2672d",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SELECTION_CHANGE in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d583e04aac6ea2c3119889046fab05097acf56958cccad35e2ffa8326662e061",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of BLUR in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d6fa2d3201dd8f1c30937683dfc9c364b0481bf81abd193e752d88339b0ca955",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of MOUSE_CANCEL in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "db18e4e46cd22cfc58beec5bd6d546df30490a78823b5068ff218ed7f669a887",
+      "path": "code/core/react-native-use-responder-events/src/types.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of TOUCH_CANCEL in types.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e235b37a7069b81b0ed71fa17f6b29360eb9bee3a373c7b93527492a4a87f0bf",
+      "path": "code/core/react-native-web-internals/src/modules/AccessibilityUtil/__tests__/propsToAccessibilityComponent-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for propsToAccessibilityComponent-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0dca3f79889b4ede26c6264cb1859e653f799f33225059d97ce7a30a5e91636b",
+      "path": "code/core/react-native-web-internals/src/modules/AccessibilityUtil/__tests__/propsToAriaRole-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for propsToAriaRole-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ecc2ef6251540465ef723940fa2f216f40b764121a40bc4f2b7b56f50640a410",
+      "path": "code/core/react-native-web-internals/src/modules/createDOMProps/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0869060a3c70bd42182ecf3f3f1ae899b0f57f709fa8f5f236af6e153661565a",
+      "path": "code/core/react-native-web-internals/src/modules/createEventHandle/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "eb3748137c685baefea03458633960d75198256ae9d69aa2490ace85e0a64b57",
+      "path": "code/core/react-native-web-internals/src/modules/ImageLoader/index.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of ImageUriCache in index.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bad177f6a755f24ecdceb6679debaff629c08ed4255ec6310fb5b62ce8afb7b6",
+      "path": "code/core/react-native-web-internals/src/modules/mergeRefs/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "599aa8a224072a171874afb679bb3aa3b6053babf465f1cbae07db449835d329",
+      "path": "code/core/react-native-web-internals/src/modules/modality/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1e0a5dffe0b4be653c6992e1244e6f959ab2e04b59571c74ef5f87dfcba81ecd",
+      "path": "code/core/react-native-web-internals/src/modules/multiplyStyleLengthValue/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fc59488c3a934c2cd1676a828653c3c1b730609b783026a0424bc2770453ba37",
+      "path": "code/core/react-native-web-internals/src/modules/Platform/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "df83997622df76ce51b15eeaac8ccf4e7c70063aace8ef9940df6c8a85b00116",
+      "path": "code/core/react-native-web-internals/src/modules/processColor/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e13a05c477034f7e3fb45fd51659828c88189f41c8aeee8bfda26210830d84de",
+      "path": "code/core/react-native-web-internals/src/modules/requestIdleCallback/index.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of cancelIdleCallback in index.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4f2100cc304aacaf9149d2a31d5a74965adc82c5911774689b2517fee1d51306",
+      "path": "code/core/react-native-web-internals/src/modules/UIManager/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "45c558e2277d86b415309912a25a9ad6084f00fd9583c48d014797d416e5bcbb",
+      "path": "code/core/react-native-web-internals/src/modules/useEvent/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c823c0e86f3fd71c2efff84958391ae68548a7f613ba408a90b0b633ae4ab49e",
+      "path": "code/core/react-native-web-internals/src/modules/useHover/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dfc53b060052f0b66f349d063f63b97f601a5efa65d3a78533be2d96f96c869d",
+      "path": "code/core/react-native-web-internals/src/modules/useMergeRefs/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b146c09ff99245fb8ba2912ea4f3b9e46818d5bc034b2523661ec60939c80eda",
+      "path": "code/core/react-native-web-internals/src/modules/useStable/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "df27a0fa7ac2115204f1253d5160d61c924ccecd1194f3443d966092a0141164",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/compiler-createReactDOMStyle-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for compiler-createReactDOMStyle-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "74b901d3910e41d2ed3b9e065a7eb1faa7810e6c3feea30e4551f1668268e928",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/compiler-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for compiler-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e9194ca171543d1db01229a818cfbe036768ee8e50712787c69af57eed401995",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/dom-createOrderedCSSStyleSheet-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for dom-createOrderedCSSStyleSheet-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7c60c44c7101aede3147ee1207aa5bc508d68e31f9edd398bc254b092fe228cd",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/index-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for index-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "cf3cd2a9335b6c844e6742f5c4c614ac95b32728943cbd9b44f056338924657f",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/preprocess-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for preprocess-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0213292e7a9930f35fa2abdc863576539a3158fe7ec88ab6ee33320ff72e40c2",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/__tests__/validate-test.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for validate-test.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7de6d0d81c125a861796136d986c0b69ad1ec5459df6d0a23684c7aba8b93ee8",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/compiler/hash.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of hash.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0b3ee3d3d41d0aba32f4fef509e58e6775e9fc6c6c981f8dda1d2efd112f2aec",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/compiler/hyphenateStyleName.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of hyphenateStyleName.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7412d733f63a3d6894ad02d297a7ca306ea83a9cc4f3d75a8338b2969727f072",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/compiler/index.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of index.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "647a220231671e90ed02bb3442fc70530bc1709619df4826e53e85c1e2914f17",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/compiler/resolveShadowValue.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of resolveShadowValue.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "db0de7a26e8c36507c02a05cca6a67674c96954124c8c4e3fd1a5e511ec1b6ce",
+      "path": "code/core/react-native-web-internals/src/StyleSheet/validate.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of validate.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6272aca45c78c06dd3f1e1966107a1c2f6af0f39eafe33f2a87386cfa53b3ad5",
+      "path": "code/core/react-native-web-internals/src/styleTypes.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of styleTypes.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "23182d3fd984124f087e7303f756345f6ae83853a3cc6031f7403dd1f75ad630",
+      "path": "code/core/shorthands/v4.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v4.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7a61b14ed92edacf33adce888990325a24eb53c88b89f7518a179c1568ecb0c7",
+      "path": "code/core/shorthands/v5.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v5.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "02b88f9127e5bfda928c4ce03944705394bcc9cf52e995dcb9ca4c9e9a0e3e0b",
+      "path": "code/core/shorthands/v5.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of v5.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "157e68b14a01bd5d21571ab104da584f794c946d43335db7d6e134aba9f2abe4",
+      "path": "code/core/style-grammar/src/__tests__/valueCorpus.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for valueCorpus.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1ddced4bbb08cd7f0cbf3abd9a88e9ea9252475447502834defcb0439bf549b1",
+      "path": "code/core/style-grammar/src/runtime/spring.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of springEnvelope in spring.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6b6a81987907b294ae3923815837a06e4e27e2a0b99d5ad207cd28d38cb7bac0",
+      "path": "code/core/style-grammar/src/runtime/spring.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SPRING_SETTLE_THRESHOLD in spring.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "25f148ee2bd9ee59a0e81f3dd627b9f8d9d280dd381403bd95f15ee541d51d88",
+      "path": "code/core/tailwind/src/__tests__/fixtures/compilerTooling.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for compilerTooling.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5dae7d602161c003b839286a08877bdd52ca4f36dc0029939b47faa88467faac",
+      "path": "code/core/tailwind/src/__tests__/fixtures/runtimeGraphApp.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for runtimeGraphApp.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b97a357a2506d8bd9aaf4c73669c3f10a4d30a8728c34cece2c5c58ad01a8c9b",
+      "path": "code/core/tailwind/src/__tests__/parityShared.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for parityShared.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fe045b1af0af2813a8f04c46cff62cb161d4cd1d2379ca5760a85283039d9126",
+      "path": "code/core/tailwind/src/__tests__/utils.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for utils.tsx before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4c8babb967225959df7c8bde666dbc3f3c4f1125f061bc980ec51b112675121e",
+      "path": "code/core/tailwind/src/candidate.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getStyleGrammarConfig in candidate.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6c67993a39050b4040203ec3a6b5c0f12861e6b8d7b5f5a6ad50c539eb388ad0",
+      "path": "code/core/tailwind/src/candidate.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setInAuthoredOrder in candidate.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "84dfb57debc4c025ca17ba313f20ee3ccbba4d7bdd0044ae151bb213dd812eb0",
+      "path": "code/core/tailwind/src/candidate.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getTailwindClassPlan in candidate.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dece672d071487e4f8a38e61f29415d4d2eaa308427808ddba81f82060c856a6",
+      "path": "code/core/tailwind/src/candidate.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of isTokenValueProp in candidate.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d490407d88cf6a0abc31cb8d31381a72303d19e560f065a71659654f59b3f147",
+      "path": "code/core/themes/src/generated-v5-subtle.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of colors in generated-v5-subtle.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "75240cc1244a9aae0f68bedfbe77d123e55e819b9ffe5af277611207f1a9713d",
+      "path": "code/core/themes/src/generated-v5.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of colors in generated-v5.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9b98d874648d1593614169822757df79dba188f311d73b33228750a832a721e4",
+      "path": "code/core/themes/src/generated.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of colors in generated.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "58a13cb33e77f8a77f7fa7fb431fdca5e317224284f80f376fc780fd277cca02",
+      "path": "code/core/themes/src/themes.generate.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of themes.generate.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d822d93a9ec95403df7907316ecdd9f5064af43c752a55a28c90a1fdb5fe7e63",
+      "path": "code/core/use-keyboard-visible/src/useKeyboardVisible.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useKeyboardVisible.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "552a1236a529a4e798582e23ac24ac012b49a85f51eb04ec56d8412a09d8efbc",
+      "path": "code/core/use-window-dimensions/src/helpers.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation helpers.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "12fd21021abdd7d9de96ead2e455e9cf9f0cd69603eabe7d13f7f6db142ae109",
+      "path": "code/core/web/src/config.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getTokenObject in config.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1cce8d2f535e18b1925ed75c208f359644e42ce2872b1dd725e24cbedd33799d",
+      "path": "code/core/web/src/config.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of useTokens in config.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "008118d16222173397e26f7ea20cc54b141ec0b2b64aca1b1a10cc5f72d61898",
+      "path": "code/core/web/src/constants/constants.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of THEME_NAME_SEPARATOR in constants.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bad234259af5a4eabb9b9767b067c8dfb0e748b4e5da4375fd6f5e6cecec251c",
+      "path": "code/core/web/src/createComponent.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of componentSetStates in createComponent.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3be3d091d21a9376e7dfc36ca91ae27326e4caf30ae1885fe6225a318887c7c5",
+      "path": "code/core/web/src/defaultComponentState.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of defaultComponentStateShouldEnter in defaultComponentState.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bb88f47651459138551cf6fd6c4cff93c59d8cc6d49f1a7e4222d0c5046c5336",
+      "path": "code/core/web/src/defaultComponentState.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of defaultComponentState in defaultComponentState.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8442c9f855026c6146bc2b4ad6cf716d5a1294d1572ec15498c30490c80e7233",
+      "path": "code/core/web/src/dom/adapters.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of inputFromText in adapters.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e950946bf58adc2a0b810a1a23c4f358a7bf020246f208d750cb0dee2af136f7",
+      "path": "code/core/web/src/dom/adapters.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of changeFromText in adapters.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0b08e55b5654d8b3e88e2f4b6de6e3764e0f48e46e115dcef2167752fae4f275",
+      "path": "code/core/web/src/dom/html.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation html.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d024f7b79fd6e43cd2d0698c98d25edb7db14d450c73288edf3ad2ca6950c777",
+      "path": "code/core/web/src/dom/htmlRuntime.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation htmlRuntime.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "14ccfd84c849048acd172e47f3c4faa4ee742cbaa49ddcb35d2d92beba392943",
+      "path": "code/core/web/src/eventHandling.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation eventHandling.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fa87eff1b165a1d4d057074fe43fa963d86f2c191f973c0d74e880dc20e65d51",
+      "path": "code/core/web/src/helpers/borderComponents.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of lineStyles in borderComponents.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a98fb3a252d542544e7fa6562aca8d5686aaab9f662f09f9b2f61d9d32fd3c7e",
+      "path": "code/core/web/src/helpers/consoleLog.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation consoleLog.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bbc5b51c28dea6596fdcba6d1a21ff64a3fd88f3174865c111f7e97971565a33",
+      "path": "code/core/web/src/helpers/getCSSStylesAtomic.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation getCSSStylesAtomic.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "31ea12ce032204a108e3e5cc6c7d6326fb78e088335ee564671b7a44dda136a4",
+      "path": "code/core/web/src/helpers/getCSSStylesAtomic.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of styleToCSS in getCSSStylesAtomic.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8a15f03c5bf6ee9312eab567d53bd3835ff53a9fab24bd0343553677085ea648",
+      "path": "code/core/web/src/helpers/getCSSStylesAtomic.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getCSSStyleAtomic in getCSSStylesAtomic.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ccd72d136d59328c0098c09d2e5274062d89f504327ad0226ec64e1d7b49b5ea",
+      "path": "code/core/web/src/helpers/getCSSStylesAtomic.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of buildAtomicSlotCSS in getCSSStylesAtomic.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fef58fb0af7016881bf4bd0f0505347039f0caf2ae741981c4ab21915d75ac1a",
+      "path": "code/core/web/src/helpers/getCSSStylesAtomicCompiled.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of getCSSStylesAtomicCompiled.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "39d9d092a621c10f9b04a400f70e6eb0fe921977522b3b6cd81777752cf3a9fc",
+      "path": "code/core/web/src/helpers/getDynamicVal.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getOppositeScheme in getDynamicVal.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "acd42d7a6a26e281045c593b07284e5a98810069fc6668d5c7efb97b14a7442a",
+      "path": "code/core/web/src/helpers/getShorthandValue.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of getShorthandValue.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6d853f23e11ee64fc5be0572f4c8dd634fcb90059961ee8460a5967439f8272d",
+      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of styleOriginalValues in getSplitStyles.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b57320c9b04d9f737f2e0d48c2ccee1b22862dec6aadeaa05541efd93ac2aef7",
+      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of STYLE_TOKEN_PROVENANCE_KEY in getSplitStyles.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ef9011fd2b69f3432cf613a8fd954774d5e010016b264c83fb351327aadf5e89",
+      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getFontFamilyFromNameOrVariable in getSplitStyles.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f57f1e6017812521efb34c94e3adca743dc2416d274a26a770e04b4e895a4c99",
+      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getStyleTokenProvenance in getSplitStyles.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8b9c0460966d3256b0bc0b862d990aed2a6f458ca2de73d5d1993f9f4a2c6b56",
+      "path": "code/core/web/src/helpers/getThemeCSSRules.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation getThemeCSSRules.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "12e8354b491474bd7c771f1c689da441b203fb746d8d9fba61e48581e183e09a",
+      "path": "code/core/web/src/helpers/insertStyleRule.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getThemeNameFromSelector in insertStyleRule.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7de5c21cef4705e3b860e64bc801ac2b51549c4ee133561e042f9fad822a261e",
+      "path": "code/core/web/src/helpers/mainThreadPressEvents.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation mainThreadPressEvents.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9c0afb962dd90f213bccb037129ed08c5972e9860bc0970a066dd93507e4ad5b",
+      "path": "code/core/web/src/helpers/mainThreadPressEvents.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of mainThreadPressEvents.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "96d65cceb9e144cd6fe3201c1c36cd43d770276be4416747b353255069670368",
+      "path": "code/core/web/src/helpers/matchMedia.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation matchMedia.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "25846956b06d3f7ef2f3111d841c61cb501adacfd7b09011449b7a9cd8b5ec05",
+      "path": "code/core/web/src/helpers/nativeStyleEngine.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getNativeStyleEngineCacheStats in nativeStyleEngine.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b0d373f15baa95fe7081331a05acf66d2e82d7a5479e60eac4cceddaba0cda43",
+      "path": "code/core/web/src/helpers/nativeTransitionTarget.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation nativeTransitionTarget.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "130122170cf41e5ac16ed716b2b178fa044da026efef5d5818d21339a2aab6bd",
+      "path": "code/core/web/src/helpers/nativeTransitionTarget.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of nativeTransitionTarget.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c32d4195649f0066e4540f6b3801dbe999c1a4cf1757d1d532cdaa0f9e98313d",
+      "path": "code/core/web/src/helpers/normalizeColor.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation normalizeColor.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ef9e131662e8eb2e6381160007013139b65a813f7f5fa593db2ce9f1fdddb5b4",
+      "path": "code/core/web/src/helpers/normalizeShadow.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation normalizeShadow.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e97898159b93f9a59108292460532538ae3d038139c126b990c829feb254c53c",
+      "path": "code/core/web/src/helpers/noteOnce.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of noteOnce.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "075aedbc46e6ba467809200e6dac1d4c6e007e95c0dea2ccde86d1e56f3fc248",
+      "path": "code/core/web/src/helpers/parseBorderShorthand.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation parseBorderShorthand.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6f31e4bbccc17bc39f71e22d7a86d634f3552bcfd93e95bdb2163605a4c74b90",
+      "path": "code/core/web/src/helpers/parseOutlineShorthand.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation parseOutlineShorthand.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c791dfa4bc5417da52268d2a3eab04116fe3d00202eedd9d8c07b51713b1e033",
+      "path": "code/core/web/src/helpers/pointerEvents.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation pointerEvents.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "414ecaa174bd2512e3e95e05e82fda939b1b79ea6aeb3a0c95e59301b68ccbe8",
+      "path": "code/core/web/src/helpers/registerCSSVariable.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getCSSVariableCacheStats in registerCSSVariable.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f52957adaee0a5f89c96eea60ea502b50ee749846c8f745116f2a00f0a69d57d",
+      "path": "code/core/web/src/helpers/registerCSSVariable.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of tokensValueToVariable in registerCSSVariable.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a65babf9b1fbfe5e6e9a80039e30ac2aa9eaa7ec75fe26feda531a8e0a4bbe95",
+      "path": "code/core/web/src/helpers/resolveNativeUnits.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation resolveNativeUnits.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e026d794da6ea423e6ca2ce8d657d9c99a3aaf4d328e5ef01f4e1ed110507a21",
+      "path": "code/core/web/src/helpers/resolveNativeUnits.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of isDynamicUnitValue in resolveNativeUnits.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "91db25f1da380caaad27bea652f5be28ee3a4ad18c639249e20bd6f4a1ecbd84",
+      "path": "code/core/web/src/helpers/resolveRem.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation resolveRem.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b94f1d4042fffc37fd77d1b7c897712ad2e0da0a4854c72e912f136740c48504",
+      "path": "code/core/web/src/helpers/resolveSafeArea.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation resolveSafeArea.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ff79624a462038c40068bce600f0525072496a3cf969a5cfbab5d79938d4c6e2",
+      "path": "code/core/web/src/helpers/resolveSafeAreaVariable.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation resolveSafeAreaVariable.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "633221ad672cc210b6752b5948fa83abda6302561e0bf7029ed33427a0b474ec",
+      "path": "code/core/web/src/helpers/setElementProps.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation setElementProps.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "efdbc43be0d947246c09a80063430ed04fb2aa671f586a7408ebf83ac602bc15",
+      "path": "code/core/web/src/helpers/styledDynamic.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getFontsForLanguage in styledDynamic.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "610b676171034c578feac9ad15a4b1bdc6ce42d3fbb3478457536bca88314d51",
+      "path": "code/core/web/src/helpers/styleProvenance.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of STYLE_TOKEN_PROVENANCE_KEY in styleProvenance.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "81330c74818cd51f5c3aa5eecf2b09d1ff1123a0f6d76d53e1c6e22744bb24e7",
+      "path": "code/core/web/src/helpers/styleProvenance.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getStyleTokenProvenance in styleProvenance.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ad65a8fd7a5a05fa8443706425dc3dca7ed44be32ba39f7f2fe9f0a276cb7b77",
+      "path": "code/core/web/src/helpers/styleToCSS.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation styleToCSS.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "07566e80e77ccecebf3ceb91cb7d1eee3d36ec66d5359bc3bc7485e39e4870f2",
+      "path": "code/core/web/src/helpers/warnOnce.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of resetWarned in warnOnce.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "30f53990254038015458d66da44fde81e5e2032db391e8084c6caf3cf6b4f239",
+      "path": "code/core/web/src/helpers/webPropsToSkip.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation webPropsToSkip.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "61dd06281d4c6377a5a5393dcea9b5cb2401c0306b0590cb5655a02bd5e806ae",
+      "path": "code/core/web/src/hooks/doesRootSchemeMatchSystem.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation doesRootSchemeMatchSystem.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "970cb1cf4937201b0e813bd905e95ea2f996851bbea604f812cf41c4f2945961",
+      "path": "code/core/web/src/hooks/isOptimizedForFirstRender.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation isOptimizedForFirstRender.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "06c70b8a9729dc0d8fb54b8f4b3e18c19d62bc51a60dfa9e64028da32d08b2ef",
+      "path": "code/core/web/src/hooks/useDisableSSR.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of useDisableSSR.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "50756badd04d7c2b8bfff11880824d564e7a9e359105bf238c71e68ae93bd018",
+      "path": "code/core/web/src/hooks/useMedia.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of mediaKeyToQuery in useMedia.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "df31f435571c401f8cec51361d0b5bb5a74f757ca85f2c7d40b80dc947c8b190",
+      "path": "code/core/web/src/hooks/useMedia.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setupMediaListeners in useMedia.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0cbc937d2994e48496b080822de8e1cee0c378b69d8b03dd312dc1b7d59b071f",
+      "path": "code/core/web/src/hooks/useThemeState.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getNewThemeName in useThemeState.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1481b0b71a79e2d08c541387687d3ec275ba1e59d4ffbceb0279e5bfbdfda76c",
+      "path": "code/core/web/src/hooks/useThemeState.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getThemeNameCacheSize in useThemeState.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a503ca3f4607e34b63228effb661cc8532bc1d0a9082212e71eb3401a0e642a7",
+      "path": "code/core/web/src/hooks/useThemeState.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getRootThemeState in useThemeState.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6753f75ff24152c1dd24376b5a2286815fc98228fe68a1a5df3a6164dfab1006",
+      "path": "code/core/web/src/interfaces/CSSColorNames.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of cssColorNames in CSSColorNames.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "91e90307aecb97b9c00ff002d8aaf6977c288ddd887c9064837b714abcef0258",
+      "path": "code/core/web/src/interfaces/ThestralUIComponentPropsBaseBase.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of ThestralUIComponentPropsBaseBase.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8cba3aba28f2806d700aedf075ba2d92cbbdfddb5814a7f2f1561aad7a446aed",
+      "path": "code/core/web/src/ThestralUI.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getValueFromIdentifier in ThestralUI.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3bf62d5d01c2d4cd7b8b6f459f8fa4598d6eb3888b7ed7286effb1d0468fa764",
+      "path": "code/core/web/src/ThestralUI.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setIdentifierValue in ThestralUI.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fc94cc88b7ce1742293c1e1d8d5a81d0b5206deaff8d3ddabb78a419149d3ec2",
+      "path": "code/core/web/src/type-utils.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of type-utils.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "90334f84f4314a84d61e9785914814b717f486b9341620fe87037f89a1ce5ecc",
+      "path": "code/core/web/src/views/FontLanguage.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation FontLanguage.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6667e7607bd8205f950fa312e93da5b9b6c799fbf1b72b4bf9024f8c095609ba",
+      "path": "code/core/web/src/views/SafeAreaTracker.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SafeAreaTracker.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f878c36a2a99d7715124bcccaeeab7589d56bba62b809ab265d2dfe520de4f6f",
+      "path": "code/core/web/src/views/ThestralUIRoot.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation ThestralUIRoot.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b2323acc89607572ceeb260a9e4c4a0a91308aa5aab140145233a2126c0f4595",
+      "path": "code/core/web/src/views/ThemeDebug.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation ThemeDebug.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "139b2fc0e0efff17529fba90ec1cc4b6664f47452e20f3761a7efebedf2111b3",
+      "path": "code/core/web/vitest.config.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for vitest.config.d.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "93991c7a9075631ad21e9a5f9966eec19a03b44bc50488d0ce1d18bb279ae120",
+      "path": "code/ui/alert-dialog/src/alertDialogPart.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of ALERT_DIALOG_PART in alertDialogPart.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9b6717d76a55c1806337d32f5879cb4099c50938fc261573f15f5e64e5a51f76",
+      "path": "code/ui/alert-dialog/src/useNativeAlertDialog.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useNativeAlertDialog.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "418a2ffd80c5375cae97da12c11f6990d841db6896e3d60745b6b591a98b1231",
+      "path": "code/ui/create-menu/src/createNativeMenu/utils.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of utils.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4c23f1a52934f76b506457d53e703d3788ac0b14e269c0c599649412f5d13925",
+      "path": "code/ui/dismissable/src/Dismissable.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Dismissable.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e291a4c8e5c2bcc3bd1cd0cda759811b9ee2ac911e10d99896e3654bd3873594",
+      "path": "code/ui/focus-scope/src/FocusScope.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation FocusScope.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "39a11543fd36e3ae0a27ac803a20b8184456db3f073027bf9a66cd2a2ed37d71",
+      "path": "code/ui/focusable/src/registerFocusable.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation registerFocusable.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3d8544829add800f2a6746c3a3ccdd76b921460ab27db42ffb75973e14c30ae7",
+      "path": "code/ui/image/src/Image.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Image.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5e61274f6a8b5cd7b0adbb185db624cb06b566686356a50bb74342a0d8afbd78",
+      "path": "code/ui/input/src/Input.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Input.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0d63acc086ca9371067a029f4c020a017c0b6b6092bb08644e1a9f88de9c94a0",
+      "path": "code/ui/input/src/shared.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of INPUT_NAME in shared.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2f14c868fd6b93a51f4125ab6ebe0f4636d9888b154a8cef25fab2bcb2304f0d",
+      "path": "code/ui/input/vitest.config.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for vitest.config.d.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bde31df27900cbf3cd5f4d9113a27518f320de995f2ffd82489a11e09b0acfe7",
+      "path": "code/ui/popover/src/useFloatingContext.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useFloatingContext.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "dc6a8d29b0fa9c954d5e1c12ec4d073c691e1dad9f50b65df2a56ad737ca8125",
+      "path": "code/ui/popper/src/useRepositionOnNative.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useRepositionOnNative.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "aa780525d5250e3a1d129fb288f567b608981c1332c5e4408b6646d469c50a24",
+      "path": "code/ui/portal/src/GorhomPortalItem.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation GorhomPortalItem.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9e46527dbf73fe6d0df5c6dfe7e41ecc2fd3417eaf498bfc572aa101118e4aad",
+      "path": "code/ui/portal/src/native-portal.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of native-portal.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bb087c73d8bca24831b03159d4a64ecf4496f10d844b90c3cd664b7c641d129d",
+      "path": "code/ui/portal/src/Portal.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Portal.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9c62186cdc9c8c8713354abe150d5ca5826b34667b48db15e2e8f21e2be461f3",
+      "path": "code/ui/remove-scroll/src/RemoveScroll.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation RemoveScroll.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "63991e8fed7fed4686db2286761d9d5df9ccd42d7fb2a66ab544939f16aa399a",
+      "path": "code/ui/roving-focus/src/RovingFocusGroup.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation RovingFocusGroup.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4ee5e3f95fed267bfa9496c9987f80c9df08a2e1a4ad7b4eb564bc3f98ef81e8",
+      "path": "code/ui/scroll-view/src/ScrollView.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation ScrollView.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7d8dfe8e337b1b679189571b6c87579cd63bd0ddcce5f665b65f88fac20d1f0d",
+      "path": "code/ui/select/src/constants.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of WINDOW_PADDING in constants.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "81ba52c142c6d1a84b0ef8269935846443966b95afec363fb522b778723431fb",
+      "path": "code/ui/select/src/constants.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SELECT_NAME in constants.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "949fa4d7797dd143e3f03578288f5181d8dae8de95478414099e1487182f6417",
+      "path": "code/ui/select/src/constants.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of FALLBACK_THRESHOLD in constants.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a144c4292a7e97df3959f92403d1e3fbf31bca2438a71d5258285cf8c5d27b71",
+      "path": "code/ui/select/src/constants.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of MIN_HEIGHT in constants.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f80e7ec22f481eb80f5b45d89235fd21b57a635524779605a67abb10b326264b",
+      "path": "code/ui/select/src/constants.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SCROLL_ARROW_VELOCITY in constants.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c218f1e1edb4294de072eeb93fbdac8a23ff76c8d651f8bc102d9c7df8b0db39",
+      "path": "code/ui/select/src/SelectContent.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SelectContent.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "473f53d858213f35d205c654ef274e91e84d899a31a8b720f6c0048acf4f9748",
+      "path": "code/ui/select/src/SelectImpl.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SelectImpl.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6543f4f256e872839198f5f3ab136cdfc6acb2197e9673b2772eb146a0fa8294",
+      "path": "code/ui/select/src/selectionController.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of normalizeSelectSelection in selectionController.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7ce853641015b98fc54f709b4e13a26ac0c56c88a505c94452d01b5189c75f47",
+      "path": "code/ui/select/src/SelectScrollButton.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SelectScrollButton.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7691423571af6e6579ae1ae7369c0982179da01c4fcfb56a5d505d391a24d0c5",
+      "path": "code/ui/select/src/SelectViewport.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SelectViewport.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "58ef0b32e3dd53b6f8759dc2246d8a53f9bbc00fae19606de688a6d62520fe52",
+      "path": "code/ui/sheet/src/gestureState.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setGestureHandlerState in gestureState.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d15b7a9205847802b614871bce49a6a85688f5e86b168d23f788e0aaa4ccf904",
+      "path": "code/ui/sheet/src/gestureState.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of setGestureState in gestureState.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8f06da33765db5209ef703e20548ebaaa856352967db5bff45f5d1582108cd39",
+      "path": "code/ui/sheet/src/SheetContext.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of SheetContext in SheetContext.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c63edb605f665a183d0fda9b7425e23cabce16eb1fbda8d1737479c43f174c4d",
+      "path": "code/ui/sheet/src/SheetDragSurface.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SheetDragSurface.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "99412954c67c72ef9745024665db9994350a8b9d4b2c20be8b12e874731b9d01",
+      "path": "code/ui/sheet/src/stableViewportHeight.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation stableViewportHeight.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9d2e3f25ab6147b406c319a1c42d7342afdd30efa5f7f170f961f50018386aef",
+      "path": "code/ui/sheet/src/useKeyboardControllerSheet.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useKeyboardControllerSheet.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fb97a4acdf42bf041d5d46b6ec7aa7ffa6d31ec737d9653353c356dfc051bd05",
+      "path": "code/ui/sheet/src/useSafeAreaInsets.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useSafeAreaInsets.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "958c12115f4122cc70b887b9ee08987aa194631d6b66b514dd2df27efc1ee850",
+      "path": "code/ui/sheet/src/webViewport.ts",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of getWebKeyboardHeight in webViewport.ts across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f1d436ad448068333657fc2716a034fa58fe9f95d0a9615d5cde3966ae496b05",
+      "path": "code/ui/slider/src/SliderResponder.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation SliderResponder.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a63acefcfa60732d044548f112133857e66484c32f611566b248e6cd20bed0af",
+      "path": "code/ui/switch/src/useSwitchNative.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useSwitchNative.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5e3908da61e29843699f980c9ca452915277372d70cb91029d22cb4804e75242",
+      "path": "code/ui/thestralui/bundle-native.mjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of bundle-native.mjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4e7b668735a9537e0426bc025734d288218e864754311930123053d0e6cc151c",
+      "path": "code/ui/thestralui/native-test.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for native-test.cjs before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f4124e8941ada9c29178c0c83974b426b504c29d583801f7257e291ec84cf134",
+      "path": "code/ui/thestralui/native-test.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Check test discovery and package fixture entrypoints for native-test.d.ts before removing the source.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "536704154719721816e0f0d0819707441ba7bed159def3898e3a5a940532c35e",
+      "path": "code/ui/thestralui/native.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of native.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "651df294bfc9c783674d548dcb1e6833251b5bde8d2c7d08b72be2a4468d566f",
+      "path": "code/ui/thestralui/native.d.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of native.d.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "740ab7cf8f597f933765a9b0a0a752def882abf4c2ce285892592bc715e180e8",
+      "path": "code/ui/thestralui/react-native-web.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of react-native-web.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "77d73d549db3215c580a3a0a527510f182055cf82049cd2e9d7eb725535ed7cf",
+      "path": "code/ui/thestralui/src/components/Accordion.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Accordion.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6d768e1eb8e29b66bc423b39fdd43855e7533e37d48d9ecb0af65b75c4208c5b",
+      "path": "code/ui/thestralui/src/components/AlertDialog.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing AlertDialog.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7765934c7fc1f37cc9377afce7930eaee7ad2e55006aedd0319058b94a36054c",
+      "path": "code/ui/thestralui/src/components/Button.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Button.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3d021e35bcb6f6fd1f3b45ae40f31676a9adac90a729b62c0bbca9a52f028961",
+      "path": "code/ui/thestralui/src/components/Card.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Card.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ab10b1ec4ee4cd58515c306441c314a07cc23c1582addf69d3eb47130b6f049f",
+      "path": "code/ui/thestralui/src/components/Checkbox.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Checkbox.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d4b2518f5b19bb884109f5dda5802e916e88e7f442298ec66a293100a0caf2a8",
+      "path": "code/ui/thestralui/src/components/Dialog.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Dialog.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "94586694706dee714a20d215aecb80ba49cd49d01d7b00911fdd16fddf89f3ae",
+      "path": "code/ui/thestralui/src/components/facets.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing facets.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "709c87c35e2ca81be816456cea99c3bcfe30a744910856a59163238db38ad2c5",
+      "path": "code/ui/thestralui/src/components/Input.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Input.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b5996d857fbc3546442b5a1b68efd42da0636d2ba3cb31d2f4e159fdd004eb62",
+      "path": "code/ui/thestralui/src/components/Label.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Label.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a302390ceef1a2b768537f60d23bec6676cff7444934e6576d77b6ea439c266f",
+      "path": "code/ui/thestralui/src/components/ListItem.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing ListItem.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8d624db18a80eb81c4df91283c84a7a818c81758e1c7ea416aea092e1b63accc",
+      "path": "code/ui/thestralui/src/components/Popover.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Popover.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f50580374a0d6bb5370c7ae80a0afa38df181f07a31772e50eec3eab1770bce6",
+      "path": "code/ui/thestralui/src/components/Progress.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Progress.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "16e16aa2ad354ff33dfc6db000002885059fa6ae23dbfebe297a55108db13200",
+      "path": "code/ui/thestralui/src/components/RadioGroup.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing RadioGroup.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b4be08a273a004557de30f7e78f2224cfbe996330afa06b88b107e817b7f5277",
+      "path": "code/ui/thestralui/src/components/registry-manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing registry-manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f7df253d9d1fd9b44bc76ebc77e5015e5af992ecb4313669d334a8b6c1e02ccb",
+      "path": "code/ui/thestralui/src/components/Select.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Select.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "262a53b14bfe5df94fce62b663fd8d0c168dba894feabc3aafe66d01d610eea4",
+      "path": "code/ui/thestralui/src/components/Separator.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Separator.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9d86db6953eb008c233a14b987f13fbabb8ab62ebe9d32356f7f19e7202710a0",
+      "path": "code/ui/thestralui/src/components/Sheet.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Sheet.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "09d0fbceb852a5eb9265552a1f6a6dfb4559e81a6d377840417523a30c685ab1",
+      "path": "code/ui/thestralui/src/components/Slider.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Slider.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "12b94f69aa7f67ab6818d4c2df7df3ba97457a3a440c5744349ab2b4afd51de5",
+      "path": "code/ui/thestralui/src/components/Surface.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Surface.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "392ac67c361cde28aefff3380729699c188345a01d529e4e3a08ef7d51c8c36f",
+      "path": "code/ui/thestralui/src/components/Switch.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Switch.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a9f83eb1c57b024a66a22dd734e15db9e469bc7752521162bf3efa64b0cc293b",
+      "path": "code/ui/thestralui/src/components/Tabs.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Tabs.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "afedaf586a1b2a3dc7e180fc9b2d5fa7e090db679bcbb297176501bf76a45cb3",
+      "path": "code/ui/thestralui/src/components/Toast.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing Toast.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "16f3cc0e4efc917c8860119e05add52e1c48dc208134b7d83ab27c9e3e2b7adc",
+      "path": "code/ui/thestralui/src/components/ToggleGroup.manifest.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "The registry tooling discovers component manifests outside the import graph. Check generated registry output before removing ToggleGroup.manifest.ts.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9d6fae578c1c90e93c8d894f8a85f03818c2c8af84430bcdebaeaf2a5089378e",
+      "path": "code/ui/thestralui/src/toast.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of toast.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8532c78a17c2d759bc8f414933d99dc0ab816d0227b7742262707a4e5a891e5d",
+      "path": "code/ui/thestralui/src/views/Anchor.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Anchor.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f11fa3dc4d4b1cf1553698fd4ed893b2744b69404f300b42f29d15711c6d553b",
+      "path": "code/ui/thestralui/src/views/VisuallyHidden.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of VisuallyHidden.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "da49f2e10448a5212d5f372360c7c8814e299f4c82ac916b1d3d17ae4cf485e9",
+      "path": "code/ui/thestralui/thestralui.config.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of thestralui.config.ts before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3ae87e905ab1865ec881584d3ac9c93707e98eb602125a81cbe3c81f4678a525",
+      "path": "code/ui/thestralui/web.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of web.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8014ce24999c393e10add6c114a08bbca9cf61c66bd509d1be6fcc7ef6792304",
+      "path": "code/ui/toast/src/createNativeToast.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation createNativeToast.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1c23d4fe2f368a791bbf57fed4692ddecec50dedb0b81bb8d70ad16d60affb16",
+      "path": "code/ui/toast/src/createNativeToast.tsx",
+      "rule": "unused-export",
+      "owner": "thestral-ui",
+      "reason": "Confirm consumers of hideNativeToast in createNativeToast.tsx across installed package subpaths before removing its export.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c80a7c8631032efe01f5e649c245d97064c6243087bc98ff1a7f0cf5c0ec03ac",
+      "path": "code/ui/toast/src/useAnimatedDragGesture.native.ts",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation useAnimatedDragGesture.native.ts before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "344cc49ee7d53dbebc6a7502ea8f56ad0e4069ac2246cc651f2ecf4e0aa159d6",
+      "path": "code/ui/toggle-group/src/types.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of types.tsx before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "177c80743554fbe04f34318b13ea16fb0868d03f63ee160f66e1be7358ce1361",
+      "path": "code/ui/tooltip/src/Tooltip.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation Tooltip.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a72c369ab8a80ebbbf3665492eae7096e572302cc279c18878751b6c2352034b",
+      "path": "code/ui/tooltip/src/TooltipSimple.native.tsx",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify that Metro and web resolve the platform implementation TooltipSimple.native.tsx before removing it.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

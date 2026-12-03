@@ -1,0 +1,38 @@
+{
+  "name": "@thestralui/remix-starter",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "build:web": "react-router build",
+    "dev": "react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "prod": "bun run build:web && bun run start",
+    "upgrade:thestralui": "bunx npm-check-updates -u '*thestralui*' '@thestralui/*' && bun install"
+  },
+  "dependencies": {
+    "@react-router/node": "^7.18.0",
+    "@react-router/serve": "^7.18.0",
+    "@thestralui/config": "workspace:*",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "^7.18.0",
+    "thestralui": "workspace:*"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.18.0",
+    "@react-router/fs-routes": "^7.18.0",
+    "@thestralui/vite-plugin": "workspace:*",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.2.3",
+    "typescript": "7.0.2",
+    "vite": "^8.2.2",
+    "vite-tsconfig-paths": "^5.1.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "bun@1.4.4",
+  "version": "3.3.3"
+}

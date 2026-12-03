@@ -1,0 +1,11 @@
+{
+  "id": "low-end",
+  "device": "pixel_4a",
+  "image": "system-images;android-36;default",
+  "ramMiB": 2048,
+  "cores": 2,
+  "width": 720,
+  "height": 1600,
+  "density": 320,
+  "heapMiB": 128
+}

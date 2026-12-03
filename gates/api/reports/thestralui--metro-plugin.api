@@ -1,0 +1,91 @@
+# @thestralui/metro-plugin
+
+[. types] types/index.d.ts
+METRO_COMPILER_CACHE_VERSION = METRO_COMPILER_CACHE_VERSION = 7
+MetroCompilerCache = export declare class MetroCompilerCache {
+	#private;
+	readonly root: string;
+	constructor(root: string);
+	publish(platform: string | null, entries: readonly MetroCompilerCacheEntry[], optionsHash: string): Promise<string>;
+	read(moduleId: string, rawSource: string, onMiss?: (reason: "no-entry" | "source-hash-mismatch", detail?: string) => void): Promise<MetroCompilerCacheEntry | null>;
+	validate(): Promise<MetroCompilerCacheValidation>;
+	discardManifest(): Promise<void>;
+	publishZeroCSS(sidecar: MetroZeroCSSSidecar): Promise<void>;
+	/** Null whenever the sidecar is absent or does not describe this generation. */
+	readZeroCSS(generation: string): Promise<MetroZeroCSSSidecar | null>;
+}
+MetroCompilerCacheError = export declare class MetroCompilerCacheError extends Error {
+	readonly diagnostic: MetroCompilerDiagnostic;
+	constructor(diagnostic: MetroCompilerDiagnostic);
+}
+MetroCompilerDiagnostic = export interface MetroCompilerDiagnostic {
+	code: MetroCompilerDiagnosticCode;
+	message: string;
+	moduleId?: string;
+	dependency?: string;
+	span?: SourceSpan;
+	line?: number;
+	column?: number;
+	component?: string;
+}
+MetroCompilerGeneration = export interface MetroCompilerGeneration {
+	generation: string;
+	moduleIds: string[];
+	diagnostics: MetroCompilerDiagnostic[];
+}
+MetroCompilerScanOptions = export interface MetroCompilerScanOptions {
+	dev: boolean;
+	entryFiles: readonly string[];
+	hot: boolean;
+	platform: string | null;
+	transform?: Record<string, any>;
+}
+MetroCompilerUpdate = export interface MetroCompilerUpdate {
+	changed: boolean;
+	affectedIds: string[];
+	generation: string | null;
+}
+MetroThestralUIOptions = export type MetroThestralUIOptions = ThestralUIOptions & {
+	/** Override the ignored on-disk handoff used by Metro transform workers. */
+	compilerCacheRoot?: string;
+	/**
+	* Set by the zero-runtime island bundle request. An island is a second Metro
+	* bundle with `THESTRALUI_RUNTIME='island'` and its own entry, so this invocation
+	* keeps the component runtime and only contributes its CSS fragment.
+	*/
+	zeroIslandBuild?: string;
+	/**
+	* Directory the zero CSS artifact and island bundles are published from,
+	* relative to the project root.
+	*
+	* @default 'public'
+	*/
+	zeroPublicDir?: string;
+};
+defaultMetroCompilerCacheRoot = export declare function defaultMetroCompilerCacheRoot(projectRoot: string): string;
+getMetroCompilerFrontend = export declare function getMetroCompilerFrontend(metroConfig: MetroConfigInput): MetroCompilerFrontend | null;
+withThestralUI = export declare function withThestralUI(metroConfig: MetroConfigInput, optionsIn?: MetroThestralUIOptions): MetroConfigInput;
+[./transformer types] types/transformer.d.ts
+MetroCompilerTransformMetadata = export interface MetroCompilerTransformMetadata {
+	cacheHit: boolean;
+	diagnostics: MetroCompilerDiagnostic[];
+	lowering?: MetroCompilerLoweringResult;
+}
+MetroCompilerTransformerOptions = export interface MetroCompilerTransformerOptions {
+	cacheBaseRoot: string;
+	originalBabelTransformerPath: string;
+	projectRoot: string;
+	/**
+	* The integration-owned `THESTRALUI_RUNTIME` literal for this bundle request.
+	* Metro never reads an ambient value: the literal is decided by the build and
+	* inlined here so every guard is a constant.
+	*/
+	runtimeLiteral?: "full" | "zero" | "island";
+	/** The integration-owned compiled CSS marker for this bundle request. */
+	didOutputCSSLiteral?: "1";
+}
+createMetroCompilerTransformer = export declare function createMetroCompilerTransformer(config: MetroCompilerTransformerOptions): {
+	transform(args: MetroBabelTransformArgs): Promise<MetroBabelTransformResult>;
+	getCacheKey(): string;
+};
+writeMetroCompilerTransformerBridge = export declare function writeMetroCompilerTransformerBridge(transformerFactoryPath: string, config: MetroCompilerTransformerOptions): string;

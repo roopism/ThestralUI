@@ -1,0 +1,29 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "../../core/core"
+    },
+    {
+      "path": "../../core/react-native-types"
+    },
+    {
+      "path": "../../core/use-controllable-state"
+    },
+    {
+      "path": "../focusable"
+    },
+    {
+      "path": "../switch-headless"
+    }
+  ],
+  "exclude": [
+    "types",
+    "dist",
+    "test",
+    "**/__tests__"
+  ]
+}

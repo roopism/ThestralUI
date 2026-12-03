@@ -1,0 +1,3833 @@
+{
+  "@thestralui/core": {
+    "ClientOnly": {
+      "prop": "enabled",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ClientOnlyContext": {
+      "prop": "value",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ComponentContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Configuration": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FontLanguage": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "GroupContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "LayoutMeasurementController": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "MessageProvider": {
+      "prop": "messages",
+      "accept": "{ 'dialog.close': 'Fermer' }",
+      "reject": "{ 'dialog.close': 0 }"
+    },
+    "Slot": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Slottable": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ThestralUIProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ThestralUIRoot": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Text": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Theme": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "ThemeProvider": {
+      "prop": "className",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "View": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/accordion": {
+    "Accordion": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    }
+  },
+  "@thestralui/adapt": {
+    "Adapt": {
+      "prop": "platform",
+      "accept": "\"web\"",
+      "reject": "Symbol()"
+    },
+    "AdaptCapabilities": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptContents": {
+      "prop": "scope",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "AdaptContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptParent": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptPortalContents": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ProvideAdaptContext": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/alert-dialog": {
+    "AlertDialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AlertDialogAction": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogCancel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDestructive": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/animate": {
+    "Animate": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/animate-presence": {
+    "AnimatePresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PresenceChild": {
+      "prop": "initial",
+      "accept": "false",
+      "reject": "true"
+    },
+    "PresenceContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "ResetPresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/avatar": {
+    "Avatar": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallback": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallbackFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarImage": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/button": {
+    "ButtonFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ButtonIcon": {
+      "prop": "size",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "ButtonText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/card": {
+    "Card": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFooter": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardHeader": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/checkbox": {
+    "Checkbox": {
+      "prop": "checked",
+      "accept": "Boolean(1)",
+      "reject": "\"unknown\""
+    },
+    "CheckboxContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "CheckboxFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/checkbox-headless": {},
+  "@thestralui/collapsible": {
+    "Collapsible": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/collection": {},
+  "@thestralui/context-menu": {
+    "ContextMenu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/create-menu": {},
+  "@thestralui/dialog": {
+    "Dialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlayFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortalFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogWarningProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/dismissable": {
+    "Dismissable": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DismissableBranch": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/field": {
+    "Field": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldControlContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldControlProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldDescriptionFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldErrorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldStateContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/focus-guard": {
+    "FocusGuards": {
+      "prop": "children",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "Root": {
+      "prop": "children",
+      "accept": "null",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/focus-scope": {
+    "FocusScope": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FocusScopeController": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FocusScopeControllerProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/focusable": {},
+  "@thestralui/form": {
+    "Form": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormRegistryContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/group": {
+    "Group": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "GroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "XGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "YGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    }
+  },
+  "@thestralui/image": {
+    "Image": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/input": {
+    "Input": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TextArea": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/label": {
+    "Label": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "LabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/linear-gradient": {
+    "LinearGradient": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/list-item": {
+    "ListItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ListItemFrame": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemSubtitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemText": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemTitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/menu": {
+    "Menu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/popover": {
+    "Popover": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverContextProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverTriggerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/popper": {
+    "Popper": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrowFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContextFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperContextSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/portal": {
+    "Portal": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PortalHost": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalItem": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/progress": {
+    "Progress": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/radio-group": {
+    "RadioGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/radio-headless": {},
+  "@thestralui/react-native-web": {
+    "ActivityIndicator": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "Image": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "PanResponder": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "Pressable": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "ScrollView": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "Switch": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "Text": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TextInput": {
+      "prop": "",
+      "accept": "()",
+      "reject": "__undeclaredProp"
+    },
+    "View": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/remove-scroll": {
+    "RemoveScroll": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/roving-focus": {
+    "RovingFocusGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RovingFocusGroupItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/scroll-view": {
+    "ScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/select": {
+    "ForwardSelectContext": {
+      "prop": "",
+      "accept": "",
+      "reject": "__undeclaredProp"
+    },
+    "Select": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectGroup": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectGroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIcon": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemContextProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemParentProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemTextFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectNativeComponentContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SelectProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectRoot": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectScrollButtonFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollDownButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollUpButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectSeparator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValue": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValueFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewport": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewportFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/separator": {
+    "Separator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/shapes": {
+    "Circle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Square": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/sheet": {
+    "ParentSheetContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Sheet": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetContainer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetControlled": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetController": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetControllerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetHandle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetInsideSheetContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SheetOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetRoot": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/slider": {
+    "Range": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Slider": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActive": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActiveFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SliderFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderThumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SliderThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SliderTrack": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderTrackFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Thumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Track": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    }
+  },
+  "@thestralui/spacer": {
+    "Spacer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/spinner": {
+    "Spinner": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/stacks": {
+    "ButtonNestingContext": {
+      "prop": "value",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "XStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "YStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ZStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/switch": {
+    "Switch": {
+      "prop": "checked",
+      "accept": "Boolean(1)",
+      "reject": "\"unknown\""
+    },
+    "SwitchFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SwitchThumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/switch-headless": {},
+  "@thestralui/tabs": {
+    "Tabs": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsList": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsListFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TabsTab": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsTabFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/tabs-headless": {},
+  "thestralui": {
+    "Accordion": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Adapt": {
+      "prop": "platform",
+      "accept": "\"web\"",
+      "reject": "Symbol()"
+    },
+    "AdaptCapabilities": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptContents": {
+      "prop": "scope",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "AdaptContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptParent": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptPortalContents": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AlertDialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AlertDialogAction": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogCancel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDestructive": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Anchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Animate": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AnimatePresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Avatar": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallback": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallbackFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarImage": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Button": {
+      "prop": "variant",
+      "accept": "\"outlined\" as \"outlined\" | \"quiet\"",
+      "reject": "\"unknown\""
+    },
+    "ButtonFrame": {
+      "prop": "variant",
+      "accept": "\"outlined\" as \"outlined\" | \"quiet\"",
+      "reject": "\"unknown\""
+    },
+    "ButtonIcon": {
+      "prop": "size",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "ButtonNestingContext": {
+      "prop": "value",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ButtonText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Card": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFooter": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardHeader": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Checkbox": {
+      "prop": "checked",
+      "accept": "Boolean(1)",
+      "reject": "\"unknown\""
+    },
+    "CheckboxContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "CheckboxFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Circle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ClientOnly": {
+      "prop": "enabled",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Collapsible": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ComponentContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Configuration": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ContextMenu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Dialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlayFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortalFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogWarningProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Em": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "EnsureFlexed": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Field": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldControlContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldControlProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldDescriptionFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldErrorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Fieldset": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldStateContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FontLanguage": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Form": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormRegistryContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ForwardSelectContext": {
+      "prop": "",
+      "accept": "",
+      "reject": "__undeclaredProp"
+    },
+    "Group": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "GroupContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "GroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H1": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H2": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H3": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H4": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H5": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H6": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Heading": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Image": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Input": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Label": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "LabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ListItem": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ListItemFrame": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemSubtitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemText": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemTitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "Menu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "MessageProvider": {
+      "prop": "messages",
+      "accept": "{ 'dialog.close': 'Fermer' }",
+      "reject": "{ 'dialog.close': 0 }"
+    },
+    "Paragraph": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ParentSheetContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Popover": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverContextProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverTriggerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "Popper": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrowFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContextFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperContextSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Portal": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PortalHost": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalItem": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PresenceChild": {
+      "prop": "initial",
+      "accept": "false",
+      "reject": "true"
+    },
+    "PresenceContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "Progress": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProvideAdaptContext": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "RadioGroupIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Range": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "ResetPresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Select": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectGroup": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectGroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIcon": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemContextProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemParentProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemTextFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectNativeComponentContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SelectProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectRoot": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectScrollButtonFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollDownButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollUpButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectSeparator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValue": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValueFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewport": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewportFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "Separator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Sheet": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetContainer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetControlled": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetController": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetControllerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetHandle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetInsideSheetContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SheetOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetRoot": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SizableText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Slider": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActive": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActiveFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SliderFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderThumb": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SliderTrack": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderTrackFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Spacer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Span": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Spinner": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Square": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Strong": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Surface": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Switch": {
+      "prop": "checked",
+      "accept": "Boolean(1)",
+      "reject": "\"unknown\""
+    },
+    "SwitchFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SwitchThumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Tabs": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsList": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsListFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TabsTab": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsTabFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ThestralUIProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Text": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TextArea": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Theme": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "ThemeUpdate": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Thumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Toast": {
+      "prop": "position",
+      "accept": "\"top-left\"",
+      "reject": "Symbol()"
+    },
+    "ToastAction": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ToastClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ToastDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ToastItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ToastTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ToggleGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Tooltip": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipGroup": {
+      "prop": "delay",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipSimple": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Track": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "View": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "VisuallyHidden": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "XGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "XStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "YGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "YStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ZStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/text": {
+    "Em": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H1": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H2": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H3": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H4": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H5": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H6": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Heading": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Paragraph": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SizableText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Span": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Strong": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/toast": {
+    "Toast": {
+      "prop": "position",
+      "accept": "\"top-left\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/toggle-group": {
+    "ToggleGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    }
+  },
+  "@thestralui/tooltip": {
+    "Tooltip": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipGroup": {
+      "prop": "delay",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipSimple": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/ui": {
+    "Accordion": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Adapt": {
+      "prop": "platform",
+      "accept": "\"web\"",
+      "reject": "Symbol()"
+    },
+    "AdaptCapabilities": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptContents": {
+      "prop": "scope",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "AdaptContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptParent": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AdaptPortalContents": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AlertDialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AlertDialogAction": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogCancel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogDestructive": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AlertDialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Animate": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "AnimatePresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Avatar": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallback": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFallbackFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "AvatarImage": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ButtonFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ButtonIcon": {
+      "prop": "size",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "ButtonNestingContext": {
+      "prop": "value",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ButtonText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Card": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFooter": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CardHeader": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Checkbox": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "CheckboxFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CheckboxStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Circle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ClientOnly": {
+      "prop": "enabled",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Collapsible": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "CollapsibleTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ComponentContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Configuration": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ContextMenu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Dialog": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogDescription": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogOverlayFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortal": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogPortalFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "DialogTitle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "DialogWarningProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Em": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Field": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldControlContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldControlProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldDescriptionFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldErrorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FieldStateContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FieldStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FontLanguage": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Form": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "FormProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormRegistryContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "FormTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ForwardSelectContext": {
+      "prop": "",
+      "accept": "",
+      "reject": "__undeclaredProp"
+    },
+    "Group": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "GroupContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "GroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H1": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H2": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H3": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H4": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H5": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "H6": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Heading": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Image": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Input": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Label": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "LabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ListItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ListItemFrame": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemSubtitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemText": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "ListItemTitle": {
+      "prop": "variant",
+      "accept": "\"outlined\"",
+      "reject": "Symbol()"
+    },
+    "Menu": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Paragraph": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ParentSheetContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Popover": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverClose": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverContextProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopoverTriggerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopoverZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "Popper": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperAnchor": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrow": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperArrowFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "PopperContextFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperContextSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProvider": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderFast": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PopperProviderSlow": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Portal": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PortalHost": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalItem": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "PortalProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "PresenceChild": {
+      "prop": "initial",
+      "accept": "false",
+      "reject": "true"
+    },
+    "PresenceContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "Progress": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProgressIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ProvideAdaptContext": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "RadioGroupIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "RadioGroupItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Range": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "ResetPresence": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Select": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectGroup": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectGroupFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIcon": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItem": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemContextProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemIndicatorFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemParentProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectItemText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectItemTextFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabel": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectLabelFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectNativeComponentContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SelectProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectRoot": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SelectScrollButtonFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollDownButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectScrollUpButton": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectSeparator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTrigger": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectTriggerFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValue": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectValueFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewport": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectViewportFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SelectZIndexContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "Separator": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Sheet": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetBackground": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetContainer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetControlled": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetController": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetControllerContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SheetHandle": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetInsideSheetContext": {
+      "prop": "value",
+      "accept": "null",
+      "reject": "Symbol()"
+    },
+    "SheetOverlay": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SheetRoot": {
+      "prop": "position",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "SheetScrollView": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SizableText": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Slider": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActive": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderActiveFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SliderFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderThumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SliderThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SliderTrack": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "SliderTrackFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Spacer": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Span": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Spinner": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Square": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Strong": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Switch": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchStyledContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "SwitchThumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "SwitchThumbFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Tabs": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsContent": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsContentFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsList": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsListFrame": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "TabsProvider": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TabsTab": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TabsTabFrame": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Text": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "TextArea": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Theme": {
+      "prop": "name",
+      "accept": "String(\"example\")",
+      "reject": "Symbol()"
+    },
+    "Thumb": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "Toast": {
+      "prop": "position",
+      "accept": "\"top-left\"",
+      "reject": "Symbol()"
+    },
+    "ToggleGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "Tooltip": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipGroup": {
+      "prop": "delay",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "TooltipSimple": {
+      "prop": "open",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "Track": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "View": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "VisuallyHidden": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "XGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "XStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "YGroup": {
+      "prop": "orientation",
+      "accept": "\"horizontal\" as \"horizontal\" | \"vertical\"",
+      "reject": "\"diagonal\""
+    },
+    "YStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "ZStack": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/visually-hidden": {
+    "VisuallyHidden": {
+      "prop": "position",
+      "accept": "\"unset\"",
+      "reject": "Symbol()"
+    }
+  },
+  "@thestralui/z-index-stack": {
+    "StackZIndexContext": {
+      "prop": "children",
+      "accept": "Boolean(1)",
+      "reject": "Symbol()"
+    },
+    "ZIndexHardcodedContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    },
+    "ZIndexStackContext": {
+      "prop": "value",
+      "accept": "Number(1)",
+      "reject": "Symbol()"
+    }
+  }
+}

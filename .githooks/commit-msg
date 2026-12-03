@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+exec awk '
+  NR == 1 && /^(feat|fix|chore|docs|test|refactor|perf|revert|build|ci|site)(\([a-z0-9-]+\))?!?: [^[:space:]]/ { valid = 1 }
+  END {
+    if (!valid) print "Use a Conventional Commit subject, e.g. fix(core): correct style resolution" > "/dev/stderr"
+    exit !valid
+  }
+' "$1"

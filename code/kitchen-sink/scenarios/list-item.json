@@ -1,0 +1,17 @@
+{
+  "id": "list-item.reading-order",
+  "fixture": "W12ListItem",
+  "steps": [
+    {
+      "expect": "before",
+      "target": {
+        "role": "text",
+        "name": "Engineering"
+      },
+      "other": {
+        "role": "text",
+        "name": "Workspace members"
+      }
+    }
+  ]
+}

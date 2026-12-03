@@ -1,0 +1,68 @@
+---
+title: Form
+description: A simple form component for native and web.
+name: form
+component: Form
+package: form
+demoName: Form
+---
+
+<HeroContainer>
+  <FormsDemo />
+</HeroContainer>
+
+```tsx hero template=Forms
+
+```
+
+<Highlights
+  features={[
+    `Native and web support`,
+    `Accessible form output`,
+    `All ThestralUI props supported`,
+  ]}
+/>
+
+## Installation
+
+Form is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/form
+```
+
+## Anatomy
+
+```tsx
+import { Form } from 'thestralui' // or '@thestralui/form'
+
+export default () => (
+  <Form>
+    {/* ... */}
+    <Form.Trigger asChild>
+      <Button />
+    </Form.Trigger>
+  </Form>
+)
+```
+
+## API Reference
+
+### Form
+
+<PropsTable
+  data={[
+    {
+      name: 'onSubmit',
+      type: '() => void',
+      required: true,
+      description: `Must use Form.Trigger to ensure onSubmit will callback.`,
+    },
+  ]}
+/>
+
+### Form.Trigger
+
+Wrap this around your submitting element to make the form submit. We recommend using `asChild` to a child element of your choosing for more control.
+
+Accepts [ThestralUI Props](/docs/intro/props).

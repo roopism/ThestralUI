@@ -1,0 +1,43 @@
+---
+{
+  "family": "animate-presence",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# animate-presence component contract
+
+## Purpose
+
+Public AnimatePresence bindings for thestralui.
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | Required by `thestralui:PresenceChild`, `@thestralui/animate-presence:PresenceChild`, `@thestralui/ui:PresenceChild`. Other bindings accept an empty child list. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| scenario 01: enter animation should animate opacity from 0 to 1 | [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/animate-presence.generated.md)
+
+## Evidence
+
+- Test — [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx)

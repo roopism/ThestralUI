@@ -1,0 +1,158 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "unicorn",
+    "typescript",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "rules": {
+    "accessor-pairs": "error",
+    "array-callback-return": "error",
+    "eqeqeq": [
+      "error",
+      "always",
+      {
+        "null": "ignore"
+      }
+    ],
+    "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-cond-assign": "error",
+    "no-console": "off",
+    "no-constant-binary-expression": "error",
+    "no-constructor-return": "error",
+    "no-control-regex": "error",
+    "no-empty": "error",
+    "no-empty-file": "off",
+    "no-eval": "error",
+    "no-extend-native": "error",
+    "no-fallthrough": "error",
+    "no-implied-eval": "error",
+    "no-inner-declarations": "off",
+    "no-invalid-fetch-options": "off",
+    "no-loop-func": "error",
+    "no-new-func": "error",
+    "no-new-wrappers": "error",
+    "no-promise-executor-return": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-return-assign": "error",
+    "no-script-url": "error",
+    "no-self-compare": "error",
+    "no-template-curly-in-string": "error",
+    "no-undef": "error",
+    "no-unexpected-multiline": "error",
+    "no-unmodified-loop-condition": "error",
+    "no-unreachable-loop": "error",
+    "no-unsafe-finally": "error",
+    "no-unused-expressions": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "no-useless-assignment": "error",
+    "oxc/const-comparisons": "off",
+    "oxc/erasing-op": "off",
+    "oxc/only-used-in-recursion": "off",
+    "prefer-promise-reject-errors": "error",
+    "preserve-caught-error": "error",
+    "react-hooks/exhaustive-deps": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "react/button-has-type": "error",
+    "react/checked-requires-onchange-or-readonly": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-script-url": "error",
+    "react/no-namespace": "error",
+    "react/no-unknown-property": "error",
+    "react/style-prop-object": "error",
+    "triple-slash-reference": "off",
+    "typescript/consistent-type-imports": "off",
+    "unicorn/no-new-array": "off",
+    "unicorn/no-single-promise-in-promise-methods": "off",
+    "unicorn/no-thenable": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "code/thestralui.dev/**/*.ts",
+        "code/thestralui.dev/**/*.tsx"
+      ],
+      "excludeFiles": [
+        "**/*.native.ts",
+        "**/*.native.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react-native",
+                "message": "web is independent of react-native in v3; import ScrollView/View/etc from 'thestralui' or a @thestralui/* package, and put native-only code in a .native.tsx file"
+              },
+              {
+                "name": "react-native-web",
+                "message": "web is independent of react-native-web in v3; import from 'thestralui' or a @thestralui/* package"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.{ts,mts,cts,tsx}"
+      ],
+      "rules": {
+        "no-undef": "off",
+        "no-redeclare": "off"
+      }
+    },
+    {
+      "files": [
+        "code/{core,ui,compiler,packages}/**/src/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+      ],
+      "rules": {
+        "react/iframe-missing-sandbox": "error",
+        "react/no-danger": "error"
+      }
+    },
+    {
+      "files": [
+        "**/*.{test,spec,e2e}.js",
+        "**/__tests__/**/*.js"
+      ],
+      "env": {
+        "jest": true
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "**/scripts/**",
+    "**/.thestralui/**",
+    "**/tmp-data/**",
+    "**/.build/**",
+    "**/.sst/**",
+    "**/.output/**",
+    "**/*.d.ts",
+    "**/ios/**",
+    "**/android/**",
+    "**/dist/**",
+    "**/.dist/**",
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/generated-*.ts",
+    "**/CompilerExtraction.native.tsx"
+  ]
+}

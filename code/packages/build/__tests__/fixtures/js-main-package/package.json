@@ -1,0 +1,16 @@
+{
+  "name": "thestralui-build-test-js-main-package",
+  "private": true,
+  "version": "2.0.0-rc.0-1769885482630",
+  "license": "UNLICENSED",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.mjs",
+  "types": "types/index.d.ts",
+  "scripts": {
+    "build": "node ../../../thestralui-build.js"
+  },
+  "devDependencies": {
+    "@thestralui/build": "workspace:*",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,45 @@
+---
+{
+  "family": "popper",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# popper component contract
+
+## Purpose
+
+Popper measures an anchor and positions floating content and its arrow relative to that anchor. Consumers choose the placement and configure collision handling.
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | An empty child list supplies no child elements. |
+| `Consumer` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Consumer element. |
+| `Provider` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Provider element. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| an asChild consumer can reject a sibling hover | [PopperHoverGuard.web.test.tsx](../../code/ui/components-test/PopperHoverGuard.web.test.tsx) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/popper.generated.md)
+
+## Evidence
+
+- Test — [PopperHoverGuard.web.test.tsx](../../code/ui/components-test/PopperHoverGuard.web.test.tsx)

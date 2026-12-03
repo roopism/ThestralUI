@@ -1,0 +1,72 @@
+import type { TextParentStyles } from '@thestralui/text';
+import { textParentProps } from '@thestralui/text';
+import type { ColorTokens, GetProps } from '@thestralui/web';
+import type { FunctionComponent, JSX, ReactNode } from 'react';
+type IconProp = JSX.Element | FunctionComponent<{
+    color?: any;
+    size?: any;
+}> | null;
+/**
+ * The three props every part shares. A styled component that declares this
+ * context reads these from an ancestor and, for any it was passed directly,
+ * republishes them to its own descendants — which is the whole mechanism for
+ * getting size and color from a ListItem down to its text and icons.
+ */
+export declare const ListItemContext: import("@thestralui/web").StyledContext<{
+    size?: string | boolean;
+    variant?: 'outlined';
+    color?: ColorTokens | string;
+}, "color" | "size" | "variant">;
+export declare const ListItemFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
+    disabled?: boolean | undefined;
+    size?: string | boolean | undefined;
+    variant?: "outlined" | undefined;
+}, import("@thestralui/web").StaticConfigPublic>;
+export declare const ListItemText: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {
+    size?: import("@thestralui/get-font-sized").GetFontSizedInput | undefined;
+    variant?: "outlined" | undefined;
+}, import("@thestralui/web").StaticConfigPublic>;
+export declare const ListItemSubtitle: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {
+    size?: import("@thestralui/get-font-sized").GetFontSizedInput | undefined;
+    variant?: "outlined" | undefined;
+}, import("@thestralui/web").StaticConfigPublic>;
+export declare const ListItemTitle: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {
+    size?: import("@thestralui/get-font-sized").GetFontSizedInput | undefined;
+    variant?: "outlined" | undefined;
+}, import("@thestralui/web").StaticConfigPublic>;
+export type ListItemIconProps = {
+    children: ReactNode;
+    size?: string | number | boolean;
+    scaleIcon?: number;
+};
+/**
+ * The props `useListItem` reads and replaces, so exactly what its result omits.
+ */
+type ListItemConsumedProps = {
+    children?: ReactNode;
+    icon?: IconProp;
+    iconAfter?: IconProp;
+    iconSize?: string | number | boolean;
+    scaleIcon?: number;
+    subTitle?: ReactNode;
+    title?: ReactNode;
+};
+export type ListItemBehaviorProps = TextParentStyles & ListItemConsumedProps & {
+    color?: ColorTokens | string;
+    size?: string | boolean;
+};
+/**
+ * What `useListItem` returns: the caller's props minus the ones it consumed.
+ * Spelled out rather than cast, so a skin that spreads the result onto a frame
+ * is type-checked on exactly what it will receive.
+ */
+export type UseListItemProps<Props extends ListItemBehaviorProps> = Omit<Omit<Props, keyof TextParentStyles | keyof typeof textParentProps>, keyof ListItemConsumedProps> & {
+    children: ReactNode;
+    color?: Props['color'];
+};
+export declare function useListItem<Props extends ListItemBehaviorProps>(propsIn: Props): {
+    props: UseListItemProps<Props>;
+};
+export type ListItemFrameProps = GetProps<typeof ListItemFrame>;
+export {};
+//# sourceMappingURL=ListItem.d.ts.map

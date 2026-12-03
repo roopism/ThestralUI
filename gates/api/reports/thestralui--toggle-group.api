@@ -1,0 +1,23 @@
+# @thestralui/toggle-group
+
+[. types] types/index.d.ts
+ToggleGroup = ToggleGroup: import("@thestralui/helpers").Combined<import("@thestralui/compose-refs").RefComponent<ThestralUIElement, ScopedProps<ToggleGroupProps>>, {
+    Item: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, ThestralUIElement, Omit<import("@thestralui/web").StackNonStyleProps, "__scopeToggleGroup" | keyof ToggleGroupItemExtraProps> & ToggleGroupItemExtraProps & {
+        __scopeToggleGroup?: string;
+    }, import("@thestralui/web").StackStyleBase, Omit<{
+        active?: boolean | undefined;
+        defaultActiveStyle?: boolean | undefined;
+    }, "__scopeToggleGroup" | keyof ToggleGroupItemExtraProps>, import("@thestralui/web").StaticConfigPublic>;
+}>
+ToggleGroupItemProps = type ToggleGroupItemProps = GetProps<typeof ToggleFrame> & ToggleGroupItemExtraProps;
+ToggleGroupMultipleProps = interface ToggleGroupMultipleProps extends ToggleGroupImplMultipleProps {
+    type: 'multiple';
+}
+ToggleGroupProps = type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps | ToggleGroupGeneralProps;
+ToggleGroupSingleProps = interface ToggleGroupSingleProps extends ToggleGroupImplSingleProps {
+    type: 'single';
+}
+useToggleGroupItem = useToggleGroupItem: () => {
+    color?: string;
+    active: boolean;
+}

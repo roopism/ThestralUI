@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "W12Consumer",
+    "slug": "thestralui-w12-consumer",
+    "ios": { "bundleIdentifier": "com.thestralui.w12consumer" },
+    "android": { "package": "com.thestralui.w12consumer" }
+  }
+}

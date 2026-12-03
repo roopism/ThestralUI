@@ -1,0 +1,12 @@
+--- a/package.json
++++ b/package.json
+@@ -96,5 +96,8 @@
+       ]
+     ]
+   },
+-  "gitHead": "7db23d23b7808c2cc6e8fae82982f0b60d5a0003"
++  "gitHead": "7db23d23b7808c2cc6e8fae82982f0b60d5a0003",
++  "react-native": {
++    "./internal": "./lib/module/internal.js"
++  }
+ }

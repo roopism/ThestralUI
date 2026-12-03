@@ -1,0 +1,14 @@
+# @thestralui/z-index-stack
+
+[. types] types/index.d.ts
+StackZIndexContext = StackZIndexContext: ({ children, zIndex, }: {
+    children: React.ReactNode;
+    zIndex?: number;
+}) => import("react").JSX.Element
+StackZIndexProp = export type StackZIndexProp = boolean | number | 'global';
+ZIndexHardcodedContext = ZIndexHardcodedContext: import("react").Context<number | undefined>
+ZIndexStackContext = ZIndexStackContext: import("react").Context<number>
+useStackedZIndex = useStackedZIndex: (props: {
+    zIndex?: number;
+    stackZIndex?: StackZIndexProp;
+}) => number

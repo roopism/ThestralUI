@@ -1,0 +1,35 @@
+# @thestralui/constants
+
+[. types] types/index.d.ts
+PlatformDriver = export interface PlatformDriver {
+	pseudo?: {
+		/**
+		* subscribe a mounted component's host instance to native pseudo-state flips.
+		* the host instance is whatever the renderer's ref resolves to (on
+		* react-native-gpui, the reconciler Instance whose `.id` is the host node id).
+		* returns an unsubscribe.
+		*/
+		subscribe(hostInstance: unknown, listener: (state: PlatformDriverPseudoState) => void): () => void;
+	};
+}
+PlatformDriverPseudoState = export interface PlatformDriverPseudoState {
+	hovered: boolean;
+	pressed: boolean;
+}
+currentPlatform = currentPlatform: "web" | "ios" | "native" | "android"
+getPlatformDriver = export declare function getPlatformDriver(): PlatformDriver | null;
+isAndroid = isAndroid: boolean
+isBrowser = isBrowser: boolean
+isChrome = isChrome: boolean
+isClient = isClient: boolean
+isIos = isIos: boolean
+isNativeDesktop = isNativeDesktop: boolean
+isServer = isServer: boolean
+isTV = isTV: boolean
+isTouchable = isTouchable: boolean
+isWeb = isWeb: boolean
+isWebTouchable = isWebTouchable: boolean
+platformMatches = export declare function platformMatches(name: string): boolean;
+setupPlatformDriver = export declare function setupPlatformDriver(driver: PlatformDriver): void;
+supportsDynamicColorIOS = supportsDynamicColorIOS: boolean
+useIsomorphicLayoutEffect = useIsomorphicLayoutEffect: typeof useEffect

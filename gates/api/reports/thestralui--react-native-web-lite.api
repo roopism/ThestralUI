@@ -1,0 +1,7 @@
+# @thestralui/react-native-web-lite
+
+[./nativeColors types] types/nativeColors.d.ts
+getNativeColorFactories = export declare function getNativeColorFactories(platform: string): {
+  PlatformColor(...args: Array<string | { fallback: string }>): unknown
+  DynamicColorIOS(colors: Record<string, unknown>): unknown
+}

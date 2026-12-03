@@ -1,0 +1,97 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build:js": {
+      "inputs": ["package.json", "src/**", "thestralui-build.js"],
+      "outputs": ["dist/**"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "tsconfig.json",
+        "package.json",
+        "src/**/*",
+        "thestralui-build.js",
+        "externalNodePlugin.js"
+      ],
+      "outputs": [".next/**/*", "dist/**/*", "types/**/*"]
+    },
+    "check": {
+      "cache": false,
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**/*.ts", "src/**/*.tsx", "tsconfig.json", "tsconfig.*.json", "../../tsconfig.json", "../../tsconfig.build.json"],
+      "outputs": ["types/**"]
+    },
+    "typecheck:root": {
+      "dependsOn": ["^build"],
+      "inputs": ["code/**/src/**/*.ts", "code/**/src/**/*.tsx", "**/tsconfig.json", "tsconfig.build.json"],
+      "outputs": ["code/**/types/**"]
+    },
+    "start": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["../../bun.lockb", "src/**", "test/**", "tests/**", "__tests__/**", "*.config.*"],
+      "outputs": [],
+      "env": [
+        "THESTRALUI_TARGET",
+        "THESTRALUI_TEST_ANIMATION_DRIVER",
+        "TEST_NATIVE_PLATFORM",
+        "DISABLE_NATIVE_TEST",
+        "DISABLE_REACT_NATIVE",
+        "SKIP_NATIVE_TESTS",
+        "NODE_ENV",
+        "PORT"
+      ],
+      "passThroughEnv": [
+        "THESTRALUI_TARGET",
+        "THESTRALUI_TEST_ANIMATION_DRIVER",
+        "TEST_NATIVE_PLATFORM",
+        "DISABLE_NATIVE_TEST",
+        "DISABLE_REACT_NATIVE",
+        "SKIP_NATIVE_TESTS",
+        "NODE_ENV",
+        "PORT"
+      ]
+    },
+    "test:web": {
+      "dependsOn": ["^build"],
+      "inputs": ["../../bun.lockb", "src/**", "test/**", "tests/**", "__tests__/**", "*.config.*"],
+      "outputs": [],
+      "env": [
+        "THESTRALUI_TARGET",
+        "THESTRALUI_TEST_ANIMATION_DRIVER",
+        "NODE_ENV",
+        "PORT"
+      ],
+      "passThroughEnv": [
+        "THESTRALUI_TARGET",
+        "THESTRALUI_TEST_ANIMATION_DRIVER",
+        "NODE_ENV",
+        "PORT"
+      ]
+    },
+    "test:native": {
+      "dependsOn": ["^build"],
+      "inputs": ["../../bun.lockb", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
+      "outputs": [],
+      "cache": false
+    },
+    "clean": {
+      "outputs": ["dist/**/*"],
+      "cache": false
+    },
+    "clean:build": {
+      "outputs": [],
+      "cache": false
+    },
+    "dev": {
+      "cache": false
+    }
+  }
+}

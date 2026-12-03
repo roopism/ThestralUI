@@ -1,0 +1,27 @@
+# Integrity policy and the evidence used to qualify a release.
+/.github/ @thestralui/maintainers
+/scripts/ @thestralui/maintainers
+/gates/ @thestralui/maintainers
+/code/kitchen-sink/e2e/ @thestralui/maintainers
+/code/kitchen-sink/tests/ @thestralui/maintainers
+/code/kitchen-sink/screenshots/ @thestralui/maintainers
+**/.maestro/ @thestralui/maintainers
+/code/kitchen-sink/flows/ @thestralui/maintainers
+/code/kitchen-sink-go/flows/ @thestralui/maintainers
+/code/comparisons/ @thestralui/maintainers
+*baseline*.json @thestralui/maintainers
+*release-evidence* @thestralui/maintainers
+*roster*.json @thestralui/maintainers
+playwright*.config.* @thestralui/maintainers
+vitest*.config.* @thestralui/maintainers
+.detoxrc* @thestralui/maintainers
+jest.config.* @thestralui/maintainers
+/.node-version @thestralui/maintainers
+/.oxlintrc.json @thestralui/maintainers
+/.oxfmtrc.jsonc @thestralui/maintainers
+/tsconfig.json @thestralui/maintainers
+/package.json @thestralui/maintainers
+/bun.lock @thestralui/maintainers
+/code/kitchen-sink/e2e/android-profiles.json @thestralui/maintainers
+/scripts/native-lanes/ios.ts @thestralui/maintainers
+/scripts/native-lanes/android.ts @thestralui/maintainers

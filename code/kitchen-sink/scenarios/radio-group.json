@@ -1,0 +1,29 @@
+{
+  "id": "radio-group.select-email",
+  "fixture": "W12RadioGroup",
+  "steps": [
+    {
+      "expect": "checked",
+      "target": {
+        "role": "radio",
+        "name": "Email"
+      },
+      "value": false
+    },
+    {
+      "act": "activate",
+      "target": {
+        "role": "radio",
+        "name": "Email"
+      }
+    },
+    {
+      "expect": "checked",
+      "target": {
+        "role": "radio",
+        "name": "Email"
+      },
+      "value": true
+    }
+  ]
+}

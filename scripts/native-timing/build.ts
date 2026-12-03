@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { apkIdentity } from './identity'
+
+export const appId = 'com.thestralui.thestraluikitchensink'
+export const abi = process.arch === 'arm64' ? 'arm64-v8a' : 'x86_64'
+const source = resolve(import.meta.dir, '../..')
+function packageHash(dir: string) {
+  const hash = createHash('sha256')
+  const files = readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((f) => f.isFile())
+    .map((f) => join(f.parentPath, f.name).slice(dir.length + 1))
+    .sort()
+  assert.ok(files.length, 'Missing package build ' + dir)
+  for (const file of files)
+    hash.update(file + '\0').update(
+      createHash('sha256')
+        .update(readFileSync(join(dir, file)))
+        .digest()
+    )
+  return hash.digest('hex')
+}
+
+// The two disposable release builds use the same measured screen and native event probe.
+export function buildKitchen(root: string, apk: string) {
+  const kitchen = join(root, 'code/kitchen-sink'),
+    android = join(kitchen, 'android')
+  const env = { ...process.env, CI: '1', NODE_ENV: 'production', EXPO_NO_TELEMETRY: '1' }
+  const run = (cmd: string, args: string[], cwd: string) =>
+    execFileSync(cmd, args, { cwd, env, stdio: 'inherit' })
+  const perf = join(kitchen, 'perf')
+  mkdirSync(perf, { recursive: true })
+  for (const file of ['FrameActivity.kt', 'FrameFixture.tsx', 'entry.js']) {
+    const src = join(source, 'code/kitchen-sink/perf', file)
+    if (src !== join(perf, file)) cpSync(src, join(perf, file))
+  }
+  run(
+    join(root, 'node_modules/.bin/expo'),
+    [
+      'prebuild',
+      '--platform',
+      'android',
+      '--no-install',
+      '--skip-dependency-update',
+      'react,react-native',
+    ],
+    kitchen
+  )
+  const main = join(android, 'app/src/main')
+  cpSync(
+    join(perf, 'FrameActivity.kt'),
+    join(main, 'java', ...appId.split('.'), 'FrameActivity.kt')
+  )
+  const manifest = join(main, 'AndroidManifest.xml')
+  const xml = readFileSync(manifest, 'utf8')
+  assert.ok(xml.includes('</application>'))
+  writeFileSync(
+    manifest,
+    xml.replace(
+      '</application>',
+      '<activity android:name=".FrameActivity" android:exported="true" android:theme="@style/AppTheme" /></application>'
+    )
+  )
+  // Expo resolves its production entry from kitchen-sink's package manifest.
+  writeFileSync(join(kitchen, 'index.js'), "require('./perf/entry')\n")
+  const mirror = join(source, 'scripts/native-lanes/android-macos.gradle')
+  const mac =
+    process.platform === 'darwin' && existsSync(mirror) ? ['--init-script', mirror] : []
+  run(
+    './gradlew',
+    [
+      ':app:assembleRelease',
+      '-PreactNativeArchitectures=' + abi,
+      '-Pkotlin.compiler.execution.strategy=in-process',
+      '--no-daemon',
+      '--max-workers=2',
+      '--init-script',
+      '../android-init.gradle',
+      ...mac,
+    ],
+    android
+  )
+  cpSync(join(android, 'app/build/outputs/apk/release/app-release.apk'), apk)
+  const embedded = execFileSync('unzip', ['-p', apk, 'assets/index.android.bundle'], {
+    maxBuffer: 128 * 1024 * 1024,
+  })
+  assert.ok(
+    embedded.includes(Buffer.from('AndroidFrameFixture')) &&
+      embedded.includes(Buffer.from('frame-review')),
+    'APK lacks the registered frame fixture'
+  )
+  assert.ok(
+    embedded.equals(
+      readFileSync(
+        join(android, 'app/build/generated/assets/react/release/index.android.bundle')
+      )
+    ),
+    'Packaged JS differs from the release bundle'
+  )
+  return {
+    ...apkIdentity(apk),
+    nativeSha256: packageHash(join(root, 'code/core/native/dist')),
+    tokensSha256: packageHash(join(root, 'code/core/config/dist')),
+  }
+}
+
+export function buildRevision(ref: string, apk: string) {
+  const commit = execFileSync('git', ['log', '-1', '--format=%H', ref, '--'], {
+    encoding: 'utf8',
+  }).trim()
+  assert.match(commit, /^[a-f0-9]{40}$/)
+  const temp = mkdtempSync(join(tmpdir(), 'w13-build-')),
+    root = join(temp, 'tree')
+  try {
+    mkdirSync(root)
+    const archive = join(temp, 'source.tar')
+    execFileSync('git', ['archive', '--output', archive, commit])
+    execFileSync('tar', ['-xf', archive, '-C', root])
+    for (const args of [
+      ['install', '--frozen-lockfile', '--ignore-scripts'],
+      ['run', 'build:js'],
+      ['install', '--frozen-lockfile'],
+    ]) {
+      execFileSync('bun', args, { cwd: root, stdio: 'inherit' })
+    }
+    return { commit, ...buildKitchen(root, apk) }
+  } finally {
+    rmSync(temp, { recursive: true, force: true })
+  }
+}

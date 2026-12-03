@@ -1,0 +1,7 @@
+# @thestralui/font-nohemi
+
+[. types] types/index.d.ts
+createNohemi = createNohemi: <A extends GenericFont>(font?: Partial<A>, { sizeLineHeight, sizeSize }?: {
+	sizeLineHeight?: (fontSize: number) => number;
+	sizeSize?: (size: number) => number;
+}) => FillInFont<A, keyof typeof defaultSizes>

@@ -1,0 +1,580 @@
+{
+  "entries": [
+    {
+      "fingerprint": "01cdfbbb01e68aed592c20c5953483d3a0f504df6628ddb357b938cedb2573eb",
+      "path": "code/core/test-design-system/src/index.ts",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "Compiler fixtures intentionally contrast named CSS literals with configured theme roles.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c8c3b445102e0a3127d3077d8c82490015e8c3f1030c5b4bd59bb2a8c15ea475",
+      "path": "code/core/test-design-system/src/index.ts",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "Compiler fixtures intentionally contrast named CSS literals with configured theme roles.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "476bf80e13d74d7123c1c8d711f0a06d3b08c50d6f9ef11ee9038b80fbecc39f",
+      "path": "code/core/web/src/views/ThemeDebug.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The diagnostic overlay must remain readable while inspecting broken or missing theme configuration.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fb29b99aff8295befd765b0278d7523fb421eda7059788e07c8c6aa045ffddc2",
+      "path": "code/core/web/src/views/ThemeDebug.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The diagnostic overlay must remain readable while inspecting broken or missing theme configuration.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6381e5cb1a8a9fad5fd7ae91772dbd054c4b96ab18d695fb8478ee3e8e3f2029",
+      "path": "code/packages/bento-get/src/cli-components/SearchBar.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3ec48a6add9c5aacdae9ac3e1cf078f07f9532f8328e86f72b6b4869e1361160",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6531da8110450d29bfce8149a5c29bb24c3417f56b3ce4dc7e360050e242afa8",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f0046702a926168681f9fc75735c9f3465dee5425477326a709047d30a254842",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7a18468ce7a7cab0454922fa6c9c6395df668a1c4f14943b2822a45daa6f1ed7",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "9ce8568d23dc974638796f5eff002b0096274b31c8f2192ae0b112241af8841d",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3bd9e74c6df3276ccc9c941bc9ae1af0e5389ffe0ef26c9d2a6752eb75bfb320",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "50b0c4cdcbc2202b38520b71ce1752b6ac89bde984e713696c63483804ed7001",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1579fc2eca67aeda86400c578fc83efee6c8fa4f6ace3b033a9eed0ee3f1aaa7",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1acb50749b9ca142b56232843fae03267a30ba0b389cdb3cd296e8abdbffba79",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6123b3feb862c11ccb826626b5f3b6bd252f810916d7dc7455c56d82aa2c4e1c",
+      "path": "code/packages/bento-get/src/cli-components/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "78a80f317816859639a98a5519c955f873696c41ea8371f999a7e3d2a989a9b9",
+      "path": "code/packages/bento-get/src/commands/index.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "4e8969d4170a37418f65e0f395a4d26a35ac6aee0bae618a654098f5bb5e5b09",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7e63b1ee8f0945bdffe5b5c73c399d46c5569a8ac8b224fe9dc4a08c5f305103",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "f3982c18809a3c9d0b455a0b90c2978082e530cb2970435b773848a47691f3bd",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "fa95a7fadd11d97da13fe087991f850ce81d6869439fdf56a972e20b7352250d",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "eaec3448e16321e5446f75de7a174687af206fdce5403530f907604bc924e8e3",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "01c2acefcd44b0ad3a057d03e3dfbbfec189386551c32e9c083035f43421d7c3",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "419f74b175979f8bac2a3996a041f1b0b5b1ff50a32712afe4bb9319161bb1c2",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c2344bf4784850342da2a462efa33b8e6e581df84265df1d6b3b60c4d68bd58e",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1659638d54964c1d50d9bef93e1b9b24dc6f3a827bf19a40847949024b4647b9",
+      "path": "code/packages/bento-get/src/screens/InstallConfirmScreen.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The Ink terminal renderer accepts named ANSI colors and terminal-cell spacing, with no ThestralUI token resolver.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "c662683e2a7bcb19a238644f23c2d5a851dc84d99f7ace05e7572b9a13608197",
+      "path": "code/packages/logo/src/LogoIcon.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This literal positions or paints the published ThestralUI artwork. Changing brand artwork requires design approval.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2ed09bb2bfe2c7cf7337be49dc95d9606ead5ec62a68917f5fe558c06b7e597a",
+      "path": "code/packages/logo/src/ThestralUILogo.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This literal positions or paints the published ThestralUI artwork. Changing brand artwork requires design approval.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a9f821857784ff71110b88e0f724310e6401df810e98ce616e4d1007cea97805",
+      "path": "code/packages/logo/src/ThestralUILogoSvg.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "This literal positions or paints the published ThestralUI artwork. Changing brand artwork requires design approval.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "18b39d9f9c02588f16d75c8f02787ed45eee329895e18f6f666cbaf0bbd6a8d7",
+      "path": "code/packages/react-native-web-lite/src/Modal/ModalContent.js",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "ModalContent reproduces the React Native Web default modal surface without a ThestralUI provider.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "53d1928fe35068920e02dd80f29fee80c311c208c6add9aabfaa6a1151347656",
+      "path": "code/packages/sandbox-ui/src/SandboxHeading.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "Compiler fixtures intentionally contrast named CSS literals with configured theme roles.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3d98494e419ed03af6cc6bcb4a8328ad4896bba7f93042e58b2eb679ab229304",
+      "path": "code/packages/sandbox-ui/src/index.ts",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "Compiler fixtures intentionally contrast named CSS literals with configured theme roles.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d59c20296e145284402bdb80d5e98978508e7b6641c8f0cef8689ff5d057c49d",
+      "path": "code/ui/shapes/src/Circle.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "0ae72919d592285214924536d0544377a6aab66977548b6f537de01b1a8fda2f",
+      "path": "code/ui/shapes/src/Square.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "57351fb640c07068a7224c0e4609db12a06b91439c4008613db7ea105dc1b4d6",
+      "path": "code/ui/slider/src/Slider.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "94a3696f461506505a2f41060f22cdb0da8cb9e352ea8f78c07d931c90e49edb",
+      "path": "code/ui/slider/src/Slider.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This percentage positions the control relative to measured parent bounds; a fixed space token changes layout across sizes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "70ed3ebc188fa4e30e2b971108c1c3eeb2f5ce820bd9049b19e148c45ae148b0",
+      "path": "code/ui/slider/src/Slider.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This percentage positions the control relative to measured parent bounds; a fixed space token changes layout across sizes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7fce33ce49229003e4415fcc5b6637c2174ccdbce76f4e009262c02041d4f4f4",
+      "path": "code/ui/spinner/src/Spinner.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The unthemed SVG fallback preserves the documented React Native Web ActivityIndicator blue.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "a5bd617ae98ba8ff302d04ccef073ed4432cbdb24ecf76da0edc2ee896c26e50",
+      "path": "code/ui/thestralui/src/components/Button.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "8917e6b30227d8e24b0e349bfe2b9db1d26347000bde5559d4daa2158c00e34d",
+      "path": "code/ui/thestralui/src/components/Progress.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2c2883e7ff1dd2352e5b85c1927977ddf94e27542bc9595fd2220f3ba126f5f3",
+      "path": "code/ui/thestralui/src/components/RadioGroup.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "962e54a217a55ee1fe530bd82f63066616b6ec017905d318e69d8ddcea94ef06",
+      "path": "code/ui/thestralui/src/components/RadioGroup.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "6de07f7099c8d85f281a84f7011ae52b9ce4269650665f9b5a2eb05496d2c402",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "36e537bf52bc018e8afeb77f96f562cac1236b28c34d48bc57914fb6164e3ac7",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "7610089b4a13f20dbfb4b0090924cbf2e2d1b7fdb20f682e7f8277b1005ca48a",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "99d2867f1bd09014aa06ba4a70b9b5afc04268091807fd5aa7dddb61a4f49894",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5e7831d3ba0400793ed84c162966c52bfb54f4aaa2144f046e0749d4e52921b0",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e7c164fc6e5b05c646999fbbb69881dfd7c1c9197430ea7e08d130c897a50619",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "V5 and v6 spacing scales resolve the corresponding key to different dimensions. Preserve this shared Select geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "732c2b1ac9646205dcdf6a0158cc7eeb459076d8b0647ec08a71a5389ab30691",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "V5 and v6 spacing scales resolve the corresponding key to different dimensions. Preserve this shared Select geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ea1b8f32b6ad83b9a52888225c9c79506802a7ff8d4438196df92f22dae4be14",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "The v5 radius scale has no six-pixel token. Changing to v6 md would change compatibility-config geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "e4c502c799014c3a3420bbc5de07abed85b03f0f40a72307c2f74adc6dfbab51",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "The v5 radius scale has no six-pixel token. Changing to v6 md would change compatibility-config geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5b371d4d290f89824eadd04ac1977c7953fa30b2c006a0bd1a51dc2df7717a2c",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "V5 and v6 spacing scales resolve the corresponding key to different dimensions. Preserve this shared Select geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "3bb86d6082aaa41059c01f66c794f69cc65cc03422e8801608e36aa717de2d25",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The published skin specifies a shadow opacity absent from the common theme contract. Changing it alters elevation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "15cbaf2edeaea6fea778803b033afc620330bfb7d7bb0844f858ed64dbf627d4",
+      "path": "code/ui/thestralui/src/components/Select.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "V5 and v6 spacing scales resolve the corresponding key to different dimensions. Preserve this shared Select geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "ed5da493f74f7cdd98a9740df9e885031948e47b59b1310174e478f688a447e2",
+      "path": "code/ui/thestralui/src/components/Sheet.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "2097bf6b8500eafce721ae8b1a36483b56c58c678a4a29d68b1959589a42e80c",
+      "path": "code/ui/thestralui/src/components/Sheet.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The two percentage margins center the sheet handle relative to its available width on both targets.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "50c5811472b1ad2d8eadc898fbee25074ca1c5cc222272ca065a0683ba859d62",
+      "path": "code/ui/thestralui/src/components/Slider.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "bf4a5db3702286207e1347b71acc42c08bce6d7f74f4bf0445f4d2a075c488d2",
+      "path": "code/ui/thestralui/src/components/Slider.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5ae8398434c1bd157019a3455b1e6062f2f79c170c71428f1949d1031c70df96",
+      "path": "code/ui/thestralui/src/components/Switch.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "Track padding and thumb width share an exact numeric inset; changing only padding breaks native switch alignment.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "77718c63aff6f236af417f5d06161b80d284196b9ce34123099e3df816848682",
+      "path": "code/ui/thestralui/src/components/Switch.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "d4a15ac9fb15222f376c95a7c1e434aab13c2657afc4cf243e534a84c15d54a3",
+      "path": "code/ui/thestralui/src/components/Switch.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "Saturated radius keeps this control circular or pill-shaped at arbitrary sizes. Compatibility configs have no full-radius token.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b3555b8ff9f00ef5601933624c4cb25bca3e7439c42279de2ae5a8b3e4a7e3cc",
+      "path": "code/ui/thestralui/src/components/Switch.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The published skin specifies a shadow opacity absent from the common theme contract. Changing it alters elevation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "65825619e65f2c4d2b01fdb97a3c91bfbea387219c779fae514821e1b7956f05",
+      "path": "code/ui/thestralui/src/components/Toast.tsx",
+      "rule": "raw-color",
+      "owner": "thestral-ui",
+      "reason": "The published skin specifies a shadow opacity absent from the common theme contract. Changing it alters elevation.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b2d77976405e9f76898f8f4e1b5f7b5099e12cd46ed2128257621098bce4c3b5",
+      "path": "code/ui/thestralui/src/views/VisuallyHidden.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The offscreen accessibility technique needs an exact negative one-pixel margin across custom scales.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1c6328b4a94232a905d6636f550a3e0235c54103306b0fc10f67ccc0558ecd12",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "b5caba03097ecbc278d4a1ff46dcacb77ab7005047447f1e9510165087082acb",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "73051c47feb18d2213d8b9ae209b6a2bc5bf490dbee502e34960e389422e63b4",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "1395f833e6e79d5dc0ed3454a189a52ccb2cabf14159580e433e3711c90c5f2f",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "51eaef2e9582d7784fae56e7fb42d07a226f8b122dcb2f465385021f9e579f0e",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This percentage positions the control relative to measured parent bounds; a fixed space token changes layout across sizes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "92ff5310b3dd1af9ed46991346fef775b1ae03d31dd88dfbee7c50954ebedabc",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This percentage positions the control relative to measured parent bounds; a fixed space token changes layout across sizes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "92f5b3981ccf35a0e73f37890856ede08598856a733b521033c8b34293d0549e",
+      "path": "code/ui/toast/src/ToastComposable.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "This percentage positions the control relative to measured parent bounds; a fixed space token changes layout across sizes.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "5337841946972f9cbbdbe36e21b4cc17d5b7b80f74e917a5d65da2d96219e8a9",
+      "path": "code/ui/tooltip/src/TooltipSimple.tsx",
+      "rule": "raw-radius",
+      "owner": "thestral-ui",
+      "reason": "The v5 radius scale has no six-pixel token. Changing to v6 md would change compatibility-config geometry.",
+      "expires": "2027-03-01"
+    },
+    {
+      "fingerprint": "64fcad01fd0f0c5dc59a36894dc79870c63e5f6aa5db38b8ae95662cea54d18f",
+      "path": "code/ui/visually-hidden/src/VisuallyHidden.tsx",
+      "rule": "raw-space",
+      "owner": "thestral-ui",
+      "reason": "The offscreen accessibility technique needs an exact negative one-pixel margin across custom scales.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

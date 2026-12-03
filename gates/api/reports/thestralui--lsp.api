@@ -1,0 +1,6 @@
+# @thestralui/lsp
+
+[. default] index.d.ts
+binaryPath = export declare function binaryPath(): string
+platformKey = export declare function platformKey(): string
+[. types] index.d.ts

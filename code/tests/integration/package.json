@@ -1,0 +1,43 @@
+{
+  "name": "integration",
+  "version": "3.3.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "web": "bun run dev",
+    "test": "node -r esbuild-register ../../../node_modules/.bin/playwright test simple.integration.test.js",
+    "test:web": "bun run test",
+    "build:prod": "vite build",
+    "build:ssr": "vite build --ssr src/ssr.tsx --outDir dist-ssr",
+    "preview": "vite preview",
+    "dev": "NODE_ENV=development vite --host --clearScreen false",
+    "dev:extract": "EXTRACT=1 bun run dev",
+    "prod": "NODE_ENV=production webpack --json=dist/compilation-stats.json",
+    "build:ssr:streaming": "vite build --ssr src/ssr-streaming.tsx --outDir dist-ssr-streaming",
+    "test:streaming": "node -r esbuild-register ../../../node_modules/.bin/playwright test streaming.integration.test.js"
+  },
+  "dependencies": {
+    "@thestralui/animations-css": "workspace:*",
+    "@thestralui/core": "workspace:*",
+    "@thestralui/linear-gradient": "workspace:*",
+    "@thestralui/react-native-svg": "workspace:*",
+    "@thestralui/react-native-web-lite": "workspace:*",
+    "@thestralui/shorthands": "workspace:*",
+    "@thestralui/tailwind": "workspace:*",
+    "@thestralui/themes": "workspace:*",
+    "thestralui": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@thestralui/vite-plugin": "workspace:*",
+    "@vitejs/plugin-react": "^6.0.0",
+    "async-retry": "1.3.1",
+    "react-dom": "19.3.0",
+    "tailwindcss": "4.3.0",
+    "vite": "^8.2.2",
+    "wait-port": "^0.3.0"
+  },
+  "peerDependencies": {
+    "react-dom": "*"
+  }
+}

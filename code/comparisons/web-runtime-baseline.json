@@ -1,0 +1,14 @@
+{
+  "system": "PENDING-MEASUREMENT",
+  "budgets": {
+    "openStressPageP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 40.3 },
+    "typingP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 16.7 },
+    "typingMaxCommits": { "baseline": "PENDING-MEASUREMENT", "allowance": 1 },
+    "themeSwitchP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 16.7 },
+    "pressToStyleP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 16.7 },
+    "scrollTwoFramesP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 33.4 },
+    "peakRows": { "baseline": "PENDING-MEASUREMENT", "allowance": 8 },
+    "heapGrowthKiB": { "baseline": "PENDING-MEASUREMENT", "allowance": 1536 },
+    "motionFrameP95Ms": { "baseline": "PENDING-MEASUREMENT", "allowance": 16.7 }
+  }
+}

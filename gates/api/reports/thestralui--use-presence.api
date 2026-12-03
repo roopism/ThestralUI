@@ -1,0 +1,11 @@
+# @thestralui/use-presence
+
+[. types] types/index.d.ts
+PresenceContext = PresenceContext: React.Context<PresenceContextProps | null>
+ResetPresence = ResetPresence: (props: {
+	children?: React.ReactNode;
+	disable?: boolean;
+}) => React.ReactNode
+isPresent = export declare function isPresent(context: PresenceContextProps | null): boolean;
+useIsPresent = export declare function useIsPresent(): boolean;
+usePresence = export declare function usePresence(registration?: PresenceRegistration): UsePresenceResult;

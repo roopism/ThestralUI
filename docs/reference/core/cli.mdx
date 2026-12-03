@@ -1,0 +1,453 @@
+---
+title: ThestralUI CLI
+description: Command-line tools for building, checking, and managing ThestralUI projects
+---
+
+<IntroParagraph>
+  The ThestralUI CLI provides a suite of command-line tools for optimizing components,
+  managing dependencies, adding fonts and icons, and more.
+</IntroParagraph>
+
+**Just starting out?** Skim this section, the CLI is not necessary to get going.
+
+## Installation
+
+Install the CLI as a development dependency:
+
+```bash
+yarn add -D @thestralui/cli
+```
+
+## Commands
+
+### build
+
+Pre-compile ThestralUI components in-place for production builds. This is useful
+for bundlers that don't have a ThestralUI plugin yet (like Turbopack) or when you
+want a simple setup that works with any bundler.
+
+```bash
+# Build all components in a directory (web + native by default)
+npx thestralui build ./src
+
+# Build for web only
+npx thestralui build --target web ./src
+
+# Build for native only
+npx thestralui build --target native ./src
+
+# Build a specific file
+npx thestralui build ./src/components/MyComponent.tsx
+
+# Include/exclude patterns
+npx thestralui build --include "components/**" --exclude "**/*.test.tsx" ./src
+
+# Output to a separate directory (source files unchanged)
+npx thestralui build --output ./dist ./src
+
+# Create platform-specific files next to source files (.web.tsx or .native.tsx)
+npx thestralui build --target native --output-around ./src
+
+# Write all extracted CSS to one deduplicated file instead of one _<File>.css per file
+npx thestralui build --css-out ./src/thestralui.css ./src
+
+# Preview changes without writing files
+npx thestralui build --dry-run ./src
+```
+
+**Flags:**
+
+- `--target <platform>`: Target platform: `web`, `native`, or `both` (default: `both`)
+- `--include <pattern>`: Glob pattern to include files
+- `--exclude <pattern>`: Glob pattern to exclude files
+- `--output <path>`: Output directory for optimized files (preserves directory structure). When specified, source files are not modified
+- `--output-around`: Create platform-specific files (`.web.tsx` or `.native.tsx`) next to source files instead of modifying them. Errors if the file already exists
+- `--css-out <path>`: Write all extracted CSS to one file, each rule once, in ThestralUI's rule order, instead of a `_<File>.css` per compiled file. Per-file CSS imports are not added, so import the file once from your app entry (for example `import './thestralui.css'`). Off by default
+- `--expect-optimizations <number>`: Fail if fewer than this many components are optimized (useful for CI)
+- `--dry-run`: Preview what would be optimized without writing any files
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+**Platform-Specific File Handling:**
+
+The CLI automatically handles platform-specific files:
+
+- Files with `.web.tsx` or `.ios.tsx` extensions are optimized for web only
+- Files with `.native.tsx` or `.android.tsx` extensions are optimized for native
+  only
+- Base files (`.tsx`) without platform-specific versions are optimized for all
+  platforms
+- If both `.web.tsx` and `.native.tsx` exist, the base `.tsx` file is skipped
+
+**Configuration:**
+
+Create a `thestralui.build.ts` config file in your project root:
+
+```ts
+import type { ThestralUIBuildOptions } from 'thestralui'
+
+export default {
+  config: './thestralui.config.ts',
+  components: ['thestralui'],
+  importsWhitelist: ['constants.js', 'colors.js'],
+  outputCSS: './public/thestralui.generated.css',
+} satisfies ThestralUIBuildOptions
+```
+
+**Integration Examples:**
+
+The CLI can wrap your build command using `--`, which optimizes files beforehand
+and automatically restores them after:
+
+```json
+{
+  "scripts": {
+    "build": "thestralui build --target web ./src -- next build"
+  }
+}
+```
+
+The `--` separator tells the CLI to run `next build` after optimization, then
+restore your source files automatically. This is the recommended approach as it
+keeps your source files unchanged.
+
+Alternatively, run `thestralui build` separately (files will remain modified):
+
+```json
+{
+  "scripts": {
+    "build": "thestralui build --target web ./src && next build"
+  }
+}
+```
+
+**Important:** Without the `--` wrapper, files are modified in-place and not
+restored. Only use this approach if you're building in a CI environment where
+the files are discarded anyway.
+
+Alternatively, use `--output` to write optimized files to a separate directory:
+
+```json
+{
+  "scripts": {
+    "build": "thestralui build --target web --output ./dist ./src && next build"
+  }
+}
+```
+
+With `--output`, source files are never modified and no restoration is needed.
+
+For more details, see the
+[Compiler Installation guide](/docs/intro/compiler-install#cli-based-in-place-compilation).
+
+### check
+
+Check flat style values, inconsistent versions, duplicate installs, lockfile
+issues, and missing config:
+
+```bash
+npx thestralui check
+```
+
+**Flags:**
+
+- `--strict`: Validate conditional style payloads against the project config too
+- `--styles-only`: Skip the dependency checks
+- `--deps-only`: Skip the style checks
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+The command exits non-zero when it finds diagnostics, so it works as a CI gate.
+
+### generate
+
+Build your entire ThestralUI configuration and output CSS. This is useful for
+pre-generating your design system's CSS and validating your configuration.
+
+```bash
+npx thestralui generate
+```
+
+**Flags:**
+
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+**What it does:**
+
+1. Loads and validates your ThestralUI configuration
+2. Generates CSS for all your tokens, themes, and components
+3. Outputs to the `.thestralui` directory
+4. Also generates an LLM-friendly prompt file at `.thestralui/prompt.md`
+
+### generate-css
+
+Generate the `thestralui.generated.css` file from your configuration. Useful for build
+pipelines or when you need to regenerate CSS without running a full build.
+
+```bash
+npx thestralui generate-css
+```
+
+**Flags:**
+
+- `--output <path>`: Custom output path (default: `thestralui.generated.css`)
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+**Example:**
+
+```bash
+npx thestralui generate-css --output ./public/styles/thestralui.generated.css
+```
+
+### generate-themes
+
+Pre-build your theme configuration for faster runtime performance. This
+generates optimized theme objects from your theme definitions.
+
+```bash
+npx thestralui generate-themes <input-path> <output-path>
+```
+
+**Example:**
+
+```bash
+npx thestralui generate-themes ./themes/input.ts ./themes/generated.ts
+```
+
+**Flags:**
+
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+**Use case:** If you have complex theme generation logic, this command
+pre-computes your themes at build time rather than runtime.
+
+### icons
+
+Generate typed, themed SVG icon components for only the icons you use. Each
+icon becomes one file, and `index.ts` in the output folder exports all of them.
+Running it again adds to the folder and rewrites the index.
+
+```bash
+# lucide (the default source)
+npx @thestralui/cli icons add Search ChevronDown X
+
+# phosphor, with a weight: regular, bold, duotone, fill, light, thin
+npx @thestralui/cli icons add Copy --from phosphor --weight bold
+
+# heroicons, with a variant: outline, solid, mini, micro
+npx @thestralui/cli icons add Clipboard --from heroicons --variant solid
+
+# your own svg files, looked up as <kebab-name>.svg
+npx @thestralui/cli icons add Logo --from ./assets/icons
+```
+
+**Flags:**
+
+- `--from`: `lucide` (default), `heroicons`, `phosphor`, or a folder of svg files
+- `--weight`: Phosphor weight
+- `--variant`: Heroicons variant
+- `--out`: Output folder (default: `components/icons`)
+
+Names are PascalCase (`ChevronDown`) or the source's kebab-case file name
+(`chevron-down`). `Name=source-name` keeps your component name while drawing a
+different source icon, so a set can move between libraries without changing
+its imports: `icons add Search=magnifying-glass --from phosphor`. Library versions are pinned per CLI release. The generated
+components need `react-native-svg` and `@thestralui/helpers-icon`. See
+[Lucide Icons](/ui/lucide-icons) for usage.
+
+### add
+
+<Notice theme="green">
+  **ThestralUI Pro**: This command is available exclusively to ThestralUI Pro members.
+</Notice>
+
+Add pre-configured fonts and icons from ThestralUI's curated collections. This
+includes Google Fonts and Iconify icon packs.
+
+```bash
+# Add a font
+npx thestralui add font [packages-path]
+
+# Add an icon pack
+npx thestralui add icon [packages-path]
+```
+
+**Flags:**
+
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output
+
+**Interactive selection:**
+
+The command will present an interactive menu where you can search and select
+from available fonts or icons:
+
+- **Fonts**: Browse Google Fonts with weight, style, and subset information
+- **Icons**: Browse Iconify collections with icon counts and license information
+
+**Default path:** If you don't provide a path, packages are installed to
+`./packages` in your current directory.
+
+**Requirements:** This feature requires
+[ThestralUI Pro](https://github.com/roopism/thestralUI) membership for access to the font and
+icon repositories.
+
+### migrate
+
+Print an agent brief for migrating an existing app to v3.
+
+```bash
+npx thestralui migrate --from v2
+npx thestralui migrate --from v1
+```
+
+`--from v1` sequences the v1-to-v2 pass ahead of the v2-to-v3 one. The brief is
+the checklist of record for the upgrade: dependency updates, the config and theme
+moves, the flat-values codemod, the Sheet codemod, and every deprecated API with
+its before and after. The prose version is the
+[upgrade guide](/docs/guides/how-to-upgrade).
+
+### setup
+
+Print an agent brief for adding ThestralUI to a project that does not use it yet.
+
+```bash
+npx thestralui setup
+```
+
+It covers the version baseline, a pinned install, the config and provider, the
+right bundler adapter, and the flat-value style grammar, and it ends by making
+the agent verify with `thestralui check` and a real run rather than a typecheck.
+
+Pair it with [migrate](#migrate) for projects already on v1 or v2, or copy the setup prompt directly:
+
+<CopyAgentSetupButton my="2" />
+
+### upgrade
+
+Upgrade all ThestralUI packages in your workspace to the latest version:
+
+```bash
+npx thestralui upgrade
+```
+
+**Flags:**
+
+- `--from <version>`: Lower bound of the upgrade range
+- `--to <version>`: Upper bound of the upgrade range
+- `--dry-run`: Preview changes without writing files
+- `--changelog-only`: Print the changelog without changing files
+- `--debug`: Enable debug output
+
+### to-tailwind
+
+Convert ThestralUI JSX props in files or globs to Tailwind `className` syntax:
+
+```bash
+npx thestralui to-tailwind ./src
+```
+
+**Flags:**
+
+- `--write`: Write changes to files (default prints a diff)
+- `--config <path>`: Resolve tokens against your ThestralUI config (required with `--write`, or pass `--use-default-config`)
+- `--rename-dom`: Rename `View` to `div` and other DOM equivalents
+
+### generate-prompt
+
+Generate an LLM-friendly markdown file documenting your design system for AI
+assistants.
+
+```bash
+npx thestralui generate-prompt
+```
+
+**Flags:**
+
+- `--output <path>`: Custom output path (default: `.thestralui/prompt.md`)
+- `--debug`: Enable debug output
+
+**What it includes:**
+
+- All your tokens (colors, sizes, space, etc.)
+- Theme definitions and variants
+- Component configurations
+- Font families and configurations
+- Media queries and breakpoints
+
+**Use case:** Share this file with AI assistants like Claude or ChatGPT to get
+better suggestions that align with your design system.
+
+## Global flags
+
+All commands support these flags:
+
+- `--help`: Show help for the command
+- `--version`: Show CLI version
+- `--debug`: Enable debug output
+- `--verbose`: Enable verbose debug output (more detailed than `--debug`)
+
+## Examples
+
+### Production build pipeline
+
+```json
+{
+  "scripts": {
+    "build": "thestralui check && thestralui build --target web ./src -- next build"
+  }
+}
+```
+
+### CI with optimization verification
+
+```json
+{
+  "scripts": {
+    "build": "thestralui build --target web --expect-optimizations 10 ./src -- next build"
+  }
+}
+```
+
+This fails the build if fewer than 10 components are optimized, helping catch
+configuration issues in CI.
+
+### Cross-platform mobile app
+
+```json
+{
+  "scripts": {
+    "build:ios": "thestralui build --target native ./src -- eas build --platform ios",
+    "build:android": "thestralui build --target native ./src -- eas build --platform android",
+    "build:web": "thestralui build --target web ./src -- vite build"
+  }
+}
+```
+
+## Troubleshooting
+
+### Build command fails with "cannot find module"
+
+Make sure you have a `thestralui.build.ts` config file that correctly points to
+your configuration:
+
+```ts
+export default {
+  config: './thestralui.config.ts', // Verify this path is correct
+  components: ['thestralui'],
+}
+```
+
+### Check command reports false positives
+
+The check command is strict about version consistency. If you have a specific
+reason for version mismatches (like testing), you can document them in your
+README.
+
+### Add command shows "Repository not found"
+
+The `add` command requires ThestralUI Takeout access. Visit
+[github.com/roopism/thestralUI](https://github.com/roopism/thestralUI) to learn more.

@@ -1,0 +1,7 @@
+# @thestralui/font-dm-serif-display
+
+[. types] types/index.d.ts
+createDmSerifDisplayFont = createDmSerifDisplayFont: <A extends GenericFont>(font?: Partial<A>, { sizeLineHeight, sizeSize }?: {
+	sizeLineHeight?: (fontSize: number) => number;
+	sizeSize?: (size: number) => number;
+}) => FillInFont<A, keyof typeof defaultSizes>

@@ -1,0 +1,190 @@
+---
+title: Reanimated Driver
+description: Advanced off-thread animations with Reanimated
+---
+
+<IntroParagraph>
+  [Reanimated](https://docs.swmansion.com/react-native-reanimated/) provides
+  spring and timing animations for React Native and React Native Web, with
+  off-thread execution on native.
+</IntroParagraph>
+
+## Installation
+
+The v5 and v6 presets select this driver on native. Install the native libraries
+in the application package and rebuild the app.
+
+```bash
+npm install --save-exact react-native-reanimated@4.7.1 react-native-worklets@0.13.0
+```
+
+For a bare React Native app, add `react-native-worklets/plugin` **last** in the
+Babel plugin list. On iOS, run `npx pod-install` before rebuilding. Expo's
+`babel-preset-expo` enables the plugin automatically when Worklets is installed.
+An Expo Go binary must already contain compatible native versions. Use a
+development build when the versions differ. See the
+[Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/)
+and [Expo's setup guide](https://docs.expo.dev/versions/latest/sdk/reanimated/).
+
+To import `createAnimations` for custom presets, also install
+`@thestralui/animations-reanimated` in the application package.
+
+## Configuration
+
+Add your animations to your [ThestralUI config](/docs/core/configuration):
+
+```tsx
+import { createAnimations } from '@thestralui/animations-reanimated'
+import { createThestralUI } from 'thestralui'
+
+export default createThestralUI({
+  animations: createAnimations({
+    fast: { duration: 160, bounce: 0.25 },
+    medium: { duration: 300, bounce: 0.15 },
+    slow: { duration: 450, bounce: 0.1 },
+  }),
+  // ...
+})
+```
+
+The config format is the same for all four drivers, so a name means the same
+motion whichever driver renders it.
+
+## How it works
+
+At runtime, this driver parses animatable style properties and hands them over
+to Reanimated using worklets. Animations run on the UI thread for smooth 60fps
+performance.
+
+## Animation configuration
+
+Reanimated animations support both spring and timing (tween) animations:
+
+### Spring animations
+
+```tsx
+{
+  duration: 400,  // the spring's undamped period, in milliseconds
+  bounce: 0.5,    // 0 is critically damped, toward 1 is loose, negative is sluggish
+}
+```
+
+`stiffness`, `damping`, and `mass` still work for a config already tuned against
+them, and Reanimated's `velocity`, `overshootClamping`, and rest thresholds pass
+through.
+
+### Timing animations
+
+```tsx
+{
+  type: 'timing',
+  duration: 300,      // Duration in milliseconds
+  easing: 'ease-out', // any css timing function
+}
+```
+
+A plain CSS string means the same thing: `'300ms ease-out'`.
+
+### Delay
+
+```tsx
+<Square transition={{ preset: 'bouncy', delay: 200 }} />
+```
+
+The delay is specified in milliseconds.
+
+## When to use
+
+**Advantages:**
+
+- **Off-thread animations**: runs on UI thread for 60fps performance
+- **Cross-platform**: works on web and React Native
+- **Advanced features**: worklets, gesture integration, shared values
+- **React Native optimized**: highest performance on native platforms
+
+**Considerations:**
+
+- Larger bundle size
+- Requires Reanimated setup and configuration
+- More complex than simpler drivers
+- Web-only apps might prefer Motion or CSS drivers
+
+## Platform-specific configuration
+
+You can use Reanimated on native and a lighter driver on web:
+
+```tsx
+// animations.native.ts
+import { createAnimations } from '@thestralui/animations-reanimated'
+
+export const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+})
+```
+
+```tsx
+// animations.ts (web)
+import { createAnimations } from '@thestralui/animations-motion'
+
+export const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+})
+```
+
+Then import without the extension:
+
+```tsx
+import { animations } from './animations'
+```
+
+## Example
+
+```tsx
+import { createAnimations } from '@thestralui/animations-reanimated'
+import { YStack, createThestralUI } from 'thestralui'
+
+const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+  quick: { duration: 220, bounce: 0.3 },
+})
+
+export default createThestralUI({
+  animations,
+  // ... rest of config
+})
+
+// Usage in components
+export const MyComponent = () => (
+  <YStack
+    transition="bouncy"
+    opacity="enter:0"
+    scale="enter:0.9"
+  />
+)
+```
+
+## Zero re-renders
+
+The Reanimated driver works with ThestralUI to bypass all internal style changes
+and hand off directly to Reanimated worklets.
+
+## Advanced features
+
+Reanimated provides advanced features:
+
+- **Gesture integration**: animate based on gesture values
+- **Shared values**: share animated values between components
+- **Worklets**: JavaScript functions that run on the UI thread
+- **Custom animations**: full control over animation curves
+
+See the
+[Reanimated documentation](https://docs.swmansion.com/react-native-reanimated/)
+for more details.
+
+## See also
+
+- [Animations Introduction](/docs/core/animations)
+- [CSS Driver](/docs/core/animations-css)
+- [React Native Driver](/docs/core/animations-react-native)
+- [Motion Driver](/docs/core/animations-motion)
+- [Reanimated Documentation](https://docs.swmansion.com/react-native-reanimated/)

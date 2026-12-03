@@ -1,0 +1,125 @@
+---
+title: Switch
+description: A simple switch component
+name: switch
+component: Switch
+package: switch
+demoName: Switch
+---
+
+# Switch
+
+<Description>Use in forms to toggle between two states.</Description>
+
+<HeroContainer showAnimationDriverControl>
+  <SwitchDemo />
+</HeroContainer>
+
+```tsx hero template=Switch
+
+```
+
+<Highlights
+  features={[
+    `Accessible, composable, and customizable`,
+    `Independent frame and thumb styling and animation`,
+    `Sizing with controlled or uncontrolled state`,
+    `Native mobile Switch through the native prop`,
+  ]}
+/>
+
+## Installation
+
+Switch is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/switch
+```
+
+## Usage
+
+```tsx
+import { Switch } from 'thestralui' // or '@thestralui/switch'
+
+export default () => (
+  <Switch size="4">
+    <Switch.Thumb animation="bouncy" />
+  </Switch>
+)
+```
+
+## API Reference
+
+### Switch
+
+Switchs extend View inheriting all the [ThestralUI standard props](/docs/intro/props), plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'labeledBy',
+      type: 'string',
+      description: `Set aria-labeled-by.`,
+    },
+    {
+      name: 'name',
+      type: 'string',
+      description: `Equivalent to input name.`,
+    },
+    {
+      name: 'value',
+      type: 'string',
+      description: `Give it a value (for use in HTML forms).`,
+    },
+    {
+      name: 'checked',
+      type: 'boolean',
+      description: `Control the input.`,
+    },
+    {
+      name: 'defaultChecked',
+      type: 'boolean',
+      description: `Uncontrolled default value.`,
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      description: `Sets aria-required.`,
+    },
+    {
+      name: 'onCheckedChange',
+      type: '(checked: boolean) => void',
+    },
+    {
+      name: 'unstyled',
+      type: 'boolean',
+      default: 'false',
+      description: `When true, remove all default thestralui styling.`,
+    },
+    {
+      name: 'native',
+      type: 'NativeValue<"mobile" | "ios" | "android">',
+      description: `Render to a native switch. (Not supported on web)`,
+    },
+    {
+      name: 'nativeProps',
+      type: 'SwitchProps (from `react-native`)',
+      description: `Props to pass to the native Switch;`,
+    },
+  ]}
+/>
+
+### Switch.Thumb
+
+`Switch.Thumb` extends View inheriting all the [ThestralUI standard props](/docs/intro/props), plus:
+
+<PropsTable
+  data={[
+    {
+      name: 'unstyled',
+      type: 'boolean',
+      default: 'false',
+      description: `When true, remove all default thestralui styling.`,
+    },
+  ]}
+/>

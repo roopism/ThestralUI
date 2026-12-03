@@ -1,0 +1,24 @@
+[
+  {
+    "id": "standard",
+    "device": "pixel_8a",
+    "image": "system-images;android-36.1;google_apis_playstore",
+    "ramMiB": 4096,
+    "cores": 4,
+    "width": 1080,
+    "height": 2400,
+    "density": 420,
+    "heapMiB": 256
+  },
+  {
+    "id": "low-end",
+    "device": "pixel_4a",
+    "image": "system-images;android-36;default",
+    "ramMiB": 2048,
+    "cores": 2,
+    "width": 720,
+    "height": 1600,
+    "density": 320,
+    "heapMiB": 128
+  }
+]

@@ -1,0 +1,175 @@
+import { Check, ChevronDown, ChevronUp } from '@thestralui/local-icons'
+import { LinearGradient } from '@thestralui/linear-gradient'
+import React from 'react'
+
+import type { SelectProps, SelectSize } from 'thestralui'
+import { Adapt, Label, Select, Sheet, Theme, XStack, YStack } from 'thestralui'
+
+export function SelectDemo() {
+  return (
+    <Theme name="level2">
+      <YStack gap="4" w={320}>
+        <XStack w="100%" items="center" gap="4">
+          <Label htmlFor="select-demo-1" flex={1} minW={80}>
+            Custom
+          </Label>
+          <SelectDemoContents id="select-demo-1" />
+        </XStack>
+
+        <XStack w="100%" items="center" gap="4">
+          <Label htmlFor="select-demo-2" flex={1} minW={80}>
+            Native
+          </Label>
+          <SelectDemoContents id="select-demo-2" native />
+        </XStack>
+      </YStack>
+    </Theme>
+  )
+}
+
+type SelectValue = Lowercase<(typeof items)[number]['name']>
+
+// Helper to get item label from value - used by renderValue for SSR
+const getItemLabel = (value: string) =>
+  items.find((item) => item.name.toLowerCase() === value)?.name
+
+export function SelectDemoContents(
+  props: SelectProps<SelectValue> & { trigger?: React.ReactNode }
+) {
+  const [val, setVal] = React.useState<SelectValue>('apple')
+
+  return (
+    <Select
+      value={val}
+      onValueChange={setVal}
+      disablePreventBodyScroll
+      lazyMount
+      {...props}
+      size={props.size as SelectSize}
+      // renderValue enables SSR support by providing the label synchronously
+      renderValue={getItemLabel}
+    >
+      {props?.trigger || (
+        <Select.Trigger
+          w={220}
+          minW={220}
+          maxW={220}
+          shrink={0}
+          rounded="4"
+          backgroundColor="background"
+        >
+          <Select.Value placeholder="Something" />
+          <Select.Icon>
+            <ChevronDown size={16} />
+          </Select.Icon>
+        </Select.Trigger>
+      )}
+
+      <Adapt when="max-md" platform="touch">
+        <Sheet native={!!props.native} modal dismissOnSnapToBottom transition="medium">
+          <Sheet.Container>
+            <Sheet.Background />
+            <Sheet.ScrollView>
+              <Adapt.Contents />
+            </Sheet.ScrollView>
+          </Sheet.Container>
+          <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
+        </Sheet>
+      </Adapt>
+
+      <Select.Content>
+        <Select.ScrollUpButton
+          items="center"
+          justify="center"
+          position="relative"
+          w="100%"
+          h="6"
+        >
+          <YStack z={10}>
+            <ChevronUp size={14} />
+          </YStack>
+          <LinearGradient
+            start={[0, 0]}
+            end={[0, 1]}
+            position="absolute"
+            inset={0}
+            rounded="4"
+            colors={['background', 'transparent']}
+          />
+        </Select.ScrollUpButton>
+        <Select.Viewport
+          minW={200}
+          bg="background"
+          rounded="4"
+          borderWidth={1}
+          borderColor="border-color"
+        >
+          {/* in native mode the group is the <select>, so it takes the trigger's width */}
+          <Select.Group w={props.native ? 220 : undefined}>
+            <Select.Label fontWeight="700">Fruits</Select.Label>
+            {/* for longer lists memoizing these is useful */}
+            {React.useMemo(
+              () =>
+                items.map((item) => {
+                  return (
+                    <Select.Item key={item.name} value={item.name.toLowerCase()}>
+                      <Select.ItemText>{item.name}</Select.ItemText>
+                      <Select.ItemIndicator ml="auto">
+                        <Check size={16} />
+                      </Select.ItemIndicator>
+                    </Select.Item>
+                  )
+                }),
+              [items]
+            )}
+          </Select.Group>
+        </Select.Viewport>
+
+        <Select.ScrollDownButton
+          items="center"
+          justify="center"
+          position="relative"
+          w="100%"
+          h="6"
+        >
+          <YStack z={10}>
+            <ChevronDown size={14} />
+          </YStack>
+          <LinearGradient
+            start={[0, 0]}
+            end={[0, 1]}
+            position="absolute"
+            inset={0}
+            rounded="4"
+            colors={['transparent', 'background']}
+          />
+        </Select.ScrollDownButton>
+      </Select.Content>
+    </Select>
+  )
+}
+
+const items = [
+  { name: 'Apple' },
+  { name: 'Pear' },
+  { name: 'Blackberry' },
+  { name: 'Peach' },
+  { name: 'Apricot' },
+  { name: 'Melon' },
+  { name: 'Honeydew' },
+  { name: 'Starfruit' },
+  { name: 'Blueberry' },
+  { name: 'Raspberry' },
+  { name: 'Strawberry' },
+  { name: 'Mango' },
+  { name: 'Pineapple' },
+  { name: 'Lime' },
+  { name: 'Lemon' },
+  { name: 'Coconut' },
+  { name: 'Guava' },
+  { name: 'Papaya' },
+  { name: 'Orange' },
+  { name: 'Grape' },
+  { name: 'Jackfruit' },
+  { name: 'Durian' },
+] as const

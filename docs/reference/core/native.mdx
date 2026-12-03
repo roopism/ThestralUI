@@ -1,0 +1,272 @@
+---
+title: Native
+description: The native style runtime and the integrations that make ThestralUI feel native on iOS and Android
+---
+
+<IntroParagraph>
+  ThestralUI renders real native views on iOS and Android, with the same components,
+  tokens, and themes you use on web. Native builds can run animations on the UI
+  thread and apply theme updates directly to eligible Fabric views.
+</IntroParagraph>
+
+Configure ThestralUI with the same [provider](/docs/core/configuration) on native
+and web.
+
+## Native runtime
+
+The native `thestralui` entry automatically installs `@thestralui/native-registry`
+when its Nitro module is available. The C++ registry commits theme updates to
+eligible Fabric views without re-rendering those components. Expo Go, tests,
+and binaries missing the module use the ordinary React theme path.
+
+The registry supports React Native 0.82 or newer with the New Architecture.
+For a custom native build, add the registry and Nitro Modules to the application
+package so the native autolinker sees them. Run `npx pod-install` for iOS and
+rebuild the app on both platforms.
+
+```bash
+npm install @thestralui/native-registry react-native-nitro-modules@0.37.1
+```
+
+To render every theme change through React, set the flag at configuration time.
+
+```tsx
+import { defaultConfig } from '@thestralui/config/v6'
+import { createThestralUI } from 'thestralui'
+
+export const config = createThestralUI({
+  ...defaultConfig,
+  settings: { ...defaultConfig.settings, nativeStyleEngine: false },
+})
+```
+
+The compiler can also emit native style tables for flattened hosts. That
+optimization still requires `experimental.nativeFastPath: true`. See
+[compiler setup](/docs/intro/compiler-install#experimental-native-theme-fast-path).
+For measurements on the iOS uniwind-benchmarks app, see the
+[native benchmarks](/docs/intro/benchmarks#native-uniwind-benchmarks).
+
+## Integrations
+
+`@thestralui/native` connects ThestralUI to popular React Native libraries. Each
+integration is opt-in: install the library, then import its setup module at your
+app entry point, before any ThestralUI imports.
+
+```bash
+npm install @thestralui/native
+```
+
+| Integration                                   | Library                             | What you get                                             |
+| --------------------------------------------- | ----------------------------------- | -------------------------------------------------------- |
+| [Gesture Handler](#gesture-handler)           | `react-native-gesture-handler`      | Correct nested presses, native Sheet drag and scroll     |
+| [Portals](#portals)                           | `react-native-teleport`             | Portaled content that keeps your React context           |
+| [Reanimated](#reanimated)                     | `react-native-reanimated`           | Animations on the UI thread                              |
+| [Keyboard Controller](#keyboard-controller)   | `react-native-keyboard-controller`  | Sheets that track the keyboard frame by frame            |
+| [Safe Area](#safe-area)                       | `react-native-safe-area-context`    | The `safe` style value and safe area aware sheets        |
+| [Menus](#menus)                               | `@expo/ui` or `zeego`               | Platform menus and context menus                         |
+| [Toast](#toast)                               | `burnt`                             | System toasts and indicators                             |
+
+A typical entry file with several integrations looks like this:
+
+```tsx
+// index.js, before any thestralui imports
+import '@thestralui/native/setup-gesture-handler'
+import '@thestralui/native/setup-teleport'
+import '@thestralui/native/setup-keyboard-controller'
+import '@thestralui/native/setup-safe-area'
+```
+
+In a monorepo, install the native libraries in the app package, since native
+modules are linked from there.
+
+### Gesture Handler
+
+With React Native Gesture Handler, `onPress` works the way React Native
+`Pressable` does: when pressables are nested, only the innermost one fires. Sheet
+also uses it to hand off smoothly between dragging the sheet and scrolling its
+content.
+
+```bash
+npm install react-native-gesture-handler
+```
+
+```tsx
+import '@thestralui/native/setup-gesture-handler'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>{/* your app */}</GestureHandlerRootView>
+  )
+}
+```
+
+To use it for only one of the two, call `setupGestureHandler` instead:
+
+```tsx
+import { setupGestureHandler } from '@thestralui/native/setup-gesture-handler'
+
+// presses only, Sheet keeps its default gestures
+setupGestureHandler({ pressEvents: true, sheet: false })
+```
+
+With press events enabled, `onPress` calls `stopPropagation()` on web as well, so
+nested pressables behave the same on both platforms. Use `onClick` on web when you
+want normal DOM bubbling.
+
+#### PressBoundary
+
+ThestralUI pressables coordinate with each other automatically. A React Native
+`Pressable` or a custom native wrapper doesn't take part in that, so tapping it can
+also fire a ThestralUI pressable around it. Wrap it in `PressBoundary` to stop that:
+
+```tsx
+import { PressBoundary } from '@thestralui/native/gesture-handler'
+import { Pressable } from 'react-native'
+
+export function AvatarLink() {
+  return (
+    <PressBoundary debugName="AvatarLink">
+      <Pressable onPress={() => {}}>{/* your content */}</Pressable>
+    </PressBoundary>
+  )
+}
+```
+
+`PressBoundary` only affects ThestralUI pressables. It doesn't change how React
+Native events bubble in general. Native `Menu.Trigger` and `ContextMenu.Trigger`
+already do this for you.
+
+### Portals
+
+On native, ThestralUI's default portal re-mounts content at the root, which cuts it
+off from the React context it was declared in. With `react-native-teleport`,
+content inside Sheet, Dialog, Popover, and other portaled components keeps your
+contexts, such as navigation and app state.
+
+```bash
+npm install react-native-teleport
+```
+
+```tsx
+import '@thestralui/native/setup-teleport'
+```
+
+In a [One](https://onestack.dev) app, One's native portals do the same job without
+another native library:
+
+```tsx
+import '@thestralui/native/setup-one-portal'
+```
+
+Use one of the two setups, not both.
+
+See [Portal](/ui/portal) for details.
+
+### Reanimated
+
+The default config runs animations on the UI thread through Reanimated. Web
+uses CSS with the same presets. Install the two native libraries and configure
+the Worklets Babel plugin as described in [Reanimated setup](/docs/core/animations-reanimated#installation).
+
+### Keyboard Controller
+
+With `react-native-keyboard-controller`, Sheet follows the keyboard frame by frame
+as it opens and closes, and dragging the sheet can dismiss the keyboard
+interactively.
+
+```bash
+npm install react-native-keyboard-controller
+```
+
+```tsx
+import '@thestralui/native/setup-keyboard-controller'
+import { KeyboardProvider } from 'react-native-keyboard-controller'
+
+export default function App() {
+  return <KeyboardProvider>{/* your app */}</KeyboardProvider>
+}
+```
+
+### Safe Area
+
+This setup lets styles use the device safe area insets, and Sheet uses it to stay
+clear of the notch and home indicator.
+
+```bash
+npm install react-native-safe-area-context
+```
+
+```tsx
+import '@thestralui/native/setup-safe-area'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { ThestralUIProvider } from 'thestralui'
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <ThestralUIProvider config={config}>{/* your app */}</ThestralUIProvider>
+    </SafeAreaProvider>
+  )
+}
+```
+
+`SafeAreaProvider` has to wrap `ThestralUIProvider`. Then pass `safe` to any padding
+or margin prop, or to `top`, `bottom`, `left`, `right`, and `inset`:
+
+```tsx
+<View pt="safe" pb="safe" />
+```
+
+On web, `safe` becomes the CSS `env(safe-area-inset-*)` value, so the same code
+works in the browser without this setup.
+
+### Menus
+
+`Menu` and `ContextMenu` can render the platform's own menus, with system haptics
+and blur, when you pass the `native` prop.
+
+```bash
+npm install @expo/ui
+```
+
+```tsx
+import '@thestralui/native/setup-expo-ui-menu'
+```
+
+```tsx
+<Menu native>{/* menu content */}</Menu>
+```
+
+The Zeego adapter is still available for apps on React Native versions it
+supports:
+
+```bash
+npm install zeego @react-native-menu/menu react-native-ios-context-menu react-native-ios-utilities sf-symbols-typescript
+```
+
+```tsx
+import '@thestralui/native/setup-zeego'
+```
+
+See [Menu](/ui/menu) and [ContextMenu](/ui/context-menu).
+
+### Toast
+
+With `burnt`, toasts use the system UI: SPIndicator on iOS, `ToastAndroid` on
+Android, and the Notification API on web.
+
+```bash
+npm install burnt
+```
+
+```tsx
+import '@thestralui/native/setup-burnt'
+```
+
+```tsx
+<Toast.Provider native>{/* your app */}</Toast.Provider>
+```
+
+See [Toast](/ui/toast).
+

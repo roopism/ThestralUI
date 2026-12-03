@@ -1,0 +1,95 @@
+# button public props
+
+## `@thestralui/button:ButtonFrame`, `@thestralui/ui:ButtonFrame`
+
+Inherits [thestralui:View](base-view.generated.md).
+
+| Property | Type |
+| --- | --- |
+| `disabled?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
+| Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
+
+## `@thestralui/button:ButtonIcon`, `@thestralui/ui:ButtonIcon`, `thestralui:Button.Icon`, `thestralui:ButtonIcon`
+
+| Property | Type |
+| --- | --- |
+| `color?` | `string \| undefined` |
+| `scaleIcon?` | `number \| undefined` |
+| `size?` | `number \| undefined` |
+| `children` | `ReactNode` |
+
+## `@thestralui/button:ButtonText`, `@thestralui/ui:ButtonText`
+
+Inherits [thestralui:Text](base-text.generated.md).
+
+| Property | Type |
+| --- | --- |
+| Excluded inherited properties | `dir`, `onLayout`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onTextLayout` |
+
+## `thestralui:Button`
+
+Inherits [thestralui:View](base-view.generated.md).
+
+| Property | Type |
+| --- | --- |
+| `children?` | `ReactNode` |
+| `circular?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
+| `ellipsis?` | `FlatStyleValue<boolean \| "unset" \| undefined>` |
+| `font?` | `FlatStyleValue<string \| undefined>` |
+| `fontStyle?` | `FlatStyleValue<"unset" \| "normal" \| "italic" \| undefined>` |
+| `fontVariant?` | `FlatStyleValue<"unset" \| readonly ____FontVariant_Internal[] \| undefined>` |
+| `fontWeight?` | `FlatStyleValue<"unset" \| GetThemeValueForKey<"fontWeight"> \| 100 \| 200 \| 300 \| 400 \| 500 \| 600 \| 700 \| 800 \| 900 \| undefined>` |
+| `form?` | `string \| undefined` |
+| `formAction?` | `string \| undefined` |
+| `formEncType?` | `string \| undefined` |
+| `formMethod?` | `string \| undefined` |
+| `formNoValidate?` | `boolean \| undefined` |
+| `formTarget?` | `string \| undefined` |
+| `icon?` | `Element \| FunctionComponent<{ color?: any; size?: any; }> \| ((props: { color?: any; size?: any; }) => ReactNode) \| null \| undefined` |
+| `iconAfter?` | `Element \| FunctionComponent<{ color?: any; size?: any; }> \| ((props: { color?: any; size?: any; }) => ReactNode) \| null \| undefined` |
+| `iconSize?` | `number \| undefined` |
+| `lineHeight?` | `FlatStyleValue<"unset" \| GetThemeValueForKey<"lineHeight"> \| undefined>` |
+| `maxFontSizeMultiplier?` | `number \| undefined` |
+| `noTextWrap?` | `boolean \| undefined` |
+| `numberOfLines?` | `FlatStyleValue<number \| "unset" \| undefined>` |
+| `scaleIcon?` | `number \| undefined` |
+| `size?` | `ButtonSize \| undefined` |
+| `textAlign?` | `FlatStyleValue<"left" \| "right" \| "start" \| "end" \| "unset" \| "center" \| "auto" \| "justify" \| undefined>` |
+| `textDecoration?` | `FlatStyleValue<string \| undefined>` |
+| `textDecorationColor?` | `FlatStyleValue<number \| NativeColorValue \| GetThemeValueForKey<"textDecorationColor"> \| null \| undefined>` |
+| `textDecorationDistance?` | `FlatStyleValue<number \| "unset" \| undefined>` |
+| `textDecorationLine?` | `FlatStyleValue<"none" \| "unset" \| "line-through" \| "underline" \| "underline line-through" \| undefined>` |
+| `textDecorationStyle?` | `FlatStyleValue<"unset" \| "dashed" \| "dotted" \| "double" \| "solid" \| "wavy" \| undefined>` |
+| `textProps?` | `Partial<GetFinalProps<TextNonStyleProps, TextStylePropsBase, { size?: GetFontSizedInput \| undefined; }>> \| undefined` |
+| `textShadow?` | `FlatStyleValue<string \| undefined>` |
+| `textShadowColor?` | `FlatStyleValue<number \| NativeColorValue \| GetThemeValueForKey<"textShadowColor"> \| null \| undefined>` |
+| `textShadowOffset?` | `FlatStyleValue<"unset" \| Readonly<{ width: number; height: number; }> \| undefined>` |
+| `textShadowRadius?` | `FlatStyleValue<number \| "unset" \| undefined>` |
+| `textTransform?` | `FlatStyleValue<"none" \| "unset" \| "capitalize" \| "lowercase" \| "uppercase" \| undefined>` |
+| `title?` | `string \| undefined` |
+| `type?` | `"button" \| "reset" \| "submit" \| undefined` |
+| `value?` | `string \| number \| readonly string[] \| undefined` |
+| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| undefined>> \| undefined` |
+| `writingDirection?` | `FlatStyleValue<"ltr" \| "rtl" \| "unset" \| "auto" \| undefined>` |
+| Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
+
+## `thestralui:Button.Frame`, `thestralui:ButtonFrame`
+
+Inherits [thestralui:View](base-view.generated.md).
+
+| Property | Type |
+| --- | --- |
+| `circular?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
+| `disabled?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
+| `size?` | `FlatStyleValue<NonNullable<ButtonSize \| undefined>> \| undefined` |
+| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| undefined>> \| undefined` |
+| Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
+
+## `thestralui:Button.Text`, `thestralui:ButtonText`
+
+Inherits [thestralui:Text](base-text.generated.md).
+
+| Property | Type |
+| --- | --- |
+| `size?` | `FlatStyleValue<NonNullable<ButtonSize \| undefined>> \| undefined` |
+| Excluded inherited properties | `dir`, `onLayout`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onTextLayout` |

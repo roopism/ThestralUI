@@ -1,0 +1,56 @@
+name: W09 quality gates
+on: [push, pull_request, merge_group, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  gates:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install
+      - run: bunx playwright install --with-deps chromium firefox webkit
+      - run: bun run gates:w09
+      - name: Upload visual differences
+        if: failure() && runner.os == 'macOS'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: w09-visual-diffs
+          path: code/kitchen-sink/test-results/w09-visual
+          retention-days: 7
+
+  v3-ssr-hydration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install
+      - run: bunx playwright install chromium
+      - name: Run SSR hydration checks
+        working-directory: code/sandbox
+        run: |
+          TEST_MODE=prod NODE_ENV=test bunx playwright test \
+            hydration-drivers.test.ts \
+            motion-hydration.test.ts \
+            ssr-theme.test.ts \
+            tooltip-ssr.test.ts \
+            tooltip-heavy-ssr.test.ts
+      - name: Upload SSR artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: v3-ssr-hydration-artifacts
+          path: |
+            code/sandbox/.playwright-report
+            code/sandbox/.playwright-results
+          retention-days: 7
+          include-hidden-files: true

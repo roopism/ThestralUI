@@ -1,0 +1,4 @@
+# @thestralui/font-glusp
+
+[. types] types/index.d.ts
+createGluspFont = createGluspFont: <A extends GenericFont>(font?: Partial<A>) => A

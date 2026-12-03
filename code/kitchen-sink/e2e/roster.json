@@ -1,0 +1,12 @@
+[
+  "button.save-once",
+  "checkbox.toggle",
+  "dialog.reading-order",
+  "list-item.reading-order",
+  "radio-group.select-email",
+  "select.named-trigger",
+  "slider.named-control",
+  "switch.toggle",
+  "tabs.select-details",
+  "toast.reading-order"
+]

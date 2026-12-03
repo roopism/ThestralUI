@@ -1,0 +1,63 @@
+import { ChevronRight } from '@thestralui/local-icons'
+import { ScrollView } from 'react-native'
+import type { UseLinkProps } from 'solito/link'
+import { useLink } from 'solito/link'
+import type { ListItemProps } from 'thestralui'
+import { H2, ListItem, YGroup, YStack } from 'thestralui'
+
+import { useCases as TestCases } from '../../usecases'
+
+export function TestCasesScreen() {
+  return (
+    <ScrollView testID="test-cases-scroll-view">
+      <YStack
+        bg="background"
+        paddingRight="3"
+        paddingLeft="3"
+        pt="6"
+        pb="8"
+        flex={1}
+        gap="4"
+      >
+        <H2>All Test Cases</H2>
+        <YStack gap="4" maxW={600}>
+          <YGroup>
+            {Object.keys(TestCases).map((page) => {
+              return (
+                <YGroup.Item key={page}>
+                  <LinkListItem href={`/test/${page}`} testID={`test-case-${page}`}>
+                    {page}
+                  </LinkListItem>
+                </YGroup.Item>
+              )
+            })}
+          </YGroup>
+        </YStack>
+      </YStack>
+    </ScrollView>
+  )
+}
+
+const LinkListItem = ({
+  children,
+  href,
+  as,
+  shallow,
+  ...props
+}: UseLinkProps & ListItemProps) => {
+  const linkProps = useLink({ href, as, shallow })
+
+  return (
+    <ListItem
+      {...linkProps}
+      backgroundColor="color-1"
+      {...props}
+      onPress={(e) => {
+        linkProps.onPress(e)
+      }}
+      iconAfter={ChevronRight}
+    >
+      {children}
+    </ListItem>
+  )
+}

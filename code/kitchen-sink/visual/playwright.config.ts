@@ -1,0 +1,41 @@
+import { defineConfig } from '@playwright/test'
+import { resolve } from 'node:path'
+import { engines } from './matrix'
+
+const port = process.env.PORT || '19010'
+const baseURL = `http://localhost:${port}`
+const browserNames =
+  process.env.W09_CHROMIUM_ONLY === '1' ? (['chromium'] as const) : engines
+
+export default defineConfig({
+  testDir: '.',
+  testMatch: 'families.visual.spec.ts',
+  outputDir: '../test-results/w09-visual',
+  snapshotPathTemplate: '{testDir}/baselines/{platform}/{projectName}/{arg}{ext}',
+  updateSnapshots: 'none',
+  fullyParallel: true,
+  workers: 3,
+  expect: {
+    toHaveScreenshot: { animations: 'disabled', scale: 'css', maxDiffPixelRatio: 0.001 },
+  },
+  use: {
+    baseURL,
+    headless: true,
+    deviceScaleFactor: 1,
+    contextOptions: { reducedMotion: 'reduce' },
+    locale: 'en-US',
+    timezoneId: 'UTC',
+  },
+  projects: browserNames.map((browserName) => ({
+    name: browserName,
+    use: { browserName },
+  })),
+  webServer: {
+    cwd: resolve(__dirname, '..'),
+    command: 'bun run start:web',
+    env: { PORT: port },
+    url: baseURL,
+    reuseExistingServer: process.env.REUSE_SERVER === '1',
+    timeout: 120_000,
+  },
+})

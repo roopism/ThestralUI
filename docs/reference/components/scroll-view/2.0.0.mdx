@@ -1,0 +1,54 @@
+---
+title: ScrollView
+description: React Native ScrollView with ThestralUI props
+name: scrollView
+component: ScrollView
+package: scroll-view
+demoName: ScrollView
+---
+
+<HeroContainer>
+  <ScrollViewDemo />
+</HeroContainer>
+
+```tsx hero template=ScrollView
+
+```
+
+<Highlights
+  features={[
+    `Full React Native ScrollView API`,
+    `Full ThestralUI style props`,
+  ]}
+/>
+
+## Installation
+
+ScrollView is already installed in `thestralui`, or you can install it independently:
+
+```bash
+npm install @thestralui/scroll-view
+```
+
+## Usage
+
+```tsx
+import { ScrollView, YStack, ListItem } from 'thestralui'
+
+export default () => (
+  <ScrollView>
+    <YStack>
+      <ListItem>1</ListItem>
+      <ListItem>2</ListItem>
+      <ListItem>3</ListItem>
+      <ListItem>4</ListItem>
+    </YStack>
+  </ScrollView>
+)
+```
+
+## API Reference
+
+### ScrollView
+
+See [React Native ScrollView](https://reactnative.dev/docs/scrollview) and [ThestralUI style props](https://github.com/roopism/thestralUI).

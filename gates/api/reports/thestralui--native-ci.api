@@ -1,0 +1,129 @@
+# @thestralui/native-ci
+
+[. types] types/index.d.ts
+CacheOptions = export interface CacheOptions {
+    platform: Platform;
+    fingerprint: string;
+    prefix?: string;
+}
+DEFAULT_KV_TTL_SECONDS = DEFAULT_KV_TTL_SECONDS = 2592000
+DEFAULT_METRO_TIMEOUT_MS = DEFAULT_METRO_TIMEOUT_MS: number
+DEFAULT_METRO_WAIT_ATTEMPTS = DEFAULT_METRO_WAIT_ATTEMPTS = 60
+DEFAULT_METRO_WAIT_INTERVAL_MS = DEFAULT_METRO_WAIT_INTERVAL_MS = 2000
+DETOX_SERVER_PORT = DETOX_SERVER_PORT = 8099
+DepsCheckResult = export interface DepsCheckResult {
+    bun: boolean;
+    detoxCli: boolean;
+    applesimutils: boolean;
+    maestro: boolean;
+}
+DetoxRunnerOptions = export interface DetoxRunnerOptions {
+    /** Detox configuration name */
+    config: string;
+    /** Project root directory */
+    projectRoot: string;
+    /** Record logs mode: none, failing, all */
+    recordLogs: string;
+    /** Number of retries for flaky tests */
+    retries: number;
+    /** Run in headless mode (Android only) */
+    headless?: boolean;
+    /** Number of parallel workers (default: 1) */
+    workers?: number;
+    /** Specific test files to run (passed as positional args to detox) */
+    testFiles?: string[];
+}
+ExpoManifest = export interface ExpoManifest {
+    launchAsset?: {
+        url?: string;
+    };
+}
+FingerprintOptions = export interface FingerprintOptions {
+    platform: Platform;
+    projectRoot?: string;
+    debug?: boolean;
+}
+FingerprintResult = export interface FingerprintResult {
+    hash: string;
+    sources: string[];
+}
+LocalCacheOptions = export interface LocalCacheOptions {
+    cacheDir?: string;
+}
+METRO_HOST = METRO_HOST = "127.0.0.1"
+METRO_PORT = METRO_PORT = 9034
+METRO_URL = METRO_URL = "http://127.0.0.1:9034"
+MetroOptions = export interface MetroOptions {
+    /** Platform for Expo-Platform header */
+    platform: Platform;
+    /** Maximum attempts to wait for Metro */
+    maxAttempts?: number;
+    /** Interval between attempts in milliseconds */
+    intervalMs?: number;
+}
+MetroProcess = export interface MetroProcess {
+    /** The underlying Bun subprocess */
+    proc: Subprocess;
+    /** Kill the Metro process and its children */
+    kill: () => Promise<void>;
+}
+Platform = export type Platform = 'ios' | 'android';
+RedisKVOptions = export interface RedisKVOptions {
+    url: string;
+    token: string;
+}
+RunWithCacheOptions = export interface RunWithCacheOptions {
+    platform: Platform;
+    buildCommand: string;
+    outputPaths: string[];
+    projectRoot?: string;
+    preHashFiles?: string[];
+    cachePrefix?: string;
+    debug?: boolean;
+}
+RunWithCacheResult = export interface RunWithCacheResult {
+    cacheHit: boolean;
+    fingerprint: string;
+    cacheKey: string;
+    outputPaths: string[];
+}
+buildDetoxArgs = export declare function buildDetoxArgs(options: DetoxRunnerOptions): string[];
+checkDeps = export declare function checkDeps(): DepsCheckResult;
+cleanupSimulators = export declare function cleanupSimulators(): Promise<void>;
+createCacheKey = export declare function createCacheKey(options: CacheOptions): string;
+ensureAndroidDeps = export declare function ensureAndroidDeps(): Promise<void>;
+ensureAndroidFolder = export declare function ensureAndroidFolder(): Promise<void>;
+ensureIOSApp = export declare function ensureIOSApp(config?: string): Promise<void>;
+ensureIOSFolder = export declare function ensureIOSFolder(): Promise<void>;
+ensureIosDeps = export declare function ensureIosDeps(): Promise<void>;
+ensureMaestro = export declare function ensureMaestro(): Promise<void>;
+extendKVTTL = export declare function extendKVTTL(kv: RedisKVOptions, key: string, ttlSeconds?: number): Promise<void>;
+generateFingerprint = export declare function generateFingerprint(options: FingerprintOptions): Promise<FingerprintResult>;
+generatePreFingerprintHash = export declare function generatePreFingerprintHash(files: string[], projectRoot?: string): string;
+getFingerprintFromKV = export declare function getFingerprintFromKV(kv: RedisKVOptions, key: string): Promise<string | null>;
+isCI = export declare function isCI(): boolean;
+isGitHubActions = export declare function isGitHubActions(): boolean;
+loadCache = export declare function loadCache<T extends Record<string, unknown>>(filePath: string, options?: LocalCacheOptions): T | null;
+parseDetoxArgs = export declare function parseDetoxArgs(platform: Platform): {
+    config: string;
+    projectRoot: string;
+    headless: boolean;
+    recordLogs: string;
+    retries: number;
+    workers: number;
+    testFiles: string[] | undefined;
+};
+prewarmBundle = export declare function prewarmBundle(platform: Platform): Promise<void>;
+printDepsStatus = export declare function printDepsStatus(): void;
+runDetoxTests = export declare function runDetoxTests(options: DetoxRunnerOptions): Promise<number>;
+runWithCache = export declare function runWithCache(options: RunWithCacheOptions): Promise<RunWithCacheResult>;
+saveCache = export declare function saveCache(filePath: string, data: Record<string, unknown>, options?: LocalCacheOptions): void;
+saveFingerprintToKV = export declare function saveFingerprintToKV(kv: RedisKVOptions, key: string, fingerprint: string, ttlSeconds?: number): Promise<void>;
+setGitHubOutput = export declare function setGitHubOutput(name: string, value: string): void;
+setupAdbReverse = export declare function setupAdbReverse(): Promise<void>;
+setupAndroidDevice = export declare function setupAndroidDevice(): Promise<void>;
+setupSignalHandlers = export declare function setupSignalHandlers(metro: MetroProcess): void;
+startMetro = export declare function startMetro(): MetroProcess;
+waitForDevice = export declare function waitForDevice(): Promise<void>;
+waitForMetro = export declare function waitForMetro(options: MetroOptions): Promise<boolean>;
+withMetro = export declare function withMetro<T>(platform: Platform, fn: () => Promise<T>): Promise<T>;

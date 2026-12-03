@@ -1,0 +1,130 @@
+---
+title: Motion Driver
+description: High-performance web animations with WAAPI
+---
+
+<IntroParagraph>
+  [Motion](https://motion.dev) combines JavaScript animation controls with the
+  Web Animations API for smooth, browser-native animation.
+</IntroParagraph>
+
+## Installation
+
+```bash
+yarn add @thestralui/animations-motion motion
+```
+
+## Configuration
+
+Add your animations to your [ThestralUI config](/docs/core/configuration):
+
+```tsx
+import { createAnimations } from '@thestralui/animations-motion'
+import { createThestralUI } from 'thestralui'
+
+export default createThestralUI({
+  animations: createAnimations({
+    quick: { duration: 220, bounce: 0.3 },
+    bouncy: { duration: 400, bounce: 0.5 },
+    superBouncy: { duration: 400, bounce: 0.75 },
+  }),
+  // ...
+})
+```
+
+The config format is the same for all four drivers, so a name means the same
+motion whichever driver renders it. There is no need for `'200ms'`-style entries
+any more: a duration is CSS, so `transition="200ms"` works with nothing
+configured.
+
+## How it works
+
+At runtime, the Motion driver uses the `useAnimate()` hook from the Motion
+library to batch style changes and animate only what changed. It runs through
+the Web Animations API (WAAPI), which animates on the compositor thread when
+possible, keeping animations smooth even when the main thread is busy.
+
+## Animation configuration
+
+Motion animations support both spring and timing animations:
+
+### Spring animations
+
+```tsx
+{
+  duration: 400,  // the spring's undamped period, in milliseconds
+  bounce: 0.5,    // 0 is critically damped, toward 1 is loose, negative is sluggish
+}
+```
+
+`stiffness`, `damping`, and `mass` still work for a config already tuned against
+them, and `velocity`, `overshootClamping`, and the rest thresholds pass through.
+
+### Timing animations
+
+```tsx
+{
+  type: 'timing',
+  duration: 200,      // Duration in milliseconds
+  easing: 'ease-out', // any css timing function
+}
+```
+
+A plain CSS string means the same thing: `'200ms ease-out'`.
+
+### Delay
+
+```tsx
+<Square transition={{ preset: 'bouncy', delay: 200 }} />
+```
+
+The delay is specified in milliseconds and is converted to seconds for Motion
+internally.
+
+## Highlights
+
+### Zero re-renders
+
+The Motion driver bypasses internal style recalculations and hands off updates directly to Motion.
+
+### WAAPI performance
+
+Off-thread performance comparable to Reanimated, but for web-only applications.
+
+## Platform-specific configuration
+
+For cross-platform apps, use Motion on web and Reanimated on native:
+
+```tsx
+// animations.ts (web)
+import { createAnimations } from '@thestralui/animations-motion'
+
+export const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+})
+```
+
+```tsx
+// animations.native.ts
+import { createAnimations } from '@thestralui/animations-reanimated'
+
+export const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+})
+```
+
+Then import without the extension:
+
+```tsx
+import { animations } from './animations'
+```
+
+Your bundler will automatically pick the right file based on the platform.
+
+## See also
+
+- [Animations Introduction](/docs/core/animations)
+- [CSS Driver](/docs/core/animations-css)
+- [React Native Driver](/docs/core/animations-react-native)
+- [Reanimated Driver](/docs/core/animations-reanimated)
+- [Motion Documentation](https://motion.dev)

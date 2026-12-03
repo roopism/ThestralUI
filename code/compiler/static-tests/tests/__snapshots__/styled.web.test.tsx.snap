@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`styled() tests > extracts to className at call-site 1`] = `
+"
+      import { MyStack } from '@thestralui/test-design-system'
+
+      export function Test() {
+        return <div className="is_View _b-1009119199" />
+      }
+"
+`;
+
+exports[`styled() tests > extracts to className at call-site 2`] = `"._b-1009119199{background-color:green}"`;

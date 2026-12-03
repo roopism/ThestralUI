@@ -1,0 +1,144 @@
+---
+title: React Native Driver
+description: Spring-based animations using React Native Animated
+---
+
+<IntroParagraph>
+  This native-only driver connects ThestralUI to [React Native's Animated
+  library](https://reactnative.dev/docs/animated).
+</IntroParagraph>
+
+Web applications should use the CSS, Motion, or Reanimated driver.
+
+## Installation
+
+```bash
+yarn add @thestralui/animations-react-native
+```
+
+## Configuration
+
+Add it to your [ThestralUI config](/docs/core/configuration):
+
+```tsx
+import { createAnimations } from '@thestralui/animations-react-native'
+import { createThestralUI } from 'thestralui'
+
+export default createThestralUI({
+  animations: createAnimations({
+    fast: { duration: 160, bounce: 0.25 },
+    medium: { duration: 300, bounce: 0.15 },
+    slow: { duration: 450, bounce: 0.1 },
+  }),
+  // ...
+})
+```
+
+The config format is the same for all four drivers, so a name means the same
+motion whichever driver renders it.
+
+## Animation configuration
+
+React Native animations are springs, written as a duration and a bounce:
+
+### Spring parameters
+
+- **`duration`**: the spring's undamped period in milliseconds, defining how fast the animation feels. It is not a fixed cutoff: a bouncy spring continues oscillating past it.
+- **`bounce`**: 0 is critically damped, values toward 1 oscillate, and negative values produce an overdamped spring.
+
+```tsx
+createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+  quick: { duration: 220, bounce: 0.3 },
+})
+```
+
+`stiffness`, `damping`, and `mass` still work for a config already tuned against
+them, and `velocity`, `overshootClamping`, and the rest thresholds pass through
+to `Animated.spring`.
+
+### Delay
+
+```tsx
+<Square transition={{ preset: 'bouncy', delay: 200 }} />
+```
+
+The delay is specified in milliseconds and uses `Animated.delay()` internally to
+sequence animations.
+
+## When to use
+
+**Advantages on native:**
+
+- **Built-in**: no additional external animation library needed
+- **Spring physics**: natural, physics-based motion
+- **Reliable**: uses core React Native Animated
+
+**Limitations:**
+
+- Less advanced than Reanimated
+- Not available on web
+
+## Platform-specific configuration
+
+You can use different drivers on web vs native using platform-specific file
+extensions:
+
+```tsx
+// animations.ts (web)
+import { createAnimations } from '@thestralui/animations-css'
+
+export const animations = createAnimations({
+  quick: { duration: 220, bounce: 0.3 },
+})
+```
+
+```tsx
+// animations.native.ts (native)
+import { createAnimations } from '@thestralui/animations-react-native'
+
+export const animations = createAnimations({
+  quick: { duration: 220, bounce: 0.3 },
+})
+```
+
+Then import without the extension:
+
+```tsx
+import { animations } from './animations'
+```
+
+Your bundler will automatically pick the right file based on the platform.
+
+## Example
+
+```tsx
+import { createAnimations } from '@thestralui/animations-react-native'
+import { YStack, createThestralUI } from 'thestralui'
+
+const animations = createAnimations({
+  bouncy: { duration: 400, bounce: 0.5 },
+  quick: { duration: 220, bounce: 0.3 },
+})
+
+export default createThestralUI({
+  animations,
+  // ... rest of config
+})
+
+// Usage in components
+export const MyComponent = () => (
+  <YStack
+    transition="bouncy"
+    opacity="enter:0"
+    scale="enter:0.9"
+  />
+)
+```
+
+## See also
+
+- [Animations Introduction](/docs/core/animations)
+- [CSS Driver](/docs/core/animations-css)
+- [Motion Driver](/docs/core/animations-motion)
+- [Reanimated Driver](/docs/core/animations-reanimated)

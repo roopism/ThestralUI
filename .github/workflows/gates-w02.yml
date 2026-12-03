@@ -1,0 +1,9 @@
+name: W02 accessibility lint
+on: [push, pull_request, merge_group]
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: ./.github/workflows/gates-template.yml
+    with:
+      script: gates:w02

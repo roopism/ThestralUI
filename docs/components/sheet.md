@@ -1,0 +1,57 @@
+---
+{
+  "family": "sheet",
+  "status": "draft",
+  "since": "3.3.3",
+  "owner": "thestral-ui",
+  "platforms": [
+    "native",
+    "web"
+  ],
+  "rendering": "client-only"
+}
+---
+
+# sheet component contract
+
+## Purpose
+
+A bottom sheet that animates
+
+Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/components/sheet/3.0.0.mdx).
+
+## Slots
+
+| Slot | Requirement | Omission |
+| --- | --- | --- |
+| Children | Optional | An empty child list supplies no child elements. |
+| `Background` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Background element. |
+| `Consumer` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Consumer element. |
+| `Container` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Container element. |
+| `Controlled` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Controlled element. |
+| `Handle` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Handle element. |
+| `Overlay` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Overlay element. |
+| `Provider` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Provider element. |
+| `Root` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned Root element. |
+| `ScrollView` | Optional | Compose this part when its element is needed. Omission supplies no caller-owned ScrollView element. |
+
+## States
+
+| State | Scenario |
+| --- | --- |
+| animates in even when the driver drops completion callbacks | [SheetFirstOpen.native.test.tsx](../../code/ui/components-test/SheetFirstOpen.native.test.tsx) |
+| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts) |
+
+## Tokens
+
+Token values come from the consumer’s ThestralUI configuration.
+
+## API
+
+[Packed declaration table](api/sheet.generated.md)
+
+## Evidence
+
+- Demo — [SheetDemo.tsx](../../code/demos/src/SheetDemo.tsx)
+- Test — [SheetFirstOpen.native.test.tsx](../../code/ui/components-test/SheetFirstOpen.native.test.tsx)
+- Test — [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts)

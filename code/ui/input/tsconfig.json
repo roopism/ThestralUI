@@ -1,0 +1,46 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "../../core/core"
+    },
+    {
+      "path": "../../core/font-size"
+    },
+    {
+      "path": "../../core/helpers"
+    },
+    {
+      "path": "../../core/helpers-thestralui"
+    },
+    {
+      "path": "../../core/react-native-types"
+    },
+    {
+      "path": "../../core/web"
+    },
+    {
+      "path": "../../packages/element"
+    },
+    {
+      "path": "../focusable"
+    },
+    {
+      "path": "../stacks"
+    },
+    {
+      "path": "../text"
+    }
+  ],
+  "exclude": [
+    "types",
+    "dist",
+    "**/__tests__",
+    "vitest.config.*",
+    "**/*.test.ts",
+    "**/*.test-d.ts"
+  ]
+}

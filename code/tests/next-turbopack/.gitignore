@@ -1,0 +1,6 @@
+.next
+node_modules
+.thestralui
+next-env.d.ts
+src/_*.css
+src/*.native.tsx

@@ -1,0 +1,8 @@
+appId: com.thestralui.w12consumer
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Draft"
+- tapOn:
+    id: "packed-save"
+- assertVisible: "Saved"

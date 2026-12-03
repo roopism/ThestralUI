@@ -1,0 +1,353 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { basename, dirname, join, relative, resolve } from 'node:path'
+import {
+  compare,
+  fingerprint,
+  loadBaseline,
+  type BaselineEntry,
+  type Violation,
+} from '../lib/exceptions'
+import { sourceRevision } from '../lib/source-revision.mjs'
+import { rosterSuites, type Runner } from './roster-suites'
+import {
+  browserCases,
+  stampReport,
+  matchCases,
+  unitCases,
+  type ProjectRoster,
+  type ReportCase,
+} from './test-report-cases'
+import type { Gate } from './run'
+
+const representative = 'code/core/style-grammar/src/__tests__/spring.test.ts'
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+
+function expectedCases(
+  root: string,
+  runner: Runner,
+  files: string[],
+  selectedProject?: string
+) {
+  const roster: ProjectRoster = json(join(root, 'gates/test-roster.json'))[runner]
+  assert(roster && typeof roster === 'object', 'Missing registered ' + runner)
+  const selected: ProjectRoster = {}
+  const found = new Set<string>()
+  for (const [project, entries] of Object.entries(roster)) {
+    if (selectedProject && project !== selectedProject) continue
+    for (const [file, names] of Object.entries(entries)) {
+      if (files.length && !files.includes(file)) continue
+      ;(selected[project] ??= {})[file] = names
+      found.add(file)
+    }
+  }
+  for (const file of files)
+    assert(found.has(file), 'Unregistered ' + runner + ' file ' + file)
+  return selected
+}
+
+async function enforceSkips(
+  root: string,
+  runner: Runner,
+  expected: ProjectRoster,
+  violations: Violation[]
+) {
+  const baseline = await loadBaseline('test-reports', root)
+  const entries = baseline.entries.filter((row) =>
+    Object.entries(expected).some(
+      ([project, files]) =>
+        ['skip', 'expected-failure'].some(
+          (kind) => row.rule === kind + '-' + runner + '-' + project
+        ) && Object.hasOwn(files, row.path)
+    )
+  )
+  const diff = compare(violations, { ...baseline, entries })
+  for (const [kind, rows] of Object.entries(diff))
+    assert(!rows.length, kind + ' test exceptions: ' + JSON.stringify(rows))
+}
+
+function readNativeRevision(root: string, report: string) {
+  const revision = json(report + '.source.json')
+  assert.deepEqual(revision, sourceRevision(root), 'Report source revision changed')
+  return revision
+}
+
+function junit(
+  report: string,
+  cases: { name: string; file?: string }[],
+  revision: ReturnType<typeof sourceRevision>
+) {
+  execFileSync('python3', [join(import.meta.dir, 'test-report-junit.py'), report], {
+    input: JSON.stringify({ cases, ...revision }),
+    stdio: ['pipe', 'inherit', 'inherit'],
+  })
+}
+
+function reviewedBrowserCases(root: string, entries: BaselineEntry[]) {
+  const reviewed: ProjectRoster = {}
+  for (const entry of entries) {
+    const project = entry.rule.slice('skip-playwright-'.length)
+    const roster = expectedCases(root, 'playwright', [entry.path], project)
+    const names = roster[project]![entry.path]!.filter(
+      (snippet) =>
+        fingerprint({ path: entry.path, rule: entry.rule, snippet }, 1) ===
+        entry.fingerprint
+    )
+    assert.equal(names.length, 1, 'Stale browser skip fingerprint ' + entry.fingerprint)
+    const files = (reviewed[project] ??= {})
+    ;(files[entry.path] ??= []).push(names[0]!)
+  }
+  return reviewed
+}
+
+async function collect(
+  root: string,
+  runner: 'vitest' | 'playwright',
+  files: string[],
+  reviewed?: ProjectRoster
+) {
+  const expected = reviewed ?? expectedCases(root, runner, files)
+  const revision = sourceRevision(root)
+  const out = join(root, 'test-results/integrity')
+  mkdirSync(out, { recursive: true })
+  const reports = mkdtempSync(join(out, runner + '-'))
+  const cases: ReportCase[] = []
+  const failures: string[] = []
+  let count = 0
+  for (const suite of rosterSuites(root)) {
+    if (suite.runner !== runner) continue
+    const configuredBrowser = runner === 'playwright' && suite.playwrightConfig
+    const packagePath = relative(root, suite.cwd)
+    const registered =
+      configuredBrowser && !suite.files.length
+        ? [
+            ...new Set(
+              Object.values(expected).flatMap((project) =>
+                Object.keys(project).filter((file) => file.startsWith(packagePath + '/'))
+              )
+            ),
+          ]
+        : suite.files
+    const selected = registered.filter((file) => !files.length || files.includes(file))
+    if (!selected.length) continue
+    const options = suite.args.filter(
+      (arg) => !suite.files.includes(relative(root, resolve(suite.cwd, arg)))
+    )
+    const raw = join(reports, ++count + '.json')
+    const env = {
+      ...process.env,
+      NODE_ENV: 'test',
+      ...suite.env,
+      CI: '1',
+      GETCSS_BENCH_OUT: join(reports, 'getcss-bench.txt'),
+    }
+    const args = [
+      ...options,
+      ...(configuredBrowser && !files.length
+        ? []
+        : selected.map((file) => relative(suite.cwd, join(root, file)))),
+    ]
+    if (runner === 'vitest')
+      args.unshift(
+        'run',
+        '--retry=0',
+        '--maxWorkers=2',
+        '--reporter',
+        join(import.meta.dir, 'vitest-report.ts'),
+        '--outputFile',
+        raw
+      )
+    else {
+      args.unshift('test', '--retries=0', '--fail-on-flaky-tests', '--reporter=json')
+      if (reviewed) {
+        const titles = new Set<string>()
+        for (const [project, entries] of Object.entries(reviewed)) {
+          const names = selected.flatMap((file) => entries[file] ?? [])
+          if (!names.length) continue
+          args.push('--project=' + project)
+          for (const name of names)
+            titles.add(
+              name.replaceAll(' > ', ' ').replace(/[.*+?^\${}()|[\]\\]/g, '\\$&')
+            )
+        }
+        args.push('--grep', '(?:' + [...titles].join('|') + ')$')
+      }
+      Object.assign(env, {
+        PLAYWRIGHT_JSON_OUTPUT_FILE: raw,
+        W07_SCREENSHOTS_DIR: join(reports, 'screenshots'),
+      })
+    }
+    const nativeVitest =
+      runner === 'vitest' &&
+      ['code/tests/v3-canary', 'registry/ci/blank-expo'].includes(
+        relative(root, suite.cwd)
+      )
+    const command = nativeVitest
+      ? join(root, 'node_modules/vitest-native/vitest.mjs')
+      : join(root, 'node_modules/.bin', runner)
+    const scratch = ['code/tests/next-webpack', 'code/tests/next-turbopack'].includes(
+      packagePath
+    )
+      ? mkdtempSync(join(reports, 'fixture-'))
+      : undefined
+    const cwd = scratch ? join(scratch, packagePath) : suite.cwd
+    try {
+      if (scratch) {
+        mkdirSync(dirname(cwd), { recursive: true })
+        cpSync(suite.cwd, cwd, {
+          recursive: true,
+          filter: (file) =>
+            !['node_modules', '.next', '.thestralui', 'test-results'].includes(
+              basename(file)
+            ),
+        })
+        symlinkSync(join(root, 'code/core'), join(scratch, 'code/core'), 'dir')
+        if (existsSync(join(suite.cwd, 'node_modules')))
+          symlinkSync(join(suite.cwd, 'node_modules'), join(cwd, 'node_modules'), 'dir')
+        Object.assign(env, { W07_NEXT_FIXTURE_SOURCE: suite.cwd })
+      }
+      if (selected.includes('code/compiler/static-tests/tests/webpack.test.tsx'))
+        execFileSync('bun', ['run', 'pretest'], { cwd: suite.cwd, env, stdio: 'inherit' })
+      if (relative(root, suite.cwd) === 'code/comparisons/tailwind-coverage')
+        execFileSync('bun', ['run', 'rivals'], { cwd: suite.cwd, env, stdio: 'inherit' })
+      const result = spawnSync(command, args, { cwd, env, stdio: 'inherit' })
+      if (result.error) throw result.error
+      if (!existsSync(raw))
+        throw Error(
+          runner + ' produced no report in ' + suite.cwd + ' (exit ' + result.status + ')'
+        )
+      const report = json(raw)
+      if (scratch) {
+        const originalPath = (file: string) => {
+          const path = relative(cwd, file)
+          assert(!path.startsWith('../'), 'Report outside disposable fixture')
+          return join(suite.cwd, path)
+        }
+        if (runner === 'vitest')
+          for (const suite of report.testResults) suite.name = originalPath(suite.name)
+        else report.config.rootDir = originalPath(report.config.rootDir)
+      }
+      stampReport(report, revision)
+      writeFileSync(raw, JSON.stringify(report) + '\n')
+      assert.equal(result.status, 0, runner + ' failed in ' + suite.cwd + ': ' + raw)
+      const executions =
+        runner === 'vitest'
+          ? unitCases(report, root, runner, 'unit')
+          : browserCases(report, root, !!reviewed)
+      if (runner === 'playwright' && !reviewed)
+        // Configured suites can include tests imported through shared fixtures.
+        if (files.length || !configuredBrowser)
+          matchCases(runner, expectedCases(root, runner, selected), executions)
+      cases.push(...executions)
+    } catch (error) {
+      const message = suite.cwd + ': ' + (error instanceof Error ? error.message : error)
+      failures.push(message)
+      console.error(message)
+    } finally {
+      if (scratch) rmSync(scratch, { recursive: true, force: true })
+    }
+  }
+  if (failures.length) throw Error(failures.join('\n'))
+  const violations = matchCases(runner, expected, cases, !!reviewed)
+  assert.deepEqual(sourceRevision(root), revision, 'Source changed during test execution')
+  const notes = [
+    `${reviewed ? 'Reviewed browser skip exceptions' : runner}: ${cases.length} cases, ${count} reports in ${reports}; commit=${revision.commit} tree=${revision.tree}`,
+  ]
+  return { expected, violations, notes }
+}
+
+export default {
+  name: 'test-reports',
+  description: 'Validate first-attempt execution against registered case identities.',
+  async run() {
+    const root = process.cwd()
+    const { entries } = await loadBaseline('test-reports', root)
+    const unitFiles = new Set([representative])
+    const browserFiles = new Set<string>()
+    for (const entry of entries) {
+      if (['skip-vitest-unit', 'expected-failure-vitest-unit'].includes(entry.rule))
+        unitFiles.add(entry.path)
+      else if (entry.rule.startsWith('skip-playwright-')) browserFiles.add(entry.path)
+      else
+        throw Error(
+          'Native skip exceptions require first-attempt execution for each registered device'
+        )
+    }
+    const result = await collect(root, 'vitest', [...unitFiles])
+    if (browserFiles.size) {
+      const reviewed = reviewedBrowserCases(
+        root,
+        entries.filter((entry) => entry.rule.startsWith('skip-playwright-'))
+      )
+      const browser = await collect(root, 'playwright', [...browserFiles], reviewed)
+      result.violations.push(...browser.violations)
+      result.notes.push(...browser.notes)
+    }
+    return result
+  },
+} satisfies Gate
+
+if (import.meta.main) {
+  const [command, arg, report, ...rest] = process.argv.slice(2)
+  const root = resolve(import.meta.dir, '../..')
+  try {
+    if (command === 'run' && (arg === 'vitest' || arg === 'playwright')) {
+      const files = report ? [report, ...rest] : []
+      const result = await collect(root, arg, files)
+      await enforceSkips(root, arg, result.expected, result.violations)
+      console.log(result.notes.join('\n'))
+    } else if (command === 'capture' && arg && !report) {
+      assert(
+        !existsSync(arg) && !existsSync(arg + '.xml'),
+        'Pre-existing native report ' + arg
+      )
+      mkdirSync(dirname(arg), { recursive: true })
+      writeFileSync(arg + '.source.json', JSON.stringify(sourceRevision(root)) + '\n', {
+        flag: 'wx',
+      })
+    } else if (command === 'detox' && (arg === 'ios' || arg === 'android') && report) {
+      const revision = readNativeRevision(root, report)
+      const files = rest.map((file) =>
+        relative(root, resolve(root, 'code/kitchen-sink', file))
+      )
+      const expected = expectedCases(root, 'detox', files, arg)
+      const data = json(report)
+      stampReport(data, revision)
+      const cases = unitCases(data, root, 'detox', arg)
+      const violations = matchCases('detox', expected, cases)
+      await enforceSkips(root, 'detox', expected, violations)
+      junit(
+        report + '.xml',
+        cases.map((c) => ({ name: c.name, file: relative('code/kitchen-sink', c.file) })),
+        revision
+      )
+      writeFileSync(report, JSON.stringify(data) + '\n')
+      console.log(
+        `Detox ${arg}: ${cases.length} cases; commit=${revision.commit} tree=${revision.tree}`
+      )
+    } else if (command === 'maestro' && arg && report && !rest.length) {
+      const revision = readNativeRevision(root, report)
+      const flow = basename(arg, '.yaml')
+      junit(report, [{ name: flow }], revision)
+      console.log(
+        `Maestro ${flow}: 1 case; commit=${revision.commit} tree=${revision.tree}`
+      )
+    } else
+      throw Error(
+        'Expected run vitest|playwright [files], capture REPORT, detox ios|android REPORT [files], or maestro FLOW REPORT'
+      )
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  }
+}

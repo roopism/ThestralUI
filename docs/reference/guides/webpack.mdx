@@ -1,0 +1,89 @@
+---
+title: Webpack Guide
+description: How to set up ThestralUI with Webpack
+---
+
+<IntroParagraph>
+  Configure Webpack to compile ThestralUI components and extract their styles.
+</IntroParagraph>
+
+First, install [Webpack and webpack-cli](https://webpack.js.org/guides/installation/):
+
+```bash
+yarn add -D webpack webpack-cli
+```
+
+Then install the ThestralUI plugin:
+
+```bash
+yarn add -D thestralui-loader
+```
+
+### Configuration
+
+Add the plugin to your `webpack.config.js`. If you have a `thestralui.build.ts`
+(recommended; see
+[compiler install docs](/docs/intro/compiler-install#configuration-with-thestraluibuildts)),
+no options are needed:
+
+```js fileName="webpack.config.js"
+const { ThestralUIPlugin } = require('thestralui-loader')
+
+// reads from thestralui.build.ts automatically
+config.plugins.push(new ThestralUIPlugin())
+```
+
+Or pass options inline:
+
+```js fileName="webpack.config.js"
+const { ThestralUIPlugin } = require('thestralui-loader')
+
+config.plugins.push(
+  new ThestralUIPlugin({
+    config: './src/thestralui.config.ts',
+    components: ['thestralui'],
+  })
+)
+```
+
+Or use a minimal manual setup:
+
+```tsx showMore fileName="webpack.config.js"
+// some stuff for react-native
+config.plugins.push(
+  new webpack.DefinePlugin({
+    process: {
+      env: {
+        __DEV__: process.env.NODE_ENV === 'development' ? 'true' : 'false',
+        NODE_ENV: JSON.stringify(process.env.NODE_ENV),
+      },
+    },
+  })
+)
+
+config.resolve.alias['react-native$'] = 'react-native-web'
+
+// set up web extensions
+compiler.options.resolve.extensions = [
+  '.web.tsx',
+  '.web.ts',
+  '.web.js',
+  '.ts',
+  '.tsx',
+  '.js',
+]
+```
+
+## Usage
+
+To run the server locally, install [webpack-dev-server](https://github.com/webpack/webpack-dev-server):
+
+```bash
+yarn add -D webpack-dev-server
+```
+
+Start the server with:
+
+```bash
+yarn run webpack serve
+```

@@ -1,0 +1,54 @@
+---
+title: Message catalog
+description: Translate built-in component labels in a subtree
+name: message-catalog
+component: MessageProvider
+package: core
+demoName: MessageCatalog
+---
+
+<IntroParagraph>
+  MessageProvider supplies translated labels for Dialog, Select, Slider and Toast. Descendants inherit the enclosing messages. A label supplied directly on a component takes precedence.
+</IntroParagraph>
+
+<HeroContainer>
+  <MessageCatalogDemo />
+</HeroContainer>
+
+## Usage
+
+```tsx
+import { Dialog, MessageProvider } from 'thestralui'
+
+export function FrenchCloseButton() {
+  return (
+    <MessageProvider messages={{ 'dialog.close': 'Fermer' }}>
+      <Dialog.Close>×</Dialog.Close>
+    </MessageProvider>
+  )
+}
+```
+
+Use the close button inside a Dialog. The English catalog supplies any messages the enclosing providers omit.
+
+Import `useMessages` from `@thestralui/core` to read the current subtree’s
+`Readonly<MessageCatalog>`. Both `thestralui` and `@thestralui/core` export the
+`MessageCatalog` type. Use `Partial<MessageCatalog>` to check the keys in a
+translation passed to `MessageProvider`.
+
+### MessageProvider
+
+<PropsTable
+  data={[
+    {
+      name: 'messages',
+      type: "Partial<{ 'dialog.close': string; 'select.valueSeparator': string; 'slider.minimum': string; 'slider.maximum': string; 'slider.value': string; 'toast.region': string; 'toast.close': string; }>",
+      description: 'Translated strings to override in this subtree.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      description: 'Controls that inherit these messages.',
+    },
+  ]}
+/>

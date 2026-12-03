@@ -1,0 +1,24 @@
+{
+  "id": "toast.reading-order",
+  "fixture": "W12Toast",
+  "steps": [
+    {
+      "act": "activate",
+      "target": {
+        "role": "button",
+        "name": "Show message"
+      }
+    },
+    {
+      "expect": "before",
+      "target": {
+        "role": "text",
+        "name": "Workspace saved"
+      },
+      "other": {
+        "role": "text",
+        "name": "All changes are available."
+      }
+    }
+  ]
+}
