@@ -13185,7 +13185,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5ccbc960e3d7bdaa29271bd9a20b15ab79dfd1748d5a71a8b8e4d8b3d49eca6e",
+      "fingerprint": "b44d0ce12bcb10b4fecb661ca928f062158612ba2e2d8878ac3275f8f81811a9",
       "path": "code/ui/popper/src/Popper.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -15233,27 +15233,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "edef3c940c4658963a3c65dc1a80ab0cccfcf8aece29195c1530de68b1d44ba8",
-      "path": "registry/ci/blank-expo/components/thestralui/Button.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "ButtonContext.useStyledContext()?.size ?? — This existing component or fixture needs a mode-transition test before moving the reported hook.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "d3d5cc53bb0398b50a28d6a258df3794254b211ab792a1293cef77f27b203d9c",
       "path": "registry/ci/blank-expo/components/thestralui/Select.tsx",
       "rule": "eslint(no-unused-vars)",
       "owner": "thestral-ui",
       "reason": "type GetProps, — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4cfe5d424991da30010380f5850441f2164bcfc4710c3b738017a4da932dc358",
-      "path": "registry/ci/blank-web/components/thestralui/Button.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "ButtonContext.useStyledContext()?.size ?? — This existing component or fixture needs a mode-transition test before moving the reported hook.",
       "expires": "2027-03-01"
     },
     {

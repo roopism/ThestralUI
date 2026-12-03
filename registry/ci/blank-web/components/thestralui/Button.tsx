@@ -175,9 +175,8 @@ const ButtonInner = React.forwardRef<
   any,
   { buttonBehaviorProps: ButtonBehaviorProps & { size?: ButtonSize } }
 >(function ButtonInner({ buttonBehaviorProps }, ref) {
-  const size = ((buttonBehaviorProps.size as ButtonSize | undefined) ??
-    ButtonContext.useStyledContext()?.size ??
-    'md') as ButtonSize
+  const context = ButtonContext.useStyledContext()
+  const size = (buttonBehaviorProps.size ?? context?.size ?? 'md') as ButtonSize
   const { props: buttonProps } = useButton(buttonBehaviorProps, {
     Text: ButtonText,
     iconSize: getThemedIconSize(buttonSizing(size)?.icon),
