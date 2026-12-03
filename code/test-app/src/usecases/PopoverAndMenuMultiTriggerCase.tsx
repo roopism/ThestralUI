@@ -10,34 +10,36 @@ import {
   YStack,
 } from 'thestralui'
 import { Button } from '../components/Button'
-import { useCommitReadout } from '../components/useCommitReadout'
+import { useRenderCount } from '../components/useRenderCount'
 
 const anchors = [1, 2, 3]
 const popScope = 'multi-anchor-popover'
 const PopAnchor = memo(function PopAnchor({ index }: { index: number }) {
   const id = 'pop-trigger-' + index
-  const readout = useCommitReadout(id)
+  const readout = id + '-render-count'
+  const count = useRenderCount()
   return (
     <View>
       <Popover.Trigger asChild scope={popScope}>
         <Button testID={id}>Open layer {index}</Button>
       </Popover.Trigger>
       <Text id={readout} testID={readout}>
-        renders: 0
+        renders: {count}
       </Text>
     </View>
   )
 })
 const MenuAnchor = memo(function MenuAnchor({ index }: { index: number }) {
   const id = 'menu-trigger-' + index
-  const readout = useCommitReadout(id)
+  const readout = id + '-render-count'
+  const count = useRenderCount()
   return (
     <View>
       <Menu.Trigger asChild>
         <Button testID={id}>Open menu {index}</Button>
       </Menu.Trigger>
       <Text id={readout} testID={readout}>
-        renders: 0
+        renders: {count}
       </Text>
     </View>
   )

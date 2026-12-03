@@ -1,34 +1,25 @@
-import React from 'react'
-import { Input, createStyledHOC, styled } from 'thestralui'
+import { useState } from 'react'
+import { createStyledHOC, Input, styled } from 'thestralui'
 
 const StyledInput = styled(Input, {
-  borderColor: 'red',
-  borderWidth: 5,
-
   variants: {
-    test: {
-      true: {
-        borderWidth: 'focus:10px',
-        borderColor: 'focus:blue',
-      },
-    },
+    outline: { strong: { borderColor: 'red focus:blue', borderWidth: '5px focus:10px' } },
   } as const,
 })
-
-const AnotherStyled = styled(StyledInput, {})
-
-const MyComponent = createStyledHOC(AnotherStyled, (props, ref) => (
-  <StyledInput ref={ref as any} {...props} />
-))
+const OuterFrame = styled(StyledInput, { displayName: 'OuterEditorFrame' })
+const ForwardedField = createStyledHOC(OuterFrame, function RenderInput(props, ref) {
+  return <StyledInput {...props} ref={ref} />
+})
 
 export function StyledStyledStyleableInputOnFocus() {
-  const [onFocus, setOnFocus] = React.useState(false)
+  const [entries, increment] = useState(0)
   return (
-    <MyComponent
-      test
-      data-onfocus={onFocus}
+    <ForwardedField
+      aria-label="Nested editor"
       id="onFocus"
-      onFocus={() => setOnFocus(true)}
+      outline="strong"
+      onFocus={() => increment((count) => count + 1)}
+      data-onfocus={entries > 0}
     />
   )
 }

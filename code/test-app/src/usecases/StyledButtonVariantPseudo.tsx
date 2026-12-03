@@ -1,17 +1,22 @@
+import { useState } from 'react'
 import { Button, styled } from 'thestralui'
 
 const StyledButton = styled(Button, {
   variants: {
-    reddish: {
-      true: {
+    status: {
+      editing: {
         backgroundColor: 'yellow hover:green press:red',
+        color: 'black hover:white press:black',
       },
     },
   } as const,
 })
 
-export const StyledButtonVariantPseudo = () => (
-  <StyledButton id="test" reddish>
-    test
-  </StyledButton>
-)
+export function StyledButtonVariantPseudo() {
+  const [applied, setApplied] = useState(false)
+  return (
+    <StyledButton id="test" status="editing" onPress={() => setApplied(!applied)}>
+      {applied ? 'Undo edit' : 'Apply edit'}
+    </StyledButton>
+  )
+}

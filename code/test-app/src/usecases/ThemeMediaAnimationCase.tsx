@@ -1,32 +1,21 @@
-import { Square, YStack, Text } from 'thestralui'
+import { Square, Text, YStack } from 'thestralui'
 
-/**
- * Test case for theme-dark/theme-light with animation drivers.
- *
- * Bug: When using an inline animation driver (e.g., motion), base styles are
- * applied as inline styles which override theme media CSS classes due to
- * CSS specificity. This means theme-dark and theme-light have no effect.
- */
 export function ThemeMediaAnimationCase() {
   return (
-    <YStack p="4" gap="4">
-      <Text fontSize="5" fontWeight="bold">
-        Theme Media + Animation
-      </Text>
-
+    <YStack gap="3" padding="4">
+      <Text>Static and animated theme colors</Text>
       <Square
-        testID="theme-media-animated"
-        data-testid="theme-media-animated"
-        size={100}
+        size={96}
         bg="color-1 dark:color-3"
-        transition="quick"
-      />
-
-      <Square
         testID="theme-media-static"
         data-testid="theme-media-static"
-        size={100}
+      />
+      <Square
+        size={96}
         bg="color-1 dark:color-3"
+        testID="theme-media-animated"
+        data-testid="theme-media-animated"
+        transition="quick"
       />
     </YStack>
   )

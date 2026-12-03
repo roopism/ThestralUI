@@ -1,74 +1,59 @@
 import { useState } from 'react'
-import { Button, Dialog, Paragraph, YStack, XStack } from 'thestralui'
-import { Menu } from '@thestralui/menu'
+import { Button, Dialog, Menu, Paragraph, XStack, YStack } from 'thestralui'
 
-// tests that Menu renders above Dialog when opened from inside Dialog
-export function MenuAboveDialogCase() {
-  const [dialogOpen, setDialogOpen] = useState(false)
-
+function EditorCommands() {
   return (
-    <YStack padding="4" gap="4">
-      <Paragraph>
-        Test: Open dialog, then open menu from inside. Menu should appear above dialog
-        overlay.
-      </Paragraph>
+    <Menu>
+      <Menu.Trigger asChild>
+        <Button testID="menu-trigger">Edit entry</Button>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content
+          testID="menu-content"
+          bg="background"
+          minWidth={180}
+          padding="2"
+          borderWidth={1}
+          borderColor="border-color"
+        >
+          {['Rename', 'Duplicate', 'Archive'].map((label, i) => (
+            <Menu.Item key={label} testID={`menu-item-${i + 1}`} textValue={label}>
+              <Menu.ItemTitle>{label}</Menu.ItemTitle>
+            </Menu.Item>
+          ))}
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu>
+  )
+}
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+export function MenuAboveDialogCase() {
+  const [open, setOpen] = useState(false)
+  return (
+    <YStack p="4" gap="4">
+      <Paragraph>Entry editor</Paragraph>
+      <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Trigger asChild>
-          <Button testID="dialog-trigger">Open Dialog</Button>
+          <Button testID="dialog-trigger">Open editor</Button>
         </Dialog.Trigger>
-
         <Dialog.Portal>
-          <Dialog.Overlay testID="dialog-overlay" key="overlay" opacity={0.5} />
-          <Dialog.Content testID="dialog-content" bordered elevate key="content">
-            <YStack gap="3" padding="4" minWidth={300}>
-              <Dialog.Title>Dialog with Menu</Dialog.Title>
-              <Dialog.Description>
-                Click the menu below. It should appear above this dialog.
-              </Dialog.Description>
-
-              <Menu>
-                <Menu.Trigger asChild>
-                  <Button testID="menu-trigger">Open Menu</Button>
-                </Menu.Trigger>
-
-                <Menu.Portal>
-                  <Menu.Content
-                    testID="menu-content"
-                    p="2"
-                    minWidth={180}
-                    bg="background"
-                    borderWidth={1}
-                    borderColor="border-color"
-                    boxShadow="0 4px 12px shadow-color"
-                  >
-                    <Menu.Item testID="menu-item-1">
-                      <Menu.ItemTitle>Item 1</Menu.ItemTitle>
-                    </Menu.Item>
-                    <Menu.Item testID="menu-item-2">
-                      <Menu.ItemTitle>Item 2</Menu.ItemTitle>
-                    </Menu.Item>
-                    <Menu.Item testID="menu-item-3">
-                      <Menu.ItemTitle>Item 3</Menu.ItemTitle>
-                    </Menu.Item>
-                  </Menu.Content>
-                </Menu.Portal>
-              </Menu>
-
-              <XStack gap="3" justifyContent="flex-end">
+          <Dialog.Overlay testID="dialog-overlay" opacity={0.5} />
+          <Dialog.Content testID="dialog-content" bordered elevate>
+            <YStack gap="3" p="4" minWidth={300}>
+              <Dialog.Title>Entry details</Dialog.Title>
+              <Dialog.Description>Choose an action for this entry.</Dialog.Description>
+              <EditorCommands />
+              <XStack justifyContent="flex-end">
                 <Dialog.Close asChild>
-                  <Button testID="dialog-close">Close</Button>
+                  <Button testID="dialog-close">Close editor</Button>
                 </Dialog.Close>
               </XStack>
             </YStack>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog>
-
-      <YStack gap="2">
-        <Paragraph testID="dialog-status">
-          Dialog: {dialogOpen ? 'open' : 'closed'}
-        </Paragraph>
+      <YStack>
+        <Paragraph testID="dialog-status">Dialog: {open ? 'open' : 'closed'}</Paragraph>
       </YStack>
     </YStack>
   )

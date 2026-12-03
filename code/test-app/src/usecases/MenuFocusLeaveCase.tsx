@@ -1,135 +1,83 @@
+import { useState } from 'react'
 import { ChevronRight } from '@thestralui/local-icons'
-import React from 'react'
-import { Text, YStack } from 'thestralui'
-import { Button } from '../components/Button'
-import { Menu } from '../components/Menu'
+import { Button, Menu, Text, YStack } from 'thestralui'
 
-/**
- * Test case for menu focus leave behavior
- *
- * Bug 1: When leaving the menu entirely, focus style stays on last element
- * Bug 2: Two items can appear focused when moving quickly from submenu trigger
- */
-export function MenuFocusLeaveCase() {
-  const [subMenuOpen, setSubMenuOpen] = React.useState(false)
+const focusColor = 'press:background-press focus:background-hover'
 
+function FocusRow({ id, label }: { id: string; label: string }) {
   return (
-    <YStack padding="4" gap="4" alignItems="flex-start">
-      <Text>Test: focus should clear when leaving menu entirely</Text>
+    <Menu.Item testID={id} textValue={label} px={8} py={6} bg={focusColor}>
+      <Menu.ItemTitle>{label}</Menu.ItemTitle>
+    </Menu.Item>
+  )
+}
 
+export function MenuFocusLeaveCase() {
+  const [firstOpen, setFirstOpen] = useState(false)
+  return (
+    <YStack gap="4" p="4" alignItems="flex-start">
+      <Text>Entry actions</Text>
       <Menu placement="bottom-start">
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu</Button>
+          <Button testID="menu-trigger">Choose action</Button>
         </Menu.Trigger>
-
         <Menu.Portal zIndex={100}>
           <Menu.Content
-            data-testid="menu-content"
+            testID="menu-content"
             p="2"
             minWidth={220}
+            bg="background"
             borderWidth={1}
             borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
           >
-            <Menu.Item data-testid="menu-item-1" key="item-1" textValue="Item One">
-              <Menu.ItemTitle>Item One</Menu.ItemTitle>
-            </Menu.Item>
-
-            <Menu.Sub
-              open={subMenuOpen}
-              placement="right-start"
-              onOpenChange={setSubMenuOpen}
-            >
-              <Menu.SubTrigger
-                data-testid="submenu-trigger-1"
-                key="submenu-trigger-1"
-                justify="space-between"
-                textValue="More Options"
+            <FocusRow id="menu-item-1" label="Rename" />
+            {['Sort', 'Export'].map((group, i) => (
+              <Menu.Sub
+                key={group}
+                placement="right-start"
+                open={i === 0 ? firstOpen : undefined}
+                onOpenChange={i === 0 ? setFirstOpen : undefined}
               >
-                <Menu.ItemTitle>More Options (submenu 1)</Menu.ItemTitle>
-                <ChevronRight size={14} color="color-10" />
-              </Menu.SubTrigger>
-
-              <Menu.Portal zIndex={200}>
-                <Menu.SubContent
-                  data-testid="submenu-content-1"
-                  bg="background"
-                  p="2"
-                  minWidth={180}
-                  borderWidth={1}
-                  borderColor="border-color"
-                  boxShadow="0 4px 12px shadow-color"
+                <Menu.SubTrigger
+                  testID={`submenu-trigger-${i + 1}`}
+                  textValue={group}
+                  px={8}
+                  py={6}
+                  bg={focusColor}
+                  justifyContent="space-between"
                 >
-                  <Menu.Item
-                    data-testid="submenu-1-item-1"
-                    key="sub1item-1"
-                    textValue="Sub Item 1"
+                  <Menu.ItemTitle>{group}</Menu.ItemTitle>
+                  <ChevronRight size={14} color="color-10" />
+                </Menu.SubTrigger>
+                <Menu.Portal zIndex={200}>
+                  <Menu.SubContent
+                    testID={`submenu-content-${i + 1}`}
+                    p="2"
+                    minWidth={180}
+                    bg="background"
+                    borderWidth={1}
+                    borderColor="border-color"
                   >
-                    <Menu.ItemTitle>Sub Item 1</Menu.ItemTitle>
-                  </Menu.Item>
-                  <Menu.Item
-                    data-testid="submenu-1-item-2"
-                    key="sub1item-2"
-                    textValue="Sub Item 2"
-                  >
-                    <Menu.ItemTitle>Sub Item 2</Menu.ItemTitle>
-                  </Menu.Item>
-                </Menu.SubContent>
-              </Menu.Portal>
-            </Menu.Sub>
-
-            {/* Second submenu trigger right below the first one - this is the bug scenario */}
-            <Menu.Sub placement="right-start">
-              <Menu.SubTrigger
-                data-testid="submenu-trigger-2"
-                key="submenu-trigger-2"
-                justify="space-between"
-                textValue="Another Submenu"
-              >
-                <Menu.ItemTitle>Another Submenu (submenu 2)</Menu.ItemTitle>
-                <ChevronRight size={14} color="color-10" />
-              </Menu.SubTrigger>
-
-              <Menu.Portal zIndex={200}>
-                <Menu.SubContent
-                  data-testid="submenu-content-2"
-                  bg="background"
-                  p="2"
-                  minWidth={180}
-                  borderWidth={1}
-                  borderColor="border-color"
-                  boxShadow="0 4px 12px shadow-color"
-                >
-                  <Menu.Item
-                    data-testid="submenu-2-item-1"
-                    key="sub2item-1"
-                    textValue="Sub 2 Item 1"
-                  >
-                    <Menu.ItemTitle>Sub 2 Item 1</Menu.ItemTitle>
-                  </Menu.Item>
-                </Menu.SubContent>
-              </Menu.Portal>
-            </Menu.Sub>
-
-            <Menu.Item data-testid="menu-item-3" key="item-3" textValue="Item Three">
-              <Menu.ItemTitle>Item Three (below submenus)</Menu.ItemTitle>
-            </Menu.Item>
-
-            <Menu.Item data-testid="menu-item-4" key="item-4" textValue="Item Four">
-              <Menu.ItemTitle>Item Four</Menu.ItemTitle>
-            </Menu.Item>
+                    {(i === 0 ? ['By date', 'By title'] : ['Plain text']).map(
+                      (label, j) => (
+                        <FocusRow
+                          key={label}
+                          id={`submenu-${i + 1}-item-${j + 1}`}
+                          label={label}
+                        />
+                      )
+                    )}
+                  </Menu.SubContent>
+                </Menu.Portal>
+              </Menu.Sub>
+            ))}
+            <FocusRow id="menu-item-3" label="Duplicate" />
+            <FocusRow id="menu-item-4" label="Archive" />
           </Menu.Content>
         </Menu.Portal>
       </Menu>
-
-      {/* Area to move mouse to when leaving menu */}
-      <YStack
-        data-testid="outside-area"
-        padding="4"
-        backgroundColor="background-hover"
-        marginTop="8"
-      >
-        <Text>Move mouse here to leave menu</Text>
+      <YStack testID="outside-area" p="4" marginTop="8" bg="background-hover">
+        <Text>Outside the menu</Text>
       </YStack>
     </YStack>
   )

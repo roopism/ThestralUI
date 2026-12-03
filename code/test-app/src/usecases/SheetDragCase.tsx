@@ -1,180 +1,137 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button, Paragraph, Sheet, YStack } from 'thestralui'
 
-/**
- * Test case for Sheet drag/swipe interactions
- * Tests dragging between snap points and dismissing via drag
- */
+function useDragState() {
+  const [open, onOpenChange] = useState(false)
+  const [position, onPositionChange] = useState(0)
+  return { open, onOpenChange, position, onPositionChange }
+}
+
+type PanelProps = {
+  prefix: string
+  mode: 'percent' | 'constant'
+  snapPoints: number[]
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  position?: number
+  onPositionChange?: (position: number) => void
+  children: ReactNode
+}
+function DragPanel({ prefix, mode, children, ...control }: PanelProps) {
+  return (
+    <Sheet
+      {...control}
+      modal
+      snapPointsMode={mode}
+      dismissOnSnapToBottom
+      zIndex={100000}
+      transition="medium"
+    >
+      <Sheet.Overlay
+        testID={`${prefix}-overlay`}
+        transition="lazy"
+        bg="color"
+        opacity="0.5 enter:0 exit:0"
+      />
+      <Sheet.Handle testID={`${prefix}-handle`} />
+      <Sheet.Container testID={`${prefix}-frame`} padding="4" gap="3">
+        <Sheet.Background />
+        {children}
+      </Sheet.Container>
+    </Sheet>
+  )
+}
+
+function PercentageStops() {
+  const state = useDragState()
+  return (
+    <>
+      <Button testID="drag-percent-trigger" onPress={() => state.onOpenChange(true)}>
+        Open percentage stops
+      </Button>
+      <Paragraph testID="drag-percent-position">Position: {state.position}</Paragraph>
+      <DragPanel prefix="drag-percent" mode="percent" snapPoints={[80, 40]} {...state}>
+        <YStack flex={1} gap="3">
+          <Paragraph testID="drag-percent-snap-indicator">
+            Current snap point index: {state.position}
+          </Paragraph>
+          <Paragraph>Upper stop: 80%</Paragraph>
+          <Paragraph>Lower stop: 40%</Paragraph>
+          <Paragraph>Release beyond the lower stop to dismiss.</Paragraph>
+        </YStack>
+        <Button testID="drag-percent-close" onPress={() => state.onOpenChange(false)}>
+          Dismiss percentage panel
+        </Button>
+      </DragPanel>
+    </>
+  )
+}
+
+function PixelStops() {
+  const state = useDragState()
+  return (
+    <>
+      <Button testID="drag-constant-trigger" onPress={() => state.onOpenChange(true)}>
+        Open fixed stops
+      </Button>
+      <Paragraph testID="drag-constant-position">Position: {state.position}</Paragraph>
+      <DragPanel
+        prefix="drag-constant"
+        mode="constant"
+        snapPoints={[500, 250]}
+        {...state}
+      >
+        <YStack flex={1} gap="3">
+          <Paragraph testID="drag-constant-snap-indicator">
+            Current snap point index: {state.position}
+          </Paragraph>
+          <Paragraph>Upper stop: 500px</Paragraph>
+          <Paragraph>Lower stop: 250px</Paragraph>
+        </YStack>
+        <Button testID="drag-constant-close" onPress={() => state.onOpenChange(false)}>
+          Dismiss fixed panel
+        </Button>
+      </DragPanel>
+    </>
+  )
+}
+
+function DismissCount() {
+  const [open, setOpen] = useState(false)
+  const [count, setCount] = useState(0)
+  function changeVisibility(visible: boolean) {
+    setOpen(visible)
+    if (!visible) setCount((previous) => previous + 1)
+  }
+  return (
+    <>
+      <Button testID="dismiss-drag-trigger" onPress={() => setOpen(true)}>
+        Open one-stop panel
+      </Button>
+      <Paragraph testID="dismiss-drag-count">Dismissals: {count}</Paragraph>
+      <DragPanel
+        prefix="dismiss-drag"
+        mode="percent"
+        snapPoints={[50]}
+        open={open}
+        onOpenChange={changeVisibility}
+      >
+        <Paragraph>Single stop: 50%</Paragraph>
+        <Paragraph>Drag the handle below the stop.</Paragraph>
+        <Button testID="dismiss-drag-close" onPress={() => setOpen(false)}>
+          Dismiss one-stop panel
+        </Button>
+      </DragPanel>
+    </>
+  )
+}
+
 export function SheetDragCase() {
   return (
-    <YStack padding="4" gap="4">
-      <DraggableSheetPercent />
-      <DraggableSheetConstant />
-      <DismissOnDragSheet />
+    <YStack padding="3" gap="2">
+      <PercentageStops />
+      <PixelStops />
+      <DismissCount />
     </YStack>
-  )
-}
-
-/**
- * Sheet with percent snap points - draggable between 80% and 40%
- */
-function DraggableSheetPercent() {
-  const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState(0)
-
-  return (
-    <>
-      <Button data-testid="drag-percent-trigger" onPress={() => setOpen(true)}>
-        Open Draggable Sheet (percent: 80%, 40%)
-      </Button>
-      <Paragraph data-testid="drag-percent-position">Position: {position}</Paragraph>
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPoints={[80, 40]}
-        snapPointsMode="percent"
-        position={position}
-        onPositionChange={setPosition}
-        dismissOnSnapToBottom
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          data-testid="drag-percent-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
-        <Sheet.Handle data-testid="drag-percent-handle" />
-        <Sheet.Container data-testid="drag-percent-frame" padding="4" gap="4">
-          <Sheet.Background />
-          <Paragraph data-testid="drag-percent-snap-indicator">
-            Current snap point index: {position}
-          </Paragraph>
-          <Paragraph>
-            Drag the handle to move between snap points (80% and 40% of viewport)
-          </Paragraph>
-          <Paragraph>Drag past 40% to dismiss the sheet</Paragraph>
-          <YStack flex={1} justifyContent="center" alignItems="center">
-            <Paragraph opacity={0.5}>Sheet content area</Paragraph>
-          </YStack>
-          <Button data-testid="drag-percent-close" onPress={() => setOpen(false)}>
-            Close
-          </Button>
-        </Sheet.Container>
-      </Sheet>
-    </>
-  )
-}
-
-/**
- * Sheet with constant pixel snap points - 500px and 250px
- */
-function DraggableSheetConstant() {
-  const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState(0)
-
-  return (
-    <>
-      <Button data-testid="drag-constant-trigger" onPress={() => setOpen(true)}>
-        Open Draggable Sheet (constant: 500px, 250px)
-      </Button>
-      <Paragraph data-testid="drag-constant-position">Position: {position}</Paragraph>
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPoints={[500, 250]}
-        snapPointsMode="constant"
-        position={position}
-        onPositionChange={setPosition}
-        dismissOnSnapToBottom
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          data-testid="drag-constant-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
-        <Sheet.Handle data-testid="drag-constant-handle" />
-        <Sheet.Container data-testid="drag-constant-frame" padding="4" gap="4">
-          <Sheet.Background />
-          <Paragraph data-testid="drag-constant-snap-indicator">
-            Current snap point index: {position}
-          </Paragraph>
-          <Paragraph>
-            Drag the handle to move between snap points (500px and 250px)
-          </Paragraph>
-          <YStack flex={1} justifyContent="center" alignItems="center">
-            <Paragraph opacity={0.5}>Sheet content area</Paragraph>
-          </YStack>
-          <Button data-testid="drag-constant-close" onPress={() => setOpen(false)}>
-            Close
-          </Button>
-        </Sheet.Container>
-      </Sheet>
-    </>
-  )
-}
-
-/**
- * Sheet that can be dismissed by dragging down
- * Uses dismissOnSnapToBottom with a single snap point
- */
-function DismissOnDragSheet() {
-  const [open, setOpen] = useState(false)
-  const [dismissCount, setDismissCount] = useState(0)
-
-  return (
-    <>
-      <Button data-testid="dismiss-drag-trigger" onPress={() => setOpen(true)}>
-        Open Dismissable Sheet (drag to dismiss)
-      </Button>
-      <Paragraph data-testid="dismiss-drag-count">
-        Dismiss count: {dismissCount}
-      </Paragraph>
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={(isOpen: boolean) => {
-          setOpen(isOpen)
-          if (!isOpen) {
-            setDismissCount((c) => c + 1)
-          }
-        }}
-        snapPoints={[50]}
-        snapPointsMode="percent"
-        dismissOnSnapToBottom
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          data-testid="dismiss-drag-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
-        <Sheet.Handle data-testid="dismiss-drag-handle" />
-        <Sheet.Container
-          data-testid="dismiss-drag-frame"
-          padding="4"
-          justifyContent="center"
-          alignItems="center"
-          gap="4"
-        >
-          <Sheet.Background />
-          <Paragraph>Drag down on the handle to dismiss this sheet</Paragraph>
-          <Paragraph opacity={0.5}>
-            The sheet will close when dragged past the bottom threshold
-          </Paragraph>
-          <Button data-testid="dismiss-drag-close" onPress={() => setOpen(false)}>
-            Close via button
-          </Button>
-        </Sheet.Container>
-      </Sheet>
-    </>
   )
 }

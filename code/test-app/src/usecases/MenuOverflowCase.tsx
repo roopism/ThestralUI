@@ -1,56 +1,14 @@
-import { Menu } from '@thestralui/menu'
-import { YStack } from 'thestralui'
-import { Button } from '../components/Button'
-
-/**
- * Menu overflow test case
- * Tests:
- * - Menu content becomes scrollable when items exceed max height
- * - Menu does not overflow the page
- * - Scrollbars are hidden
- * - Menu items remain keyboard navigable while scrolling
- */
-
-const ITEM_COUNT = 30
+import { Button, Menu, YStack } from 'thestralui'
+import { ScrollableMenuEntries } from './MenuAutoResizeCase'
 
 export function MenuOverflowCase() {
   return (
-    <YStack
-      data-testid="container"
-      height="web:100vh"
-      justifyContent="flex-end"
-      padding="4"
-    >
-      {/* position menu trigger near bottom of page to test overflow behavior */}
-      <Menu placement="top-start" stayInFrame allowFlip>
+    <YStack testID="container" height="web:100vh" p="4" justifyContent="flex-end">
+      <Menu placement="top-start" allowFlip stayInFrame>
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Long Menu</Button>
+          <Button testID="menu-trigger">Browse above</Button>
         </Menu.Trigger>
-
-        <Menu.Portal zIndex={100}>
-          <Menu.Content
-            data-testid="menu-content"
-            minWidth={200}
-            borderWidth={1}
-            borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
-            padding="2"
-          >
-            <Menu.ScrollView data-testid="menu-scroll-view">
-              {Array.from({ length: ITEM_COUNT }).map((_, i) => (
-                <Menu.Item
-                  data-testid={`menu-item-${i + 1}`}
-                  key={`item-${i}`}
-                  textValue={`Item ${i + 1}`}
-                  style={{ paddingHorizontal: 8, paddingVertical: 6, borderRadius: 4 }}
-                  backgroundColor="focus:background-hover"
-                >
-                  <Menu.ItemTitle>Item {i + 1}</Menu.ItemTitle>
-                </Menu.Item>
-              ))}
-            </Menu.ScrollView>
-          </Menu.Content>
-        </Menu.Portal>
+        <ScrollableMenuEntries count={30} />
       </Menu>
     </YStack>
   )

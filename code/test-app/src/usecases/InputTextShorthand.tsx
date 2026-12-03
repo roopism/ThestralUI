@@ -1,24 +1,27 @@
-import { Input, TextArea } from '@thestralui/input'
 import { YStack } from 'thestralui'
+import { Input, TextArea } from 'thestralui/unstyled'
 
-// regression: the `text` shorthand (text -> textAlign) must be accepted on Input
-// and TextArea, not just the `textAlign` longhand. before the GetBaseStyles fix,
-// styled(View, …) dropped text-only style props (and their shorthands) from the
-// type even though isInput makes them valid at runtime.
 export function InputTextShorthand() {
   return (
-    <YStack gap="4" p="4">
-      <Input data-testid="input-text-shorthand" text="center" defaultValue="centered" />
-      <Input
-        data-testid="input-textalign-longhand"
-        textAlign="right"
-        defaultValue="right"
-      />
+    <YStack gap="2" padding="3">
       <TextArea
-        data-testid="textarea-text-shorthand"
         text="center"
-        defaultValue="centered"
+        testID="textarea-text-shorthand"
+        aria-label="Centered notes"
+        defaultValue="Multiline"
         rows={2}
+      />
+      <Input
+        textAlign="right"
+        testID="input-textalign-longhand"
+        aria-label="Right aligned field"
+        defaultValue="Right edge"
+      />
+      <Input
+        text="center"
+        testID="input-text-shorthand"
+        aria-label="Centered field"
+        defaultValue="Center"
       />
     </YStack>
   )

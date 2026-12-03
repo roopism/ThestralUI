@@ -1641,22 +1641,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1b75ebd80614edaa81cc24b0f87a308a3b1f9694aaca6f0d8a79fd371d688812",
-      "path": "code/test-app/src/usecases/SheetDragFadeCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `transition=\"quick\"`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "26d6657a91f71bbffe2f557b2882555d9ceb3e8dbc039e69465884a78cf6226f",
-      "path": "code/test-app/src/usecases/SheetDragFadeCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `disableClassName`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "50933ea5bfeee5fb406535a2654f623a1ccba905fc005aefd615cd3a0707c8fb",
       "path": "code/test-app/src/usecases/StyleValidation.tsx",
       "rule": "@ts-ignore",
@@ -1686,14 +1670,6 @@
       "rule": "@ts-ignore",
       "owner": "thestral-ui",
       "reason": "The existing type directive applies to `color: 'green press:red',`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "87294833247a342de63e5934fbdf06857a090385c78f8f0b9fc42ffb9a069315",
-      "path": "code/test-app/src/usecases/StyledStyleableInputVariant.tsx",
-      "rule": "@ts-expect-error",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `return <TextInput2 id=\"input\" gameplay />`. Verify the accepted type and its callers before removing it.",
       "expires": "2027-03-01"
     },
     {

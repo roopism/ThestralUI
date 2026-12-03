@@ -1,24 +1,18 @@
-import { Text, styled } from 'thestralui'
+import { styled, Text } from 'thestralui'
 
 export const Heading = styled(Text, {
-  displayName: 'Heading',
-  color: 'color',
+  displayName: 'RecordHeading',
   variants: {
-    type: {
-      myVariant: {
-        fontFamily: 'body',
-        fontSize: 20,
-        lineHeight: '10',
-        fontWeight: '2',
-      },
+    level: {
+      record: { fontFamily: 'body', lineHeight: '10', fontWeight: '2', fontSize: 20 },
     },
   } as const,
 })
 
 export function VariantFontFamily() {
   return (
-    <Heading data-testid="heading" type="myVariant" fontSize="1">
-      H1
+    <Heading level="record" testID="heading" fontSize="1">
+      Record heading
     </Heading>
   )
 }

@@ -1,78 +1,56 @@
-import { Menu } from '@thestralui/menu'
-import React from 'react'
-import { Input, YStack } from 'thestralui'
-import { Button } from '../components/Button'
-
-/**
- * Menu item focus preservation test case
- * Tests that when a menu item's onPress focuses another element,
- * that element keeps focus instead of returning to the trigger
- */
+import { type ComponentRef, useRef, useState } from 'react'
+import { Button, Input, Menu, YStack } from 'thestralui'
 
 export function MenuItemFocusCase() {
-  const inputRef = React.useRef<HTMLInputElement>(null!)
-  const [showInput, setShowInput] = React.useState(false)
-
+  const existingField = useRef<ComponentRef<typeof Input>>(null)
+  const [editing, startEditing] = useState(false)
+  const actions = [
+    { id: 'focus-input-item', name: 'Create note', select: () => startEditing(true) },
+    {
+      id: 'focus-existing-item',
+      name: 'Edit title',
+      select: () => existingField.current?.focus(),
+    },
+  ]
   return (
-    <YStack padding="4" gap="4">
+    <YStack gap="4" p="4">
       <Menu placement="bottom-start">
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu</Button>
+          <Button testID="menu-trigger">Edit fields</Button>
         </Menu.Trigger>
-
         <Menu.Portal zIndex={100}>
           <Menu.Content
-            data-testid="menu-content"
+            testID="menu-content"
             p="2"
-            minW={200}
+            minWidth={200}
             borderWidth={1}
             borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
           >
-            <Menu.Item
-              data-testid="focus-input-item"
-              key="focus-input"
-              textValue="Focus Input"
-              style={{ paddingHorizontal: 8, paddingVertical: 6, borderRadius: 4 }}
-              bg="focus:background-hover"
-              onPress={() => {
-                // show input - the autoFocus should handle focusing
-                setShowInput(true)
-              }}
-            >
-              <Menu.ItemTitle>Focus Input</Menu.ItemTitle>
-            </Menu.Item>
-
-            <Menu.Item
-              data-testid="focus-existing-item"
-              key="focus-existing"
-              textValue="Focus Existing"
-              style={{ paddingHorizontal: 8, paddingVertical: 6, borderRadius: 4 }}
-              bg="focus:background-hover"
-              onPress={() => {
-                // focus the already-visible input
-                const input = document.querySelector(
-                  '[data-testid="always-visible-input"]'
-                ) as HTMLInputElement
-                input?.focus()
-              }}
-            >
-              <Menu.ItemTitle>Focus Existing Input</Menu.ItemTitle>
-            </Menu.Item>
+            {actions.map(({ id, name, select }) => (
+              <Menu.Item
+                key={id}
+                testID={id}
+                textValue={name}
+                onPress={select}
+                px={8}
+                py={6}
+                bg="focus:background-hover"
+              >
+                <Menu.ItemTitle>{name}</Menu.ItemTitle>
+              </Menu.Item>
+            ))}
           </Menu.Content>
         </Menu.Portal>
       </Menu>
-
-      {showInput && (
-        <Input
-          ref={inputRef as any}
-          data-testid="dynamic-input"
-          placeholder="I should be focused"
-          autoFocus
-        />
+      {editing && (
+        <Input testID="dynamic-input" aria-label="Note" placeholder="Note" autoFocus />
       )}
-
-      <Input data-testid="always-visible-input" placeholder="Always visible input" />
+      <Input
+        ref={existingField}
+        testID="always-visible-input"
+        aria-label="Title"
+        placeholder="Title"
+      />
     </YStack>
   )
 }

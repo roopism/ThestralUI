@@ -1,14 +1,9 @@
-import { Text as ThestralUIText, styled } from 'thestralui'
+import { styled, Text } from 'thestralui'
 
-export const FontTokensInVariants = styled(ThestralUIText, {
-  borderRadius: 100_000_000,
-
+export const FontTokensInVariants = styled(Text, {
+  displayName: 'MonospaceHeadingProbe',
   variants: {
-    type: {
-      H1: {
-        fontFamily: 'monospace',
-        fontSize: '1',
-      },
-    },
+    type: { H1: { fontSize: '1', fontFamily: 'monospace' } },
   } as const,
+  defaultVariants: { type: 'H1' },
 })

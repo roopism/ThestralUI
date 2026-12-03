@@ -1,169 +1,99 @@
+import { type ReactNode, useState } from 'react'
 import { ChevronRight } from '@thestralui/local-icons'
-import { Menu } from '@thestralui/menu'
-import React from 'react'
-import { Text, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { Button, Menu, Text, YStack } from 'thestralui'
+import { CommandRow } from './MenuSubCase'
 
-/**
- * Tests that deeply nested submenus (3 levels) cascade in the same direction
- * rather than flipping back and overlapping the root menu.
- *
- * The trigger is positioned toward the right so that the nested submenu
- * is forced to make a flip decision when viewport is narrow enough.
- */
-export function MenuSubNestedPositionCase() {
-  const [subOpen, setSubOpen] = React.useState(false)
-  const [nestedOpen, setNestedOpen] = React.useState(false)
-
+function Branch({
+  prefix,
+  label,
+  open,
+  onOpenChange,
+  zIndex,
+  children,
+}: {
+  prefix: string
+  label: string
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  zIndex: number
+  children: ReactNode
+}) {
   return (
-    <YStack padding="4" minHeight={600}>
+    <Menu.Sub open={open} onOpenChange={onOpenChange}>
+      <Menu.SubTrigger
+        id={`${prefix}-trigger`}
+        textValue={label}
+        justifyContent="space-between"
+        px={12}
+        py={8}
+        bg="focus:background-hover"
+      >
+        <Menu.ItemTitle>{label}</Menu.ItemTitle>
+        <ChevronRight size={14} color="color-10" />
+      </Menu.SubTrigger>
+      <Menu.Portal zIndex={zIndex}>
+        <Menu.SubContent
+          id={`${prefix}-content`}
+          minWidth={180}
+          p="2"
+          bg="background"
+          borderWidth={1}
+          borderColor="border-color"
+        >
+          {children}
+        </Menu.SubContent>
+      </Menu.Portal>
+    </Menu.Sub>
+  )
+}
+
+export function MenuSubNestedPositionCase() {
+  const [section, setSection] = useState(false)
+  const [format, setFormat] = useState(false)
+  return (
+    <YStack p="4" minHeight={600}>
       <YStack alignItems="flex-end" paddingRight={100}>
         <Menu placement="bottom-start" offset={4}>
           <Menu.Trigger asChild>
-            <Button id="menu-trigger">Open Menu</Button>
+            <Button id="menu-trigger">Publishing commands</Button>
           </Menu.Trigger>
-
           <Menu.Portal zIndex={100}>
             <Menu.Content
               id="menu-content"
-              p="2"
               minWidth={180}
+              p="2"
+              bg="background"
               borderWidth={1}
               borderColor="border-color"
-              bg="background"
-              boxShadow="0 4px 12px shadow-color"
             >
-              <Menu.Item
-                key="item-1"
-                id="item-1"
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
+              <CommandRow id="item-1" label="Preview" />
+              <Branch
+                prefix="sub"
+                label="Export"
+                open={section}
+                onOpenChange={setSection}
+                zIndex={200}
               >
-                <Menu.ItemTitle>Item 1</Menu.ItemTitle>
-              </Menu.Item>
-
-              <Menu.Sub open={subOpen} onOpenChange={setSubOpen}>
-                <Menu.SubTrigger
-                  key="sub-trigger"
-                  id="sub-trigger"
-                  justify="space-between"
-                  bg="focus:background-hover"
-                  textValue="More"
-                  style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
+                <CommandRow id="sub-item-1" label="Print" />
+                <Branch
+                  prefix="nested"
+                  label="Format"
+                  open={format}
+                  onOpenChange={setFormat}
+                  zIndex={300}
                 >
-                  <Menu.ItemTitle>More</Menu.ItemTitle>
-                  <ChevronRight size={14} color="color-10" />
-                </Menu.SubTrigger>
-
-                <Menu.Portal zIndex={200}>
-                  <Menu.SubContent
-                    id="sub-content"
-                    bg="background"
-                    p="2"
-                    minWidth={180}
-                    borderWidth={1}
-                    borderColor="border-color"
-                    boxShadow="0 4px 12px shadow-color"
-                  >
-                    <Menu.Item
-                      key="sub-item-1"
-                      id="sub-item-1"
-                      style={{
-                        paddingHorizontal: 12,
-                        paddingVertical: 8,
-                        borderRadius: 4,
-                      }}
-                      bg="focus:background-hover"
-                    >
-                      <Menu.ItemTitle>Sub Item 1</Menu.ItemTitle>
-                    </Menu.Item>
-
-                    <Menu.Sub open={nestedOpen} onOpenChange={setNestedOpen}>
-                      <Menu.SubTrigger
-                        key="nested-trigger"
-                        id="nested-trigger"
-                        justify="space-between"
-                        bg="focus:background-hover"
-                        textValue="Even More"
-                        style={{
-                          paddingHorizontal: 12,
-                          paddingVertical: 8,
-                          borderRadius: 4,
-                        }}
-                      >
-                        <Menu.ItemTitle>Even More</Menu.ItemTitle>
-                        <ChevronRight size={14} color="color-10" />
-                      </Menu.SubTrigger>
-
-                      <Menu.Portal zIndex={300}>
-                        <Menu.SubContent
-                          id="nested-content"
-                          bg="background"
-                          p="2"
-                          minWidth={180}
-                          borderWidth={1}
-                          borderColor="border-color"
-                          boxShadow="0 4px 12px shadow-color"
-                        >
-                          <Menu.Item
-                            key="nested-item-1"
-                            id="nested-item-1"
-                            style={{
-                              paddingHorizontal: 12,
-                              paddingVertical: 8,
-                              borderRadius: 4,
-                            }}
-                            bg="focus:background-hover"
-                          >
-                            <Menu.ItemTitle>Nested Item 1</Menu.ItemTitle>
-                          </Menu.Item>
-                          <Menu.Item
-                            key="nested-item-2"
-                            id="nested-item-2"
-                            style={{
-                              paddingHorizontal: 12,
-                              paddingVertical: 8,
-                              borderRadius: 4,
-                            }}
-                            bg="focus:background-hover"
-                          >
-                            <Menu.ItemTitle>Nested Item 2</Menu.ItemTitle>
-                          </Menu.Item>
-                        </Menu.SubContent>
-                      </Menu.Portal>
-                    </Menu.Sub>
-
-                    <Menu.Item
-                      key="sub-item-2"
-                      id="sub-item-2"
-                      style={{
-                        paddingHorizontal: 12,
-                        paddingVertical: 8,
-                        borderRadius: 4,
-                      }}
-                      bg="focus:background-hover"
-                    >
-                      <Menu.ItemTitle>Sub Item 2</Menu.ItemTitle>
-                    </Menu.Item>
-                  </Menu.SubContent>
-                </Menu.Portal>
-              </Menu.Sub>
-
-              <Menu.Item
-                key="item-2"
-                id="item-2"
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>Item 2</Menu.ItemTitle>
-              </Menu.Item>
+                  <CommandRow id="nested-item-1" label="Plain text" />
+                  <CommandRow id="nested-item-2" label="Rich text" />
+                </Branch>
+                <CommandRow id="sub-item-2" label="Download" />
+              </Branch>
+              <CommandRow id="item-2" label="Close" />
             </Menu.Content>
           </Menu.Portal>
         </Menu>
       </YStack>
-
       <Text id="sub-state" marginTop="4">
-        Sub: {subOpen ? 'open' : 'closed'} | Nested: {nestedOpen ? 'open' : 'closed'}
+        Sub: {section ? 'open' : 'closed'} | Nested: {format ? 'open' : 'closed'}
       </Text>
     </YStack>
   )

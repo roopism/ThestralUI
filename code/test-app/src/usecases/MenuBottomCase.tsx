@@ -1,51 +1,14 @@
-import { Menu } from '@thestralui/menu'
-import { YStack } from 'thestralui'
-import { Button } from '../components/Button'
-
-/**
- * Menu bottom placement test - menu opens below trigger and stays there
- */
-
-const ITEM_COUNT = 20
+import { Button, Menu, YStack } from 'thestralui'
+import { ScrollableMenuEntries } from './MenuAutoResizeCase'
 
 export function MenuBottomCase() {
   return (
-    <YStack
-      data-testid="container"
-      height="web:100vh"
-      justifyContent="flex-start"
-      alignItems="center"
-      paddingTop="8"
-    >
-      <Menu placement="bottom-start" stayInFrame allowFlip={false}>
+    <YStack testID="container" height="web:100vh" paddingTop="8" alignItems="center">
+      <Menu placement="bottom-start" allowFlip={false} stayInFrame>
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu Below</Button>
+          <Button testID="menu-trigger">Browse below</Button>
         </Menu.Trigger>
-
-        <Menu.Portal zIndex={100}>
-          <Menu.Content
-            data-testid="menu-content"
-            minWidth={200}
-            borderWidth={1}
-            borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
-            padding="2"
-          >
-            <Menu.ScrollView data-testid="menu-scroll-view">
-              {Array.from({ length: ITEM_COUNT }).map((_, i) => (
-                <Menu.Item
-                  data-testid={`menu-item-${i + 1}`}
-                  key={`item-${i}`}
-                  textValue={`Item ${i + 1}`}
-                  style={{ paddingHorizontal: 8, paddingVertical: 6, borderRadius: 4 }}
-                  backgroundColor="focus:background-hover"
-                >
-                  <Menu.ItemTitle>Item {i + 1}</Menu.ItemTitle>
-                </Menu.Item>
-              ))}
-            </Menu.ScrollView>
-          </Menu.Content>
-        </Menu.Portal>
+        <ScrollableMenuEntries count={20} />
       </Menu>
     </YStack>
   )

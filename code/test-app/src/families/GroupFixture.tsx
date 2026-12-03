@@ -19,12 +19,16 @@ export function GroupFixture() {
           <Button size="lg">Right</Button>
         </XGroup.Item>
       </XGroup>
-      <YGroup>
+      <YGroup role="list">
         <YGroup.Item>
           <ListItem title="First entry" />
         </YGroup.Item>
         <YGroup.Item>
-          <ListItem title="Second entry" subTitle="Item details" />
+          <ListItem
+            title="Second entry"
+            subTitle="Item details"
+            textProps={{ opacity: 0.7 }}
+          />
         </YGroup.Item>
       </YGroup>
     </YStack>

@@ -1,29 +1,21 @@
-import { View } from '@thestralui/core'
+import { View } from 'thestralui'
 
-export function StyleProp(test) {
+const gradient = 'radial-gradient(var(--color-9), transparent 70%)'
+
+export function StyleProp() {
   return (
     <>
-      <View
-        testID="style-prop"
-        style={{
-          background: 'radial-gradient(var(--color-9), transparent 70%)',
-        }}
-      />
+      <style>{'.style-probe-surface { background-color: red; }'}</style>
+      <View testID="style-prop" style={{ background: gradient }} />
       <View
         testID="class-name"
-        className="test-bg"
-        pointerEvents={!test ? 'none' : 'auto'}
-        cursor="pointer"
-        onPress={() => {}}
+        className="style-probe-surface"
         width={100}
         height={100}
+        cursor="pointer"
+        pointerEvents="auto"
+        onPress={() => {}}
       />
-      <style
-        type="text/css"
-        dangerouslySetInnerHTML={{
-          __html: `.test-bg { background: red; }`,
-        }}
-      ></style>
     </>
   )
 }

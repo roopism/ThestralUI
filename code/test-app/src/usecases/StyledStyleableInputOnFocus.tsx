@@ -1,32 +1,27 @@
-import React from 'react'
-import { Input, createStyledHOC, styled } from 'thestralui'
+import { useState } from 'react'
+import { createStyledHOC, Input, styled } from 'thestralui'
 
 const StyledInput = styled(Input, {
-  borderColor: 'red',
-  borderWidth: 5,
-
   variants: {
-    test: {
-      true: {
-        borderWidth: 'focus:10px',
-        borderColor: 'focus:blue',
-      },
+    emphasis: {
+      strong: { borderWidth: '5px focus:10px', borderColor: 'red focus:blue' },
     },
   } as const,
 })
-
-const MyComponent = createStyledHOC(StyledInput, (props, ref) => (
-  <StyledInput ref={ref as any} {...props} />
-))
+const FocusForwarder = createStyledHOC(StyledInput, function ForwardField(props, ref) {
+  return <StyledInput {...props} ref={ref} />
+})
 
 export function StyledStyleableInputOnFocus() {
-  const [onFocus, setOnFocus] = React.useState(false)
+  const [active, setActive] = useState(false)
   return (
-    <MyComponent
-      test
-      data-onfocus={onFocus}
+    <FocusForwarder
       id="onFocus"
-      onFocus={() => setOnFocus(true)}
+      aria-label="Wrapped editor"
+      emphasis="strong"
+      data-onfocus={active}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
     />
   )
 }

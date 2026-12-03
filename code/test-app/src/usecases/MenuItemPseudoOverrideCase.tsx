@@ -1,97 +1,63 @@
-import { Menu } from '@thestralui/menu'
-import { styled, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { type ReactNode } from 'react'
+import { Button, Menu, styled, YStack } from 'thestralui'
 
-const menuItemStyle = {
-  gap: '2-5',
-  px: '2',
+const states =
+  'rgba(0,0,0,0) hover:rgb(0, 0, 255) press:rgb(0, 255, 0) focus:rgb(255, 0, 0)'
+const frame = {
   height: 36,
-  alignItems: 'center',
-  cursor: 'default',
-  flexDirection: 'row',
-  borderRadius: '2',
-  backgroundColor:
-    'rgba(0,0,0,0) hover:rgb(0, 0, 255) press:rgb(0, 255, 0) focus:rgb(255, 0, 0)',
-} as const
-
-const menuItemStyleWithShorthands = {
-  gap: '2-5',
   px: '2',
-  height: 36,
-  alignItems: 'center',
-  cursor: 'default',
+  gap: '2-5',
   flexDirection: 'row',
+  alignItems: 'center',
   borderRadius: '2',
-  bg: 'rgba(0,0,0,0) hover:rgb(0, 0, 255) press:rgb(0, 255, 0) focus:rgb(255, 0, 0)',
+  cursor: 'default',
 } as const
+const longhand = { ...frame, backgroundColor: states }
+const shorthand = { ...frame, bg: states }
+const ColoredCommand = styled(Menu.Item, longhand)
 
-const StyledMenuItem = styled(Menu.Item, menuItemStyle)
+function Palette({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <Menu offset={8} placement="bottom-start">
+      <Menu.Trigger asChild>
+        <Button testID={`${name}-trigger`}>{name} palette</Button>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content testID={`${name}-content`}>{children}</Menu.Content>
+      </Menu.Portal>
+    </Menu>
+  )
+}
 
 export function MenuItemPseudoOverrideCase() {
   return (
-    <YStack padding="4" gap="4">
-      <Menu placement="bottom-start" offset={8}>
-        <Menu.Trigger asChild>
-          <Button data-testid="spread-trigger">Open Menu (Spread Style)</Button>
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Content data-testid="spread-content">
-            <Menu.Item key="item-1" data-testid="spread-item" {...menuItemStyle}>
-              <Menu.ItemTitle>Spread Style Item</Menu.ItemTitle>
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
-
-      <Menu placement="bottom-start" offset={8}>
-        <Menu.Trigger asChild>
-          <Button data-testid="custom-trigger">Open Menu (Direct Props)</Button>
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Content data-testid="custom-content">
-            <Menu.Item
-              key="item-1"
-              data-testid="custom-item"
-              backgroundColor="hover:rgb(0, 0, 255) press:rgb(0, 255, 0) focus:rgb(255, 0, 0)"
-            >
-              <Menu.ItemTitle>Custom Pseudo Item</Menu.ItemTitle>
-            </Menu.Item>
-            <Menu.Item key="item-2" data-testid="default-item">
-              <Menu.ItemTitle>Default Item</Menu.ItemTitle>
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
-
-      <Menu placement="bottom-start" offset={8}>
-        <Menu.Trigger asChild>
-          <Button data-testid="shorthand-trigger">Open Menu (Shorthands)</Button>
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Content data-testid="shorthand-content">
-            <Menu.Item
-              key="item-1"
-              data-testid="shorthand-item"
-              {...menuItemStyleWithShorthands}
-            >
-              <Menu.ItemTitle>Shorthand Style Item</Menu.ItemTitle>
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
-
-      <Menu placement="bottom-start" offset={8}>
-        <Menu.Trigger asChild>
-          <Button data-testid="styled-trigger">Open Menu (styled() Component)</Button>
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Content data-testid="styled-content">
-            <StyledMenuItem key="item-1" data-testid="styled-item">
-              <Menu.ItemTitle>styled() Item</Menu.ItemTitle>
-            </StyledMenuItem>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
+    <YStack p="4" gap="4">
+      <Palette name="spread">
+        <Menu.Item {...longhand} testID="spread-item">
+          <Menu.ItemTitle>Longhand</Menu.ItemTitle>
+        </Menu.Item>
+      </Palette>
+      <Palette name="custom">
+        <Menu.Item
+          testID="custom-item"
+          backgroundColor="hover:rgb(0, 0, 255) press:rgb(0, 255, 0) focus:rgb(255, 0, 0)"
+        >
+          <Menu.ItemTitle>Direct style</Menu.ItemTitle>
+        </Menu.Item>
+        <Menu.Item testID="default-item">
+          <Menu.ItemTitle>Unstyled</Menu.ItemTitle>
+        </Menu.Item>
+      </Palette>
+      <Palette name="shorthand">
+        <Menu.Item {...shorthand} testID="shorthand-item">
+          <Menu.ItemTitle>Short form</Menu.ItemTitle>
+        </Menu.Item>
+      </Palette>
+      <Palette name="styled">
+        <ColoredCommand testID="styled-item">
+          <Menu.ItemTitle>Styled command</Menu.ItemTitle>
+        </ColoredCommand>
+      </Palette>
     </YStack>
   )
 }

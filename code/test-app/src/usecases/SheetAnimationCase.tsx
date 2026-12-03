@@ -1,150 +1,79 @@
-import { useState, useRef, useCallback } from 'react'
-import { Paragraph, Sheet, YStack, XStack } from 'thestralui'
+import { useRef, useState } from 'react'
+import { Paragraph, Sheet, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
-/**
- * Test case for Sheet animation configurations
- * Tests that different animation names and configs produce different animation speeds
- */
-export function SheetAnimationCase() {
-  return (
-    <YStack gap="4" padding="4" flex={1}>
-      {/* Test 1: animation prop only - "quick" */}
-      <SheetTest testId="animation-quick" transition="quick" label='transition="quick"' />
+type TimingSample = { id: string; preset?: 'quick' | 'lazy' | 'slow'; duration?: number }
+const samples: TimingSample[] = [
+  { id: 'animation-quick', preset: 'quick' },
+  { id: 'animation-lazy', preset: 'lazy' },
+  { id: 'animation-slow', preset: 'slow' },
+  { id: 'transitionConfig-only', duration: 100 },
+  { id: 'transitionConfig-slow', duration: 1000 },
+  { id: 'animation-plus-config', preset: 'quick', duration: 1000 },
+]
 
-      {/* Test 2: animation prop only - "lazy" */}
-      <SheetTest testId="animation-lazy" transition="lazy" label='transition="lazy"' />
-
-      {/* Test 3: animation prop only - "slow" */}
-      <SheetTest testId="animation-slow" transition="slow" label='transition="slow"' />
-
-      {/* Test 4: transitionConfig prop only - fast timing */}
-      <SheetTest
-        testId="transitionConfig-only"
-        transitionConfig={{
-          type: 'timing',
-          duration: 100,
-        }}
-        label="transitionConfig only (100ms)"
-      />
-
-      {/* Test 5: transitionConfig prop only - slow timing */}
-      <SheetTest
-        testId="transitionConfig-slow"
-        transitionConfig={{
-          type: 'timing',
-          duration: 1000,
-        }}
-        label="transitionConfig only (1000ms)"
-      />
-
-      {/* Test 6: transition + transitionConfig override (config should win) */}
-      <SheetTest
-        testId="animation-plus-config"
-        transition="quick"
-        transitionConfig={{
-          type: 'timing',
-          duration: 1000,
-        }}
-        label='transition="quick" + transitionConfig (override to 1000ms)'
-      />
-    </YStack>
-  )
-}
-
-interface SheetTestProps {
-  testId: string
-  transition?: string
-  transitionConfig?: {
-    type: 'spring' | 'timing' | 'decay'
-    damping?: number
-    stiffness?: number
-    mass?: number
-    duration?: number
-  }
-  label: string
-}
-
-function SheetTest({ testId, transition, transitionConfig, label }: SheetTestProps) {
+function TimingPanel({ id, preset, duration }: TimingSample) {
   const [open, setOpen] = useState(false)
-  const [lastDuration, setLastDuration] = useState<number | null>(null)
-  const startTimeRef = useRef<number>(0)
-
-  const handleOpen = useCallback(() => {
-    startTimeRef.current = performance.now()
-    setOpen(true)
-  }, [])
-
-  const handleOpenChange = useCallback((isOpen: boolean) => {
-    if (!isOpen && startTimeRef.current > 0) {
-      // Sheet is closing, we already measured open duration
-    }
-    setOpen(isOpen)
-  }, [])
-
-  // Track when sheet frame enters viewport (animation complete)
-  const handleFrameLayout = useCallback(() => {
-    if (open && startTimeRef.current > 0) {
-      const duration = performance.now() - startTimeRef.current
-      setLastDuration(Math.round(duration))
-      startTimeRef.current = 0
-    }
-  }, [open])
-
+  const [elapsed, setElapsed] = useState<number | null>(null)
+  const openedAt = useRef<number | null>(null)
+  const timing =
+    duration === undefined ? undefined : { type: 'timing' as const, duration }
+  const label =
+    duration === undefined
+      ? `${preset} preset`
+      : `${duration}ms timing${preset ? ' with ' + preset : ''}`
   return (
-    <XStack gap="2" alignItems="center" flexWrap="wrap">
+    <XStack gap="2" items="center" flexWrap="wrap">
       <Button
-        onPress={handleOpen}
-        testID={`${testId}-trigger`}
-        data-testid={`${testId}-trigger`}
+        testID={`${id}-trigger`}
+        onPress={() => {
+          openedAt.current = performance.now()
+          setOpen(true)
+        }}
       >
         {label}
       </Button>
-      {lastDuration !== null && (
-        <Paragraph
-          size="2"
-          testID={`${testId}-duration`}
-          data-testid={`${testId}-duration`}
-        >
-          {lastDuration}ms
-        </Paragraph>
-      )}
-
+      {elapsed !== null && <Paragraph testID={`${id}-duration`}>{elapsed}ms</Paragraph>}
       <Sheet
-        open={open}
-        onOpenChange={handleOpenChange}
-        transition={transition as any}
-        transitionConfig={transitionConfig as any}
         modal
+        open={open}
+        onOpenChange={setOpen}
+        transition={preset}
+        transitionConfig={timing}
         dismissOnSnapToBottom
         snapPoints={[40]}
       >
-        <Sheet.Overlay transition={transition as any} opacity="0.5 enter:0 exit:0" />
+        <Sheet.Overlay transition={preset} opacity="0.5 enter:0 exit:0" />
         <Sheet.Container
+          testID={`${id}-frame`}
           padding="4"
-          testID={`${testId}-frame`}
-          data-testid={`${testId}-frame`}
-          onLayout={handleFrameLayout}
+          onLayout={() => {
+            if (open && openedAt.current !== null) {
+              setElapsed(Math.round(performance.now() - openedAt.current))
+              openedAt.current = null
+            }
+          }}
         >
           <Sheet.Background bg="background" />
-          <YStack gap="4">
-            <Paragraph testID={`${testId}-label`} data-testid={`${testId}-label`}>
-              {label}
-            </Paragraph>
-            <Paragraph size="2" color="color-10">
-              Transition: {transition || 'none'}, Config:{' '}
-              {transitionConfig ? JSON.stringify(transitionConfig) : 'none'}
-            </Paragraph>
-            <Button
-              onPress={() => setOpen(false)}
-              testID={`${testId}-close`}
-              data-testid={`${testId}-close`}
-            >
-              Close
+          <YStack gap="3">
+            <Paragraph testID={`${id}-label`}>{label}</Paragraph>
+            <Paragraph>Timing input: {duration ?? preset}</Paragraph>
+            <Button testID={`${id}-close`} onPress={() => setOpen(false)}>
+              Dismiss sample
             </Button>
           </YStack>
         </Sheet.Container>
       </Sheet>
     </XStack>
+  )
+}
+
+export function SheetAnimationCase() {
+  return (
+    <YStack padding="4" gap="3" flex={1}>
+      {samples.map((sample) => (
+        <TimingPanel key={sample.id} {...sample} />
+      ))}
+    </YStack>
   )
 }

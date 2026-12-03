@@ -1,52 +1,39 @@
-import { useState, useCallback } from 'react'
+import { useState } from 'react'
 import { Button, Paragraph, Sheet, YStack } from 'thestralui'
-import type { SheetTransitionEvent } from '@thestralui/sheet'
 
 export function SheetOnAnimationCompleteCase() {
-  const [open, setOpen] = useState(false)
-  const [lastEvent, setLastEvent] = useState('')
-  const [eventCount, setEventCount] = useState(0)
-
-  const handleTransition = useCallback((e: SheetTransitionEvent) => {
-    if (e.phase !== 'end' || e.finished === false) return
-    setLastEvent(e.cause === 'close' ? 'closed' : 'opened')
-    setEventCount((c) => c + 1)
-  }, [])
-
+  const [shown, setShown] = useState(false)
+  const [completed, report] = useState({ count: 0, state: '' })
   return (
-    <YStack gap="4" padding="4">
-      <Button
-        onPress={() => setOpen(true)}
-        testID="sheet-open-trigger"
-        data-testid="sheet-open-trigger"
-      >
-        Open Sheet
+    <YStack gap="2" padding="3">
+      <Paragraph testID="event-count">{completed.count}</Paragraph>
+      <Paragraph testID="last-event">{completed.state}</Paragraph>
+      <Button testID="sheet-open-trigger" onPress={() => setShown(true)}>
+        Show panel
       </Button>
-
-      <Paragraph data-testid="last-event">{lastEvent}</Paragraph>
-      <Paragraph data-testid="event-count">{eventCount}</Paragraph>
-
       <Sheet
-        open={open}
-        onOpenChange={setOpen}
-        onTransition={handleTransition}
-        transition="quick"
         modal
+        open={shown}
+        onOpenChange={setShown}
+        snapPoints={[40]}
+        transition="quick"
         dismissOnSnapToBottom
         unmountChildrenWhenHidden
-        snapPoints={[40]}
+        onTransition={({ phase, finished, cause }) => {
+          if (phase === 'end' && finished !== false)
+            report((previous) => ({
+              count: previous.count + 1,
+              state: cause === 'close' ? 'closed' : 'opened',
+            }))
+        }}
       >
         <Sheet.Overlay opacity="0.5 enter:0 exit:0" />
-        <Sheet.Handle data-testid="sheet-handle" height={24} />
-        <Sheet.Container padding="4" data-testid="sheet-frame">
-          <Sheet.Background bg="background" />
-          <Paragraph>Sheet content</Paragraph>
-          <Button
-            onPress={() => setOpen(false)}
-            testID="sheet-close"
-            data-testid="sheet-close"
-          >
-            Close
+        <Sheet.Handle testID="sheet-handle" height={24} />
+        <Sheet.Container testID="sheet-frame" padding="3">
+          <Sheet.Background />
+          <Paragraph>Transition target</Paragraph>
+          <Button testID="sheet-close" onPress={() => setShown(false)}>
+            Dismiss panel
           </Button>
         </Sheet.Container>
       </Sheet>

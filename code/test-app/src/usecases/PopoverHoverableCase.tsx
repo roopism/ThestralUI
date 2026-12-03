@@ -106,7 +106,7 @@ export function PopoverHoverableExitAnimCase() {
   return (
     <YStack p="10" items="center" gap="4">
       <SizableText>Pointer exit duration</SizableText>
-      <XStack id="away-target" position="absolute" bottom="4" left="4" opacity={0.01}>
+      <XStack id="away-target" position="absolute" bottom="4" left="4">
         <SizableText>Outside target</SizableText>
       </XStack>
       <PointerPopup

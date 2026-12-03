@@ -1,44 +1,34 @@
-import { Menu } from '@thestralui/menu'
-import { Button, Text, XStack, YStack } from 'thestralui'
+import { Button, Menu, Text, XStack, YStack } from 'thestralui'
 
 export function MenuMultiTriggerCase() {
   return (
-    <YStack padding="4" gap="4">
-      <Text>Test: 3 triggers sharing one Menu content</Text>
-
+    <YStack p="4" gap="4">
+      <Text>Shared entry commands</Text>
       <Menu placement="bottom-start">
         <XStack gap="4">
           <Menu.Trigger asChild>
-            <Button data-testid="trigger-a">Trigger A</Button>
+            <Button testID="trigger-a">Inbox</Button>
           </Menu.Trigger>
-
           <Menu.Trigger asChild>
-            <Button data-testid="trigger-b">Trigger B</Button>
+            <Button testID="trigger-b">Outbox</Button>
           </Menu.Trigger>
-
           <Menu.Trigger asChild>
-            <Button data-testid="trigger-c">Trigger C</Button>
+            <Button testID="trigger-c">Archive</Button>
           </Menu.Trigger>
         </XStack>
-
         <Menu.Portal>
           <Menu.Content
-            data-testid="menu-content"
-            p="2"
+            testID="menu-content"
             minWidth={180}
+            p="2"
             borderWidth={1}
             borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
           >
-            <Menu.Item data-testid="menu-item-1" key="i1" textValue="Item One">
-              <Menu.ItemTitle>Item One</Menu.ItemTitle>
-            </Menu.Item>
-            <Menu.Item data-testid="menu-item-2" key="i2" textValue="Item Two">
-              <Menu.ItemTitle>Item Two</Menu.ItemTitle>
-            </Menu.Item>
-            <Menu.Item data-testid="menu-item-3" key="i3" textValue="Item Three">
-              <Menu.ItemTitle>Item Three</Menu.ItemTitle>
-            </Menu.Item>
+            {['Sort', 'Filter', 'Find'].map((label, i) => (
+              <Menu.Item key={label} testID={`menu-item-${i + 1}`} textValue={label}>
+                <Menu.ItemTitle>{label}</Menu.ItemTitle>
+              </Menu.Item>
+            ))}
           </Menu.Content>
         </Menu.Portal>
       </Menu>

@@ -1,60 +1,60 @@
-import { Image } from '@thestralui/image'
 import { Text, View, XStack, YStack } from 'thestralui'
-
+import { Image } from 'thestralui/unstyled'
 import { TEST_IMAGE_WIDE } from './testImage'
 
-// Wide source image (600x300) into a square box (140x140) so the
-// difference between objectFit values is visually obvious.
-const fits = ['cover', 'contain', 'fill', 'none', 'scale-down'] as const
+const scales = ['contain', 'cover', 'fill', 'scale-down', 'none'] as const
+const anchors = ['left', 'center', 'right', 'top', 'bottom'] as const
 
-// objectPosition: only really renders on web today (and via expo-image on
-// native using contentPosition). The non-keyword native default Image
-// will ignore these; on web they crop/anchor the visible region.
-const positions = ['center', 'top', 'bottom', 'left', 'right'] as const
+function ScaleSample({ scale }: { scale: (typeof scales)[number] }) {
+  return (
+    <YStack gap="1">
+      <Text>{scale}</Text>
+      <View width={140} height={140} overflow="hidden" bg="color-3">
+        <Image
+          id={`fit-${scale}`}
+          alt={`${scale} scale`}
+          objectFit={scale}
+          width={140}
+          height={140}
+          src={TEST_IMAGE_WIDE}
+        />
+      </View>
+    </YStack>
+  )
+}
+
+function AnchorSample({ anchor }: { anchor: (typeof anchors)[number] }) {
+  return (
+    <YStack gap="1">
+      <Text>{anchor}</Text>
+      <View width={140} height={140} overflow="hidden" bg="color-3">
+        <Image
+          id={`pos-${anchor}`}
+          alt={`${anchor} crop`}
+          objectPosition={anchor}
+          objectFit="cover"
+          width={140}
+          height={140}
+          src={TEST_IMAGE_WIDE}
+        />
+      </View>
+    </YStack>
+  )
+}
 
 export function ImageObjectFit() {
   return (
-    <YStack gap="4" padding="4">
-      <Text fontWeight="bold" fontSize="5">
-        Image objectFit
-      </Text>
-
-      <XStack gap="3" flexWrap="wrap">
-        {fits.map((fit) => (
-          <YStack key={fit} width={140} alignItems="center" gap="2">
-            <Text fontSize="2">{fit}</Text>
-            <View width={140} height={140} backgroundColor="gray-200" overflow="hidden">
-              <Image
-                id={`fit-${fit}`}
-                src={TEST_IMAGE_WIDE}
-                width={140}
-                height={140}
-                objectFit={fit}
-              />
-            </View>
-          </YStack>
+    <YStack padding="3" gap="2">
+      <Text>Scaling in a square viewport</Text>
+      <XStack gap="2" flexWrap="wrap">
+        {scales.map((scale) => (
+          <ScaleSample key={scale} scale={scale} />
         ))}
       </XStack>
-
-      <Text fontWeight="bold" fontSize="5">
-        Image objectPosition (objectFit=cover)
-      </Text>
-
-      <XStack gap="3" flexWrap="wrap">
-        {positions.map((pos) => (
-          <YStack key={pos} width={140} alignItems="center" gap="2">
-            <Text fontSize="2">{pos}</Text>
-            <View width={140} height={140} backgroundColor="gray-200" overflow="hidden">
-              <Image
-                id={`pos-${pos}`}
-                src={TEST_IMAGE_WIDE}
-                width={140}
-                height={140}
-                objectFit="cover"
-                objectPosition={pos}
-              />
-            </View>
-          </YStack>
+      <Text>Anchor of the cropped region</Text>
+      <XStack gap="2" flexWrap="wrap">
+        {anchors.map((anchor) => (
+          <AnchorSample key={anchor} anchor={anchor} />
         ))}
       </XStack>
     </YStack>

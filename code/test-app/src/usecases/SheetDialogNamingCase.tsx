@@ -1,40 +1,33 @@
 import { useState } from 'react'
 import { Adapt, Button, Dialog, Sheet, YStack } from 'thestralui'
 
-/**
- * Route-sheet-like composition: a modal Dialog that adapts to a modal Sheet
- * below the max-md breakpoint, with no Title or Description rendered. Both
- * layouts name their dialog with a plain aria-label instead.
- */
 export function SheetDialogNamingCase() {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <YStack padding="4" gap="4" items="center">
-      <Button testID="open-dialog" onPress={() => setOpen(true)}>
-        Open settings
+  const [visible, changeVisibility] = useState(false)
+  const actions = (
+    <YStack padding="2">
+      <Button testID="close-dialog" onPress={() => changeVisibility(false)}>
+        Done
       </Button>
-
-      <Dialog modal open={open} onOpenChange={setOpen}>
+    </YStack>
+  )
+  return (
+    <YStack padding="3">
+      <Button testID="open-dialog" onPress={() => changeVisibility(true)}>
+        Settings
+      </Button>
+      <Dialog open={visible} onOpenChange={changeVisibility} modal>
         <Adapt when="max-md">
-          <Sheet modal dismissOnSnapToBottom aria-label="Trip settings sheet">
+          <Sheet aria-label="Trip settings sheet" modal dismissOnSnapToBottom>
             <Sheet.Overlay />
-            <Sheet.Container p="4" gap="2">
+            <Sheet.Container padding="3">
               <Sheet.Background />
               <Adapt.Contents />
             </Sheet.Container>
           </Sheet>
         </Adapt>
-
         <Dialog.Portal>
           <Dialog.Overlay />
-          <Dialog.Content aria-label="Trip settings dialog">
-            <YStack gap="2" p="4">
-              <Button testID="close-dialog" onPress={() => setOpen(false)}>
-                Close settings
-              </Button>
-            </YStack>
-          </Dialog.Content>
+          <Dialog.Content aria-label="Trip settings dialog">{actions}</Dialog.Content>
         </Dialog.Portal>
       </Dialog>
     </YStack>

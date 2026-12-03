@@ -1,55 +1,29 @@
-import type { GetProps } from 'thestralui'
 import { createStyledHOC, styled, Theme, View } from 'thestralui'
 import { Button } from '../components/Button'
 
-const CustomButtonFrame = styled(Button, {})
+const InheritedFrame = styled(Button, { displayName: 'InheritedAction' })
+const FixedFrame = styled(InheritedFrame, { backgroundColor: 'black' })
+const Caption = styled(Button.Text, { fontWeight: '500' })
 
-const CustomButtonText = styled(Button.Text, {
-  // ...
-})
+const InheritedAction = createStyledHOC(InheritedFrame, ({ children, ...props }, ref) => (
+  <InheritedFrame {...props} ref={ref}>
+    <Caption>{children}</Caption>
+  </InheritedFrame>
+))
+const FixedAction = createStyledHOC(FixedFrame, ({ children, ...props }, ref) => (
+  <FixedFrame {...props} ref={ref}>
+    <Caption color="white">{children}</Caption>
+  </FixedFrame>
+))
 
-export type CustomButtonProps = GetProps<typeof CustomButtonFrame>
-
-export const CustomButton = createStyledHOC(
-  CustomButtonFrame,
-  (propsIn: CustomButtonProps, ref) => {
-    return (
-      <CustomButtonFrame {...propsIn} ref={ref}>
-        <CustomButtonText>{propsIn.children}</CustomButtonText>
-      </CustomButtonFrame>
-    )
-  }
-)
-
-const CustomButtonFrame2 = styled(Button, {
-  displayName: 'Test123',
-  backgroundColor: 'black',
-})
-
-const CustomButtonText2 = styled(Button.Text, {
-  // ...
-})
-
-export type CustomButtonProps2 = GetProps<typeof CustomButtonFrame2>
-
-export const CustomButton2 = createStyledHOC(
-  CustomButtonFrame2,
-  (propsIn: CustomButtonProps2, ref) => {
-    return (
-      <CustomButtonFrame2 {...propsIn} ref={ref}>
-        <CustomButtonText2>{propsIn.children}</CustomButtonText2>
-      </CustomButtonFrame2>
-    )
-  }
-)
-
-export const StyledButtonTheme = () => (
-  <Theme name="green">
-    <Theme name="level2">
-      <View id="test-theme-reference" backgroundColor="background" />
+export function StyledButtonTheme() {
+  return (
+    <Theme name="green">
+      <InheritedAction id="test">Use theme surface</InheritedAction>
+      <FixedAction id="test2">Use explicit surface</FixedAction>
+      <Theme name="level2">
+        <View id="test-theme-reference" backgroundColor="background" />
+      </Theme>
     </Theme>
-    <CustomButton id="test">test2</CustomButton>
-
-    <CustomButton2 id="test2">test2</CustomButton2>
-  </Theme>
-)
+  )
+}

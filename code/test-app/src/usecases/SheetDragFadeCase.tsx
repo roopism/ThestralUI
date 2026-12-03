@@ -1,41 +1,38 @@
-import { useState } from 'react'
-import type { Animated } from 'react-native'
+import { useState, type ComponentType } from 'react'
 import {
   Button,
   Paragraph,
   Sheet,
-  View as ThestralUIView,
+  View,
   YStack,
-  useAnimationDriver,
   useAnimatedNumberStyle,
+  useAnimationDriver,
 } from 'thestralui'
 
-// drag-linked overlay fade built entirely on the public hooks:
-// Sheet.useAnimatedPosition() gives the live translateY, useAnimatedNumberStyle
-// maps it to an opacity worklet. rendered through the driver's animated View so
-// it works on every driver (css re-renders + DOM transition, motion/reanimated
-// run on their own value). no framework-owned fade involved.
-function DragLinkedBackdrop() {
-  const animationDriver = useAnimationDriver()
-  const AnimatedView = (animationDriver['NumberView'] ??
-    animationDriver.View ??
-    ThestralUIView) as typeof Animated.View
+type BackdropProps = {
+  style: unknown
+  transition: 'quick'
+  disableClassName: boolean
+  testID: string
+  'data-testid': string
+}
 
+function Backdrop() {
   const { value, screenSize } = Sheet.useAnimatedPosition()
-
-  const style = useAnimatedNumberStyle(value, (y: number) => {
+  const driver = useAnimationDriver()
+  const numberView = 'NumberView' in driver ? driver.NumberView : undefined
+  const Surface = (numberView ?? driver.View ?? View) as ComponentType<BackdropProps>
+  const opacity = useAnimatedNumberStyle(value, (offset: number) => {
     'worklet'
-    return { opacity: Math.max(0, 0.6 * (1 - y / screenSize)) }
+    const visibleHeight = Math.max(0, screenSize - offset)
+    return { opacity: screenSize ? (0.6 * visibleHeight) / screenSize : 0 }
   })
-
   return (
-    <AnimatedView
-      // @ts-ignore css/motion drivers attach the transition here
-      transition="quick"
-      // @ts-ignore
-      disableClassName
+    <Surface
       testID="drag-fade-backdrop"
       data-testid="drag-fade-backdrop"
+      transition="quick"
+      disableClassName
       style={[
         {
           position: 'absolute',
@@ -43,40 +40,38 @@ function DragLinkedBackdrop() {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: '#000',
+          backgroundColor: 'black',
         },
-        style,
+        opacity,
       ]}
     />
   )
 }
 
 export function SheetDragFadeCase() {
-  const [open, setOpen] = useState(false)
-
+  const [visible, changeVisibility] = useState(false)
   return (
-    <YStack padding="4" gap="4">
-      <Button testID="drag-fade-open" onPress={() => setOpen(true)}>
-        Open drag-fade sheet
+    <YStack gap="2" padding="3">
+      <Button testID="drag-fade-open" onPress={() => changeVisibility(true)}>
+        Show position sample
       </Button>
-
       <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
         snapPoints={[80, 40]}
-        dismissOnSnapToBottom
+        open={visible}
+        onOpenChange={changeVisibility}
         transition="quick"
+        dismissOnSnapToBottom
+        modal
       >
-        <Sheet.Overlay testID="drag-fade-overlay" backgroundColor="transparent">
-          <DragLinkedBackdrop />
+        <Sheet.Overlay backgroundColor="transparent" testID="drag-fade-overlay">
+          <Backdrop />
         </Sheet.Overlay>
-        <Sheet.Handle testID="drag-fade-handle" height={16} backgroundColor="color-8" />
-        <Sheet.Container testID="drag-fade-frame" padding="4" gap="4">
-          <Sheet.Background backgroundColor="background" />
-          <Paragraph>Drag the handle to fade the backdrop.</Paragraph>
-          <Button testID="drag-fade-close" onPress={() => setOpen(false)}>
-            Close
+        <Sheet.Handle height={16} testID="drag-fade-handle" bg="color-8" />
+        <Sheet.Container padding="3" testID="drag-fade-frame">
+          <Sheet.Background />
+          <Paragraph>Backdrop opacity follows the handle.</Paragraph>
+          <Button testID="drag-fade-close" onPress={() => changeVisibility(false)}>
+            Dismiss
           </Button>
         </Sheet.Container>
       </Sheet>

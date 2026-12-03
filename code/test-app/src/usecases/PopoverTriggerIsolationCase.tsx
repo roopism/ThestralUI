@@ -1,19 +1,20 @@
 import { memo, useState } from 'react'
 import { Paragraph, Popover, Text, View, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
-import { useCommitReadout } from '../components/useCommitReadout'
+import { useRenderCount } from '../components/useRenderCount'
 
 const scope = 'shared-counted-triggers'
 const CountedControl = memo(function CountedControl({ number }: { number: number }) {
   const id = 'isolated-trigger-' + number
-  const outputId = useCommitReadout(id)
+  const outputId = id + '-render-count'
+  const count = useRenderCount()
   return (
     <View>
       <Popover.Trigger asChild scope={scope}>
         <Button testID={id}>Target {number}</Button>
       </Popover.Trigger>
       <Text id={outputId} testID={outputId}>
-        renders: 0
+        renders: {count}
       </Text>
     </View>
   )

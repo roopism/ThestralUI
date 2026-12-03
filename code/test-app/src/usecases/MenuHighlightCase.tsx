@@ -1,42 +1,34 @@
-import { YStack, Text } from 'thestralui'
-import { Button } from '../components/Button'
-import { Menu } from '../components/Menu'
+import { Button, Menu, Text, YStack } from 'thestralui'
 
-/**
- * Menu highlight test case
- * Tests that hover and keyboard focus show unified highlighting
- * without conflicts (double highlighting when switching between mouse/keyboard)
- */
 export function MenuHighlightCase() {
   return (
-    <YStack padding="4" gap="4" alignItems="flex-start">
-      <Text>Test: hover and keyboard navigation should show same highlight</Text>
-
+    <YStack p="4" gap="4" alignItems="flex-start">
+      <Text>Choose a marker</Text>
       <Menu placement="bottom-start">
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu</Button>
+          <Button testID="menu-trigger">Markers</Button>
         </Menu.Trigger>
-
         <Menu.Portal zIndex={100}>
           <Menu.Content
-            data-testid="menu-content"
+            testID="menu-content"
             p="2"
             minWidth={200}
+            bg="background"
             borderWidth={1}
             borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
           >
-            <Menu.Item data-testid="menu-item-1" key="item-1" textValue="Item One">
-              <Menu.ItemTitle>Item One</Menu.ItemTitle>
-            </Menu.Item>
-
-            <Menu.Item data-testid="menu-item-2" key="item-2" textValue="Item Two">
-              <Menu.ItemTitle>Item Two</Menu.ItemTitle>
-            </Menu.Item>
-
-            <Menu.Item data-testid="menu-item-3" key="item-3" textValue="Item Three">
-              <Menu.ItemTitle>Item Three</Menu.ItemTitle>
-            </Menu.Item>
+            {['Circle', 'Square', 'Triangle'].map((shape, i) => (
+              <Menu.Item
+                key={shape}
+                testID={`menu-item-${i + 1}`}
+                textValue={shape}
+                px={8}
+                py={6}
+                bg="press:background-press focus:background-hover"
+              >
+                <Menu.ItemTitle>{shape}</Menu.ItemTitle>
+              </Menu.Item>
+            ))}
           </Menu.Content>
         </Menu.Portal>
       </Menu>

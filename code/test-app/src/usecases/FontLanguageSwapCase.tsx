@@ -1,47 +1,29 @@
 import { useState } from 'react'
 import { Button, FontLanguage, Text, YStack } from 'thestralui'
 
-/**
- * Swapping a font face by language.
- *
- * A font key of `body_ja` in the config emits its own rule set behind
- * `.t_lang-body-ja`, and `<FontLanguage body="ja">` puts that class on a
- * wrapper. The part worth testing is that the swap carries the FACE'S OWN
- * METRICS with it — `3` has to mean the ja size and the ja line height inside
- * the wrapper, not the default face's numbers with a different family name
- * painted on. Those come through CSS variables, so only a real browser
- * resolving the cascade can answer it.
- */
 export function FontLanguageSwapCase() {
-  const [japanese, setJapanese] = useState(false)
-
+  const [face, chooseFace] = useState<'ja' | undefined>()
   return (
-    <YStack gap="4" p="4">
-      <Text data-testid="default-face" fontFamily="body" fontSize="3" lineHeight="3">
-        default face
+    <YStack padding="4" gap="3">
+      <Text testID="default-face" fontFamily="body" lineHeight="3" fontSize="3">
+        Default metrics
       </Text>
-
       <FontLanguage body="ja">
-        <Text data-testid="ja-face" fontFamily="body" fontSize="3" lineHeight="3">
-          ja face
+        <Text testID="ja-face" fontFamily="body" lineHeight="3" fontSize="3">
+          日本語
         </Text>
       </FontLanguage>
-
-      {/* the same element, swapped at runtime rather than two static trees */}
-      <Button data-testid="toggle-language" onPress={() => setJapanese((on) => !on)}>
-        toggle
+      <Button
+        testID="toggle-language"
+        onPress={() => chooseFace((current) => (current === 'ja' ? undefined : 'ja'))}
+      >
+        Switch font face
       </Button>
-      {japanese ? (
-        <FontLanguage body="ja">
-          <Text data-testid="swapped-face" fontFamily="body" fontSize="3" lineHeight="3">
-            swapped
-          </Text>
-        </FontLanguage>
-      ) : (
-        <Text data-testid="swapped-face" fontFamily="body" fontSize="3" lineHeight="3">
-          swapped
+      <FontLanguage body={face}>
+        <Text testID="swapped-face" fontFamily="body" lineHeight="3" fontSize="3">
+          Live metrics
         </Text>
-      )}
+      </FontLanguage>
     </YStack>
   )
 }

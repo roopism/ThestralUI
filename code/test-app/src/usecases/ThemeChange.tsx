@@ -1,99 +1,61 @@
-import React from 'react'
-import { Button, Card, Square, Theme, YStack, Text } from 'thestralui'
-
+import { memo, useState, type ReactNode } from 'react'
+import { Button, Card, Square, Text, Theme, YStack } from 'thestralui'
 import { TEST_IDS } from '../constants/test-ids'
 
-export function ThemeChange() {
+const palette = [
+  'yellow',
+  'blue',
+  'orange',
+  'green',
+  'purple',
+  'pink',
+  'red',
+  'gray',
+] as const
+const Samples = memo(function Samples({ level }: { level: number }) {
   return (
     <>
-      <Inner level={0}>
-        <Inner level={1}>
-          <Card width={100} height={100} />
-        </Inner>
-      </Inner>
+      <Square size={24} id={`${TEST_IDS.staticSquare}-${level}`} bg="color-10" />
+      <Square
+        size={24}
+        id={`${TEST_IDS.dynamicSquare}-${level}`}
+        bg="color-10"
+        transition={{ preset: 'bouncy', properties: 'backgroundColor' }}
+      />
+      <Button>Inherit palette</Button>
+      <Theme name="accent">
+        <Button>Accent palette</Button>
+      </Theme>
     </>
   )
-}
+})
 
-export function Inner({
-  children,
-  level,
-}: {
-  children?: React.ReactNode
-  level: number
-}) {
-  const themes = [
-    'yellow',
-    'blue',
-    'orange',
-    'green',
-    'purple',
-    'pink',
-    'red',
-    'gray',
-  ] as const
-  const [themeIndex, setThemeIndex] = React.useState(0)
-  const theme = themes[themeIndex]
-
-  const cycleTheme = () => {
-    setThemeIndex((prevIndex) => (prevIndex + 1) % themes.length)
-  }
-
+export function Inner({ level, children }: { level: number; children?: ReactNode }) {
+  const [position, setPosition] = useState(0)
+  const name = palette[position]
   return (
-    <YStack
-      borderWidth={1}
-      borderColor="red"
-      padding="4"
-      alignItems="center"
-      justifyContent="center"
-      gap="5"
-    >
-      <Text id={`${TEST_IDS.themeInfo}-${level}`}>
-        <Text fontWeight="bold">Inner</Text> {JSON.stringify({ theme })}
-      </Text>
-
+    <YStack padding="3" gap="2">
+      <Text id={`${TEST_IDS.themeInfo}-${level}`}>{JSON.stringify({ theme: name })}</Text>
       <Button
         id={`${TEST_IDS.changeThemeButton}-${level}`}
-        onPress={() => {
-          cycleTheme()
-        }}
+        onPress={() => setPosition((index) => (index + 1) % palette.length)}
       >
-        Change Theme
+        Next palette
       </Button>
-
-      <Theme name={theme}>
-        <SandboxThemeChildStatic level={level} />
-        <SandboxThemeChildDynamic level={level} />
-        <YStack gap="2">
-          <Theme name="accent">
-            <Button>Accent</Button>
-          </Theme>
-          <Button>Normal</Button>
-        </YStack>
-
+      <Theme name={name}>
+        <Samples level={level} />
         {children}
       </Theme>
     </YStack>
   )
 }
 
-const SandboxThemeChildStatic = React.memo(({ level }: { level: number }) => {
+export function ThemeChange() {
   return (
-    <Square
-      id={`${TEST_IDS.staticSquare}-${level}`}
-      size={20}
-      backgroundColor="color-10"
-    />
+    <Inner level={0}>
+      <Inner level={1}>
+        <Card width={96} height={96} />
+      </Inner>
+    </Inner>
   )
-})
-
-const SandboxThemeChildDynamic = React.memo(({ level }: { level: number }) => {
-  return (
-    <Square
-      id={`${TEST_IDS.dynamicSquare}-${level}`}
-      transition={{ preset: 'bouncy', properties: 'backgroundColor' }}
-      backgroundColor="color-10"
-      size={20}
-    />
-  )
-})
+}

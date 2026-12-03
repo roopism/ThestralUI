@@ -1,53 +1,53 @@
-import { Menu } from '@thestralui/menu'
-import { YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { Button, Menu, YStack } from 'thestralui'
 
-/**
- * Menu auto-resize test case
- * Tests that menus automatically resize to fit within tight viewport spaces
- * The menu should constrain its height to available space and become scrollable
- */
-
-const ITEM_COUNT = 20
+export function ScrollableMenuEntries({ count }: { count: number }) {
+  return (
+    <Menu.Portal zIndex={100}>
+      <Menu.Content
+        testID="menu-content"
+        minWidth={200}
+        p="2"
+        bg="background"
+        borderWidth={1}
+        borderColor="border-color"
+      >
+        <Menu.ScrollView testID="menu-scroll-view">
+          {Array.from({ length: count }, (_, i) => {
+            const label = `Entry ${i + 1}`
+            return (
+              <Menu.Item
+                key={label}
+                testID={`menu-item-${i + 1}`}
+                textValue={label}
+                px={8}
+                py={6}
+                borderRadius={4}
+                bg="focus:background-hover"
+              >
+                <Menu.ItemTitle>{label}</Menu.ItemTitle>
+              </Menu.Item>
+            )
+          })}
+        </Menu.ScrollView>
+      </Menu.Content>
+    </Menu.Portal>
+  )
+}
 
 export function MenuAutoResizeCase() {
   return (
     <YStack
-      data-testid="container"
+      testID="container"
       height="web:100vh"
+      p="4"
       justifyContent="center"
       alignItems="center"
-      padding="4"
     >
       <Menu placement="bottom-start">
         <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu</Button>
+          <Button testID="menu-trigger">Browse entries</Button>
         </Menu.Trigger>
-
-        <Menu.Portal zIndex={100}>
-          <Menu.Content
-            data-testid="menu-content"
-            minWidth={200}
-            borderWidth={1}
-            borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
-            padding="2"
-          >
-            <Menu.ScrollView data-testid="menu-scroll-view">
-              {Array.from({ length: ITEM_COUNT }).map((_, i) => (
-                <Menu.Item
-                  data-testid={`menu-item-${i + 1}`}
-                  key={`item-${i}`}
-                  textValue={`Item ${i + 1}`}
-                  style={{ paddingHorizontal: 8, paddingVertical: 6, borderRadius: 4 }}
-                  backgroundColor="focus:background-hover"
-                >
-                  <Menu.ItemTitle>Item {i + 1}</Menu.ItemTitle>
-                </Menu.Item>
-              ))}
-            </Menu.ScrollView>
-          </Menu.Content>
-        </Menu.Portal>
+        <ScrollableMenuEntries count={20} />
       </Menu>
     </YStack>
   )

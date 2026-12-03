@@ -1,64 +1,39 @@
-import { ContextMenu } from '@thestralui/context-menu'
-import React from 'react'
-import { YStack } from 'thestralui'
-import { Button } from '../components/Button'
-
-/**
- * ContextMenu with a controlled `open`.
- *
- * The provider state and the inner menu have to agree: the trigger's
- * data-state is read off the provider, the content off the menu.
- */
-
-function ControlledContextMenu({
-  id,
-  open,
-  onOpenChange,
-}: {
-  id: string
-  open: boolean
-  onOpenChange?: (open: boolean) => void
-}) {
-  return (
-    <ContextMenu open={open} onOpenChange={onOpenChange}>
-      <ContextMenu.Trigger data-testid={`${id}-trigger`} p="4" borderWidth={1}>
-        right click {id}
-      </ContextMenu.Trigger>
-
-      <ContextMenu.Portal zIndex={100}>
-        <ContextMenu.Content
-          data-testid={`${id}-content`}
-          p="2"
-          minW={160}
-          borderWidth={1}
-        >
-          <ContextMenu.Item
-            data-testid={`${id}-item-1`}
-            key="item-1"
-            textValue="One"
-            style={{ paddingHorizontal: 8, paddingVertical: 6 }}
-          >
-            <ContextMenu.ItemTitle>One</ContextMenu.ItemTitle>
-          </ContextMenu.Item>
-        </ContextMenu.Content>
-      </ContextMenu.Portal>
-    </ContextMenu>
-  )
-}
+import { useState } from 'react'
+import { Button, ContextMenu, YStack } from 'thestralui'
 
 export function ContextMenuControlledCase() {
-  const [open, setOpen] = React.useState(false)
+  const [visible, setVisible] = useState(false)
 
   return (
-    <YStack padding="4" gap="4">
-      {/* a caller that never lets it open */}
-      <ControlledContextMenu id="pinned" open={false} />
-
-      {/* a caller that opens it without the trigger being right clicked */}
-      <Button data-testid="open-button" onPress={() => setOpen(true)}>
-        open controlled
-      </Button>
-      <ControlledContextMenu id="controlled" open={open} onOpenChange={setOpen} />
+    <YStack p="4" gap="4">
+      {(['pinned', 'controlled'] as const).map((mode) => (
+        <ContextMenu
+          key={mode}
+          open={mode === 'controlled' && visible}
+          onOpenChange={mode === 'controlled' ? setVisible : undefined}
+        >
+          {mode === 'controlled' && (
+            <Button testID="open-button" onPress={() => setVisible(true)}>
+              Show commands
+            </Button>
+          )}
+          <ContextMenu.Trigger testID={`${mode}-trigger`} padding="4" borderWidth={1}>
+            {mode === 'pinned' ? 'Read-only surface' : 'Command surface'}
+          </ContextMenu.Trigger>
+          <ContextMenu.Portal zIndex={100}>
+            <ContextMenu.Content
+              testID={`${mode}-content`}
+              padding="2"
+              minWidth={160}
+              borderWidth={1}
+            >
+              <ContextMenu.Item testID={`${mode}-item-1`} textValue="One" px={8} py={6}>
+                <ContextMenu.ItemTitle>One</ContextMenu.ItemTitle>
+              </ContextMenu.Item>
+            </ContextMenu.Content>
+          </ContextMenu.Portal>
+        </ContextMenu>
+      ))}
     </YStack>
   )
 }

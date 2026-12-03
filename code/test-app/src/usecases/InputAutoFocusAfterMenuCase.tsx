@@ -1,105 +1,90 @@
-import { Menu } from '@thestralui/menu'
-import { Input } from '@thestralui/input'
-import { Button, YStack, Text } from 'thestralui'
-import { useState, useRef } from 'react'
+import { type ComponentProps, type ComponentRef, useRef, useState } from 'react'
+import { Button, Input, Menu, Text, YStack } from 'thestralui'
 
-/**
- * tests that Input autoFocus works both standalone and after a menu closes,
- * and that onCloseAutoFocus cancellation properly prevents focus restoration.
- */
-export function InputAutoFocusAfterMenuCase() {
-  const [showInput, setShowInput] = useState(false)
-  const [preventDefaultFocusTarget, setPreventDefaultFocusTarget] = useState('')
-  const customInputRef = useRef<HTMLInputElement>(null) as any
-
+function FieldMenu({
+  triggerId,
+  itemId,
+  title,
+  contentId,
+  onPress,
+  onCloseAutoFocus,
+}: {
+  triggerId: string
+  contentId: string
+  itemId: string
+  title: string
+  onPress?: () => void
+  onCloseAutoFocus?: ComponentProps<typeof Menu.Content>['onCloseAutoFocus']
+}) {
   return (
-    <YStack padding="4" gap="4" alignItems="flex-start">
-      {/* standalone autoFocus test */}
+    <Menu placement="bottom-start">
+      <Menu.Trigger asChild>
+        <Button testID={triggerId}>{title}</Button>
+      </Menu.Trigger>
+      <Menu.Portal zIndex={100}>
+        <Menu.Content
+          testID={contentId}
+          onCloseAutoFocus={onCloseAutoFocus}
+          minWidth={200}
+          p="2"
+          borderWidth={1}
+          borderColor="border-color"
+        >
+          <Menu.Item testID={itemId} textValue={title} onPress={onPress}>
+            <Menu.ItemTitle>{title}</Menu.ItemTitle>
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu>
+  )
+}
+
+export function InputAutoFocusAfterMenuCase() {
+  const [visible, setVisible] = useState(false)
+  const [redirected, setRedirected] = useState(false)
+  const destination = useRef<ComponentRef<typeof Input>>(null)
+  return (
+    <YStack p="4" gap="4" alignItems="flex-start">
       <Input
-        data-testid="autofocus-input"
-        placeholder="Should be auto-focused"
+        testID="autofocus-input"
         autoFocus
+        aria-label="Working title"
+        placeholder="Working title"
       />
-
-      {/* menu -> input transition test */}
-      <Menu placement="bottom-start">
-        <Menu.Trigger asChild>
-          <Button data-testid="menu-trigger">Open Menu</Button>
-        </Menu.Trigger>
-
-        <Menu.Portal zIndex={100}>
-          <Menu.Content
-            data-testid="menu-content"
-            p="2"
-            minWidth={200}
-            borderWidth={1}
-            borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
-          >
-            <Menu.Item
-              data-testid="menu-item-show-input"
-              key="show-input"
-              textValue="Show Input"
-              onPress={() => setShowInput(true)}
-            >
-              <Menu.ItemTitle>Show Input</Menu.ItemTitle>
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
-
-      {showInput && (
+      <FieldMenu
+        triggerId="menu-trigger"
+        contentId="menu-content"
+        itemId="menu-item-show-input"
+        title="Add caption"
+        onPress={() => setVisible(true)}
+      />
+      {visible && (
         <Input
-          data-testid="after-menu-input"
-          placeholder="Should focus after menu closes"
+          testID="after-menu-input"
           autoFocus
+          aria-label="Caption"
+          placeholder="Caption"
         />
       )}
-
-      {/* onCloseAutoFocus cancellation test: prevent focus restore + manually focus a custom target */}
       <Input
-        ref={customInputRef}
-        data-testid="custom-focus-target"
-        placeholder="Custom focus target"
+        ref={destination}
+        testID="custom-focus-target"
+        aria-label="Destination"
+        placeholder="Destination"
       />
-
-      <Menu placement="bottom-start">
-        <Menu.Trigger asChild>
-          <Button data-testid="prevent-default-trigger">
-            Open Menu (preventDefault)
-          </Button>
-        </Menu.Trigger>
-
-        <Menu.Portal zIndex={100}>
-          <Menu.Content
-            data-testid="prevent-default-menu-content"
-            p="2"
-            minWidth={200}
-            borderWidth={1}
-            borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
-            onCloseAutoFocus={(event) => {
-              event.cancel()
-              // manually focus a custom target instead of the trigger
-              customInputRef.current?.focus()
-              setPreventDefaultFocusTarget('custom-focused')
-            }}
-          >
-            <Menu.Item
-              data-testid="prevent-default-menu-item"
-              key="close"
-              textValue="Close"
-            >
-              <Menu.ItemTitle>Close & Focus Custom</Menu.ItemTitle>
-            </Menu.Item>
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu>
-
-      <Text data-testid="input-visible">
-        {showInput ? 'input-visible' : 'input-hidden'}
-      </Text>
-      <Text data-testid="prevent-default-status">{preventDefaultFocusTarget}</Text>
+      <FieldMenu
+        triggerId="prevent-default-trigger"
+        contentId="prevent-default-menu-content"
+        itemId="prevent-default-menu-item"
+        title="Go to destination"
+        onCloseAutoFocus={(event) => {
+          event.cancel()
+          destination.current?.focus()
+          setRedirected(true)
+        }}
+      />
+      <Text testID="input-visible">{visible ? 'input-visible' : 'input-hidden'}</Text>
+      <Text testID="prevent-default-status">{redirected && 'custom-focused'}</Text>
     </YStack>
   )
 }

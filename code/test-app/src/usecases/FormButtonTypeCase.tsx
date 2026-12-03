@@ -2,32 +2,22 @@ import { useState } from 'react'
 import { Button, Form, Input, Text, YStack } from 'thestralui'
 
 export function FormButtonTypeCase() {
-  const [submitted, setSubmitted] = useState(false)
-  const [buttonClicked, setButtonClicked] = useState(false)
-
+  const [submissions, addSubmission] = useState(0)
+  const [clicks, addClick] = useState(0)
   return (
-    <YStack gap="4" padding="4">
-      <Form
-        onSubmit={() => {
-          setSubmitted(true)
-        }}
-      >
-        <YStack gap="2">
-          <Input data-testid="form-input" placeholder="Press enter to submit" />
-
-          <Button data-testid="regular-button" onPress={() => setButtonClicked(true)}>
-            Regular Button (type=button)
-          </Button>
-
-          <Form.Trigger data-testid="submit-button">
-            Submit Button (type=submit)
-          </Form.Trigger>
-        </YStack>
+    <YStack padding="3" gap="3">
+      <Form onSubmit={() => addSubmission((count) => count + 1)}>
+        <Input testID="form-input" aria-label="Record" />
+        <Button testID="regular-button" onPress={() => addClick((count) => count + 1)}>
+          Check record
+        </Button>
+        <Form.Trigger testID="submit-button">Send record</Form.Trigger>
       </Form>
-
-      <Text data-testid="submit-status">{submitted ? 'submitted' : 'not-submitted'}</Text>
-      <Text data-testid="button-status">
-        {buttonClicked ? 'button-clicked' : 'button-not-clicked'}
+      <Text testID="button-status">
+        {clicks > 0 ? 'button-clicked' : 'button-not-clicked'}
+      </Text>
+      <Text testID="submit-status">
+        {submissions > 0 ? 'submitted' : 'not-submitted'}
       </Text>
     </YStack>
   )

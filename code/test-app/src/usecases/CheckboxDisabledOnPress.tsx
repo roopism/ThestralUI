@@ -1,62 +1,41 @@
-import { Check as CheckIcon } from '@thestralui/local-icons'
+import { Check } from '@thestralui/local-icons'
 import { useState } from 'react'
 import { Checkbox, Label, Paragraph, XStack, YStack } from 'thestralui'
 
-/**
- * Test case for issue #3267
- * Checkbox disabled onPress should be consistent between web and native
- * When disabled=true, onPress should NOT be called on either platform
- */
-export function CheckboxDisabledOnPress() {
-  const [pressCount, setPressCount] = useState(0)
-  const [disabledPressCount, setDisabledPressCount] = useState(0)
-
+function PressSample({ disabled }: { disabled: boolean }) {
+  const [presses, countPress] = useState(0)
+  const name = disabled ? 'Disabled' : 'Enabled'
+  const key = name.toLowerCase()
+  const id = `${key}-checkbox`
   return (
-    <YStack padding="4" gap="4">
-      <Paragraph>Test: Disabled checkbox should NOT trigger onPress</Paragraph>
-
-      {/* Enabled checkbox - onPress SHOULD work */}
-      <XStack gap="4" alignItems="center">
+    <YStack gap="2">
+      <XStack items="center" gap="3">
+        <Label htmlFor={id}>{name} checkbox</Label>
         <Checkbox
-          id="enabled-checkbox"
-          testID="enabled-checkbox"
+          id={id}
+          testID={id}
+          aria-label={`${name} checkbox`}
+          disabled={disabled}
           size="lg"
-          onPress={() => setPressCount((c) => c + 1)}
+          onPress={() => countPress((count) => count + 1)}
         >
           <Checkbox.Indicator>
-            <CheckIcon />
+            <Check />
           </Checkbox.Indicator>
         </Checkbox>
-        <Label htmlFor="enabled-checkbox">Enabled checkbox</Label>
       </XStack>
-      <Paragraph testID="enabled-press-count">
-        Enabled press count: {pressCount}
-      </Paragraph>
+      <Paragraph
+        testID={`${key}-press-count`}
+      >{`${name} press count: ${presses}`}</Paragraph>
+    </YStack>
+  )
+}
 
-      {/* Disabled checkbox - onPress should NOT work */}
-      <XStack gap="4" alignItems="center">
-        <Checkbox
-          id="disabled-checkbox"
-          testID="disabled-checkbox"
-          size="lg"
-          disabled
-          onPress={() => setDisabledPressCount((c) => c + 1)}
-        >
-          <Checkbox.Indicator>
-            <CheckIcon />
-          </Checkbox.Indicator>
-        </Checkbox>
-        <Label htmlFor="disabled-checkbox">Disabled checkbox</Label>
-      </XStack>
-      <Paragraph testID="disabled-press-count">
-        Disabled press count: {disabledPressCount}
-      </Paragraph>
-
-      <Paragraph color="color-10" fontSize="2">
-        Expected: Clicking disabled checkbox should NOT increment the count.
-        {'\n'}
-        Bug: On native, the count was incrementing even when disabled.
-      </Paragraph>
+export function CheckboxDisabledOnPress() {
+  return (
+    <YStack gap="3" padding="4">
+      <PressSample disabled={false} />
+      <PressSample disabled />
     </YStack>
   )
 }

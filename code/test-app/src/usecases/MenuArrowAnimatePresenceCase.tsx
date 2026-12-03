@@ -1,93 +1,72 @@
-/**
- * Test case for Menu arrow visibility with AnimatePresence
- * Issue: Arrow has opacity: 0 applied with Motion driver when wrapped in AnimatePresence
- * Works with CSS driver but not Motion driver
- */
-import { Menu } from '@thestralui/menu'
-import { AnimatePresence, Paragraph, Popover, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { AnimatePresence, Button, Menu, Paragraph, Popover, YStack } from 'thestralui'
 
-// Reproduce the pattern from ~/chat where arrow is wrapped in AnimatePresence
-const PopoverWithAnimatePresenceArrow = () => {
-  return (
-    <Popover offset={10}>
-      <Popover.Trigger asChild>
-        <Button testID="popover-trigger">Open Popover</Button>
-      </Popover.Trigger>
-
-      <Popover.Content
-        y="enter:-4px exit:6px"
-        opacity="enter:0 exit:0"
-        transition="100ms"
-        bg="background"
-        p="4"
-        borderWidth={1}
-        borderColor="border-color"
-        borderRadius="4"
-      >
-        {/* This pattern causes the arrow to have opacity: 0 with Motion driver */}
-        <AnimatePresence>
-          <Popover.Arrow
-            testID="popover-arrow"
-            borderWidth={1}
-            borderColor="border-color"
-            bg="background"
-          />
-        </AnimatePresence>
-        <YStack gap="2">
-          <Button size="sm">Item 1</Button>
-          <Button size="sm">Item 2</Button>
-        </YStack>
-      </Popover.Content>
-    </Popover>
-  )
-}
-
-// Menu with arrow (no AnimatePresence - should work)
-const MenuWithArrow = () => {
-  return (
-    <Menu offset={10}>
-      <Menu.Trigger asChild>
-        <Button testID="menu-trigger">Open Menu</Button>
-      </Menu.Trigger>
-
-      <Menu.Portal>
-        <Menu.Content
-          testID="menu-content"
-          scale="enter:0.9 exit:0.95"
-          opacity="enter:0 exit:0"
-          y="enter:-5px exit:-3px"
-          transition="100ms"
-          borderRadius="4"
-        >
-          <Menu.Arrow testID="menu-arrow" borderWidth={1} borderColor="border-color" />
-          <Menu.Item key="item1">
-            <Menu.ItemTitle>Item 1</Menu.ItemTitle>
-          </Menu.Item>
-          <Menu.Item key="item2">
-            <Menu.ItemTitle>Item 2</Menu.ItemTitle>
-          </Menu.Item>
-        </Menu.Content>
-      </Menu.Portal>
-    </Menu>
-  )
-}
+const alignment = ['Start', 'End']
 
 export function MenuArrowAnimatePresenceCase() {
   return (
-    <YStack gap="4" padding="4" alignItems="center" justifyContent="center" flex={1}>
+    <YStack flex={1} p="4" gap="4" alignItems="center" justifyContent="center">
       <YStack gap="2" alignItems="center">
-        <MenuWithArrow />
-        <Paragraph opacity={0.5} size="2">
-          Menu with Arrow (no AnimatePresence)
-        </Paragraph>
+        <Paragraph>Alignment commands</Paragraph>
+        <Menu offset={10}>
+          <Menu.Trigger asChild>
+            <Button testID="menu-trigger">Alignment</Button>
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Content
+              testID="menu-content"
+              transition="100ms"
+              scale="enter:0.9 exit:0.95"
+              y="enter:-5px exit:-3px"
+              opacity="enter:0 exit:0"
+              borderRadius="4"
+            >
+              <Menu.Arrow
+                testID="menu-arrow"
+                borderColor="border-color"
+                borderWidth={1}
+              />
+              {alignment.map((edge) => (
+                <Menu.Item key={edge} textValue={edge}>
+                  <Menu.ItemTitle>{edge}</Menu.ItemTitle>
+                </Menu.Item>
+              ))}
+            </Menu.Content>
+          </Menu.Portal>
+        </Menu>
       </YStack>
-
       <YStack gap="2" alignItems="center">
-        <PopoverWithAnimatePresenceArrow />
-        <Paragraph opacity={0.5} size="2">
-          Popover with Arrow in AnimatePresence
-        </Paragraph>
+        <Paragraph>Alignment panel</Paragraph>
+        <Popover offset={10}>
+          <Popover.Trigger asChild>
+            <Button testID="popover-trigger">Inspect alignment</Button>
+          </Popover.Trigger>
+          <Popover.Content
+            transition="100ms"
+            y="enter:-4px exit:6px"
+            opacity="enter:0 exit:0"
+            bg="background"
+            p="4"
+            borderWidth={1}
+            borderColor="border-color"
+            borderRadius="4"
+          >
+            <AnimatePresence>
+              <Popover.Arrow
+                testID="popover-arrow"
+                bg="background"
+                borderWidth={1}
+                borderColor="border-color"
+              />
+            </AnimatePresence>
+            <YStack gap="2">
+              {alignment.map((edge) => (
+                <Button key={edge} size="sm">
+                  {edge}
+                </Button>
+              ))}
+            </YStack>
+          </Popover.Content>
+        </Popover>
       </YStack>
     </YStack>
   )

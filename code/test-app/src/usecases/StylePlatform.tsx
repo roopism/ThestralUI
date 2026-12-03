@@ -5,15 +5,16 @@ export function StylePlatform() {
     <>
       <View
         id="style-platform"
-        my="web:10px"
         overflowY="web:scroll"
-        backgroundColor="web:red"
+        my="web:10px"
+        bg="web:red"
+        height={48}
       />
       <View
         id="style-platform-hover"
-        width={100}
-        height={100}
-        backgroundColor="blue hover:yellow web:hover:green"
+        bg="blue hover:yellow web:hover:green"
+        width={96}
+        height={48}
       />
     </>
   )

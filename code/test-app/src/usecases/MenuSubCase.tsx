@@ -1,218 +1,149 @@
+import { useState } from 'react'
 import { ChevronRight } from '@thestralui/local-icons'
-import { Menu } from '@thestralui/menu'
-import React from 'react'
-import { H1, Paragraph, Text, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { Button, H1, Menu, Paragraph, Text, YStack } from 'thestralui'
 
-/**
- * Menu Submenu Test Case
- *
- * Tests the safePolygon behavior when moving from a submenu trigger to submenu content.
- * The polygon should allow the mouse to move diagonally from trigger to content without
- * closing the submenu.
- */
-export function MenuSubCase() {
-  const [subMenuOpen, setSubMenuOpen] = React.useState(false)
-  const [nestedSubOpen, setNestedSubOpen] = React.useState(false)
-  const [lastAction, setLastAction] = React.useState<string>('')
-
+export function CommandRow({
+  id,
+  label,
+  choose,
+}: {
+  id: string
+  label: string
+  choose?: (name: string) => void
+}) {
   return (
-    <YStack gap="4" padding="4" maxWidth={800} margin="auto">
+    <Menu.Item
+      id={id}
+      textValue={label}
+      px={12}
+      py={8}
+      borderRadius={4}
+      bg="focus:background-hover"
+      onSelect={() => choose?.(`${label} selected`)}
+    >
+      <Menu.ItemTitle>{label}</Menu.ItemTitle>
+    </Menu.Item>
+  )
+}
+
+function DirectionTrigger({ nested = false }: { nested?: boolean }) {
+  const label = nested ? 'Format' : 'Organize'
+  return (
+    <Menu.SubTrigger
+      id={nested ? 'nested-submenu-trigger' : 'submenu-trigger'}
+      textValue={label}
+      px={12}
+      py={8}
+      borderRadius={4}
+      bg="focus:background-hover"
+      justifyContent="space-between"
+    >
+      <Menu.ItemTitle>{label}</Menu.ItemTitle>
+      <ChevronRight size={14} color="color-10" />
+    </Menu.SubTrigger>
+  )
+}
+
+export function MenuSubCase() {
+  const [open, setOpen] = useState(false)
+  const [nested, setNested] = useState(false)
+  const [last, choose] = useState('None')
+  return (
+    <YStack p="4" gap="4" maxWidth={800} margin="auto">
       <YStack gap="2">
-        <H1>Menu Submenu SafePolygon Test</H1>
-        <Paragraph>
-          This tests that the safePolygon logic works correctly when hovering from a
-          submenu trigger to submenu content. Move your mouse diagonally from the trigger
-          to the submenu - it should not close.
-        </Paragraph>
-        <Text id="last-action" color="color-10">
-          Last action: {lastAction || 'None'}
-        </Text>
-        <Text id="submenu-state" color={`${subMenuOpen ? 'green-600' : 'red-600'}`}>
-          Submenu: {subMenuOpen ? 'Open' : 'Closed'}
-        </Text>
+        <H1>Organize entries</H1>
+        <Paragraph>Move diagonally from a command to its options.</Paragraph>
+        <Text id="last-action">Last action: {last}</Text>
+        <Text id="submenu-state">Submenu: {open ? 'Open' : 'Closed'}</Text>
       </YStack>
-
-      <YStack alignItems="flex-start" gap="4">
-        <Menu allowFlip placement="bottom-start" offset={8}>
+      <YStack alignItems="flex-start">
+        <Menu placement="bottom-start" allowFlip offset={8}>
           <Menu.Trigger asChild>
-            <Button id="menu-trigger">Open Menu</Button>
+            <Button id="menu-trigger">Entry commands</Button>
           </Menu.Trigger>
-
           <Menu.Portal zIndex={100}>
             <Menu.Content
               id="menu-content"
+              minWidth={220}
               p="2"
-              minW={220}
+              bg="background"
               borderWidth={1}
               borderColor="border-color"
-              bg="background"
-              boxShadow="0 4px 12px shadow-color"
             >
-              <Menu.Item
-                key="menu-item-1"
-                id="menu-item-1"
-                onSelect={() => setLastAction('Item 1 selected')}
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>Item 1 (above trigger)</Menu.ItemTitle>
-              </Menu.Item>
-
-              <Menu.Item
-                key="menu-item-2"
-                id="menu-item-2"
-                onSelect={() => setLastAction('Item 2 selected')}
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>Item 2 (above trigger)</Menu.ItemTitle>
-              </Menu.Item>
-
+              {['Pin', 'Rename'].map((label, i) => (
+                <CommandRow
+                  key={label}
+                  id={`menu-item-${i + 1}`}
+                  label={label}
+                  choose={choose}
+                />
+              ))}
               <Menu.Sub
-                open={subMenuOpen}
                 placement="right-start"
-                onOpenChange={(open) => {
-                  setSubMenuOpen(open)
-                  setLastAction(`Submenu ${open ? 'opened' : 'closed'}`)
+                open={open}
+                onOpenChange={(next) => {
+                  setOpen(next)
+                  choose(next ? 'Submenu opened' : 'Submenu closed')
                 }}
               >
-                <Menu.SubTrigger
-                  key="submenu-trigger"
-                  id="submenu-trigger"
-                  justify="space-between"
-                  bg="focus:background-hover"
-                  textValue="Actions"
-                  style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                >
-                  <Menu.ItemTitle>Actions (submenu)</Menu.ItemTitle>
-                  <ChevronRight size={14} color="color-10" />
-                </Menu.SubTrigger>
-
+                <DirectionTrigger />
                 <Menu.Portal zIndex={200}>
                   <Menu.SubContent
                     id="submenu-content"
-                    bg="background"
+                    minWidth={180}
                     p="2"
-                    minW={180}
+                    bg="background"
                     borderWidth={1}
                     borderColor="border-color"
-                    boxShadow="0 4px 12px shadow-color"
                   >
-                    <Menu.Item
-                      key="submenu-item-1"
-                      id="submenu-item-1"
-                      onSelect={() => setLastAction('Sub Item 1 selected')}
-                      style={{
-                        paddingHorizontal: 12,
-                        paddingVertical: 8,
-                        borderRadius: 4,
-                      }}
-                      bg="focus:background-hover"
-                    >
-                      <Menu.ItemTitle>Sub Item 1</Menu.ItemTitle>
-                    </Menu.Item>
-
-                    <Menu.Item
-                      key="submenu-item-2"
-                      id="submenu-item-2"
-                      onSelect={() => setLastAction('Sub Item 2 selected')}
-                      style={{
-                        paddingHorizontal: 12,
-                        paddingVertical: 8,
-                        borderRadius: 4,
-                      }}
-                      bg="focus:background-hover"
-                    >
-                      <Menu.ItemTitle>Sub Item 2</Menu.ItemTitle>
-                    </Menu.Item>
-
+                    {['Move', 'Copy'].map((label, i) => (
+                      <CommandRow
+                        key={label}
+                        id={`submenu-item-${i + 1}`}
+                        label={label}
+                        choose={choose}
+                      />
+                    ))}
                     <Menu.Sub
-                      open={nestedSubOpen}
                       placement="right-start"
-                      onOpenChange={(open) => {
-                        setNestedSubOpen(open)
-                        setLastAction(`Nested submenu ${open ? 'opened' : 'closed'}`)
+                      open={nested}
+                      onOpenChange={(next) => {
+                        setNested(next)
+                        choose(next ? 'Nested submenu opened' : 'Nested submenu closed')
                       }}
                     >
-                      <Menu.SubTrigger
-                        key="nested-submenu-trigger"
-                        id="nested-submenu-trigger"
-                        justify="space-between"
-                        bg="focus:background-hover"
-                        textValue="More"
-                        style={{
-                          paddingHorizontal: 12,
-                          paddingVertical: 8,
-                          borderRadius: 4,
-                        }}
-                      >
-                        <Menu.ItemTitle>More (nested)</Menu.ItemTitle>
-                        <ChevronRight size={14} color="color-10" />
-                      </Menu.SubTrigger>
-
+                      <DirectionTrigger nested />
                       <Menu.Portal zIndex={300}>
                         <Menu.SubContent
                           id="nested-submenu-content"
-                          bg="background"
+                          minWidth={160}
                           p="2"
-                          minW={160}
+                          bg="background"
                           borderWidth={1}
                           borderColor="border-color"
-                          boxShadow="0 4px 12px shadow-color"
                         >
-                          <Menu.Item
-                            key="nested-submenu-item-1"
-                            id="nested-submenu-item-1"
-                            onSelect={() => setLastAction('Nested Item 1 selected')}
-                            style={{
-                              paddingHorizontal: 12,
-                              paddingVertical: 8,
-                              borderRadius: 4,
-                            }}
-                            bg="focus:background-hover"
-                          >
-                            <Menu.ItemTitle>Nested Item 1</Menu.ItemTitle>
-                          </Menu.Item>
-                          <Menu.Item
-                            key="nested-submenu-item-2"
-                            id="nested-submenu-item-2"
-                            onSelect={() => setLastAction('Nested Item 2 selected')}
-                            style={{
-                              paddingHorizontal: 12,
-                              paddingVertical: 8,
-                              borderRadius: 4,
-                            }}
-                            bg="focus:background-hover"
-                          >
-                            <Menu.ItemTitle>Nested Item 2</Menu.ItemTitle>
-                          </Menu.Item>
+                          {['Plain', 'Rich'].map((label, i) => (
+                            <CommandRow
+                              key={label}
+                              id={`nested-submenu-item-${i + 1}`}
+                              label={label}
+                              choose={choose}
+                            />
+                          ))}
                         </Menu.SubContent>
                       </Menu.Portal>
                     </Menu.Sub>
                   </Menu.SubContent>
                 </Menu.Portal>
               </Menu.Sub>
-
-              <Menu.Item
-                key="menu-item-3"
-                id="menu-item-3"
-                onSelect={() => setLastAction('Item 3 selected')}
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>Item 3 (below trigger)</Menu.ItemTitle>
-              </Menu.Item>
-
-              <Menu.Item
-                key="menu-item-4"
-                id="menu-item-4"
-                onSelect={() => setLastAction('Item 4 selected')}
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 }}
-                bg="focus:background-hover"
-              >
-                <Menu.ItemTitle>Item 4 (below trigger)</Menu.ItemTitle>
-              </Menu.Item>
+              {['Bookmark', 'Archive'].map((label, i) => (
+                <CommandRow
+                  key={label}
+                  id={`menu-item-${i + 3}`}
+                  label={label}
+                  choose={choose}
+                />
+              ))}
             </Menu.Content>
           </Menu.Portal>
         </Menu>

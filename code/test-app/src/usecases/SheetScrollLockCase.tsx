@@ -1,158 +1,125 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button, H2, Paragraph, Sheet, YStack } from 'thestralui'
 
-/**
- * Test case for Sheet scroll lock behavior
- * Tests that body doesn't scroll when sheet is open and dragged
- * Also tests Sheet.ScrollView handoff behavior
- */
+function usePanelState() {
+  const [open, onOpenChange] = useState(false)
+  const [position, onPositionChange] = useState(0)
+  return { open, onOpenChange, position, onPositionChange }
+}
+
+type PanelProps = ReturnType<typeof usePanelState> & {
+  prefix: string
+  snapPoints: number[]
+  children: ReactNode
+}
+function ScrollLockedPanel({ prefix, snapPoints, children, ...state }: PanelProps) {
+  return (
+    <Sheet
+      {...state}
+      modal
+      dismissOnSnapToBottom
+      snapPoints={snapPoints}
+      snapPointsMode="percent"
+      zIndex={100000}
+      transition="medium"
+    >
+      <Sheet.Overlay
+        testID={`${prefix}-overlay`}
+        transition="lazy"
+        bg="color"
+        opacity="0.5 enter:0 exit:0"
+      />
+      <Sheet.Handle testID={`${prefix}-handle`} />
+      <Sheet.Container testID={`${prefix}-frame`} padding="4">
+        <Sheet.Background />
+        {children}
+      </Sheet.Container>
+    </Sheet>
+  )
+}
+
+function PlainPanel() {
+  const state = usePanelState()
+  return (
+    <>
+      <Button testID="basic-scroll-lock-trigger" onPress={() => state.onOpenChange(true)}>
+        Show stationary panel
+      </Button>
+      <ScrollLockedPanel {...state} prefix="basic-scroll-lock" snapPoints={[70, 40]}>
+        <Paragraph testID="basic-scroll-lock-snap-indicator">
+          Current snap point: {state.position}
+        </Paragraph>
+        <Paragraph>Document scroll position is held while this panel is open.</Paragraph>
+        <YStack flex={1} justify="center">
+          <Paragraph>Handle movement changes the snap point.</Paragraph>
+        </YStack>
+        <Button
+          testID="basic-scroll-lock-close"
+          onPress={() => state.onOpenChange(false)}
+        >
+          Return to document
+        </Button>
+      </ScrollLockedPanel>
+    </>
+  )
+}
+
+function ScrollingPanel() {
+  const state = usePanelState()
+  return (
+    <>
+      <Button testID="scrollview-sheet-trigger" onPress={() => state.onOpenChange(true)}>
+        Show scrollable panel
+      </Button>
+      <ScrollLockedPanel {...state} prefix="scrollview-sheet" snapPoints={[85, 50]}>
+        <Paragraph testID="scrollview-sheet-snap-indicator">
+          Current snap point: {state.position}
+        </Paragraph>
+        <Sheet.ScrollView testID="scrollview-sheet-scrollview">
+          <YStack gap="2" padding="2">
+            <Paragraph>Panel rows</Paragraph>
+            <Paragraph>Scroll within the panel to move the rows.</Paragraph>
+            {Array.from({ length: 20 }, (_, index) => (
+              <Paragraph
+                minHeight={64}
+                key={index}
+                testID={`scrollview-content-${index}`}
+              >
+                Panel row {index + 1}
+              </Paragraph>
+            ))}
+            <Button
+              testID="scrollview-sheet-close"
+              onPress={() => state.onOpenChange(false)}
+            >
+              Return to document
+            </Button>
+          </YStack>
+        </Sheet.ScrollView>
+      </ScrollLockedPanel>
+    </>
+  )
+}
+
 export function SheetScrollLockCase() {
   return (
-    <YStack minHeight="web:200vh" padding="4" gap="4">
-      <H2>Sheet Scroll Lock Test</H2>
-      <Paragraph data-testid="scroll-indicator">
-        This page has a lot of content that makes the body scrollable. When the sheet is
-        open, the body should NOT scroll.
+    <YStack minHeight="web:200vh" padding="3" gap="2">
+      <H2>Document and panel scrolling</H2>
+      <Paragraph testID="scroll-indicator">
+        The sheet triggers follow the document rows.
       </Paragraph>
-
-      {/* some content before buttons to require scrolling */}
-      {Array.from({ length: 8 }).map((_, i) => (
-        <Paragraph key={`pre-${i}`}>
-          Scroll down to find the sheet buttons. Lorem ipsum dolor sit amet, consectetur
-          adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-          aliqua.
+      {Array.from({ length: 8 }, (_, index) => (
+        <Paragraph minHeight={64} key={index}>
+          Before panel {index + 1}
         </Paragraph>
       ))}
-
-      <BasicScrollLockSheet />
-      <SheetWithScrollView />
-
-      {/* lots of content to make body scrollable */}
-      {Array.from({ length: 30 }).map((_, i) => (
-        <Paragraph key={i} data-testid={`body-content-${i}`}>
-          Body content paragraph {i + 1}. Lorem ipsum dolor sit amet, consectetur
-          adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-          aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
-          ut aliquip ex ea commodo consequat.
+      <PlainPanel />
+      <ScrollingPanel />
+      {Array.from({ length: 30 }, (_, index) => (
+        <Paragraph minHeight={64} key={index} testID={`body-content-${index}`}>
+          Document row {index + 1}
         </Paragraph>
       ))}
     </YStack>
-  )
-}
-
-/**
- * Basic sheet to test body scroll lock
- */
-function BasicScrollLockSheet() {
-  const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState(0)
-
-  return (
-    <>
-      <Button data-testid="basic-scroll-lock-trigger" onPress={() => setOpen(true)}>
-        Open Basic Sheet
-      </Button>
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPoints={[70, 40]}
-        snapPointsMode="percent"
-        position={position}
-        onPositionChange={setPosition}
-        dismissOnSnapToBottom
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          data-testid="basic-scroll-lock-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
-        <Sheet.Handle data-testid="basic-scroll-lock-handle" />
-        <Sheet.Container data-testid="basic-scroll-lock-frame" padding="4" gap="4">
-          <Sheet.Background />
-          <Paragraph data-testid="basic-scroll-lock-snap-indicator">
-            Current snap point: {position}
-          </Paragraph>
-          <Paragraph>
-            Drag the handle to test scroll lock. The body behind this sheet should NOT
-            scroll while dragging.
-          </Paragraph>
-          <YStack flex={1} justifyContent="center" alignItems="center">
-            <Paragraph opacity={0.5}>Sheet content area</Paragraph>
-          </YStack>
-          <Button data-testid="basic-scroll-lock-close" onPress={() => setOpen(false)}>
-            Close
-          </Button>
-        </Sheet.Container>
-      </Sheet>
-    </>
-  )
-}
-
-/**
- * Sheet with ScrollView to test handoff behavior
- * The Sheet.ScrollView should allow scrolling inside when at top snap point,
- * but pass control to the sheet drag when pulled down from scroll position 0
- */
-function SheetWithScrollView() {
-  const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState(0)
-
-  return (
-    <>
-      <Button data-testid="scrollview-sheet-trigger" onPress={() => setOpen(true)}>
-        Open Sheet with ScrollView
-      </Button>
-      <Sheet
-        modal
-        open={open}
-        onOpenChange={setOpen}
-        snapPoints={[85, 50]}
-        snapPointsMode="percent"
-        position={position}
-        onPositionChange={setPosition}
-        dismissOnSnapToBottom
-        zIndex={100000}
-        transition="medium"
-      >
-        <Sheet.Overlay
-          data-testid="scrollview-sheet-overlay"
-          transition="lazy"
-          bg="color"
-          opacity="0.5 enter:0 exit:0"
-        />
-        <Sheet.Handle data-testid="scrollview-sheet-handle" />
-        <Sheet.Container data-testid="scrollview-sheet-frame" padding="4">
-          <Sheet.Background />
-          <Paragraph data-testid="scrollview-sheet-snap-indicator">
-            Current snap point: {position}
-          </Paragraph>
-          <Sheet.ScrollView data-testid="scrollview-sheet-scrollview">
-            <YStack gap="4" padding="2">
-              <Paragraph fontWeight="bold">
-                This content is inside Sheet.ScrollView.
-              </Paragraph>
-              <Paragraph>
-                When scrolled to top and pulling down, the sheet should drag. When there's
-                scroll content above, the content should scroll.
-              </Paragraph>
-              {Array.from({ length: 20 }).map((_, i) => (
-                <Paragraph key={i} data-testid={`scrollview-content-${i}`}>
-                  ScrollView paragraph {i + 1}. Lorem ipsum dolor sit amet, consectetur
-                  adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
-                  magna aliqua.
-                </Paragraph>
-              ))}
-              <Button data-testid="scrollview-sheet-close" onPress={() => setOpen(false)}>
-                Close
-              </Button>
-            </YStack>
-          </Sheet.ScrollView>
-        </Sheet.Container>
-      </Sheet>
-    </>
   )
 }

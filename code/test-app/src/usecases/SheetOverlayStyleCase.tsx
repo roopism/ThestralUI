@@ -1,147 +1,170 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button, Paragraph, Sheet, YStack } from 'thestralui'
 
-export function SheetOverlayStyleCase() {
-  const [open, setOpen] = useState(false)
-  const [alternate, setAlternate] = useState(false)
-  const [escapeModalOpen, setEscapeModalOpen] = useState(false)
-  const [escapeNonModalOpen, setEscapeNonModalOpen] = useState(false)
-  const [nestedParentOpen, setNestedParentOpen] = useState(false)
-  const [nestedChildOpen, setNestedChildOpen] = useState(false)
-
+function EscapePanel({
+  modal,
+  visible,
+  toggle,
+  height,
+  frame,
+  children,
+}: {
+  modal?: boolean
+  visible: boolean
+  toggle: (value: boolean) => void
+  height: number
+  frame: string
+  children: ReactNode
+}) {
   return (
-    <YStack padding="4" gap="4">
-      <Button data-testid="sheet-overlay-style-open" onPress={() => setOpen(true)}>
-        Open styled overlay sheet
-      </Button>
+    <Sheet
+      modal={modal}
+      open={visible}
+      onOpenChange={toggle}
+      transition="quick"
+      snapPoints={[height]}
+    >
+      <Sheet.Overlay />
+      <Sheet.Container testID={frame} padding="3">
+        <Sheet.Background />
+        {children}
+      </Sheet.Container>
+    </Sheet>
+  )
+}
 
+function LiveOverlay() {
+  const [visible, changeVisibility] = useState(false)
+  const [alternate, setAlternate] = useState(false)
+  const revision = alternate ? 'alternate' : 'initial'
+  return (
+    <>
+      <Button testID="sheet-overlay-style-open" onPress={() => changeVisibility(true)}>
+        Inspect backdrop
+      </Button>
       <Sheet
         modal
-        open={open}
-        onOpenChange={setOpen}
+        open={visible}
+        onOpenChange={changeVisibility}
         snapPoints={[45]}
         dismissOnSnapToBottom
         transition="quick"
       >
         <Sheet.Overlay
-          data-testid="sheet-overlay-style-overlay"
-          data-overlay-state={alternate ? 'alternate' : 'initial'}
+          testID="sheet-overlay-style-overlay"
+          data-overlay-state={revision}
           transition="quick"
-          backgroundColor={
-            alternate ? 'rgba(10, 120, 80, 0.35)' : 'rgba(210, 40, 40, 0.35)'
-          }
           opacity="0.61 enter:0 exit:0"
+          bg={alternate ? 'rgba(10, 120, 80, 0.35)' : 'rgba(210, 40, 40, 0.35)'}
         >
-          <Paragraph data-testid="sheet-overlay-style-overlay-copy">
-            {alternate ? 'alternate overlay props' : 'initial overlay props'}
+          <Paragraph testID="sheet-overlay-style-overlay-copy">
+            {revision} overlay props
           </Paragraph>
         </Sheet.Overlay>
-
-        <Sheet.Container data-testid="sheet-overlay-style-frame" padding="4" gap="4">
+        <Sheet.Container testID="sheet-overlay-style-frame" padding="3">
           <Sheet.Background />
-          <Paragraph>Overlay style regression</Paragraph>
+          <Paragraph>Backdrop controls</Paragraph>
           <Button
-            data-testid="sheet-overlay-style-toggle"
-            onPress={() => setAlternate((value) => !value)}
+            testID="sheet-overlay-style-close"
+            onPress={() => changeVisibility(false)}
           >
-            Toggle overlay color
+            Close panel
           </Button>
-          <Button data-testid="sheet-overlay-style-close" onPress={() => setOpen(false)}>
-            Close
-          </Button>
-        </Sheet.Container>
-      </Sheet>
-
-      <Button
-        data-testid="sheet-escape-modal-open"
-        onPress={() => setEscapeModalOpen(true)}
-      >
-        Open modal escape sheet
-      </Button>
-      <Paragraph data-testid="sheet-escape-modal-state">
-        {escapeModalOpen ? 'modal-open' : 'modal-closed'}
-      </Paragraph>
-      <Sheet
-        modal
-        open={escapeModalOpen}
-        onOpenChange={setEscapeModalOpen}
-        snapPoints={[35]}
-        transition="quick"
-      >
-        <Sheet.Overlay />
-        <Sheet.Container data-testid="sheet-escape-modal-frame" padding="4">
-          <Sheet.Background />
-          <Paragraph>Modal escape sheet</Paragraph>
-        </Sheet.Container>
-      </Sheet>
-
-      <Button
-        data-testid="sheet-escape-nonmodal-open"
-        onPress={() => setEscapeNonModalOpen(true)}
-      >
-        Open non-modal escape sheet
-      </Button>
-      <Paragraph data-testid="sheet-escape-nonmodal-state">
-        {escapeNonModalOpen ? 'nonmodal-open' : 'nonmodal-closed'}
-      </Paragraph>
-      <Sheet
-        open={escapeNonModalOpen}
-        onOpenChange={setEscapeNonModalOpen}
-        snapPoints={[35]}
-        transition="quick"
-      >
-        <Sheet.Overlay />
-        <Sheet.Container data-testid="sheet-escape-nonmodal-frame" padding="4">
-          <Sheet.Background />
-          <Paragraph>Non-modal escape sheet</Paragraph>
-        </Sheet.Container>
-      </Sheet>
-
-      <Button
-        data-testid="sheet-escape-nested-parent-open"
-        onPress={() => setNestedParentOpen(true)}
-      >
-        Open nested escape sheet
-      </Button>
-      <Paragraph data-testid="sheet-escape-nested-parent-state">
-        {nestedParentOpen ? 'parent-open' : 'parent-closed'}
-      </Paragraph>
-      <Paragraph data-testid="sheet-escape-nested-child-state">
-        {nestedChildOpen ? 'child-open' : 'child-closed'}
-      </Paragraph>
-      <Sheet
-        modal
-        open={nestedParentOpen}
-        onOpenChange={setNestedParentOpen}
-        snapPoints={[55]}
-        transition="quick"
-      >
-        <Sheet.Overlay />
-        <Sheet.Container data-testid="sheet-escape-nested-parent-frame" padding="4">
-          <Sheet.Background />
-          <Paragraph>Nested parent sheet</Paragraph>
           <Button
-            data-testid="sheet-escape-nested-child-open"
-            onPress={() => setNestedChildOpen(true)}
+            testID="sheet-overlay-style-toggle"
+            onPress={() => setAlternate((prior) => !prior)}
           >
-            Open child
+            Change backdrop
           </Button>
-
-          <Sheet
-            modal
-            open={nestedChildOpen}
-            onOpenChange={setNestedChildOpen}
-            snapPoints={[35]}
-            transition="quick"
-          >
-            <Sheet.Overlay />
-            <Sheet.Container data-testid="sheet-escape-nested-child-frame" padding="4">
-              <Sheet.Background />
-              <Paragraph>Nested child sheet</Paragraph>
-            </Sheet.Container>
-          </Sheet>
         </Sheet.Container>
       </Sheet>
+    </>
+  )
+}
+
+function IndependentPanels() {
+  const [modal, setModal] = useState(false)
+  const [ordinary, setOrdinary] = useState(false)
+  return (
+    <>
+      <Paragraph testID="sheet-escape-modal-state">
+        {modal ? 'modal-open' : 'modal-closed'}
+      </Paragraph>
+      <Button testID="sheet-escape-modal-open" onPress={() => setModal(true)}>
+        Open modal
+      </Button>
+      <EscapePanel
+        frame="sheet-escape-modal-frame"
+        modal
+        visible={modal}
+        toggle={setModal}
+        height={35}
+      >
+        <Paragraph>Modal content</Paragraph>
+      </EscapePanel>
+      <Paragraph testID="sheet-escape-nonmodal-state">
+        {ordinary ? 'nonmodal-open' : 'nonmodal-closed'}
+      </Paragraph>
+      <Button testID="sheet-escape-nonmodal-open" onPress={() => setOrdinary(true)}>
+        Open nonmodal
+      </Button>
+      <EscapePanel
+        frame="sheet-escape-nonmodal-frame"
+        visible={ordinary}
+        toggle={setOrdinary}
+        height={35}
+      >
+        <Paragraph>Nonmodal content</Paragraph>
+      </EscapePanel>
+    </>
+  )
+}
+
+function NestedPanels() {
+  const [parent, setParent] = useState(false)
+  const [child, setChild] = useState(false)
+  return (
+    <>
+      <Paragraph testID="sheet-escape-nested-parent-state">
+        {parent ? 'parent-open' : 'parent-closed'}
+      </Paragraph>
+      <Paragraph testID="sheet-escape-nested-child-state">
+        {child ? 'child-open' : 'child-closed'}
+      </Paragraph>
+      <Button testID="sheet-escape-nested-parent-open" onPress={() => setParent(true)}>
+        Open stack
+      </Button>
+      <EscapePanel
+        frame="sheet-escape-nested-parent-frame"
+        modal
+        visible={parent}
+        toggle={setParent}
+        height={55}
+      >
+        <Paragraph>Outer modal</Paragraph>
+        <Button testID="sheet-escape-nested-child-open" onPress={() => setChild(true)}>
+          Add inner modal
+        </Button>
+        <EscapePanel
+          frame="sheet-escape-nested-child-frame"
+          modal
+          visible={child}
+          toggle={setChild}
+          height={35}
+        >
+          <Paragraph>Inner modal</Paragraph>
+        </EscapePanel>
+      </EscapePanel>
+    </>
+  )
+}
+
+export function SheetOverlayStyleCase() {
+  return (
+    <YStack padding="3" gap="2">
+      <LiveOverlay />
+      <IndependentPanels />
+      <NestedPanels />
     </YStack>
   )
 }

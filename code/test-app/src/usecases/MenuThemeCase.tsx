@@ -1,45 +1,33 @@
-import { Menu } from '@thestralui/menu'
-import React from 'react'
-import { Theme, YStack } from 'thestralui'
-import { Button } from '../components/Button'
+import { Button, Menu, Theme, YStack } from 'thestralui'
 
-/**
- * Menu Theme Test Case
- *
- * Tests that menu content inherits the theme from parent context.
- * When a menu is inside a themed context (e.g., theme="blue"),
- * the portal should also render with that theme.
- */
 export function MenuThemeCase() {
   return (
     <Theme name="blue">
       <YStack
-        data-testid="themed-container"
-        backgroundColor="background"
-        padding="4"
+        testID="themed-container"
+        bg="background"
+        p="4"
         borderRadius="4"
         alignItems="flex-start"
       >
-        <Menu placement="bottom-start" offset={8}>
+        <Menu offset={8} placement="bottom-start">
           <Menu.Trigger asChild>
-            <Button data-testid="menu-trigger">Open Menu</Button>
+            <Button testID="menu-trigger">Choose ink</Button>
           </Menu.Trigger>
-
           <Menu.Portal>
             <Menu.Content
-              data-testid="menu-content"
-              p="2"
-              minW={180}
-              borderWidth={1}
-              borderColor="border-color"
+              testID="menu-content"
               bg="background"
+              minWidth={180}
+              p="2"
+              borderColor="border-color"
+              borderWidth={1}
             >
-              <Menu.Item key="item-1" data-testid="menu-item-1">
-                <Menu.ItemTitle>Item 1</Menu.ItemTitle>
-              </Menu.Item>
-              <Menu.Item key="item-2" data-testid="menu-item-2">
-                <Menu.ItemTitle>Item 2</Menu.ItemTitle>
-              </Menu.Item>
+              {['Cobalt', 'Indigo'].map((ink, i) => (
+                <Menu.Item key={ink} testID={`menu-item-${i + 1}`} textValue={ink}>
+                  <Menu.ItemTitle>{ink}</Menu.ItemTitle>
+                </Menu.Item>
+              ))}
             </Menu.Content>
           </Menu.Portal>
         </Menu>

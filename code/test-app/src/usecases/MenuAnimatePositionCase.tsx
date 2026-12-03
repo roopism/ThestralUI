@@ -1,38 +1,32 @@
-import { Menu } from '@thestralui/menu'
-import { Button, Text, XStack, YStack } from 'thestralui'
+import { Button, Menu, Text, XStack, YStack } from 'thestralui'
 
 export function MenuAnimatePositionCase() {
   return (
-    <YStack padding="4" gap="4">
-      <Text>Test: animatePosition — content should animate between triggers</Text>
-
+    <YStack p="4" gap="4">
+      <Text>Anchor selection</Text>
       <Menu placement="bottom-start">
         <XStack gap="8">
           <Menu.Trigger asChild>
-            <Button data-testid="trigger-left">Left Trigger</Button>
+            <Button testID="trigger-left">West</Button>
           </Menu.Trigger>
-
           <Menu.Trigger asChild>
-            <Button data-testid="trigger-right">Right Trigger</Button>
+            <Button testID="trigger-right">East</Button>
           </Menu.Trigger>
         </XStack>
-
         <Menu.Portal>
           <Menu.Content
-            data-testid="menu-content"
             animatePosition
-            p="2"
+            testID="menu-content"
             minWidth={180}
+            p="2"
             borderWidth={1}
             borderColor="border-color"
-            boxShadow="0 4px 12px shadow-color"
           >
-            <Menu.Item data-testid="menu-item-1" key="i1" textValue="Alpha">
-              <Menu.ItemTitle>Alpha</Menu.ItemTitle>
-            </Menu.Item>
-            <Menu.Item data-testid="menu-item-2" key="i2" textValue="Beta">
-              <Menu.ItemTitle>Beta</Menu.ItemTitle>
-            </Menu.Item>
+            {['Pin', 'Unpin'].map((command, i) => (
+              <Menu.Item testID={`menu-item-${i + 1}`} key={command} textValue={command}>
+                <Menu.ItemTitle>{command}</Menu.ItemTitle>
+              </Menu.Item>
+            ))}
           </Menu.Content>
         </Menu.Portal>
       </Menu>

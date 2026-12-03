@@ -17761,14 +17761,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "78144a70a9f55ac791193c941acc69b53f0f63fa419e0ee2c0cd8a8b0bf05c95",
-      "path": "code/test-app/src/usecases/SheetDragFadeCase.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"NumberView\"' can't be used to index type 'AnimationDriver'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "714ea15906c7d1ea3f4e071f7bfec99c62f269aa640ab6c0425eb109ec2a5c5b",
       "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
       "rule": "TS7006",
@@ -17806,14 +17798,6 @@
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<TokenifyRecord<{ readonly '0': 0; readonly '1': 4; readonly '2': 8;…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ffdb7f626d51c825af7dceba86509a946ce90d64f9a1405262d0cc2d970dc119",
-      "path": "code/test-app/src/usecases/StyleProp.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'test' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {

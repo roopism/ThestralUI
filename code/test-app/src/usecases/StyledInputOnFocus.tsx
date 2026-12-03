@@ -1,28 +1,24 @@
-import React from 'react'
+import { useState } from 'react'
 import { Input, styled } from 'thestralui'
 
 const StyledInput = styled(Input, {
-  borderColor: 'red',
-  borderWidth: 5,
-
   variants: {
-    test: {
-      true: {
-        borderWidth: 'focus:10px',
-        borderColor: 'focus:blue',
-      },
+    outline: {
+      enabled: { borderWidth: '5px focus:10px', borderColor: 'red focus:blue' },
     },
   } as const,
 })
 
 export function StyledInputOnFocus() {
-  const [onFocus, setOnFocus] = React.useState(false)
+  const [focused, reportFocus] = useState(false)
   return (
     <StyledInput
-      test
-      data-onfocus={onFocus}
       id="onFocus"
-      onFocus={() => setOnFocus(true)}
+      outline="enabled"
+      aria-label="Styled editor"
+      onFocus={() => reportFocus(true)}
+      onBlur={() => reportFocus(false)}
+      data-onfocus={focused}
     />
   )
 }
