@@ -17,6 +17,8 @@ jobs:
       - name: Trust the checkout in the job container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: ./.github/actions/install
+      - name: Give Firefox a home directory owned by the container user
+        run: chown "$(id -u)" "$HOME"
       - run: bun run gates:behaviour
         env:
           W15_BROWSER_PROJECT: all
