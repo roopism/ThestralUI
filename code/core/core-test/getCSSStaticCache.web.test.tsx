@@ -69,6 +69,7 @@ const referenceGetCSS = (
 :where(.is_Text) { display: inline; box-sizing: border-box; word-wrap: break-word; white-space: pre-wrap; margin: 0; }
 ${htmlResetCSS}
 @scope (.is_Text) to (.is_View) { :where(.is_Text) { white-space: inherit; word-wrap: inherit; } }
+:where(.t_sub_theme) { color: var(--${process.env.THESTRALUI_CSS_VARIABLE_PREFIX || ''}color); }
 ._dsp_contents {display:contents;}
 ._no_backdrop::backdrop {display: none;}
 ${pointerEventsCSS}

@@ -8,7 +8,6 @@ import type {
   StyledHOCOptions,
   ThestralUIComponent,
   TamaDefer,
-  ThemeProps,
 } from './types'
 
 export function createStyledHOC<
@@ -76,47 +75,46 @@ export function createStyledHOC<
       return render(rest, ref)
     }
 
-    const defaultTheme = extendedConfig.defaultProps?.theme
-    const { theme: _, ...themedRest } = rest
-    const element = render({ ...themedRest, 'data-disable-theme': true }, ref)
-
-    let themeProps: Partial<ThemeProps> | null = null
-    if ('debug' in props) {
-      themeProps = { debug: props.debug }
-    }
-    if ('theme' in props || defaultTheme) {
-      ;(themeProps ||= {}).name = 'theme' in props ? props.theme : defaultTheme
-    }
-
-    // keeping the theme key present with a null value keeps the tree stable
-    // across theme changes, while an entirely absent key avoids mounting Theme.
-    if (!themeProps) {
-      return element
-    }
-
-    const context = extendedConfig.context
-    if (!context) {
-      return (
-        <Theme disable-child-theme {...themeProps}>
+    const { theme, ...themedRest } = rest
+    const name = 'theme' in props ? theme : extendedConfig.defaultProps?.theme
+    let element = render({ ...themedRest, 'data-disable-theme': true }, ref)
+    // A single styled frame can own both names without an intermediate Theme.
+    if (
+      !staticConfig.isHOC &&
+      React.isValidElement(element) &&
+      element.type === (component as any)
+    ) {
+      if (name) {
+        const frameProps = element.props as any
+        const inner =
+          'theme' in frameProps ? frameProps.theme : staticConfig.defaultProps?.theme
+        element = React.cloneElement(
+          element,
+          (inner ? { _outerTheme: name } : { theme: name }) as any
+        )
+      }
+    } else {
+      element = (
+        <Theme disable-child-theme name={name} debug={props.debug}>
           {element}
         </Theme>
       )
     }
+    const context = extendedConfig.context
+    if (!context) return element
 
     const contextValue = React.use(context)
     let overriddenContextProps: object | undefined
     for (const key in context.props) {
       const value = props[key]
-      if (value !== undefined) {
+      if (value !== undefined && ('theme' in props || name || 'debug' in props)) {
         ;(overriddenContextProps ||= {})[key] = value
       }
     }
     const Provider = context.Provider
     return (
       <Provider {...contextValue} {...overriddenContextProps}>
-        <Theme disable-child-theme {...themeProps}>
-          {element}
-        </Theme>
+        {element}
       </Provider>
     )
   }

@@ -39,11 +39,13 @@ test('applying the first theme prop preserves the native input and themes its su
       </View>
     </ThestralUIProvider>
   )
-  const { getByTestId, rerender } = render(ui())
-  const input = getByTestId('input')
-  expect(getByTestId('card').props.style.backgroundColor).toBe('#000')
+  const screen = render(ui())
+  const host = (id: string) =>
+    screen.root.find((node) => typeof node.type === 'string' && node.props.testID === id)
+  const input = host('input')
+  expect(host('card').props.style.backgroundColor).toBe('#000')
 
-  rerender(ui('red'))
-  expect(getByTestId('card').props.style.backgroundColor).toBe('darkred')
-  expect(getByTestId('input') === input).toBe(true)
+  screen.rerender(ui('red'))
+  expect(host('card').props.style.backgroundColor).toBe('darkred')
+  expect(host('input') === input).toBe(true)
 })

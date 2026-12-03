@@ -122,7 +122,8 @@ export const _withNativeStyle = (
   // `use` reads context from whichever render calls it, so the compiler can
   // call this straight from the parent component's render (see `inline`)
   const render = (props: any, key?: React.Key | null) => {
-    const scopeId = use(ScopeContext)
+    const scope = use(ScopeContext)
+    const scopeId = typeof scope === 'string' ? scope : scope.id
     const inText = TextAncestor ? use(TextAncestor) : false
     const themeState = scopeId && engineOf() ? scopeState(scopeId) : undefined
     const owner = scopeOwner(scopeId)

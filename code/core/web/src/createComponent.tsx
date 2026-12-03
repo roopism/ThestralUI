@@ -73,7 +73,9 @@ import type {
   UseThemeWithStateProps,
 } from './types'
 import { Slot } from './views/Slot'
-import { getThemedChildren } from './views/Theme'
+import { ThemeStateContext } from './hooks/useThemeState'
+import { ThemeDebug } from './views/ThemeDebug'
+import { themeClassName, getThemedChildren } from './views/Theme'
 import type { ViewProps } from './views/View'
 
 // cache production mode for node; retain inline checks for client dead-code removal.
@@ -672,10 +674,10 @@ export function createComponent<
       debug: debugProp,
     }
 
-    // this is set conditionally if existing in props because we wrap children with
-    // a span if they ever set one of these, so avoid wrapping all children with span
+    // Only authored themes need a subscription of their own.
     if ('theme' in props) {
       themeStateProps.name = props.theme
+      themeStateProps._outerTheme = (props as UseThemeWithStateProps)._outerTheme
     }
     if (!stateRef.current.optimizeForFirstRender) {
       // this ensures components with dark/light theme clauses re-render on
@@ -2012,12 +2014,42 @@ export function createComponent<
 
     let content: ReactNode | undefined
 
+    const ownsTheme = !disableTheme && splitStyles && props.theme && themeState.isNew
+    const opaqueHost = isWeb && Component && !isHOC && !staticConfig.acceptsClassName
+    if (isWeb && ownsTheme && !opaqueHost) {
+      viewProps.className = `${viewProps.className || ''} ${themeClassName(themeState)}`
+    }
+
+    // Native compiled children observe a named host's snapshot while keeping
+    // its canonical id for engine links. Inheriting hosts forward the scope.
+    const scopeId = disableTheme
+      ? themeState.id
+      : ownsTheme && !props.themeShallow
+        ? isWeb
+          ? themeState.id
+          : themeState
+        : (themeState.parentScope ?? themeState.parentId!)
+    const plainHost =
+      !asChild &&
+      (isWeb
+        ? typeof elementType === 'string'
+        : !Component && !renderProp && !isAnimatedCustomComponent)
+    const rawChildren = isPassthrough ? propsIn.children : children
+    const hostChildren =
+      plainHost && rawChildren && typeof rawChildren === 'object' ? (
+        <ThemeStateContext.Provider value={scopeId}>
+          {rawChildren}
+        </ThemeStateContext.Provider>
+      ) : (
+        rawChildren
+      )
+
     // ONLY native: useChildren reads TextAncestor context (a hook), so it must
     // run on every render — passthrough included — or toggling passThrough
     // (Adapt/Popover flip it per breakpoint) would change the hook count
     // mid-lifecycle. it returns undefined for passthrough.
     const childrenFromHooks = hooks.useChildren
-      ? hooks.useChildren(elementType, children, viewProps, isPassthrough)
+      ? hooks.useChildren(elementType, hostChildren, viewProps, isPassthrough)
       : undefined
 
     if (isPassthrough) {
@@ -2029,7 +2061,7 @@ export function createComponent<
             display: 'contents',
           },
         },
-        propsIn.children
+        hostChildren
       )
     } else {
       const isRenderPropString = typeof renderProp === 'string'
@@ -2075,7 +2107,7 @@ export function createComponent<
           viewProps.render = renderProp
         }
 
-        content = React.createElement(elementType, viewProps, content || children)
+        content = React.createElement(elementType, viewProps, content || hostChildren)
         if (
           process.env.THESTRALUI_TARGET === 'native' &&
           !shouldUseAnimation &&
@@ -2218,10 +2250,21 @@ export function createComponent<
 
     if (!isProd && process.env.NODE_ENV === 'development' && time) time`group-context`
 
-    content =
-      disableTheme || !splitStyles
-        ? content
-        : getThemedChildren(themeState, content, themeStateProps, false, stateRef)
+    if (!isProd && process.env.NODE_ENV === 'development' && debugProp === 'visualize') {
+      content = (
+        <ThemeDebug themeState={themeState} themeProps={themeStateProps}>
+          {content}
+        </ThemeDebug>
+      )
+    }
+
+    if (opaqueHost) content = getThemedChildren(content, themeState, themeStateProps)
+    // Slots, render callbacks and composite hosts can read the scope themselves.
+    if (!plainHost && (process.env.THESTRALUI_TARGET === 'native' || !isHOC)) {
+      content = (
+        <ThemeStateContext.Provider value={scopeId}>{content}</ThemeStateContext.Provider>
+      )
+    }
 
     if (!isProd && process.env.NODE_ENV === 'development' && time) time`themed-children`
 
