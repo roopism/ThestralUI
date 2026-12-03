@@ -195,6 +195,7 @@ jobs:
       - name: Set the release version
         if: inputs.version != ''
         working-directory: code/lsp
+        shell: bash
         env:
           VERSION: ${{ inputs.version }}
         run: node npm/set-version.mjs "$VERSION"
