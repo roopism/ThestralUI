@@ -6,6 +6,7 @@ import {
   getSplitStyles,
   styled,
 } from '@thestralui/core'
+import { createRequire } from 'node:module'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 import config from '../config-default'
@@ -102,11 +103,23 @@ describe('shorthand variables - native', () => {
   })
 
   test('modern shadow color functions are emitted in native color syntax', () => {
-    for (const color of ['rgb(0 0 0 / 0.5)', 'hsl(0 0% 0% / 0.5)']) {
-      const { style } = getSplitStylesFor({ boxShadow: `0 4px 6px ${color}` })
-      expect(style?.boxShadow).toEqual([
-        { offsetX: 0, offsetY: 4, blurRadius: 6, color: `rgba(0,0,0,${128 / 255})` },
-      ])
+    const rgb = 'rgb(0 0 0 / 0.5)'
+    const { style: rgbStyle } = getSplitStylesFor({ boxShadow: `0 4px 6px ${rgb}` })
+    expect(rgbStyle?.boxShadow).toEqual([
+      { offsetX: 0, offsetY: 4, blurRadius: 6, color: rgb },
+    ])
+
+    const { style } = getSplitStylesFor({ boxShadow: '0 4px 6px hsl(0 0% 0% / 0.5)' })
+    expect(style?.boxShadow).toEqual([
+      { offsetX: 0, offsetY: 4, blurRadius: 6, color: `rgba(0,0,0,${128 / 255})` },
+    ])
+
+    const require = createRequire(import.meta.url)
+    const normalizeHostColor = createRequire(require.resolve('react-native/package.json'))(
+      '@react-native/normalize-colors'
+    )
+    for (const shadows of [rgbStyle?.boxShadow, style?.boxShadow]) {
+      expect(Array.isArray(shadows) && normalizeHostColor(shadows[0].color)).toBe(0x80)
     }
   })
 

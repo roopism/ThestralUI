@@ -144,6 +144,15 @@ describe('claimed candidates resolve to native style values', () => {
     }
   })
 
+  test('inset shadow color overrides preserve authored alpha', () => {
+    const styles = splitTailwindStyles(View, {
+      className: 'inset-shadow-sm inset-shadow-[rgba(12_34_56_/_0.123)]',
+    })
+    expect(styleOf(styles).boxShadow).toEqual([
+      { inset: true, offsetX: 0, offsetY: 2, blurRadius: 4, color: 'rgba(12 34 56 / 0.123)' },
+    ])
+  })
+
   test('gradient classes resolve to a native backgroundImage string', () => {
     const styles = splitTailwindStyles(View, {
       className: 'bg-linear-to-r from-[red] to-[blue]',

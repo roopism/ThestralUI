@@ -34,6 +34,8 @@ function resolveColor(raw: string, tokenMap?: TokenMap): any {
   if (tokenMap && tokenMap.has(raw)) {
     return tokenMap.get(raw)
   }
+  // RN accepts modern RGB directly. Packing it into 8-bit channels here rounds its alpha.
+  if (raw.startsWith('rgb(') || raw.startsWith('rgba(')) return raw
   return raw.includes('(') && !raw.includes(',') ? normalizeColor(raw) : raw
 }
 
