@@ -49,36 +49,6 @@ async function getSlideContentInfo(page: any) {
   })
 }
 
-// track translateX over several rAF frames
-async function trackTranslateX(page: any, selector: string, frames = 6) {
-  return page.evaluate(
-    ({ selector, frames }) => {
-      return new Promise<number[]>((resolve) => {
-        const el = document.querySelector(selector)
-        if (!el) return resolve([])
-        const values: number[] = []
-        let count = 0
-        function tick() {
-          const style = getComputedStyle(el!)
-          const individualTranslate =
-            style.translate === 'none' ? 0 : Number.parseFloat(style.translate)
-          const legacyTranslate =
-            style.transform === 'none' ? 0 : new DOMMatrixReadOnly(style.transform).e
-          values.push(individualTranslate + legacyTranslate)
-          count++
-          if (count < frames) {
-            requestAnimationFrame(tick)
-          } else {
-            resolve(values)
-          }
-        }
-        requestAnimationFrame(tick)
-      })
-    },
-    { selector, frames }
-  )
-}
-
 // === Bug 1: AnimatePresence direction ===
 
 test('direction: hover right sets going=1', async ({ page }) => {
@@ -194,17 +164,37 @@ test('direction: exiting element keeps original direction when going reverses', 
 // === Bug 2: CSS driver x animation ===
 
 test('x animation fires during tab switch', async ({ page }) => {
-  await hoverTab(page, 'tab-tab-a')
-  await page.waitForTimeout(300)
+  await page.getByTestId('tab-tab-a').hover()
+  await expect(page.locator('[data-tab="Tab A"]')).toHaveCSS('opacity', '1')
 
-  // hover tab D - should trigger x animation
-  await hoverTab(page, 'tab-tab-d')
-
-  const values = await trackTranslateX(page, '[data-testid="slide-content"]', 6)
-
-  // at least one frame should show non-zero translateX during enter animation
-  const hasMovement = values.some((v) => Math.abs(v) > 1)
+  const entering = '[data-testid="slide-content"][data-tab="Tab D"]'
+  const [positions] = await Promise.all([
+    page.evaluate(
+      (selector) =>
+        new Promise<number[]>((resolve) => {
+          const positions: number[] = []
+          function sample() {
+            const slide = document.querySelector(selector)
+            if (slide) {
+              const { opacity, translate, transform } = getComputedStyle(slide)
+              const x =
+                (translate === 'none' ? 0 : Number.parseFloat(translate)) +
+                (transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).e)
+              const settled = opacity === '1' && x === positions.at(-1)
+              positions.push(x)
+              if (settled) return resolve(positions)
+            }
+            requestAnimationFrame(sample)
+          }
+          sample()
+        }),
+      entering
+    ),
+    page.getByTestId('tab-tab-d').hover(),
+  ])
+  const hasMovement = positions.some((x) => x > 1 && x < 100)
   expect(hasMovement).toBe(true)
+  expect(positions.at(-1)).toBeCloseTo(0)
 })
 
 // === Bug 3: Exit completion / ghost content ===

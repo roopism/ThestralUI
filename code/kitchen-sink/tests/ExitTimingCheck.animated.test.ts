@@ -7,28 +7,45 @@ test('exit animation holds element during tab switch', async ({ page }) => {
   test.skip(driver === 'native', 'native driver has element detection issues on web')
 
   await setupPage(page, { name: 'TabHoverAnimationCase', type: 'useCase' })
-  await page.waitForTimeout(500)
-
-  await page.locator('[data-testid="tab-tab-a"]').hover()
-  await page.waitForTimeout(400)
-
-  const content = page.locator('[data-testid="slide-content"]')
+  await page.getByTestId('tab-tab-a').hover()
+  const content = page.getByTestId('slide-content')
+  await expect(content).toHaveAttribute('data-tab', 'Tab A')
+  await expect(content).toHaveCSS('opacity', '1')
   expect(await content.count()).toBe(1)
+  const outgoing = await content.evaluateHandle((el) => el)
 
-  await page.locator('[data-testid="tab-tab-d"]').hover()
-
-  await page.waitForTimeout(60)
-  const countAt60 = await content.count()
-
-  const elemsAt60 = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('[data-testid="slide-content"]')).map((el) => ({
-      tab: (el as HTMLElement).dataset.tab,
-      opacity: getComputedStyle(el).opacity,
-    }))
-  )
-  console.log(`At 60ms - count: ${countAt60}, elements: ${JSON.stringify(elemsAt60)}`)
-
-  // If exit animation works: 2 elements (A exiting + D entering)
-  // If exit is immediate: 1 element (only D)
+  const [countAt60] = await Promise.all([
+    outgoing.evaluate(
+      (slide) =>
+        new Promise<number>((resolve) => {
+          let enteredAt: number | undefined
+          let count = 0
+          // Replay DOM changes through 60ms from D's insertion. A late timer or
+          // animation frame would read the DOM after the exit had already finished.
+          const observer = new MutationObserver(() => {
+            if (!document.querySelector('[data-tab="Tab D"]')) return
+            const now = performance.now()
+            enteredAt ??= now
+            if (now - enteredAt <= 60) {
+              count = document.querySelectorAll('[data-testid="slide-content"]').length
+            }
+            if (!slide.isConnected) {
+              observer.disconnect()
+              resolve(count)
+            }
+          })
+          observer.observe(document.body, { childList: true, subtree: true })
+        })
+    ),
+    page.waitForFunction((slide) => {
+      if (!slide.isConnected || !document.querySelector('[data-tab="Tab D"]'))
+        return false
+      const opacity = Number(getComputedStyle(slide).opacity)
+      return opacity > 0 && opacity < 1
+    }, outgoing),
+    page.getByTestId('tab-tab-d').hover(),
+  ])
   expect(countAt60).toBe(2)
+  await expect(content).toHaveCount(1)
+  await expect(content).toHaveAttribute('data-tab', 'Tab D')
 })
