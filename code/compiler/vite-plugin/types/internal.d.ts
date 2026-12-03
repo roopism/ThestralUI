@@ -5,6 +5,6 @@
  * they evaluate through so the ThestralUI config is never evaluated twice.
  */
 export { createThestralUIPlugins } from './plugin.js';
-export type { ThestralUIInternalPluginOptions, ThestralUIVitePluginOptions, } from './plugin.js';
+export type { ThestralUIInternalPluginOptions, ThestralUIVitePluginOptions } from './plugin.js';
 export type { ViteThestralUILoader } from './loadThestralUI.js';
 //# sourceMappingURL=internal.d.ts.map

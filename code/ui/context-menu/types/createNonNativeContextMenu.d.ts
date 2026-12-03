@@ -77,7 +77,7 @@ export declare function createNonNativeContextMenu(): import("@thestralui/web").
     } & {
         ref?: React.Ref<ThestralUIElement> | undefined;
     }, "ref">>>;
-    RadioGroup: import("@thestralui/compose-refs").RefComponent<import("@thestralui/react-native-types").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods), ScopedProps<Omit<Omit<ViewProps, "scope" | keyof BaseMenuTypes.MenuRadioGroupProps> & BaseMenuTypes.MenuRadioGroupProps & {
+    RadioGroup: import("@thestralui/compose-refs").RefComponent<import("@thestralui/react-native-types/src").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods), ScopedProps<Omit<Omit<ViewProps, "scope" | keyof BaseMenuTypes.MenuRadioGroupProps> & BaseMenuTypes.MenuRadioGroupProps & {
         scope?: string;
     } & {
         ref?: React.Ref<ThestralUIElement> | undefined;

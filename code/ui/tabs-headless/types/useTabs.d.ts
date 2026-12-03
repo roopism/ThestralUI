@@ -105,7 +105,7 @@ export declare function useTabContent(props: UseTabContentProps): {
         'data-state': "active" | "inactive";
         'data-orientation': TabsOrientation;
         hidden: boolean;
-        tabIndex?: 0 | undefined;
+        tabIndex: number;
     };
 };
 //# sourceMappingURL=useTabs.d.ts.map
