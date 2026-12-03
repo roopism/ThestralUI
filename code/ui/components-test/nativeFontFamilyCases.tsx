@@ -2,9 +2,8 @@ import { render } from '@testing-library/react-native'
 import { defaultConfig as v5 } from '@thestralui/config/v5'
 import { defaultConfig as v6 } from '@thestralui/config/v6'
 import { createFont, createThestralUI, ThestralUIProvider } from '@thestralui/core'
+import { Input, Text, TextArea } from 'thestralui'
 import { describe, expect, test } from 'vitest'
-import { Input, TextArea } from '../../ui/thestralui/src/components/Input'
-import { Text } from '../../ui/thestralui/src/views/Text'
 
 export function testNativeFontFamilies(systemFamily: string) {
   // The Node entry supplies the CSS stacks an app can share with its native build.
