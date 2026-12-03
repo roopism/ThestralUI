@@ -10,7 +10,6 @@ import {
   isWeb,
   styled,
   Theme,
-  type ThemeProps,
 } from '@thestralui/core'
 import { Input as UiInput, TextArea as UiTextArea } from '@thestralui/input'
 
@@ -96,31 +95,21 @@ const TextAreaFrame = styled(UiTextArea, {
   },
 })
 
-export const Input = createStyledHOC(
-  InputFrame,
-  function Input({ theme, ...props }, ref) {
-    const input = (
-      <Theme name="Input">
-        <InputFrame ref={ref} {...props} />
-      </Theme>
-    )
-    return theme ? <Theme name={theme as ThemeProps['name']}>{input}</Theme> : input
-  },
-  { disableTheme: true }
-)
+export const Input = createStyledHOC(InputFrame, function Input(props, ref) {
+  return (
+    <Theme name="Input">
+      <InputFrame ref={ref} {...props} />
+    </Theme>
+  )
+})
 
-export const TextArea = createStyledHOC(
-  TextAreaFrame,
-  function TextArea({ theme, ...props }, ref) {
-    const textArea = (
-      <Theme name="TextArea">
-        <TextAreaFrame ref={ref} {...props} />
-      </Theme>
-    )
-    return theme ? <Theme name={theme as ThemeProps['name']}>{textArea}</Theme> : textArea
-  },
-  { disableTheme: true }
-)
+export const TextArea = createStyledHOC(TextAreaFrame, function TextArea(props, ref) {
+  return (
+    <Theme name="TextArea">
+      <TextAreaFrame ref={ref} {...props} />
+    </Theme>
+  )
+})
 
 export type InputProps = GetProps<typeof Input>
 export type TextAreaProps = GetProps<typeof TextArea>

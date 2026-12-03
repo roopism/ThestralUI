@@ -2,7 +2,7 @@ import { type MutableRefObject } from 'react';
 import type { ThemeState, UseThemeWithStateProps } from '../types.js';
 import type { ThemeUpdateState } from '../helpers/themeUpdateState.js';
 type ID = string;
-export declare const ThemeStateContext: import("react").Context<string>;
+export declare const ThemeStateContext: import("react").Context<string | ThemeState>;
 export declare const forceUpdateThemes: () => void;
 export declare const getThemeState: (id: ID) => ThemeState | undefined;
 export declare const getThemeUpdateLayer: (id: ID) => ThemeUpdateState | undefined;

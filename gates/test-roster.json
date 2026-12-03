@@ -27,6 +27,9 @@
       "code/kitchen-sink/e2e/FieldForm.test.ts": [
         "FieldForm > validates required fields and focuses the first invalid native control"
       ],
+      "code/kitchen-sink/e2e/FirstThemeChange.test.ts": [
+        "the first theme change keeps the native input, focus and draft"
+      ],
       "code/kitchen-sink/e2e/GroupPressNative.test.ts": [
         "GroupPressNative > named group with transition > should show blue at rest and return to blue after press",
         "GroupPressNative > named group without transition > should show blue at rest and return to blue after press",
@@ -265,6 +268,9 @@
       ],
       "code/kitchen-sink/e2e/FieldForm.test.ts": [
         "FieldForm > validates required fields and focuses the first invalid native control"
+      ],
+      "code/kitchen-sink/e2e/FirstThemeChange.test.ts": [
+        "the first theme change keeps the native input, focus and draft"
       ],
       "code/kitchen-sink/e2e/GroupPressNative.test.ts": [
         "GroupPressNative > named group with transition > should show blue at rest and return to blue after press",
@@ -1882,6 +1888,10 @@
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
       ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
+      ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
         "applies opacity base and hover clause values",
@@ -3262,6 +3272,10 @@
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
       ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
+      ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
         "applies opacity base and hover clause values",
@@ -4443,6 +4457,10 @@
       ],
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
+      ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
       ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
@@ -6818,6 +6836,7 @@
         "styled source layers > implicit border defaults do not replace an authored border style"
       ],
       "code/core/core-test/componentThemes.native.test.tsx": [
+        "applying the first theme prop preserves the native input and themes its subtree",
         "styled display names do not resolve themes at runtime"
       ],
       "code/core/core-test/composedRef.web.test.tsx": [
@@ -7006,6 +7025,13 @@
         "event callback details > does not update uncontrolled state after cancellation",
         "event callback details > keeps event undefined for imperative and native sources",
         "event callback details > keeps the existing setter behavior without details"
+      ],
+      "code/core/core-test/firstThemeChange.web.test.tsx": [
+        "HOC with an unstyled host preserves a focused draft across theme changes",
+        "View inheriting a HOC theme preserves a focused draft across theme changes",
+        "View preserves a focused draft across theme changes",
+        "a HOC and its frame can acquire independent themes without replacing the input",
+        "styled HOC preserves a focused draft across theme changes"
       ],
       "code/core/core-test/flatValuePrograms.native.test.tsx": [
         "@ drops a non-size clause while the viewport spelling remains media",
@@ -7531,6 +7557,7 @@
         "motion driver getProps conversion > per-change conversion stays cheap (sanity ceiling)"
       ],
       "code/core/core-test/nativeFastPath.native.test.tsx": [
+        "a compiled child keeps its host when its parent first gains and then drops a theme",
         "a declined link on a replaced host does not resync",
         "a host linking after its scope advanced links to the live theme and commits it once",
         "a host re-rendered after a theme switch keeps its link",
@@ -8063,6 +8090,7 @@
         "a styled HOC re-resolves its own theme styles when the theme switches (native)"
       ],
       "code/core/core-test/styledHOCThemeProp.native.test.tsx": [
+        "a frame default resolves inside its HOC theme and follows the parent scheme",
         "styled HOC resolves its own styles in its theme prop (native)"
       ],
       "code/core/core-test/styledInputFontTokens.native.test.tsx": [

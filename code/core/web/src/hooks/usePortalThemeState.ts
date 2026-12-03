@@ -24,7 +24,8 @@ export type PortalThemeState = {
 export function usePortalThemeState(): PortalThemeState {
   const name = useThemeName()
   const layers: ThemeUpdateState[] = []
-  let cursor: string | undefined = useContext(ThemeStateContext)
+  const scope = useContext(ThemeStateContext)
+  let cursor: string | undefined = typeof scope === 'string' ? scope : scope.id
   while (cursor) {
     const layer = getThemeUpdateLayer(cursor)
     if (layer) layers.unshift(layer)

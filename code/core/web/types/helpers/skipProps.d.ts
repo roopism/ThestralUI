@@ -10,6 +10,7 @@ export declare const skipProps: {
     displayName: number;
     disableClassName: number;
     debug: number;
+    _outerTheme: number;
     disableOptimization: number;
     disableNativeStyle: number;
     render: number;

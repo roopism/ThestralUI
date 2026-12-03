@@ -16,6 +16,7 @@ export const skipProps = {
   displayName: 1,
   disableClassName: 1,
   debug: 1,
+  _outerTheme: 1,
   disableOptimization: 1,
   disableNativeStyle: 1,
   render: 1,
