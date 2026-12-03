@@ -6,6 +6,7 @@ import {
   releaseRegistry,
 } from './release-npm-registry'
 import { inspectPackedArchive } from './gates/packed-integrity.gate'
+import pMap from 'p-map'
 import { tmpdir } from 'node:os'
 import { prepareLockedCanary } from './lib/locked-canary'
 import { cp, mkdir, mkdtemp, rename, writeFile } from 'node:fs/promises'
@@ -637,51 +638,56 @@ async function main(): Promise<void> {
   }
 
   const workspaceVersions = new Map(packages.map((pkg) => [pkg.name, pkg.version]))
-  const artifacts: PackedArtifact[] = []
-  for (const pkg of ordered) {
-    const currentHash = await sha256File(join(pkg.dir, 'package.json'))
-    if (currentHash !== originalManifestHashes.get(pkg.name)) {
-      throw new Error(`Build mutated source package manifest for ${pkg.name}`)
-    }
-    let artifact: PackedArtifact
-    if (versionOverrides.has(pkg.name)) {
-      artifact = await packRegistryOne(
-        pkg,
-        artifactDir,
-        extractRoot,
-        options.repoRoot,
-        packedNames
-      )
-    } else {
-      const temporaryManifest = createTemporaryPackManifest(
-        pkg.manifest,
-        workspaceVersions,
-        options.repoRoot,
-        relative(options.repoRoot, pkg.dir)
-      )
-      if (options.releasePreview) {
-        temporaryManifest.releaseSourceCommit = (
-          await runCommand('git', ['rev-parse', 'HEAD'], {
-            cwd: options.repoRoot,
-            quiet: true,
-          })
-        ).stdout.trim()
+  const sourceCommit = options.releasePreview
+    ? (
+        await runCommand('git', ['rev-parse', 'HEAD'], {
+          cwd: options.repoRoot,
+          quiet: true,
+        })
+      ).stdout.trim()
+    : undefined
+  // Builds are ordered above. Each pack and audit owns a separate staging directory.
+  const artifacts = await pMap(
+    ordered,
+    async (pkg) => {
+      const currentHash = await sha256File(join(pkg.dir, 'package.json'))
+      if (currentHash !== originalManifestHashes.get(pkg.name)) {
+        throw new Error(`Build mutated source package manifest for ${pkg.name}`)
       }
-      assertInternalDependenciesArePacked(temporaryManifest, packedNames)
-      const stagingDir = join(stagingRoot, safeName(pkg.name))
-      await copyPackageToStage(pkg, stagingDir, temporaryManifest)
-      artifact = await packOne(
-        pkg,
-        stagingDir,
-        artifactDir,
-        extractRoot,
-        options.packer,
-        options.repoRoot,
-        packedNames
-      )
-    }
-    artifacts.push(artifact)
-  }
+      let artifact: PackedArtifact
+      if (versionOverrides.has(pkg.name)) {
+        artifact = await packRegistryOne(
+          pkg,
+          artifactDir,
+          extractRoot,
+          options.repoRoot,
+          packedNames
+        )
+      } else {
+        const temporaryManifest = createTemporaryPackManifest(
+          pkg.manifest,
+          workspaceVersions,
+          options.repoRoot,
+          relative(options.repoRoot, pkg.dir)
+        )
+        if (sourceCommit) temporaryManifest.releaseSourceCommit = sourceCommit
+        assertInternalDependenciesArePacked(temporaryManifest, packedNames)
+        const stagingDir = join(stagingRoot, safeName(pkg.name))
+        await copyPackageToStage(pkg, stagingDir, temporaryManifest)
+        artifact = await packOne(
+          pkg,
+          stagingDir,
+          artifactDir,
+          extractRoot,
+          options.packer,
+          options.repoRoot,
+          packedNames
+        )
+      }
+      return artifact
+    },
+    { concurrency: 4 }
+  )
 
   if (options.releasePreview) {
     const { verifyReleaseSurfaces } = await import('./gates/w03-api.gate')
