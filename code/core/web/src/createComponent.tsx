@@ -651,10 +651,11 @@ export function createComponent<
     // theme before rendering, so one arriving here was set by the component
     // itself (Checkbox's activeTheme, Tabs' selected tab) and is the whole
     // reason that element exists. a null theme still inherits the parent.
+    const outerTheme = (props as UseThemeWithStateProps)._outerTheme
     const disableThemeProp =
       process.env.THESTRALUI_TARGET === 'native'
         ? false
-        : props['data-disable-theme'] && !('theme' in props)
+        : props['data-disable-theme'] && !('theme' in props) && !outerTheme
 
     // a styled HOC leaves theming to the component it wraps and hands it the
     // theme prop. on native the HOC's own styles resolve to values here, so it
@@ -675,9 +676,9 @@ export function createComponent<
     }
 
     // Only authored themes need a subscription of their own.
-    if ('theme' in props) {
-      themeStateProps.name = props.theme
-      themeStateProps._outerTheme = (props as UseThemeWithStateProps)._outerTheme
+    if ('theme' in props || outerTheme) {
+      themeStateProps.name = props.theme || outerTheme
+      if (props.theme) themeStateProps._outerTheme = outerTheme
     }
     if (!stateRef.current.optimizeForFirstRender) {
       // this ensures components with dark/light theme clauses re-render on
@@ -2014,7 +2015,8 @@ export function createComponent<
 
     let content: ReactNode | undefined
 
-    const ownsTheme = !disableTheme && splitStyles && props.theme && themeState.isNew
+    const ownsTheme =
+      !disableTheme && splitStyles && themeStateProps.name && themeState.isNew
     const opaqueHost = isWeb && Component && !isHOC && !staticConfig.acceptsClassName
     if (isWeb && ownsTheme && !opaqueHost) {
       viewProps.className = `${viewProps.className || ''} ${themeClassName(themeState)}`
@@ -2022,9 +2024,10 @@ export function createComponent<
 
     // Native compiled children observe a named host's snapshot while keeping
     // its canonical id for engine links. Inheriting hosts forward the scope.
+    // A named HOC encloses the frame's children even when the frame is shallow.
     const scopeId = disableTheme
       ? themeState.id
-      : ownsTheme && !props.themeShallow
+      : ownsTheme && (!props.themeShallow || outerTheme)
         ? isWeb
           ? themeState.id
           : themeState

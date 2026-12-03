@@ -64,9 +64,18 @@ test.each([
 )
 
 test('a HOC and its frame can acquire independent themes without replacing the input', () => {
-  const tree = (scheme: 'dark' | 'light', outer?: 'red', inner?: 'alt1') => (
+  const tree = (
+    scheme: 'dark' | 'light',
+    outer?: 'red',
+    inner?: 'alt1',
+    shallow?: boolean
+  ) => (
     <ThestralUIProvider config={config} defaultTheme={scheme}>
-      <NestedThemes {...(outer ? { theme: outer } : {})} inner={inner} />
+      <NestedThemes
+        {...(outer ? { theme: outer } : {})}
+        {...(shallow ? { themeShallow: true } : {})}
+        inner={inner}
+      />
     </ThestralUIProvider>
   )
   const { getByRole, rerender } = render(tree('dark'))
@@ -74,14 +83,14 @@ test('a HOC and its frame can acquire independent themes without replacing the i
   const frame = input.parentElement!
   input.focus()
 
-  for (const [scheme, outer, inner, name] of [
-    ['dark', undefined, 'alt1', 'dark'],
-    ['dark', 'red', 'alt1', 'dark_red_alt1'],
-    ['light', 'red', 'alt1', 'red'],
-    ['dark', 'red', undefined, 'dark_red'],
-    ['dark', undefined, undefined, 'dark'],
+  for (const [scheme, outer, inner, shallow, name] of [
+    ['dark', undefined, 'alt1', false, 'dark'],
+    ['dark', 'red', 'alt1', true, 'dark_red_alt1'],
+    ['light', 'red', 'alt1', false, 'red'],
+    ['dark', 'red', undefined, true, 'dark_red'],
+    ['dark', undefined, undefined, false, 'dark'],
   ] as const) {
-    rerender(tree(scheme, outer, inner))
+    rerender(tree(scheme, outer, inner, shallow))
     expect(getByRole('textbox').dataset.theme).toBe(name)
     expect(frame.classList.contains('t_red_alt1')).toBe(name === 'dark_red_alt1')
     expect(frame.hasAttribute('_outertheme')).toBe(false)

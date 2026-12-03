@@ -3,14 +3,13 @@ import { isWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { getThemeClassNames, reservedThemeProps } from '@thestralui/helpers'
 import React, { Children, cloneElement, isValidElement } from 'react'
 import { variableToString } from '../createVariable'
-import { formatDiagnostic } from '../helpers/formatDiagnostic'
 import {
   removeNativeStyleScope,
   updateNativeStyleScope,
 } from '../helpers/nativeStyleEngine'
 import { warnOnce } from '../helpers/warnOnce'
 import { useThemeWithState } from '../hooks/useTheme'
-import { getThemeState, ThemeStateContext } from '../hooks/useThemeState'
+import { ThemeStateContext } from '../hooks/useThemeState'
 import type { ThemeState, UseThemeWithStateProps } from '../types'
 import { ThemeDebug } from './ThemeDebug'
 
@@ -86,24 +85,7 @@ const ActiveTheme = createRefComponent(function ActiveTheme(
 
   // each children of these children wont get the theme
   if (shallow && themeState.parentId && !passThrough) {
-    const parentState = getThemeState(
-      themeState.isNew ? themeState.id : themeState.parentId
-    )
-    if (!parentState) {
-      throw new Error(
-        !isProd && process.env.NODE_ENV !== 'production'
-          ? formatDiagnostic(
-              '‼️010',
-              'Theme',
-              'parent theme state is missing for shallow rendering',
-              'Keep <Theme shallow> inside its mounted parent Theme',
-              'name,parentId',
-              { name: themeState.name, parentId: themeState.parentId }
-            )
-          : '❌ Error 014'
-      )
-    }
-    children = <Theme name={parentState.name}>{children}</Theme>
+    children = <Theme name={themeState.name}>{children}</Theme>
   }
 
   children = (

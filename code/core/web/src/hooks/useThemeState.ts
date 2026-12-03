@@ -183,10 +183,7 @@ export const useThemeState = (
         r.unsubscribe = () => {
           allListeners.delete(sid)
           listenersByParent[pid]?.delete(sid)
-          r.state = undefined
-          states.delete(sid)
           r.unsubscribe = undefined
-          r.subscribedTo = undefined
         }
       }
     } else if (r.unsubscribe) {
@@ -260,12 +257,9 @@ function cleanupThemeState(r: ThemeStateRef) {
   if (process.env.THESTRALUI_TARGET === 'native' && r.committedName) {
     removeNativeStyleScope(r.id)
   }
-  if (r.unsubscribe) {
-    r.unsubscribe()
-  } else {
-    r.state = undefined
-    states.delete(r.id)
-  }
+  r.unsubscribe?.()
+  r.state = undefined
+  states.delete(r.id)
   themeUpdateLayers.delete(r.id)
   themeProviderParents.delete(r.id)
 }
@@ -280,7 +274,7 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
   if (local && !pendingUpdate) {
     if (
       parentState &&
-      (local as any)._parentName === parentState.name &&
+      local.parentName === parentState.name &&
       (local as any)._parentSchemeAuthored === parentState.schemeAuthored &&
       (local as any)._propsKey === propsKey
     ) {
@@ -306,23 +300,16 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
 
   // forceClassName renders its resolved name as classes, so a nameless one that
   // mirrors its parent still has to re-render when the parent's scheme flips
-  const needsUpdate = props.passThrough
-    ? false
-    : optimizeForFirstRender
-      ? true
-      : isRoot ||
-          props.forceClassName ||
-          props.name === 'light' ||
-          props.name === 'dark' ||
-          props.name === null
-        ? true
-        : r.committedKey === undefined
-          ? true
-          : canSkipForSchemeChange
-            ? false
-            : keys?.current?.size
-              ? true
-              : props.needsUpdate?.()
+  const needsUpdate =
+    !props.passThrough &&
+    (optimizeForFirstRender ||
+      isRoot ||
+      props.forceClassName ||
+      props.name === 'light' ||
+      props.name === 'dark' ||
+      props.name === null ||
+      r.committedKey === undefined ||
+      (!canSkipForSchemeChange && (!!keys.current?.size || props.needsUpdate?.())))
 
   const [rerender, nextRaw] = getNextState(
     local,
@@ -337,7 +324,7 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
 
   let next = nextRaw
   if (props._themeUpdate && nextRaw?.theme) {
-    const parentTheme = states.get(parentId)?.theme || nextRaw.theme
+    const parentTheme = parentState?.theme || nextRaw.theme
     const merged = props._themeUpdate.getTheme(parentTheme, nextRaw.name, getConfig())
     if (merged !== nextRaw.theme) {
       next = { ...nextRaw, theme: merged as ThemeParsed }
@@ -352,7 +339,7 @@ const getSnapshotImpl = (r: SnapshotRef, pendingUpdate?: true | 'force'): ThemeS
   }
   local.id = id
   local.parentId = parentId
-  ;(local as any)._parentName = parentState?.name
+  local.parentName = parentState?.name
   // scheme intent can change while the resolved name stays the same.
   ;(local as any)._parentSchemeAuthored = parentState?.schemeAuthored
   ;(local as any)._propsKey = propsKey
@@ -434,7 +421,7 @@ const getNextState = (
       }
 
     if (shouldRerender) {
-      return [true, { ...(parentState || lastState || next) }]
+      return [true, parentState || next]
     }
 
     return [false, next]
@@ -507,24 +494,21 @@ export function resolveThemeName(
   themes: Record<string, any>,
   forceUpdate = false
 ): string | null {
-  const parentParts = parentName ? parentName.split('_') : []
+  if (!name) return null
   let found: string | null = null
-
-  if (name) {
-    const nameHasScheme = getScheme(name)
-    if (nameHasScheme && name in themes) {
-      found = name
-    }
-    if (!found && !nameHasScheme) {
-      for (let i = parentParts.length; i >= 0; i--) {
-        const base = parentParts.slice(0, i).join('_')
-        const potential = base ? `${base}_${name}` : name
-        if (potential in themes) {
-          found = potential
-          break
-        }
+  if (getScheme(name)) {
+    if (name in themes) found = name
+  } else {
+    let base = parentName
+    while (base) {
+      const candidate = `${base}_${name}`
+      if (candidate in themes) {
+        found = candidate
+        break
       }
+      base = base.substring(0, base.lastIndexOf('_'))
     }
+    if (!found && name in themes) found = name
   }
 
   if (!forceUpdate && found === parentName && found !== 'light' && found !== 'dark') {

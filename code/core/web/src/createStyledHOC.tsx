@@ -85,13 +85,7 @@ export function createStyledHOC<
       element.type === (component as any)
     ) {
       if (name) {
-        const frameProps = element.props as any
-        const inner =
-          'theme' in frameProps ? frameProps.theme : staticConfig.defaultProps?.theme
-        element = React.cloneElement(
-          element,
-          (inner ? { _outerTheme: name } : { theme: name }) as any
-        )
+        element = React.cloneElement(element, { _outerTheme: name } as any)
       }
     } else {
       element = (
