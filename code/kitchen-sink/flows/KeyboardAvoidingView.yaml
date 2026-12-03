@@ -13,7 +13,15 @@ tags:
 - assertVisible: 'Keyboard open'
 - assertVisible:
     id: keyboard-pin
-    focused: true
+    text: '1234'
+# the iOS driver reports focused=false for every element, so focus is only queryable on Android
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: keyboard-pin
+          focused: true
 - assertVisible:
     id: keyboard-save
 - tapOn:
@@ -28,7 +36,15 @@ tags:
 - inputText: 'Repair the roof'
 - assertVisible:
     id: keyboard-description
-    focused: true
+    text: 'Repair the roof'
+# the iOS driver reports focused=false for every element, so focus is only queryable on Android
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: keyboard-description
+          focused: true
 - assertVisible: 'Keyboard open'
 - assertVisible:
     id: keyboard-save
