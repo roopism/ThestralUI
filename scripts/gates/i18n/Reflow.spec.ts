@@ -32,7 +32,8 @@ for (const lang of ['ar', 'ja', 'de'] as const) {
     const row = page.getByTestId('localized-row')
     await expect(row).toHaveCSS('direction', lang === 'ar' ? 'rtl' : 'ltr')
     const input = page.getByRole('textbox')
-    await input.fill('RV-203')
+    let draft = 'RV-203'
+    await input.fill(draft)
     for (const [width, zoom] of [
       [320, 1],
       [640, 2],
@@ -51,7 +52,11 @@ for (const lang of ['ar', 'ja', 'de'] as const) {
         false
       )
       await expect(input).toBeFocused()
-      await expect(input).toHaveValue('RV-203')
+      await expect(input).toHaveValue(draft)
+      // CSS zoom can move the field below the fold. Typing reveals the active caret.
+      await page.keyboard.type(String(zoom))
+      draft += zoom
+      await expect(input).toHaveValue(draft)
       await expect(input).toBeInViewport()
     }
   })
