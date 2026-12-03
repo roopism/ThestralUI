@@ -929,6 +929,10 @@ async function buildUnlocked({ skipTypes, cleanOutput = !shouldWatch } = {}) {
         distBuild.outputs,
         flatCJS ? ['**/*'] : ['cjs/**/*', 'esm/**/*', 'jsx/**/*']
       )
+      // JS-only CI packs checked-in declarations. A previous full build leaves ignored maps.
+      if (shouldSkipTypes && shouldBuildTypes && !declarationToRoot && !shouldWatch) {
+        await pruneStaleOutputs('types', new Set(), ['**/*.d.ts.map'])
+      }
     }
 
     console.info('built', pkg.name, 'in', Date.now() - start, 'ms')

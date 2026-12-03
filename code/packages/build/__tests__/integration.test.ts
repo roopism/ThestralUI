@@ -239,6 +239,24 @@ describe('thestralui-build integration test', () => {
     expect(typesOutput).not.toContain('sourceMappingURL=')
   })
 
+  it('makes a JS-only build independent of earlier declaration map output', () => {
+    const mapPath = distTypesFilePath + '.map'
+    execSync('bun run build', { cwd: simplePackagePath })
+    expect(existsSync(mapPath)).toBe(true)
+    const declaration = readFileSync(distTypesFilePath, 'utf8') + '\n// local edit\n'
+    writeFileSync(distTypesFilePath, declaration)
+
+    try {
+      execSync('bun run build --skip-types', { cwd: simplePackagePath })
+      expect(existsSync(mapPath)).toBe(false)
+      expect(readFileSync(distTypesFilePath, 'utf8')).toBe(declaration)
+      expect(existsSync(distEsmFilePath + '.map')).toBe(true)
+    } finally {
+      execSync('bun run build', { cwd: simplePackagePath })
+    }
+    expect(existsSync(mapPath)).toBe(true)
+  })
+
   it('should ignore base URL when --ignore-base-url is used', () => {
     execSync('bun run build:ignore-base-url', { cwd: simplePackagePath })
 
