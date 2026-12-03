@@ -15,18 +15,25 @@ runs:
         node-version-file: '.node-version'
         registry-url: 'https://registry.npmjs.org'
 
+    - name: Install unzip and ripgrep
+      # setup-bun extracts a zip, and the gates search the tree with rg.
+      shell: bash
+      run: |
+        command -v unzip >/dev/null && command -v rg >/dev/null && exit 0
+        if [ "$RUNNER_OS" = "macOS" ]; then
+          command -v unzip >/dev/null || brew install unzip
+          command -v rg >/dev/null || brew install ripgrep
+        else
+          apt=(apt-get)
+          if (( EUID != 0 )); then apt=(sudo apt-get); fi
+          "${apt[@]}" update -qq
+          "${apt[@]}" install -y -qq unzip ripgrep
+        fi
+
     - name: Setup Bun
       uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       with:
         bun-version-file: 'package.json'
-
-    - name: Install ripgrep
-      # gate scripts search the tree with rg; GitHub's runner images do not ship it
-      shell: bash
-      run: |
-        command -v rg >/dev/null && exit 0
-        if [ "$RUNNER_OS" = "macOS" ]; then brew install ripgrep
-        else sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep; fi
 
     - name: Get Home Dir Path
       id: get-home-dir-path
