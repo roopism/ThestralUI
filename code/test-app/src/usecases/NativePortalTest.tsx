@@ -1,167 +1,106 @@
-/**
- * Test case for native portal with react-native-teleport integration
- * Tests that Portal/Sheet/Popover work correctly when using teleport
- */
-
+import { useState } from 'react'
 import { Check } from '@thestralui/local-icons'
-import React from 'react'
-import { Adapt, Popover, Text, XStack, YStack } from 'thestralui'
+import { getPortal } from '@thestralui/native'
+import { Adapt, Popover, Text, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 import { Select } from '../components/Select'
 import { Sheet } from '../components/Sheet'
-import { getPortal } from '@thestralui/native'
 
-const items = [{ name: 'Apple' }, { name: 'Pear' }, { name: 'Blackberry' }]
-
-function SelectWithSheet({ id }: { id: string }) {
-  const [val, setVal] = React.useState('apple')
-
+const fruits = ['Apple', 'Pear', 'Blackberry']
+export function NativePortalTest() {
+  const [fruit, choose] = useState('apple')
+  const [visible, show] = useState(false)
+  const { type } = getPortal().state
   return (
-    <Select value={val} onValueChange={setVal} disablePreventBodyScroll zIndex={200000}>
-      <Select.Trigger testID={`${id}-trigger`} maxWidth={220}>
-        <Select.Value placeholder="Select a fruit" />
-        <Select.Icon />
-      </Select.Trigger>
-
-      <Adapt when={true}>
-        <Sheet modal dismissOnSnapToBottom transition="medium">
-          <Sheet.Container>
-            <Sheet.Background />
-            <Sheet.ScrollView>
-              <Adapt.Contents />
-            </Sheet.ScrollView>
-          </Sheet.Container>
-          <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
-        </Sheet>
-      </Adapt>
-
-      <Select.Content>
-        <Select.Viewport minW={200}>
-          <Select.Group>
-            <Select.Label>Fruits</Select.Label>
-            {items.map((item) => (
-              <Select.Item
-                key={item.name}
-                value={item.name.toLowerCase()}
-                testID={`${id}-option-${item.name.toLowerCase()}`}
-              >
-                <Select.ItemText>{item.name}</Select.ItemText>
-                <Select.ItemIndicator marginLeft="auto">
-                  <Check size={16} />
-                </Select.ItemIndicator>
-              </Select.Item>
-            ))}
-          </Select.Group>
-        </Select.Viewport>
-      </Select.Content>
-    </Select>
-  )
-}
-
-function PopoverTest({ id }: { id: string }) {
-  return (
-    <Popover>
-      <Popover.Trigger asChild>
-        <Button testID={`${id}-trigger`}>Open Popover</Button>
-      </Popover.Trigger>
-
-      <Popover.Content
-        testID={`${id}-content`}
-        borderWidth={1}
-        borderColor="border-color"
-        backgroundColor="background"
-        boxShadow="0 4px 12px shadow-color"
-        y="enter:-10px exit:-10px"
-        opacity="enter:0 exit:0"
+    <YStack padding="4" gap="4">
+      <Text testID="portal-status">
+        {type === 'teleport'
+          ? 'Using teleport (best)'
+          : type === 'legacy'
+            ? 'Using legacy RN shims'
+            : 'Not enabled (Gorhom fallback)'}
+      </Text>
+      <Select
+        value={fruit}
+        onValueChange={choose}
+        disablePreventBodyScroll
+        zIndex={200000}
       >
-        <Popover.Arrow borderWidth={1} borderColor="border-color" />
-        <YStack gap="3" padding="4">
-          <Text testID={`${id}-text`}>Popover content works!</Text>
+        <Select.Trigger aria-label="Choose a fruit" testID="native-portal-select-trigger" maxWidth={220}>
+          <Select.Value placeholder="Fruit" />
+          <Select.Icon />
+        </Select.Trigger>
+        <Adapt when={true}>
+          <Sheet modal dismissOnSnapToBottom transition="medium">
+            <Sheet.Overlay transition="lazy" bg="shadow-color" opacity="enter:0 exit:0" />
+            <Sheet.Container>
+              <Sheet.Background />
+              <Sheet.ScrollView>
+                <Adapt.Contents />
+              </Sheet.ScrollView>
+            </Sheet.Container>
+          </Sheet>
+        </Adapt>
+        <Select.Content>
+          <Select.Viewport>
+            <Select.Group>
+              <Select.Label>Fruit</Select.Label>
+              {fruits.map((label) => {
+                const value = label.toLowerCase()
+                return (
+                  <Select.Item
+                    key={value}
+                    value={value}
+                    testID={`native-portal-select-option-${value}`}
+                  >
+                    <Select.ItemText>{label}</Select.ItemText>
+                    <Select.ItemIndicator>
+                      <Check size={16} />
+                    </Select.ItemIndicator>
+                  </Select.Item>
+                )
+              })}
+            </Select.Group>
+          </Select.Viewport>
+        </Select.Content>
+      </Select>
+      <Popover>
+        <Popover.Trigger asChild>
+          <Button testID="native-portal-popover-trigger">Open Popover</Button>
+        </Popover.Trigger>
+        <Popover.Content
+          testID="native-portal-popover-content"
+          bg="background"
+          padding="4"
+          y="enter:-10px exit:-10px"
+          opacity="enter:0 exit:0"
+        >
+          <Popover.Arrow />
+          <Text testID="native-portal-popover-text">Popover content works!</Text>
           <Popover.Close asChild>
-            <Button testID={`${id}-close`}>Close</Button>
+            <Button testID="native-portal-popover-close">Close</Button>
           </Popover.Close>
-        </YStack>
-      </Popover.Content>
-    </Popover>
-  )
-}
-
-function SheetTest({ id }: { id: string }) {
-  const [open, setOpen] = React.useState(false)
-
-  return (
-    <>
-      <Button testID={`${id}-trigger`} onPress={() => setOpen(true)}>
+        </Popover.Content>
+      </Popover>
+      <Button testID="native-portal-sheet-trigger" onPress={() => show(true)}>
         Open Sheet
       </Button>
-
       <Sheet
         modal
-        open={open}
-        onOpenChange={setOpen}
-        dismissOnSnapToBottom
+        open={visible}
+        onOpenChange={show}
         transition="medium"
+        dismissOnSnapToBottom
       >
         <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
-        <Sheet.Container testID={`${id}-frame`} padding="4">
+        <Sheet.Container testID="native-portal-sheet-frame" padding="4">
           <Sheet.Background />
-          <YStack gap="4">
-            <Text testID={`${id}-text`}>Sheet content works!</Text>
-            <Button testID={`${id}-close`} onPress={() => setOpen(false)}>
-              Close Sheet
-            </Button>
-          </YStack>
+          <Text testID="native-portal-sheet-text">Sheet content works!</Text>
+          <Button testID="native-portal-sheet-close" onPress={() => show(false)}>
+            Close Sheet
+          </Button>
         </Sheet.Container>
       </Sheet>
-    </>
-  )
-}
-
-export function NativePortalTest() {
-  const portalState = getPortal().state
-
-  return (
-    <YStack padding="4" gap="4" flex={1}>
-      {/* status display */}
-      <YStack padding="3" bg="background-hover" borderRadius="2" gap="2">
-        <Text fontWeight="bold">Native Portal Status:</Text>
-        <XStack gap="2" alignItems="center">
-          <YStack
-            width={12}
-            height={12}
-            borderRadius={6}
-            bg={`${portalState.type === 'teleport' ? 'green-600' : portalState.type === 'legacy' ? 'yellow-600' : 'red-600'}`}
-          />
-          <Text testID="portal-status">
-            {portalState.type === 'teleport'
-              ? 'Using teleport (best)'
-              : portalState.type === 'legacy'
-                ? 'Using legacy RN shims'
-                : 'Not enabled (Gorhom fallback)'}
-          </Text>
-        </XStack>
-        <Text fontSize="2" color="color-hover">
-          enabled: {String(portalState.enabled)}, type: {portalState.type ?? 'null'}
-        </Text>
-      </YStack>
-
-      {/* test components */}
-      <YStack gap="4">
-        <YStack gap="2">
-          <Text fontWeight="bold">Select with Sheet:</Text>
-          <SelectWithSheet id="native-portal-select" />
-        </YStack>
-
-        <YStack gap="2">
-          <Text fontWeight="bold">Popover:</Text>
-          <PopoverTest id="native-portal-popover" />
-        </YStack>
-
-        <YStack gap="2">
-          <Text fontWeight="bold">Sheet:</Text>
-          <SheetTest id="native-portal-sheet" />
-        </YStack>
-      </YStack>
     </YStack>
   )
 }

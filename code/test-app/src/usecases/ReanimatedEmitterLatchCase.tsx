@@ -1,49 +1,37 @@
 import { useState } from 'react'
-import { Button, Square, YStack } from 'thestralui'
+import { Button, Square, XStack, YStack } from 'thestralui'
 
-/**
- * Repro for the reanimated avoidReRenders emitter latch bug.
- *
- * Once a pseudo state (hover) fires the useStyleEmitter fast path, the worklet
- * latches onto its last-emitted snapshot (`animatedTargetsRef !== null`) and
- * ignores `animatedStyles` from later re-renders. So a base style driven by
- * external state — like a sidebar row's `backgroundColor` flipping with a
- * selection store — gets stuck on the stale emitted value until the next hover.
- *
- * Steps to reproduce: hover the square (fires the emitter), move away, then flip
- * `active` via the button (a plain re-render, no hover). The background must
- * update to the active color. Before the fix it stays on the pre-hover value.
- */
 export function ReanimatedEmitterLatchCase() {
-  const [active, setActive] = useState(false)
-  const [namedColorActive, setNamedColorActive] = useState(false)
-
+  const [selected, select] = useState(false)
+  const [blue, changePaint] = useState(false)
   return (
-    <YStack gap="4" padding="4">
-      <Square
-        testID="latch-square"
-        size={120}
-        backgroundColor={`${active ? 'rgb(0, 0, 255)' : 'rgb(255, 0, 0)'} hover:${active ? 'rgb(0, 0, 255)' : 'rgb(0, 255, 0)'}`}
-        transition="0ms"
-      />
-
-      <Button testID="toggle-active" onPress={() => setActive((v) => !v)}>
-        Toggle Active
-      </Button>
-
-      <Square
-        testID="named-color-square"
-        size={120}
-        backgroundColor={namedColorActive ? 'blue' : 'red'}
-        transition="500ms"
-      />
-
-      <Button
-        testID="toggle-named-color"
-        onPress={() => setNamedColorActive((value) => !value)}
-      >
-        Toggle Named Color
-      </Button>
+    <YStack gap="3" padding="4">
+      <XStack gap="3">
+        <Square
+          size={120}
+          testID="latch-square"
+          transition="0ms"
+          bg={
+            selected
+              ? 'rgb(0, 0, 255) hover:rgb(0, 0, 255)'
+              : 'rgb(255, 0, 0) hover:rgb(0, 255, 0)'
+          }
+        />
+        <Button testID="toggle-active" onPress={() => select((v) => !v)}>
+          Change selection
+        </Button>
+      </XStack>
+      <XStack gap="3">
+        <Square
+          size={120}
+          testID="named-color-square"
+          transition="500ms"
+          bg={blue ? 'blue' : 'red'}
+        />
+        <Button testID="toggle-named-color" onPress={() => changePaint((v) => !v)}>
+          Change paint
+        </Button>
+      </XStack>
     </YStack>
   )
 }

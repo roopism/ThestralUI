@@ -1,231 +1,29 @@
-import {
-  Button,
-  type GetProps,
-  SizableText,
-  YStack,
-  createStyledContext,
-  createStyledHOC,
-  styled,
-} from 'thestralui'
+import { Button, SizableText, YStack, createStyledContext, createStyledHOC, styled } from 'thestralui'
 
-// Reproduce GitHub issue #3676 - Context Values Not Accessible in Children Styles
-// Parent component style properties like `color` cannot be accessed by child components
+export const CustomButtonContext = createStyledContext<{color?:string;size?:string}>({size:'4',color:undefined})
+const colors = {green:{color:'green'},red:{color:'red'},blue:{color:'blue'}} as const
+const base = {
+  context:CustomButtonContext, render:'button', justifyContent:'center',alignItems:'center',flexDirection:'row',
+  cursor:'pointer',padding:'3',borderRadius:'4',backgroundColor:'background',
+} as const
+const Palette = styled(YStack, {...base,variants:{color:colors}})
+const Expression = styled(YStack, {...base,variants:{variant:{primary:{color:'blue'},link:{color:'green hover:red'}}}} as const)
+const Press = styled(YStack, {...base, color:'green press:red'} as const)
+const PaletteText = styled(SizableText,{context:CustomButtonContext,variants:{color:colors}})
+const ExpressionText = styled(SizableText, {context:CustomButtonContext,color:'color'})
+const PressText = styled(SizableText,{context:CustomButtonContext,variants:{color:{red:colors.red,green:colors.green}}})
 
-// Create a custom button with styled context
-export const CustomButtonContext = createStyledContext<{
-  size?: any
-  color?: string
-}>({
-  size: '4',
-  color: undefined,
-})
-
-const CustomButtonFrame = styled(YStack, {
-  displayName: 'CustomButton',
-  context: CustomButtonContext,
-  render: 'button',
-  justifyContent: 'center',
-  alignItems: 'center',
-  flexDirection: 'row',
-  cursor: 'pointer',
-  padding: '3',
-  borderRadius: '4',
-  backgroundColor: 'background',
-  variants: {
-    color: {
-      green: {
-        // This should propagate to children via context
-        color: 'green',
-      },
-      red: {
-        color: 'red',
-      },
-      blue: {
-        color: 'blue',
-      },
-    },
-  } as const,
-})
-
-const CustomButtonText = styled(SizableText, {
-  displayName: 'CustomButtonText',
-  context: CustomButtonContext,
-
-  variants: {
-    color: {
-      green: {
-        color: 'green',
-      },
-      red: {
-        color: 'red',
-      },
-      blue: {
-        color: 'blue',
-      },
-    },
-  } as const,
-})
-
-// This is the key pattern from issue #3676 - using color to reference context value
-// The child should use color to reference the parent's color value from context
-const ContextRefButtonFrame = styled(YStack, {
-  displayName: 'ContextRefButton',
-  context: CustomButtonContext,
-  render: 'button',
-  justifyContent: 'center',
-  alignItems: 'center',
-  flexDirection: 'row',
-  cursor: 'pointer',
-  padding: '3',
-  borderRadius: '4',
-  backgroundColor: 'background',
-  variants: {
-    variant: {
-      link: {
-        // Sets color in context via variant - this is the issue!
-        // The variant's color should propagate to context and children should receive it
-        color: 'green hover:red',
-      },
-      primary: {
-        color: 'blue',
-      },
-    },
-  } as const,
-})
-
-// Child that references parent's context color using color syntax
-// This pattern mimics ButtonText which uses `color: 'color'` to inherit from parent
-const ContextRefButtonText = styled(SizableText, {
-  displayName: 'ContextRefButtonText',
-  context: CustomButtonContext,
-  // this color should reference the parent's color value from context
-  color: 'color',
-})
-
-type CustomButtonProps = GetProps<typeof CustomButtonFrame> & {
-  children?: React.ReactNode
-}
-
-const CustomButtonComponent = createStyledHOC(
-  CustomButtonFrame,
-  function CustomButton(props: CustomButtonProps, ref) {
-    const { children, ...rest } = props
-    return (
-      <CustomButtonFrame {...rest} ref={ref}>
-        <CustomButtonText>{children}</CustomButtonText>
-      </CustomButtonFrame>
-    )
-  }
-)
-
-type ContextRefButtonProps = GetProps<typeof ContextRefButtonFrame> & {
-  children?: React.ReactNode
-}
-
-const ContextRefButtonComponent = createStyledHOC(
-  ContextRefButtonFrame,
-  function ContextRefButton(props: ContextRefButtonProps, ref) {
-    const { children, ...rest } = props
-    return (
-      <ContextRefButtonFrame {...rest} ref={ref}>
-        <ContextRefButtonText>{children}</ContextRefButtonText>
-      </ContextRefButtonFrame>
-    )
-  }
-)
-
-// Issue #3670 - press clause color not propagating to children
-// Button with press clause that changes color - should propagate to text on press
-// Note: This only works with animation drivers that re-render on press (not CSS driver)
-const PressStyleButtonFrame = styled(YStack, {
-  displayName: 'PressStyleButton',
-  context: CustomButtonContext,
-  render: 'button',
-  justifyContent: 'center',
-  alignItems: 'center',
-  flexDirection: 'row',
-  cursor: 'pointer',
-  padding: '3',
-  borderRadius: '4',
-  backgroundColor: 'background',
-  // @ts-ignore TODO
-  color: 'green press:red',
-})
-
-const PressStyleButtonText = styled(SizableText, {
-  displayName: 'PressStyleButtonText',
-  context: CustomButtonContext,
-
-  variants: {
-    color: {
-      green: { color: 'green' },
-      red: { color: 'red' },
-    },
-  } as const,
-})
-
-type PressStyleButtonProps = GetProps<typeof PressStyleButtonFrame> & {
-  children?: React.ReactNode
-}
-
-const PressStyleButtonComponent = createStyledHOC(
-  PressStyleButtonFrame,
-  function PressStyleButton(props: PressStyleButtonProps, ref) {
-    const { children, ...rest } = props
-    return (
-      <PressStyleButtonFrame {...rest} ref={ref}>
-        <PressStyleButtonText>{children}</PressStyleButtonText>
-      </PressStyleButtonFrame>
-    )
-  }
-)
+const PaletteButton = createStyledHOC(Palette, ({children,...props},ref) => <Palette ref={ref} {...props}><PaletteText>{children}</PaletteText></Palette>)
+const VariantButton = createStyledHOC(Expression, ({children,...props},ref) => <Expression ref={ref} {...props}><ExpressionText>{children}</ExpressionText></Expression>)
+const PressButton = createStyledHOC(Press, ({children,...props},ref) => <Press ref={ref} {...props}><PressText>{children}</PressText></Press>)
 
 export function StyledContextColor() {
-  return (
-    <>
-      {/* Test 1: Using the standard Button with color prop */}
-      <Button testID="standard-button-green">
-        <Button.Text color="green">Standard Button Green</Button.Text>
-      </Button>
-
-      {/* Test 2: Custom button with color variant - should propagate to text */}
-      <CustomButtonComponent testID="custom-button-green" color="green">
-        Custom Button Green
-      </CustomButtonComponent>
-
-      <CustomButtonComponent testID="custom-button-red" color="red">
-        Custom Button Red
-      </CustomButtonComponent>
-
-      {/* Test 3: Manual context provider */}
-      <CustomButtonContext.Provider color="blue">
-        <CustomButtonFrame testID="context-frame-blue">
-          <CustomButtonText testID="context-text-blue">
-            Context Provided Blue
-          </CustomButtonText>
-        </CustomButtonFrame>
-      </CustomButtonContext.Provider>
-
-      {/* Test 4: Issue #3676 - color reference should get parent's color from context */}
-      {/* Direct color prop - this should work like Button */}
-      <CustomButtonContext.Provider color="green">
-        <ContextRefButtonFrame testID="context-ref-button-link">
-          <ContextRefButtonText testID="context-ref-text-link">
-            Context Ref Link Text (via Provider)
-          </ContextRefButtonText>
-        </ContextRefButtonFrame>
-      </CustomButtonContext.Provider>
-
-      {/* Using variant to set color - this is the problematic case */}
-      <ContextRefButtonComponent testID="context-ref-button-primary" variant="primary">
-        Context Ref Primary Button (via variant)
-      </ContextRefButtonComponent>
-
-      {/* Test 5: Issue #3670 - press clause color should propagate to children on press */}
-      {/* Note: Requires disableClassName to force runtime press handling */}
-      <PressStyleButtonComponent testID="press-style-button" disableClassName>
-        Press Style Button (green → red on press)
-      </PressStyleButtonComponent>
-    </>
-  )
+  return <YStack gap="2">
+    <Button testID="standard-button-green"><Button.Text color="green">Explicit foreground</Button.Text></Button>
+    {(['red','green'] as const).map(color => <PaletteButton testID={`custom-button-${color}`} key={color} color={color}>{color}</PaletteButton>)}
+    <CustomButtonContext.Provider color="blue"><Palette testID="context-frame-blue"><PaletteText testID="context-text-blue">Provided palette</PaletteText></Palette></CustomButtonContext.Provider>
+    <CustomButtonContext.Provider color="green"><Expression testID="context-ref-button-link"><ExpressionText testID="context-ref-text-link">Provided foreground</ExpressionText></Expression></CustomButtonContext.Provider>
+    <VariantButton variant="primary" testID="context-ref-button-primary">Primary foreground</VariantButton>
+    <PressButton disableClassName testID="press-style-button">Press to change foreground</PressButton>
+  </YStack>
 }

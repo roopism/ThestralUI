@@ -1,27 +1,9 @@
-/**
- * Stress page for profiling ThestralUI component render performance.
- *
- * Renders a diverse set of components to simulate a realistic page:
- * styled components with defaults + variants, token values, theme tokens,
- * nested themes, text with font resolution, lists with many repeated items.
- *
- * Usage:
- *   http://localhost:9000/?test=StressPage
- *   http://localhost:9000/?test=StressPage&profile=true
- *
- * With profile=true:
- *   - sets up @thestralui/timer on globalThis.time so all internal
- *     getSplitStyles / createComponent checkpoints are captured
- *   - exposes window.__PERF_RESULT__ with wall-clock + breakdown data
- */
 import { timer } from '@thestralui/timer'
-import React from 'react'
-import { Button } from '../components/Button'
+import { useEffect, useState } from 'react'
 import {
   Card,
   H1,
   H2,
-  H3,
   Input,
   Label,
   Paragraph,
@@ -34,282 +16,194 @@ import {
   YStack,
   styled,
 } from 'thestralui'
+import { Button } from '../components/Button'
 
-const shouldProfile =
+const profile =
   typeof window !== 'undefined' &&
   new URLSearchParams(window.location.search).get('profile') === 'true'
+    ? timer()
+    : undefined
+if (profile) Object.assign(globalThis, { time: profile.start(), __TIMER__: profile })
 
-// set up the timer globally so createComponent/getSplitStyles checkpoints fire
-// (bypasses the broken require('@thestralui/timer') in the built @thestralui/web dist)
-if (shouldProfile) {
-  const t = timer()
-  ;(globalThis as any).time = t.start()
-  ;(globalThis as any).__TIMER__ = t
-}
-
-// styled components with variants
-const StyledCard = styled(Card, {
+const Section = styled(Card, {
   padding: '4',
   borderRadius: '4',
-  backgroundColor: 'background',
   borderWidth: 1,
   borderColor: 'border-color',
+  bg: 'background',
   boxShadow: '0 2px 4px shadow-color',
   variants: {
-    highlighted: {
-      true: {
-        backgroundColor: 'blue-100',
-        borderColor: 'blue-300',
-      },
-    },
-    size: {
-      sm: {
-        padding: '2',
-      },
-      md: {
-        padding: '4',
-      },
-      lg: {
-        padding: '6',
-      },
+    emphasis: { true: { bg: 'blue-100', borderColor: 'blue-300' } },
+    density: {
+      tight: { padding: '2' },
+      normal: { padding: '4' },
+      loose: { padding: '6' },
     },
   } as const,
 })
-
-const Badge = styled(View, {
+const Flag = styled(View, {
   paddingHorizontal: '2',
   paddingVertical: '1',
   borderRadius: '10',
-  backgroundColor: 'blue-200',
   variants: {
-    color: {
-      green: {
-        backgroundColor: 'green-200',
-      },
-      red: {
-        backgroundColor: 'red-200',
-      },
-      orange: {
-        backgroundColor: 'orange-200',
-      },
+    state: {
+      ready: { bg: 'green-200' },
+      review: { bg: 'orange-200' },
+      held: { bg: 'red-200' },
     },
   } as const,
 })
-
-const StatBox = styled(YStack, {
-  padding: '3',
-  borderRadius: '3',
-  backgroundColor: 'background-hover',
-  gap: '1',
+const Indicator = styled(YStack, {
   flex: 1,
+  bg: 'background-hover',
+  borderRadius: '3',
+  gap: '1',
+  padding: '3',
 })
-
-const items = Array.from({ length: 50 }, (_, i) => ({
-  id: i,
-  title: `Item ${i + 1}`,
-  desc: `Description for item ${i + 1} with some extra text`,
-  badge: (['green', 'red', 'orange'] as const)[i % 3],
+const states = ['ready', 'review', 'held'] as const
+const loads = Array.from({ length: 50 }, (_, n) => ({
+  name: 'Inspection ' + (n + 1),
+  station: 'Station ' + ((n % 4) + 1),
+  state: states[n % 3],
 }))
+const counters = [
+  ['Inspections', 50],
+  ['Stations', 4],
+  ['Review', 17],
+  ['Held', 16],
+] as const
 
-const stats = [
-  { label: 'Users', value: '12,345' },
-  { label: 'Revenue', value: '$98.7k' },
-  { label: 'Orders', value: '3,456' },
-  { label: 'Growth', value: '+23%' },
-]
-
-function Header() {
+function Schedule() {
   return (
-    <YStack gap="2" padding="4" backgroundColor="background">
-      <H1 color="color" fontWeight="800">
-        Dashboard
-      </H1>
-      <Paragraph color="color-8" size="4">
-        Overview of your application metrics and recent activity
-      </Paragraph>
-      <XStack gap="2" flexWrap="wrap">
-        {['All', 'Active', 'Pending', 'Archived'].map((tab) => (
-          <Button key={tab} variant={tab === 'All' ? undefined : 'outlined'}>
-            {tab}
-          </Button>
-        ))}
-      </XStack>
-    </YStack>
-  )
-}
-
-function StatsRow() {
-  return (
-    <XStack gap="3" paddingHorizontal="4" flexWrap="wrap">
-      {stats.map((s) => (
-        <StatBox key={s.label}>
-          <SizableText size="2" color="color-8">
-            {s.label}
-          </SizableText>
-          <SizableText size="8" fontWeight="700" color="color">
-            {s.value}
-          </SizableText>
-        </StatBox>
-      ))}
-    </XStack>
-  )
-}
-
-function ItemRow({ item }: { item: (typeof items)[0] }) {
-  return (
-    <XStack
-      padding="3"
-      gap="3"
-      alignItems="center"
-      borderBottomColor="border-color"
-      borderBottomWidth={1}
-      backgroundColor="hover:background-hover"
-    >
-      <View width={40} height={40} borderRadius="10" backgroundColor="blue-200" />
-      <YStack flex={1} gap="1">
-        <SizableText fontWeight="600" size="4">
-          {item.title}
-        </SizableText>
-        <SizableText size="2" color="color-8" numberOfLines={1}>
-          {item.desc}
-        </SizableText>
-      </YStack>
-      <Badge color={item.badge}>
-        <SizableText size="1" color="white">
-          {item.badge}
-        </SizableText>
-      </Badge>
-    </XStack>
-  )
-}
-
-function ItemList() {
-  return (
-    <StyledCard size="md">
-      <H3 marginBottom="2">Recent Activity</H3>
-      <YStack>
-        {items.map((item) => (
-          <ItemRow key={item.id} item={item} />
-        ))}
-      </YStack>
-    </StyledCard>
-  )
-}
-
-function FormSection() {
-  return (
-    <StyledCard highlighted size="md">
-      <H3 marginBottom="3">Settings</H3>
-      <YStack gap="3">
-        {['Name', 'Email', 'Company', 'Role'].map((field) => (
-          <YStack key={field} gap="1">
-            <Label size="3">{field}</Label>
-            <Input size="sm" placeholder={`Enter ${field.toLowerCase()}`} />
+    <Section density="normal">
+      <H2>Inspection schedule</H2>
+      {loads.map((load) => (
+        <XStack
+          key={load.name}
+          gap="3"
+          padding="3"
+          alignItems="center"
+          borderBottomWidth={1}
+          borderBottomColor="border-color"
+          bg="hover:background-hover"
+        >
+          <View width={40} height={40} bg="blue-200" borderRadius="10" />
+          <YStack flex={1} gap="1">
+            <SizableText fontWeight="600" size="4">
+              {load.name}
+            </SizableText>
+            <Paragraph size="2" numberOfLines={1} color="color-8">
+              {load.station}
+            </Paragraph>
           </YStack>
-        ))}
-        <XStack gap="3" alignItems="center">
-          <Switch size="3" />
-          <SizableText size="3">Enable notifications</SizableText>
+          <Flag state={load.state}>
+            <SizableText size="1">{load.state}</SizableText>
+          </Flag>
         </XStack>
-        <Button>Save Changes</Button>
-      </YStack>
-    </StyledCard>
-  )
-}
-
-function ThemedSection() {
-  return (
-    <Theme name="blue">
-      <YStack gap="3" padding="4" backgroundColor="background" borderRadius="4">
-        <H2 color="color">Themed Section</H2>
-        <XStack gap="2" flexWrap="wrap">
-          {Array.from({ length: 12 }, (_, i) => (
-            <Theme key={i} name={i % 2 === 0 ? 'level2' : 'level3'}>
-              <View
-                width={80}
-                height={60}
-                borderRadius="3"
-                backgroundColor="background"
-                padding="2"
-              >
-                <SizableText size="1" color="color">
-                  Card {i + 1}
-                </SizableText>
-              </View>
-            </Theme>
-          ))}
-        </XStack>
-      </YStack>
-    </Theme>
-  )
-}
-
-function Footer() {
-  return (
-    <XStack
-      padding="4"
-      gap="4"
-      justifyContent="space-between"
-      borderTopColor="border-color"
-      borderTopWidth={1}
-    >
-      {['About', 'Privacy', 'Terms', 'Contact', 'Help', 'Status'].map((link) => (
-        <SizableText key={link} size="2" color="color-8" cursor="pointer">
-          {link}
-        </SizableText>
       ))}
-    </XStack>
+    </Section>
   )
 }
 
 export function StressPage() {
-  // render profiling: mark before React render, measure in the post-commit effect.
-  // a single mount renders the whole ~200-component tree once. the profiler test
-  // (StressPagePerf.test.tsx) reloads this page a few times inside one heap-sampling
-  // window to measure per-mount allocation. deliberately NO re-render/remount loop:
-  // repeatedly re-rendering this heavy tree under the profiler OOM-crashes the
-  // renderer, and a full page reload is a clean, deterministic fresh mount.
-  if (shouldProfile) {
-    performance.mark('stress-render-start')
-  }
-
-  React.useEffect(() => {
-    if (!shouldProfile) return
-    performance.mark('stress-render-end')
-    performance.measure('stress-render', 'stress-render-start', 'stress-render-end')
-    const measure = performance.getEntriesByName('stress-render', 'measure').pop()!
-
-    const t = (globalThis as any).__TIMER__
-    const profile = t?.profile()
-
-    ;(window as any).__PERF_RESULT__ = {
-      renderMs: Math.round(measure.duration * 100) / 100,
-      breakdown: profile?.timings,
-      runs: profile?.runs,
-      timestamp: Date.now(),
-    }
-    ;(window as any).__STRESS_READY__ = true
-    t?.print()
-    console.log(`[StressPage] mount: ${(window as any).__PERF_RESULT__.renderMs}ms`)
-  }, [])
-
+  const [started] = useState(() => performance.now())
+  useEffect(() => {
+    if (!profile) return
+    const result = profile.profile()
+    const measurement = performance.measure('stress-render', {
+      start: started,
+      end: performance.now(),
+    })
+    Object.assign(window, {
+      __STRESS_READY__: true,
+      __PERF_RESULT__: {
+        renderMs: measurement.duration,
+        breakdown: result.timings,
+        runs: result.runs,
+        timestamp: Date.now(),
+      },
+    })
+  }, [started])
   return (
-    <YStack width="100%" maxWidth={900} gap="4" paddingBottom="6">
-      <Header />
+    <YStack maxWidth={900} width="100%" padding="4" gap="4">
+      <H1>Inspection register</H1>
+      <Paragraph size="4" color="color-8">
+        Daily station reports
+      </Paragraph>
+      <XStack gap="2">
+        {['All', ...states].map((state, i) => (
+          <Button key={state} variant={i ? 'outlined' : undefined}>
+            {state}
+          </Button>
+        ))}
+      </XStack>
       <Separator />
-      <StatsRow />
+      <XStack flexWrap="wrap" gap="3">
+        {counters.map(([title, value]) => (
+          <Indicator key={title}>
+            <SizableText size="2" color="color-8">
+              {title}
+            </SizableText>
+            <SizableText size="8" fontWeight="700">
+              {value}
+            </SizableText>
+          </Indicator>
+        ))}
+      </XStack>
       <Separator />
-      <XStack gap="4" paddingHorizontal="4" flexWrap="wrap">
-        <YStack flex={2} minWidth={400} gap="4">
-          <ItemList />
+      <XStack flexWrap="wrap" gap="4">
+        <YStack flex={2} minWidth={400}>
+          <Schedule />
         </YStack>
         <YStack flex={1} minWidth={280} gap="4">
-          <FormSection />
-          <ThemedSection />
+          <Section emphasis density="loose">
+            <H2>Station details</H2>
+            {['Station', 'Supervisor', 'Zone', 'Shift'].map((field) => (
+              <YStack gap="1" key={field}>
+                <Label size="3" htmlFor={field}>
+                  {field}
+                </Label>
+                <Input id={field} size="sm" placeholder={field} />
+              </YStack>
+            ))}
+            <XStack gap="2" alignItems="center">
+              <Switch aria-label="Notify supervisor" size="3" />
+              <Paragraph>Notify supervisor</Paragraph>
+            </XStack>
+            <Button>Save details</Button>
+          </Section>
+          <Theme name="blue">
+            <Section density="tight">
+              <H2>Stations by zone</H2>
+              <XStack gap="2" flexWrap="wrap">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <Theme key={i} name={i % 2 ? 'level3' : 'level2'}>
+                    <View
+                      width={80}
+                      height={60}
+                      padding="2"
+                      bg="background"
+                      borderRadius="3"
+                    >
+                      <SizableText size="1" color="color">
+                        Zone {i + 1}
+                      </SizableText>
+                    </View>
+                  </Theme>
+                ))}
+              </XStack>
+            </Section>
+          </Theme>
         </YStack>
       </XStack>
       <Separator />
-      <Footer />
+      <XStack gap="3">
+        {['Shift', 'Area', 'Owner', 'Date', 'Status', 'Notes'].map((column) => (
+          <SizableText key={column} size="2" color="color-8">
+            {column}
+          </SizableText>
+        ))}
+      </XStack>
     </YStack>
   )
 }

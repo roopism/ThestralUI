@@ -1,133 +1,91 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
+import type { LayoutChangeEvent } from 'react-native'
 import { Text, View, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
-type LayoutEvent = any
-
-type LayoutData = {
-  x: number
-  y: number
-  width: number
-  height: number
-  count: number
+function useGeometry(name: string) {
+  const [sample, setSample] = useState({ shape: '0x0@0,0', events: 0 })
+  const record = useCallback(({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+    const { x, y, height, width } = layout
+    const shape = `${Math.round(width)}x${Math.round(height)}@${Math.round(x)},${Math.round(y)}`
+    setSample((prev) => ({ shape, events: prev.events + 1 }))
+  }, [])
+  return { record, text: `${name}:${sample.shape}#${sample.events}` }
 }
-
-const empty: LayoutData = { x: 0, y: 0, width: 0, height: 0, count: 0 }
-
+const switches = { move: false, resize: false, parent: false, mount: true, swap: false }
 export function OnLayoutCase() {
-  const [boxA, setBoxA] = useState<LayoutData>(empty)
-  const [boxB, setBoxB] = useState<LayoutData>(empty)
-  const [moved, setMoved] = useState(false)
-  const [resized, setResized] = useState(false)
-  const [parentResized, setParentResized] = useState(false)
-  const [mounted, setMounted] = useState(true)
-  const [swapped, setSwapped] = useState(false)
-  const countA = useRef(0)
-  const countB = useRef(0)
-
-  const handleLayoutA = useCallback((e: LayoutEvent) => {
-    const { x, y, width, height } = e.nativeEvent.layout
-    countA.current++
-    setBoxA({
-      x: Math.round(x),
-      y: Math.round(y),
-      width: Math.round(width),
-      height: Math.round(height),
-      count: countA.current,
-    })
-  }, [])
-
-  const handleLayoutB = useCallback((e: LayoutEvent) => {
-    const { x, y, width, height } = e.nativeEvent.layout
-    countB.current++
-    setBoxB({
-      x: Math.round(x),
-      y: Math.round(y),
-      width: Math.round(width),
-      height: Math.round(height),
-      count: countB.current,
-    })
-  }, [])
-
+  const first = useGeometry('A')
+  const second = useGeometry('B')
+  const [active, update] = useState(switches)
+  const flip = (key: keyof typeof switches) =>
+    update((prior) => ({ ...prior, [key]: !prior[key] }))
+  const width = active.resize ? 180 : 120
+  const height = active.resize ? 80 : 60
+  const offset = active.move ? 100 : 0
   return (
     <YStack padding="4" gap="3">
-      {/* controls */}
       <XStack gap="2" flexWrap="wrap">
-        <Button testID="btn-move" size="sm" onPress={() => setMoved((v) => !v)}>
-          toggle move
+        <Button size="sm" testID="btn-move" onPress={() => flip('move')}>
+          Move target
         </Button>
-        <Button testID="btn-resize" size="sm" onPress={() => setResized((v) => !v)}>
-          toggle resize
+        <Button size="sm" testID="btn-resize" onPress={() => flip('resize')}>
+          Resize target
         </Button>
-        <Button
-          testID="btn-parent-resize"
-          size="sm"
-          onPress={() => setParentResized((v) => !v)}
-        >
-          toggle parent
+        <Button size="sm" testID="btn-parent-resize" onPress={() => flip('parent')}>
+          Resize parent
         </Button>
-        <Button testID="btn-toggle-mount" size="sm" onPress={() => setMounted((v) => !v)}>
-          toggle mount
+        <Button size="sm" testID="btn-toggle-mount" onPress={() => flip('mount')}>
+          Mount target
         </Button>
-        <Button testID="btn-swap" size="sm" onPress={() => setSwapped((v) => !v)}>
-          toggle swap
+        <Button size="sm" testID="btn-swap" onPress={() => flip('swap')}>
+          Replace target
         </Button>
       </XStack>
-
-      {/* readout */}
-      <Text testID="layout-a" fontSize={12}>
-        {`A:${boxA.width}x${boxA.height}@${boxA.x},${boxA.y}#${boxA.count}`}
-      </Text>
-      <Text testID="layout-b" fontSize={12}>
-        {`B:${boxB.width}x${boxB.height}@${boxB.x},${boxB.y}#${boxB.count}`}
-      </Text>
-
-      {/* box A: the main test target */}
+      <Text testID="layout-a">{first.text}</Text>
+      <Text testID="layout-b">{second.text}</Text>
       <View
         testID="parent-a"
-        width={parentResized ? 300 : 500}
+        width={active.parent ? 300 : 500}
         height={200}
-        backgroundColor="background-hover"
         position="relative"
+        bg="background-hover"
       >
-        {mounted &&
-          (swapped ? (
+        {active.mount &&
+          (active.swap ? (
             <View
+              key="replacement"
               testID="box-a"
-              key="box-a-alt"
-              onLayout={handleLayoutA}
-              width={resized ? 180 : 120}
-              height={resized ? 80 : 60}
-              marginLeft={moved ? 100 : 0}
-              backgroundColor="blue-400"
+              onLayout={first.record}
+              width={width}
+              height={height}
+              ml={offset}
+              bg="blue-400"
             />
           ) : (
             <View
+              key="original"
               testID="box-a"
-              key="box-a-default"
-              onLayout={handleLayoutA}
-              width={resized ? 180 : 120}
-              height={resized ? 80 : 60}
-              marginLeft={moved ? 100 : 0}
-              backgroundColor="red-400"
+              onLayout={first.record}
+              width={width}
+              height={height}
+              ml={offset}
+              bg="red-400"
             />
           ))}
       </View>
-
-      {/* box B: second instance for cross-contamination test */}
       <View
         testID="parent-b"
         width={400}
         height={150}
-        backgroundColor="background-hover"
         position="relative"
+        bg="background-hover"
       >
         <View
           testID="box-b"
-          onLayout={handleLayoutB}
           width={200}
           height={50}
-          backgroundColor="green-400"
+          bg="green-400"
+          onLayout={second.record}
         />
       </View>
     </YStack>

@@ -1,65 +1,69 @@
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ComponentRef } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
-import * as registry from '@thestralui/native-registry'
+import {
+  applyViewStates,
+  getViewState,
+  link,
+  processStyleColors,
+  type LinkHandle,
+} from '@thestralui/native-registry'
 
-const initialStyle = { height: 100, backgroundColor: '#ff0000' }
-
-// use a runtime link, with a scroll view below it and React commits beside it.
-// the rendered style stays red while native updates change the ancestor.
+const replacements = { green: '#00ff00', red: '#ff0000', reset: null } as const
 export function NativeRegistryRuntimeClonesCase() {
-  const host = useRef<React.ComponentRef<typeof View>>(null)
-  const link = useRef<registry.LinkHandle | null>(null)
-  const [revision, setRevision] = useState(0)
-  const [nativeProps, setNativeProps] = useState('not read')
-  const [style, setStyle] = useState(initialStyle)
-
+  const host = useRef<ComponentRef<typeof View>>(null)
+  const handle = useRef<LinkHandle | null>(null)
+  const [paint, setPaint] = useState({ height: 100, backgroundColor: '#ff0000' })
+  const [revision, revise] = useState(0)
+  const [retained, setRetained] = useState('not read')
   useLayoutEffect(() => {
-    link.current = registry.link(host.current, {}, '')
-    return () => link.current?.unlink()
+    const linked = link(host.current, {}, '')
+    handle.current = linked
+    return () => {
+      linked?.unlink()
+      handle.current = null
+    }
   }, [])
 
-  const apply = (state: string, backgroundColor: string | null) => {
-    registry.applyViewStates([
+  function replace(state: keyof typeof replacements) {
+    if (!handle.current) throw new Error('Native registry could not link the test view')
+    const { id } = handle.current
+    applyViewStates([
       {
-        id: link.current!.id,
+        id,
         state,
-        props: registry.processStyleColors({
+        props: processStyleColors({
+          backgroundColor: replacements[state],
           height: 100,
           flexDirection: 'column',
-          backgroundColor,
         }),
       },
     ])
-    setNativeProps(JSON.stringify(registry.getViewState(link.current!.id)?.nativeProps))
+    setRetained(JSON.stringify(getViewState(id)?.nativeProps))
   }
 
   return (
     <View style={{ flex: 1, paddingTop: 70, backgroundColor: '#ffffff' }}>
-      <Pressable testID="runtime-green" onPress={() => apply('green', '#00ff00')}>
-        <Text>native green</Text>
-      </Pressable>
-      <Pressable testID="runtime-red" onPress={() => apply('red', '#ff0000')}>
-        <Text>native red</Text>
-      </Pressable>
-      <Pressable testID="runtime-reset" onPress={() => apply('reset', null)}>
-        <Text>reset color</Text>
-      </Pressable>
-      <Pressable testID="runtime-react" onPress={() => setRevision((n) => n + 1)}>
-        <Text>React sibling {revision}</Text>
+      {(['green', 'red', 'reset'] as const).map((state) => (
+        <Pressable key={state} testID={`runtime-${state}`} onPress={() => replace(state)}>
+          <Text>Apply native {state}</Text>
+        </Pressable>
+      ))}
+      <Pressable testID="runtime-react" onPress={() => revise((n) => n + 1)}>
+        <Text>Sibling revision {revision}</Text>
       </Pressable>
       <Pressable
         testID="runtime-style"
-        onPress={() => setStyle({ height: 100, backgroundColor: '#0000ff' })}
+        onPress={() => setPaint({ height: 100, backgroundColor: '#0000ff' })}
       >
-        <Text>React blue</Text>
+        <Text>Apply React blue</Text>
       </Pressable>
-      <Text testID="runtime-native-props">{nativeProps}</Text>
-      <Text testID="runtime-style-value">{style.backgroundColor}</Text>
-      <View ref={host} testID="runtime-ancestor" style={style} collapsable={false}>
-        <ScrollView horizontal testID="runtime-scroll">
-          {Array.from({ length: 80 }, (_, n) => (
-            <View key={n} style={{ width: 120 }}>
-              <Text>{n}</Text>
+      <Text testID="runtime-native-props">{retained}</Text>
+      <Text testID="runtime-style-value">{paint.backgroundColor}</Text>
+      <View ref={host} collapsable={false} testID="runtime-ancestor" style={paint}>
+        <ScrollView testID="runtime-scroll" horizontal>
+          {Array.from({ length: 80 }, (_, index) => (
+            <View key={index} style={{ width: 120 }}>
+              <Text>{index}</Text>
             </View>
           ))}
         </ScrollView>

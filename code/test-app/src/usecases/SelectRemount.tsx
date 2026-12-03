@@ -1,36 +1,16 @@
-/**
- * Test case for issue #1859: Select not working after remount
- * https://github.com/roopism/thestralUI
- */
+import { useEffect, useRef, useState } from 'react'
+import { Adapt, Button, Select, Sheet, Text, YStack } from 'thestralui'
 
-import { Check } from '@thestralui/local-icons'
-import React from 'react'
-import { Adapt, Button, Text, XStack, YStack } from 'thestralui'
-import { Select } from '../components/Select'
-import { Sheet } from '../components/Sheet'
-
-const items = [
-  { name: 'Apple' },
-  { name: 'Pear' },
-  { name: 'Blackberry' },
-  { name: 'Peach' },
-  { name: 'Apricot' },
-]
-
-// Helper to get item label from value - used by renderValue for SSR
-const getItemLabel = (value: string) =>
-  items.find((item) => item.name.toLowerCase() === value)?.name
-
-function SelectComponent({ id }: { id: string }) {
-  const [val, setVal] = React.useState('apple')
-
+const fruit = ['Apple', 'Pear', 'Blackberry', 'Peach', 'Apricot']
+function Picker({ id }: { id: string }) {
+  const [value, choose] = useState('apple')
   return (
     <Select
-      value={val}
-      onValueChange={setVal}
-      disablePreventBodyScroll
-      renderValue={getItemLabel}
+      value={value}
+      onValueChange={choose}
       zIndex={200000}
+      disablePreventBodyScroll
+      renderValue={(v) => fruit.find((name) => name.toLowerCase() === v)}
     >
       <Select.Trigger
         testID={`${id}-trigger`}
@@ -40,94 +20,66 @@ function SelectComponent({ id }: { id: string }) {
         <Select.Value placeholder="Select a fruit" />
         <Select.Icon />
       </Select.Trigger>
-
-      <Adapt when={true}>
+      <Adapt when>
         <Sheet modal dismissOnSnapToBottom transition="medium">
+          <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
           <Sheet.Container>
             <Sheet.Background />
             <Sheet.ScrollView>
               <Adapt.Contents />
             </Sheet.ScrollView>
           </Sheet.Container>
-          <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
         </Sheet>
       </Adapt>
-
       <Select.Content>
-        <Select.Viewport minW={200}>
-          <Select.Group>
+        <Select.Viewport minWidth={200}>
+          <Select.Group aria-label="Fruits">
             <Select.Label>Fruits</Select.Label>
-            {items.map((item) => (
-              <Select.Item
-                key={item.name}
-                value={item.name.toLowerCase()}
-                testID={`${id}-option-${item.name.toLowerCase()}`}
-                aria-label={`${id}-option-${item.name.toLowerCase()}`}
-              >
-                <Select.ItemText>{item.name}</Select.ItemText>
-                <Select.ItemIndicator marginLeft="auto">
-                  <Check size={16} />
-                </Select.ItemIndicator>
-              </Select.Item>
-            ))}
+            {fruit.map((label) => {
+              const key = label.toLowerCase()
+              return (
+                <Select.Item key={key} value={key} testID={`${id}-option-${key}`}>
+                  <Select.ItemText>{label}</Select.ItemText>
+                  <Select.ItemIndicator />
+                </Select.Item>
+              )
+            })}
           </Select.Group>
         </Select.Viewport>
       </Select.Content>
     </Select>
   )
 }
-
 export function SelectRemount() {
-  const [mounted, setMounted] = React.useState(true)
-  const [key, setKey] = React.useState(0)
-
+  const [mounted, show] = useState(true)
+  const [revision, update] = useState(0)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
   return (
-    <YStack padding="4" gap="4" flex={1}>
-      <XStack gap="2">
-        <Button
-          testID="toggle-mount-button"
-          aria-label="toggle-mount-button"
-          onPress={() => setMounted((m) => !m)}
-          theme={mounted ? 'green' : 'red'}
-        >
-          {mounted ? 'Unmount' : 'Mount'}
-        </Button>
-
-        <Button
-          testID="remount-button"
-          aria-label="remount-button"
-          onPress={() => {
-            setMounted(false)
-            setTimeout(() => {
-              setKey((k) => k + 1)
-              setMounted(true)
-            }, 100)
-          }}
-        >
-          Remount
-        </Button>
-      </XStack>
-
+    <YStack gap="3" padding="4">
+      <Button testID="toggle-mount-button" onPress={() => show(!mounted)}>
+        {mounted ? 'Unmount' : 'Mount'}
+      </Button>
+      <Button
+        testID="remount-button"
+        onPress={() => {
+          clearTimeout(timer.current)
+          show(false)
+          timer.current = setTimeout(() => {
+            update((n) => n + 1)
+            show(true)
+          }, 100)
+        }}
+      >
+        Remount
+      </Button>
       {mounted && (
-        <YStack key={key} gap="4">
-          <SelectComponent id="select-remount-test" />
-
-          {/* Second select to test multiple on same screen */}
-          <SelectComponent id="select-remount-test-2" />
+        <YStack key={revision} gap="2">
+          <Picker id="select-remount-test" />
+          <Picker id="select-remount-test-2" />
         </YStack>
       )}
-
-      <YStack padding="2" bg="background-hover" borderRadius="2">
-        <XStack gap="2" width="100%">
-          <YStack
-            width={10}
-            height={10}
-            borderRadius={5}
-            bg={`${mounted ? 'green-600' : 'red-600'}`}
-          />
-          <Text>{mounted ? `Mounted (key: ${key})` : 'Unmounted'}</Text>
-        </XStack>
-      </YStack>
+      <Text>{mounted ? `Mounted (key: ${revision})` : 'Unmounted'}</Text>
     </YStack>
   )
 }

@@ -1,134 +1,101 @@
 import { useEffect, useRef, useState } from 'react'
-import { hydrateRoot, type Root } from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { ThestralUIProvider, View } from 'thestralui'
-
 import config from '../thestralui.config'
 
-// regression case for SSR hydration with inline-output animation drivers
-// (motion). we reproduce real hydration in-page: renderToString the subtree,
-// inject it as static HTML, then hydrateRoot over it. useSyncExternalStore
-// returns the server snapshot during the hydration render, so the class ->
-// inline handoff runs exactly like a server-rendered page. we sample computed
-// styles every frame from before hydration until well after.
-//
-// two elements cover the two SSR contracts:
-//
-// 1. steady pill (transition, no enter clause): SSR paints the resting values;
-//    the driver must adopt them at hydration. the bug: on the render where
-//    useDidFinishSSR flips, the core strips the SSR atomic classes (noClass)
-//    and the driver animated the "new" styles from the stripped (zeroed)
-//    computed values — the element visibly collapsed and re-grew after load.
-//
-// 2. enter pill (transition + enter clause): SSR paints the enter clause values
-//    (opacity 0), and hydration must animate it to resting — not snap, and
-//    not lose its other styles along the way.
+function Samples() {
+  return (
+    <ThestralUIProvider config={config} defaultTheme="light" disableInjectCSS>
+      <View
+        data-testid="ssr-pill"
+        width={120}
+        height={40}
+        borderRadius={1000}
+        opacity={1}
+        backgroundColor="rgb(255, 0, 0)"
+        transition="quick"
+      />
+      <View
+        data-testid="ssr-enter-pill"
+        width={120}
+        height={40}
+        borderRadius={1000}
+        opacity="1 enter:0"
+        backgroundColor="rgb(0, 128, 0)"
+        transition="500ms"
+      />
+    </ThestralUIProvider>
+  )
+}
+
 export function MotionSSRHydrationCase() {
-  const hostRef = useRef<HTMLDivElement>(null)
-  const [result, setResult] = useState('running')
-
+  const host = useRef<HTMLDivElement>(null)
+  const [outcome, report] = useState('running')
   useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-
-    const tree = (
-      <ThestralUIProvider config={config} defaultTheme="light" disableInjectCSS>
-        <View
-          data-testid="ssr-pill"
-          transition="quick"
-          width={120}
-          height={40}
-          borderRadius={1000}
-          backgroundColor="rgb(255, 0, 0)"
-          opacity={1}
-        />
-        <View
-          data-testid="ssr-enter-pill"
-          transition="500ms"
-          opacity="1 enter:0"
-          width={120}
-          height={40}
-          borderRadius={1000}
-          backgroundColor="rgb(0, 128, 0)"
-        />
-      </ThestralUIProvider>
-    )
-
-    host.innerHTML = renderToString(tree)
-    const pill = host.querySelector('[data-testid="ssr-pill"]') as HTMLElement | null
-    const enterPill = host.querySelector(
-      '[data-testid="ssr-enter-pill"]'
-    ) as HTMLElement | null
-    if (!pill || !enterPill) {
-      setResult('SSR-RENDER-MISSING-PILL')
+    const container = host.current
+    if (!container) return
+    container.innerHTML = renderToString(<Samples />)
+    const steady = container.querySelector('[data-testid="ssr-pill"]')
+    const entering = container.querySelector('[data-testid="ssr-enter-pill"]')
+    if (!steady || !entering) {
+      report('Missing server-rendered sample')
       return
     }
-
-    const errors: string[] = []
-    const enterOpacities: number[] = []
-    let frames = 0
-    let rafId = 0
-    const sample = () => {
-      frames++
-      const cs = getComputedStyle(pill)
+    let failure = '',
+      mid = false,
+      count = 0
+    function inspect() {
+      const rest = getComputedStyle(steady!),
+        fade = getComputedStyle(entering!)
       if (
-        cs.borderTopLeftRadius !== '1000px' ||
-        cs.backgroundColor !== 'rgb(255, 0, 0)' ||
-        cs.opacity !== '1'
+        rest.backgroundColor !== 'rgb(255, 0, 0)' ||
+        rest.borderTopLeftRadius !== '1000px' ||
+        rest.opacity !== '1'
       ) {
-        errors.push(
-          `steady:${cs.borderTopLeftRadius}|${cs.backgroundColor}|${cs.opacity}`
-        )
+        failure ||= `Steady sample changed on frame ${count}`
       }
-      const ecs = getComputedStyle(enterPill)
       if (
-        ecs.borderTopLeftRadius !== '1000px' ||
-        ecs.backgroundColor !== 'rgb(0, 128, 0)'
+        fade.backgroundColor !== 'rgb(0, 128, 0)' ||
+        fade.borderTopLeftRadius !== '1000px'
       ) {
-        errors.push(`enter:${ecs.borderTopLeftRadius}|${ecs.backgroundColor}`)
+        failure ||= `Entering sample lost its paint on frame ${count}`
       }
-      enterOpacities.push(Number(ecs.opacity))
-      rafId = requestAnimationFrame(sample)
+      const opacity = Number(fade.opacity)
+      mid ||= opacity > 0.05 && opacity < 0.95
+      count++
+      return opacity
     }
-    sample()
-
-    // SSR baseline: steady pill fully painted, enter pill at its enter clause
-    if (errors.length || enterOpacities[0] !== 0) {
-      cancelAnimationFrame(rafId)
-      setResult(`SSR-BASELINE-BAD:${errors[0] ?? `enter-opacity=${enterOpacities[0]}`}`)
+    if (inspect() !== 0 || failure) {
+      report(failure || 'Server entered at nonzero opacity')
       return
     }
-
-    let root: Root | null = hydrateRoot(host, tree)
-    const timeout = setTimeout(() => {
-      cancelAnimationFrame(rafId)
-      const finalOpacity = enterOpacities[enterOpacities.length - 1]
-      const sawIntermediate = enterOpacities.some((o) => o > 0.05 && o < 0.95)
-      if (finalOpacity !== 1) {
-        errors.push(`enter-final-opacity:${finalOpacity}`)
+    const root = hydrateRoot(container, <Samples />)
+    const end = performance.now() + 1500
+    let frame = 0
+    function read() {
+      const opacity = inspect()
+      if (performance.now() < end) {
+        frame = requestAnimationFrame(read)
+        return
       }
-      if (!sawIntermediate) {
-        errors.push('enter-never-animated (snapped 0 -> 1)')
-      }
-      setResult(
-        errors.length
-          ? `BAD:${errors[0]} (${errors.length} errors, ${frames} frames)`
-          : `CLEAN (${frames} frames)`
+      report(
+        failure ||
+          (mid && opacity === 1
+            ? `CLEAN (${count} frames)`
+            : `Missing fade or final opacity (${opacity})`)
       )
-    }, 1500)
-
+    }
+    frame = requestAnimationFrame(read)
     return () => {
-      clearTimeout(timeout)
-      cancelAnimationFrame(rafId)
-      root?.unmount()
-      root = null
+      cancelAnimationFrame(frame)
+      root.unmount()
     }
   }, [])
-
   return (
     <>
-      <div ref={hostRef} />
-      <div data-testid="hydration-result">{result}</div>
+      <div ref={host} />
+      <output data-testid="hydration-result">{outcome}</output>
     </>
   )
 }

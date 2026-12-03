@@ -1,120 +1,51 @@
-import React from 'react'
-import { Linking, Pressable } from 'react-native'
 import { addTheme, updateTheme } from '@thestralui/theme'
-import { Square, Text, Theme, YStack, useIsomorphicLayoutEffect } from 'thestralui'
-
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Linking } from 'react-native'
+import {
+  Button,
+  Square,
+  Text,
+  Theme,
+  useIsomorphicLayoutEffect,
+  YStack,
+} from 'thestralui'
 import { TEST_IDS } from '../constants/test-ids'
 
-const colors = ['red', 'blue', 'green', 'purple', 'orange'] as const
-
-/**
- * Test case for theme mutation with DynamicColorIOS optimization.
- *
- * This tests that when updateTheme() is called, components correctly
- * re-render to show the new theme values - even when using DynamicColorIOS
- * optimization on iOS (which normally avoids tracking theme keys).
- *
- * The fix ensures forceUpdateThemes() properly triggers re-renders
- * regardless of whether theme keys were tracked.
- */
+const palette = ['red', 'blue', 'green', 'purple', 'orange'] as const
 export function ThemeMutation() {
-  const [themeName, setThemeName] = React.useState<string | null>(null)
-  const [currentColor, setCurrentColor] = React.useState('red')
-  const currentColorRef = React.useRef<(typeof colors)[number]>('red')
-
-  // Create the custom theme on mount
+  const [ready, setReady] = useState(false)
+  const cursor = useRef(0)
+  const [color, setColor] = useState<(typeof palette)[number]>('red')
   useIsomorphicLayoutEffect(() => {
     addTheme({
       name: 'mutation-test',
       insertCSS: true,
-      theme: {
-        background: 'red',
-      },
+      theme: { background: palette[0] },
     })
-    setThemeName('mutation-test')
+    setReady(true)
   }, [])
-
-  const cycleColor = React.useCallback(() => {
-    const currentIndex = colors.indexOf(currentColorRef.current)
-    const nextIndex = (currentIndex + 1) % colors.length
-    const nextColor = colors[nextIndex]
-
-    currentColorRef.current = nextColor
-
-    updateTheme({
-      name: 'mutation-test',
-      theme: {
-        background: nextColor,
-      },
-    })
-
-    // Update state to track what color we expect
-    // Note: We do NOT call useForceUpdate() here - the fix should make
-    // forceUpdateThemes() (called internally by updateTheme) work properly
-    setCurrentColor(nextColor)
+  const advance = useCallback(() => {
+    cursor.current = (cursor.current + 1) % palette.length
+    const next = palette[cursor.current]
+    updateTheme({ name: 'mutation-test', theme: { background: next } })
+    setColor(next)
   }, [])
-
-  React.useEffect(() => {
-    const sub = Linking.addEventListener('url', ({ url }) => {
-      if (url.includes('theme-mutation-next')) {
-        cycleColor()
-      }
+  useEffect(() => {
+    const events = Linking.addEventListener('url', ({ url }) => {
+      if (url.includes('theme-mutation-next')) advance()
     })
-    return () => sub.remove()
-  }, [cycleColor])
-
-  if (!themeName) {
-    return (
-      <YStack
-        flex={1}
-        width="100%"
-        padding="4"
-        alignItems="center"
-        justifyContent="center"
-        gap="4"
-      >
-        <Text>Loading theme...</Text>
-      </YStack>
-    )
-  }
-
+    return () => events.remove()
+  }, [advance])
+  if (!ready) return null
   return (
-    <YStack
-      flex={1}
-      width="100%"
-      padding="4"
-      alignItems="center"
-      justifyContent="center"
-      gap="4"
-    >
-      <Text testID={TEST_IDS.themeMutationColorText}>Expected color: {currentColor}</Text>
-
-      <Theme name={themeName as any}>
-        <Square
-          testID={TEST_IDS.themeMutationSquare}
-          size={100}
-          backgroundColor="background"
-          borderRadius="4"
-        />
+    <YStack gap="3" padding="4">
+      <Text testID={TEST_IDS.themeMutationColorText}>{`Expected color: ${color}`}</Text>
+      <Theme name="mutation-test">
+        <Square size={100} testID={TEST_IDS.themeMutationSquare} bg="background" />
       </Theme>
-
-      <Pressable
-        key={currentColor}
-        testID={TEST_IDS.themeMutationButton}
-        accessibilityRole="button"
-        onPress={cycleColor}
-        style={({ pressed }) => ({
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: 48,
-          minWidth: 220,
-          borderRadius: 12,
-          paddingHorizontal: 16,
-          backgroundColor: pressed ? '#d4d4d4' : '#e9e9e9',
-        })}
-      >
-        <Text>Change Theme Color</Text>
-      </Pressable>
+      <Button testID={TEST_IDS.themeMutationButton} onPress={advance}>
+        Change Theme Color
+      </Button>
     </YStack>
   )
 }

@@ -105,54 +105,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d2853c1f87c126239749bb246bd2972a59f4ef89a6617e9c929e83af9a1046b4",
-      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "edf5fc3f8852829550c9dda8794d88a999cbba0e9ef5e51b8172703da2b89ffb",
-      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "72285b4e401eef6e3761cfee73edfade17da0385c3dbbc3340c40a7ff3ceded8",
-      "path": "code/test-app/src/usecases/FocusWithinCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "FocusWithinCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "80822ffe0ebc52384dc6a603506f52e5c1ac663e449ce33f24caa0a3db285758",
-      "path": "code/test-app/src/usecases/InputAutoFocusStyledCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "InputAutoFocusStyledCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "544e02c5f98bff170215173cc1f2cee50160eef02845923ac37809939a01e9ea",
-      "path": "code/test-app/src/usecases/NativePortalTest.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "NativePortalTest test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3679979684b07b27adadee243a24f33e053d86e330d999859b1d6aeb91e7d640",
-      "path": "code/test-app/src/usecases/NestedPressExclusive.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "NestedPressExclusive test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "cc9bc4c1c538d2c4e377e6f9b1add3309ecd2e3ef5ca8d2191af049b35294214",
       "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
       "rule": "local/form-control-has-label",
@@ -166,14 +118,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "PopupConformanceCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "179cf31ad7e9b9700d87b99acae8e86259d7b91ea223edc530b28c3d3f6f2d51",
-      "path": "code/test-app/src/usecases/RemoveScrollCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "RemoveScrollCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
@@ -198,22 +142,6 @@
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",
       "reason": "RenderPropCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "27cb213735d3367708f525530ea199235710a28864a4e0d84235a1ddfa2e6fd9",
-      "path": "code/test-app/src/usecases/RovingFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "RovingFocusCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6ad2e604ab8a44f894fa69f5927764e6fc255bc6cf6b2db14ed0d49c88260065",
-      "path": "code/test-app/src/usecases/RovingFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "RovingFocusCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {
@@ -262,150 +190,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2aacbf2c68ab465f43d614d78fafddf162e4866320829473ba9aafa4a4bf97b3",
-      "path": "code/test-app/src/usecases/SheetFit3pcNativeRepro.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetFit3pcNativeRepro test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fdba46f307811af40cf631dfea7e2a3b869c878098d19d76c8b7c01454fc54b3",
-      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f5ca49f5a3dc97ef18e5df238628ae417752f0ea96c0cce3b078e99c8338e321",
-      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1e76d9b5369179001fdfefa078aa5d1d4675aa5434e558228cec7d0117b273b3",
-      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8c7cf92cd719943011bc923b510b52c5da79127302c0625ef36dc598ea5e813e",
-      "path": "code/test-app/src/usecases/SheetKeyboardDragCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardDragCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d5b255db39b0d05ed82cf665f793cecf5089d8de52b224e8c1af02008696f574",
-      "path": "code/test-app/src/usecases/SheetKeyboardFitContentCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardFitContentCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "136098e6600a643fb4ddcb8f3d8943787a496af9c3eebbc98405dc7d335d4f22",
-      "path": "code/test-app/src/usecases/SheetKeyboardFitContentCase.tsx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "SheetKeyboardFitContentCase test-app fixture retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "be8f15c7b767cc27ffcc55c14085d5a8e96f6f4eb232e03614210f43f5ba513c",
-      "path": "code/test-app/src/usecases/SheetPressRegressionCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetPressRegressionCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "684d561f375bfd1b97979bfd28fcf727b7b76eaa12ddcccaf214dfe520d61b18",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "74765844dbadc5f612c89e6537bedb5920fd572bfd64473bd1c71172073c59a3",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cee551c1a88fcf83f674e072ac5f528f40b9c532a07be506d630a8434e225e0d",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardAutoFocusCase test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3a1380843207d21191ac722a527bc5cc5e19d868b03e98965063ca5a3d2ccd89",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cf315656a8a9961eaec8b4ad25fa3b3cccb1a98057b61c90e1725b5fc0dd1091",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase test-app fixture uses TextArea without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8c5b1787ef332a2be06edab01412c553f38062bbc00fce0e8ea2b6082c5e3ee5",
-      "path": "code/test-app/src/usecases/SheetWebKeyboardCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SheetWebKeyboardCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "06dbfc6195d2a9c398418c9730c3e015dc3438867c78f82d3f5c61103d2cd1de",
-      "path": "code/test-app/src/usecases/SliderScrollOffsetCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SliderScrollOffsetCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "99a722ba03cf48ade3fd81bdbdf28d4d57233ffea3c665975f6c4e018f780f5a",
-      "path": "code/test-app/src/usecases/SliderScrollOffsetCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SliderScrollOffsetCase test-app fixture uses Slider.Thumb without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "08904c162aab4e193e9d2d46b0f10e048676218ce0623a604cefa24499c675cd",
-      "path": "code/test-app/src/usecases/StressPage.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "StressPage test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fe78b94a4e276d79994f1e78c9580e4906d80883e98efd3d7423b25420c41a62",
-      "path": "code/test-app/src/usecases/StressPage.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "StressPage test-app fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {

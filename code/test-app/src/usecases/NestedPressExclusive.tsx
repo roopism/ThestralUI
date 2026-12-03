@@ -1,148 +1,94 @@
 import { useState } from 'react'
 import { Pressable, ScrollView } from 'react-native'
-import { Text, YStack, XStack } from 'thestralui'
+import { Text, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
-/**
- * Test case for nested press exclusivity:
- *
- * Verifies that when a ThestralUI component (using RNGH) is nested inside
- * a RN Pressable, only the inner ThestralUI component fires onPress.
- *
- * This tests the responder claiming behavior that blocks parent
- * RN Pressable/TouchableOpacity from receiving press events.
- */
-
+const initial = {
+  solo: 0,
+  soloIn: 0,
+  soloOut: 0,
+  child: 0,
+  childIn: 0,
+  childOut: 0,
+  parent: 0,
+}
 export function NestedPressExclusive() {
-  const [parentPressCount, setParentPressCount] = useState(0)
-  const [childPressCount, setChildPressCount] = useState(0)
-  const [childPressInCount, setChildPressInCount] = useState(0)
-  const [childPressOutCount, setChildPressOutCount] = useState(0)
-  const [soloPressCount, setSoloPressCount] = useState(0)
-  const [soloPressInCount, setSoloPressInCount] = useState(0)
-  const [soloPressOutCount, setSoloPressOutCount] = useState(0)
-  const [lastPressed, setLastPressed] = useState<'none' | 'parent' | 'child'>('none')
-
-  const resetCounts = () => {
-    setParentPressCount(0)
-    setChildPressCount(0)
-    setChildPressInCount(0)
-    setChildPressOutCount(0)
-    setSoloPressCount(0)
-    setSoloPressInCount(0)
-    setSoloPressOutCount(0)
-    setLastPressed('none')
+  const [counts, setCounts] = useState(initial)
+  const [last, setLast] = useState('none')
+  const [nested, setNested] = useState({ outer: 0, inner: 0 })
+  function hit(key: keyof typeof initial) {
+    setCounts((prior) => ({ ...prior, [key]: prior[key] + 1 }))
+    if (key === 'child' || key === 'parent') setLast(key)
   }
-
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 80 }}>
-      <YStack gap="4" padding="4" testID="nested-press-root">
-        <Text fontSize="5" fontWeight="bold">
-          Nested Press Exclusivity
-        </Text>
-        <Text fontSize="3" color="gray-700">
-          Tapping the button should only fire child onPress, not parent.
-        </Text>
-
-        <YStack gap="2">
-          <Text fontSize="4" fontWeight="bold">
-            Standalone ThestralUI Button
-          </Text>
-          <Button
-            testID="thestralui-button-solo"
-            onPressIn={() => setSoloPressInCount((c) => c + 1)}
-            onPressOut={() => setSoloPressOutCount((c) => c + 1)}
-            onPress={() => setSoloPressCount((c) => c + 1)}
-          >
-            ThestralUI Button (solo)
-          </Button>
-          <XStack gap="4">
-            <Text testID="solo-press-count">Solo: {soloPressCount}</Text>
-            <Text testID="solo-press-in-count">Solo in: {soloPressInCount}</Text>
-            <Text testID="solo-press-out-count">Solo out: {soloPressOutCount}</Text>
-          </XStack>
-        </YStack>
-
-        {/* RN Pressable parent with ThestralUI Button child */}
+      <YStack gap="3" padding="4" testID="nested-press-root">
+        <Text fontSize="5">Press ownership</Text>
+        <Button
+          testID="thestralui-button-solo"
+          onPressIn={() => hit('soloIn')}
+          onPressOut={() => hit('soloOut')}
+          onPress={() => hit('solo')}
+        >
+          Standalone target
+        </Button>
+        <XStack gap="3">
+          <Text testID="solo-press-count">Solo: {counts.solo}</Text>
+          <Text testID="solo-press-in-count">Solo in: {counts.soloIn}</Text>
+          <Text testID="solo-press-out-count">Solo out: {counts.soloOut}</Text>
+        </XStack>
         <Pressable
           testID="rn-pressable-parent"
-          onPress={() => {
-            setParentPressCount((c) => c + 1)
-            setLastPressed('parent')
-          }}
-          style={{
-            padding: 20,
-            backgroundColor: '#e0e0e0',
-            borderRadius: 8,
-          }}
+          style={{ padding: 20, backgroundColor: '#ddd' }}
+          onPress={() => hit('parent')}
         >
-          <Text testID="parent-label" marginBottom="2">
-            RN Pressable (parent)
-          </Text>
+          <Text testID="parent-label">React Native parent target</Text>
           <Button
             testID="thestralui-button-child"
-            onPressIn={() => setChildPressInCount((c) => c + 1)}
-            onPressOut={() => setChildPressOutCount((c) => c + 1)}
-            onPress={() => {
-              setChildPressCount((c) => c + 1)
-              setLastPressed('child')
-            }}
+            onPressIn={() => hit('childIn')}
+            onPressOut={() => hit('childOut')}
+            onPress={() => hit('child')}
           >
-            ThestralUI Button (child)
+            Nested target
           </Button>
         </Pressable>
-
-        {/* counters for verification */}
-        <YStack gap="2">
-          <XStack gap="4">
-            <Text testID="parent-press-count">Parent: {parentPressCount}</Text>
-            <Text testID="child-press-count">Child: {childPressCount}</Text>
-          </XStack>
-          <XStack gap="4">
-            <Text testID="child-press-in-count">Child in: {childPressInCount}</Text>
-            <Text testID="child-press-out-count">Child out: {childPressOutCount}</Text>
-          </XStack>
-          <Text testID="last-pressed">Last pressed: {lastPressed}</Text>
-          <Button testID="nested-press-reset" onPress={resetCounts}>
-            Reset counts
-          </Button>
-        </YStack>
-
-        {/* also test nested ThestralUI components (should also be exclusive) */}
-        <Text fontSize="4" fontWeight="bold" marginTop="4">
-          ThestralUI → ThestralUI nesting
-        </Text>
-        <NestedThestralUITest />
+        <XStack gap="3">
+          <Text testID="parent-press-count">Parent: {counts.parent}</Text>
+          <Text testID="child-press-count">Child: {counts.child}</Text>
+          <Text testID="child-press-in-count">Child in: {counts.childIn}</Text>
+          <Text testID="child-press-out-count">Child out: {counts.childOut}</Text>
+        </XStack>
+        <Text testID="last-pressed">Last pressed: {last}</Text>
+        <Button
+          testID="nested-press-reset"
+          onPress={() => {
+            setCounts(initial)
+            setLast('none')
+          }}
+        >
+          Reset counts
+        </Button>
+        <Button
+          testID="outer-thestralui-button"
+          aria-label="Library parent target"
+          size="lg"
+          onPress={() => setNested((prior) => ({ ...prior, outer: prior.outer + 1 }))}
+        >
+          <YStack items="center">
+            <Text>Library parent target</Text>
+            <Button
+              testID="inner-thestralui-button"
+              onPress={() => setNested((prior) => ({ ...prior, inner: prior.inner + 1 }))}
+            >
+              Child target
+            </Button>
+          </YStack>
+        </Button>
+        <XStack gap="3">
+          <Text testID="outer-press-count">Outer: {nested.outer}</Text>
+          <Text testID="inner-press-count">Inner: {nested.inner}</Text>
+        </XStack>
       </YStack>
     </ScrollView>
-  )
-}
-
-function NestedThestralUITest() {
-  const [outerCount, setOuterCount] = useState(0)
-  const [innerCount, setInnerCount] = useState(0)
-
-  return (
-    <YStack gap="2">
-      <Button
-        testID="outer-thestralui-button"
-        size="lg"
-        onPress={() => setOuterCount((c) => c + 1)}
-      >
-        <YStack alignItems="center">
-          <Text>Outer ThestralUI Button</Text>
-          <Button
-            testID="inner-thestralui-button"
-            onPress={() => setInnerCount((c) => c + 1)}
-          >
-            Inner Button
-          </Button>
-        </YStack>
-      </Button>
-      <XStack gap="4">
-        <Text testID="outer-press-count">Outer: {outerCount}</Text>
-        <Text testID="inner-press-count">Inner: {innerCount}</Text>
-      </XStack>
-    </YStack>
   )
 }

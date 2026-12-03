@@ -1,84 +1,61 @@
-/**
- * Test case for issue #3436: Select onValueChange not firing on Android physical devices
- * https://github.com/roopism/thestralUI
- *
- * The bug: onPressIn and onPressOut fire, but onPress never does on physical Android devices.
- * This causes Select items to not trigger onValueChange.
- */
-
+import { useState } from 'react'
 import { Check } from '@thestralui/local-icons'
-import React from 'react'
 import { Adapt, Text, YStack } from 'thestralui'
 import { Select } from '../components/Select'
 import { Sheet } from '../components/Sheet'
 
-const items = [
-  { name: 'Apple' },
-  { name: 'Pear' },
-  { name: 'Blackberry' },
-  { name: 'Peach' },
-]
-
-const getItemLabel = (value: string) =>
-  items.find((item) => item.name.toLowerCase() === value)?.name
+const options = {
+  apple: 'Apple',
+  pear: 'Pear',
+  blackberry: 'Blackberry',
+  peach: 'Peach',
+} as Record<string, string>
 
 export function SelectAndroidOnPress() {
-  const [val, setVal] = React.useState('')
-  const [changeCount, setChangeCount] = React.useState(0)
-  const [lastAction, setLastAction] = React.useState('none')
-
-  const handleValueChange = (newVal: string) => {
-    setVal(newVal)
-    setChangeCount((c) => c + 1)
-    setLastAction(`selected: ${newVal}`)
-  }
-
+  const [choice, setChoice] = useState({ value: '', changes: 0 })
   return (
-    <YStack padding="4" gap="4" flex={1}>
-      <Text testID="select-android-title" fontSize="5" fontWeight="bold">
-        Select Android onPress Test (#3436)
+    <YStack flex={1} padding="4" gap="3">
+      <Text testID="select-android-title" fontWeight="bold">
+        Touch selection inside a sheet
       </Text>
-
-      <Text testID="select-android-instructions" fontSize="3" color="gray-700">
-        Tap the select, then tap an item. On physical Android devices, the selection may
-        not work due to onPress not firing.
+      <Text testID="select-android-instructions">
+        Choose an item to record a value change.
       </Text>
-
       <Select
-        value={val}
-        onValueChange={handleValueChange}
+        value={choice.value}
+        onValueChange={(value) =>
+          setChoice((previous) => ({ value, changes: previous.changes + 1 }))
+        }
+        renderValue={(value) => options[value]}
         disablePreventBodyScroll
-        renderValue={getItemLabel}
         zIndex={200000}
       >
         <Select.Trigger testID="select-android-trigger" maxWidth={280}>
           <Select.Value placeholder="Select a fruit..." />
           <Select.Icon />
         </Select.Trigger>
-
-        <Adapt when="max-md" platform="touch">
-          <Sheet modal dismissOnSnapToBottom transition="medium">
+        <Adapt platform="touch" when="max-md">
+          <Sheet modal transition="medium" dismissOnSnapToBottom>
+            <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
             <Sheet.Container>
               <Sheet.Background />
               <Sheet.ScrollView>
                 <Adapt.Contents />
               </Sheet.ScrollView>
             </Sheet.Container>
-            <Sheet.Overlay bg="shadow-color" transition="lazy" opacity="enter:0 exit:0" />
           </Sheet>
         </Adapt>
-
         <Select.Content>
           <Select.Viewport minWidth={200}>
             <Select.Group>
               <Select.Label>Fruits</Select.Label>
-              {items.map((item) => (
+              {Object.entries(options).map(([value, label]) => (
                 <Select.Item
-                  key={item.name}
-                  value={item.name.toLowerCase()}
-                  testID={`select-android-item-${item.name.toLowerCase()}`}
+                  key={value}
+                  value={value}
+                  testID={`select-android-item-${value}`}
                 >
-                  <Select.ItemText>{item.name}</Select.ItemText>
+                  <Select.ItemText>{label}</Select.ItemText>
                   <Select.ItemIndicator marginLeft="auto">
                     <Check size={16} />
                   </Select.ItemIndicator>
@@ -88,33 +65,13 @@ export function SelectAndroidOnPress() {
           </Select.Viewport>
         </Select.Content>
       </Select>
-
-      {/* status display for test verification */}
-      <YStack gap="2" padding="3" bg="background-hover" borderRadius="2">
+      <YStack gap="2" padding="3">
         <Text testID="select-android-selected-value">
-          Selected value: {val || '(none)'}
+          Selected value: {choice.value || '(none)'}
         </Text>
-        <Text testID="select-android-change-count">Change count: {changeCount}</Text>
-        <Text testID="select-android-last-action">Last action: {lastAction}</Text>
-      </YStack>
-
-      <YStack gap="1" padding="2" bg="yellow-100" borderRadius="2">
-        <Text fontSize="2" fontWeight="bold">
-          Expected behavior:
-        </Text>
-        <Text fontSize="2">
-          • Tap trigger → sheet opens{'\n'}• Tap item → sheet closes, value updates{'\n'}•
-          Change count should increment
-        </Text>
-      </YStack>
-
-      <YStack gap="1" padding="2" bg="red-100" borderRadius="2">
-        <Text fontSize="2" fontWeight="bold">
-          Bug behavior (physical Android):
-        </Text>
-        <Text fontSize="2">
-          • Tap trigger → sheet opens{'\n'}• Tap item → nothing happens{'\n'}•
-          onValueChange never fires
+        <Text testID="select-android-change-count">Change count: {choice.changes}</Text>
+        <Text testID="select-android-last-action">
+          Last action: {choice.changes ? `selected: ${choice.value}` : 'none'}
         </Text>
       </YStack>
     </YStack>

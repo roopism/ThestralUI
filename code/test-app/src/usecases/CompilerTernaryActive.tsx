@@ -1,84 +1,24 @@
-/**
- * Tests the native compiler's conservative bailout for ternaries that mix theme
- * tokens with non-token values. Static compiler coverage owns the lowering
- * decision; Detox verifies that the bailout matches the explicit runtime path.
- */
-
-import { useState } from 'react'
+import { useReducer } from 'react'
 import { Text, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
-function ActiveText({ isActive, label }: { isActive: boolean; label: string }) {
-  return (
-    <YStack
-      testID="opt-color-box"
-      backgroundColor={`${isActive ? 'color-11' : 'color-10'}`}
-      height={60}
-      justifyContent="center"
-      alignItems="center"
-    >
-      <Text
-        testID="active-text"
-        fontSize="3"
-        fontWeight={isActive ? '700' : '400'}
-        color={`${isActive ? 'color-11' : 'color-10'}`}
-      >
-        {label}
-      </Text>
-    </YStack>
-  )
-}
-
-function ActiveTextNoOpt({ isActive, label }: { isActive: boolean; label: string }) {
-  return (
-    <YStack
-      disableOptimization
-      testID="noopt-color-box"
-      backgroundColor={`${isActive ? 'color-11' : 'color-10'}`}
-      height={60}
-      justifyContent="center"
-      alignItems="center"
-    >
-      <Text
-        disableOptimization
-        testID="active-text-noopt"
-        fontSize="3"
-        fontWeight={isActive ? '700' : '400'}
-        color={`${isActive ? 'color-11' : 'color-10'}`}
-      >
-        {label}
-      </Text>
-    </YStack>
-  )
-}
-
 export function CompilerTernaryActive() {
-  const [isActive, setIsActive] = useState(false)
-
+  const [active, toggle] = useReducer((value: boolean) => !value, false)
   return (
-    <YStack
-      testID="compiler-ternary-active-root"
-      flex={1}
-      padding="4"
-      gap="4"
-      backgroundColor="background"
-    >
-      <Text testID="active-state-label" fontSize="3">
-        Active: {isActive ? 'YES' : 'NO'}
-      </Text>
-
-      <Button size="sm" testID="toggle-active" onPress={() => setIsActive((a) => !a)}>
-        Toggle Active
-      </Button>
-
-      <YStack gap="2">
-        <Text fontSize="2">Compiler path:</Text>
-        <ActiveText isActive={isActive} label="Hello World" />
+    <YStack testID="compiler-ternary-active-root" gap="3" p="4" flex={1} bg="background">
+      <Text testID="active-state-label">Active: {active ? 'YES' : 'NO'}</Text>
+      <Button testID="toggle-active" size="sm" onPress={toggle}>Change state</Button>
+      <YStack testID="opt-color-box" height={60} items="center" justify="center"
+        backgroundColor={`${active ? 'color-11' : 'color-10'}`}>
+        <Text testID="active-text" fontSize="3" color={`${active ? 'color-11' : 'color-10'}`} fontWeight={active ? '700' : '400'}>
+          Compiled sample
+        </Text>
       </YStack>
-
-      <YStack gap="2">
-        <Text fontSize="2">Explicit runtime:</Text>
-        <ActiveTextNoOpt isActive={isActive} label="Hello World" />
+      <YStack disableOptimization testID="noopt-color-box" height={60} items="center" justify="center"
+        backgroundColor={`${active ? 'color-11' : 'color-10'}`}>
+        <Text disableOptimization testID="active-text-noopt" fontSize="3" color={`${active ? 'color-11' : 'color-10'}`} fontWeight={active ? '700' : '400'}>
+          Runtime sample
+        </Text>
       </YStack>
     </YStack>
   )

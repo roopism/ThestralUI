@@ -1,69 +1,44 @@
-import { useState } from 'react'
-import { Button, Square, YStack, Paragraph } from 'thestralui'
 import { AnimatePresence } from '@thestralui/animate-presence'
-
-// test case: transition="none" should complete exit immediately
-// tests the useInsertionEffect fix for the race condition
+import { useRef, useState } from 'react'
+import { Button, Paragraph, Square, YStack } from 'thestralui'
 
 export function AnimatePresenceExitTest() {
-  const [visible, setVisible] = useState(true)
-  const [exitCount, setExitCount] = useState(0)
-  const [exitTime, setExitTime] = useState<number | null>(null)
-  const [startTime, setStartTime] = useState<number | null>(null)
-
-  const handleToggle = () => {
-    if (visible) {
-      setStartTime(Date.now())
-    }
-    setVisible(!visible)
-  }
-
-  const handleExitComplete = () => {
-    const elapsed = startTime ? Date.now() - startTime : 0
-    setExitTime(elapsed)
-    setExitCount((c) => c + 1)
-    console.log(`[EXIT_COMPLETE] elapsed=${elapsed}ms count=${exitCount + 1}`)
-  }
-
-  const passed = exitTime !== null && exitTime < 100
-
+  const [shown, setShown] = useState(true)
+  const start = useRef(0)
+  const [observations, record] = useState<number[]>([])
+  const last = observations.at(-1)
   return (
-    <YStack flex={1} alignItems="center" justifyContent="center" gap="4" padding="4">
-      <Paragraph size="6" fontWeight="bold">
-        AnimatePresence Exit Test
+    <YStack gap="3" padding="3" alignItems="flex-start">
+      <Button
+        onPress={() => {
+          start.current = performance.now()
+          setShown((v) => !v)
+        }}
+      >
+        {shown ? 'Hide (trigger exit)' : 'Show'}
+      </Button>
+      <AnimatePresence
+        onExitComplete={() => {
+          const elapsed = performance.now() - start.current
+          record((values) => [...values, elapsed])
+        }}
+      >
+        {shown && (
+          <Square
+            key="immediate"
+            bg="blue-600"
+            size={52}
+            scale="exit:0.5"
+            opacity="exit:0"
+            transition="none"
+          />
+        )}
+      </AnimatePresence>
+      <Paragraph>Exit count: {observations.length}</Paragraph>
+      <Paragraph>
+        Exit time: {last === undefined ? 'N/A' : Math.round(last) + 'ms'}
       </Paragraph>
-
-      <Paragraph textAlign="center" maxWidth={300}>
-        transition="none" should complete exit immediately
-      </Paragraph>
-
-      <Button onPress={handleToggle}>{visible ? 'Hide (trigger exit)' : 'Show'}</Button>
-
-      <YStack height={100} alignItems="center" justifyContent="center">
-        <AnimatePresence onExitComplete={handleExitComplete}>
-          {visible && (
-            <Square
-              key="test-square"
-              transition="none"
-              bg="blue-600"
-              opacity="exit:0"
-              scale="exit:0.5"
-              size={60}
-            />
-          )}
-        </AnimatePresence>
-      </YStack>
-
-      <YStack gap="2" alignItems="center">
-        <Paragraph>Exit count: {exitCount}</Paragraph>
-        <Paragraph>Exit time: {exitTime !== null ? `${exitTime}ms` : 'N/A'}</Paragraph>
-        <Paragraph
-          color={`${passed ? 'green-600' : exitTime !== null ? 'red-600' : 'gray-600'}`}
-          fontWeight="bold"
-        >
-          {exitTime !== null ? (passed ? '✓ PASS' : '✗ FAIL') : 'Tap Hide to test'}
-        </Paragraph>
-      </YStack>
+      {last !== undefined && <Paragraph>{last < 100 ? '✓ PASS' : '✗ FAIL'}</Paragraph>}
     </YStack>
   )
 }

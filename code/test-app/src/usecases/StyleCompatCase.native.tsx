@@ -11,248 +11,172 @@ import {
   PixelRatio,
   Pressable,
   ScrollView,
-  Text as NativeText,
+  Text as Label,
   TextInput,
   View,
+  type TextProps,
 } from 'react-native'
 import { animationsNative, animationsReanimated } from '../thestralui.config'
 
-const Input = styled(TextInput, {}, { isInput: true })
+const Field = styled(TextInput, {}, { isInput: true })
+const twoLines = 'I\nI'
+const row = { flexDirection: 'row', alignItems: 'flex-start' } as const
 const samples = [
-  { name: 'ratio', leading: 1.5, pixels: 30 },
-  { name: 'pixels', leading: '24px', pixels: 24 },
-  { name: 'font', leading: 'base', pixels: 24 },
-  { name: 'large', leading: 24, pixels: 480 },
+  ['ratio', 1.5, 30],
+  ['pixels', '24px', 24],
+  ['font', 'base', 24],
+  ['large', 24, 480],
+] as const
+const scales = [
+  ['', {}],
+  ['-fixed', { allowFontScaling: false, maxFontSizeMultiplier: 1.2 }],
+  ['-capped', { allowFontScaling: true, maxFontSizeMultiplier: 1.2 }],
 ] as const
 
-export function StyleCompatCase() {
+function AnimatedSample({ driver, name }: { driver: AnimationDriver; name: string }) {
+  const [large, enlarge] = useState(false)
+  const [frames, measure] = useState<number[]>([])
+  const [target, setTarget] = useState(0)
+  const prefix = `native-leading-${name}`
   const fontFamily = getVariableValue(getConfig().fontsParsed.body.family)
-  const [heights, setHeights] = useState<Record<string, number>>({})
-  const record = (name: string, value: number) => {
-    setHeights((prev) => (prev[name] === value ? prev : { ...prev, [name]: value }))
+  let state = 'measuring'
+  if (target > 0 && frames.length) {
+    state = large && frames.at(-1) === target ? 'finished' : 'ready'
+  }
+  return (
+    <Configuration animationDriver={driver}>
+      <Pressable testID={`${prefix}-animate`} onPress={() => enlarge(true)}>
+        <Label>{name}</Label>
+      </Pressable>
+      <Label testID={`${prefix}-animation-state`}>{state}</Label>
+      <Label
+        testID={`${prefix}-animation`}
+        numberOfLines={1}
+        allowFontScaling={false}
+        style={{ fontSize: 8 }}
+      >
+        {JSON.stringify({ frames, target })}
+      </Label>
+      <View style={row}>
+        <Text
+          allowFontScaling={false}
+          fontFamily="body"
+          lineHeight={1.5}
+          fontSize={large ? 40 : 20}
+          transition="fontSize 1000ms linear"
+          onLayout={({ nativeEvent }) => {
+            const height = nativeEvent.layout.height
+            measure((seen) => (seen.at(-1) === height ? seen : [...seen, height]))
+          }}
+        >
+          <Text lineHeight={2} allowFontScaling={false}>
+            {twoLines}
+          </Text>
+        </Text>
+        <Label
+          allowFontScaling={false}
+          style={{ fontFamily, fontSize: 40, lineHeight: 60 }}
+          onLayout={(e) => setTarget(e.nativeEvent.layout.height)}
+        >
+          <Label allowFontScaling={false} style={{ lineHeight: 80 }}>
+            {twoLines}
+          </Label>
+        </Label>
+      </View>
+    </Configuration>
+  )
+}
+
+export function StyleCompatCase() {
+  const [metrics, setMetrics] = useState<Record<string, number>>({})
+  const fontFamily = getVariableValue(getConfig().fontsParsed.body.family)
+  function add(key: string, value: number) {
+    setMetrics((values) => (values[key] === value ? values : { ...values, [key]: value }))
+  }
+  function observe(
+    key: string,
+    width = false
+  ): Pick<TextProps, 'onLayout' | 'onTextLayout'> {
+    return {
+      onLayout: (event) => add(key, event.nativeEvent.layout.height),
+      onTextLayout: width
+        ? (event) => add(`${key}-width`, event.nativeEvent.lines[0].width)
+        : undefined,
+    }
   }
   return (
     <View style={{ flex: 1, paddingTop: 60 }}>
-      <NativeText testID="native-leading-state">
-        {Object.keys(heights).length === 34 ? 'ready' : 'measuring'}
-      </NativeText>
-      <NativeText testID="native-leading-font-scale">
-        {String(PixelRatio.getFontScale())}
-      </NativeText>
-      <NativeText
+      <Label testID="native-leading-state">
+        {Object.keys(metrics).length === 34 ? 'ready' : 'measuring'}
+      </Label>
+      <Label testID="native-leading-font-scale">{PixelRatio.getFontScale()}</Label>
+      <Label
         testID="native-leading-measurements"
         allowFontScaling={false}
         numberOfLines={1}
         style={{ fontSize: 8 }}
       >
-        {JSON.stringify(heights)}
-      </NativeText>
+        {JSON.stringify(metrics)}
+      </Label>
       <ScrollView>
-        <NativeLeadingAnimation name="native" driver={animationsNative!} />
-        <NativeLeadingAnimation name="reanimated" driver={animationsReanimated} />
-        {samples.map(({ name, leading, pixels }) => (
-          <View key={name} style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-            <Text
-              fontFamily="body"
-              fontSize={20}
-              lineHeight={leading}
-              onLayout={({ nativeEvent: { layout } }) => record(name, layout.height)}
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </Text>
-            <NativeText
-              style={{ fontFamily, fontSize: 20, lineHeight: pixels }}
-              onLayout={({ nativeEvent: { layout } }) =>
-                record(`${name}-raw`, layout.height)
-              }
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-raw-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </NativeText>
-            <Text
-              allowFontScaling={false}
-              maxFontSizeMultiplier={1.2}
-              fontFamily="body"
-              fontSize={20}
-              lineHeight={leading}
-              onLayout={({ nativeEvent: { layout } }) =>
-                record(`${name}-fixed`, layout.height)
-              }
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-fixed-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </Text>
-            <NativeText
-              allowFontScaling={false}
-              maxFontSizeMultiplier={1.2}
-              style={{ fontFamily, fontSize: 20, lineHeight: pixels }}
-              onLayout={({ nativeEvent: { layout } }) =>
-                record(`${name}-fixed-raw`, layout.height)
-              }
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-fixed-raw-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </NativeText>
-            <Text
-              allowFontScaling
-              maxFontSizeMultiplier={1.2}
-              fontFamily="body"
-              fontSize={20}
-              lineHeight={leading}
-              onLayout={({ nativeEvent: { layout } }) =>
-                record(`${name}-capped`, layout.height)
-              }
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-capped-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </Text>
-            <NativeText
-              allowFontScaling
-              maxFontSizeMultiplier={1.2}
-              style={{ fontFamily, fontSize: 20, lineHeight: pixels }}
-              onLayout={({ nativeEvent: { layout } }) =>
-                record(`${name}-capped-raw`, layout.height)
-              }
-              onTextLayout={
-                name === 'ratio'
-                  ? ({ nativeEvent: { lines } }) =>
-                      record(`${name}-capped-raw-width`, lines[0].width)
-                  : undefined
-              }
-            >
-              {'A\nB'}
-            </NativeText>
-          </View>
-        ))}
-        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-          <Input
-            multiline
-            value={'A\nB'}
+        <AnimatedSample name="native" driver={animationsNative!} />
+        <AnimatedSample name="reanimated" driver={animationsReanimated} />
+        {samples.map(([kind, leading, pixels]) =>
+          scales.map(([suffix, scaling]) => {
+            const key = kind + suffix
+            return (
+              <View key={key} style={row}>
+                <Text
+                  fontFamily="body"
+                  fontSize={20}
+                  lineHeight={leading}
+                  {...scaling}
+                  {...observe(key, kind === 'ratio')}
+                >
+                  {twoLines}
+                </Text>
+                <Label
+                  style={{ fontFamily, fontSize: 20, lineHeight: pixels }}
+                  {...scaling}
+                  {...observe(key + '-raw', kind === 'ratio')}
+                >
+                  {twoLines}
+                </Label>
+              </View>
+            )
+          })
+        )}
+        <View style={row}>
+          <Field
             editable={false}
+            multiline
+            value={twoLines}
+            padding={0}
             fontSize={20}
             lineHeight={1.5}
-            padding={0}
-            onContentSizeChange={(event) =>
-              record('input', event.nativeEvent.contentSize.height)
+            onContentSizeChange={({ nativeEvent }) =>
+              add('input', nativeEvent.contentSize.height)
             }
           />
           <TextInput
-            multiline
-            value={'A\nB'}
             editable={false}
-            style={{ fontSize: 20, lineHeight: 30, padding: 0 }}
-            onContentSizeChange={(event) =>
-              record('input-raw', event.nativeEvent.contentSize.height)
+            multiline
+            value={twoLines}
+            style={{ padding: 0, fontSize: 20, lineHeight: 30 }}
+            onContentSizeChange={({ nativeEvent }) =>
+              add('input-raw', nativeEvent.contentSize.height)
             }
           />
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-          <Text
-            fontSize={20}
-            lineHeight={1.5}
-            onLayout={(event) => record('nested', event.nativeEvent.layout.height)}
-          >
-            <Text fontSize={10}>{'A\nB'}</Text>
+        <View style={row}>
+          <Text fontSize={20} lineHeight={1.5} {...observe('nested')}>
+            <Text fontSize={10}>{twoLines}</Text>
           </Text>
-          <NativeText
-            style={{ fontSize: 20, lineHeight: 30 }}
-            onLayout={(event) => record('nested-raw', event.nativeEvent.layout.height)}
-          >
-            <NativeText style={{ fontSize: 10, lineHeight: 15 }}>{'A\nB'}</NativeText>
-          </NativeText>
+          <Label style={{ fontSize: 20, lineHeight: 30 }} {...observe('nested-raw')}>
+            <Label style={{ fontSize: 10, lineHeight: 15 }}>{twoLines}</Label>
+          </Label>
         </View>
       </ScrollView>
     </View>
-  )
-}
-
-function NativeLeadingAnimation({
-  name,
-  driver,
-}: {
-  name: string
-  driver: AnimationDriver
-}) {
-  const [expanded, setExpanded] = useState(false)
-  const [frames, setFrames] = useState<number[]>([])
-  const [target, setTarget] = useState(0)
-  const fontFamily = getVariableValue(getConfig().fontsParsed.body.family)
-  return (
-    <Configuration animationDriver={driver}>
-      <Pressable
-        testID={`native-leading-${name}-animate`}
-        onPress={() => setExpanded(true)}
-      >
-        <NativeText>{name}</NativeText>
-      </Pressable>
-      <NativeText
-        testID={`native-leading-${name}-animation`}
-        allowFontScaling={false}
-        numberOfLines={1}
-        style={{ fontSize: 8 }}
-      >
-        {JSON.stringify({ frames, target })}
-      </NativeText>
-      <NativeText testID={`native-leading-${name}-animation-state`}>
-        {expanded && target > 0 && frames.at(-1) === target
-          ? 'finished'
-          : frames.length && target > 0
-            ? 'ready'
-            : 'measuring'}
-      </NativeText>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-        <Text
-          allowFontScaling={false}
-          fontFamily="body"
-          fontSize={expanded ? 40 : 20}
-          lineHeight={1.5}
-          transition="fontSize 1000ms linear"
-          onLayout={({ nativeEvent: { layout } }) =>
-            setFrames((previous) =>
-              previous.at(-1) === layout.height ? previous : [...previous, layout.height]
-            )
-          }
-        >
-          <Text allowFontScaling={false} lineHeight={2}>
-            {'A\nB'}
-          </Text>
-        </Text>
-        <NativeText
-          allowFontScaling={false}
-          style={{ fontFamily, fontSize: 40, lineHeight: 60 }}
-          onLayout={({ nativeEvent: { layout } }) => setTarget(layout.height)}
-        >
-          <NativeText allowFontScaling={false} style={{ lineHeight: 80 }}>
-            {'A\nB'}
-          </NativeText>
-        </NativeText>
-      </View>
-    </Configuration>
   )
 }

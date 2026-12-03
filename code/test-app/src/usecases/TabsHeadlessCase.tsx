@@ -1,12 +1,3 @@
-/**
- * Test case: @thestralui/tabs-headless drives a working tablist with no ThestralUI skin.
- *
- * The skinned `Tabs` consumes these same hooks, so this case is what keeps the
- * headless package from drifting back into an orphan reimplementation: it
- * renders plain DOM elements and asserts the hook alone produces the aria
- * wiring and the activation behavior, in both activation modes.
- */
-
 import {
   useTab,
   useTabContent,
@@ -14,108 +5,89 @@ import {
   useTabsList,
   type TabsActivationMode,
 } from '@thestralui/tabs-headless'
-import React from 'react'
 
-const TABS = ['alpha', 'beta', 'gamma']
+const entries = ['alpha', 'beta', 'gamma']
+type TabsState = ReturnType<typeof useTabs>
 
-export function TabsHeadlessCase() {
-  return (
-    <div style={{ padding: 32 }}>
-      <HeadlessTabs activationMode="automatic" />
-      <HeadlessTabs activationMode="manual" />
-    </div>
-  )
-}
-
-function HeadlessTabs({ activationMode }: { activationMode: TabsActivationMode }) {
-  const { value, setValue, baseId, tabsProps } = useTabs({
-    defaultValue: 'alpha',
-    orientation: 'horizontal',
-    activationMode,
-  })
-  const { listProps } = useTabsList({ orientation: 'horizontal' })
-
-  return (
-    <div {...tabsProps} data-testid={`${activationMode}-root`}>
-      <div style={{ display: 'flex', gap: 8 }} {...listProps}>
-        {TABS.map((tab) => (
-          <HeadlessTab
-            key={tab}
-            baseId={baseId}
-            value={tab}
-            selectedValue={value}
-            activationMode={activationMode}
-            onChange={setValue}
-            disabled={tab === 'gamma'}
-            testID={`${activationMode}-tab-${tab}`}
-          />
-        ))}
-      </div>
-
-      {TABS.map((tab) => (
-        <HeadlessContent
-          key={tab}
-          baseId={baseId}
-          value={tab}
-          selectedValue={value}
-          testID={`${activationMode}-content-${tab}`}
-        />
-      ))}
-
-      <div data-testid={`${activationMode}-selected`}>selected: {value}</div>
-    </div>
-  )
-}
-
-function HeadlessTab({
-  testID,
-  ...props
+function Trigger({
+  name,
+  mode,
+  state,
 }: {
-  baseId: string
-  value: string
-  selectedValue: string
-  activationMode: TabsActivationMode
-  onChange: (value: string) => void
-  disabled?: boolean
-  testID: string
+  name: string
+  mode: TabsActivationMode
+  state: TabsState
 }) {
-  const { tabProps, isSelected } = useTab(props)
-  const { onPress, ...rest } = tabProps
-
+  const { tabProps } = useTab({
+    value: name,
+    selectedValue: state.value,
+    baseId: state.baseId,
+    activationMode: mode,
+    onChange: state.setValue,
+    disabled: name === 'gamma',
+  })
+  const { onPress, ...button } = tabProps
   return (
     <button
       type="button"
-      {...rest}
-      data-testid={testID}
+      {...button}
+      data-testid={`${mode}-tab-${name}`}
       onClick={(event) => onPress(event.nativeEvent)}
-      style={{ fontWeight: isSelected ? 700 : 400 }}
     >
-      {props.value}
+      {name}
     </button>
   )
 }
 
-function HeadlessContent({
-  testID,
-  ...props
+function Panel({
+  name,
+  mode,
+  state,
 }: {
-  baseId: string
-  value: string
-  selectedValue: string
-  testID: string
+  name: string
+  mode: TabsActivationMode
+  state: TabsState
 }) {
   const { contentProps, shouldMount } = useTabContent({
-    ...props,
+    baseId: state.baseId,
+    value: name,
+    selectedValue: state.value,
     orientation: 'horizontal',
   })
-
-  if (!shouldMount) {
-    return null
-  }
-
-  return (
-    <div {...contentProps} data-testid={testID}>
-      content for {props.value}
+  return shouldMount ? (
+    <div {...contentProps} data-testid={`${mode}-content-${name}`}>
+      {name}
     </div>
+  ) : null
+}
+
+function TabSet({ mode }: { mode: TabsActivationMode }) {
+  const state = useTabs({
+    defaultValue: entries[0],
+    activationMode: mode,
+    orientation: 'horizontal',
+  })
+  const { listProps } = useTabsList({ orientation: 'horizontal' })
+  return (
+    <section {...state.tabsProps} data-testid={mode + '-root'}>
+      <div {...listProps} aria-label={mode + ' activation'}>
+        {entries.map((name) => (
+          <Trigger key={name} name={name} mode={mode} state={state} />
+        ))}
+      </div>
+      {entries.map((name) => (
+        <Panel key={name} name={name} mode={mode} state={state} />
+      ))}
+      <output data-testid={mode + '-selected'}>selected: {state.value}</output>
+    </section>
+  )
+}
+
+export function TabsHeadlessCase() {
+  return (
+    <main>
+      <TabSet mode="automatic" />
+      <TabSet mode="manual" />
+    </main>
   )
 }

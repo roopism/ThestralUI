@@ -1,29 +1,26 @@
 import { View, styled } from '@thestralui/web'
 
-// probes conditioned discrete (non-animatable) props on an inline animation
-// driver: the direct emitter keeps active-condition values inline, so the
-// driver receives them and must apply them instantly rather than trying to
-// interpolate them alongside a running animation
-const Box = styled(View, {
+const DiscreteSample = styled(View, {
+  name: 'DiscreteSample',
   width: 120,
   height: 120,
-  backgroundColor: 'red',
-  borderWidth: 2,
+  borderWidth: 3,
   borderColor: 'black',
-  borderStyle: 'solid',
+  backgroundColor: 'red',
   cursor: 'default',
+  borderStyle: 'solid',
   opacity: 1,
   transition: '1000ms',
 })
 
 export function DriverConditionedDiscreteCase() {
   return (
-    <View padding={40}>
-      <Box
+    <View padding={32}>
+      <DiscreteSample
         data-testid="box"
-        cursor="default hover:pointer"
-        borderStyle="solid hover:dashed"
         opacity="1 hover:0.3"
+        borderStyle="solid hover:dashed"
+        cursor="default hover:pointer"
       />
     </View>
   )

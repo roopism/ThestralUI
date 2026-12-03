@@ -1,70 +1,30 @@
-import { YStack } from 'thestralui'
 import { Text } from '@thestralui/core'
+import { YStack } from 'thestralui'
+
+function LeadingSamples({ inline }: { inline: boolean }) {
+  const base = { disableClassName: inline, fontSize: 20 } as const
+  const id = (kind: string) => `leading-${kind}-${inline}`
+  return (
+    <YStack gap="2">
+      <Text {...base} testID={id('ratio')} lineHeight={1.5}>
+        Ratio <Text disableClassName={inline} testID={id('child')} fontSize={10}>Inherited ratio</Text>
+      </Text>
+      <Text {...base} testID={id('style')} style={{ lineHeight: 1.5 }}>Style object</Text>
+      <Text {...base} testID={id('font')} fontFamily="body" lineHeight="base">Body token</Text>
+      <Text {...base} testID={id('large')} lineHeight={24}>Unitless length</Text>
+      <Text {...base} testID={id('pixels')} lineHeight="24px">Pixel length</Text>
+    </YStack>
+  )
+}
 
 export function StyleCompatCase() {
   return (
-    <YStack gap="4" p="4" width={240}>
-      <YStack
-        testID="style-compat-flex-parent"
-        height={80}
-        width={120}
-        borderWidth={1}
-        borderColor="border-color"
-      >
-        <YStack testID="style-compat-flex-child" flex={1} minH={20} />
+    <YStack width={240} p="3" gap="3">
+      <YStack width={120} height={80} testID="style-compat-flex-parent" borderWidth={1} borderColor="border-color">
+        <YStack flex={1} minH={20} testID="style-compat-flex-child" />
       </YStack>
-      {[false, true].map((inline) => (
-        <YStack key={String(inline)} gap="2">
-          <Text
-            disableClassName={inline}
-            fontSize={20}
-            lineHeight={1.5}
-            testID={`leading-ratio-${inline}`}
-          >
-            Ratio leading
-            <Text
-              disableClassName={inline}
-              fontSize={10}
-              testID={`leading-child-${inline}`}
-            >
-              Small child
-            </Text>
-          </Text>
-          <Text
-            disableClassName={inline}
-            fontSize={20}
-            lineHeight="24px"
-            testID={`leading-pixels-${inline}`}
-          >
-            Pixel leading
-          </Text>
-          <Text
-            disableClassName={inline}
-            fontFamily="body"
-            fontSize={20}
-            lineHeight="base"
-            testID={`leading-font-${inline}`}
-          >
-            Font leading
-          </Text>
-          <Text
-            disableClassName={inline}
-            fontSize={20}
-            lineHeight={24}
-            testID={`leading-large-${inline}`}
-          >
-            Large ratio
-          </Text>
-          <Text
-            disableClassName={inline}
-            fontSize={20}
-            style={{ lineHeight: 1.5 }}
-            testID={`leading-style-${inline}`}
-          >
-            Style ratio
-          </Text>
-        </YStack>
-      ))}
+      <LeadingSamples inline={false} />
+      <LeadingSamples inline />
     </YStack>
   )
 }

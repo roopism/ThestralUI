@@ -1,157 +1,90 @@
 import { AnimatePresence } from '@thestralui/animate-presence'
-import { useState } from 'react'
-import { Paragraph, Square, XStack, YStack } from 'thestralui'
+import { useEffect, useRef, useState } from 'react'
+import { Square, XStack, YStack, type SquareProps } from 'thestralui'
 import { Button } from '../components/Button'
 
-/**
- * onTransition lifecycle test
- *
- * Exercises the typed onTransition callback across enter, exit, and in-place
- * update transitions, plus finished:false on an interrupted update. Events are
- * logged per scenario to window for the OnTransition.animated.test.tsx suite.
- */
-
-type TransitionEvent = {
-  phase: 'start' | 'end'
-  cause: 'enter' | 'exit' | 'update'
-  finished?: boolean
-}
-
-type LoggedEvent = TransitionEvent & { t: number }
-
+type Notice = Parameters<NonNullable<SquareProps['onTransition']>>[0]
 declare global {
   interface Window {
-    __onTransitionEvents: Record<string, LoggedEvent[]>
+    __onTransitionEvents: Record<string, (Notice & { t: number })[]>
     __resetOnTransition: (id?: string) => void
   }
 }
 
-if (typeof window !== 'undefined') {
-  window.__onTransitionEvents ||= {}
-  window.__resetOnTransition = (id?: string) => {
-    if (id) {
-      window.__onTransitionEvents[id] = []
-    } else {
-      window.__onTransitionEvents = {}
-    }
-  }
-}
-
-function log(id: string, event: TransitionEvent) {
+function observe(id: string, notice: Notice) {
   if (typeof window === 'undefined') return
-  window.__onTransitionEvents[id] ||= []
-  window.__onTransitionEvents[id].push({
-    phase: event.phase,
-    cause: event.cause,
-    finished: event.finished,
-    t: performance.now(),
-  })
+  window.__onTransitionEvents ??= {}
+  ;(window.__onTransitionEvents[id] ??= []).push({ ...notice, t: performance.now() })
 }
 
 export function OnTransitionCase() {
+  const [visible, show] = useState(false)
+  const [small, shrink] = useState(false)
+  const [zoom, setZoom] = useState(1)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => {
+    window.__resetOnTransition = (id) => {
+      if (id) window.__onTransitionEvents[id] = []
+      else window.__onTransitionEvents = {}
+    }
+    window.__onTransitionEvents ??= {}
+    return () => clearTimeout(timer.current)
+  }, [])
   return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold" fontSize="5">
-        onTransition lifecycle
-      </Paragraph>
-      <EnterExitScenario />
-      <UpdateScenario />
-      <InterruptScenario />
+    <YStack gap="3" padding="3">
+      <XStack alignItems="center" gap="3" minHeight={70}>
+        <Button testID="enterexit-toggle" onPress={() => show((v) => !v)}>
+          Mount sample
+        </Button>
+        <AnimatePresence>
+          {visible && (
+            <Square
+              key="presence"
+              testID="enterexit-box"
+              size={54}
+              bg="blue-600"
+              opacity="1 enter:0 exit:0"
+              scale="enter:0.8 exit:0.8"
+              transition="300ms"
+              onTransition={(notice) => observe('enterexit', notice)}
+            />
+          )}
+        </AnimatePresence>
+      </XStack>
+      <XStack alignItems="center" gap="3" minHeight={70}>
+        <Button testID="update-toggle" onPress={() => shrink((v) => !v)}>
+          Change size and alpha
+        </Button>
+        <Square
+          testID="update-box"
+          transition="300ms"
+          bg="green-600"
+          size={54}
+          scale={small ? 0.8 : 1}
+          opacity={small ? 0.5 : 1}
+          onTransition={(notice) => observe('update', notice)}
+        />
+      </XStack>
+      <XStack alignItems="center" gap="3" minHeight={70}>
+        <Button
+          testID="interrupt-trigger"
+          onPress={() => {
+            clearTimeout(timer.current)
+            setZoom(0.7)
+            timer.current = setTimeout(() => setZoom(1), 80)
+          }}
+        >
+          Interrupt a scale change
+        </Button>
+        <Square
+          testID="interrupt-box"
+          size={54}
+          bg="red-600"
+          scale={zoom}
+          transition="500ms"
+          onTransition={(notice) => observe('interrupt', notice)}
+        />
+      </XStack>
     </YStack>
-  )
-}
-
-// enter + exit via AnimatePresence mount/unmount
-function EnterExitScenario() {
-  const [visible, setVisible] = useState(false)
-
-  return (
-    <XStack gap="3" alignItems="center" minHeight={80}>
-      <Button
-        onPress={() => setVisible((v) => !v)}
-        testID="enterexit-toggle"
-        data-testid="enterexit-toggle"
-      >
-        Toggle enter/exit
-      </Button>
-      <AnimatePresence>
-        {visible && (
-          <Square
-            key="enterexit-box"
-            testID="enterexit-box"
-            data-testid="enterexit-box"
-            size={60}
-            bg="blue-600"
-            transition="300ms"
-            opacity="1 enter:0 exit:0"
-            scale="enter:0.8 exit:0.8"
-            onTransition={(e) => log('enterexit', e)}
-          />
-        )}
-      </AnimatePresence>
-    </XStack>
-  )
-}
-
-// in-place update: change opacity + scale while mounted
-function UpdateScenario() {
-  const [on, setOn] = useState(false)
-
-  return (
-    <XStack gap="3" alignItems="center" minHeight={80}>
-      <Button
-        onPress={() => setOn((v) => !v)}
-        testID="update-toggle"
-        data-testid="update-toggle"
-      >
-        Toggle update
-      </Button>
-      <Square
-        testID="update-box"
-        data-testid="update-box"
-        size={60}
-        bg="green-600"
-        transition="300ms"
-        opacity={on ? 0.5 : 1}
-        scale={on ? 0.8 : 1}
-        onTransition={(e) => log('update', e)}
-      />
-    </XStack>
-  )
-}
-
-// interrupted update: change target twice in quick succession so the first
-// update is superseded before it finishes, producing finished:false
-function InterruptScenario() {
-  const [step, setStep] = useState(0)
-
-  const handleInterrupt = () => {
-    setStep((s) => s + 1)
-    // supersede the first update while it is still animating
-    setTimeout(() => setStep((s) => s + 1), 80)
-  }
-
-  // distinct scale per step so each change is a genuine update
-  const scale = 1 - (step % 2) * 0.3
-
-  return (
-    <XStack gap="3" alignItems="center" minHeight={80}>
-      <Button
-        onPress={handleInterrupt}
-        testID="interrupt-trigger"
-        data-testid="interrupt-trigger"
-      >
-        Interrupt update
-      </Button>
-      <Square
-        testID="interrupt-box"
-        data-testid="interrupt-box"
-        size={60}
-        bg="red-600"
-        transition="500ms"
-        scale={scale}
-        onTransition={(e) => log('interrupt', e)}
-      />
-    </XStack>
   )
 }

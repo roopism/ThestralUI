@@ -2,109 +2,101 @@ import { AnimatePresence } from '@thestralui/animate-presence'
 import {
   useConfiguration,
   type AnimationDriverWithAnimatedNumbers,
+  type ThestralUIElement,
 } from '@thestralui/core'
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Button, Paragraph, Square, YStack } from 'thestralui'
 
-function LinkedValue({ value }: { value: any }) {
-  const { useAnimatedNumberStyle } = useConfiguration()
-    .animationDriver as AnimationDriverWithAnimatedNumbers
-  const renders = useRef(0)
-  renders.current++
-  const style = useAnimatedNumberStyle(value, (current: number) => ({ opacity: current }))
+type Signal = ReturnType<AnimationDriverWithAnimatedNumbers['useAnimatedNumber']>
+const toOpacity = (opacity: number) => ({ opacity })
 
-  return (
-    <Paragraph data-testid="css-linked-value">
-      {Number(style.opacity).toFixed(3)}:{renders.current}
-    </Paragraph>
-  )
+function Consumer({
+  signal,
+  driver,
+}: {
+  signal: Signal
+  driver: AnimationDriverWithAnimatedNumbers
+}) {
+  const renders = useRef(0)
+  const style = driver.useAnimatedNumberStyle(signal, toOpacity)
+  const label = useRef<HTMLOutputElement>(null)
+  useLayoutEffect(() => {
+    if (label.current)
+      label.current.textContent =
+        Number(style.opacity).toFixed(3) + ':' + String(++renders.current)
+  })
+  return <output ref={label} data-testid="css-linked-value" />
 }
 
-function AnimatedNumberLifecycle() {
+function SignalLifecycle() {
   const driver = useConfiguration().animationDriver as AnimationDriverWithAnimatedNumbers
-  const value = driver.useAnimatedNumber(0)
+  const signal = driver.useAnimatedNumber(0)
+  const style = driver.useAnimatedNumberStyle(signal, toOpacity)
+  const hostRef = useRef<ThestralUIElement>(null!)
   const renders = useRef(0)
-  const samples = useRef<number[]>([])
-  const hostRef = useRef<any>(null)
-  const [finished, setFinished] = useState(false)
-  renders.current++
-
-  const hostStyle = driver.useAnimatedNumberStyle(value, (current: number) => ({
-    opacity: current,
-  }))
-
-  driver.useAnimatedNumberReaction({ value, hostRef }, (current) => {
-    samples.current.push(current)
+  const trace = useRef<number[]>([])
+  const [samples, finish] = useState<string>()
+  const counter = useRef<HTMLOutputElement>(null)
+  useLayoutEffect(() => {
+    if (counter.current) counter.current.textContent = String(++renders.current)
   })
-
+  driver.useAnimatedNumberReaction({ value: signal, hostRef }, (n) =>
+    trace.current.push(n)
+  )
   return (
-    <YStack gap="2">
+    <YStack ref={hostRef} gap="2">
       <Button
-        data-testid="css-number-trigger"
+        testID="css-number-trigger"
         onPress={() => {
-          samples.current = []
-          setFinished(false)
-          value.setValue(1, { type: 'timing', duration: 300 }, () => setFinished(true))
+          trace.current = []
+          finish(undefined)
+          signal.setValue(1, { duration: 300, type: 'timing' }, () =>
+            finish(trace.current.join(','))
+          )
         }}
       >
-        Animate number
+        Record linked opacity
       </Button>
-      <Paragraph data-testid="css-host-value">{Number(hostStyle.opacity)}</Paragraph>
-      <Paragraph data-testid="css-host-renders">{renders.current}</Paragraph>
-      <LinkedValue value={value} />
-      <Paragraph data-testid="css-number-finished">{String(finished)}</Paragraph>
-      <Paragraph data-testid="css-number-samples">
-        {samples.current.map((sample) => sample.toFixed(3)).join(',')}
-      </Paragraph>
-    </YStack>
-  )
-}
-
-function ExitUsingBrowserAnimations() {
-  const [visible, setVisible] = useState(true)
-  const [elapsed, setElapsed] = useState<number | null>(null)
-  const targetRef = useRef<HTMLElement | null>(null)
-  const startedAt = useRef(0)
-
-  const close = () => {
-    targetRef.current?.animate([{ filter: 'blur(0px)' }, { filter: 'blur(1px)' }], {
-      duration: 100,
-    })
-    startedAt.current = performance.now()
-    setVisible(false)
-  }
-
-  return (
-    <YStack gap="2">
-      <Button data-testid="css-waapi-exit-trigger" onPress={close}>
-        Close
-      </Button>
-      <AnimatePresence
-        onExitComplete={() =>
-          setElapsed(Math.round(performance.now() - startedAt.current))
-        }
-      >
-        {visible && (
-          <Square
-            ref={targetRef as any}
-            key="waapi-exit"
-            data-testid="css-waapi-exit-target"
-            size={40}
-            opacity="1 exit:1"
-            transition="slow"
-          />
-        )}
-      </AnimatePresence>
-      <Paragraph data-testid="css-waapi-exit-elapsed">{elapsed ?? ''}</Paragraph>
+      <Paragraph testID="css-host-value">{Number(style.opacity)}</Paragraph>
+      <output ref={counter} data-testid="css-host-renders" />
+      <Consumer signal={signal} driver={driver} />
+      <Paragraph testID="css-number-finished">{String(samples !== undefined)}</Paragraph>
+      <Paragraph testID="css-number-samples">{samples}</Paragraph>
     </YStack>
   )
 }
 
 export function CSSAnimationLifecycleCase() {
+  const [present, setPresent] = useState(true)
+  const [elapsed, measure] = useState<number>()
+  const started = useRef(0)
+  function close() {
+    const node = document.querySelector('[data-testid="css-waapi-exit-target"]')
+    node?.animate({ filter: ['blur(0px)', 'blur(2px)'] }, { duration: 100 })
+    started.current = performance.now()
+    setPresent(false)
+  }
   return (
-    <YStack padding="4" gap="6">
-      <AnimatedNumberLifecycle />
-      <ExitUsingBrowserAnimations />
+    <YStack padding="3" gap="4">
+      <SignalLifecycle />
+      <Button testID="css-waapi-exit-trigger" onPress={close}>
+        Exit while a browser animation runs
+      </Button>
+      <AnimatePresence
+        onExitComplete={() => measure(Math.round(performance.now() - started.current))}
+      >
+        {present && (
+          <Square
+            testID="css-waapi-exit-target"
+            key="blur"
+            size={48}
+            bg="blue-600"
+            transition="slow"
+            opacity="1 exit:1"
+          />
+        )}
+      </AnimatePresence>
+      <Paragraph testID="css-waapi-exit-elapsed">{elapsed}</Paragraph>
     </YStack>
   )
 }

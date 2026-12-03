@@ -1,88 +1,36 @@
+import { ScrollView } from '@thestralui/scroll-view'
 import { useRef, useState } from 'react'
-import { ScrollView, type ScrollView as ScrollViewType } from '@thestralui/scroll-view'
-import { Text, YStack } from 'thestralui'
+import { Text, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 
 export function ScrollViewRefCase() {
-  const scrollRef = useRef<ScrollViewType>(null)
-  const [status, setStatus] = useState('ready')
-
-  const handleScrollTo = () => {
-    if (scrollRef.current?.scrollTo) {
-      scrollRef.current.scrollTo({ x: 0, y: 200, animated: false })
-      setStatus('scrolled-to-200')
-    } else {
-      setStatus('no-scrollTo-method')
-    }
-  }
-
-  const handleScrollToEnd = () => {
-    if (scrollRef.current?.scrollToEnd) {
-      scrollRef.current.scrollToEnd({ animated: false })
-      setStatus('scrolled-to-end')
-    } else {
-      setStatus('no-scrollToEnd-method')
-    }
-  }
-
-  const handleGetScrollableNode = () => {
-    if (scrollRef.current?.getScrollableNode) {
-      const node = scrollRef.current.getScrollableNode()
-      if (node && node instanceof HTMLElement) {
-        setStatus('got-scrollable-node')
-      } else {
-        setStatus('invalid-node')
-      }
-    } else {
-      setStatus('no-getScrollableNode-method')
-    }
-  }
-
+  const viewport = useRef<ScrollView>(null)
+  const [message, report] = useState('ready')
+  const commands = [
+    ['scroll-to-btn', 'Scroll 200px', () => {
+      if (!viewport.current?.scrollTo) return 'no-scrollTo-method'
+      viewport.current.scrollTo({ y: 200, x: 0, animated: false })
+      return 'scrolled-to-200'
+    }],
+    ['scroll-to-end-btn', 'Scroll to end', () => {
+      if (!viewport.current?.scrollToEnd) return 'no-scrollToEnd-method'
+      viewport.current.scrollToEnd({ animated: false })
+      return 'scrolled-to-end'
+    }],
+    ['get-node-btn', 'Inspect node', () => {
+      if (!viewport.current?.getScrollableNode) return 'no-getScrollableNode-method'
+      return typeof HTMLElement !== 'undefined' && viewport.current.getScrollableNode() instanceof HTMLElement
+        ? 'got-scrollable-node' : 'invalid-node'
+    }],
+  ] as const
   return (
-    <YStack gap="2" padding="2" height={400}>
-      <Text id="status" testID="status">
-        {status}
-      </Text>
-
-      <YStack flexDirection="row" gap="2">
-        <Button
-          id="scroll-to-btn"
-          testID="scroll-to-btn"
-          size="sm"
-          onPress={handleScrollTo}
-        >
-          scrollTo(200)
-        </Button>
-        <Button
-          id="scroll-to-end-btn"
-          testID="scroll-to-end-btn"
-          size="sm"
-          onPress={handleScrollToEnd}
-        >
-          scrollToEnd
-        </Button>
-        <Button
-          id="get-node-btn"
-          testID="get-node-btn"
-          size="sm"
-          onPress={handleGetScrollableNode}
-        >
-          getScrollableNode
-        </Button>
-      </YStack>
-
-      <ScrollView
-        ref={scrollRef}
-        id="test-scrollview"
-        testID="test-scrollview"
-        flex={1}
-        backgroundColor="background"
-      >
-        {Array.from({ length: 50 }, (_, i) => (
-          <Text key={i} id={`item-${i}`} padding="2">
-            Item {i}
-          </Text>
-        ))}
+    <YStack height={400} gap="2">
+      <XStack gap="2">
+        {commands.map(([id, label, invoke]) => <Button key={id} id={id} testID={id} size="sm" onPress={() => report(invoke())}>{label}</Button>)}
+      </XStack>
+      <Text testID="status" id="status">{message}</Text>
+      <ScrollView ref={viewport} flex={1} id="test-scrollview" testID="test-scrollview" bg="background">
+        {Array.from({length: 50}, (_, row) => <Text padding="2" key={row} id={`item-${row}`}>Row {row}</Text>)}
       </ScrollView>
     </YStack>
   )

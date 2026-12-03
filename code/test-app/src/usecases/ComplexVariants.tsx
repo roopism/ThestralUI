@@ -1,157 +1,37 @@
-import React from 'react'
-import type { GetProps, ThestralUIElement } from 'thestralui'
-import {
-  Paragraph,
-  Separator,
-  View,
-  Text,
-  XStack,
-  YStack,
-  createStyledContext,
-  createStyledHOC,
-  styled,
-  withStaticProperties,
-} from 'thestralui'
+import { forwardRef } from 'react'
+import { View, Text, XStack, YStack, styled, createStyledContext, createStyledHOC, withStaticProperties, type GetProps, type ThestralUIElement } from 'thestralui'
 
-const StyledContext = createStyledContext({
-  isInvalid: false,
-  isError: false,
-  isFocused: false,
-})
-
-const Frame = styled(View, {
-  context: StyledContext,
-  alignItems: 'center',
-  justifyContent: 'center',
-  flexDirection: 'row',
-  gap: '1',
-  width: 100,
-  height: 100,
-  bg: 'blue-600',
-  paddingVertical: '2',
-  paddingHorizontal: '4',
-  outlineWidth: 0,
-  // this fixes a flex bug where it overflows container
-  minWidth: 0,
-  borderWidth: 5,
-  borderRadius: '10',
+const initial = { isError: false, isInvalid: false, isFocused: false }
+const flags = createStyledContext(initial)
+const Tile = styled(View, {
+  context: flags,
+  width: 100, height: 100, bg: 'blue-600', minWidth: 0,
+  gap: '1', paddingVertical: '2', paddingHorizontal: '4', flexDirection: 'row',
+  alignItems: 'center', justifyContent: 'center', outlineWidth: 0,
+  borderRadius: '10', borderWidth: 5,
   variants: {
-    isError: {
-      true: {
-        borderColor: 'red-600 hover:red-600',
-        borderBottomRightRadius: 0,
-        borderBottomLeftRadius: 0,
-        borderBottomWidth: '0px hover:0px',
-      },
-    },
-
-    isInvalid: {
-      true: {
-        borderColor: 'yellow-600 hover:yellow-600',
-        borderWidth: '5px hover:5px',
-      },
-    },
-
-    isFocused: {
-      true: {
-        borderColor: 'green-600',
-        borderWidth: 10,
-      },
-    },
+    isError: { true: { borderColor: 'red-600 hover:red-600', borderBottomWidth: '0px hover:0px', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 } },
+    isInvalid: { true: { borderColor: 'yellow-600 hover:yellow-600', borderWidth: '5px hover:5px' } },
+    isFocused: { true: { borderWidth: 10, borderColor: 'green-600' } },
   } as const,
 })
-
-const FrameContainer = createStyledHOC(Frame, (props, ref) => (
-  <Frame ref={ref} {...props} />
-))
-
-const ForwardRefContainer = React.forwardRef<ThestralUIElement, GetProps<typeof Frame>>(
-  (propsIn, ref) => {
-    return (
-      <View>
-        <Frame ref={ref} {...propsIn} />
-      </View>
-    )
-  }
+const StyledWrapper = createStyledHOC(Tile, (props, ref) => <Tile {...props} ref={ref} />)
+const RefWrapper = forwardRef<ThestralUIElement, GetProps<typeof Tile>>((props, ref) =>
+  <View><Tile {...props} ref={ref} /></View>
 )
-
-const ContainerWithStaticProperty = withStaticProperties(ForwardRefContainer, {})
+const StaticWrapper = withStaticProperties(RefWrapper, {})
+function PathSamples(props: Partial<typeof initial>) {
+  return <XStack><StyledWrapper {...props} /><StaticWrapper {...props} /><Tile {...props} /><RefWrapper {...props} /></XStack>
+}
 
 export function ComplexVariants() {
-  return (
-    <View>
-      {[
-        [false, false, false],
-        [true, false, false],
-        [false, true, false],
-        [false, false, true],
-        [true, true, true],
-      ].map(([isFocus, isInvalid, isError], index) => (
-        <YStack mt="8" key={index}>
-          <Separator />
-          <XStack gap="4">
-            <Paragraph
-              color="#fff"
-              fontWeight="800"
-              bg={`${isFocus ? 'green-600' : 'red-600'}`}
-            >
-              isFocus
-            </Paragraph>
-            <Paragraph
-              color="#fff"
-              fontWeight="800"
-              bg={`${isInvalid ? 'green-600' : 'red-600'}`}
-            >
-              isInvalid
-            </Paragraph>
-            <Paragraph
-              color="#fff"
-              fontWeight="800"
-              bg={`${isError ? 'green-600' : 'red-600'}`}
-            >
-              isError
-            </Paragraph>
-          </XStack>
-          <>
-            <Text>With Styled Context</Text>
-            <StyledContext.Provider
-              isFocused={isFocus}
-              isInvalid={isInvalid}
-              isError={isError}
-            >
-              <XStack>
-                <FrameContainer />
-                <ContainerWithStaticProperty />
-                <Frame />
-                <ForwardRefContainer />
-              </XStack>
-            </StyledContext.Provider>
-          </>
-          <View>
-            <Text>Without Styled Context</Text>
-            <XStack>
-              <FrameContainer
-                isFocused={isFocus}
-                isInvalid={isInvalid}
-                isError={isError}
-              />
-
-              <ContainerWithStaticProperty
-                isFocused={isFocus}
-                isInvalid={isInvalid}
-                isError={isError}
-              />
-
-              <Frame isFocused={isFocus} isInvalid={isInvalid} isError={isError} />
-              <ForwardRefContainer
-                isFocused={isFocus}
-                isInvalid={isInvalid}
-                isError={isError}
-              />
-            </XStack>
-          </View>
-        </YStack>
-      ))}
-    </View>
-  )
+  return <YStack gap="4">
+    {[initial, {...initial,isFocused:true}, {...initial,isInvalid:true}, {...initial,isError:true}, {isFocused:true,isInvalid:true,isError:true}].map((state, index) =>
+      <YStack key={index} gap="2">
+        <Text>{Object.entries(state).filter(([,on])=>on).map(([name])=>name).join(', ') || 'Defaults'}</Text>
+        <flags.Provider {...state}><PathSamples /></flags.Provider>
+        <PathSamples {...state} />
+      </YStack>
+    )}
+  </YStack>
 }

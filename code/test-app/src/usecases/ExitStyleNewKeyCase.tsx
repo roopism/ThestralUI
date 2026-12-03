@@ -1,42 +1,35 @@
-import { useState } from 'react'
 import { AnimatePresence } from '@thestralui/animate-presence'
-import { Button, Paragraph, Square, XStack, YStack } from 'thestralui'
+import { useState } from 'react'
+import { Button, Square, XStack, YStack } from 'thestralui'
 
-// regression: a style key first introduced by exit clause (no base value, never
-// painted) must still animate over the exit and gate exit completion. the bug
-// emitted such keys as plain values and excluded them from the pending exit
-// key set, so an element whose exit clause only used new keys unmounted the same
-// cycle, skipping the exit entirely.
 export function ExitStyleNewKeyCase() {
-  const [show, setShow] = useState(true)
-
+  const [mounted, mount] = useState(true)
   return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold">ExitStyle-introduced key</Paragraph>
-      <XStack gap="2">
-        <Button testID="exit-new-key-show" onPress={() => setShow(true)}>
-          Show
+    <YStack gap="3" padding="4">
+      <XStack gap="3">
+        <Button testID="exit-new-key-show" onPress={() => mount(true)}>
+          Mount sample
         </Button>
-        <Button testID="exit-new-key-hide" onPress={() => setShow(false)}>
-          Hide
+        <Button testID="exit-new-key-hide" onPress={() => mount(false)}>
+          Start exit
         </Button>
       </XStack>
-      <XStack height={120} items="center" justify="center">
+      <XStack height={120} alignItems="center">
         <AnimatePresence>
-          {show ? (
+          {mounted && (
             <Square
-              key="exit-new-key-square"
+              key="sample"
               id="exit-new-key-target"
               testID="exit-new-key-target"
-              transition="300ms"
+              size={80}
               bg="blue-600"
+              transition="300ms"
               borderColor="red-600"
               transform={[{ matrix: [1, 0, 0, 1, 0, 0] }]}
-              borderWidth="exit:10px"
               y="exit:40px"
-              size={80}
+              borderWidth="exit:10px"
             />
-          ) : null}
+          )}
         </AnimatePresence>
       </XStack>
     </YStack>

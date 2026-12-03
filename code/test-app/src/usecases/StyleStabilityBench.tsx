@@ -1,391 +1,152 @@
-/**
- * Benchmark: style object stability on native re-renders.
- *
- * Measures the cost difference between:
- * 1. ThestralUI components (fresh style objects every render)
- * 2. RN StyleSheet.create (stable style references)
- * 3. ThestralUI with manual style memoization (what L1 would give us)
- *
- * The key measurement is RE-RENDER time, not mount time.
- * A parent state change forces all children to re-render with identical
- * styles. The difference is entirely React Native's diffNestedProperty
- * cost when style objects have new references vs same references.
- *
- * Use case name: StyleStabilityBench
- * Detox: tap run buttons, read results from accessibilityLabels
- */
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  Pressable,
+  View as NativeView,
+  Text as NativeText,
+  StyleSheet,
+} from 'react-native'
+import { Text, View, YStack, styled } from 'thestralui'
 
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { StyleSheet, View as RNView, Text as RNText, Pressable } from 'react-native'
-import { View as ThestralUIView, Text, YStack, XStack, styled } from 'thestralui'
-
-const NODE_COUNT = 500
-const SAMPLE_COUNT = 7
-const WARMUP_COUNT = 2
-const items = Array.from({ length: NODE_COUNT }, (_, i) => i)
-
-// ── 1. ThestralUI runtime (current: fresh style objects every render) ──
-
-function ThestralUIItem() {
-  return (
-    <ThestralUIView
-      width={16}
-      height={16}
-      backgroundColor="red"
-      borderRadius={2}
-      margin={1}
-    />
-  )
-}
-
-const StyledItem = styled(ThestralUIView, {
+const rows = Array.from({ length: 500 }, (_, n) => n)
+const cell = {
   width: 16,
   height: 16,
-  backgroundColor: 'red',
-  borderRadius: 2,
   margin: 1,
+  borderRadius: 2,
+  backgroundColor: 'red',
+} as const
+const native = StyleSheet.create({
+  cell,
+  grid: { flexDirection: 'row', flexWrap: 'wrap', maxWidth: 300 },
 })
-
-function ThestralUIStyledItem() {
-  return <StyledItem />
+const StyledCell = styled(View, cell)
+function Inline() {
+  return <View width={16} height={16} margin={1} borderRadius={2} bg="red" />
 }
-
-// ── 2. RN StyleSheet.create (stable references — the gold standard) ──
-
-const rnStyles = StyleSheet.create({
-  item: {
-    width: 16,
-    height: 16,
-    backgroundColor: 'red',
-    borderRadius: 2,
-    margin: 1,
-  },
-})
-
-function RNItem() {
-  return <RNView style={rnStyles.item} />
-}
-
-// ── 3. ThestralUI with useMemo wrapper (simulates L1 memoization) ──
-
-function MemoizedThestralUIItem() {
-  // this is what L1 would do internally — return same ref when style is unchanged
+function Memoized() {
   return useMemo(
-    () => (
-      <ThestralUIView
-        width={16}
-        height={16}
-        backgroundColor="red"
-        borderRadius={2}
-        margin={1}
-      />
-    ),
+    () => <View width={16} height={16} margin={1} borderRadius={2} bg="red" />,
     []
   )
 }
-
-// ── harness ──
-
-type ScenarioId =
-  | 'thestralui-inline'
-  | 'thestralui-styled'
-  | 'rn-stylesheet'
-  | 'thestralui-memoized'
-
-const scenarioComponents: Record<ScenarioId, React.FC> = {
-  'thestralui-inline': ThestralUIItem,
-  'thestralui-styled': ThestralUIStyledItem,
-  'rn-stylesheet': RNItem,
-  'thestralui-memoized': MemoizedThestralUIItem,
+function Registered() {
+  return <NativeView style={native.cell} />
 }
+const cases = [
+  { id: 'thestralui-inline', short: 'inline', name: 'Inline props', Cell: Inline },
+  {
+    id: 'thestralui-styled',
+    short: 'styled',
+    name: 'Styled component',
+    Cell: StyledCell,
+  },
+  { id: 'rn-stylesheet', short: 'rn', name: 'Registered native style', Cell: Registered },
+  { id: 'thestralui-memoized', short: 'memo', name: 'Memoized element', Cell: Memoized },
+] as const
+type Timing = { mount: number; median: number }
+const warmups = 2,
+  measured = 7
 
-const scenarioLabels: Record<ScenarioId, string> = {
-  'thestralui-inline': 'ThestralUI inline props',
-  'thestralui-styled': 'ThestralUI styled()',
-  'rn-stylesheet': 'RN StyleSheet',
-  'thestralui-memoized': 'ThestralUI + useMemo',
-}
-
-const scenarioIds: ScenarioId[] = [
-  'thestralui-inline',
-  'thestralui-styled',
-  'rn-stylesheet',
-  'thestralui-memoized',
-]
-
-function ItemGrid({ scenarioId, counter }: { scenarioId: ScenarioId; counter: number }) {
-  const Component = scenarioComponents[scenarioId]
-  // counter in dep forces re-render of all children
-  return useMemo(() => {
-    const arr: React.ReactElement[] = []
-    for (let i = 0; i < NODE_COUNT; i++) {
-      arr.push(<Component key={i} />)
-    }
-    return (
-      <RNView style={{ flexDirection: 'row', flexWrap: 'wrap', maxWidth: 300 }}>
-        {arr}
-      </RNView>
-    )
-  }, [counter])
-}
-
-function median(values: readonly number[]): number | null {
-  if (values.length === 0) return null
-  const sorted = [...values].sort((a, b) => a - b)
-  const mid = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 0 ? (sorted[mid - 1]! + sorted[mid]!) / 2 : sorted[mid]!
-}
-
-function BenchRunner({
-  scenarioId,
-  onComplete,
+function TimedGrid({
+  index,
+  complete,
 }: {
-  scenarioId: ScenarioId
-  onComplete: (results: { mount: number; rerenders: number[] }) => void
+  index: number
+  complete: (timing: Timing) => void
 }) {
-  const [phase, setPhase] = useState<
-    'idle' | 'mounting' | 'mounted' | 'rerendering' | 'done'
-  >('idle')
-  const [counter, setCounter] = useState(0)
-  const startRef = useRef(0)
-  const mountTimeRef = useRef(0)
-  const rerenderTimesRef = useRef<number[]>([])
-  const totalSamples = WARMUP_COUNT + SAMPLE_COUNT
-
+  const [pass, advance] = useState(-1)
+  const start = useRef(0)
+  const durations = useRef<number[]>([])
   useLayoutEffect(() => {
-    if (phase === 'mounting') {
-      mountTimeRef.current = performance.now() - startRef.current
-      setPhase('mounted')
-    } else if (phase === 'mounted') {
-      requestAnimationFrame(() => {
-        startRef.current = performance.now()
-        setPhase('rerendering')
-        setCounter((c) => c + 1)
+    if (pass >= 0) durations.current.push(performance.now() - start.current)
+    if (pass === warmups + measured) {
+      const sorted = durations.current.slice(1 + warmups).sort((a, b) => a - b)
+      complete({
+        mount: durations.current[0],
+        median: sorted[Math.floor(sorted.length / 2)],
       })
-    } else if (phase === 'rerendering') {
-      const elapsed = performance.now() - startRef.current
-      rerenderTimesRef.current.push(elapsed)
-
-      if (rerenderTimesRef.current.length < totalSamples) {
-        // schedule next re-render
-        requestAnimationFrame(() => {
-          startRef.current = performance.now()
-          setCounter((c) => c + 1)
-        })
-      } else {
-        // drop warmup samples
-        const measured = rerenderTimesRef.current.slice(WARMUP_COUNT)
-        onComplete({
-          mount: mountTimeRef.current,
-          rerenders: measured,
-        })
-        setPhase('done')
-      }
+      return
     }
-  }, [phase, counter])
-
-  React.useEffect(() => {
-    const t = setTimeout(() => {
-      startRef.current = performance.now()
-      setPhase('mounting')
-      setCounter(1)
-    }, 200)
-    return () => clearTimeout(t)
-  }, [])
-
-  if (phase === 'idle') return null
-
-  return <ItemGrid scenarioId={scenarioId} counter={counter} />
+    const id = requestAnimationFrame(() => {
+      start.current = performance.now()
+      advance(pass + 1)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [complete, pass])
+  if (pass < 0) return null
+  const Cell = cases[index].Cell
+  return (
+    <NativeView style={native.grid}>
+      {rows.map((n) => (
+        <Cell key={n} />
+      ))}
+    </NativeView>
+  )
 }
-
-type Results = Record<
-  ScenarioId,
-  { mount: number; rerenderMedian: number; rerenders: number[] } | null
->
 
 export function StyleStabilityBench() {
-  const [results, setResults] = useState<Results>({
-    'thestralui-inline': null,
-    'thestralui-styled': null,
-    'rn-stylesheet': null,
-    'thestralui-memoized': null,
-  })
-  const [running, setRunning] = useState<ScenarioId | null>(null)
-  const [runKey, setRunKey] = useState(0)
-
-  const handleComplete = (
-    scenarioId: ScenarioId,
-    data: { mount: number; rerenders: number[] }
-  ) => {
-    setResults((prev) => ({
-      ...prev,
-      [scenarioId]: {
-        mount: data.mount,
-        rerenderMedian: median(data.rerenders)!,
-        rerenders: data.rerenders,
-      },
-    }))
-    setRunning(null)
-  }
-
-  const runScenario = (id: ScenarioId) => {
-    setRunning(id)
-    setRunKey((k) => k + 1)
-  }
-
-  const runAll = async () => {
-    // run sequentially via state machine
-    for (const id of scenarioIds) {
-      runScenario(id)
-      // wait handled by onComplete
-      break // first one — chain handled below
-    }
-  }
-
-  // chain: when one finishes, start the next
-  React.useEffect(() => {
-    if (running !== null) return
-    const nextUnrun = scenarioIds.find((id) => results[id] === null)
-    // only auto-chain if at least one result exists (meaning runAll was called)
-    const hasAnyResult = scenarioIds.some((id) => results[id] !== null)
-    if (nextUnrun && hasAnyResult) {
-      const t = setTimeout(() => runScenario(nextUnrun), 300)
-      return () => clearTimeout(t)
-    }
-  }, [running, results])
-
-  const rnResult = results['rn-stylesheet']
-  const allDone = scenarioIds.every((id) => results[id] !== null)
-
+  const [active, setActive] = useState<number>()
+  const [timings, save] = useState<Timing[]>([])
+  const complete = useCallback((sample: Timing) => {
+    save((prev) => [...prev, sample])
+    setActive((i) => (i !== undefined && i + 1 < cases.length ? i + 1 : undefined))
+  }, [])
+  const reference = timings[2]?.median
+  const summary = cases
+    .map(({ short }, i) => short + ':' + (timings[i]?.median.toFixed(2) ?? 'pending'))
+    .join(',')
   return (
-    <YStack
-      testID="style-stability-root"
-      flex={1}
-      padding={16}
-      gap={12}
-      backgroundColor="background"
-    >
-      <Text fontSize={18} fontWeight="bold">
-        Style Stability Bench ({NODE_COUNT} nodes × {SAMPLE_COUNT} samples)
-      </Text>
-
+    <YStack testID="style-stability-root" gap="3" padding="4">
+      <Text fontWeight="bold">Style stability · 500 nodes · 7 measured renders</Text>
       <Pressable
+        accessibilityRole="button"
+        disabled={active !== undefined}
         testID="bench-run-all"
         onPress={() => {
-          setResults({
-            'thestralui-inline': null,
-            'thestralui-styled': null,
-            'rn-stylesheet': null,
-            'thestralui-memoized': null,
-          })
-          setTimeout(() => runScenario(scenarioIds[0]), 100)
-        }}
-        style={{
-          backgroundColor: '#3b82f6',
-          paddingHorizontal: 16,
-          paddingVertical: 8,
-          borderRadius: 6,
-          alignSelf: 'flex-start',
+          save([])
+          setActive(0)
         }}
       >
-        <RNText style={{ color: 'white', fontWeight: '600' }}>
-          {running ? `Running ${scenarioLabels[running]}...` : 'Run All'}
-        </RNText>
+        <NativeText>
+          {active === undefined ? 'Run All' : 'Measuring ' + cases[active].name}
+        </NativeText>
       </Pressable>
-
-      {running && (
-        <RNView key={`${running}-${runKey}`}>
-          <BenchRunner
-            scenarioId={running}
-            onComplete={(data) => handleComplete(running, data)}
-          />
-        </RNView>
+      {active !== undefined && (
+        <TimedGrid key={active} index={active} complete={complete} />
       )}
-
-      <YStack gap={8}>
-        {scenarioIds.map((id) => {
-          const r = results[id]
-          const speedup =
-            r && rnResult
-              ? ((r.rerenderMedian - rnResult.rerenderMedian) / rnResult.rerenderMedian) *
-                100
-              : null
-
-          return (
-            <YStack key={id} gap={2}>
-              <Text fontSize={14} fontWeight="600">
-                {scenarioLabels[id]}
-              </Text>
+      {cases.map(({ id, name }, i) => {
+        const sample = timings[i]
+        const mount = sample?.mount.toFixed(2) ?? 'pending',
+          median = sample?.median.toFixed(2) ?? 'pending'
+        const change =
+          sample && reference && ((sample.median / reference - 1) * 100).toFixed(1)
+        return (
+          <YStack key={id} gap="1">
+            <Text>{name}</Text>
+            <Text testID={'bench-' + id + '-mount'} accessibilityLabel={'mount:' + mount}>
+              Mount: {mount}
+            </Text>
+            <Text
+              testID={'bench-' + id + '-rerender'}
+              accessibilityLabel={'rerender:' + median}
+            >
+              Re-render median: {median}
+            </Text>
+            {i !== 2 && change !== undefined && (
               <Text
-                testID={`bench-${id}-mount`}
-                accessibilityLabel={`mount:${r?.mount.toFixed(2) ?? 'pending'}`}
-                fontSize={12}
+                testID={'bench-' + id + '-vs-rn'}
+                accessibilityLabel={'vs-rn:' + change}
               >
-                Mount: {r ? `${r.mount.toFixed(2)}ms` : '-'}
+                Difference from native: {change}%
               </Text>
-              <Text
-                testID={`bench-${id}-rerender`}
-                accessibilityLabel={`rerender:${r?.rerenderMedian.toFixed(2) ?? 'pending'}`}
-                fontSize={12}
-              >
-                Re-render median: {r ? `${r.rerenderMedian.toFixed(2)}ms` : '-'}
-              </Text>
-              {speedup !== null && id !== 'rn-stylesheet' && (
-                <Text
-                  testID={`bench-${id}-vs-rn`}
-                  accessibilityLabel={`vs-rn:${speedup.toFixed(1)}`}
-                  fontSize={12}
-                  color={speedup > 10 ? 'red' : speedup < -5 ? 'green' : 'color'}
-                >
-                  vs RN StyleSheet: {speedup > 0 ? '+' : ''}
-                  {speedup.toFixed(1)}%
-                </Text>
-              )}
-            </YStack>
-          )
-        })}
-      </YStack>
-
-      {allDone && (
-        <YStack
-          testID="bench-summary"
-          gap={4}
-          padding={8}
-          backgroundColor="background-press"
-          borderRadius={8}
-        >
-          <Text fontSize={14} fontWeight="bold">
-            Summary
-          </Text>
-          <Text
-            testID="bench-summary-text"
-            accessibilityLabel={`inline:${results['thestralui-inline']?.rerenderMedian.toFixed(2)},styled:${results['thestralui-styled']?.rerenderMedian.toFixed(2)},rn:${results['rn-stylesheet']?.rerenderMedian.toFixed(2)},memo:${results['thestralui-memoized']?.rerenderMedian.toFixed(2)}`}
-            fontSize={12}
-          >
-            {`Inline: ${results['thestralui-inline']?.rerenderMedian.toFixed(2)}ms | ` +
-              `Styled: ${results['thestralui-styled']?.rerenderMedian.toFixed(2)}ms | ` +
-              `RN: ${results['rn-stylesheet']?.rerenderMedian.toFixed(2)}ms | ` +
-              `Memo: ${results['thestralui-memoized']?.rerenderMedian.toFixed(2)}ms`}
-          </Text>
-          <Text fontSize={12}>
-            Re-render gap (inline vs RN):{' '}
-            {(
-              ((results['thestralui-inline']!.rerenderMedian -
-                results['rn-stylesheet']!.rerenderMedian) /
-                results['rn-stylesheet']!.rerenderMedian) *
-              100
-            ).toFixed(1)}
-            %
-          </Text>
-          <Text fontSize={12}>
-            Re-render gap (memo vs RN):{' '}
-            {(
-              ((results['thestralui-memoized']!.rerenderMedian -
-                results['rn-stylesheet']!.rerenderMedian) /
-                results['rn-stylesheet']!.rerenderMedian) *
-              100
-            ).toFixed(1)}
-            %
+            )}
+          </YStack>
+        )
+      })}
+      {timings.length === cases.length && (
+        <YStack testID="bench-summary">
+          <Text testID="bench-summary-text" accessibilityLabel={summary}>
+            {summary}
           </Text>
         </YStack>
       )}

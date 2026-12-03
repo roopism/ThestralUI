@@ -1,97 +1,48 @@
 import { useRef } from 'react'
-import { YStack, Text } from 'thestralui'
+import { Toast, toast } from '@thestralui/toast'
+import { Text, YStack } from 'thestralui'
 import { Button } from '../components/Button'
-import { toast, Toast, type ToastT } from '@thestralui/toast'
-import { XStack } from 'thestralui'
 
 export function ToastNativeBurntCase() {
-  const count = useRef(0)
-
+  const sequence = useRef(0)
   return (
-    <Toast native position="top-center" duration={3000}>
+    <Toast native duration={3000} position="top-center">
+      <YStack padding="4" gap="3" justify="center" flex={1}>
+        <Text fontSize="5">Native toast presets</Text>
+        <Button
+          testID="burnt-toast-default"
+          onPress={() =>
+            toast(`Toast #${++sequence.current}`, { description: 'Standard delivery' })
+          }
+        >
+          Show Toast
+        </Button>
+        <Button
+          testID="burnt-toast-success"
+          onPress={() =>
+            toast.success('Success!', {
+              description: 'Saved',
+              burntOptions: { preset: 'done', haptic: 'success' },
+            })
+          }
+        >
+          Success
+        </Button>
+        <Button
+          testID="burnt-toast-error"
+          onPress={() =>
+            toast.error('Error', {
+              description: 'Save failed',
+              burntOptions: { preset: 'error', haptic: 'error' },
+            })
+          }
+        >
+          Error
+        </Button>
+      </YStack>
       <Toast.Viewport>
-        <Toast.List
-          renderItem={({ toast: t, index }) => (
-            <Toast.Item key={t.id} toast={t} index={index}>
-              <ToastContent toast={t} />
-            </Toast.Item>
-          )}
-        />
+        <Toast.List />
       </Toast.Viewport>
-
-      <YStack flex={1} justifyContent="center" alignItems="center" gap="4" padding="4">
-        <Text fontWeight="700" fontSize="6">
-          Native Burnt Toasts
-        </Text>
-
-        <YStack gap="3" width={280}>
-          <Button
-            testID="burnt-toast-default"
-            size="lg"
-            onPress={() => {
-              count.current++
-              toast(`Toast #${count.current}`, {
-                description: 'This is a native burnt toast.',
-              })
-            }}
-          >
-            Show Toast
-          </Button>
-
-          <Button
-            testID="burnt-toast-success"
-            size="lg"
-            theme="green"
-            onPress={() =>
-              toast.success('Success!', {
-                description: 'Operation completed.',
-                burntOptions: { preset: 'done', haptic: 'success' },
-              })
-            }
-          >
-            Success
-          </Button>
-
-          <Button
-            testID="burnt-toast-error"
-            size="lg"
-            theme="red"
-            onPress={() =>
-              toast.error('Error', {
-                description: 'Something went wrong.',
-                burntOptions: { preset: 'error', haptic: 'error' },
-              })
-            }
-          >
-            Error
-          </Button>
-        </YStack>
-
-        <Text color="color-9" fontSize="2" textAlign="center">
-          Uses Burnt for native OS toasts. Falls back to in-app if Burnt is unavailable.
-        </Text>
-      </YStack>
     </Toast>
-  )
-}
-
-function ToastContent({ toast: t }: { toast: ToastT }) {
-  const title = typeof t.title === 'function' ? t.title() : t.title
-  const description =
-    typeof t.description === 'function' ? t.description() : t.description
-
-  return (
-    <XStack gap="3" alignItems="flex-start">
-      <Toast.Icon />
-      <YStack flex={1} gap={1}>
-        {title && <Toast.Title fontWeight="600">{title}</Toast.Title>}
-        {description && (
-          <Toast.Description color="color-9" size="2">
-            {description}
-          </Toast.Description>
-        )}
-      </YStack>
-      <Toast.Close position="absolute" top={-6} left={-6} zIndex={1} />
-    </XStack>
   )
 }

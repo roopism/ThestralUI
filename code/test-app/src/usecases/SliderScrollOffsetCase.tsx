@@ -1,69 +1,52 @@
 import { useState } from 'react'
-import { Slider, Text, YStack } from 'thestralui'
-
+import { Slider, Text, View, YStack } from 'thestralui'
 import { TEST_IDS } from '../constants/test-ids'
 
-/**
- * Test case for GitHub issue #4146: slider thumb stops following the cursor once
- * the page is scrolled.
- *
- * A responder event's pageX/pageY are document-relative, while the track is
- * measured with getBoundingClientRect (viewport-relative). Mixing the two makes
- * the reported value drift by exactly the scroll offset, so the case puts a tall
- * spacer above the sliders to force a scroll before dragging.
- */
-export function SliderScrollOffsetCase() {
-  const [vertical, setVertical] = useState([50])
-  const [horizontal, setHorizontal] = useState([50])
-
+function Axis({ vertical }: { vertical: boolean }) {
+  const [value, setValue] = useState([50])
   return (
-    <YStack padding="4" gap="4">
-      {/* pushes the sliders below the fold so the drag happens while scrolled */}
-      <YStack height={1200} backgroundColor="color-3" />
-
-      <Text id={TEST_IDS.sliderScrollVerticalValue}>{vertical[0]}</Text>
-      <Slider
-        id={TEST_IDS.sliderScrollVertical}
-        orientation="vertical"
-        height={200}
-        width={20}
-        value={vertical}
-        onValueChange={setVertical}
-        min={0}
-        max={100}
-        step={1}
+    <YStack marginLeft={vertical ? 0 : 1400}>
+      <Text
+        id={
+          vertical
+            ? TEST_IDS.sliderScrollVerticalValue
+            : TEST_IDS.sliderScrollHorizontalValue
+        }
       >
-        <Slider.Track>
-          <Slider.TrackActive />
-        </Slider.Track>
-        <Slider.Thumb index={0} circular size="xs" />
-      </Slider>
-
-      {/* makes the document wider than the viewport so the horizontal slider can
-          only be reached by scrolling on x, which is what its test needs */}
-      <YStack width={3000} height={1} />
-
-      <Text id={TEST_IDS.sliderScrollHorizontalValue} marginLeft={1400}>
-        {horizontal[0]}
+        {value[0]}
       </Text>
       <Slider
-        id={TEST_IDS.sliderScrollHorizontal}
-        orientation="horizontal"
-        marginLeft={1400}
-        width={200}
-        value={horizontal}
-        onValueChange={setHorizontal}
+        id={vertical ? TEST_IDS.sliderScrollVertical : TEST_IDS.sliderScrollHorizontal}
+        orientation={vertical ? 'vertical' : 'horizontal'}
+        height={vertical ? 200 : 20}
+        width={vertical ? 20 : 200}
         min={0}
         max={100}
         step={1}
+        value={value}
+        onValueChange={setValue}
       >
         <Slider.Track>
           <Slider.TrackActive />
         </Slider.Track>
-        <Slider.Thumb index={0} circular size="xs" />
+        <Slider.Thumb
+          index={0}
+          aria-label={vertical ? 'Vertical value' : 'Horizontal value'}
+          circular
+          size="xs"
+        />
       </Slider>
-
-      <YStack height={600} />
+    </YStack>
+  )
+}
+export function SliderScrollOffsetCase() {
+  return (
+    <YStack gap="3" padding="4">
+      <View height={1200} />
+      <Axis vertical />
+      <View height={1} width={3000} />
+      <Axis vertical={false} />
+      <View height={600} />
     </YStack>
   )
 }

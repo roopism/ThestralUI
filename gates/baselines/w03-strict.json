@@ -17761,14 +17761,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "714ea15906c7d1ea3f4e071f7bfec99c62f269aa640ab6c0425eb109ec2a5c5b",
-      "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'val' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "403c8d6649f15989736bea656a768bae93b02cf9e4ad28848f2765a142d18317",
       "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
       "rule": "TS7053",

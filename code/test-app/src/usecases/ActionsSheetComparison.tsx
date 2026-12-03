@@ -12,9 +12,19 @@ export function ActionsSheetComparison() {
         Open reference panel
       </Button>
       <Text testID="actions-sheet-snap">Actions Sheet snap: {index}</Text>
-      <ActionSheet ref={control} gestureEnabled snapPoints={[70, 40]}
-        initialSnapIndex={0} onSnapIndexChange={recordSnap} containerStyle={{ maxHeight: '100%' }}
-        testIDs={{ root: 'actions-sheet-root', sheet: 'actions-sheet-frame', backdrop: 'actions-sheet-backdrop' }}>
+      <ActionSheet
+        ref={control}
+        gestureEnabled
+        snapPoints={[70, 40]}
+        initialSnapIndex={0}
+        onSnapIndexChange={recordSnap}
+        containerStyle={{ maxHeight: '100%' }}
+        testIDs={{
+          root: 'actions-sheet-root',
+          sheet: 'actions-sheet-frame',
+          backdrop: 'actions-sheet-backdrop',
+        }}
+      >
         <YStack testID="actions-sheet-content" padding="4" minHeight={220}>
           <Text testID="actions-sheet-snap-indicator">Snap index: {index}</Text>
           <Text>Drag down from here to change the reference snap position.</Text>

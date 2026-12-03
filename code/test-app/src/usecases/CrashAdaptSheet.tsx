@@ -10,11 +10,23 @@ export function TestModal({ ordinal = 1 }: { ordinal?: number }) {
       </Dialog.Trigger>
       <Dialog.Adapt when="md">
         <Sheet modal snapPoints={[20, 40, 80]}>
-          <Sheet.Overlay width={viewport.width} height={viewport.height} bg="background" />
-          <Sheet.Handle position="absolute" top={-40} height={10} width="25%" alignSelf="center" />
+          <Sheet.Overlay
+            width={viewport.width}
+            height={viewport.height}
+            bg="background"
+          />
+          <Sheet.Handle
+            position="absolute"
+            top={-40}
+            height={10}
+            width="25%"
+            alignSelf="center"
+          />
           <Sheet.Container theme="red">
             <Sheet.Background />
-            <Sheet.ScrollView><Dialog.Adapt.Contents /></Sheet.ScrollView>
+            <Sheet.ScrollView>
+              <Dialog.Adapt.Contents />
+            </Sheet.ScrollView>
           </Sheet.Container>
         </Sheet>
       </Dialog.Adapt>
@@ -31,5 +43,7 @@ export function TestModal({ ordinal = 1 }: { ordinal?: number }) {
 }
 
 export function CrashAdaptSheet() {
-  return Array.from({ length: 100 }, (_, index) => <TestModal key={index} ordinal={index + 1} />)
+  return Array.from({ length: 100 }, (_, index) => (
+    <TestModal key={index} ordinal={index + 1} />
+  ))
 }

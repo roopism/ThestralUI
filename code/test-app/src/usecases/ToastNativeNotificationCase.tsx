@@ -1,126 +1,57 @@
 import { useRef, useState } from 'react'
-import { Button, SizableText, XStack, YStack, Text } from 'thestralui'
-import {
-  toast,
-  Toast,
-  requestNotificationPermission,
-  type ToastT,
-} from '@thestralui/toast'
+import { requestNotificationPermission, Toast, toast } from '@thestralui/toast'
+import { Button, Text, YStack } from 'thestralui'
+
+const permission = () =>
+  typeof Notification === 'undefined' ? 'unsupported' : Notification.permission
 
 export function ToastNativeNotificationCase() {
-  const [permission, setPermission] = useState<string>(
-    typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
-  )
-  const count = useRef(0)
-
-  const refreshPermission = () => {
-    setPermission(
-      typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
-    )
-  }
-
+  const [status, setStatus] = useState(permission)
+  const sequence = useRef(0)
   return (
-    <Toast native position="top-right" duration={5000}>
+    <Toast native duration={5000} position="top-right">
+      <YStack padding="4" gap="3" maxWidth={420}>
+        <Text fontSize="5">Browser notification delivery</Text>
+        <Text>Permission: {status}</Text>
+        <Button
+          testID="request-permission"
+          onPress={async () => {
+            await requestNotificationPermission()
+            setStatus(permission())
+          }}
+        >
+          {status === 'granted' ? 'Permission Granted' : 'Request Permission'}
+        </Button>
+        <Button
+          testID="show-native-toast"
+          onPress={() =>
+            toast(`Native toast #${++sequence.current}`, {
+              description: 'Notification delivery sample.',
+            })
+          }
+        >
+          Show Toast
+        </Button>
+        <Button
+          testID="show-native-toast-success"
+          onPress={() =>
+            toast.success('Upload complete', { description: 'Attachment received.' })
+          }
+        >
+          Show Success Toast
+        </Button>
+        <Button
+          testID="show-native-toast-error"
+          onPress={() =>
+            toast.error('Connection lost', { description: 'Attachment unavailable.' })
+          }
+        >
+          Show Error Toast
+        </Button>
+      </YStack>
       <Toast.Viewport>
-        <Toast.List
-          renderItem={({ toast: t, index }) => (
-            <Toast.Item key={t.id} toast={t} index={index}>
-              <ToastContent toast={t} />
-            </Toast.Item>
-          )}
-        />
+        <Toast.List />
       </Toast.Viewport>
-
-      <YStack gap="4" padding="4" maxWidth={420}>
-        <Text fontWeight="700" fontSize="5">
-          Native Web Notifications
-        </Text>
-
-        <YStack gap="2">
-          <Text fontSize="3" color="color-11">
-            Permission: {permission}
-          </Text>
-
-          <Button
-            testID="request-permission"
-            theme={permission === 'granted' ? 'green' : 'accent'}
-            onPress={async () => {
-              await requestNotificationPermission()
-              refreshPermission()
-            }}
-          >
-            {permission === 'granted' ? 'Permission Granted' : 'Request Permission'}
-          </Button>
-        </YStack>
-
-        <YStack gap="2">
-          <Button
-            testID="show-native-toast"
-            onPress={() => {
-              count.current++
-              toast(`Native toast #${count.current}`, {
-                description: 'Should appear in OS notification center.',
-              })
-            }}
-          >
-            Show Toast
-          </Button>
-
-          <Button
-            testID="show-native-toast-success"
-            theme="green"
-            onPress={() =>
-              toast.success('Upload complete', {
-                description: 'Your file was uploaded successfully.',
-              })
-            }
-          >
-            Show Success Toast
-          </Button>
-
-          <Button
-            testID="show-native-toast-error"
-            theme="red"
-            onPress={() =>
-              toast.error('Connection lost', {
-                description: 'Please check your internet connection.',
-              })
-            }
-          >
-            Show Error Toast
-          </Button>
-        </YStack>
-
-        <SizableText size="2" color="color-9">
-          When permission is granted, toasts go to the OS notification center. Otherwise
-          they fall back to in-app toasts.
-        </SizableText>
-      </YStack>
     </Toast>
-  )
-}
-
-function ToastContent({ toast: t }: { toast: ToastT }) {
-  const title = typeof t.title === 'function' ? t.title() : t.title
-  const description =
-    typeof t.description === 'function' ? t.description() : t.description
-
-  return (
-    <XStack gap="3" alignItems="flex-start">
-      <Toast.Icon />
-      <YStack flex={1} gap={1}>
-        {title && (
-          <Toast.Title fontWeight="600" size="3">
-            {title}
-          </Toast.Title>
-        )}
-        {description && (
-          <Toast.Description color="color-9" size="2">
-            {description}
-          </Toast.Description>
-        )}
-      </YStack>
-      <Toast.Close position="absolute" top={-6} left={-6} zIndex={1} />
-    </XStack>
   )
 }

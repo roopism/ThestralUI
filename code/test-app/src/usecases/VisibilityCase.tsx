@@ -1,51 +1,32 @@
 import { useState } from 'react'
-import { Button, Text, View, YStack } from 'thestralui'
+import { Button, Square, Text, YStack } from 'thestralui'
 
-// visibility="hidden":
-// - web: native CSS visibility: hidden (still takes layout space, not interactive)
-// - native: expands to opacity: 0 + pointerEvents: 'none' (takes layout space, not interactive)
+function Target({ control, hidden }: { control?: boolean; hidden?: boolean }) {
+  const [count, pressed] = useState(0)
+  const label = control ? 'visible' : 'hidden'
+  return (
+    <YStack gap="2">
+      <Square
+        size={120}
+        testID={control ? 'vis-box-control' : 'vis-box'}
+        visibility={hidden ? 'hidden' : 'visible'}
+        bg={control ? 'customBlue' : 'customRed'}
+        onPress={() => pressed((n) => n + 1)}
+      />
+      <Text testID={`vis-pressed-${label}`}>{`pressed ${label}: ${count}`}</Text>
+    </YStack>
+  )
+}
 export function VisibilityCase() {
   const [hidden, setHidden] = useState(true)
-  const [pressedHidden, setPressedHidden] = useState(0)
-  const [pressedVisible, setPressedVisible] = useState(0)
-
   return (
-    <YStack gap="4" padding="4">
-      <Text data-testid="vis-state">hidden: {String(hidden)}</Text>
-
-      <Button data-testid="vis-toggle" onPress={() => setHidden((v) => !v)}>
-        toggle visibility
+    <YStack gap="2" padding="3">
+      <Text testID="vis-state">{`hidden: ${hidden}`}</Text>
+      <Button testID="vis-toggle" onPress={() => setHidden(!hidden)}>
+        Toggle visibility
       </Button>
-
-      {/* the hidden box still occupies layout space; clicks should NOT register */}
-      <View
-        data-testid="vis-box"
-        visibility={hidden ? 'hidden' : 'visible'}
-        backgroundColor="customRed"
-        width={120}
-        height={120}
-        cursor="pointer"
-        onPress={() => setPressedHidden((n) => n + 1)}
-      >
-        <Text>hidden when hidden</Text>
-      </View>
-
-      <Text data-testid="vis-pressed-hidden">pressed hidden: {pressedHidden}</Text>
-
-      {/* control: always visible, clicks SHOULD register */}
-      <View
-        data-testid="vis-box-control"
-        visibility="visible"
-        backgroundColor="customBlue"
-        width={120}
-        height={120}
-        cursor="pointer"
-        onPress={() => setPressedVisible((n) => n + 1)}
-      >
-        <Text>always visible</Text>
-      </View>
-
-      <Text data-testid="vis-pressed-visible">pressed visible: {pressedVisible}</Text>
+      <Target hidden={hidden} />
+      <Target control />
     </YStack>
   )
 }

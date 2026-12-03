@@ -1,130 +1,38 @@
-import { View, Text, createStyledContext, styled, useMedia } from 'thestralui'
+import { Text, View, createStyledContext, styled, useMedia } from 'thestralui'
 
-/**
- * Test case for styled context token preservation (issues #3670, #3676)
- *
- * This tests that when a parent component sets a context value via a variant,
- * the child's functional variant receives the original token string (like '4')
- * instead of the resolved CSS variable (like 'var(--t-space-4)').
- *
- * The child uses a functional variant that looks up the gap token value
- * to calculate width. If it receives 'var(--t-space-4)' instead of '4',
- * the token lookup fails.
- */
-
-const GridContext = createStyledContext({
-  gap: '4' as string,
-  columns: 2 as number,
+const layout = createStyledContext({ gap: '4', columns: 2 })
+const Row = styled(View, {
+  context: layout, flexDirection: 'row', flexWrap: 'wrap',
+  variants: { spacing: { small: {gap:'2'}, medium: {gap:'4'}, large: {gap:'8'} } } as const,
 })
-
-const GridParent = styled(View, {
-  displayName: 'GridParent',
-  context: GridContext,
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-
-  variants: {
-    spacing: {
-      small: {
-        gap: '2',
-      },
-      medium: {
-        gap: '4',
-      },
-      large: {
-        gap: '8',
-      },
-    },
-  } as const,
+const Cell = styled(View, {
+  context: layout, height: 50, backgroundColor: 'blue-600',
+  variants: { columns: styled.dynamic<number>() },
+}).resolve(({gap, columns = 2}, {tokens}) => {
+  const space = tokens.space[gap as string]?.val
+  const gutter = typeof space === 'number' ? space : 0
+  return { width: `calc(${100 / columns}% - ${gutter * (columns - 1) / columns}px)` }
 })
-
-const GridChildBase = styled(View, {
-  displayName: 'GridChild',
-  context: GridContext,
-  height: 50,
-  backgroundColor: 'blue-600',
-  variants: {
-    columns: styled.dynamic<number>(),
-  } as const,
-})
-
-const GridChild = GridChildBase.resolve((props, { tokens }) => {
-  const columns = Number(props.columns ?? 2)
-  const gapToken = props.gap as string
-  const spaceToken = gapToken ? tokens.space[gapToken] : undefined
-  const gapValue = spaceToken && typeof spaceToken.val === 'number' ? spaceToken.val : 0
-  const widthPercent = 100 / columns
-  const gapAdjustment = (gapValue * (columns - 1)) / columns
-  return {
-    width: `calc(${widthPercent}% - ${gapAdjustment}px)`,
-  }
-})
-
-// Component that displays debug info about the context props
-const DebugInfo = styled(Text, {
-  displayName: 'DebugInfo',
-  context: GridContext,
-  fontSize: 12,
-  fontFamily: 'monospace',
-})
-
-function DebugDisplay({ id }: { id: string }) {
-  // Access context to show what values the child receives
-  const context = GridContext.useStyledContext()
-  const isToken = context.gap ? ['2', '4', '8'].includes(context.gap) : false
-
-  return (
-    <View id={id} padding="2" backgroundColor={`${isToken ? 'green-200' : 'red-200'}`}>
-      <DebugInfo>gap: {context.gap}</DebugInfo>
-      <DebugInfo>isToken: {String(isToken)}</DebugInfo>
-      <DebugInfo id={`${id}-gap-value`}>{context.gap}</DebugInfo>
-    </View>
-  )
+const Readout = styled(Text, { context: layout, fontFamily:'monospace', fontSize:12 })
+function Measurement({ name }: {name:string}) {
+  const {gap} = layout.useStyledContext()
+  const token = ['2','4','8'].includes(gap)
+  return <View padding="2" id={`debug-${name}`} bg={token ? 'green-200' : 'red-200'}>
+    <Readout>Token lookup {String(token)}</Readout>
+    <Readout id={`debug-${name}-gap-value`}>{gap}</Readout>
+  </View>
 }
 
 export function StyledContextTokens() {
   const media = useMedia()
-
-  return (
-    <View padding="4" gap="4">
-      <Text fontWeight="bold">Styled Context Token Preservation Test</Text>
-
-      {/* Test 1: Variant sets gap to token 2 */}
-      <View>
-        <Text>Test 1: spacing="small" should set gap="2"</Text>
-        <GridParent spacing="small" id="test-small">
-          <DebugDisplay id="debug-small" />
-          <GridChild columns={2} id="child-small-1" />
-          <GridChild columns={2} id="child-small-2" />
-        </GridParent>
-      </View>
-
-      {/* Test 2: Variant sets gap to token 8 */}
-      <View>
-        <Text>Test 2: spacing="large" should set gap="8"</Text>
-        <GridParent spacing="large" id="test-large">
-          <DebugDisplay id="debug-large" />
-          <GridChild columns={2} id="child-large-1" />
-          <GridChild columns={2} id="child-large-2" />
-        </GridParent>
-      </View>
-
-      {/* Test 3: Default gap (no variant) */}
-      <View>
-        <Text>Test 3: no spacing prop, default gap="4"</Text>
-        <GridParent id="test-default">
-          <DebugDisplay id="debug-default" />
-          <GridChild columns={2} id="child-default-1" />
-          <GridChild columns={2} id="child-default-2" />
-        </GridParent>
-      </View>
-
-      {/* Show current media state for debugging */}
-      <View padding="2" backgroundColor="gray-200">
-        <Text fontSize={10}>
-          Media: sm={String(media.sm)} md={String(media.md)} lg={String(media.lg)}
-        </Text>
-      </View>
-    </View>
-  )
+  return <View gap="3" p="3">
+    {(['small','large',undefined] as const).map(spacing => {
+      const name = spacing ?? 'default'
+      return <Row key={name} id={`test-${name}`} {...(spacing ? {spacing} : {})}>
+        <Measurement name={name} />
+        {[1,2].map(n => <Cell key={n} id={`child-${name}-${n}`} columns={2} />)}
+      </Row>
+    })}
+    <Text>Media: sm={String(media.sm)} md={String(media.md)} lg={String(media.lg)}</Text>
+  </View>
 }

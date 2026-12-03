@@ -1,23 +1,7 @@
-import { useState, useRef, useCallback } from 'react'
 import { AnimatePresence } from '@thestralui/animate-presence'
-import {
-  Button,
-  Circle,
-  Paragraph,
-  Popover,
-  Square,
-  Text,
-  XStack,
-  YStack,
-} from 'thestralui'
-
-/**
- * Tests that enter clause/exit clause actually animate (opacity changes)
- * when using AnimatePresence with conditional rendering.
- *
- * Bug: motion driver doesn't animate enter/exit styles at all,
- * while CSS driver works fine.
- */
+import { useEffect, useRef, useState } from 'react'
+import { Circle, Paragraph, Popover, Square, Text, XStack, YStack } from 'thestralui'
+import { Button } from '../components/Button'
 
 declare global {
   interface Window {
@@ -26,358 +10,148 @@ declare global {
   }
 }
 
-if (typeof window !== 'undefined') {
-  window.__enterExitFrames = {}
-  window.__enterExitReady = {}
+function CounterBadge({ id }: { id: '02' | '03' }) {
+  const [count, setCount] = useState(0)
+  const prefix = `enter-exit-${id}`
+  return (
+    <XStack gap="3" alignItems="center">
+      <Button testID={`${prefix}-increment`} onPress={() => setCount((n) => n + 1)}>
+        Add item
+      </Button>
+      <Button testID={`${prefix}-clear`} onPress={() => setCount(0)}>
+        Clear items
+      </Button>
+      <AnimatePresence initial={id === '03' ? false : undefined}>
+        {count > 0 && (
+          <Circle
+            key="count"
+            testID={`${prefix}-target`}
+            size={38}
+            bg="blue-600"
+            opacity="enter:0 exit:0"
+            y="enter:-3px exit:-3px"
+            transition="medium"
+          >
+            <Text color="white">{count}</Text>
+          </Circle>
+        )}
+      </AnimatePresence>
+    </XStack>
+  )
 }
 
-function useOpacityTracker(id: string, testId: string) {
-  const rafRef = useRef<number>(0)
-
-  const startTracking = useCallback(() => {
-    if (typeof window === 'undefined') return
-    window.__enterExitFrames[id] = []
-
-    const track = () => {
-      const el = document.querySelector(`[data-testid="${testId}"]`)
-      if (el) {
-        const opacity = parseFloat(getComputedStyle(el).opacity)
-        window.__enterExitFrames[id].push(opacity)
+function useExitFrames(id: '04' | '05') {
+  const frame = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  return () => {
+    window.__enterExitReady ??= {}
+    window.__enterExitFrames ??= {}
+    window.__enterExitReady[id] = false
+    const scales: number[] = [],
+      offsets: number[] = []
+    window.__enterExitFrames[`${id}-scale`] = scales
+    window.__enterExitFrames[`${id}-translate`] = offsets
+    const target = document.querySelector(`[data-testid="enter-exit-${id}-target"]`)
+    const until = performance.now() + 1000
+    function sample() {
+      if (!target?.isConnected || performance.now() >= until) {
+        window.__enterExitReady[id] = true
+        return
       }
-      rafRef.current = requestAnimationFrame(track)
+      const { transform, scale, translate } = getComputedStyle(target)
+      const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform)
+      scales.push(matrix.a * (scale === 'none' ? 1 : parseFloat(scale)))
+      offsets.push(matrix.f + (parseFloat(translate.split(' ')[1]) || 0))
+      frame.current = requestAnimationFrame(sample)
     }
-    rafRef.current = requestAnimationFrame(track)
-  }, [id, testId])
+    cancelAnimationFrame(frame.current)
+    sample()
+  }
+}
 
-  const stopTracking = useCallback(() => {
-    cancelAnimationFrame(rafRef.current)
-  }, [])
+const geometry = { preset: 'medium', properties: 'transform, opacity' } as const
 
-  return { startTracking, stopTracking }
+function PositionedExit() {
+  const [open, setOpen] = useState(false)
+  const record = useExitFrames('05')
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (open && !next) record()
+        setOpen(next)
+      }}
+    >
+      <Popover.Trigger asChild>
+        <Button testID="enter-exit-05-trigger">Positioned sample</Button>
+      </Popover.Trigger>
+      <Popover.Content
+        animatePosition
+        testID="enter-exit-05-target"
+        transition={geometry}
+        scale="enter:0.95 exit:0.95"
+        y="enter:-8px exit:4px"
+        opacity="1 exit:0"
+        padding="3"
+        bg="blue-600"
+      >
+        <Paragraph color="white">Anchored surface</Paragraph>
+      </Popover.Content>
+    </Popover>
+  )
 }
 
 export function AnimatePresenceEnterExitCase() {
+  const [fading, setFading] = useState(false)
+  const [moving, setMoving] = useState(true)
+  const record = useExitFrames('04')
   return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold" fontSize="5">
-        AnimatePresence Enter/Exit Animation Test
-      </Paragraph>
-
-      <Scenario01_BasicEnterExit />
-      <Scenario02_CircleBadge />
-      <Scenario03_InitialFalse />
-      <Scenario04_ExitScale />
-      <Scenario05_PopoverExitScale />
-    </YStack>
-  )
-}
-
-/**
- * Scenario 01: basic square with enter clause/exit clause opacity
- */
-function Scenario01_BasicEnterExit() {
-  const [show, setShow] = useState(false)
-  const tracker = useOpacityTracker('01', 'enter-exit-01-target')
-
-  const handleToggle = () => {
-    tracker.startTracking()
-    setShow((v) => !v)
-    // stop tracking after animation should be done
-    setTimeout(() => {
-      tracker.stopTracking()
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['01'] = true
-      }
-    }, 1000)
-  }
-
-  return (
-    <YStack gap="2">
-      <Paragraph size="2">Scenario 01: Basic enter/exit opacity</Paragraph>
-      <Button testID="enter-exit-01-trigger" onPress={handleToggle}>
-        Toggle
-      </Button>
-      <XStack height={80} items="center">
+    <YStack gap="3" padding="3" alignItems="flex-start">
+      <XStack gap="3" alignItems="center" minHeight={58}>
+        <Button testID="enter-exit-01-trigger" onPress={() => setFading((v) => !v)}>
+          Toggle fade
+        </Button>
         <AnimatePresence>
-          {show ? (
+          {fading && (
             <Square
-              key="test-square"
+              key="fade"
+              size={42}
+              bg="blue-600"
               testID="enter-exit-01-target"
-              transition="medium"
-              bg="blue-600"
               opacity="enter:0 exit:0"
-              size={60}
+              transition="medium"
             />
-          ) : null}
+          )}
         </AnimatePresence>
       </XStack>
-    </YStack>
-  )
-}
-
-/**
- * Scenario 02: circle badge with initial={false}
- * Exact match for the real-world bug case in SidebarActionButtons
- */
-function Scenario03_InitialFalse() {
-  const [count, setCount] = useState(0)
-  const countString = count > 0 ? `${count}` : ''
-
-  const handleIncrement = () => {
-    setCount((c) => c + 1)
-    setTimeout(() => {
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['03'] = true
-      }
-    }, 1000)
-  }
-
-  const handleClear = () => {
-    setCount(0)
-    setTimeout(() => {
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['03-exit'] = true
-      }
-    }, 1000)
-  }
-
-  return (
-    <YStack gap="2">
-      <Paragraph size="2">Scenario 03: initial=false (exact real-world case)</Paragraph>
-      <XStack gap="2">
-        <Button testID="enter-exit-03-increment" onPress={handleIncrement}>
-          Add
+      <CounterBadge id="02" />
+      <CounterBadge id="03" />
+      <XStack gap="3" minHeight={64} alignItems="center">
+        <Button
+          testID="enter-exit-04-trigger"
+          onPress={() => {
+            if (moving) record()
+            setMoving((v) => !v)
+          }}
+        >
+          Toggle shifted sample
         </Button>
-        <Button testID="enter-exit-03-clear" onPress={handleClear}>
-          Clear
-        </Button>
-      </XStack>
-      <XStack height={40} items="center" position="relative">
-        <AnimatePresence initial={false}>
-          {countString ? (
-            <Circle
-              key="count-badge-03"
-              testID="enter-exit-03-target"
-              transition="medium"
-              bg="color-11"
-              position="absolute"
-              t={4}
-              r={6}
-              items="center"
-              justify="center"
-              opacity="enter:0 exit:0"
-              y="enter:-3px exit:-3px"
-              size={16}
-            >
-              <Text
-                color="color-1"
-                fontFamily="monospace"
-                fontSize={10}
-                lineHeight="10px"
-              >
-                {countString}
-              </Text>
-            </Circle>
-          ) : null}
-        </AnimatePresence>
-      </XStack>
-    </YStack>
-  )
-}
-
-/**
- * Scenario 02: circle badge (matches the real-world bug case)
- * Same pattern as SidebarActionButtons notification badge
- */
-function Scenario02_CircleBadge() {
-  const [count, setCount] = useState(0)
-  const tracker = useOpacityTracker('02', 'enter-exit-02-target')
-  const countString = count > 0 ? `${count}` : ''
-
-  const handleIncrement = () => {
-    tracker.startTracking()
-    setCount((c) => c + 1)
-    setTimeout(() => {
-      tracker.stopTracking()
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['02'] = true
-      }
-    }, 1000)
-  }
-
-  const handleClear = () => {
-    tracker.startTracking()
-    setCount(0)
-    setTimeout(() => {
-      tracker.stopTracking()
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['02-exit'] = true
-      }
-    }, 1000)
-  }
-
-  return (
-    <YStack gap="2">
-      <Paragraph size="2">Scenario 02: Circle badge (real-world case)</Paragraph>
-      <XStack gap="2">
-        <Button testID="enter-exit-02-increment" onPress={handleIncrement}>
-          Add
-        </Button>
-        <Button testID="enter-exit-02-clear" onPress={handleClear}>
-          Clear
-        </Button>
-      </XStack>
-      <XStack height={40} items="center" position="relative">
         <AnimatePresence>
-          {countString ? (
-            <Circle
-              key="count-badge"
-              testID="enter-exit-02-target"
-              transition="medium"
-              bg="color-11"
-              position="absolute"
-              items="center"
-              justify="center"
-              opacity="enter:0 exit:0"
-              y="enter:-3px exit:-3px"
-              size={24}
-            >
-              <Text color="color-1" fontFamily="monospace" fontSize={12}>
-                {countString}
-              </Text>
-            </Circle>
-          ) : null}
-        </AnimatePresence>
-      </XStack>
-    </YStack>
-  )
-}
-
-/**
- * Scenario 04: exit clauses on transform props. `scale` and `y` are emitted
- * as the individual css `scale` and `translate` properties, so an exit has
- * to animate those, not only opacity and `transform`.
- */
-function Scenario04_ExitScale() {
-  const [show, setShow] = useState(true)
-  const rafRef = useRef<number>(0)
-
-  const handleToggle = () => {
-    if (typeof window !== 'undefined') {
-      window.__enterExitFrames['04-scale'] = []
-      window.__enterExitFrames['04-translate'] = []
-      const track = () => {
-        const el = document.querySelector('[data-testid="enter-exit-04-target"]')
-        if (el) {
-          // effective values: the individual `scale` / `translate` properties
-          // composed with whatever the `transform` matrix carries
-          const computed = getComputedStyle(el)
-          const matrix = computed.transform.match(/matrix\(([^)]+)\)/)
-          const m = matrix ? matrix[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0]
-          const scale = (parseFloat(computed.scale) || 1) * m[0]
-          const translate = computed.translate.split(' ')[1] ?? computed.translate
-          window.__enterExitFrames['04-scale'].push(scale)
-          window.__enterExitFrames['04-translate'].push(
-            (parseFloat(translate) || 0) + m[5]
-          )
-        }
-        rafRef.current = requestAnimationFrame(track)
-      }
-      rafRef.current = requestAnimationFrame(track)
-    }
-    setShow((v) => !v)
-    setTimeout(() => {
-      cancelAnimationFrame(rafRef.current)
-      if (typeof window !== 'undefined') {
-        window.__enterExitReady['04'] = true
-      }
-    }, 1000)
-  }
-
-  return (
-    <YStack gap="2">
-      <Paragraph size="2">Scenario 04: exit scale and translate</Paragraph>
-      <Button testID="enter-exit-04-trigger" onPress={handleToggle}>
-        Toggle
-      </Button>
-      <XStack height={80} items="center">
-        <AnimatePresence>
-          {show ? (
+          {moving && (
             <Square
-              key="test-square"
+              key="shift"
               testID="enter-exit-04-target"
-              transition={{ preset: 'medium', properties: 'transform, opacity' }}
+              size={44}
               bg="blue-600"
-              opacity="1 exit:0"
               y="enter:-8px exit:4px"
               scale="enter:0.95 exit:0.95"
-              size={60}
+              opacity="1 exit:0"
+              transition={geometry}
             />
-          ) : null}
+          )}
         </AnimatePresence>
       </XStack>
-    </YStack>
-  )
-}
-
-/**
- * Scenario 05: the same exit clauses on a positioned Popover.Content, whose
- * popper drives translate itself
- */
-function Scenario05_PopoverExitScale() {
-  const [open, setOpen] = useState(false)
-  const rafRef = useRef<number>(0)
-
-  const track = () => {
-    if (typeof window === 'undefined') return
-    window.__enterExitFrames['05-scale'] = []
-    const step = () => {
-      const el = document.querySelector('[data-testid="enter-exit-05-target"]')
-      if (el) {
-        const computed = getComputedStyle(el)
-        const matrix = computed.transform.match(/matrix\(([^)]+)\)/)
-        const m = matrix ? matrix[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0]
-        window.__enterExitFrames['05-scale'].push(
-          (parseFloat(computed.scale) || 1) * m[0]
-        )
-      }
-      rafRef.current = requestAnimationFrame(step)
-    }
-    rafRef.current = requestAnimationFrame(step)
-    setTimeout(() => {
-      cancelAnimationFrame(rafRef.current)
-      window.__enterExitReady['05'] = true
-    }, 1000)
-  }
-
-  return (
-    <YStack gap="2">
-      <Paragraph size="2">Scenario 05: popover exit scale</Paragraph>
-      <Popover open={open} onOpenChange={setOpen}>
-        <Popover.Trigger asChild>
-          <Button
-            testID="enter-exit-05-trigger"
-            onPress={() => {
-              if (open) track()
-              setOpen(!open)
-            }}
-          >
-            Toggle popover
-          </Button>
-        </Popover.Trigger>
-        <Popover.Content
-          testID="enter-exit-05-target"
-          animatePosition
-          transition={{ preset: 'medium', properties: 'transform, opacity' }}
-          opacity="1 exit:0"
-          y="enter:-8px exit:4px"
-          scale="enter:0.95 exit:0.95"
-          bg="blue-600"
-          p="4"
-        >
-          <Text>content</Text>
-        </Popover.Content>
-      </Popover>
+      <PositionedExit />
     </YStack>
   )
 }

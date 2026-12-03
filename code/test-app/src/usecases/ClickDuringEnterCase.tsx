@@ -1,46 +1,34 @@
-import { useState } from 'react'
 import { AnimatePresence } from '@thestralui/animate-presence'
-import { Button, Square, XStack, YStack, Paragraph } from 'thestralui'
+import { useState } from 'react'
+import { Button, Square, XStack, YStack } from 'thestralui'
 
-/**
- * Test case for clicking to close while enter animation is still playing.
- * Uses separate show/hide buttons so we can trigger them independently.
- *
- * The element uses enter clause + exit clause with opacity, y, and scale
- * to match a real popover-like animation.
- */
 export function ClickDuringEnterCase() {
-  const [show, setShow] = useState(false)
-
+  const [mounted, mount] = useState(false)
   return (
-    <YStack gap="4" padding="4">
-      <Paragraph fontWeight="bold" fontSize="5">
-        Click During Enter Animation
-      </Paragraph>
-
-      <XStack gap="2">
-        <Button testID="click-enter-show" onPress={() => setShow(true)}>
-          Show
+    <YStack gap="3" padding="4">
+      <XStack gap="3">
+        <Button testID="click-enter-show" onPress={() => mount(true)}>
+          Mount sample
         </Button>
-        <Button testID="click-enter-hide" onPress={() => setShow(false)}>
-          Hide
+        <Button testID="click-enter-hide" onPress={() => mount(false)}>
+          Start exit
         </Button>
       </XStack>
-
-      <XStack height={120} items="center" justify="center">
+      <XStack height={120} alignItems="center">
         <AnimatePresence>
-          {show ? (
+          {mounted && (
             <Square
-              key="click-enter-square"
+              key="sample"
+              id="click-enter-target"
               testID="click-enter-target"
-              transition={{ preset: 'medium', properties: 'transform, opacity' }}
-              bg="blue-600"
-              opacity="1 enter:0 exit:0"
-              scale="1 enter:0.93 exit:0.93"
-              y="0 enter:-10px exit:5px"
               size={80}
+              bg="blue-600"
+              transition={{ properties: 'transform, opacity', preset: 'medium' }}
+              opacity="1 enter:0 exit:0"
+              y="0 enter:-10px exit:5px"
+              scale="1 enter:0.93 exit:0.93"
             />
-          ) : null}
+          )}
         </AnimatePresence>
       </XStack>
     </YStack>

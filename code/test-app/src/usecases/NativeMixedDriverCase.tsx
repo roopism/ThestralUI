@@ -1,52 +1,44 @@
-import React from 'react'
-import { Button, Configuration, Paragraph, YStack } from 'thestralui'
-
+import { useReducer } from 'react'
+import { Button, Configuration, Paragraph, View, YStack } from 'thestralui'
 import { animationsNative } from '../thestralui.config'
 
 export function NativeMixedDriverCase() {
-  const [expanded, setExpanded] = React.useState(false)
-  const [renderCount, setRenderCount] = React.useState(0)
-
+  const [tall, resize] = useReducer((v) => !v, false)
+  const [revision, rerender] = useReducer((n: number) => n + 1, 0)
   return (
     <Configuration animationDriver={animationsNative}>
-      <YStack padding="4" gap="4" items="center">
+      <YStack alignItems="center" padding="4" gap="3">
         <Button
           id="native-mixed-driver-toggle"
           testID="native-mixed-driver-toggle"
-          onPress={() => setExpanded((value) => !value)}
+          onPress={resize}
         >
-          Toggle
+          Change height
         </Button>
-
-        <YStack
+        <View
           id="native-mixed-driver-node"
           testID="native-mixed-driver-node"
-          width={120}
-          height={expanded ? 160 : 40}
-          opacity={expanded ? 0 : 1}
-          backgroundColor="blue-600"
           transition="300ms"
+          width={120}
+          bg="blue-600"
+          opacity={tall ? 0 : 1}
+          height={tall ? 160 : 40}
         />
-
         <Paragraph id="native-mixed-driver-status" testID="native-mixed-driver-status">
-          {expanded ? 'expanded-target' : 'collapsed-target'}
+          {tall ? 'expanded-target' : 'collapsed-target'}
         </Paragraph>
-
-        <Button
-          id="native-pseudo-only-rerender"
-          onPress={() => setRenderCount((count) => count + 1)}
-        >
-          Incidental render
+        <Button id="native-pseudo-only-rerender" onPress={rerender}>
+          Re-render
         </Button>
-        <YStack
+        <View
           id="native-pseudo-only-node"
           width={80}
           height={80}
-          backgroundColor="green-600"
-          transition="300ms"
           opacity="hover:0.2"
+          transition="300ms"
+          bg="green-600"
         />
-        <Paragraph id="native-pseudo-only-render-count">{renderCount}</Paragraph>
+        <Paragraph id="native-pseudo-only-render-count">{revision}</Paragraph>
       </YStack>
     </Configuration>
   )
