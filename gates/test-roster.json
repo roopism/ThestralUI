@@ -8532,11 +8532,13 @@
       "code/core/helpers-thestralui/src/performance/timings.test.ts": [
         "a disabled style probe calls only the resolver",
         "isolates sink failures and propagates the original resolver exception",
+        "keeps resolving styles when the host has no monotonic clock",
         "preserves React render work and the separate start and commit timestamps",
         "times one synchronous style resolution and returns its original result",
         "writes the selected signal to the development log only"
       ],
       "code/core/helpers-thestralui/src/performance/useMeasuredStyle.test.ts": [
+        "a React Profiler emits mount and update timings for the selected subtree",
         "preserves style output and delivers one sample after each observed commit",
         "sends no style samples for server or suspended renders"
       ],

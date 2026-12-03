@@ -1,3 +1,5 @@
+'use client'
+
 import { useStyle, type StylePiece, type TextStyle } from '@thestralui/web'
 import { useEffect, useRef } from 'react'
 import { deliver, startStyleTiming, type StyleTiming } from './timings'

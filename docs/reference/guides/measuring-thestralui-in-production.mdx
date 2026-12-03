@@ -68,6 +68,8 @@ milliseconds. `commitTime - startTime` includes scheduling gaps. A zero
 duration is valid with coarse clocks or memoized children. [React Profiler](https://react.dev/reference/react/Profiler#onrender-callback)
 
 ```tsx
+'use client'
+
 import { Profiler } from 'react'
 import {
   logPerformance,
@@ -81,7 +83,14 @@ const badgeStyle = style({ opacity: 0.8 })
 
 function ResultsBadge() {
   const inline = useMeasuredStyle(badgeStyle, 'results.badge', logPerformance)
-  return <span style={{ opacity: Number(inline?.opacity ?? 1) }}>Results</span>
+  return (
+    <span
+      className={badgeStyle.className}
+      style={inline?.opacity == null ? undefined : { opacity: Number(inline.opacity) }}
+    >
+      Results
+    </span>
+  )
 }
 
 export function MeasuredResults() {

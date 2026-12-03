@@ -1,3 +1,5 @@
+'use client'
+
 import { deliver } from './timings'
 
 export type FrameDrop = {
