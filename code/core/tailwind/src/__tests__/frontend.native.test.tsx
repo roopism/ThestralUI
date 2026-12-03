@@ -1,6 +1,7 @@
 import { getDefaultThestralUIConfig } from '../../../config-default/src'
 import { safeAreaVariableNames } from '@thestralui/style-grammar/runtime'
 import { View as CoreView, createThestralUI, getConfig } from '@thestralui/web'
+import { createRequire } from 'node:module'
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import { getTailwindClassPlan } from '../candidate'
@@ -149,8 +150,19 @@ describe('claimed candidates resolve to native style values', () => {
       className: 'inset-shadow-sm inset-shadow-[rgba(12_34_56_/_0.123)]',
     })
     expect(styleOf(styles).boxShadow).toEqual([
-      { inset: true, offsetX: 0, offsetY: 2, blurRadius: 4, color: 'rgba(12 34 56 / 0.123)' },
+      {
+        inset: true,
+        offsetX: 0,
+        offsetY: 2,
+        blurRadius: 4,
+        color: 'rgba(12 34 56 / 0.123)',
+      },
     ])
+    const require = createRequire(import.meta.url)
+    const normalizeHostColor = createRequire(
+      require.resolve('react-native/package.json')
+    )('@react-native/normalize-colors')
+    expect(normalizeHostColor(styleOf(styles).boxShadow[0].color)).toBe(0x0c22381f)
   })
 
   test('gradient classes resolve to a native backgroundImage string', () => {

@@ -100,6 +100,11 @@ ThestralUI Tailwind components render through the same core engine as standard T
 
 Both platforms share the same config, design tokens, themes, media queries, accessibility props, and animation drivers.
 
+On native, `inset-shadow-xs` produces an inset `boxShadow` with the color
+`rgb(0 0 0 / 0.05)`. An RGB color override such as
+`inset-shadow-[rgba(12_34_56_/_0.123)]` keeps its authored alpha in the style
+passed to React Native.
+
 ## Class order and conflicts
 
 ThestralUI resolves conflicting utilities by their position in the `className` string: the class written last wins. This is the same rule ThestralUI applies to props, and it works like `tailwind-merge` applied for you, so there is no need to wrap class strings in a merge helper.

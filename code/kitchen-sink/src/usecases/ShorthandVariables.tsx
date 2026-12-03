@@ -1,3 +1,4 @@
+import { View as TailwindView } from '@thestralui/tailwind'
 import { View } from 'thestralui'
 
 export function ShorthandVariables() {
@@ -43,6 +44,10 @@ export function ShorthandVariables() {
         height={100}
         backgroundColor="background"
         boxShadow="0px 0px 10px rgba(0, 0, 0, 0.2)"
+      />
+      <TailwindView
+        testID="boxshadow-tailwind-inset"
+        className="size-12 bg-white inset-shadow-sm inset-shadow-[rgba(12_34_56_/_0.123)]"
       />
     </View>
   )

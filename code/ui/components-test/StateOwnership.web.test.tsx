@@ -141,6 +141,17 @@ describe.each([...families, htmlCheckbox])('$name state ownership', (family) => 
   })
 })
 
+it('commits the uncontrolled Switch state with the click', () => {
+  const family = families.find((entry) => entry.name === 'Switch')!
+  const control = render(tree(family, {})).getByRole('switch')
+  expect(control.getAttribute('aria-checked')).toBe('false')
+  act(() => {
+    // Check the discrete event commit before act drains any deferred transitions.
+    flushSync(() => control.click())
+    expect(control.getAttribute('aria-checked')).toBe('true')
+  })
+})
+
 it('keeps the active Popover trigger expanded when its owner vetoes closing', () => {
   const change = vi.fn()
   const family = families.find((entry) => entry.name === 'Popover')!

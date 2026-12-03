@@ -30,12 +30,12 @@ export function parseNativeStyle(
   }
 }
 
-function resolveColor(raw: string, tokenMap?: TokenMap): any {
+function resolveColor(raw: string, tokenMap?: TokenMap, insetShadow = false): any {
   if (tokenMap && tokenMap.has(raw)) {
     return tokenMap.get(raw)
   }
-  // RN accepts modern RGB directly. Packing it into 8-bit channels here rounds its alpha.
-  if (raw.startsWith('rgb(') || raw.startsWith('rgba(')) return raw
+  // RN accepts inset RGB shadows directly. Packing their color here rounds the authored alpha.
+  if (insetShadow && (raw.startsWith('rgb(') || raw.startsWith('rgba('))) return raw
   return raw.includes('(') && !raw.includes(',') ? normalizeColor(raw) : raw
 }
 
@@ -181,7 +181,7 @@ function parseBoxShadow(css: string, tokenMap?: TokenMap): any[] | undefined {
     }
     if (colorParts.length > 0) {
       const colorStr = colorParts.join(' ')
-      shadow.color = resolveColor(colorStr, tokenMap)
+      shadow.color = resolveColor(colorStr, tokenMap, inset)
     }
 
     shadows.push(shadow)
