@@ -571,12 +571,29 @@ export const PopperAnchor = createStyledHOC(
       [refs]
     )
 
+    // A trigger can remount while it is the reference (its first theme change re-parents
+    // it), leaving floating-ui measuring a detached node at 0,0. Follow this anchor's live node.
+    const lastNodeRef = React.useRef<unknown>(null)
+    const followRemount = React.useCallback(
+      (node: unknown) => {
+        // a remount detaches with null first; keep the last live node until the new one lands
+        if (!node) return
+        const previous = lastNodeRef.current
+        lastNodeRef.current = node
+        if (previous && previous !== node && refs.reference.current === previous) {
+          refs.setReference(node as Element)
+          update()
+        }
+      },
+      [refs, update]
+    )
+
     const isScopedWeb = isWeb && scope
     const composedRefs = useComposedRefs(
       forwardedRef,
       ref,
       // scoped web anchors select their reference on hover or focus.
-      isScopedWeb ? undefined : safeSetReference
+      isScopedWeb ? followRemount : safeSetReference
     )
 
     return (
