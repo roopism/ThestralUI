@@ -20,6 +20,14 @@ runs:
       with:
         bun-version-file: 'package.json'
 
+    - name: Install ripgrep
+      # gate scripts search the tree with rg; GitHub's runner images do not ship it
+      shell: bash
+      run: |
+        command -v rg >/dev/null && exit 0
+        if [ "$RUNNER_OS" = "macOS" ]; then brew install ripgrep
+        else sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep; fi
+
     - name: Get Home Dir Path
       id: get-home-dir-path
       shell: bash
