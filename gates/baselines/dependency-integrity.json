@@ -3,7 +3,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "d76c9febdff9d5e18a4fbfc338a07eba8ad1c67109224c3e21075d83d57dac9e",
+      "fingerprint": "bd6ba0bfe5078c6e680c37dab68f25e6484d67d1732279c2fd7a534238b06996",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -11,7 +11,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "399cd8483ef29e89461aae95b3a06e10f7ba8059f977e5cfdfe1e61f8f8e0135",
+      "fingerprint": "03e1d233b02425f276461173f59f6206a91da18bf452cbf3a9884ee47ac7e010",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -19,7 +19,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "d6abd28e31c5e702fecb89ac184ad746d7094641c685e1a6c96a14b071f9ed9c",
+      "fingerprint": "21ee8a904d3adcc91731f7fcdfab6d47d5b74525b3d17683930b6314f6735103",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -27,7 +27,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "fc126d5d3460b7787cc68886ef82fa5d3eb6f6eb4527d56e1187c32a246c6c5b",
+      "fingerprint": "ec9d6c852b2d14e6b50209f9096b304d220ac080af7e035ec7d8b65de537a26a",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -35,7 +35,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "9e408e31c5a51264ad4385879fb9f9c3ee3ac9045f846d3672a133506a2d0dae",
+      "fingerprint": "92ad0dcbfd99ad6e1ced4885f130b1a534f3c17b8760a02f69dcc37b3f8df795",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -43,7 +43,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "19cb81bf3e40156afffe8cf42b276cc4b75b6672c09c015177f89ff9dd8f840a",
+      "fingerprint": "310e68615aba38d2b7130fefa4538d89976488a5c4df45c1fb6eb2ec04b09050",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -51,7 +51,7 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "dfee390e048b7db625729f97524698de2bd97628ae4b95c4fb7fe869087ca7b2",
+      "fingerprint": "73b34d9419496b6bd6d33f3fd04d8e45259c053f3e7006c76cd018a579c80207",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
       "expires": "2027-03-01"
@@ -59,17 +59,9 @@
     {
       "path": "bun.lock",
       "rule": "scoped-registry-resolution",
-      "fingerprint": "09fda8030864d23cbe7c5241a5fe2992ed17a5e6488f6ca75c905a08ef5127b4",
+      "fingerprint": "416551336e87aa4ffc2ba967f302ec01292615867f99479784af3e5c9cb4b136",
       "owner": "thestral-ui",
       "reason": "The LSP release builds this pinned platform binary separately. Review this exact archive before the scope handover.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "scoped-registry-resolution",
-      "fingerprint": "3ac6ef95bcf1c0f6053aadfeee0b3cc8d83da0ecae2d254497051bcc3380b258",
-      "owner": "thestral-ui",
-      "reason": "The external @take-out/helpers dev tool pins an older @thestralui/constants. Replace that dependency before the scope handover.",
       "expires": "2027-03-01"
     }
   ]

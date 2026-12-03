@@ -1054,6 +1054,7 @@
         "react-native-web": "*",
       },
       "optionalPeers": [
+        "react-native-nitro-modules",
         "react-native-web",
       ],
     },
@@ -2498,7 +2499,6 @@
       "name": "@thestralui/button",
       "version": "3.4.0",
       "dependencies": {
-        "@thestralui/config-default": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/font-size": "workspace:*",
         "@thestralui/helpers": "workspace:*",

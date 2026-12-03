@@ -35,7 +35,6 @@
     "clean:build": "thestralui-build clean:build"
   },
   "dependencies": {
-    "@thestralui/config-default": "workspace:*",
     "@thestralui/core": "workspace:*",
     "@thestralui/helpers": "workspace:*",
     "@thestralui/helpers-thestralui": "workspace:*",

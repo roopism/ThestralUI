@@ -62,6 +62,9 @@
     "react-native-web": "*"
   },
   "peerDependenciesMeta": {
+    "react-native-nitro-modules": {
+      "optional": true
+    },
     "react-native-web": {
       "optional": true
     }
