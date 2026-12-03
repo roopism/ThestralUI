@@ -40,11 +40,6 @@
       "brotli": 53,
       "probe": "object"
     },
-    "@thestralui/accordion/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
-    },
     "@thestralui/accordion/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -488,11 +483,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/animate-presence/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
-    },
     "@thestralui/animate-presence/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -823,11 +813,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/button/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 65,
-      "probe": "string"
-    },
     "@thestralui/button/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -1093,11 +1078,6 @@
       "brotli": 53,
       "probe": "object"
     },
-    "@thestralui/checkbox-headless/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
-    },
     "@thestralui/checkbox-headless/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -1191,11 +1171,6 @@
       "gzip": 71,
       "brotli": 52,
       "probe": "object"
-    },
-    "@thestralui/checkbox/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
     },
     "@thestralui/checkbox/package.json#license": {
       "gzip": 54,
@@ -1325,11 +1300,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/collapsible/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
-    },
     "@thestralui/collapsible/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -1433,11 +1403,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/collection/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
-    },
     "@thestralui/collection/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -1540,11 +1505,6 @@
       "gzip": 71,
       "brotli": 53,
       "probe": "object"
-    },
-    "@thestralui/context-menu/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
     },
     "@thestralui/context-menu/package.json#license": {
       "gzip": 54,
@@ -4292,7 +4252,7 @@
     "@thestralui/core/package.json#author": {
       "gzip": 70,
       "brotli": 52,
-      "probe": "object"
+      "probe": "string"
     },
     "@thestralui/core/package.json#default": {
       "gzip": 1039,
@@ -4318,11 +4278,6 @@
       "gzip": 160,
       "brotli": 147,
       "probe": "object"
-    },
-    "@thestralui/core/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
     },
     "@thestralui/core/package.json#license": {
       "gzip": 54,
@@ -4562,11 +4517,6 @@
       "gzip": 71,
       "brotli": 53,
       "probe": "object"
-    },
-    "@thestralui/create-menu/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
     },
     "@thestralui/create-menu/package.json#license": {
       "gzip": 54,
@@ -5672,11 +5622,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/group/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
-    },
     "@thestralui/group/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -5892,11 +5837,6 @@
       "gzip": 71,
       "brotli": 52,
       "probe": "object"
-    },
-    "@thestralui/input/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
     },
     "@thestralui/input/package.json#license": {
       "gzip": 54,
@@ -6242,11 +6182,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/list-item/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 65,
-      "probe": "string"
-    },
     "@thestralui/list-item/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -6349,11 +6284,6 @@
       "gzip": 71,
       "brotli": 53,
       "probe": "object"
-    },
-    "@thestralui/menu/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
     },
     "@thestralui/menu/package.json#license": {
       "gzip": 54,
@@ -7243,11 +7173,6 @@
       "brotli": 53,
       "probe": "object"
     },
-    "@thestralui/radio-headless/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
-    },
     "@thestralui/radio-headless/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -7592,11 +7517,6 @@
       "gzip": 71,
       "brotli": 52,
       "probe": "object"
-    },
-    "@thestralui/roving-focus/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
     },
     "@thestralui/roving-focus/package.json#license": {
       "gzip": 54,
@@ -8888,11 +8808,6 @@
       "brotli": 52,
       "probe": "object"
     },
-    "@thestralui/stacks/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
-    },
     "@thestralui/stacks/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -9410,11 +9325,6 @@
       "brotli": 53,
       "probe": "object"
     },
-    "@thestralui/tabs/package.json#gitHead": {
-      "gzip": 89,
-      "brotli": 66,
-      "probe": "string"
-    },
     "@thestralui/tabs/package.json#license": {
       "gzip": 54,
       "brotli": 38,
@@ -9587,11 +9497,6 @@
       "gzip": 71,
       "brotli": 52,
       "probe": "object"
-    },
-    "@thestralui/text/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
     },
     "@thestralui/text/package.json#license": {
       "gzip": 54,
@@ -13326,7 +13231,7 @@
     "@thestralui/web/package.json#author": {
       "gzip": 70,
       "brotli": 53,
-      "probe": "object"
+      "probe": "string"
     },
     "@thestralui/web/package.json#default": {
       "gzip": 906,
@@ -20676,11 +20581,6 @@
       "gzip": 133,
       "brotli": 121,
       "probe": "object"
-    },
-    "thestralui/package.json#gitHead": {
-      "gzip": 90,
-      "brotli": 67,
-      "probe": "string"
     },
     "thestralui/package.json#license": {
       "gzip": 54,
