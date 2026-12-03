@@ -33,9 +33,6 @@
       "path": "../../core/get-font-sized"
     },
     {
-      "path": "../../core/get-token"
-    },
-    {
       "path": "../../core/helpers-thestralui"
     },
     {

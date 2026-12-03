@@ -1,4 +1,11 @@
-import { type GetProps } from '@thestralui/core';
-export declare const KeyboardAvoidingView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {}, import("@thestralui/core").StaticConfigPublic>;
+import { type GetProps, type RNThestralUIViewNonStyleProps, type StackStyleBase, type StaticConfigPublic, type TamaDefer, type ThestralUIComponent, type ThestralUIElement } from '@thestralui/core';
+import type { ReactNode } from 'react';
+type ContainerProps = Omit<RNThestralUIViewNonStyleProps, 'children' | 'rel' | 'download'> & {
+    children?: ReactNode;
+    rel?: string;
+    download?: boolean | string;
+};
+export declare const KeyboardAvoidingView: ThestralUIComponent<TamaDefer, ThestralUIElement, ContainerProps, StackStyleBase, {}, StaticConfigPublic>;
 export type KeyboardAvoidingViewProps = GetProps<typeof KeyboardAvoidingView>;
+export {};
 //# sourceMappingURL=KeyboardAvoidingView.d.ts.map

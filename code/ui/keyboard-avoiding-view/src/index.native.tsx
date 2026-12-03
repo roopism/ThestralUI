@@ -99,10 +99,11 @@ const KeyboardViewport = forwardRef<ThestralUIElement, GetProps<typeof View>>(
   }
 )
 
-export const KeyboardAvoidingView = styled(
-  YStack,
-  { displayName: 'KeyboardAvoidingView', flex: 1, render: <KeyboardViewport /> },
-  { neverFlatten: true }
-)
+export const KeyboardAvoidingView: typeof import('./KeyboardAvoidingView').KeyboardAvoidingView =
+  styled(
+    YStack,
+    { displayName: 'KeyboardAvoidingView', flex: 1, render: <KeyboardViewport /> },
+    { neverFlatten: true }
+  )
 
 export type KeyboardAvoidingViewProps = GetProps<typeof KeyboardAvoidingView>
