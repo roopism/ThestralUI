@@ -109,12 +109,12 @@ async function inspect(writeApi = false) {
       [...paths.cases, ...paths.stories]
     )
     const aliases = new Map<ts.Symbol, Set<string>>()
-    for (const m of modules.filter((m) => m.subpath === '.'))
+    for (const m of modules)
       for (const symbol of m.exports) {
         const s =
           symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
         const keys = aliases.get(s) ?? new Set<string>()
-        keys.add(m.pkg.name + ':' + symbol.name)
+        keys.add(m.pkg.name + m.subpath.slice(1) + ':' + symbol.name)
         aliases.set(s, keys)
       }
     const tokenNames = new Set<string>()

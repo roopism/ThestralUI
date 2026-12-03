@@ -24,6 +24,12 @@ const FixtureInputFrame = styled(Input, {
   context: FieldStyledContext,
   backgroundColor: 'background',
   variants: {
+    // Consume field context flags before rendering the HTML input.
+    valid: { true: {} },
+    dirty: { true: {} },
+    filled: { true: {} },
+    focused: { true: {} },
+    touched: { true: {} },
     invalid: {
       true: {
         borderColor: 'red-500',

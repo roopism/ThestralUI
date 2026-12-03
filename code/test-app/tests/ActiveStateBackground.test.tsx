@@ -23,7 +23,6 @@ async function pin(page: import('@playwright/test').Page, selector: string) {
 
 test('checkbox checked state changes background', async ({ page }) => {
   await setupPage(page, { name: 'CheckboxFixture', type: 'useCase' })
-  // select by role, not by skin class: the demo owns its own Checkbox skin now
   const checkbox = await pin(
     page,
     '[role="checkbox"][aria-checked="false"]:not([aria-disabled="true"])'

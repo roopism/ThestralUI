@@ -5,13 +5,13 @@
     "scheme": "thestralui-test-app",
     "version": "1.0.0",
     "orientation": "default",
-    "userInterfaceStyle": "automatic",
     "updates": {
       "fallbackToCacheTimeout": 0
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.thestralui.thestraluitestapp"
+      "bundleIdentifier": "com.thestralui.thestraluitestapp",
+      "userInterfaceStyle": "automatic"
     },
     "android": {
       "package": "com.thestralui.thestraluitestapp"
@@ -30,12 +30,16 @@
         {
           "ios": {
             "deploymentTarget": "17.0",
-            "enableSceneSupport": true,
             "usePrecompiledModules": false
           }
         }
       ],
-      "expo-splash-screen"
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff"
+        }
+      ]
     ]
   }
 }

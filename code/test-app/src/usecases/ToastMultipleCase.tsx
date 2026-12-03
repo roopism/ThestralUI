@@ -1,8 +1,3 @@
-/**
- * Demo case for new Toast API with composable components, multiple toasts, stacking, and all positions.
- * Uses the new Toast.List API that handles iteration internally.
- */
-
 import {
   CircleCheck,
   CircleX,
@@ -66,7 +61,7 @@ export function ToastMultipleCase() {
       </Toast.Viewport>
 
       <YStack flex={1} gap="4" padding="4">
-        <H4>Toast Demo - Composable v2 API</H4>
+        <H4>Toast List - Composable v2 API</H4>
 
         {/* Position selector */}
         <YStack gap="2">

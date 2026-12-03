@@ -1,266 +1,136 @@
-import React from 'react'
-import { Label, YStack, XStack, View } from 'thestralui'
+import { type ReactNode, useState } from 'react'
+import { Label, View, XStack, YStack } from 'thestralui'
 import { Button } from '../components/Button'
 import { Select } from '../components/Select'
 
-// Render value helpers for SSR support
-const fruitsAndVeggiesLabels: Record<string, string> = {
-  apple: 'Apple',
-  banana: 'Banana',
-  orange: 'Orange',
-  carrot: 'Carrot',
-  broccoli: 'Broccoli',
+const fruit = ['apple', 'banana', 'orange']
+const vegetables = ['carrot', 'broccoli']
+const label = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
+
+function Options({ values, prefix = 'select' }: { values: string[]; prefix?: string }) {
+  return values.map((value) => (
+    <Select.Item key={value} testID={prefix + '-' + value} value={value}>
+      <Select.ItemText>{label(value)}</Select.ItemText>
+      <Select.ItemIndicator />
+    </Select.Item>
+  ))
 }
 
-const colorLabels: Record<string, string> = {
-  red: 'Red',
-  green: 'Green',
-  blue: 'Blue',
-}
-
-const sizeLabels: Record<string, string> = {
-  small: 'Small',
-  medium: 'Medium',
-  large: 'Large',
+function FocusSelect({
+  name,
+  initial = '',
+  children,
+  lazy,
+  small,
+  scroll,
+  placeholder = 'Select an option',
+}: {
+  name: string
+  initial?: string
+  children: ReactNode
+  lazy?: boolean
+  small?: boolean
+  scroll?: boolean
+  placeholder?: string
+}) {
+  const [value, setValue] = useState(initial)
+  const id = name + '-select'
+  return (
+    <Select
+      value={value}
+      onValueChange={setValue}
+      renderValue={label}
+      lazyMount={lazy}
+      size={small ? 'sm' : undefined}
+    >
+      <Select.Trigger
+        id={id}
+        aria-label={label(name) + ' selection'}
+        testID={id + '-trigger'}
+      >
+        <Select.Value placeholder={placeholder} />
+        <Select.Icon />
+      </Select.Trigger>
+      <Select.Content data-testid={id + '-content'}>
+        {scroll && <Select.ScrollUpButton />}
+        <Select.Viewport testID={id + '-viewport'}>{children}</Select.Viewport>
+        {scroll && <Select.ScrollDownButton />}
+      </Select.Content>
+    </Select>
+  )
 }
 
 export function SelectFocusScopeCase() {
-  const [value1, setValue1] = React.useState('')
-  const [value2, setValue2] = React.useState('')
-  const [value3, setValue3] = React.useState('')
-  // default value scenario - like the demo page
-  const [value4, setValue4] = React.useState('banana')
-  const [value5, setValue5] = React.useState('')
-
   return (
     <YStack padding="4" gap="4">
-      {/* Basic Select with Focus Trap */}
       <YStack gap="2">
-        <Label htmlFor="basic-select">Basic Select (Focus Trapped)</Label>
-        <Select
-          id="basic-select"
-          value={value1}
-          onValueChange={setValue1}
-          renderValue={(v) => fruitsAndVeggiesLabels[v]}
-        >
-          <Select.Trigger data-testid="basic-select-trigger">
-            <Select.Value placeholder="Select an option" />
-            <Select.Icon />
-          </Select.Trigger>
-
-          <Select.Content data-testid="basic-select-content">
-            <Select.ScrollUpButton />
-            <Select.Viewport data-testid="basic-select-viewport">
-              <Select.Group>
-                <Select.Label>Fruits</Select.Label>
-                <Select.Item data-testid="select-apple" value="apple">
-                  <Select.ItemText>Apple</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-banana" value="banana">
-                  <Select.ItemText>Banana</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-orange" value="orange">
-                  <Select.ItemText>Orange</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </Select.Group>
-
-              <Select.Group>
-                <Select.Label>Vegetables</Select.Label>
-                <Select.Item data-testid="select-carrot" value="carrot">
-                  <Select.ItemText>Carrot</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-broccoli" value="broccoli">
-                  <Select.ItemText>Broccoli</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </Select.Group>
-            </Select.Viewport>
-            <Select.ScrollDownButton />
-          </Select.Content>
-        </Select>
+        <Label htmlFor="basic-select">Grouped selection</Label>
+        <FocusSelect name="basic" scroll>
+          <Select.Group>
+            <Select.Label>Fruits</Select.Label>
+            <Options values={fruit} />
+          </Select.Group>
+          <Select.Group>
+            <Select.Label>Vegetables</Select.Label>
+            <Options values={vegetables} />
+          </Select.Group>
+        </FocusSelect>
       </YStack>
-
-      {/* Select with Custom Content */}
       <YStack gap="2">
-        <Label htmlFor="custom-select">Select with Custom Content</Label>
-        <Select
-          id="custom-select"
-          value={value2}
-          onValueChange={setValue2}
-          renderValue={(v) => colorLabels[v]}
-        >
-          <Select.Trigger data-testid="custom-select-trigger">
-            <Select.Value placeholder="Choose a color" />
-            <Select.Icon />
-          </Select.Trigger>
-
-          <Select.Content data-testid="custom-select-content">
-            <Select.Viewport data-testid="custom-select-viewport">
-              <YStack padding="2" gap="2">
-                <Select.Item data-testid="select-red" value="red">
-                  <XStack gap="2" alignItems="center">
-                    <View width={20} height={20} backgroundColor="red" borderRadius="2" />
-                    <Select.ItemText>Red</Select.ItemText>
-                  </XStack>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-green" value="green">
-                  <XStack gap="2" alignItems="center">
-                    <View
-                      width={20}
-                      height={20}
-                      backgroundColor="green"
-                      borderRadius="2"
-                    />
-                    <Select.ItemText>Green</Select.ItemText>
-                  </XStack>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-blue" value="blue">
-                  <XStack gap="2" alignItems="center">
-                    <View
-                      width={20}
-                      height={20}
-                      backgroundColor="blue"
-                      borderRadius="2"
-                    />
-                    <Select.ItemText>Blue</Select.ItemText>
-                  </XStack>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </YStack>
-            </Select.Viewport>
-          </Select.Content>
-        </Select>
+        <Label htmlFor="custom-select">Color</Label>
+        <FocusSelect name="custom" placeholder="Choose a color">
+          <YStack padding="2" gap="2">
+            <Select.Item value="red" testID="select-red">
+              <XStack gap="2" items="center">
+                <View width={20} height={20} borderRadius="2" bg="red" />
+                <Select.ItemText>Red</Select.ItemText>
+              </XStack>
+              <Select.ItemIndicator />
+            </Select.Item>
+            <Select.Item value="green" testID="select-green">
+              <XStack gap="2" items="center">
+                <View width={20} height={20} borderRadius="2" bg="green" />
+                <Select.ItemText>Green</Select.ItemText>
+              </XStack>
+              <Select.ItemIndicator />
+            </Select.Item>
+            <Select.Item value="blue" testID="select-blue">
+              <XStack gap="2" items="center">
+                <View width={20} height={20} borderRadius="2" bg="blue" />
+                <Select.ItemText>Blue</Select.ItemText>
+              </XStack>
+              <Select.ItemIndicator />
+            </Select.Item>
+          </YStack>
+        </FocusSelect>
       </YStack>
-
-      {/* Multiple Selects for Tab Order Testing */}
       <YStack gap="2">
-        <Label>Multiple Selects</Label>
+        <Label htmlFor="small-select">Size</Label>
         <XStack gap="3" flexWrap="wrap">
-          <Select
-            value={value3}
-            onValueChange={setValue3}
-            size="sm"
-            renderValue={(v) => sizeLabels[v]}
-          >
-            <Select.Trigger data-testid="small-select-trigger">
-              <Select.Value placeholder="Size" />
-              <Select.Icon />
-            </Select.Trigger>
-
-            <Select.Content data-testid="small-select-content">
-              <Select.Viewport>
-                <Select.Item data-testid="select-small" value="small">
-                  <Select.ItemText>Small</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-medium" value="medium">
-                  <Select.ItemText>Medium</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="select-large" value="large">
-                  <Select.ItemText>Large</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </Select.Viewport>
-            </Select.Content>
-          </Select>
-
-          <Button data-testid="external-button">External Button</Button>
+          <FocusSelect name="small" small placeholder="Size">
+            <Options values={['small', 'medium', 'large']} />
+          </FocusSelect>
+          <Button testID="external-button">External Button</Button>
         </XStack>
       </YStack>
-
-      {/* Select with Default Value - tests keyboard nav with pre-selected item */}
       <YStack gap="2">
-        <Label htmlFor="default-value-select">Select with Default Value</Label>
-        <Select
-          id="default-value-select"
-          value={value4}
-          onValueChange={setValue4}
-          renderValue={(v) => fruitsAndVeggiesLabels[v]}
-        >
-          <Select.Trigger data-testid="default-select-trigger">
-            <Select.Value placeholder="Select an option" />
-            <Select.Icon />
-          </Select.Trigger>
-
-          <Select.Content data-testid="default-select-content">
-            <Select.ScrollUpButton />
-            <Select.Viewport data-testid="default-select-viewport">
-              <Select.Group>
-                <Select.Label>Fruits</Select.Label>
-                <Select.Item data-testid="default-select-apple" value="apple">
-                  <Select.ItemText>Apple</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="default-select-banana" value="banana">
-                  <Select.ItemText>Banana</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="default-select-orange" value="orange">
-                  <Select.ItemText>Orange</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="default-select-carrot" value="carrot">
-                  <Select.ItemText>Carrot</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="default-select-broccoli" value="broccoli">
-                  <Select.ItemText>Broccoli</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </Select.Group>
-            </Select.Viewport>
-            <Select.ScrollDownButton />
-          </Select.Content>
-        </Select>
+        <Label htmlFor="default-select">Preselected option</Label>
+        <FocusSelect name="default" initial="banana" scroll>
+          <Select.Group>
+            <Select.Label>Options</Select.Label>
+            <Options prefix="default-select" values={[...fruit, ...vegetables]} />
+          </Select.Group>
+        </FocusSelect>
       </YStack>
-
-      {/* Select with lazyMount - tests positioning with deferred rendering */}
       <YStack gap="2">
-        <Label htmlFor="lazy-select">Lazy Mount Select</Label>
-        <Select
-          id="lazy-select"
-          value={value5}
-          onValueChange={setValue5}
-          lazyMount
-          renderValue={(v) => fruitsAndVeggiesLabels[v]}
-        >
-          <Select.Trigger data-testid="lazy-select-trigger">
-            <Select.Value placeholder="Select an option" />
-            <Select.Icon />
-          </Select.Trigger>
-
-          <Select.Content data-testid="lazy-select-content">
-            <Select.ScrollUpButton />
-            <Select.Viewport data-testid="lazy-select-viewport">
-              <Select.Group>
-                <Select.Label>Fruits</Select.Label>
-                <Select.Item data-testid="lazy-select-apple" value="apple">
-                  <Select.ItemText>Apple</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="lazy-select-banana" value="banana">
-                  <Select.ItemText>Banana</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-                <Select.Item data-testid="lazy-select-orange" value="orange">
-                  <Select.ItemText>Orange</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
-              </Select.Group>
-            </Select.Viewport>
-            <Select.ScrollDownButton />
-          </Select.Content>
-        </Select>
+        <Label htmlFor="lazy-select">Deferred options</Label>
+        <FocusSelect name="lazy" lazy scroll>
+          <Select.Group>
+            <Select.Label>Fruits</Select.Label>
+            <Options prefix="lazy-select" values={fruit} />
+          </Select.Group>
+        </FocusSelect>
       </YStack>
     </YStack>
   )
 }
-
-// Add missing import

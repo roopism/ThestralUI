@@ -106,7 +106,7 @@ function ControlledDialog({
               </Dialog.Description>
             </YStack>
 
-            <Input placeholder="Enter your name" />
+            <Input aria-label="Name" placeholder="Enter your name" />
 
             <YStack gap="3">
               <Paragraph>

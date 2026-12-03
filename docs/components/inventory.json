@@ -1046,7 +1046,7 @@
       "code/test-app/src/families/GroupFixture.tsx"
     ],
     "tests": [
-      "code/test-app/tests/ToggleGroup.test.tsx"
+      "code/test-app/tests/ToggleGroupXGroup.test.tsx"
     ]
   },
   {

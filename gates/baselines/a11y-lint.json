@@ -177,14 +177,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ed7056d8b18764229449a600669660ba32e4cd406965d828726ee3ed55d9b5d0",
-      "path": "code/test-app/src/usecases/DialogSheetAdaptCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DialogSheetAdaptCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e9841bd7af1e21b12ad023b439650a80bc6d1cd1c6e9c36e21d2f128a8b2e0d7",
       "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
       "rule": "local/form-control-has-label",
@@ -529,22 +521,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0746c911035425c549bd159fb29d0891efea56c2d7c4db6595b2c492e7c684f2",
-      "path": "code/test-app/src/usecases/PopoverCase.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "PopoverCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b0a301d6abb93a1cdb12234fd5b0d533b391be967b3b94d73368f5c65897dc30",
-      "path": "code/test-app/src/usecases/PopoverFocusScopeCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "PopoverFocusScopeCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "cc9bc4c1c538d2c4e377e6f9b1add3309ecd2e3ef5ca8d2191af049b35294214",
       "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
       "rule": "local/form-control-has-label",
@@ -622,14 +598,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "SelectAndroidOnPress test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "81befbf812c93e9bc8185d161ecf0bdc4770514d5c37ca2b5b1f9b6843c34297",
-      "path": "code/test-app/src/usecases/SelectFocusScopeCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectFocusScopeCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {

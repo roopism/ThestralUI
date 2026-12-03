@@ -5,167 +5,91 @@ import {
   ChevronUp,
 } from '@thestralui/local-icons'
 import { useState } from 'react'
-import type { PopoverProps } from 'thestralui'
-import { Button } from '../components/Button'
 import {
   Adapt,
+  Button,
   H1,
-  H2,
-  isWeb,
-  Label,
   Paragraph,
   Popover,
   Sheet,
   XStack,
   YStack,
+  isWeb,
 } from 'thestralui'
 
+const arrows = {
+  left: ChevronLeft,
+  bottom: ChevronDown,
+  top: ChevronUp,
+  right: ChevronRight,
+}
+
 export function PopoverCase() {
-  const [shouldAdapt, setShouldAdapt] = useState(false)
-
+  const [adapt, setAdapt] = useState(false)
   return (
-    <YStack gap="4" padding="4" maxWidth={1200} margin="auto">
-      <YStack gap="2">
-        <H1>Popover Component Tests</H1>
-        <Paragraph>
-          This page contains various Popover components for testing different scenarios.
-        </Paragraph>
-      </YStack>
-
-      <YStack gap="4">
-        <YStack gap="2">
-          <h2>Basic Popover Tests</h2>
-          <XStack gap="2" flex={1} justifyContent="center" alignItems="center">
-            <Demo
-              shouldAdapt={shouldAdapt}
-              placement="left"
-              Icon={ChevronLeft}
-              Name="left-popover"
-              dataTestId="popover-left"
-            />
-            <Demo
-              shouldAdapt={shouldAdapt}
-              placement="bottom"
-              Icon={ChevronDown}
-              Name="bottom-popover"
-              dataTestId="popover-bottom"
-            />
-            <Demo
-              shouldAdapt={shouldAdapt}
-              placement="top"
-              Icon={ChevronUp}
-              Name="top-popover"
-              dataTestId="popover-top"
-            />
-            <Demo
-              shouldAdapt={shouldAdapt}
-              placement="right"
-              Icon={ChevronRight}
-              Name="right-popover"
-              dataTestId="popover-right"
-            />
-          </XStack>
-        </YStack>
-
-        <YStack gap="2">
-          <H2>Simple Popover Test</H2>
-          <SimplePopoverTest />
-        </YStack>
-
-        {!isWeb && (
-          <Button onPress={() => setShouldAdapt(!shouldAdapt)}>
-            Adapt to Sheet: {`${shouldAdapt}`}
-          </Button>
-        )}
-      </YStack>
-    </YStack>
-  )
-}
-
-function Demo({
-  Icon,
-  Name,
-  shouldAdapt,
-  dataTestId,
-  ...props
-}: PopoverProps & {
-  Icon?: any
-  Name?: string
-  shouldAdapt?: boolean
-  dataTestId?: string
-}) {
-  return (
-    <Popover allowFlip stayInFrame offset={15} resize data-testid={dataTestId} {...props}>
-      <Popover.Trigger asChild>
-        <Button icon={Icon} id={`${dataTestId}-trigger`} />
-      </Popover.Trigger>
-
-      {shouldAdapt && (
-        <Adapt when="max-md" platform="touch">
-          <Sheet modal dismissOnSnapToBottom>
-            <Sheet.Container padding="4">
-              <Sheet.Background />
-              <Adapt.Contents />
-            </Sheet.Container>
-            <Sheet.Overlay backgroundColor="shadow-color" />
-          </Sheet>
-        </Adapt>
-      )}
-
-      <Popover.Content
-        borderWidth={1}
-        borderColor="border-color"
-        backgroundColor="background"
-        boxShadow="0 4px 12px shadow-color"
-        transition="100ms"
-        width={300}
-        height={300}
-        y="enter:-10px exit:-10px"
-        opacity="enter:0 exit:0"
-        id={`${dataTestId}-content`}
-      >
-        <Popover.Arrow borderWidth={1} borderColor="border-color" />
-
-        <YStack gap="3">
-          <XStack gap="3">
-            <Label size="3" htmlFor={Name}>
-              Name
-            </Label>
-          </XStack>
-
-          <Popover.Close asChild>
-            <Button
-              id={`${dataTestId}-close`}
-              onPress={() => {
-                /* Custom code goes here, does not interfere with popover closure */
-              }}
+    <YStack p="4" gap="4" items="center">
+      <H1>Popover placements</H1>
+      <XStack gap="2">
+        {(Object.keys(arrows) as (keyof typeof arrows)[]).map((placement) => {
+          const id = 'popover-' + placement
+          return (
+            <Popover
+              key={placement}
+              placement={placement}
+              allowFlip
+              stayInFrame
+              resize
+              offset={15}
             >
-              Submit
-            </Button>
-          </Popover.Close>
-        </YStack>
-      </Popover.Content>
-    </Popover>
-  )
-}
-
-function SimplePopoverTest() {
-  return (
-    <Popover>
-      <Popover.Trigger asChild>
-        <Button id="simple-popover-trigger">Simple Popover</Button>
-      </Popover.Trigger>
-      <Popover.Content id="simple-popover-content">
-        <YStack gap="2">
-          <Paragraph>This is a simple popover</Paragraph>
+              <Popover.Trigger asChild>
+                <Button
+                  id={id + '-trigger'}
+                  icon={arrows[placement]}
+                  aria-label={'Open ' + placement + ' popover'}
+                />
+              </Popover.Trigger>
+              {adapt && (
+                <Adapt when="max-md" platform="touch">
+                  <Sheet modal dismissOnSnapToBottom>
+                    <Sheet.Overlay />
+                    <Sheet.Container>
+                      <Sheet.Background />
+                      <Adapt.Contents />
+                    </Sheet.Container>
+                  </Sheet>
+                </Adapt>
+              )}
+              <Popover.Content
+                id={id + '-content'}
+                width={300}
+                height={300}
+                transition="100ms"
+                y="enter:-10px exit:-10px"
+                opacity="enter:0 exit:0"
+              >
+                <Popover.Arrow />
+                <Paragraph>{placement} placement</Paragraph>
+                <Popover.Close asChild>
+                  <Button id={id + '-close'}>Close</Button>
+                </Popover.Close>
+              </Popover.Content>
+            </Popover>
+          )
+        })}
+      </XStack>
+      <Popover>
+        <Popover.Trigger asChild>
+          <Button id="simple-popover-trigger">Simple Popover</Button>
+        </Popover.Trigger>
+        <Popover.Content id="simple-popover-content">
+          <Paragraph>Independent layer</Paragraph>
           <Popover.Close asChild>
-            <Button size="sm" id="simple-popover-close">
-              Close
-            </Button>
+            <Button id="simple-popover-close">Close</Button>
           </Popover.Close>
-        </YStack>
-      </Popover.Content>
-    </Popover>
+        </Popover.Content>
+      </Popover>
+      {!isWeb && <Button onPress={() => setAdapt(!adapt)}>Adapt to sheet</Button>}
+    </YStack>
   )
 }
 

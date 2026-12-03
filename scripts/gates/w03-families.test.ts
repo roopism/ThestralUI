@@ -30,6 +30,9 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
           version: '1.0.0',
           files: ['index.d.ts'],
           exports: {
+            ...(id === 'button' && {
+              './parts': { types: './index.d.ts', default: './index.js' },
+            }),
             '.': {
               types: './index.d.ts',
               browser: './index.js',
@@ -50,7 +53,7 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
     const suite = 'code/ui/components-test/Button.test.tsx'
     const usage =
       "import { Button as Binding } from 'thestralui'\nBinding({mode:'small'})\n"
-    await put(story, usage)
+    await put(story, usage.replace("from 'thestralui'", "from 'thestralui/parts'"))
     await put(
       suite,
       "import { test } from 'bun:test'\nimport { Button as Binding } from 'thestralui'\ntest('Small', () => Binding({mode:'small'}))\n"

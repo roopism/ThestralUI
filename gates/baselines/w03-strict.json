@@ -1,46 +1,6 @@
 {
   "entries": [
     {
-      "fingerprint": "34093e3d575f5d4a95f90910a57ac245ee3bd87b0c3d06190fcd6490618017e3",
-      "path": "code/bento/src/elements/datepickers/common/useDateAnimation.tsx",
-      "rule": "TS2551",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Property 'years' does not exist on type 'DPCalendar'. Did you mean 'year'?",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "52a7a7b2e3e88dc5185ddd3ba59612dfc3a8e92466f80c2f763d78077ae6aabd",
-      "path": "code/bento/src/elements/datepickers/common/useDateAnimation.tsx",
-      "rule": "TS2551",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Property 'years' does not exist on type 'DPCalendar'. Did you mean 'year'?",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e4a93d8233774249c27735f8016ad38de1e51218dc0e5f1289652361174ce261",
-      "path": "code/bento/src/elements/dialogs/SlidingPopover.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'going' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1bb8720fa6e8170105f793567c27a59dd2ede2030a210ee2c01c55de0f60f96c",
-      "path": "code/bento/src/hooks/useContainerDim.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string | symbol' can't be used to index type 'Dim'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "529d8c126ac5faac81312405f9decddc041a415e60a97eaedfd54b60a2f907d6",
-      "path": "code/bento/src/shells/common/Drawer.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'children' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "12bc6ee17f53c0cd3b0be2febd4bd56e981bca77b979e8ac8497785d04fe4760",
       "path": "code/comparisons/attribute-bundle-gzip.ts",
       "rule": "TS2339",
@@ -6617,8 +6577,8 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7afcee15099350024fbb8c3345d7d41e7d86e04f3940387588a4b2173a06d701",
-      "path": "code/core/core-test/staticResolveKitchenSink.test.ts",
+      "fingerprint": "c18ba108e8342a27e6200242ffa7bf076af55ffa44f6c97e0736e21a6e85f4e0",
+      "path": "code/core/core-test/staticResolveTestApp.test.ts",
       "rule": "TS2345",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Argument of type '{ media: { readonly touchable: { pointer: string; }; readonly hoverable: { hover: string; }; readonly 'max-xxl': { readonly maxWidth: number; }; readonly 'max-xl': {…",
@@ -17769,576 +17729,352 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0236bef492d587f4fd55bb75888f313de7b85081c9fb8905f98b8216c29cfa23",
-      "path": "code/demos/src/AnimationsDemo.tsx",
+      "fingerprint": "5ff46bef50002150185c70f3ae09cd09c56182a2dd44c4915ee6c74678b6a01a",
+      "path": "code/test-app/src/components/TimedRender.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "33b77c89e7449824b3eede596f8da44fde15e681536a0db0ff4bfdcd46925948",
-      "path": "code/demos/src/AnimationsDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'x' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "352fbf54c9dee6f16bbe5f2ff444915e67b376a4563973b808838df8aca299ee",
-      "path": "code/demos/src/MenuDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'item' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "38c0f4e79f84bbfefee38474b8742b0742a449338566f60a4d7a7705a822bbdd",
-      "path": "code/demos/src/TabsAdvancedDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'activeAt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6977a5af1a2db5e2b4c145abc6ddfbb9ba8c04a4ed2e7c8dc1b9b90b136b1cb6",
-      "path": "code/demos/src/TabsAdvancedDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'activeAt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "81b99e42e66f3d802cac0a33270a2257ce3bf0b6ad92480095a763076c1608da",
-      "path": "code/demos/src/TabsAdvancedDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'intentAt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dc5920205344612a5307c32ff988c6bbae0b3e70d8839198f984bf5b3d383e81",
-      "path": "code/demos/src/TabsAdvancedDemo.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'intentAt' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4f10edb4fb13a03b051f1c590961f9e98aa4b955bc0be567d92d947c9672444e",
-      "path": "code/demos/src/TokensDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<{ [key: string]: VariableVal; }> | TokenifyRecord<{}>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "524cec8f6b5eda06a60d3b6910af02def71206507eff147f48d1bdf537c3d457",
-      "path": "code/demos/src/TokensDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<{ [key: string]: VariableVal; }> | TokenifyRecord<{}>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "987d2f88953f7d1fe573641107d174e4c306710d98830c3aca98bf38fccf727c",
-      "path": "code/demos/src/TokensDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<{ [key: string]: VariableVal; }> | TokenifyRecord<{}>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "af23f4801856ad065bf4641d230b341db7b2d0dbbcf0a181682e9f420613a891",
-      "path": "code/demos/src/TokensDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<{}>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c930471d9de5f066eb4d6adfdde1a30ea35cdd6aeb5e8af5e82f6857cb2a1f05",
-      "path": "code/demos/src/TokensDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<{ [key: string]: VariableVal; }> | TokenifyRecord<{}>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6a92e7e6c2ef296b4b2d8455d1dd9820bd905358f36f2b755b6c5e7a12053b04",
-      "path": "code/demos/src/UpdateThemeDemo.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<TokenifyRecord<{}>>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "513a7d1c8d7ee4730b91d6f38bdcecf38f8a4d80e9ef034ef5d6f054d90cb3fb",
-      "path": "code/demos/tests/zstack.snapshot.test.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. Type '{ bc: string; position: \"absolute\"; inset: number; children: Element[]; }' is not assignable to type 'IntrinsicAttributes & Omit<RNThestralUIViewNonStyleProps, never> &…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "545d47168fefa5252ff7a26cae6a20a3dfcdef1d2ecfc4fa6ce3ef00a4b70620",
-      "path": "code/kitchen-sink-shared/src/DemoScreen.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Type '\"3\"' is not assignable to type 'ButtonSize | undefined'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5a53cf7994a2d1a7a756b72940fc3af6a65adfcca9272e730fc72a169be04923",
-      "path": "code/kitchen-sink/src/App.native.tsx",
-      "rule": "TS7016",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Could not find a declaration file for module '@thestralui/native/setup-gesture-handler'. 'code/core/native/setup-gesture-handler/index.js' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ce94b1bb71449a6da48d73aa2b339051ceb9abdc099b9e632c77e1bcfa2d24f2",
-      "path": "code/kitchen-sink/src/App.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'typeof import(\"code/demos/src/index\")'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "94b9a40eb3b4800e1c910e633a9b68d9724217d2272832e0070d7be87a3afb86",
-      "path": "code/kitchen-sink/src/components/TimedRender.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "08b06c2975b274d3d004eec0f258009e61c31a19af5d5f4dd2ec15cd2563eb03",
-      "path": "code/kitchen-sink/src/features/demos/demo-screen.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d206d95d52d5b7e534cb74485ae638e5436ea7c56e9e2559d7c70de1f9843e0d",
-      "path": "code/kitchen-sink/src/features/demos/demo-screen.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7076b1133eeb4a64e240aa307d71c9267460fe6d9892b663c162845eafbd239c",
-      "path": "code/kitchen-sink/src/features/demos/demo-screen.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ AccordionDemo(): Element; AddThemeDemo(): Element; AlertDialogDemo(): Element;…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "db2e62aab0228039dbca3dd8854c0660ad531b47db0d9f0a39b1ca8ec3933f4d",
-      "path": "code/kitchen-sink/src/features/demos/demo-screen.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ Inputs: string; }'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d28e13af70f446af4c1f97967faf8295238fff9dcaf8ddfd55b317c177c7047f",
-      "path": "code/kitchen-sink/src/features/home/TestBuildAButton.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f5cc34845c2a75cb2c6778a7b350fbead2b75673e148aa478643b32b2702b137",
-      "path": "code/kitchen-sink/src/features/home/TestBuildAButton.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fee75361c03e23f1e1bc90eb78542067966e901a91dd1734bcaa02722a5f8df0",
-      "path": "code/kitchen-sink/src/features/home/TestBuildAButton.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2e57d358d298b6cef80f53b0e372f5ff5eb3cffd9475d78aa17fce7639162ecd",
-      "path": "code/kitchen-sink/src/features/testcases/test-screen.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ Inputs: string; }'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1cc0735d63d352b3d70f20c0d6c06a313e0f6736058dcb1ed5810f40fcd4ce98",
-      "path": "code/kitchen-sink/src/usecases/Benchmark.tsx",
+      "fingerprint": "3591feb96a03991d1cabb06debd633302680667886681ca21204b4d023bb1757",
+      "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9911cadbc43b9c2d0b08a3fcec84425101ca11799ad9f244fed93f91e86aebad",
-      "path": "code/kitchen-sink/src/usecases/Benchmark.tsx",
+      "fingerprint": "4825edc8c548344bdb303e74b5b9556f9d6b8686a351b1f0e2c7e82dadcd2e3f",
+      "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'children' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e400e5226366d8150a93cc4fb5b1b3b9c4cc752d43c18ba7ba34a66795b2f424",
-      "path": "code/kitchen-sink/src/usecases/CodeExamplesInput.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1d11b833ef1e1fbca36595ae697147d50ad85f1bda5c9051c33350558e5a4ea9",
-      "path": "code/kitchen-sink/src/usecases/DialogScopedCase.tsx",
+      "fingerprint": "7443c74ef2bc198b0d6014ca204f8c1aac36ef7e3d38696a0d937de5fc8f4243",
+      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5f890371d478ec1cd05e733c53f76560eef91d12d95c9e57fe976e05be6c190a",
-      "path": "code/kitchen-sink/src/usecases/DialogScopedCase.tsx",
+      "fingerprint": "32669552117fafe45f57d6af47d8c30671582ec732ebe2d483107a1ada4a2532",
+      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'shouldAdapt' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b53629fe23a88d5efecd08a361d448166346bc21bc5afc6f8de35e1a9f0dfe3a",
-      "path": "code/kitchen-sink/src/usecases/Example.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e2e7862387257a59adda42320f154325fbf66cd118220f4b09e63b4c034a7996",
-      "path": "code/kitchen-sink/src/usecases/PopoverScopedCase.tsx",
+      "fingerprint": "12fb9393ffe1f840ae7dc9aa9c4903fa00d57bcfecb204502350b3cc53be01a9",
+      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'shouldAdapt' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fe847b692847cb230be425388b6b1889af89f3b5f46b5f5da37b433c7e07f35c",
-      "path": "code/kitchen-sink/src/usecases/PopoverScopedCase.tsx",
+      "fingerprint": "8304624c7698b10f911b35a25afda2949a9ccd0e5fa6ec799a34eadf5f9634b2",
+      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7b0a98850741bec9dd3abedad13ecc68d64290ef75edff68ddaf34e7e75a2679",
-      "path": "code/kitchen-sink/src/usecases/PublicAnimatedNumberCase.tsx",
+      "fingerprint": "0643aefab47fedae1fc2fa41df83fe8e4ab53b8806abeb8f1870aba06cde913c",
+      "path": "code/test-app/src/usecases/PublicAnimatedNumberCase.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"NumberView\"' can't be used to index type 'AnimationDriver<AnimationConfig>'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d9a5a7cb708e30dda51ffce8685854bd1d5c3e27876ae32a5b8b3b29a935a55a",
-      "path": "code/kitchen-sink/src/usecases/SheetDragFadeCase.tsx",
+      "fingerprint": "78144a70a9f55ac791193c941acc69b53f0f63fa419e0ee2c0cd8a8b0bf05c95",
+      "path": "code/test-app/src/usecases/SheetDragFadeCase.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"NumberView\"' can't be used to index type 'AnimationDriver'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0b2cbb262c3b732856d5f8aa5d9933ebff08ebf039c2afbfb7bfa6f3b5574588",
-      "path": "code/kitchen-sink/src/usecases/SheetPressRegressionCase.tsx",
-      "rule": "TS7016",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Could not find a declaration file for module '@thestralui/native/setup-gesture-handler'. 'code/core/native/setup-gesture-handler/index.js' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c2489afc8421a002b2d92a7bc35d6d85bf3fb040ec64aa80a501db0ddfd1bb2e",
-      "path": "code/kitchen-sink/src/usecases/SheetScrollableDrag.tsx",
+      "fingerprint": "714ea15906c7d1ea3f4e071f7bfec99c62f269aa640ab6c0425eb109ec2a5c5b",
+      "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'val' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "709cca07271c90065ab245aa16ad5719e961dd6f99abb5d67b14cdddf0cd9112",
-      "path": "code/kitchen-sink/src/usecases/StyledButtonAnimationAuto.tsx",
+      "fingerprint": "403c8d6649f15989736bea656a768bae93b02cf9e4ad28848f2765a142d18317",
+      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "77c17913b79a1a79e2e311dbddb017a946dbf418c546c4d0d5a8524c82051998",
-      "path": "code/kitchen-sink/src/usecases/StyledButtonAnimationAuto.tsx",
+      "fingerprint": "ac4a8ee1e83d9aed64834e4c1bdc0c080ed42fca7f99c86a156a51c23324ab00",
+      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "919fbf32626d86e31a2c39e0f813f77fe9114f337b2c21014e20c4be52fb429a",
-      "path": "code/kitchen-sink/src/usecases/StyledButtonAnimationAuto.tsx",
+      "fingerprint": "0389c1b7fa4852d51551ca276c89fbd663498179f796734a3ba03f28e09d2120",
+      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9963066178327f9b97722818e03786f9327ab70c9dffeea24a3b615854bc8d2b",
-      "path": "code/kitchen-sink/src/usecases/StyledContextTokens.tsx",
+      "fingerprint": "ae92280f8c4a3c518737d8123d1bbef517b05c88badb56c591d56941455b72f5",
+      "path": "code/test-app/src/usecases/StyledContextTokens.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<TokenifyRecord<{ readonly '0': 0; readonly '1': 4; readonly '2': 8;…",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7980282daca0de84876b7d3b6807e7f8febef381c473865237740a037a210339",
-      "path": "code/kitchen-sink/src/usecases/StyleProp.tsx",
+      "fingerprint": "ffdb7f626d51c825af7dceba86509a946ce90d64f9a1405262d0cc2d970dc119",
+      "path": "code/test-app/src/usecases/StyleProp.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'test' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "855cacb83186d413d00d4af35ec5d1429d607a9c47e00a7ec32f201519f060f4",
-      "path": "code/kitchen-sink/src/usecases/ToggleGroupActiveProps.tsx",
+      "fingerprint": "8178409ede2ffa478f208a7ec54c8eba138ffeb6186d8832140dba06460f8a26",
+      "path": "code/test-app/src/usecases/ToggleGroupActiveProps.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'val' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "49edaf7e1efa76f7d305fc13ddd419a3d7c19b2fd4fe8742ce4195fe6d69acc8",
-      "path": "code/kitchen-sink/src/usecases/ToggleGroupFilledActiveCase.tsx",
+      "fingerprint": "ac2a6d0cbb6d8ef47f9fc32bbdfbd9f8be056ea38bd0490c378662778bbda3e0",
+      "path": "code/test-app/src/usecases/ToggleGroupFilledActiveCase.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'v' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "132b0c23913e0ec29fb51e00e6a195e8d418c96a408cf0850ed3b5a1e7ffb41d",
-      "path": "code/kitchen-sink/src/usecases/ZIndex.tsx",
+      "fingerprint": "cdfdd520448897293b8c5c2bdb000b785e43365f0f520dc94486f9768797e2ba",
+      "path": "code/test-app/src/usecases/ZIndex.tsx",
       "rule": "TS7031",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Binding element 'animationType' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7ae4e39864de1a5e068c5294004ff6fe59dfb042c5ff9c4ade8f9feffa5a7f04",
-      "path": "code/kitchen-sink/tests/Accordion.test.tsx",
+      "fingerprint": "5c44150cab336f6e06d701add0c9d041a8c99b4d45f9325c1cf398e7db136601",
+      "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__accordionFirstFrames\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7f27095e8f4cbef2139e0095e31bc48c11105803559e7a0484905f39c4254690",
-      "path": "code/kitchen-sink/tests/Accordion.test.tsx",
+      "fingerprint": "b6b1666af769df70a54c43f733399229160fb2072349f7a63566fbc305ff12ec",
+      "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__accordionFirstFrames\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a56d72fefb8c17891238d85e6d37e915ad0ef390f494f24d3c70871d2642d8e4",
-      "path": "code/kitchen-sink/tests/Accordion.test.tsx",
+      "fingerprint": "7eafd1ad4255c691bc4fb5a53fe8887b86e25346a95e890ae6407849799b16a2",
+      "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__accordionFirstFrames\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b07badd2ce0f6b1c5b6e6545863904fa546c4985406c0e8856d715604cd0ba83",
-      "path": "code/kitchen-sink/tests/Accordion.test.tsx",
+      "fingerprint": "dc3062c04899858cef122c157ddd011d5926121e4d522f36259734bb880edfe5",
+      "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__accordionFirstFrames\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2c5a73801ce2a8faf12b2c59c7825b440e12f877e95793b685fbee9b1fa44a43",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "7b7b411a840c48951e3fe53883157fb20799ec2b31e89f78ea54ccd85f698f48",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__enterExitFrames' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b20cbd6417c8b926fa1575484ba083396f9017fac1f56e4dd754aae11dc66dfd",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "66f7677f3722dbfbb9226be81f809ad0db98da0ed0a716964a839b3a7e61eef4",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__enterExitReady' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ba7a655d3369eaf3a1369cf2fbb2c911acfc3c1c26a8d09e8134f5a68f40f0fb",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "184da5ef026b98ca21825eeac6912388048c81d60f9344ec11da2c2deca91e3c",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__enterExitFrames' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f5686729783f850b9a30382a4eae3ee54ff25ebeb0f290ee2baab319a621edbd",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "94b5ce67d423377c06164c8d28c4428a263d287fddb0b4ecc8ea128c0cf134c5",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__enterExitFrames' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f7f617252d6c3a89fb4381c83ff67f5f2c1c3407b0c85fc510da44e3ec3d879f",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "4483d8e5acce48446bfe13eb03270980b7356e233f179ea4827f99d962cd4b95",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__enterExitReady' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "89664046476480fe49ea64d9f1cc429d3b4d58d8e966bb3911453706eaddf1da",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "b7d75816584c14985813f5f135c2ca76c39fcb08bfea115fe78591dfa1e79364",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'v' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "da4ebb10448b91a57aeb8d489fddfafe51a64b16976d3b0d208e915680018729",
-      "path": "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx",
+      "fingerprint": "83cb0557c217bf5efa48f0ed08bdb749bfff6002dbbecf002c125d533bd31df0",
+      "path": "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'v' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "897e12b2e2b9423aedab7320f6f545a9432f00bc7f91337fbb34cf699081227c",
-      "path": "code/kitchen-sink/tests/AvoidRerendersHover.animated.test.tsx",
+      "fingerprint": "ba68ac29efca24a9230a73076de7f29831c13d1a41f98c0975662427484b5015",
+      "path": "code/test-app/tests/AvoidRerendersHover.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__commits' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "905634a6dd1110eb13fa0e4672cca4c09795de42380ffec520802dbef3d404fa",
-      "path": "code/kitchen-sink/tests/DialogPresenceCompletion.animated.test.tsx",
+      "fingerprint": "14cf7475cd3c7dd43c0e3c1f2d60bd1da06ea748a3460ff4a53d67f44d6e9fcb",
+      "path": "code/test-app/tests/DialogPresenceCompletion.animated.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__dialogPresenceEvents' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b84914197ce9247fd9d31d89ae639203b0457ff6fa23c7410c2e44d2dae90cf5",
-      "path": "code/kitchen-sink/tests/DialogPresenceCompletion.animated.test.tsx",
+      "fingerprint": "fb2bb28469b67b1d7d3c26f7be9a0acd8712d057a8c217469d062f19e2f53baa",
+      "path": "code/test-app/tests/DialogPresenceCompletion.animated.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'event' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "71ef9249151c1b5f1401297158617fcd7f3747fc06b9cc43bb03f6f3a6a16ef4",
-      "path": "code/kitchen-sink/tests/DOMNodeAPIs.test.tsx",
+      "fingerprint": "607eaf9e58b58b7168d6a91848c057b2ed4658e540f3f120403cb5ade4e823a7",
+      "path": "code/test-app/tests/DOMNodeAPIs.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'page' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "19fec2872c69ab018bb322e5ff07d40b1b3bb1cd18760681e93ccb218ed518b7",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "cdfe3ef9cf466931dcf7c24069b92d012e8a2edbb4bd7a74ddd3f371cb8c30a6",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'b' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "35eabf5ed9f67b3feb316600599f06468c1c555ed22b7a85479e4e2c0e72be87",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "15ab48e00cd10a65f692efe2559eb2988f2b683ec70dab2410b0dc91055bb1f7",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'a' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "edcbbbeec551bb9d3ad2fdde426f2e3d44cf4fc62e10b7f5d386cf1ea8504f84",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "a394b598827bca8160555858612a8933726a082a4afaeb20bf1ab47ce67ab1f8",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'opacity' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3e813d478fcc77e988e217678f6a95612bf5f390cfb468ec6fe61f46218e7b11",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "3b2de99be03ddcd3c0e4ebabee9ce1f75833f766a56e65b07e31a53f43ff0534",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__popoverHoverCloseTiming\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "52a55ef183a52cb1a63d4c8106f79b0da97129c86458407836184d76a405f628",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "448c63dcc7a1dac9952a6a959325148f1e997b42122b022ea7d4dbb05a1dcf50",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__popoverHoverCloseTiming\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8e196b3f36a4d707e4e3564059fc253c0461a4f8dbcbf8bb6d8ad29bef64a3f0",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "702a1d619e08b2061b4091d9d1cfbb16a9e71ff8af727d2bbd5b9aac74dc7718",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__popoverHoverOpenTiming\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e7f628e7d64376574db5c4545dc9dbf0846d6b315994c30a62c148d4f596ba08",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "67a18c461a95e5d8d354cfa9b9f5a667364fbd617f7e599a9e10e6e782dcf0be",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__popoverHoverOpenTiming\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e9cd50b8056e239d40d29ab0fcb0ad8506a8e194b7bc166fb20eb69673a6ff82",
-      "path": "code/kitchen-sink/tests/PopoverHoverable.test.tsx",
+      "fingerprint": "5733e089f7a7fbd892f15f49d32641b1ccc27fa29023a71f667482e1a0fda4c7",
+      "path": "code/test-app/tests/PopoverHoverable.test.tsx",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type '\"__popoverHoverCloseTiming\"' can't be used to index type 'typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "464002b0721f85f64f65ea6d39bea69040abe7a6bd3dc10b428eed204139eeb2",
-      "path": "code/kitchen-sink/tests/RovingFocus.test.tsx",
+      "fingerprint": "afbb8fcd091604346321a660450391cbac00ad8c3ec5d544e0e9248490b5d21c",
+      "path": "code/test-app/tests/RovingFocus.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'page' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9b9a7b3ba379b9883db4148c695fdc1c798df208e8326cf8e858df3961768534",
-      "path": "code/kitchen-sink/tests/SelectRenderBudget.test.tsx",
+      "fingerprint": "1ae35793ab66b11b9b2ab0c979de42a622e5ef98b3251a11c795c51bdc3b5eff",
+      "path": "code/test-app/tests/SelectRenderBudget.test.tsx",
       "rule": "TS2339",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Property '__selectRenders' does not exist on type 'Window & typeof globalThis'.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "601ca190135a0fa965d1146083b7d1d8a12dae245974a49bcb7ba37ccfa57a54",
-      "path": "code/kitchen-sink/tests/TooltipToolbarRow.animated.test.tsx",
+      "fingerprint": "639663be385bb1053f7ba304d00dbee1713e4df3f605c517e91d7b7a2d8c93fc",
+      "path": "code/test-app/tests/TooltipToolbarRow.animated.test.tsx",
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Parameter 'page' implicitly has an 'any' type.",
@@ -23617,7 +23353,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "62a7865751704a44bccd4ae51a7743627f30d529ebcdc6ca2c156e6d58e88a62",
+      "fingerprint": "629218294253a9072125e7fbb65e5fcb948c2e2660c62d4194ba872b0d9f6357",
       "path": "code/ui/components-test/Button.native.test.tsx",
       "rule": "TS2322",
       "owner": "thestral-ui",
@@ -23633,7 +23369,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "df17a9171bcb1bb07842b9409473f789c505fcb807cf41f43617fcca0c9d80d0",
+      "fingerprint": "62a7865751704a44bccd4ae51a7743627f30d529ebcdc6ca2c156e6d58e88a62",
       "path": "code/ui/components-test/Button.native.test.tsx",
       "rule": "TS2322",
       "owner": "thestral-ui",

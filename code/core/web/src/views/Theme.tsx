@@ -68,7 +68,7 @@ const ActiveTheme = createRefComponent(function ActiveTheme(
 
   let finalChildren = disableDirectChildTheme
     ? Children.map(props.children, (child) =>
-        passThrough || !isValidElement(child)
+        passThrough || !isValidElement(child) || child.type === React.Fragment
           ? child
           : cloneElement(child, { ['data-disable-theme']: true } as any)
       )

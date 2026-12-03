@@ -120,7 +120,6 @@ test.describe('Select Keyboard Navigation', () => {
     await expect(appleItem).toBeFocused()
   })
 
-  // tests for selects with default/initial values (like the demo page)
   test('default value select: selected item is focused on first open', async ({
     page,
   }) => {

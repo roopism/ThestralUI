@@ -6,12 +6,12 @@ import { AlignLeft, AlignCenter, AlignRight } from '@thestralui/local-icons'
 /**
  * Tests two patterns of combining ToggleGroup + XGroup:
  *
- * Pattern A: XGroup.Item wraps ToggleGroup.Item (demo pattern)
+ * Pattern A: XGroup.Item wraps ToggleGroup.Item
  * - XGroup provides border radius management
  * - ToggleGroup.Item handles toggle logic
  * - Radius styles should flow from XGroup.Item to ToggleGroup.Item
  *
- * Pattern B: ToggleGroup.Item asChild wraps XGroup.Item (showcase pattern)
+ * Pattern B: ToggleGroup.Item asChild wraps XGroup.Item
  * - ToggleGroup.Item uses asChild to delegate rendering to XGroup.Item
  * - XGroup.Item wraps Button which renders the visual element
  * - Press events must flow from ToggleGroup.Item through XGroup.Item to Button

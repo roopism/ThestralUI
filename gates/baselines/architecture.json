@@ -553,14 +553,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9bcbc831944d1d99cbb27ef6cca9a86ef4a19d65de0ce880846a120e433a52a6",
-      "path": "code/test-app/src/usecases/AnimationComprehensiveCase.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: getComputedStyle(elementRef.current)",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "c54c140f76680a50d69b483cc1f9a7e14a3e029a19fb2b8f1bf54157a012f6e4",
       "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "S-11",
@@ -574,30 +566,6 @@
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dbd32fab0bfc6f150093a1fa05accf016e7a45d10dd401e636c97adc2cad41d1",
-      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: document.addEventListener",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "50003a81ebba01619978405734f7ba482779307e1a3b0c2159ad05d55fcf590a",
-      "path": "code/test-app/src/usecases/DialogFocusScopeDebug.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: document.removeEventListener",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6c44ee4bdd12816051627b9ec6828cc1c3cd98fbb14c2a60c7b822b512d71005",
-      "path": "code/test-app/src/usecases/DialogScopedCase.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: window.location",
       "expires": "2027-03-01"
     },
     {
@@ -617,14 +585,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ad8b043863cf54d1770b8f7f8516de7619995a0d4221c8039e0b4400c8336753",
-      "path": "code/test-app/src/usecases/PopoverScopedCase.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: window.location",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "01e75f170e862c42abd3d6c20c0fc92ca427776fc9ea3c929df54b37ad363257",
       "path": "code/test-app/src/usecases/PressStyleScrollStuck.tsx",
       "rule": "S-11",
@@ -638,14 +598,6 @@
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "9e42c05eae28b8fa2fd3e19bc615ed039b8302156e7a1ba9bc87dd0240ddc93f",
-      "path": "code/test-app/src/usecases/ScrollViewRefCase.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: native DOM access: node instanceof HTMLElement",
       "expires": "2027-03-01"
     },
     {
@@ -718,38 +670,6 @@
       "rule": "S-11",
       "owner": "thestral-ui",
       "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "067329edbabfdf698849933fe720674715f0bbbbd0353d109e25284b1f721159",
-      "path": "code/packages/logo/src/LogoWords.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "The shared logo package schedules browser interaction and seasonal state updates. Separate browser scheduling while retaining its native rendering behavior. Site: native DOM access: window.removeEventListener",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "95760de4eb6fa963a75bcaef3b675d8ea0028fa8eadb95031bc4a122310caee7",
-      "path": "code/packages/logo/src/LogoWords.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "The shared logo package schedules browser interaction and seasonal state updates. Separate browser scheduling while retaining its native rendering behavior. Site: native DOM access: window.addEventListener",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ddb5b004486ee71c1d291b7608570e19465d8b881f4b213a039ec857f105d735",
-      "path": "code/packages/logo/src/LogoWords.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "The shared logo package schedules browser interaction and seasonal state updates. Separate browser scheduling while retaining its native rendering behavior. Site: native DOM access: window.requestIdleCallback",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "bba2168f3dea64dfca98e3b757cbfff70c7bff11e415f4a1e2bb01e553734324",
-      "path": "code/packages/logo/src/SeasonProvider.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "The shared logo package schedules browser interaction and seasonal state updates. Separate browser scheduling while retaining its native rendering behavior. Site: native DOM access: window as any",
       "expires": "2027-03-01"
     },
     {

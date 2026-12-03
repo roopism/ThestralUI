@@ -170,3 +170,18 @@ test.describe('ToggleGroup + XGroup integration', () => {
     })
   })
 })
+
+test('XGroup lays out items horizontally and YGroup lays them out vertically', async ({
+  page,
+}) => {
+  await page.goto('/?test=GroupFixture')
+  const left = await page.getByRole('button', { name: 'Left', exact: true }).boundingBox()
+  const right = await page
+    .getByRole('button', { name: 'Right', exact: true })
+    .boundingBox()
+  const first = await page.getByText('First entry', { exact: true }).boundingBox()
+  const second = await page.getByText('Second entry', { exact: true }).boundingBox()
+  if (!left || !right || !first || !second) throw Error('Group item has no layout box')
+  expect(left.x + left.width).toBeLessThanOrEqual(right.x)
+  expect(first.y + first.height).toBeLessThanOrEqual(second.y)
+})

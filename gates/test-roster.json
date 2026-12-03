@@ -2623,7 +2623,7 @@
         "Surface: nothing on by default, facets opt-in, level re-binds the theme"
       ],
       "code/test-app/tests/SwitchStyled.test.tsx": [
-        "styled Switch demo renders and toggles without errors"
+        "styled Switch renders and toggles without errors"
       ],
       "code/test-app/tests/TabsActivation.test.tsx": [
         "tab button edges are not rounded",
@@ -2781,7 +2781,8 @@
         "ToggleGroup + XGroup integration > Pattern A: XGroup.Item wraps ToggleGroup.Item > clicking item changes toggle value",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > XGroup properly applies radius styles through asChild chain",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking different items changes selection",
-        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value"
+        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value",
+        "XGroup lays out items horizontally and YGroup lays them out vertically"
       ],
       "code/test-app/tests/TooltipFocus.test.tsx": [
         "opens a focus-enabled tooltip when its trigger receives keyboard focus"
@@ -3981,7 +3982,7 @@
         "Surface: nothing on by default, facets opt-in, level re-binds the theme"
       ],
       "code/test-app/tests/SwitchStyled.test.tsx": [
-        "styled Switch demo renders and toggles without errors"
+        "styled Switch renders and toggles without errors"
       ],
       "code/test-app/tests/TabsActivation.test.tsx": [
         "tab button edges are not rounded",
@@ -4139,7 +4140,8 @@
         "ToggleGroup + XGroup integration > Pattern A: XGroup.Item wraps ToggleGroup.Item > clicking item changes toggle value",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > XGroup properly applies radius styles through asChild chain",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking different items changes selection",
-        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value"
+        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value",
+        "XGroup lays out items horizontally and YGroup lays them out vertically"
       ],
       "code/test-app/tests/TooltipFocus.test.tsx": [
         "opens a focus-enabled tooltip when its trigger receives keyboard focus"
@@ -5141,7 +5143,7 @@
         "Surface: nothing on by default, facets opt-in, level re-binds the theme"
       ],
       "code/test-app/tests/SwitchStyled.test.tsx": [
-        "styled Switch demo renders and toggles without errors"
+        "styled Switch renders and toggles without errors"
       ],
       "code/test-app/tests/TabsActivation.test.tsx": [
         "tab button edges are not rounded",
@@ -5299,7 +5301,8 @@
         "ToggleGroup + XGroup integration > Pattern A: XGroup.Item wraps ToggleGroup.Item > clicking item changes toggle value",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > XGroup properly applies radius styles through asChild chain",
         "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking different items changes selection",
-        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value"
+        "ToggleGroup + XGroup integration > Pattern B: ToggleGroup.Item asChild wraps XGroup.Item > clicking item changes toggle value",
+        "XGroup lays out items horizontally and YGroup lays them out vertically"
       ],
       "code/test-app/tests/TooltipFocus.test.tsx": [
         "opens a focus-enabled tooltip when its trigger receives keyboard focus"
@@ -7764,7 +7767,7 @@
         "static-resolve entry > resolves text styles when isText or isInput is configured",
         "static-resolve entry > resolves theme tokens for web element"
       ],
-      "code/core/core-test/staticResolveKitchenSink.test.ts": [
+      "code/core/core-test/staticResolveTestApp.test.ts": [
         "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > resolves test-app real-world component styles",
         "test-app static-resolve benchmark & validation > times a cold 1k-element resolveStatic batch"
@@ -10718,8 +10721,8 @@
         "Button native text > passes root text styles and shorthands to wrapped text",
         "Button native text > responder press fallback respects external press ownership",
         "Button native text > uses responder events for real press handlers when RNGH is enabled",
-        "copied Button skin native behavior > delayed press callbacks receive the grant event with its nativeEvent",
-        "copied Button skin native behavior > handles a press and removes disabled press responders"
+        "public Button skin native behavior > delayed press callbacks receive the grant event with its nativeEvent",
+        "public Button skin native behavior > handles a press and removes disabled press responders"
       ],
       "code/ui/components-test/Checkbox.native.test.tsx": [
         "toggles a directly styled checkbox on native"

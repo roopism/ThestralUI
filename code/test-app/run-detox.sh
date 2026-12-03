@@ -85,11 +85,11 @@ check_prerequisites() {
     echo ""
   fi
 
-  # iOS directory (expo prebuild)
-  if [ "$PLATFORM" = "ios" ] && [ ! -d "ios" ]; then
-    echo "No ios/ directory found. Running expo prebuild..."
-    npx expo prebuild --platform ios
-    echo ""
+  if [ ! -d "$PLATFORM" ]; then
+    npx expo prebuild --platform "$PLATFORM"
+  fi
+  if [ "$PLATFORM" = "android" ]; then
+    bash scripts/prepare-detox-android.sh
   fi
 }
 TEST_FILTER="${2:-}"  # optional test name filter

@@ -106,6 +106,7 @@ function MixedMenu() {
         {['First', 'Second'].map((name) => (
           <Menu.Trigger
             key={name}
+            data-testid={`mixed-${name}`}
             onMouseEnter={(event) => {
               if (open) {
                 event.preventDefault()
@@ -120,7 +121,7 @@ function MixedMenu() {
               if (!open) setLabel(name)
             }}
           >
-            <Button data-testid={`mixed-${name}`}>{name} menu</Button>
+            <Text>{name} menu</Text>
           </Menu.Trigger>
         ))}
         <Menu.TriggerGroup>

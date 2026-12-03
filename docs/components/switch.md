@@ -34,7 +34,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| styled Switch demo renders and toggles without errors | [SwitchStyled.test.tsx](../../code/test-app/tests/SwitchStyled.test.tsx) |
+| styled Switch renders and toggles without errors | [SwitchStyled.test.tsx](../../code/test-app/tests/SwitchStyled.test.tsx) |
 
 ## Tokens
 

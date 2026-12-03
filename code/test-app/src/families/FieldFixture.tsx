@@ -1,5 +1,10 @@
-import { Field, Input, YStack } from 'thestralui'
+import { Field, FieldStyledContext, Input, YStack, styled } from 'thestralui'
 import { FixtureFieldInput } from '../usecases/FieldFixtureParts'
+
+const ValidationMessage = styled(Field.Error, {
+  context: FieldStyledContext,
+  variants: { invalid: { true: { color: 'red-700' } } },
+})
 
 export function FieldFixture() {
   return (
@@ -15,7 +20,7 @@ export function FieldFixture() {
       >
         <Field.Label>Contact address</Field.Label>
         <FixtureFieldInput placeholder="Contact address" />
-        <Field.Error />
+        <ValidationMessage />
       </Field>
       <Input aria-label="Next field" placeholder="Next field" />
     </YStack>
