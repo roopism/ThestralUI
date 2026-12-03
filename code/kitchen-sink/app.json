@@ -41,7 +41,6 @@
       "./plugins/detox-metro-port",
       "./plugins/detox-skip-splash",
       "./plugins/detox-open-url",
-      "./plugins/op-sqlite-modules",
       [
         "expo-splash-screen",
         {
