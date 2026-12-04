@@ -18,6 +18,13 @@ export const ButtonFrame = styled(View, {
   justifyContent: 'center',
 
   variants: {
+    variant: {
+      soft: {
+        width: '100%',
+        borderWidth: 1,
+        borderStyle: 'solid',
+      },
+    },
     disabled: {
       true: {
         pointerEvents: 'none',

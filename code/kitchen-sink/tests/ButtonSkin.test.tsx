@@ -80,6 +80,9 @@ for (const theme of ['light', 'dark'] as const) {
       surface.getByLabel('Region'),
       surface.getByRole('slider'),
       surface.getByLabel('Pin'),
+      surface.getByRole('switch', { name: 'Updates' }),
+      surface.getByRole('tab', { name: 'Upcoming' }),
+      surface.getByTestId('stroke-panel'),
     ]
     const luminance = (css: string) => {
       const channels = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(css)

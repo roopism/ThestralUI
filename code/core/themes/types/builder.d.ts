@@ -321,7 +321,7 @@ export type DefaultRecipe = {
 export type Ramp<PaletteName extends string = Palette> = Record<`color-${Level | 5 | 6 | 7 | 8 | 9 | 10 | 11}`, `${PaletteName}-${Shade}`>;
 export declare function rampReversed(scheme: Scheme, scale?: ThemeScale<string>): boolean;
 export declare function ramp<const PaletteName extends string>(palette: PaletteName, scheme: Scheme, scale?: ThemeScale<string>): Ramp<PaletteName>;
-export declare function fromShades<const PaletteName extends string, TokenName extends string>(palette: PaletteName, scale: ThemeScale<TokenName>): Record<keyof ThemeScale, `${PaletteName}-${Shade}` | TokenName>;
+export declare function fromShades<const PaletteName extends string, TokenName extends string>(palette: PaletteName, scale: ThemeScale<TokenName>): Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName>;
 export type PaletteRecipe = {
     scheme: Scheme;
     palette: string;

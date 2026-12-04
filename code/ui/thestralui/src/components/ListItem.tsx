@@ -76,8 +76,6 @@ const listItemIconPx = (size: unknown, scaleIcon = 1): number | undefined => {
 const outlined = {
   backgroundColor: 'transparent hover:transparent press:transparent disabled:transparent',
   borderWidth: 1,
-  borderColor:
-    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
 } as const
 
 export const ListItemFrame = styled(ListItemBehaviorFrame, {
@@ -85,7 +83,8 @@ export const ListItemFrame = styled(ListItemBehaviorFrame, {
   displayName: 'ListItem',
   backgroundColor:
     'background hover:background-hover press:background-press disabled:background/50',
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
+  borderColor:
+    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
   color: 'color',
   cursor: 'default',
 

@@ -82,7 +82,8 @@ export const SliderThumbFrame = styled(UiSlider.Thumb, {
   borderWidth: 2,
   borderColor:
     'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
-  backgroundColor: 'background hover:background-hover press:background-press',
+  backgroundColor:
+    'background hover:background-hover press:background-press disabled:background/45',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:2px',
   outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',

@@ -106,7 +106,6 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
         opacity: 'disabled:1',
       },
       soft: {
-        width: '100%',
         backgroundColor: 'background disabled:background/45',
         borderColor: 'border-color disabled:border-color-disabled',
         opacity: 'disabled:1',

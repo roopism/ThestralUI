@@ -7,6 +7,9 @@ import {
   RadioGroup,
   Select,
   Slider,
+  Surface,
+  Switch,
+  Tabs,
   Text,
   ToggleGroup,
   View,
@@ -119,6 +122,20 @@ export const ButtonSkin = () => {
         <ToggleGroup type="single" disabled>
           <ToggleGroup.Item value="pinned" aria-label="Pin" />
         </ToggleGroup>
+        <Switch disabled borderWidth={1} aria-label="Updates">
+          <Switch.Thumb />
+        </Switch>
+        <Tabs defaultValue="current">
+          <Tabs.List aria-label="Bookings">
+            <Tabs.Tab value="current">Current</Tabs.Tab>
+            <Tabs.Tab value="upcoming" disabled borderWidth={1}>
+              Upcoming
+            </Tabs.Tab>
+          </Tabs.List>
+        </Tabs>
+        <Surface outlined interactive aria-disabled testID="stroke-panel">
+          <Text>Summary</Text>
+        </Surface>
       </YStack>
 
       <Button testID="button-skin-wrapped">Wrapped string text</Button>

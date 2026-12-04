@@ -4,6 +4,7 @@ import type { GetProps, ThestralUIComponentPropsBaseBase } from '@thestralui/web
 import type { FunctionComponent, JSX, ReactNode } from 'react';
 export declare const ButtonFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
     disabled?: boolean | undefined;
+    variant?: "soft" | undefined;
 }, import("@thestralui/web").StaticConfigPublic>;
 export declare const ButtonText: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {}, import("@thestralui/web").StaticConfigPublic>;
 export type ButtonIconProps = {

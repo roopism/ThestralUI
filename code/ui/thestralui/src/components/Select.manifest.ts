@@ -14,6 +14,7 @@ export const manifest = {
     'border-color-hover',
     'outline-color',
     'color',
+    'placeholder-color',
     'color-10',
   ],
   native: [

@@ -144,10 +144,10 @@ const selectNativeSize = {
 const SelectNative = styled(SizableText, {
   displayName: 'SelectNative',
   render: 'select',
-  backgroundColor: 'background hover:background-hover',
+  backgroundColor: 'background hover:background-hover disabled:background/45',
   borderColor: 'border-color disabled:border-color-disabled',
   borderWidth: 1,
-  color: 'color',
+  color: 'color disabled:placeholder-color',
   outlineWidth: 0,
   userSelect: 'none',
   backgroundImage: `${nativeChevronStroke(45)}, ${nativeChevronStroke(-45)}`,
@@ -169,7 +169,8 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
   maxWidth: '100%',
   overflow: 'hidden',
   flexWrap: 'nowrap',
-  backgroundColor: 'background hover:background-hover press:background-press',
+  backgroundColor:
+    'background hover:background-hover press:background-press disabled:background/45',
   borderColor: 'border-color hover:border-color-hover disabled:border-color-disabled',
   borderWidth: 1,
   justifyContent: 'space-between',
@@ -239,7 +240,7 @@ export const SelectItem = styled(SelectBehavior.Item, {
   outlineOffset: -1,
   borderRadius: 6,
   backgroundColor: 'hover:background-hover press:background-press focus:background-focus',
-  outlineColor: 'focus-visible:outline-color',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:1px',
   variants: {
