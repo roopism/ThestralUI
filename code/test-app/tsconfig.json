@@ -45,6 +45,9 @@
       "path": "../ui/breadcrumbs"
     },
     {
+      "path": "../ui/empty"
+    },
+    {
       "path": "../ui/skeleton"
     },
     {

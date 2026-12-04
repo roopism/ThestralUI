@@ -1942,6 +1942,7 @@
         "@thestralui/core": "workspace:*",
         "@thestralui/dialog": "workspace:*",
         "@thestralui/dismissable": "workspace:*",
+        "@thestralui/empty": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
         "@thestralui/focus-scope": "workspace:*",
         "@thestralui/font-inter": "workspace:*",
@@ -2565,14 +2566,13 @@
       },
     },
     "code/ui/components-test": {
-      "name": "@thestralui/components-test",
-      "version": "3.3.3",
       "devDependencies": {
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
         "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/chip": "workspace:*",
+        "@thestralui/empty": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -2581,9 +2581,11 @@
         "vitest": "4.1.11",
         "vitest-axe": "^0.1.0",
       },
+      "name": "@thestralui/components-test",
       "peerDependencies": {
         "react": ">=19",
       },
+      "version": "3.3.3",
     },
     "code/ui/context-menu": {
       "name": "@thestralui/context-menu",
@@ -2697,6 +2699,21 @@
       "peerDependencies": {
         "react": ">=19",
         "react-dom": "*",
+      },
+    },
+    "code/ui/empty": {
+      "name": "@thestralui/empty",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/constants": "workspace:*",
+        "@thestralui/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
       },
     },
     "code/ui/fast-list": {
@@ -3813,6 +3830,7 @@
         "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/chip": "workspace:*",
         "@thestralui/config": "workspace:*",
+        "@thestralui/empty": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
         "@thestralui/skeleton": "workspace:*",
         "react": "19.3.0",
@@ -5133,6 +5151,8 @@
     "@thestralui/dom": ["@thestralui/dom@workspace:code/core/dom"],
 
     "@thestralui/element": ["@thestralui/element@workspace:code/packages/element"],
+
+    "@thestralui/empty": ["@thestralui/empty@workspace:code/ui/empty"],
 
     "@thestralui/eslint-plugin": ["@thestralui/eslint-plugin@workspace:code/core/eslint-plugin"],
 

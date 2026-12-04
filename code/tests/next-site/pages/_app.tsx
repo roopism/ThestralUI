@@ -13,6 +13,10 @@ import { ThestralUIProvider } from 'thestralui'
 import Head from 'next/head'
 import config from '../thestralui.config'
 
+if (process.env.NODE_ENV === 'production') {
+  require('../public/extracted-rules.css')
+}
+
 Error.stackTraceLimit = Number.POSITIVE_INFINITY
 
 // prevent next.js from prefetching stuff

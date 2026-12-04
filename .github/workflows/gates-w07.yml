@@ -14,6 +14,7 @@ jobs:
 
   reports:
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    container: ${{ matrix.runner == 'playwright' && ((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && !vars.LINUX_RUNS_ON || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -22,6 +23,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Prepare the browser container for Git and Firefox
+        if: matrix.runner == 'playwright' && runner.environment == 'github-hosted'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          chown "$(id -u)" "$HOME"
       - uses: ./.github/actions/install
       - name: Install the comparison fixture's pinned dependencies
         if: matrix.runner == 'vitest'
@@ -85,6 +91,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: browser-differences-${{ github.sha }}
+          retention-days: 7
           path: test-results/integrity/playwright-*/suite-*/**/*-actual.png
           if-no-files-found: error
 

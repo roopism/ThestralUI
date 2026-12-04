@@ -1774,6 +1774,7 @@
         "ChipFixture renders without errors",
         "ContextMenuFixture renders without errors",
         "DialogFixture renders without errors",
+        "EmptyFixture renders without errors",
         "FieldFixture renders without errors",
         "FormsFixture renders without errors",
         "GlassFixture renders without errors",
@@ -2929,6 +2930,10 @@
         "Dialog-dark-phone",
         "Dialog-light-desktop",
         "Dialog-light-phone",
+        "Empty-dark-desktop",
+        "Empty-dark-phone",
+        "Empty-light-desktop",
+        "Empty-light-phone",
         "Field-dark-desktop",
         "Field-dark-phone",
         "Field-light-desktop",
@@ -3089,6 +3094,7 @@
         "dialog opens with a name and returns to its trigger",
         "dialog renders its live example",
         "dismissable renders its live example",
+        "empty wraps large text in RTL and its action works from the keyboard",
         "ensure-flexed renders its live example",
         "field renders its live example",
         "fieldset renders its live example",
@@ -3256,6 +3262,7 @@
         "ChipFixture renders without errors",
         "ContextMenuFixture renders without errors",
         "DialogFixture renders without errors",
+        "EmptyFixture renders without errors",
         "FieldFixture renders without errors",
         "FormsFixture renders without errors",
         "GlassFixture renders without errors",
@@ -4441,6 +4448,7 @@
         "ChipFixture renders without errors",
         "ContextMenuFixture renders without errors",
         "DialogFixture renders without errors",
+        "EmptyFixture renders without errors",
         "FieldFixture renders without errors",
         "FormsFixture renders without errors",
         "GlassFixture renders without errors",
@@ -5590,6 +5598,10 @@
         "Dialog-dark-phone",
         "Dialog-light-desktop",
         "Dialog-light-phone",
+        "Empty-dark-desktop",
+        "Empty-dark-phone",
+        "Empty-light-desktop",
+        "Empty-light-phone",
         "Field-dark-desktop",
         "Field-dark-phone",
         "Field-light-desktop",
@@ -5926,6 +5938,10 @@
         "Dialog-dark-phone",
         "Dialog-light-desktop",
         "Dialog-light-phone",
+        "Empty-dark-desktop",
+        "Empty-dark-phone",
+        "Empty-light-desktop",
+        "Empty-light-phone",
         "Field-dark-desktop",
         "Field-dark-phone",
         "Field-light-desktop",
@@ -11088,6 +11104,13 @@
       ],
       "code/ui/components-test/DebugProfile.web.test.tsx": [
         "debug=\"profile\" renders in development when no profiling timer is installed"
+      ],
+      "code/ui/components-test/Empty.native.test.tsx": [
+        "native readers reach the heading and action while the illustration stays decorative",
+        "native slots inherit size and respond to light, dark and nested themes"
+      ],
+      "code/ui/components-test/Empty.web.test.tsx": [
+        "a list item exposes a labelled group, heading, description and action"
       ],
       "code/ui/components-test/EnsureFlexed.web.test.tsx": [
         "the sizing text in EnsureFlexed is hidden from assistive technology"
