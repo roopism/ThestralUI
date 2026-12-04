@@ -781,7 +781,7 @@
     },
     "@thestralui/button#useButton": {
       "gzip": 33590,
-      "brotli": 34490,
+      "brotli": 34470,
       "probe": "function"
     },
     "@thestralui/button/package.json": {
@@ -6150,7 +6150,7 @@
     },
     "@thestralui/list-item#useListItem": {
       "gzip": 36328,
-      "brotli": 37267,
+      "brotli": 37190,
       "probe": "function"
     },
     "@thestralui/list-item/package.json": {
@@ -9465,8 +9465,8 @@
       "probe": "object"
     },
     "@thestralui/text#wrapChildrenInText": {
-      "gzip": 480,
-      "brotli": 469,
+      "gzip": 444,
+      "brotli": 429,
       "probe": "function"
     },
     "@thestralui/text/package.json": {
@@ -11863,7 +11863,7 @@
     },
     "@thestralui/ui#useListItem": {
       "gzip": 36367,
-      "brotli": 37270,
+      "brotli": 37259,
       "probe": "function"
     },
     "@thestralui/ui#useMedia": {
@@ -12032,8 +12032,8 @@
       "probe": "function"
     },
     "@thestralui/ui#wrapChildrenInText": {
-      "gzip": 480,
-      "brotli": 469,
+      "gzip": 444,
+      "brotli": 429,
       "probe": "function"
     },
     "@thestralui/ui/package.json": {
@@ -13688,18 +13688,18 @@
       "probe": "function"
     },
     "thestralui#Button": {
-      "gzip": 35101,
-      "brotli": 35933,
+      "gzip": 35075,
+      "brotli": 35890,
       "probe": "function"
     },
     "thestralui#ButtonFrame": {
-      "gzip": 35107,
-      "brotli": 35932,
+      "gzip": 35078,
+      "brotli": 35893,
       "probe": "object"
     },
     "thestralui#ButtonIcon": {
-      "gzip": 35103,
-      "brotli": 35911,
+      "gzip": 35071,
+      "brotli": 35875,
       "probe": "function"
     },
     "thestralui#ButtonNestingContext": {
@@ -13708,8 +13708,8 @@
       "probe": "object"
     },
     "thestralui#ButtonText": {
-      "gzip": 35096,
-      "brotli": 35922,
+      "gzip": 35068,
+      "brotli": 35884,
       "probe": "object"
     },
     "thestralui#Card": {
@@ -15499,7 +15499,7 @@
     },
     "thestralui#useButton": {
       "gzip": 33590,
-      "brotli": 34490,
+      "brotli": 34470,
       "probe": "function"
     },
     "thestralui#useClientValue": {
@@ -15619,7 +15619,7 @@
     },
     "thestralui#useListItem": {
       "gzip": 36328,
-      "brotli": 37267,
+      "brotli": 37190,
       "probe": "function"
     },
     "thestralui#useMedia": {
@@ -15793,8 +15793,8 @@
       "probe": "function"
     },
     "thestralui#wrapChildrenInText": {
-      "gzip": 480,
-      "brotli": 469,
+      "gzip": 444,
+      "brotli": 429,
       "probe": "function"
     },
     "thestralui/accordion": {
@@ -15836,27 +15836,27 @@
       "probe": "object"
     },
     "thestralui/button": {
-      "gzip": 35127,
-      "brotli": 35999
+      "gzip": 35094,
+      "brotli": 35936
     },
     "thestralui/button#Button": {
-      "gzip": 35026,
-      "brotli": 35821,
+      "gzip": 34995,
+      "brotli": 35771,
       "probe": "function"
     },
     "thestralui/button#ButtonFrame": {
-      "gzip": 35033,
-      "brotli": 35822,
+      "gzip": 35001,
+      "brotli": 35766,
       "probe": "object"
     },
     "thestralui/button#ButtonIcon": {
-      "gzip": 35029,
-      "brotli": 35826,
+      "gzip": 34998,
+      "brotli": 35771,
       "probe": "function"
     },
     "thestralui/button#ButtonText": {
-      "gzip": 35028,
-      "brotli": 35828,
+      "gzip": 35000,
+      "brotli": 35777,
       "probe": "object"
     },
     "thestralui/card": {
@@ -22980,7 +22980,7 @@
     },
     "thestralui/unstyled#useListItem": {
       "gzip": 36367,
-      "brotli": 37270,
+      "brotli": 37259,
       "probe": "function"
     },
     "thestralui/unstyled#useMedia": {
@@ -23149,8 +23149,8 @@
       "probe": "function"
     },
     "thestralui/unstyled#wrapChildrenInText": {
-      "gzip": 480,
-      "brotli": 469,
+      "gzip": 444,
+      "brotli": 429,
       "probe": "function"
     },
     "thestralui/web": {
@@ -23288,18 +23288,18 @@
       "probe": "function"
     },
     "thestralui/web#Button": {
-      "gzip": 35101,
-      "brotli": 35933,
+      "gzip": 35075,
+      "brotli": 35890,
       "probe": "function"
     },
     "thestralui/web#ButtonFrame": {
-      "gzip": 35107,
-      "brotli": 35932,
+      "gzip": 35078,
+      "brotli": 35893,
       "probe": "object"
     },
     "thestralui/web#ButtonIcon": {
-      "gzip": 35103,
-      "brotli": 35911,
+      "gzip": 35071,
+      "brotli": 35875,
       "probe": "function"
     },
     "thestralui/web#ButtonNestingContext": {
@@ -23308,8 +23308,8 @@
       "probe": "object"
     },
     "thestralui/web#ButtonText": {
-      "gzip": 35096,
-      "brotli": 35922,
+      "gzip": 35068,
+      "brotli": 35884,
       "probe": "object"
     },
     "thestralui/web#Card": {
@@ -25099,7 +25099,7 @@
     },
     "thestralui/web#useButton": {
       "gzip": 33590,
-      "brotli": 34490,
+      "brotli": 34470,
       "probe": "function"
     },
     "thestralui/web#useClientValue": {
@@ -25219,7 +25219,7 @@
     },
     "thestralui/web#useListItem": {
       "gzip": 36328,
-      "brotli": 37267,
+      "brotli": 37190,
       "probe": "function"
     },
     "thestralui/web#useMedia": {
@@ -25393,8 +25393,8 @@
       "probe": "function"
     },
     "thestralui/web#wrapChildrenInText": {
-      "gzip": 480,
-      "brotli": 469,
+      "gzip": 444,
+      "brotli": 429,
       "probe": "function"
     }
   }

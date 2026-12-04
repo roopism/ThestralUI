@@ -145,19 +145,19 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a22da3d235b77faf8e9d1eb154e4d22c9fd1a1623bb97873b683987256f28e49",
+      "fingerprint": "9fd1da064c15db63ce861026b05a5cf6a50649f64842b01403bf866ccce93fbc",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141145 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141105 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "70411bda66d901d1f7ccdaea169090b382b9df4a59900f2e4449de7954495083",
+      "fingerprint": "acd4e6b01de80de5999a301533823066c864def9f26d470c023ce063ad49365f",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/text adds 1324 B over styled View in the primitives band. The text family includes typography variants and font-size resolution.",
+      "reason": "@thestralui/text adds 1295 B over styled View in the primitives band. The text family includes typography variants and font-size resolution.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e7391657ae9ac4f0b783193de7ac6fdbef9e056a13539428d293a458bd483d31",
+      "fingerprint": "85fa759f01bd363a3688ce066d7d4cb41053d9ad7fbba5c614237e8952337c98",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122949 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122931 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

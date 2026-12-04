@@ -1,8 +1,8 @@
 {
   "node": "24.22.3",
   "zlib": "1.3.2.1-motley-285e94b",
-  "libraryGzip": 116789,
-  "coldGzip": 186094,
+  "libraryGzip": 116758,
+  "coldGzip": 186062,
   "inputs": {
     "app.js": [
       "<define:process.env>",
