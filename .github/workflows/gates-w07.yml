@@ -10,6 +10,7 @@ jobs:
 
   reports:
     runs-on: ubuntu-24.04
+    container: ${{ matrix.runner == 'playwright' && 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -18,6 +19,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Prepare the browser container for Git and Firefox
+        if: matrix.runner == 'playwright'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          chown "$(id -u)" "$HOME"
       - uses: ./.github/actions/install
       - name: Install the comparison fixture's pinned dependencies
         if: matrix.runner == 'vitest'
@@ -32,12 +38,37 @@ jobs:
         if: "!cancelled() && matrix.runner == 'playwright'"
         working-directory: code/starters/zero-runtime
         run: bun run measure
+      - name: Build the production Next fixture
+        if: "!cancelled() && matrix.runner == 'playwright'"
+        env:
+          NODE_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          fixture=$(mktemp -d "$RUNNER_TEMP/w07-next.XXXXXX")
+          git archive HEAD:scripts/gates/fixtures/next | tar -x -C "$fixture"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$fixture/node_modules"
+          cd "$fixture"
+          node "$GITHUB_WORKSPACE/code/core/cli/dist/index.cjs" build --target web ./app/foundations -- node node_modules/next/dist/bin/next build --webpack
+          echo "W07_NEXT_BUILD_DIR=$fixture" >> "$GITHUB_ENV"
+      - name: Build the Next app in the Expo starter
+        if: "!cancelled() && matrix.runner == 'playwright'"
+        working-directory: code/starters/monorepos/expo-next
+        env:
+          NODE_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          mkdir -p node_modules/@starter
+          if [ ! -e node_modules/@starter/design ]; then
+            ln -s ../../packages/design node_modules/@starter/design
+          fi
+          bun run generate:css
+          bun run --cwd apps/next build
       - name: Start the documentation site for its browser tests
         if: "!cancelled() && matrix.runner == 'playwright'"
-        working-directory: code/thestralui.dev
+        working-directory: docs/site
         run: |
-          bun run dev --port 8081 > "$RUNNER_TEMP/w07-site.log" 2>&1 &
-          curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://localhost:8081/ --output /dev/null
+          PORT=19650 bun run dev > "$RUNNER_TEMP/w07-site.log" 2>&1 &
+          curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://127.0.0.1:19650/ --output /dev/null
       - run: bun scripts/gates/test-reports.gate.ts run "$TEST_RUNNER"
         if: "!cancelled()"
         env:
