@@ -11,7 +11,13 @@ import {
   diagnoseStyleValueProgram,
   type GrammarConfigView,
 } from '@thestralui/style-grammar/tooling'
-import { noForeignUi, noHostElements, noStyleOverrides, strictTokens } from './guard'
+import {
+  noForeignUi,
+  noHostElements,
+  noStyleOverrides,
+  requireIconButtonLabel,
+  strictTokens,
+} from './guard'
 
 type RuleOption = {
   config: GrammarConfigView
@@ -111,6 +117,7 @@ export interface ThestralUIGuardRules {
   'no-foreign-ui': Rule.RuleModule
   'no-host-elements': Rule.RuleModule
   'no-style-overrides': Rule.RuleModule
+  'require-icon-button-label': Rule.RuleModule
   'strict-tokens': Rule.RuleModule
 }
 
@@ -126,6 +133,7 @@ export const rules: ThestralUIEslintRules & ThestralUIGuardRules = {
   'no-foreign-ui': noForeignUi,
   'no-host-elements': noHostElements,
   'no-style-overrides': noStyleOverrides,
+  'require-icon-button-label': requireIconButtonLabel,
   'strict-tokens': strictTokens,
 }
 
@@ -151,6 +159,7 @@ export const configs: { app: ThestralUIEslintConfig } = {
       'thestralui/no-foreign-ui': 'error',
       'thestralui/no-host-elements': 'error',
       'thestralui/no-style-overrides': 'error',
+      'thestralui/require-icon-button-label': 'error',
       'thestralui/strict-tokens': 'error',
     },
   },

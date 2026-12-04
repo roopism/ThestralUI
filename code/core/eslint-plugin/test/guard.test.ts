@@ -82,6 +82,28 @@ tester.run('no-style-overrides', rules['no-style-overrides'], {
   ],
 })
 
+tester.run('require-icon-button-label', rules['require-icon-button-label'], {
+  valid: [
+    `${ui} const a = <Button icon={Pin} aria-label="Pin" />`,
+    `${ui} const a = <Button icon={Pin}><Text>Pin</Text></Button>`,
+    `${ui} const a = <Button icon={Pin} aria-labelledby={labelId} />`,
+    `${ui} const a = <Button icon={Pin} {...labels} />`,
+    `${ui} const a = <Button icon={Pin} id="externally-labelled" />`,
+    `${ui} function render(Button) { return <Button icon={Pin} /> }`,
+    `import { Button } from './local'; const a = <Button icon={Pin} />`,
+  ],
+  invalid: [
+    {
+      code: `import { Button as Action } from '@thestralui/button'; const a = <Action icon={Pin} />`,
+      errors: [{ messageId: 'missingLabel' }],
+    },
+    {
+      code: `${ui} const a = <T.Button aria-label=" " iconAfter={Pin}>{/* icon */}</T.Button>`,
+      errors: [{ messageId: 'missingLabel' }],
+    },
+  ],
+})
+
 tester.run('strict-tokens', rules['strict-tokens'], {
   valid: [
     `createThestralUI({ ...config, settings: { allowedStyleValues: 'strict' } })`,
@@ -106,6 +128,7 @@ describe('configs.app', () => {
       'no-foreign-ui',
       'no-host-elements',
       'no-style-overrides',
+      'require-icon-button-label',
       'strict-tokens',
     ])
       if (app.rules[`thestralui/${name}`] !== 'error') throw Error(name + ' is not on')
