@@ -13,80 +13,83 @@ const config = createThestralUI(defaultConfig)
 
 afterEach(() => vi.unstubAllGlobals())
 
-test('mounted controls switch layout at AX5, retain their actions and restore the default layout', async () => {
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
+test.each(['fontSize', 'zoom'] as const)(
+  'mounted controls reflow at AX5 %s, retain their actions and restore the default layout',
+  async (property) => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+    )
+    Element.prototype.scrollIntoView ??= () => {}
+    const root = document.documentElement
+    const original = root.style[property]
+    const view = render(
+      <ThestralUIProvider config={config} defaultTheme="light">
+        <TrailingActionsCase />
+      </ThestralUIProvider>
+    )
+    const trip = view.getByTestId('trip')
+    const tabs = view.getByRole('tablist')
+    const toggles = view.getByTestId('toggles')
+    const bike = within(toggles).getByRole('button', { name: 'Bike paths' })
+    const trigger = view.getByRole('combobox')
+    const result = view.getByTestId('result')
+    const showToast = view.getByRole('button', { name: 'Show toast' })
+    try {
+      fireEvent.click(showToast)
+      const keep = view.getByRole('button', { name: 'Keep my draft' })
+      const actions = keep.parentElement!
+      for (const scale of [1, 3.571, 1]) {
+        root.style[property] = property === 'fontSize' ? `${scale * 16}px` : String(scale)
+        const enlarged = scale > 1
+        await waitFor(() => {
+          const direction = enlarged ? 'column' : 'row'
+          for (const frame of [trip, view.getByTestId('footer'), actions]) {
+            expect(getComputedStyle(frame).flexDirection).toBe(direction)
+          }
+          expect(getComputedStyle(tabs).flexWrap === 'wrap').toBe(enlarged)
+          expect(getComputedStyle(toggles).flexWrap === 'wrap').toBe(enlarged)
+          for (const label of [
+            within(trip).getByText(title),
+            within(trip).getByText(subtitle),
+            view.getByText('Read the trip plan with the group'),
+            view.getByTestId('value'),
+          ]) {
+            expect(getComputedStyle(label).whiteSpace === 'nowrap').toBe(!enlarged)
+          }
+        })
+        if (enlarged) fireEvent.click(bike)
+        expect(view.getByTestId('chevron')).toBeVisible()
+        fireEvent.keyDown(trigger, { key: 'Enter' })
+        const option = await view.findByRole('option', { name: region })
+        expect(view.getByTestId('selected')).toBeVisible()
+        expect(
+          getComputedStyle(within(option).getByText(region)).whiteSpace === 'nowrap'
+        ).toBe(!enlarged)
+        fireEvent.keyDown(option, { key: 'Enter' })
+        await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'))
+      }
+      expect(bike).toHaveAttribute('aria-pressed', 'true')
+      fireEvent.click(within(trip).getByRole('button', { name: 'Edit' }))
+      expect(result).toHaveTextContent('Edited')
+      fireEvent.click(view.getByRole('button', { name: 'Send plan' }))
+      expect(result).toHaveTextContent('Sent')
+      const nearby = within(tabs).getByRole('tab', { name: 'Nearby' })
+      fireEvent.click(nearby)
+      expect(nearby).toHaveAttribute('aria-selected', 'true')
+      fireEvent.click(keep)
+      expect(result).toHaveTextContent('Kept')
+      await waitFor(() => expect(keep).not.toBeInTheDocument())
+      fireEvent.click(showToast)
+      fireEvent.click(view.getByRole('button', { name: 'Send the trip plan' }))
+      expect(result).toHaveTextContent('Shared')
+    } finally {
+      view.unmount()
+      root.style[property] = original
     }
-  )
-  Element.prototype.scrollIntoView ??= () => {}
-  const root = document.documentElement
-  const originalFontSize = root.style.fontSize
-  const view = render(
-    <ThestralUIProvider config={config} defaultTheme="light">
-      <TrailingActionsCase />
-    </ThestralUIProvider>
-  )
-  const trip = view.getByTestId('trip')
-  const tabs = view.getByRole('tablist')
-  const toggles = view.getByTestId('toggles')
-  const bike = within(toggles).getByRole('button', { name: 'Bike paths' })
-  const trigger = view.getByRole('combobox')
-  const result = view.getByTestId('result')
-  const showToast = view.getByRole('button', { name: 'Show toast' })
-  try {
-    fireEvent.click(showToast)
-    const keep = view.getByRole('button', { name: 'Keep my draft' })
-    const actions = keep.parentElement!
-    for (const scale of [1, 3.571, 1]) {
-      root.style.fontSize = `${scale * 16}px`
-      const enlarged = scale > 1
-      await waitFor(() => {
-        const direction = enlarged ? 'column' : 'row'
-        for (const frame of [trip, view.getByTestId('footer'), actions]) {
-          expect(getComputedStyle(frame).flexDirection).toBe(direction)
-        }
-        expect(getComputedStyle(tabs).flexWrap === 'wrap').toBe(enlarged)
-        expect(getComputedStyle(toggles).flexWrap === 'wrap').toBe(enlarged)
-        for (const label of [
-          within(trip).getByText(title),
-          within(trip).getByText(subtitle),
-          view.getByText('Read the trip plan with the group'),
-          view.getByTestId('value'),
-        ]) {
-          expect(getComputedStyle(label).whiteSpace === 'nowrap').toBe(!enlarged)
-        }
-      })
-      if (enlarged) fireEvent.click(bike)
-      expect(view.getByTestId('chevron')).toBeVisible()
-      fireEvent.keyDown(trigger, { key: 'Enter' })
-      const option = await view.findByRole('option', { name: region })
-      expect(view.getByTestId('selected')).toBeVisible()
-      expect(
-        getComputedStyle(within(option).getByText(region)).whiteSpace === 'nowrap'
-      ).toBe(!enlarged)
-      fireEvent.keyDown(option, { key: 'Enter' })
-      await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'))
-    }
-    expect(bike).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.click(within(trip).getByRole('button', { name: 'Edit' }))
-    expect(result).toHaveTextContent('Edited')
-    fireEvent.click(view.getByRole('button', { name: 'Send plan' }))
-    expect(result).toHaveTextContent('Sent')
-    const nearby = within(tabs).getByRole('tab', { name: 'Nearby' })
-    fireEvent.click(nearby)
-    expect(nearby).toHaveAttribute('aria-selected', 'true')
-    fireEvent.click(keep)
-    expect(result).toHaveTextContent('Kept')
-    await waitFor(() => expect(keep).not.toBeInTheDocument())
-    fireEvent.click(showToast)
-    fireEvent.click(view.getByRole('button', { name: 'Send the trip plan' }))
-    expect(result).toHaveTextContent('Shared')
-  } finally {
-    view.unmount()
-    root.style.fontSize = originalFontSize
   }
-})
+)

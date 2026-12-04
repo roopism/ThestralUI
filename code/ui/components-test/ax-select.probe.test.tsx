@@ -22,8 +22,11 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
   Element.prototype.scrollIntoView ??= () => {}
   const root = document.documentElement
   const originalFontSize = root.style.fontSize
+  const stylesheet = document.createElement('style')
+  stylesheet.textContent = config.getCSS()
+  document.head.appendChild(stylesheet)
   const view = render(
-    <ThestralUIProvider config={config} defaultTheme="light">
+    <ThestralUIProvider disableInjectCSS config={config} defaultTheme="light">
       <TrailingActionsCase />
     </ThestralUIProvider>
   )
@@ -58,7 +61,8 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
       fireEvent.keyDown(trigger, { key: 'Enter' })
       const option = await view.findByRole('option', { name: region })
       expect(view.getByTestId('selected')).toBeVisible()
-      console.log(Array.from(document.styleSheets,(s,i)=>{let n=0;return [i,Array.from(s.cssRules,r=>{n++;return r.cssText.includes('_ws-768898162')||r.cssText.startsWith('.is_Text')?[n,r.cssText.slice(0,200)]:null}).filter(Boolean)]}).filter((x)=>x[1].length))
+      console.log('sheets', document.querySelectorAll('style').length, document.adoptedStyleSheets?.length, [...document.querySelectorAll('style')].map((style)=>[style.getAttributeNames(),style.id,style.sheet?.cssRules.length, style.textContent?.length]))
+      console.log(JSON.stringify(Array.from(document.styleSheets,(s,i)=>{let n=0;return [i,Array.from(s.cssRules,r=>{n++;return r.cssText.includes('_ws-768898162')||r.cssText.startsWith('.is_Text')?[n,r.cssText.slice(0,1400)]:null}).filter(Boolean)]}).filter((x)=>x[1].length)))
       console.log('Live option', scale, option.outerHTML, getComputedStyle(within(option).getByText(region)).whiteSpace, getComputedStyle(view.getByTestId('value')).whiteSpace)
       expect(getComputedStyle(within(option).getByText(region)).whiteSpace === 'nowrap').toBe(!enlarged)
       fireEvent.keyDown(option, { key: 'Enter' })
@@ -79,6 +83,7 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
     expect(result).toHaveTextContent('Shared')
   } finally {
     view.unmount()
+    stylesheet.remove()
     root.style.fontSize = originalFontSize
   }
 })
