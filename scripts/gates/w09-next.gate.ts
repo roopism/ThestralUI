@@ -3,8 +3,30 @@ import { once } from 'node:events'
 import { createServer } from 'node:net'
 import { cp, mkdtemp, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import type { Gate } from './run'
+
+export function buildNextFixture(
+  root: string,
+  options: { cwd: string; env: NodeJS.ProcessEnv; stdio: 'inherit' }
+) {
+  execFileSync(
+    'node',
+    [
+      join(root, 'code/core/cli/dist/index.cjs'),
+      'build',
+      '--target',
+      'web',
+      './app/foundations',
+      '--',
+      'node',
+      require.resolve('next/dist/bin/next'),
+      'build',
+      '--webpack',
+    ],
+    options
+  )
+}
 
 export default {
   name: 'w09-next',
@@ -14,29 +36,17 @@ export default {
     const root = process.cwd()
     const fixture = await mkdtemp(join(tmpdir(), 'thestralui-next-'))
     try {
-      await cp(join(root, 'scripts/gates/fixtures/next'), fixture, { recursive: true })
+      await cp(join(root, 'scripts/gates/fixtures/next'), fixture, {
+        recursive: true,
+        filter: (source) => basename(source) !== 'node_modules',
+      })
       await symlink(join(root, 'node_modules'), join(fixture, 'node_modules'), 'dir')
       const options = {
         cwd: fixture,
         env: { ...process.env, NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1' },
         stdio: 'inherit' as const,
       }
-      execFileSync(
-        'node',
-        [
-          join(root, 'code/core/cli/dist/index.cjs'),
-          'build',
-          '--target',
-          'web',
-          './app/foundations',
-          '--',
-          'node',
-          require.resolve('next/dist/bin/next'),
-          'build',
-          '--webpack',
-        ],
-        options
-      )
+      buildNextFixture(root, options)
       const socket = createServer()
       socket.listen(0, '127.0.0.1')
       await once(socket, 'listening')
