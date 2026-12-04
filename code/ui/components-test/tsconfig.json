@@ -6,6 +6,7 @@
   "include": [
     "*.ts",
     "*.tsx",
+    "../fast-list/src",
     "../../test-app/src/usecases/CombinedFormScreen.tsx"
   ],
   "exclude": [

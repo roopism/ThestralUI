@@ -40,6 +40,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   AccordionDefaultOpenCase: () =>
     require('./AccordionDefaultOpenCase').AccordionDefaultOpenCase,
   Benchmark: () => require('./Benchmark').Benchmark,
+  FastListBench: () => require('./FastListBench').FastListBench,
   CompilerExtraction: () => require('./CompilerExtraction').CompilerExtraction,
   CompilerTernaryActive: () => require('./CompilerTernaryActive').CompilerTernaryActive,
   DialogSheetAdaptHandoffCase: () =>

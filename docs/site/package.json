@@ -9,7 +9,9 @@
     "test:browser": "playwright test --config playwright.config.ts"
   },
   "dependencies": {
+    "@legendapp/list": "3.9.2",
     "@thestralui/config": "workspace:*",
+    "@thestralui/fast-list": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "thestralui": "workspace:*"

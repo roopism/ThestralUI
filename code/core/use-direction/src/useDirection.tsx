@@ -15,9 +15,12 @@ export const DirectionProvider: React.FC<DirectionProviderProps> = (props) => {
   return <DirectionContext.Provider value={dir}>{children}</DirectionContext.Provider>
 }
 
-export function useDirection(localDir?: Direction): Direction {
+export function useDirection(
+  localDir?: Direction,
+  fallback: Direction = 'ltr'
+): Direction {
   const globalDir = React.useContext(DirectionContext)
-  return localDir || globalDir || 'ltr'
+  return localDir || globalDir || fallback
 }
 
 export const Provider: React.FC<DirectionProviderProps> = DirectionProvider

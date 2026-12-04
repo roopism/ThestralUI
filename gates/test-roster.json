@@ -1853,6 +1853,9 @@
       "code/test-app/tests/ExitStyleNewKey.test.tsx": [
         "exit clause-introduced keys animate and hold unmount for the exit duration"
       ],
+      "code/test-app/tests/FastListBench.test.tsx": [
+        "compare mount and scroll frame drops across 1,000 rows"
+      ],
       "code/test-app/tests/FieldForm.test.tsx": [
         "associates labels and descriptions without announcing pristine validity",
         "does not wait for an async validator before submitting",
@@ -3005,6 +3008,7 @@
         "v3 integrated canary > shares the tree with Vite dev and invalidates a cross-file styled value"
       ],
       "docs/site/browser.test.ts": [
+        "FastList recycles rows as the live reference scrolls",
         "accordion renders its live example",
         "adapt renders its live example",
         "alert-dialog renders its live example",
@@ -3030,6 +3034,7 @@
         "focus-scope renders its live example",
         "form renders its live example",
         "group renders its live example",
+        "horizontal RTL exposes every checkpoint while scrolling left",
         "image renders its live example",
         "input renders its live example",
         "label renders its live example",
@@ -3280,6 +3285,9 @@
       ],
       "code/test-app/tests/ExitStyleNewKey.test.tsx": [
         "exit clause-introduced keys animate and hold unmount for the exit duration"
+      ],
+      "code/test-app/tests/FastListBench.test.tsx": [
+        "compare mount and scroll frame drops across 1,000 rows"
       ],
       "code/test-app/tests/FieldForm.test.tsx": [
         "associates labels and descriptions without announcing pristine validity",
@@ -4441,6 +4449,9 @@
       ],
       "code/test-app/tests/ExitStyleNewKey.test.tsx": [
         "exit clause-introduced keys animate and hold unmount for the exit duration"
+      ],
+      "code/test-app/tests/FastListBench.test.tsx": [
+        "compare mount and scroll frame drops across 1,000 rows"
       ],
       "code/test-app/tests/FieldForm.test.tsx": [
         "associates labels and descriptions without announcing pristine validity",
@@ -10870,6 +10881,25 @@
       ],
       "code/ui/components-test/EnsureFlexed.web.test.tsx": [
         "the sizing text in EnsureFlexed is hidden from assistive technology"
+      ],
+      "code/ui/components-test/FastList.native.test.tsx": [
+        "forwards caller sizing, separator, indicator and refresh choices",
+        "keeps every horizontal item mounted while the screen reader is active",
+        "resolves sizing, separators and indicators through the active theme",
+        "uses the configured border width token on each axis",
+        "uses the native RTL direction while preserving data order and accepts a local direction"
+      ],
+      "code/ui/components-test/FastList.web.test.tsx": [
+        "a downward pull from the start refreshes once and respects the controlled state",
+        "the trailing separator follows a changed ltr row count",
+        "the trailing separator follows a changed rtl row count"
+      ],
+      "code/ui/components-test/FastListAccessibility.native.test.tsx": [
+        "exposes every RTL row and its action in data order after scrolling and reordering",
+        "installs a controlled refresh control on the native scroll view",
+        "places the initial iOS RTL viewport at the first item (starts empty: false)",
+        "places the initial iOS RTL viewport at the first item (starts empty: true)",
+        "updates mounted rows when the direction or scroll axis changes"
       ],
       "code/ui/components-test/FullscreenProps.web.test.tsx": [
         "fullscreen prop removal > does not register fullscreen as a stack or scroll-view variant"

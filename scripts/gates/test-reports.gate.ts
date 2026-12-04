@@ -172,6 +172,8 @@ async function collect(
       )
     else {
       args.unshift('test', '--retries=0', '--fail-on-flaky-tests', '--reporter=json')
+      // Keep each suite's output cleanup away from the raw reports.
+      args.push('--output', join(reports, 'suite-' + count))
       if (reviewed) {
         const titles = new Set<string>()
         for (const [project, entries] of Object.entries(reviewed)) {
