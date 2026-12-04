@@ -1,3 +1,4 @@
+import { publishedPackageName } from '../release-npm-registry'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -24,6 +25,7 @@ interface Artifact {
   filename: string
   sha256: string
   manifestPath: string
+  workspaceName: string
 }
 interface Manifest {
   name: string
@@ -200,11 +202,15 @@ export async function packSnapshot(root: string, destination: string) {
     const packedFile = entries.get('package/package.json')
     if (!packedFile) throw Error(path + ': archive has no package.json')
     const packed = (await packedFile.json()) as Manifest
-    if (packed.name !== manifest.name || packed.version !== manifest.version)
+    if (
+      packed.name !== publishedPackageName(manifest.name) ||
+      packed.version !== manifest.version
+    )
       throw Error(path + ': packed name or version differs from source')
     violations.push(...(await checkTargets(packed, manifest, entries, path)))
     artifacts.push({
       name: packed.name,
+      workspaceName: manifest.name,
       version: packed.version,
       filename,
       sha256: createHash('sha256').update(bytes).digest('hex'),
@@ -352,7 +358,10 @@ export async function buildArtifacts(root: string, destination: string) {
     return {
       violations,
       tarballs: new Map(
-        first.artifacts.map((entry) => [entry.name, join(destination, entry.filename)])
+        first.artifacts.map((entry) => [
+          entry.workspaceName,
+          join(destination, entry.filename),
+        ])
       ),
       notes: [
         `Compared ${first.artifacts.length} public tarballs from independent clean builds.`,

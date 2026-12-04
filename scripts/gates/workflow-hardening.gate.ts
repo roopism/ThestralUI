@@ -9,13 +9,16 @@ type Job = Step & { permissions?: unknown; steps?: Step[] }
 // Only these jobs operate on GitHub resources beyond reading the checkout.
 const grants: Record<string, readonly string[]> = {
   'changelog.yml/tagged-release': ['contents:write'],
-  'lsp-build.yml/publish': ['id-token:write'],
-  'release.yml/beta': ['id-token:write'],
+  'lsp-build.yml/publish': ['packages:write'],
+  'registry.yml/generate': ['packages:read'],
+  'registry.yml/web': ['packages:read'],
+  'registry.yml/expo': ['packages:read'],
+  'release.yml/beta': ['actions:read', 'packages:write'],
   'release.yml/beta_lsp': ['actions:write'],
-  'release.yml/prepare_stable': ['contents:write'],
+  'release.yml/prepare_stable': ['contents:write', 'packages:read'],
   'release.yml/verify_stable_evidence': ['pull-requests:read'],
-  'release.yml/publish_stable': ['contents:write', 'id-token:write'],
-  'release.yml/publish_canary': ['id-token:write'],
+  'release.yml/publish_stable': ['contents:write', 'packages:write'],
+  'release.yml/publish_canary': ['packages:write'],
   'site.yml/site': ['actions:read'],
   'site.yml/comment-preview': ['pull-requests:write'],
 }

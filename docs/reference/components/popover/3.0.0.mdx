@@ -12,13 +12,7 @@ demoName: Popover
   content into a Sheet on smaller screens.
 </IntroParagraph>
 
-<HeroContainer showAnimationDriverControl>
-  <PopoverDemo />
-</HeroContainer>
-
-```tsx hero template=Popover
-
-```
+[Try the live example](/components/popover/).
 
 <Highlights
   features={[
@@ -30,7 +24,7 @@ demoName: Popover
 />
 
 Popover shows content only while its trigger is pressed, floating above the
-current content. It [automatically stacks](/ui/z-index) above other content.
+current content. It [automatically stacks](/docs/components/z-index) above other content.
 
 <Notice>
   Popovers are not a recommended pattern for mobile apps. Use Adapt to render
@@ -47,7 +41,7 @@ npm install @thestralui/popover
 
 <Notice theme="blue">
   For native apps, we recommend [setting up native
-  portals](/ui/portal#native-portal-setup-recommended) to preserve React
+  portals](/docs/components/portal#native-portal-setup-recommended) to preserve React
   context inside Popover content.
 </Notice>
 
@@ -237,7 +231,7 @@ For most of these properties, you'll want to reference the
 
 Popover.Arrow can be used to show an arrow that points at the Trigger element.
 In order for the Arrow to show you must have a Trigger element within your
-Popover. Arrows extend YStack, see [Stacks](/ui/stacks).
+Popover. Arrows extend YStack, see [Stacks](/docs/components/stacks).
 
 <PropsTable
   data={[
@@ -262,12 +256,12 @@ Popover. Arrows extend YStack, see [Stacks](/ui/stacks).
 ### Popover.Trigger
 
 Used to trigger opening of the popover when uncontrolled, just renders a YStack,
-see [Stacks](/ui/stacks).
+see [Stacks](/docs/components/stacks).
 
 ### Popover.Content
 
 Extends PopperContent which extends a YStack (see
-[Stacks](/ui/stacks)). Used to display the content of the popover.
+[Stacks](/docs/components/stacks)). Used to display the content of the popover.
 
 <PropsTable
   data={[
@@ -332,7 +326,7 @@ Extends PopperContent which extends a YStack (see
 
 ### Popover.Anchor
 
-Renders as YStack, see [Stacks](/ui/stacks).
+Renders as YStack, see [Stacks](/docs/components/stacks).
 
 When you want the Trigger to be in another location from where the Popover
 attaches, use Anchor. When used, Anchor is where the Popover will attach, while
@@ -340,10 +334,10 @@ Trigger will open it.
 
 ### Sheet (with Adapt)
 
-When used with [Adapt](/ui/adapt), you can render a Sheet when that breakpoint
+When used with [Adapt](/docs/components/adapt), you can render a Sheet when that breakpoint
 is active. Import `Sheet` directly from `thestralui` or `@thestralui/sheet`.
 
-See [Sheet](/ui/sheet) for more props.
+See [Sheet](/docs/components/sheet) for more props.
 
 Must use `Adapt.Contents` inside the `Sheet.Container` to insert the
 contents given to `Popover.Content`

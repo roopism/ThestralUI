@@ -27,6 +27,9 @@
       "code/kitchen-sink/e2e/FieldForm.test.ts": [
         "FieldForm > validates required fields and focuses the first invalid native control"
       ],
+      "code/kitchen-sink/e2e/FirstThemeChange.test.ts": [
+        "the first theme change keeps the native input, focus and draft"
+      ],
       "code/kitchen-sink/e2e/GroupPressNative.test.ts": [
         "GroupPressNative > named group with transition > should show blue at rest and return to blue after press",
         "GroupPressNative > named group without transition > should show blue at rest and return to blue after press",
@@ -192,6 +195,7 @@
         "SheetScrollableDrag - RNGH Integration > should show RNGH enabled"
       ],
       "code/kitchen-sink/e2e/ShorthandVariables.test.ts": [
+        "ShorthandVariables > should render a Tailwind inset shadow with authored alpha",
         "ShorthandVariables > should render all four test boxes",
         "ShorthandVariables > should render border with variable on native (via individual props)",
         "ShorthandVariables > should render boxShadow with multiple variables",
@@ -264,6 +268,9 @@
       ],
       "code/kitchen-sink/e2e/FieldForm.test.ts": [
         "FieldForm > validates required fields and focuses the first invalid native control"
+      ],
+      "code/kitchen-sink/e2e/FirstThemeChange.test.ts": [
+        "the first theme change keeps the native input, focus and draft"
       ],
       "code/kitchen-sink/e2e/GroupPressNative.test.ts": [
         "GroupPressNative > named group with transition > should show blue at rest and return to blue after press",
@@ -424,6 +431,7 @@
         "SheetScrollableDrag - RNGH Integration > should show RNGH enabled"
       ],
       "code/kitchen-sink/e2e/ShorthandVariables.test.ts": [
+        "ShorthandVariables > should render a Tailwind inset shadow with authored alpha",
         "ShorthandVariables > should render all four test boxes",
         "ShorthandVariables > should render border with variable on native (via individual props)",
         "ShorthandVariables > should render boxShadow with multiple variables",
@@ -1783,6 +1791,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -1880,6 +1889,10 @@
       ],
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
+      ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
       ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
@@ -2990,6 +3003,10 @@
         "Tooltip-light-desktop",
         "Tooltip-light-phone"
       ],
+      "code/starters/monorepos/expo-next/apps/next/tests/field-notes.spec.ts": [
+        "edits a note with the keyboard and switches themes",
+        "server-rendered notes > renders the list and its design tokens before hydration"
+      ],
       "code/tests/integration/tests/simple.integration.test.js": [
         "D3 layers runtime ThestralUI CSS with grammar-owned and passthrough Tailwind rules",
         "builds SSR without virtual CSS and hydrates it with the hybrid client",
@@ -3016,6 +3033,71 @@
       "code/tests/v3-canary/tests/web-canary.test.ts": [
         "v3 integrated canary > builds production and hydrates real SSR markup without browser failures",
         "v3 integrated canary > shares the tree with Vite dev and invalidates a cross-file styled value"
+      ],
+      "docs/site/browser.test.ts": [
+        "accordion renders its live example",
+        "adapt renders its live example",
+        "alert-dialog renders its live example",
+        "anchor renders its live example",
+        "animate renders its live example",
+        "animate-presence renders its live example",
+        "avatar renders its live example",
+        "button counts presses and copies its displayed source",
+        "button renders its live example",
+        "card renders its live example",
+        "checkbox renders its live example",
+        "collapsible renders its live example",
+        "context-menu renders its live example",
+        "core renders its live example",
+        "desktop navigation filters and opens component pages",
+        "dialog opens with a name and returns to its trigger",
+        "dialog renders its live example",
+        "dismissable renders its live example",
+        "ensure-flexed renders its live example",
+        "field renders its live example",
+        "fieldset renders its live example",
+        "focus-guard renders its live example",
+        "focus-scope renders its live example",
+        "form renders its live example",
+        "group renders its live example",
+        "image renders its live example",
+        "input renders its live example",
+        "label renders its live example",
+        "linear-gradient renders its live example",
+        "list-item renders its live example",
+        "menu renders its live example",
+        "message-catalog renders its live example",
+        "mobile navigation opens on demand and closes after following a link",
+        "popover renders its live example",
+        "popper renders its live example",
+        "portal renders its live example",
+        "progress renders its live example",
+        "provider renders its live example",
+        "radio-group renders its live example",
+        "react-native-web renders its live example",
+        "remove-scroll renders its live example",
+        "roving-focus renders its live example",
+        "scroll-view renders its live example",
+        "select renders its live example",
+        "separator renders its live example",
+        "shapes renders its live example",
+        "sheet renders its live example",
+        "slider renders its live example",
+        "slot renders its live example",
+        "spacer renders its live example",
+        "spinner renders its live example",
+        "stacks renders its live example",
+        "surface renders its live example",
+        "switch renders its live example",
+        "tabs renders its live example",
+        "text renders its live example",
+        "theme renders its live example",
+        "thestralui-provider renders its live example",
+        "toast renders its live example",
+        "toggle-group renders its live example",
+        "tooltip renders its live example",
+        "visually-hidden renders its live example",
+        "z-index-stack renders its live example"
       ],
       "registry/ci/blank-web/tests/smoke.spec.ts": [
         "installed Button renders and responds to press"
@@ -3167,6 +3249,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -3264,6 +3347,10 @@
       ],
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
+      ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
       ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
@@ -4353,6 +4440,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -4450,6 +4538,10 @@
       ],
       "code/kitchen-sink/tests/FieldReactHookFormBridge.test.tsx": [
         "react-hook-form errors render through Field and receive Form focus handling"
+      ],
+      "code/kitchen-sink/tests/FirstThemeChange.test.tsx": [
+        "the first hover theme keeps the focused Popover trigger attached",
+        "typing through the first theme change keeps the input and its focus"
       ],
       "code/kitchen-sink/tests/FlatValuePrograms.test.tsx": [
         "a later plain shorthand restates the base; the hover clause survives",
@@ -5677,6 +5769,8 @@
         "take screenshots for FieldDemo for size 650x650",
         "take screenshots for FormsDemo for size 1200x630",
         "take screenshots for FormsDemo for size 650x650",
+        "take screenshots for GlassDemo for size 1200x630",
+        "take screenshots for GlassDemo for size 650x650",
         "take screenshots for GroupDemo for size 1200x630",
         "take screenshots for GroupDemo for size 650x650",
         "take screenshots for HeadingsDemo for size 1200x630",
@@ -6233,6 +6327,8 @@
         "a separately compiled Text leaf retains inherited semantic lineHeight",
         "compiled JSX and createElement literals render with inherited text styles",
         "compiled native mouse and scroll handlers coexist with runtime hover state",
+        "compiled text selects the system family on android",
+        "compiled text selects the system family on ios",
         "native runtime tag matches compiled output",
         "the compiled native platform fixture renders hosts, styles and interaction"
       ],
@@ -6828,6 +6924,7 @@
         "styled source layers > implicit border defaults do not replace an authored border style"
       ],
       "code/core/core-test/componentThemes.native.test.tsx": [
+        "applying the first theme prop preserves the native input and themes its subtree",
         "styled display names do not resolve themes at runtime"
       ],
       "code/core/core-test/composedRef.web.test.tsx": [
@@ -7016,6 +7113,13 @@
         "event callback details > does not update uncontrolled state after cancellation",
         "event callback details > keeps event undefined for imperative and native sources",
         "event callback details > keeps the existing setter behavior without details"
+      ],
+      "code/core/core-test/firstThemeChange.web.test.tsx": [
+        "HOC with an unstyled host preserves a focused draft across theme changes",
+        "View inheriting a HOC theme preserves a focused draft across theme changes",
+        "View preserves a focused draft across theme changes",
+        "a HOC and its frame can acquire independent themes without replacing the input",
+        "styled HOC preserves a focused draft across theme changes"
       ],
       "code/core/core-test/flatValuePrograms.native.test.tsx": [
         "@ drops a non-size clause while the viewport spelling remains media",
@@ -7541,6 +7645,7 @@
         "motion driver getProps conversion > per-change conversion stays cheap (sanity ceiling)"
       ],
       "code/core/core-test/nativeFastPath.native.test.tsx": [
+        "a compiled child keeps its host when its parent first gains and then drops a theme",
         "a declined link on a replaced host does not resync",
         "a host linking after its scope advanced links to the live theme and commits it once",
         "a host re-rendered after a theme switch keeps its link",
@@ -8072,7 +8177,11 @@
       "code/core/core-test/styledHOCDefaultsThemeSwitch.native.test.tsx": [
         "a styled HOC re-resolves its own theme styles when the theme switches (native)"
       ],
+      "code/core/core-test/styledHOCFragment.web.test.tsx": [
+        "a styled HOC that renders a Fragment passes no props to the Fragment"
+      ],
       "code/core/core-test/styledHOCThemeProp.native.test.tsx": [
+        "a frame default resolves inside its HOC theme and follows the parent scheme",
         "styled HOC resolves its own styles in its theme prop (native)"
       ],
       "code/core/core-test/styledInputFontTokens.native.test.tsx": [
@@ -8443,7 +8552,9 @@
         "create-thestralui CLI with --template flag > should create the project directory",
         "create-thestralui CLI with --template flag > should indicate successful project creation",
         "create-thestralui CLI with --template flag > should not contain any errors",
-        "create-thestralui CLI with --template flag > should skip the template picker step"
+        "create-thestralui CLI with --template flag > should skip the template picker step",
+        "generates an app from the exact release recorded in the installed CLI",
+        "scaffolds Expo and Next with a local design workspace and released library versions"
       ],
       "code/core/create-thestralui/test/cloneStarter.test.ts": [
         "passes the CI branch to Git as one argument without a shell"
@@ -8534,6 +8645,27 @@
         "valid-flat-values > reports every clause-bearing prop the runtime keeps on the legacy path",
         "valid-flat-values > reports shared grammar diagnostics on real source",
         "valid-flat-values > reports unknown values when strictPayloads is enabled"
+      ],
+      "code/core/helpers-thestralui/tests/frames.test.ts": [
+        "accepts a 120 Hz budget and allows stopping from the callback",
+        "continues monitoring when the consumer throws",
+        "is inert without a cancellable animation scheduler",
+        "pauses in hidden documents and discards the background interval on resume",
+        "rejects invalid budgets before scheduling any frames",
+        "reports only missed frame budgets and counts consecutive missed frames"
+      ],
+      "code/core/helpers-thestralui/tests/timings.test.ts": [
+        "a disabled style probe calls only the resolver",
+        "isolates sink failures and propagates the original resolver exception",
+        "keeps resolving styles when the host has no monotonic clock",
+        "preserves React render work and the separate start and commit timestamps",
+        "times one synchronous style resolution and returns its original result",
+        "writes the selected signal to the development log only"
+      ],
+      "code/core/helpers-thestralui/tests/useMeasuredStyle.test.ts": [
+        "a React Profiler emits mount and update timings for the selected subtree",
+        "preserves style output and delivers one sample after each observed commit",
+        "sends no style samples for server or suspended renders"
       ],
       "code/core/language-service/test/check.test.ts": [
         "checkStyleFiles > formats readable code frames",
@@ -9370,6 +9502,7 @@
         "claimed candidates resolve to native style values > gradient classes resolve to a native backgroundImage string",
         "claimed candidates resolve to native style values > inset fractions become percentages",
         "claimed candidates resolve to native style values > inset ring and shadow utilities render as native inset box shadows",
+        "claimed candidates resolve to native style values > inset shadow color overrides preserve authored alpha",
         "claimed candidates resolve to native style values > inset-x-0 pins left and right",
         "claimed candidates resolve to native style values > leading-0.5 uses Tailwind spacing points",
         "claimed candidates resolve to native style values > leading-4 uses Tailwind spacing points",
@@ -10962,6 +11095,7 @@
         "DialogDemo renders from the shipped catalog",
         "FieldDemo renders from the shipped catalog",
         "FormsDemo renders from the shipped catalog",
+        "GlassDemo renders from the shipped catalog",
         "GroupDemo renders from the shipped catalog",
         "HeadingsDemo renders from the shipped catalog",
         "ImageDemo renders from the shipped catalog",
@@ -11010,6 +11144,18 @@
       ],
       "code/ui/components-test/FullscreenProps.web.test.tsx": [
         "fullscreen prop removal > does not register fullscreen as a stack or scroll-view variant"
+      ],
+      "code/ui/components-test/Glass.native.test.tsx": [
+        "Liquid Glass renders the native GlassView with token-resolved props",
+        "Reduce Transparency swaps Liquid Glass for the solid surface and back",
+        "a missing optional peer is detected safely by the real loader",
+        "with neither module it renders the solid theme surface",
+        "without Liquid Glass it falls back to expo-blur with a token tint layer"
+      ],
+      "code/ui/components-test/Glass.web.test.tsx": [
+        "browsers without backdrop-filter get the solid surface",
+        "prefers-reduced-transparency renders the solid surface and follows changes",
+        "web Glass blurs the backdrop and tints it with the surface token"
       ],
       "code/ui/components-test/HostPassthrough.native.test.tsx": [
         "'Button' points to its native host and detaches",
@@ -11531,6 +11677,7 @@
         "T-58 self-test rejects a component that commits a vetoed request",
         "a most-recent-wins owner shows a new prop in the same commit",
         "checks ownership when a strategy switches back to prop-wins",
+        "commits the uncontrolled Switch state with the click",
         "keeps the active Popover trigger expanded when its owner vetoes closing",
         "preserves an edit when only the transition setting changes under most-recent-wins"
       ],
@@ -11628,6 +11775,34 @@
         "Button sizing > lets child variants override size dynamic geometry",
         "Button sizing > lets circular resolver geometry override the size dynamic",
         "Button sizing > sizes sm off the default and defaults to md"
+      ],
+      "code/ui/components-test/fontFamilies.android.native.test.tsx": [
+        "custom > $alternate selects its own face when native families coincide",
+        "custom > a weight without a registered face falls back to the native family",
+        "custom > alternate reaches every native text host",
+        "custom > alternate selects its own face when native families coincide",
+        "custom > body reaches every native text host",
+        "custom > body selects its own face when native families coincide",
+        "v5 > body reaches every native text host",
+        "v5 > heading reaches every native text host",
+        "v6 > body reaches every native text host",
+        "v6 > heading reaches every native text host",
+        "v6 web fonts > body reaches every native text host",
+        "v6 web fonts > heading reaches every native text host"
+      ],
+      "code/ui/components-test/fontFamilies.ios.native.test.tsx": [
+        "custom > $alternate selects its own face when native families coincide",
+        "custom > a weight without a registered face falls back to the native family",
+        "custom > alternate reaches every native text host",
+        "custom > alternate selects its own face when native families coincide",
+        "custom > body reaches every native text host",
+        "custom > body selects its own face when native families coincide",
+        "v5 > body reaches every native text host",
+        "v5 > heading reaches every native text host",
+        "v6 > body reaches every native text host",
+        "v6 > heading reaches every native text host",
+        "v6 web fonts > body reaches every native text host",
+        "v6 web fonts > heading reaches every native text host"
       ],
       "code/ui/components-test/v6DefaultSize.web.test.tsx": [
         "v6 default component size on web > keeps Tailwind numeric tokens",

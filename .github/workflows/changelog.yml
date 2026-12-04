@@ -1,9 +1,12 @@
 name: Changelog
 
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Select the version tag and type publish to create its GitHub release.
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -12,7 +15,7 @@ jobs:
   tagged-release:
     name: Changelog
     runs-on: ubuntu-latest
-    # needs: release
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
     permissions:
       contents: write
 

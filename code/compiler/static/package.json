@@ -34,9 +34,7 @@
       "default": "./dist/esm/extractor/loadThestralUI.mjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native --keep-env-target",
     "watch": "thestralui-build --skip-native --keep-env-target --watch",

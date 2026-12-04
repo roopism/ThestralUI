@@ -36,6 +36,8 @@ jobs:
       - uses: ./.github/actions/install
       - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08'
         run: bunx --no-install playwright install --with-deps --only-shell chromium
+      - if: inputs.script == 'gates:w07'
+        run: bunx --no-install playwright install --with-deps --only-shell chromium
       - if: inputs.script == 'gates'
         run: bunx --no-install playwright install --with-deps chromium firefox webkit
       - run: bun run "$GATE_SCRIPT"

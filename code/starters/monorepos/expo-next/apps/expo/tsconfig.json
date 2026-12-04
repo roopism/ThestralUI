@@ -1,0 +1,9 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": { "@starter/design": ["../../packages/design/FieldNotes.tsx"] },
+    "types": ["expo/types", "react"]
+  },
+  "include": ["*.ts", "*.tsx"]
+}

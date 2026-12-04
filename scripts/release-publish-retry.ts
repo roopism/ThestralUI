@@ -7,15 +7,13 @@ type RetryPublishOptions = {
   onRetry?: (attempt: number, delayMs: number) => void
 }
 
-export function isTransientNpmOidcError(error: unknown) {
-  const message = String(error)
-  return (
-    /\b(?:429|5\d\d)\b[\s\S]*\/oidc\/token\/exchange/i.test(message) ||
-    /\/oidc\/token\/exchange[\s\S]*\b(?:429|5\d\d)\b/i.test(message)
+export function isTransientRegistryError(error: unknown) {
+  return /\b(?:E(?:429|5\d\d)|ECONNRESET|ETIMEDOUT|EAI_AGAIN|(?:HTTP|status(?: code)?|returned|GET|PUT|POST|npm error)\s+(?:429|5\d\d))\b/i.test(
+    String(error)
   )
 }
 
-export async function retryTransientNpmOidcPublish({
+export async function retryTransientPublish({
   publish,
   isPublished,
   sleep,
@@ -32,7 +30,7 @@ export async function retryTransientNpmOidcPublish({
       // retry an immutable version that is already visible.
       if (await isPublished()) return
 
-      if (!isTransientNpmOidcError(error) || attempt === attempts) {
+      if (!isTransientRegistryError(error) || attempt === attempts) {
         throw error
       }
 

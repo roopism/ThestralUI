@@ -12,13 +12,7 @@ demoName: Tabs
   keyboard-navigable list of triggers.
 </IntroParagraph>
 
-<HeroContainer>
-  <TabsDemo />
-</HeroContainer>
-
-```tsx hero template=Tabs
-
-```
+[Try the live example](/components/tabs/).
 
 <Highlights
   features={[
@@ -40,7 +34,7 @@ npm install @thestralui/tabs
 ## Usage
 
 ```tsx
-import { SizableText, Tabs } from 'thestralui'
+import { H5, SizableText, Tabs } from 'thestralui'
 
 export default () => (
   <Tabs defaultValue="tab1" width={400}>
@@ -153,7 +147,7 @@ Root tabs component. Extends View. Passing the `size` prop to this component wil
 
 ### Tabs.List
 
-Container for the trigger buttons. Supports scrolling by extending [Group](/ui/group).
+Container for the trigger buttons. Supports scrolling by extending [Group](/docs/components/group).
 
 <PropsTable
   data={[
@@ -170,12 +164,12 @@ Container for the trigger buttons. Supports scrolling by extending [Group](/ui/g
   Since Tabs.List extends Group, the same limitation applies: automatic border radius
   detection only works when `Tabs.Tab` is a **direct child** of `Tabs.List`. If you wrap
   tabs in custom components, see the [Group docs on nested
-  items](/ui/group#custom-components--nested-items) for workarounds.
+  items](/docs/components/group#custom-components--nested-items) for workarounds.
 </Notice>
 
 ### Tabs.Tab
 
-Extends [YStack](/ui/stacks), adding:
+Extends [YStack](/docs/components/stacks), adding:
 
 <PropsTable
   data={[
@@ -214,7 +208,7 @@ Extends [YStack](/ui/stacks), adding:
 
 ### Tabs.Content
 
-Where each tab's content will be shown. Extends [YStack](/ui/stacks), adding:
+Where each tab's content will be shown. Extends [YStack](/docs/components/stacks), adding:
 
 <PropsTable
   data={[
@@ -276,12 +270,4 @@ const { isSelected, shouldMount, contentProps } = useTabContent({
 
 ### Animations
 
-Here is a demo with more advanced animations using [AnimatePresence](/docs/core/animations#enterexit-transitions) and [Tabs.Tab](#tabstab)'s `onInteraction` prop.
-
-<HeroContainer noPad showAnimationDriverControl>
-  <TabsAdvancedDemo />
-</HeroContainer>
-
-```tsx hero template=TabsAdvanced
-
-```
+Use the [tab trigger’s `onInteraction` callback](#tabstab) to position a custom indicator. For panels that mount and unmount, [AnimatePresence](/docs/core/animations#enterexit-transitions) coordinates the enter and exit transitions.

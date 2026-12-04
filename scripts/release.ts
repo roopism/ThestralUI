@@ -1,5 +1,6 @@
 import fs, { ensureDir, writeJSON } from 'fs-extra'
 import * as proc from 'node:child_process'
+import { once } from 'node:events'
 import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path, { join } from 'node:path'
@@ -8,7 +9,12 @@ import pMap from 'p-map'
 import prompts from 'prompts'
 
 import { ensureNpmAuthentication } from './release-npm-auth'
-import { retryTransientNpmOidcPublish } from './release-publish-retry'
+import {
+  publishedPackageName,
+  releaseNpmEnvironment,
+  releaseRegistry,
+} from './release-npm-registry'
+import { retryTransientPublish } from './release-publish-retry'
 import { computePublishTag } from './release-publish-tag'
 import { spawnify } from './spawnify'
 import {
@@ -81,10 +87,11 @@ const skipNativeTests =
   process.argv.includes('--skip-native-tests')
 const skipChecks =
   canary || rePublish || skipAll || process.argv.includes('--skip-checks')
-const skipBuild =
-  shouldFinish || rePublish || skipAll || process.argv.includes('--skip-build')
+const skipRequestedBuild = skipAll || process.argv.includes('--skip-build')
+const skipBuild = shouldFinish || rePublish || skipRequestedBuild
 const buildFast = canary || process.argv.includes('--build-fast')
-const dryRun = process.argv.includes('--dry-run')
+const planOnly = process.argv.includes('--plan-only')
+const dryRun = planOnly || process.argv.includes('--dry-run')
 const thestraluiGitUser = process.argv.includes('--thestralui-git-user')
 const isCI = shouldFinish || rePublish || undocumented || process.argv.includes('--ci')
 const skipFinish =
@@ -281,6 +288,21 @@ async function getWorkspacePackages() {
 
 async function run() {
   try {
+    const registry = releaseRegistry()
+    const npmEnv = releaseNpmEnvironment()
+    const viewPackage = async (specifier: string, field: string) => {
+      try {
+        const { stdout } = await execFile(
+          'npm',
+          ['view', specifier, field, '--json', '--prefer-online', '--registry', registry],
+          { env: npmEnv }
+        )
+        return stdout.trim() ? JSON.parse(stdout) : null
+      } catch (error) {
+        if (/\bE404\b|404 Not Found/i.test(String(error))) return null
+        throw error
+      }
+    }
     let version = curVersion
 
     // ensure we are up to date
@@ -368,7 +390,7 @@ async function run() {
     }
 
     // ensure right user
-    if (thestraluiGitUser) {
+    if (thestraluiGitUser && !dryRun) {
       await spawnify(`git config --global user.name 'ThestralUI'`)
       await spawnify(
         `git config --global user.email 'thestralui@users.noreply.github.com`
@@ -444,7 +466,7 @@ async function run() {
     // slip onto `latest`, and so --dry-run can print the exact publish plan.
     // throws loudly for an unrecognized prerelease instead of defaulting to latest.
     const publishTag = computePublishTag(version, { canary, explicitTag })
-    console.info(`Publishing to npm dist-tag: ${publishTag}\n`)
+    console.info(`Publishing to ${registry} with dist-tag ${publishTag}\n`)
 
     // safety check for major version bumps going to `latest` - require interactive
     // confirmation. a prerelease of a new major (e.g. 3.0.0-beta.0 -> `beta`) can't
@@ -471,12 +493,16 @@ async function run() {
       await ensureNpmAuthentication({
         env: process.env,
         interactive: !!process.stdin.isTTY && !!process.stdout.isTTY,
-        check: () => spawnify(`npm whoami`),
-        login: () => spawnify(`npm login`, { interactive: true }),
+        check: () => execFile('npm', ['whoami', '--registry', registry], { env: npmEnv }),
+        login: () =>
+          spawnify(
+            `npm login --scope=@thestralui --auth-type=legacy --registry=${registry}`,
+            { interactive: true }
+          ),
       })
     }
 
-    // dry run only previews the publish plan, so skip the heavy install/build/test
+    // G1 handles package builds and isolated consumer tests for the dry run.
     if (!dryRun) {
       console.info('install and build')
     }
@@ -603,16 +629,14 @@ async function run() {
       await pMap(
         skippedPackages,
         async ({ name }) => {
-          try {
-            const { stdout } = await exec(`npm view ${name} dist-tags.${distTag}`)
-            const lastVersion = stdout.trim()
-            if (lastVersion) {
-              skippedVersions.set(name, lastVersion)
-              console.info(`  ${name}: ${lastVersion}`)
-            } else {
-              forcePublish.add(name)
-            }
-          } catch {
+          const lastVersion = await viewPackage(
+            publishedPackageName(name),
+            `dist-tags.${distTag}`
+          )
+          if (lastVersion) {
+            skippedVersions.set(name, lastVersion)
+            console.info(`  ${name}: ${lastVersion}`)
+          } else {
             forcePublish.add(name)
           }
         },
@@ -628,15 +652,14 @@ async function run() {
       }
     }
 
-    if (!shouldFinish && dryRun) {
+    if (planOnly) {
       console.info(`\n── dry run: publish plan ──`)
       console.info(`version:      ${version}`)
       console.info(`npm dist-tag: ${publishTag}`)
       console.info(`\npublishing ${packagesToPublish.length} packages:\n`)
       for (const { name } of packagesToPublish) {
-        const accessOption = name.startsWith('@') ? ' --access public' : ''
         console.info(
-          `  npm publish ${name}@${version} --tag ${publishTag}${accessOption}`
+          `  ${publishedPackageName(name)}@${version} --tag ${publishTag} --access restricted --registry ${registry}`
         )
       }
       if (skippedPackages.length > 0) {
@@ -647,12 +670,15 @@ async function run() {
           console.info(`  ${name}@${skippedVersions.get(name) ?? '(unpublished)'}`)
         }
       }
-      console.info(`\nDry run, exiting before publish`)
+      console.info(`\nPlan only, exiting before packing`)
       return
     }
 
     const stagedReleaseArtifacts = new Map<string, PackedArtifact>()
-    if (!shouldFinish && !skipPublish) {
+    if (dryRun || (!shouldFinish && !skipPublish)) {
+      const stageBuildArgs = []
+      if (!dryRun && !skipRequestedBuild) stageBuildArgs.push('--built-release')
+      else if (skipBuild) stageBuildArgs.push('--skip-build')
       const g1Root = await mkdtemp(join(tmpdir(), 'thestralui-release-g1-'))
       const g1Output = join(g1Root, 'preview')
       const packageList = join(g1Root, 'publish-packages.json')
@@ -666,9 +692,32 @@ async function run() {
         spaces: 2,
       })
 
-      await spawnify(
-        `bun scripts/v3-release-dry-run.ts --package-list ${packageList} --canary code/tests/v3-canary --packer ${canary ? 'bun' : 'npm'} --out-dir ${g1Output} --release-preview --version ${version} --version-overrides ${versionOverrides} --tag ${publishTag} --skip-build${canary ? ' --pack-only' : ''}`
+      const stage = spawn(
+        'bun',
+        [
+          'scripts/v3-release-dry-run.ts',
+          '--package-list',
+          packageList,
+          '--canary',
+          'code/tests/v3-canary',
+          '--packer',
+          canary ? 'bun' : 'npm',
+          '--out-dir',
+          g1Output,
+          '--release-preview',
+          '--version',
+          version,
+          '--version-overrides',
+          versionOverrides,
+          '--tag',
+          publishTag,
+          ...stageBuildArgs,
+          ...(canary && !dryRun ? ['--pack-only'] : []),
+        ],
+        { stdio: 'inherit' }
       )
+      const [code] = await once(stage, 'close')
+      if (code !== 0) throw new Error(`Release staging failed. Inspect ${g1Output}`)
 
       const reportPath = join(g1Output, 'release-preview.json')
       const report = (await fs.readJSON(reportPath)) as ReleasePreviewReport
@@ -718,6 +767,7 @@ async function run() {
       }
       console.info(`Packed publish bytes: ${reportPath}`)
     }
+    if (dryRun) return
 
     if (!shouldFinish && !rePublish) {
       await spawnify(`git diff`)
@@ -736,38 +786,14 @@ async function run() {
     }
 
     if (!shouldFinish && !skipPublish) {
-      const tmpDir = `/tmp/thestralui-publish`
-      await fs.remove(tmpDir)
-      await ensureDir(tmpDir)
+      const tmpDir = await mkdtemp(join(tmpdir(), 'thestralui-publish-'))
 
       const isPublished = async ({ name }: { name: string }) => {
-        if (canary) {
-          const url = new URL(
-            `https://registry.npmjs.org/${encodeURIComponent(name)}/${version}`
-          )
-          url.searchParams.set('verify', String(Date.now()))
-          const response = await fetch(url, { headers: { 'cache-control': 'no-cache' } })
-          if (response.status === 404) return false
-          if (!response.ok)
-            throw new Error(
-              `Could not verify ${name}@${version}: HTTP ${response.status}`
-            )
-          const metadata = (await response.json()) as { version?: string }
-          return metadata.version === version
-        }
-        try {
-          const { stdout } = await exec(
-            `npm view ${name}@${version} version --json --prefer-online`
-          )
-          const found = JSON.parse(stdout.trim())
-          return found === version || (Array.isArray(found) && found.includes(version))
-        } catch (error) {
-          const message = String(error)
-          if (/E404|404 Not Found|is not in this registry/i.test(message)) {
-            return false
-          }
-          throw new Error(`Could not verify ${name}@${version} on npm:\n${message}`)
-        }
+        const found = await viewPackage(
+          `${publishedPackageName(name)}@${version}`,
+          'version'
+        )
+        return found === version || (Array.isArray(found) && found.includes(version))
       }
 
       const confirmPublished = async (packages: { name: string }[]) => {
@@ -779,7 +805,9 @@ async function run() {
         return checks.filter(({ published }) => !published).map(({ pkg }) => pkg)
       }
 
-      console.info(`Checking ${packagesToPublish.length} package versions on npm...`)
+      console.info(
+        `Checking ${packagesToPublish.length} package versions on ${registry}...`
+      )
       const publishedChecks =
         canary && !rePublish
           ? packagesToPublish.map((pkg) => ({ pkg, published: false }))
@@ -816,40 +844,22 @@ async function run() {
         await spawnify(command, {
           cwd: tmpDir,
           interactive,
-          env: {
-            ...process.env,
-            // npm's OIDC exchange is written to never throw: every failure path
-            // logs at verbose and returns undefined, so publish then dies with a
-            // bare ENEEDAUTH naming no cause. verbose is the only way to see why
-            // trusted publishing declined, and a release that cannot say why it
-            // could not authenticate is not debuggable.
-            ...(isCI ? { NPM_CONFIG_LOGLEVEL: 'verbose' } : {}),
-          },
+          env: npmEnv,
         })
       }
 
       if (pendingPackages.length > 0) {
-        if (process.stdin.isTTY && process.stdout.isTTY && !process.env.CI) {
-          console.info(
-            'npm will open the browser for 2FA once. Select “do not challenge for the next 5 minutes” so the same short-lived approval can publish the remaining packages.'
-          )
-        }
-
         try {
-          // the first publish runs alone and interactively so a single web-auth
-          // approval (passkey) or CI OIDC exchange completes before fanning out;
-          // the rest ride npm's no-challenge window in throttled chunks.
+          // Verify the first upload before sending the remaining batches.
           const [firstPkg, ...restPkgs] = pendingPackages
           if (isCI) {
-            await retryTransientNpmOidcPublish({
-              // Keep CI output piped so spawnify includes npm's verbose OIDC
-              // exchange response in the rejected error for classification.
+            await retryTransientPublish({
               publish: () => publishOne(firstPkg),
               isPublished: () => isPublished(firstPkg),
               sleep,
               onRetry: (attempt, delay) =>
                 console.warn(
-                  `npm OIDC exchange was temporarily unavailable; retrying first publish after ${delay}ms (attempt ${attempt + 1}/5)`
+                  `Package registry was temporarily unavailable; retrying first publish after ${delay}ms (attempt ${attempt + 1}/5)`
                 ),
             })
           } else {
@@ -939,14 +949,20 @@ async function run() {
           skippedPackages,
           async ({ name }) => {
             try {
-              const { stdout } = await exec(`npm view ${name} dist-tags.latest`)
-              const latestVersion = stdout.trim()
+              const publishedName = publishedPackageName(name)
+              const latestVersion = await viewPackage(publishedName, 'dist-tags.latest')
               if (latestVersion) {
-                await spawnify(
-                  `npm dist-tag add ${name}@${latestVersion} ${publishTag}`,
-                  {
-                    avoidLog: true,
-                  }
+                await execFile(
+                  'npm',
+                  [
+                    'dist-tag',
+                    'add',
+                    `${publishedName}@${latestVersion}`,
+                    publishTag,
+                    '--registry',
+                    registry,
+                  ],
+                  { env: npmEnv }
                 )
                 console.info(`  ✓ ${name}@${latestVersion} tagged as ${publishTag}`)
               }
@@ -1064,13 +1080,21 @@ if (intoIdx !== -1) {
 
     const targetModulesDir = await fs.realpath(join(targetDir, 'node_modules'))
     const byName = new Map(packages.map((pkg) => [pkg.name, pkg]))
+    const installedNames = new Map(packages.map(({ name }) => [name, name]))
+    for (const { name, location } of packages) {
+      if (name.startsWith('@')) continue
+      const manifest = await fs.readJSON(join(location, 'package.json'))
+      if (!manifest.private && !manifest.skipPublish) {
+        installedNames.set(publishedPackageName(name), name)
+      }
+    }
     const selected = new Set<string>()
     const queue: string[] = []
     const copies = new Map<string, string[]>()
     const visit = async (modulesDir: string): Promise<void> => {
       if (!(await fs.pathExists(modulesDir))) return
-      for (const { name } of packages) {
-        const dir = join(modulesDir, name)
+      for (const [installedName, name] of installedNames) {
+        const dir = join(modulesDir, installedName)
         if (!(await fs.pathExists(join(dir, 'package.json')))) continue
         const resolvedDir = await fs.realpath(dir)
         const relativeDir = path.relative(targetModulesDir, resolvedDir)
@@ -1210,6 +1234,22 @@ if (intoIdx !== -1) {
             for (const [copyIndex, destDir] of destDirs.entries()) {
               const copyDir = join(tmpDir, `copy-${index}-${copyIndex}`)
               await fs.copy(stagedDir, copyDir)
+              if (
+                !name.startsWith('@') &&
+                (await fs.pathExists(join(destDir, 'package.json')))
+              ) {
+                const installed = await fs.readJSON(join(destDir, 'package.json'))
+                if (
+                  installed.name !== name &&
+                  installedNames.get(installed.name) === name
+                ) {
+                  await writeJSON(
+                    join(copyDir, 'package.json'),
+                    { ...manifest, name: installed.name },
+                    { spaces: 2 }
+                  )
+                }
+              }
               // preserve unrelated nested dependencies; external symlinks are replaced
               if (
                 (await fs.pathExists(destDir)) &&

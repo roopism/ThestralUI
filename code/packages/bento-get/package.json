@@ -9,9 +9,7 @@
     "readme.md"
   ],
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-types",
     "watch": "bun run build --watch",

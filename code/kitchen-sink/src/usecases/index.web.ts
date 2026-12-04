@@ -32,6 +32,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
     require('./IOS26StatusBarPortalCase').IOS26StatusBarPortalCase,
   ThemeUpdateNativeCase: () => require('./ThemeUpdateNativeCase').ThemeUpdateNativeCase,
   ThemeUpdateCase: () => require('./ThemeUpdateCase').ThemeUpdateCase,
+  FirstThemeChangeCase: () => require('./FirstThemeChangeCase').FirstThemeChangeCase,
   V3BetaReadyToTestCase: () => require('./V3BetaReadyToTestCase').V3BetaReadyToTestCase,
   AnimatedByProp: () => require('./AnimatedByProp').AnimatedByProp,
   LogoDotInterruptCase: () => require('./LogoDotInterruptCase').LogoDotInterruptCase,

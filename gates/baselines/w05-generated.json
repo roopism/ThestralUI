@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "fingerprint": "c36f85bc24eb5dd2a911ccb3b76318ac042a8b3a3b850dcccd3e72d4a7c37381",
+      "fingerprint": "dd31a7c45a6f5488bf865c1425e34d5e724bfe2f23b069d96413f7f14686557f",
       "path": "code/tests/next-turbopack/public/thestralui.generated.css",
       "rule": "generated-output-drift",
       "owner": "thestral-ui",

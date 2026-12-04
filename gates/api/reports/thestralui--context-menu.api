@@ -62,7 +62,7 @@ ContextMenu = ContextMenu: import("@thestralui/helpers").Combined<import("react"
         ref?: import("react").Ref<import("@thestralui/web").ThestralUIElement> | undefined;
     }, "ref"> & {
         scope?: string;
-    } & import("@thestralui/compose-refs").RefProp<import("@thestralui/react-native-types/src").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods)> & Partial<Omit<unknown, "ref" | "scope" | keyof import("@thestralui/create-menu").MenuRadioGroupProps>>>;
+    } & import("@thestralui/compose-refs").RefProp<import("@thestralui/react-native-types").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods)> & Partial<Omit<unknown, "ref" | "scope" | keyof import("@thestralui/create-menu").MenuRadioGroupProps>>>;
     RadioItem: import("react").FC<Omit<Omit<import("@thestralui/web").ViewProps, "scope" | keyof import("@thestralui/create-menu").MenuRadioItemProps> & import("@thestralui/create-menu").MenuRadioItemProps & {
         scope?: string;
     } & {
@@ -124,26 +124,14 @@ ContextMenu = ContextMenu: import("@thestralui/helpers").Combined<import("react"
     ItemIcon: React.FC<Omit<Omit<import("@thestralui/web").ViewProps, keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & {
         ref?: import("react").Ref<import("@thestralui/web").ThestralUIElement> | undefined;
     }, "ref"> & import("@thestralui/create-menu").NativeMenuItemCommonProps>;
-    ItemImage: import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<Readonly<Omit<Readonly<{
-        defaultSource?: import("@thestralui/react-native-types/src").ImageSource | undefined;
-        onPartialLoad?: (() => void) | undefined;
-        onProgress?: ((event: import("@thestralui/react-native-types/src").ImageProgressEventIOS) => void) | undefined;
-    }>, "fadeDuration" | "loadingIndicatorSource" | "progressiveRenderingEnabled" | "resizeMethod" | "resizeMultiplier" | "style" | keyof import("@thestralui/react-native-types/src").ImagePropsBase> & Omit<Readonly<{
-        loadingIndicatorSource?: (number | Readonly<import("@thestralui/react-native-types/src").ImageURISource>) | undefined;
-        progressiveRenderingEnabled?: boolean | undefined;
-        fadeDuration?: number | undefined;
-        resizeMethod?: ('auto' | 'resize' | 'scale' | 'none') | undefined;
-        resizeMultiplier?: number | undefined;
-    }>, "style" | keyof import("@thestralui/react-native-types/src").ImagePropsBase> & Omit<import("@thestralui/react-native-types/src").ImagePropsBase, "style"> & {
-        style?: import("@thestralui/react-native-types/src").ImageStyleProp | undefined;
-    }>, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
+    ItemImage: import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<import("@thestralui/react-native-types").ImageProps, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
         src?: string | number;
-        source?: import("@thestralui/react-native-types/src").ImageSourcePropType;
-        resizeMode?: import("@thestralui/react-native-types/src").ImageResizeMode;
+        source?: import("@thestralui/react-native-types").ImageSourcePropType;
+        resizeMode?: import("@thestralui/react-native-types").ImageResizeMode;
         objectFit?: React.CSSProperties['objectFit'];
         objectPosition?: React.CSSProperties['objectPosition'];
     } & Omit<import("react").ImgHTMLAttributes<HTMLImageElement>, "src" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & Omit<import("react").ImgHTMLAttributes<HTMLImageElement>, "height" | "src" | "style" | "width"> & import("@thestralui/compose-refs").RefProp<import("@thestralui/web").ThestralUIElement> & Partial<Omit<import("@thestralui/create-menu").NativeMenuItemCommonProps & {
-        source: import("@thestralui/react-native-types/src").ImageProps['source'];
+        source: import("@thestralui/react-native-types").ImageProps['source'];
         ios?: {
             style?: {
                 tint?: string;

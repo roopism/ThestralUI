@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 export const starterPath = 'code/starters/remix'
+const expoNextPath = 'code/starters/monorepos/expo-next'
 export const root = path.resolve(__dirname, '../../../..')
 export const workspaceManifests = {
   config: 'code/core/config/package.json',
@@ -18,7 +19,21 @@ export function createStarterSource(tempDir: string) {
   git('init', '--initial-branch=main')
   const files = execFileSync(
     'git',
-    ['ls-files', '-z', '--', starterPath, ...Object.values(workspaceManifests)],
+    [
+      'ls-files',
+      '-z',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '--',
+      starterPath,
+      expoNextPath,
+      ...Object.values(workspaceManifests),
+      'code/core/eslint-plugin/package.json',
+      'code/core/core/package.json',
+      'patches/react-native-asset-utils@0.88.0.patch',
+      'patches/expo-modules-core@58.0.22.patch',
+    ],
     {
       cwd: root,
       encoding: 'utf8',
@@ -41,7 +56,7 @@ export function createStarterSource(tempDir: string) {
       'commit.gpgsign=false',
       'commit',
       '-qm',
-      'Remix starter fixture'
+      'Starter fixture'
     )
   }
   commit()

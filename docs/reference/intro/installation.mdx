@@ -1,6 +1,6 @@
 ---
-title: Installation
-description: Get ThestralUI set up, step by step
+title: Installing ThestralUI in an app
+description: Install the private ThestralUI packages from GitHub Packages and mount the provider
 ---
 
 <IntroParagraph>
@@ -8,32 +8,59 @@ description: Get ThestralUI set up, step by step
   optimizing compiler after your components are running.
 </IntroParagraph>
 
-The fastest start is a starter template:
-
-```bash
-npm create thestralui@latest
-```
-
 ## Requirements
 
 - **React 19+**
 - **TypeScript 5+**
 - **React Native 0.81+** with the New Architecture enabled, for native apps.
-  ThestralUI uses newer style features such as `boxShadow` and `filter`. On web
-  there are no version restrictions.
+  ThestralUI uses native style features such as `boxShadow` and `filter`.
 
-## Install
+## Configure GitHub Packages
 
-Install the full UI kit:
+The private packages belong to the `@thestralui` scope. Add these lines to the
+`.npmrc` beside your app's `package.json`. Dependencies such as React and Expo
+continue to use your default npm registry.
+
+```ini fileName=".npmrc"
+@thestralui:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Commit the `.npmrc` with the literal environment variable reference. Supply
+`NODE_AUTH_TOKEN` through your shell's secret manager. For local installs, use
+a GitHub personal access token (classic) with `read:packages` from an account
+with read access to the packages. Authorize it for the organization if SSO is
+required. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
+
+For a new Expo app, run `npx create-expo-app@latest my-app`, enter `my-app`,
+then add the `.npmrc`. Install the Expo SDK's compatible safe-area package and
+React DOM before adding the UI kit. The native sheet uses safe-area insets, and
+the UI kit declares React DOM as a peer.
+
+```sh
+npx expo install react-native-safe-area-context react-dom
+```
+
+For a Remix app, the starter generates the registry configuration for you.
+[Remix starter](/docs/guides/create-thestralui-app)
+
+## Install the packages
+
+For an existing application, use the registry that supplies your ThestralUI packages. Install the full UI kit:
 
 ```bash
-yarn add thestralui @thestralui/config
+npm install --save-exact thestralui@npm:@thestralui/thestralui @thestralui/config
 ```
+
+The npm alias installs the private `@thestralui/thestralui` package under the
+`thestralui` import name used by the compiler and the examples below.
+For a prerelease, use the exact version supplied by the owner on each package,
+including the alias target.
 
 To install only the style library:
 
 ```bash
-yarn add @thestralui/core @thestralui/config
+npm install --save-exact @thestralui/core @thestralui/config
 ```
 
 On native, the default config uses Reanimated 4.7.1 and Worklets 0.13.0.
@@ -44,6 +71,27 @@ Fabric theme updates in a native build, follow the [native runtime guide](/docs/
 To apply ThestralUI's optional global CSS reset, import
 `'@thestralui/web/reset.css'` for its side effects in your web entry point.
 The package includes the TypeScript declaration for this import.
+
+## Install in CI
+
+Grant the app repository read access to every required package under **Manage
+Actions access**. Its GitHub Actions install job can then use the repository
+token with read-only permissions. [Package access settings](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility#ensuring-workflow-access-to-your-package)
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+
+steps:
+  - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ github.token }}
+```
+
+On other CI services, store the read token in a secret named `NODE_AUTH_TOKEN`
+and expose it to the install step. Commit the app's lockfile for repeatable installs.
 
 ## Choose a styling frontend
 
@@ -66,9 +114,10 @@ import { ThestralUIProvider, View, createThestralUI } from 'thestralui'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
+type AppConfig = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends typeof config {}
+  interface ThestralUICustomConfig extends AppConfig {}
 }
 
 export default () => (
@@ -98,9 +147,10 @@ import { View } from '@thestralui/tailwind'
 import { defaultConfig } from '@thestralui/config/v6'
 
 const config = createThestralUI(defaultConfig)
+type AppConfig = typeof config
 
 declare module 'thestralui' {
-  interface ThestralUICustomConfig extends typeof config {}
+  interface ThestralUICustomConfig extends AppConfig {}
 }
 
 export default () => (
@@ -125,15 +175,11 @@ light and dark switch through media queries during SSR on web.
 
 That is the whole setup:
 
-<Preview>
-  <DemoButton />
-</Preview>
-
 ```tsx class=preview line=5
 import { Button } from 'thestralui'
 
 export default function Demo() {
-  return <Button theme="blue">Hello world</Button>
+  return <Button theme="accent">Hello world</Button>
 }
 ```
 
@@ -146,52 +192,12 @@ for smaller bundles and faster renders.
 ThestralUI itself needs no bundler setup. React Native and React Native Web
 tooling often does, so ThestralUI ships plugins that handle it:
 
-<Spacer />
-
-<Grid gap="4">
-  <LogoCard
-    title="Next.js"
-    img="/logos/next-js.svg"
-    link="/docs/guides/next-js"
-    subtitle="React framework for web applications."
-    colorOffset={2}
-  />
-  <LogoCard
-    title="Expo"
-    img="/logos/expo.svg"
-    link="/docs/guides/expo"
-    subtitle="Universal React Native application platform."
-    colorOffset={6}
-  />
-  <LogoCard
-    title="Vite"
-    img="/logos/vite.svg"
-    link="/docs/guides/vite"
-    subtitle="Frontend build tool and development server."
-    colorOffset={1}
-  />
-  <LogoCard
-    title="Webpack"
-    img="/logos/webpack.svg"
-    link="/docs/guides/webpack"
-    subtitle="Configurable JavaScript module bundler."
-    colorOffset={0}
-  />
-  <LogoCard
-    title="Metro"
-    img="/logos/metro.svg"
-    link="/docs/guides/metro"
-    subtitle="Default JavaScript bundler for React Native."
-    colorOffset={3}
-  />
-  <LogoCard
-    title="One"
-    img="/logos/one.svg"
-    link="/docs/guides/one"
-    subtitle="Universal React framework for web and native."
-    colorOffset={4}
-  />
-</Grid>
+- [Next.js](/docs/guides/next-js) — React framework for web applications.
+- [Expo](/docs/guides/expo) — Universal React Native application platform.
+- [Vite](/docs/guides/vite) — Frontend build tool and development server.
+- [Webpack](/docs/guides/webpack) — Configurable JavaScript module bundler.
+- [Metro](/docs/guides/metro) — Default JavaScript bundler for React Native.
+- [One](/docs/guides/one) — Universal React framework for web and native.
 
 ## Next steps
 

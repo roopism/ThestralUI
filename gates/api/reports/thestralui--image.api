@@ -91,19 +91,7 @@ createImage = export declare function createImage<C extends ComponentType<any>>(
     queryCache: (urls: Array<string>) => Promise<{
         [url: string]: 'memory' | 'disk' | 'disk/memory';
     }>;
-} & import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<Readonly<Omit<Readonly<{
-    defaultSource?: import("@thestralui/react-native-types").ImageSource | undefined;
-    onPartialLoad?: (() => void) | undefined;
-    onProgress?: ((event: import("@thestralui/react-native-types").ImageProgressEventIOS) => void) | undefined;
-}>, "fadeDuration" | "loadingIndicatorSource" | "progressiveRenderingEnabled" | "resizeMethod" | "resizeMultiplier" | "style" | keyof import("@thestralui/react-native-types").ImagePropsBase> & Omit<Readonly<{
-    loadingIndicatorSource?: (number | Readonly<import("@thestralui/react-native-types").ImageURISource>) | undefined;
-    progressiveRenderingEnabled?: boolean | undefined;
-    fadeDuration?: number | undefined;
-    resizeMethod?: ('auto' | 'resize' | 'scale' | 'none') | undefined;
-    resizeMultiplier?: number | undefined;
-}>, "style" | keyof import("@thestralui/react-native-types").ImagePropsBase> & Omit<import("@thestralui/react-native-types").ImagePropsBase, "style"> & {
-    style?: import("@thestralui/react-native-types").ImageStyleProp | undefined;
-}>, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
+} & import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<import("@thestralui/react-native-types").ImageProps, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
     src?: string | number;
     source?: import("@thestralui/react-native-types").ImageSourcePropType;
     resizeMode?: ImageResizeMode;

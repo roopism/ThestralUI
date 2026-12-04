@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { temporaryDirectory } from 'tempy'
@@ -18,6 +18,7 @@ const cliPath = path.resolve(__dirname, '../run.js')
 const essentialFiles = [
   'package.json',
   'tsconfig.json',
+  '.npmrc',
   'app/root.tsx',
   'app/routes/_index.tsx',
   'thestralui.config.ts',
@@ -108,7 +109,10 @@ describe('create-thestralui CLI', () => {
     const pkg = readManifest(path.join(projectPath, 'package.json'))
     expect(pkg.name).toBe(projectName)
     expect(pkg.dependencies.thestralui).toBe(
-      `^${readManifest(path.join(root, workspaceManifests.thestralui)).version}`
+      `npm:@thestralui/thestralui@^${readManifest(path.join(root, workspaceManifests.thestralui)).version}`
+    )
+    expect(fs.readFileSync(path.join(projectPath, '.npmrc'), 'utf8')).toBe(
+      `@thestralui:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}\n`
     )
     expect(pkg.dependencies['@thestralui/config']).toBe(
       `^${readManifest(path.join(root, workspaceManifests.config)).version}`
@@ -129,6 +133,7 @@ describe('create-thestralui CLI', () => {
   it('should provide instructions to visit the project', () => {
     expect(output).toContain('visit your project')
     expect(output).toContain('private registry')
+    expect(output).toContain('NODE_AUTH_TOKEN')
     expect(output).toContain('bun install')
     expect(output).toContain('bun run dev')
   })
@@ -194,4 +199,101 @@ describe('create-thestralui CLI with --template flag', () => {
   it('should not contain any errors', () => {
     expect(output).not.toContain('Error:')
   })
+})
+
+it('scaffolds Expo and Next with a local design workspace and released library versions', async () => {
+  const name = 'client-app'
+  const output = await runCli([name, '--template', 'expo-next', '--skip-install'])
+  const project = path.join(tempDir, name)
+  expect(output).toContain('bun run dev:next')
+  expect(output).toContain('bun run dev:expo')
+  const manifest = readManifest(path.join(project, 'package.json'))
+  expect(manifest.name).toBe(name)
+  expect(manifest.devDependencies['@thestralui/eslint-plugin']).toBe(
+    readManifest(path.join(root, 'code/core/eslint-plugin/package.json')).version
+  )
+  for (const app of ['expo', 'next']) {
+    expect(
+      readManifest(path.join(project, 'apps', app, 'package.json')).dependencies[
+        '@starter/design'
+      ]
+    ).toBe('workspace:*')
+  }
+  expect(
+    readManifest(path.join(project, 'apps/next/package.json')).dependencies[
+      '@thestralui/core'
+    ]
+  ).toBe(readManifest(path.join(root, 'code/core/core/package.json')).version)
+  const design = readManifest(path.join(project, 'packages/design/package.json'))
+  expect(design.dependencies.thestralui).toBe(
+    `npm:@thestralui/thestralui@${readManifest(path.join(root, workspaceManifests.thestralui)).version}`
+  )
+  expect(design.dependencies['@thestralui/config']).toBe(
+    readManifest(path.join(root, workspaceManifests.config)).version
+  )
+  expect(fs.readFileSync(path.join(project, '.npmrc'), 'utf8')).toContain(
+    `\${NODE_AUTH_TOKEN}`
+  )
+  for (const file of [
+    ...Object.values(manifest.patchedDependencies),
+    '.maestro/smoke.yaml',
+    '.github/workflows/ci.yml',
+  ]) {
+    expect(fs.existsSync(path.join(project, String(file)))).toBe(true)
+  }
+})
+
+it('generates an app from the exact release recorded in the installed CLI', () => {
+  const release = '4.0.0-beta.17'
+  const checkout = path.dirname(cliPath)
+  const cli = readManifest(path.join(checkout, 'package.json'))
+  fs.mkdirSync(path.join(tempDir, 'package'))
+  for (const asset of cli.files) {
+    fs.cpSync(path.join(checkout, asset), path.join(tempDir, 'package', asset), {
+      recursive: true,
+    })
+  }
+  const file = path.join(tempDir, 'package/package.json')
+  const ref = execFileSync('git', ['rev-parse', 'test-ref'], {
+    cwd: source,
+    encoding: 'utf8',
+  }).trim()
+  fs.writeFileSync(
+    file,
+    JSON.stringify({ ...cli, version: release, releaseSourceCommit: ref })
+  )
+  execFileSync(
+    process.execPath,
+    [
+      path.join(tempDir, 'package/run.js'),
+      'published-app',
+      '--template',
+      'remix',
+      '--skip-install',
+    ],
+    {
+      cwd: tempDir,
+      env: {
+        ...process.env,
+        NODE_PATH: path.join(root, 'node_modules'),
+        THESTRALUI_STARTER_SOURCE: '',
+        THESTRALUI_STARTER_REF: '',
+        GIT_ALLOW_PROTOCOL: 'file',
+        GIT_CONFIG_COUNT: '1',
+        GIT_CONFIG_KEY_0: `url.${source}.insteadOf`,
+        GIT_CONFIG_VALUE_0: 'https://github.com/thestralui/ThestralUI.git',
+      },
+    }
+  )
+  const project = path.join(tempDir, 'published-app')
+  const manifest = readManifest(path.join(project, 'package.json'))
+  expect(fs.readFileSync(path.join(project, 'fixture-ref.txt'), 'utf8')).toBe(
+    'test-ref\n'
+  )
+  expect(fs.readFileSync(path.join(project, '.npmrc'), 'utf8')).toContain(
+    `\${NODE_AUTH_TOKEN}`
+  )
+  expect(manifest.dependencies.thestralui).toBe(`npm:@thestralui/thestralui@${release}`)
+  expect(manifest.dependencies['@thestralui/config']).toBe(release)
+  expect(manifest.devDependencies['@thestralui/vite-plugin']).toBe(release)
 })

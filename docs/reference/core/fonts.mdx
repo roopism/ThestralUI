@@ -11,10 +11,10 @@ description: Define font families with createFont and load custom fonts on nativ
 Create one with `createFont` and pass it to `createThestralUI` under `fonts`:
 
 ```tsx fileName="thestralui.config.ts"
-import { createFont, createThestralUI, isWeb } from 'thestralui'
+import { createFont, createThestralUI } from 'thestralui'
 
 const interFont = createFont({
-  family: isWeb ? 'Inter, Helvetica, Arial, sans-serif' : 'Inter',
+  family: 'Inter, Helvetica, Arial, sans-serif',
   size: {
     1: 12,
     2: 14,
@@ -36,8 +36,7 @@ const interFont = createFont({
     8: -1,
   },
 
-  // android needs the weight mapped to the font file's family name
-  // find it with: otfinfo --family Inter.ttf
+  // These names match the custom fonts registered in the native app.
   face: {
     400: { normal: 'Inter', italic: 'Inter-Italic' },
     500: { normal: 'InterBold', italic: 'InterBold-Italic' },
@@ -54,7 +53,7 @@ export const config = createThestralUI({
 ```
 
 Keys can be any string. The `thestralui` components expect number keys `1` through `10`
-on `size`, so [headings](/ui/headings) and sized text resolve automatically.
+on `size`, so [headings](/docs/components/headings) and sized text resolve automatically.
 
 `createFont` fills gaps for you. When `lineHeight`, `weight`, or `letterSpacing`
 define fewer keys than `size`, each missing key carries the previous value forward,
@@ -62,7 +61,7 @@ and keys before the first one you define take that first value:
 
 ```tsx
 const systemFont = createFont({
-  family: isWeb ? 'Helvetica, Arial, sans-serif' : 'System',
+  family: 'system-ui, sans-serif',
   size: { 1: 12, 2: 14, 3: 15 },
   lineHeight: { 2: 22 }, // 1 becomes 22
   weight: { 1: '300', 3: '600' }, // 2 becomes 300
@@ -73,11 +72,20 @@ const systemFont = createFont({
 Set `settings.defaultFont` to the key of the family that text should use when no
 `fontFamily` is given. See [Settings](/docs/core/settings).
 
+The v5 and v6 configs use `System` on iOS and `sans-serif` on Android for
+both `body` and `heading`. Text, Input, and TextArea use the same family for a
+given font token. A browser receives the full CSS stack. On native, the leading
+family in a configured stack selects the font. Use `system-ui` for the platform
+default or place your registered font name first, as in the Inter example above.
+When passing a literal `fontFamily` directly to a native style, use its native
+font name.
+
 ## Face
 
-On Android, React Native picks a font file by name and ignores `fontWeight`. The
-`face` map tells ThestralUI which file name to use for each weight and style. Without
-it, every weight renders with the same file. iOS and web ignore `face`.
+If you register regular, bold, or italic files under separate names, use `face`
+to map each weight and style to its registered name. On iOS and Android, a
+matching face takes precedence over `family`. The browser uses the CSS family,
+weight, and style.
 
 ## Loading fonts on native
 
@@ -87,7 +95,7 @@ result. The [Expo guide](/docs/guides/expo#loading-fonts) walks through both
 `@thestralui/font-inter` and `@expo-google-fonts`. Without Expo, follow the React Native
 docs for linking font assets.
 
-The name you load must match the name used in `family` and in `face`:
+Register each custom font under the name selected by `family` or `face`.
 
 ```tsx fileName="App.tsx"
 import { useFonts } from 'expo-font'

@@ -1,0 +1,24 @@
+name: Expo and Next starter
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/expo-next-starter.yml'
+      - 'code/core/create-thestralui/**'
+      - 'code/starters/monorepos/expo-next/**'
+      - 'patches/**'
+  push:
+    branches: [main]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  scaffold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install
+      - run: bunx --no-install playwright install --with-deps --only-shell chromium
+      - run: bun run --cwd code/core/create-thestralui test:expo-next

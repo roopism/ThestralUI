@@ -2,7 +2,7 @@ import { type MutableRefObject } from 'react';
 import type { ThemeState, UseThemeWithStateProps } from '../types.js';
 import type { ThemeUpdateState } from '../helpers/themeUpdateState.js';
 type ID = string;
-export declare const ThemeStateContext: import("react").Context<string>;
+export declare const ThemeStateContext: import("react").Context<string | ThemeState>;
 export declare const forceUpdateThemes: () => void;
 export declare const getThemeState: (id: ID) => ThemeState | undefined;
 export declare const getThemeUpdateLayer: (id: ID) => ThemeUpdateState | undefined;
@@ -17,6 +17,5 @@ export declare const useThemeState: (props: UseThemeWithStateProps, isRoot: bool
 export declare function getNewThemeName(parentName: string | undefined, props: UseThemeWithStateProps, forceUpdate?: boolean): string | null;
 export declare const getThemeNameCacheSize: () => number;
 export declare function resolveThemeName(parentName: string, name: string | undefined, themes: Record<string, any>, forceUpdate?: boolean): string | null;
-export declare const hasThemeUpdatingProps: (props: UseThemeWithStateProps) => boolean;
 export {};
 //# sourceMappingURL=useThemeState.d.ts.map

@@ -14,15 +14,14 @@ import { extractForWeb } from './lib/extract'
 window['React'] = React
 
 const structurallyRetainedComponents: Record<string, string> = {
+  Anchor: 'behavior HOC: anchor host attributes (href, target, rel) and ref forwarding',
   Button:
     'behavior HOC: semantic host selection, press/a11y mapping, text/icon wrapping, and context providers',
   ButtonStyled: 'inherits the Button behavior HOC',
   Card: 'styled-context frame: inherited size is also provided to descendants',
   Checkbox: 'behavior HOC: checked state, press handling, and descendant context',
-  FixtureField: 'inherits the Field behavior HOC',
-  FixtureFieldDescription: 'inherits the Field.Description behavior HOC',
-  FixtureFieldError: 'inherits the Field.Error behavior HOC',
-  FixtureFieldLabel: 'inherits the Field.Label behavior HOC',
+  Field:
+    'behavior HOC: field registry, control ids, and label/description/error a11y wiring',
   Form: 'behavior HOC: form registry and submission handling',
   Image: 'behavior HOC: image source, load, and host-prop adaptation',
   Input:
@@ -31,6 +30,7 @@ const structurallyRetainedComponents: Record<string, string> = {
   ListItem: 'behavior HOC: icon/text expansion and descendant context',
   PlainButton: 'inherits the Button behavior HOC',
   Progress: 'behavior HOC: progress state and indicator context',
+  RadioGroup: 'behavior HOC: selection state, roving focus, and descendant context',
   ScrollView: 'custom scrolling host explicitly marked never-flatten',
   Spinner: 'behavior HOC: theme color resolution and activity-indicator rendering',
   StyledAnchor1: 'inherits the Anchor behavior HOC',

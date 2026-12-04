@@ -7,13 +7,12 @@
   },
   "files": [
     "run.js",
+    "npmrc",
     "dist"
   ],
   "sideEffects": false,
   "main": "dist/index.cjs",
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "start": "./run.js",
     "//": "disabling for now need to migrate to new stack",
@@ -21,6 +20,7 @@
     "test:debug": "bun run test --debug",
     "test": "bun run build:test && vitest run",
     "test:web": "bun run test",
+    "test:expo-next": "bun run build:test && bun test/expo-next.integration.ts",
     "build:test": "bun run build",
     "prerelease": "rimraf ./dist/",
     "prepublish": "bun run build",

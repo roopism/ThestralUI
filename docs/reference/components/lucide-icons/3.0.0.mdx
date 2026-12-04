@@ -8,20 +8,12 @@ demoName: LucideIcons
 ---
 
 <IntroParagraph>
-  ThestralUI v3 ships no bundled icon package. Instead you generate typed SVG
-  icon components for only the icons you use, rendering consistently on web
-  and native.
+  Use the ThestralUI CLI to generate the Lucide icons your application needs.
+  Each icon renders as a typed SVG component on web and native.
 </IntroParagraph>
 
-<HeroContainer noPad>
-  <LucideIconsDemo />
-</HeroContainer>
-
-The browser above is a generated Lucide set, built with the command on this
-page. v2's `@thestralui/lucide-icons-2` shipped all ~1700 Lucide icons as
-one dependency; most apps use a few dozen, so v3 replaces it with
-generation: one tree-shakeable file per icon, typed `IconProps`, and the same
-`themed` size/color behavior through `@thestralui/helpers-icon`.
+Generated components use `IconProps` and resolve theme sizes and colors through
+`@thestralui/helpers-icon`.
 
 ## Setup
 
@@ -49,9 +41,8 @@ the index. `--out` picks a different folder. The same command generates
 icons, or components from your own svg files, see
 [the CLI reference](/docs/core/cli#icons).
 
-The ThestralUI repo generates its Lucide set from
-`code/packages/local-icons/icons.json`, and this site's own Phosphor icons from
-`code/thestralui.dev/components/icons/icons.json`.
+The repository lists its Lucide icon names in
+[`code/packages/local-icons/icons.json`](https://github.com/thestralui/ThestralUI/blob/main/code/packages/local-icons/icons.json).
 
 ## Usage
 
@@ -61,11 +52,9 @@ Use them as regular React components:
 import { Button } from 'thestralui'
 import { Plus } from './components/icons'
 
-// Button will automatically pass size/theme to icon
-export default () => <Button icon={Plus}>Hello world</Button>
-
-// or you can control it
-export default () => <Button icon={<Plus size="4" />}>Hello world</Button>
+export function AddItem() {
+  return <Button icon={Plus}>Add item</Button>
+}
 ```
 
 They accept your theme keys for color and your font size tokens for size. In v3,

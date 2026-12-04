@@ -8,7 +8,6 @@ import type {
   StyledHOCOptions,
   ThestralUIComponent,
   TamaDefer,
-  ThemeProps,
 } from './types'
 
 export function createStyledHOC<
@@ -71,54 +70,41 @@ export function createStyledHOC<
   let out: any = function StyledHOCComponent(props: any) {
     'use no memo'
 
-    const { ref = null, ...rest } = props
     if (options?.disableTheme) {
+      const { ref = null, ...rest } = props
       return render(rest, ref)
     }
 
-    const defaultTheme = extendedConfig.defaultProps?.theme
-    const { theme: _, ...themedRest } = rest
-    const element = render({ ...themedRest, 'data-disable-theme': true }, ref)
-
-    let themeProps: Partial<ThemeProps> | null = null
-    if ('debug' in props) {
-      themeProps = { debug: props.debug }
-    }
-    if ('theme' in props || defaultTheme) {
-      ;(themeProps ||= {}).name = 'theme' in props ? props.theme : defaultTheme
-    }
-
-    // keeping the theme key present with a null value keeps the tree stable
-    // across theme changes, while an entirely absent key avoids mounting Theme.
-    if (!themeProps) {
-      return element
-    }
-
-    const context = extendedConfig.context
-    if (!context) {
-      return (
-        <Theme disable-child-theme {...themeProps}>
+    const { ref = null, theme, ...themedRest } = props
+    const name = 'theme' in props ? theme : extendedConfig.defaultProps?.theme
+    themedRest['data-disable-theme'] = true
+    let element = render(themedRest, ref)
+    // A single styled frame can own both names without an intermediate Theme.
+    if (
+      !staticConfig.isHOC &&
+      React.isValidElement(element) &&
+      element.type === (component as any)
+    ) {
+      if (name) {
+        element = React.cloneElement(element, { _outerTheme: name } as any)
+      }
+    } else {
+      element = (
+        <Theme disable-child-theme name={name} debug={props.debug}>
           {element}
         </Theme>
       )
     }
+    const context = extendedConfig.context
+    if (!context) return element
 
-    const contextValue = React.use(context)
-    let overriddenContextProps: object | undefined
-    for (const key in context.props) {
-      const value = props[key]
-      if (value !== undefined) {
-        ;(overriddenContextProps ||= {})[key] = value
+    const values = { ...React.use(context) }
+    if ('theme' in props || name || 'debug' in props) {
+      for (const key in context.props) {
+        if (props[key] !== undefined) values[key] = props[key]
       }
     }
-    const Provider = context.Provider
-    return (
-      <Provider {...contextValue} {...overriddenContextProps}>
-        <Theme disable-child-theme {...themeProps}>
-          {element}
-        </Theme>
-      </Provider>
-    )
+    return <context.Provider {...values}>{element}</context.Provider>
   }
 
   if (extendedConfig.memo || process.env.THESTRALUI_MEMOIZE_STYLED_HOC) {

@@ -56,9 +56,12 @@ export function productionSbom(
   for (const key of edges.keys()) {
     const [id, , , sri] = lock.packages[key]
     const split = id.lastIndexOf('@')
-    const name = id.slice(0, split)
-    const artifact = artifacts.get(name)
+    const sourceName = id.slice(0, split)
+    const artifact = artifacts.get(sourceName)
     const workspace = id.includes('@workspace:')
+    const name = workspace
+      ? (lock.workspaces[id.split('@workspace:')[1]!]?.name ?? sourceName)
+      : sourceName
     const version = workspace ? artifact?.version : id.slice(split + 1)
     if (!version) throw Error('Missing packed component: ' + name)
     const ref = 'pkg:npm/' + name.replace('@', '%40') + '@' + version

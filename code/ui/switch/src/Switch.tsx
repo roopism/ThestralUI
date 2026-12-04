@@ -107,7 +107,6 @@ export function createSwitch(createProps: {
         prop: checkedProp,
         defaultProp: defaultChecked || false,
         onChange: onCheckedChange,
-        transition: true,
       })
       const styledContext = React.useContext(SwitchStyledContext.context)
       const [frameWidth, setFrameInnerWidth] = React.useState(0)

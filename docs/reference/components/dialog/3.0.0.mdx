@@ -12,13 +12,7 @@ demoName: Dialog
   and optional Sheet adaptation.
 </IntroParagraph>
 
-<HeroContainer showAnimationDriverControl>
-  <DialogDemo />
-</HeroContainer>
-
-```tsx hero template=Dialog
-
-```
+[Try the live example](/components/dialog/).
 
 <Highlights
   features={[
@@ -30,7 +24,7 @@ demoName: Dialog
 />
 
 Dialog shows content in a floating window above the page. Dialogs
-[automatically stack](/ui/z-index) above other overlays. Open the code example
+[automatically stack](/docs/components/z-index) above other overlays. Open the code example
 above for a copy-paste implementation.
 
 ## Installation
@@ -43,7 +37,7 @@ npm install @thestralui/dialog
 
 <Notice theme="blue">
   For native apps, we recommend [setting up native
-  portals](/ui/portal#native-portal-setup-recommended) to preserve React
+  portals](/docs/components/portal#native-portal-setup-recommended) to preserve React
   context inside Dialog content.
 </Notice>
 
@@ -160,7 +154,7 @@ To prevent a dialog from closing when clicking outside:
 ### Dialog
 
 Contains every component for the dialog. Beyond
-[ThestralUI Props](/docs/intro/props), adds:
+[ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -219,12 +213,12 @@ Contains every component for the dialog. Beyond
 
 ### Dialog.Trigger
 
-Just [ThestralUI Props](/docs/intro/props).
+Just [ThestralUI Props](/docs/core/style-props).
 
 ### Dialog.Portal
 
 Renders Dialog into appropriate container. Beyond
-[ThestralUI Props](/docs/intro/props), adds:
+[ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -255,7 +249,7 @@ To sit the content a level above the page, wrap it in `theme="level2"` (see
 <Dialog.Content theme="level2">{/* ... */}</Dialog.Content>
 ```
 
-Beyond [ThestralUI Props](/docs/intro/props), adds:
+Beyond [ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -294,7 +288,7 @@ Beyond [ThestralUI Props](/docs/intro/props), adds:
 
 ### Dialog.Overlay
 
-Displays behind Content. Beyond [ThestralUI Props](/docs/intro/props), adds:
+Displays behind Content. Beyond [ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -311,13 +305,13 @@ Displays behind Content. Beyond [ThestralUI Props](/docs/intro/props), adds:
 
 Required. Can wrap in VisuallyHidden to hide.
 
-Defaults to H2, see [Headings](/ui/headings).
+Defaults to H2, see [Headings](/docs/components/headings).
 
 ### Dialog.Description
 
 Required. Can wrap in VisuallyHidden to hide.
 
-Defaults to Paragraph, see [Paragraph](/ui/text).
+Defaults to Paragraph, see [Paragraph](/docs/components/text).
 
 ### Dialog.Close
 
@@ -386,10 +380,10 @@ management. Can be used to control focus behavior from a parent component.
 
 ### Adapted Sheet
 
-When used with [Adapt](/ui/adapt), Dialog can hand its content to a Sheet at the
+When used with [Adapt](/docs/components/adapt), Dialog can hand its content to a Sheet at the
 matching breakpoint.
 
-See [Sheet](/ui/sheet) for more props.
+See [Sheet](/docs/components/sheet) for more props.
 
 Use `Adapt.Contents` inside `Sheet.Container` to insert the contents given to
 `Dialog.Content`.

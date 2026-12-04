@@ -508,7 +508,7 @@ ContextMenu = ContextMenu: import("@thestralui/helpers").Combined<import("react"
         ref?: import("react").Ref<import("@thestralui/web").ThestralUIElement> | undefined;
     }, "ref"> & {
         scope?: string;
-    } & import("@thestralui/compose-refs").RefProp<import("@thestralui/react-native-types/src").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods)> & Partial<Omit<unknown, "ref" | "scope" | keyof import("@thestralui/create-menu").MenuRadioGroupProps>>>;
+    } & import("@thestralui/compose-refs").RefProp<import("@thestralui/react-native-types").ViewInstance | (HTMLElement & import("@thestralui/web").ThestralUIElementMethods)> & Partial<Omit<unknown, "ref" | "scope" | keyof import("@thestralui/create-menu").MenuRadioGroupProps>>>;
     RadioItem: import("react").FC<Omit<Omit<import("@thestralui/web").ViewProps, "scope" | keyof import("@thestralui/create-menu").MenuRadioItemProps> & import("@thestralui/create-menu").MenuRadioItemProps & {
         scope?: string;
     } & {
@@ -570,26 +570,14 @@ ContextMenu = ContextMenu: import("@thestralui/helpers").Combined<import("react"
     ItemIcon: React.FC<Omit<Omit<import("@thestralui/web").ViewProps, keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & {
         ref?: import("react").Ref<import("@thestralui/web").ThestralUIElement> | undefined;
     }, "ref"> & import("@thestralui/create-menu").NativeMenuItemCommonProps>;
-    ItemImage: import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<Readonly<Omit<Readonly<{
-        defaultSource?: import("@thestralui/react-native-types/src").ImageSource | undefined;
-        onPartialLoad?: (() => void) | undefined;
-        onProgress?: ((event: import("@thestralui/react-native-types/src").ImageProgressEventIOS) => void) | undefined;
-    }>, "fadeDuration" | "loadingIndicatorSource" | "progressiveRenderingEnabled" | "resizeMethod" | "resizeMultiplier" | "style" | keyof import("@thestralui/react-native-types/src").ImagePropsBase> & Omit<Readonly<{
-        loadingIndicatorSource?: (number | Readonly<import("@thestralui/react-native-types/src").ImageURISource>) | undefined;
-        progressiveRenderingEnabled?: boolean | undefined;
-        fadeDuration?: number | undefined;
-        resizeMethod?: ('auto' | 'resize' | 'scale' | 'none') | undefined;
-        resizeMultiplier?: number | undefined;
-    }>, "style" | keyof import("@thestralui/react-native-types/src").ImagePropsBase> & Omit<import("@thestralui/react-native-types/src").ImagePropsBase, "style"> & {
-        style?: import("@thestralui/react-native-types/src").ImageStyleProp | undefined;
-    }>, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
+    ItemImage: import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<import("@thestralui/react-native-types").ImageProps, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
         src?: string | number;
-        source?: import("@thestralui/react-native-types/src").ImageSourcePropType;
-        resizeMode?: import("@thestralui/react-native-types/src").ImageResizeMode;
+        source?: import("@thestralui/react-native-types").ImageSourcePropType;
+        resizeMode?: import("@thestralui/react-native-types").ImageResizeMode;
         objectFit?: React.CSSProperties['objectFit'];
         objectPosition?: React.CSSProperties['objectPosition'];
     } & Omit<import("react").ImgHTMLAttributes<HTMLImageElement>, "src" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & Omit<import("react").ImgHTMLAttributes<HTMLImageElement>, "height" | "src" | "style" | "width"> & import("@thestralui/compose-refs").RefProp<import("@thestralui/web").ThestralUIElement> & Partial<Omit<import("@thestralui/create-menu").NativeMenuItemCommonProps & {
-        source: import("@thestralui/react-native-types/src").ImageProps['source'];
+        source: import("@thestralui/react-native-types").ImageProps['source'];
         ios?: {
             style?: {
                 tint?: string;
@@ -3142,6 +3130,17 @@ Separator = Separator: import("@thestralui/core").ThestralUIComponent<import("@t
     vertical?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>
 Sheet = Sheet: import("@thestralui/helpers").Combined<import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>, {
+    Root: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
+    Controlled: FunctionComponent<Omit<SheetProps, 'open' | 'onOpenChange'> & {
+        ref?: Ref<RNView>;
+    }> & {
+        Container: typeof SheetContainer;
+        Background: typeof SheetBackground;
+        Overlay: typeof SheetOverlay;
+        Handle: typeof SheetHandle;
+        ScrollView: typeof SheetScrollView;
+    };
+    useAnimatedPosition: typeof useAnimatedPosition;
     Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
         scope?: import("./types.js").SheetScopes;
     }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
@@ -3178,48 +3177,6 @@ Sheet = Sheet: import("@thestralui/helpers").Combined<import("@thestralui/compos
         acceptsClassName: true;
         neverFlatten: true;
     }>;
-    Root: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
-    Controlled: import("@thestralui/helpers").Combined<FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
-        ref?: Ref<RNView>;
-    }>, {
-        Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{
-            open?: boolean | undefined;
-        }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{
-            open?: boolean | undefined;
-        }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-        ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
-            pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
-            style?: import("@thestralui/core").StackNonStyleProps['style'];
-            contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
-            refreshControl?: React.ReactElement<{
-                style?: import("@thestralui/core").StackNonStyleProps['style'];
-            }>;
-            keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
-            onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
-            acceptsClassName: true;
-            neverFlatten: true;
-        }>;
-    }>;
-    useAnimatedPosition: typeof useAnimatedPosition;
 }>
 SheetBackground = SheetBackground: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
     scope?: import("./types.js").SheetScopes;
@@ -3227,46 +3184,15 @@ SheetBackground = SheetBackground: import("@thestralui/core").ThestralUIComponen
 SheetContainer = SheetContainer: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
     scope?: import("./types.js").SheetScopes;
 }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>
-SheetControlled = SheetControlled: import("@thestralui/helpers").Combined<FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
+SheetControlled = SheetControlled: FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
     ref?: Ref<RNView>;
-}>, {
-    Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
-        pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
-        style?: import("@thestralui/core").StackNonStyleProps['style'];
-        contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
-        refreshControl?: React.ReactElement<{
-            style?: import("@thestralui/core").StackNonStyleProps['style'];
-        }>;
-        keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
-        onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
-    } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
-        acceptsClassName: true;
-        neverFlatten: true;
-    }>;
-}>
+}> & {
+    Container: typeof SheetContainer;
+    Background: typeof SheetBackground;
+    Overlay: typeof SheetOverlay;
+    Handle: typeof SheetHandle;
+    ScrollView: typeof SheetScrollView;
+}
 SheetController = SheetController: ({ children, onOpenChange: onOpenChangeProp, onTransition: onTransitionProp, open, hidden, disableDrag, scope, }: Partial<SheetControllerContextValue> & {
     children?: ReactNode;
     scope?: string;
@@ -4453,19 +4379,7 @@ createImage = export declare function createImage<C extends ComponentType<any>>(
     queryCache: (urls: Array<string>) => Promise<{
         [url: string]: 'memory' | 'disk' | 'disk/memory';
     }>;
-} & import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<Readonly<Omit<Readonly<{
-    defaultSource?: import("@thestralui/react-native-types").ImageSource | undefined;
-    onPartialLoad?: (() => void) | undefined;
-    onProgress?: ((event: import("@thestralui/react-native-types").ImageProgressEventIOS) => void) | undefined;
-}>, "fadeDuration" | "loadingIndicatorSource" | "progressiveRenderingEnabled" | "resizeMethod" | "resizeMultiplier" | "style" | keyof import("@thestralui/react-native-types").ImagePropsBase> & Omit<Readonly<{
-    loadingIndicatorSource?: (number | Readonly<import("@thestralui/react-native-types").ImageURISource>) | undefined;
-    progressiveRenderingEnabled?: boolean | undefined;
-    fadeDuration?: number | undefined;
-    resizeMethod?: ('auto' | 'resize' | 'scale' | 'none') | undefined;
-    resizeMultiplier?: number | undefined;
-}>, "style" | keyof import("@thestralui/react-native-types").ImagePropsBase> & Omit<import("@thestralui/react-native-types").ImagePropsBase, "style"> & {
-    style?: import("@thestralui/react-native-types").ImageStyleProp | undefined;
-}>, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
+} & import("react").FC<import("@thestralui/web").StackNonStyleProps & import("@thestralui/web").WithThemeValues<Omit<import("@thestralui/web").StackStyleBase, never>> & import("@thestralui/web").WithFlatVariantValues<{}> & import("@thestralui/web").WithShorthands<import("@thestralui/web").WithThemeValues<import("@thestralui/web").StackStyleBase>> & Omit<import("@thestralui/react-native-types").ImageProps, "resizeMode" | "source" | keyof import("@thestralui/web").StackNonStyleProps | keyof import("@thestralui/web").StackStyleBase> & {
     src?: string | number;
     source?: import("@thestralui/react-native-types").ImageSourcePropType;
     resizeMode?: ImageResizeMode;

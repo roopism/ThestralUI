@@ -5,7 +5,7 @@ description: How to set up ThestralUI with One
 
 <IntroParagraph>
   [One](https://onestack.dev) is a Vite-based React framework for web, iOS, and
-  Android with built-in ThestralUI integration.
+  Android. The ThestralUI Vite plugin connects its compiler to One.
 </IntroParagraph>
 
 ## Install
@@ -16,12 +16,13 @@ First, create a new One project:
 npx one
 ```
 
-Add ThestralUI and its dependencies. `@thestralui/cli` carries the Vite plugin used
+Configure the registry as described in [Installing ThestralUI in an app](/docs/intro/installation#configure-github-packages).
+`@thestralui/cli` carries the Vite plugin used
 below, alongside the CLI and the other bundler integrations:
 
 ```bash
-yarn add thestralui @thestralui/config
-yarn add -D @thestralui/cli
+npm install --save-exact thestralui@npm:@thestralui/thestralui @thestralui/config
+npm install --save-dev @thestralui/cli
 ```
 
 ## Configuration
@@ -116,10 +117,10 @@ export default function Home() {
 
 ## Themes
 
-To support light and dark modes, use One's built-in color scheme support along with ThestralUI's theming system. Update your root layout:
+Use React Native’s `useColorScheme` to select the root theme in your layout.
 
 ```tsx fileName="app/_layout.tsx"
-import { ThestralUIProvider, Theme } from 'thestralui'
+import { ThestralUIProvider } from 'thestralui'
 import { Slot } from 'one'
 import { useColorScheme } from 'react-native'
 import config from '../thestralui.config'
@@ -128,10 +129,8 @@ export default function Layout() {
   const colorScheme = useColorScheme()
 
   return (
-    <ThestralUIProvider config={config} defaultTheme={colorScheme}>
-      <Theme name={colorScheme}>
-        <Slot />
-      </Theme>
+    <ThestralUIProvider config={config} defaultTheme={colorScheme ?? 'light'}>
+      <Slot />
     </ThestralUIProvider>
   )
 }

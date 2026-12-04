@@ -35,9 +35,7 @@
       "default": "./dist/cjs/LogoIcon.native.js"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

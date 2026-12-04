@@ -6,10 +6,6 @@ hero: HowToBuildAButton
 demoName: BuildAButton
 ---
 
-<HeroContainer noScroll>
-  <BuildAButtonDemo />
-</HeroContainer>
-
 <IntroParagraph>
   Deceptively innocuous, designing a robust yet flexible API even for a Button can be
   filled with surprising challenges.
@@ -40,7 +36,7 @@ you need components that want multiple related children.
 
 This guide is more of a primer on designing compound components, teaching advanced
 concepts that aren't necessary if you just want to build your app. If you just want a
-simple, ready to use Button, you can use the [ThestralUI Button](/ui/button)
+simple, ready to use Button, you can use the [ThestralUI Button](/docs/components/button)
 itself directly.
 
 ### The Final Result
@@ -244,8 +240,8 @@ export default createThestralUI({
 ```
 
 If you'd like to see a more complete work-up of a ThestralUI config, check out
-[the Remix starter source code](https://github.com/roopism/thestralUI)
-or go ahead and create that starter using `npm create thestralui@latest`.
+[the Remix starter source code](https://github.com/thestralui/ThestralUI/tree/main/code/starters/remix)
+or follow the [starter CLI guide](/docs/guides/create-thestralui-app/).
 
 With that in mind, we can create the outer frame of the button fairly simply,
 like so:

@@ -764,6 +764,25 @@ function isSerializableNativeStyle(value: unknown): boolean {
   return Object.values(value).every(isSerializableNativeStyle)
 }
 
+// A configured system family and a literal "System" can coincide on the build host.
+// Keep them distinct while comparing branches, then select the former on the device.
+const nativeSystemFont = Object.freeze({ nativeSystemFont: true })
+
+function serializeNativeStyle(style: unknown): string {
+  if (!staticObject(style) || style.fontFamily !== nativeSystemFont)
+    return JSON.stringify(style)
+  const fields = Object.entries(style)
+    .filter(([, value]) => value !== undefined)
+    .map(([key, value]) => {
+      const source =
+        value === nativeSystemFont
+          ? "(require('react-native').Platform.OS === 'android' ? 'sans-serif' : 'System')"
+          : JSON.stringify(value)
+      return `${JSON.stringify(key)}:${source}`
+    })
+  return `{${fields.join(',')}}`
+}
+
 /**
  * native host styles contain only completed pixel metrics. this compact record
  * retains the authored text metric long enough for a DOM primitive or runtime
@@ -1746,7 +1765,7 @@ export function createThestralUICompilerHost(
     }
     process.env.THESTRALUI_TARGET = platform
     try {
-      return core.getSplitStyles(
+      const split = core.getSplitStyles(
         props,
         staticConfig,
         theme,
@@ -1768,6 +1787,10 @@ export function createThestralUICompilerHost(
         animationDriver,
         normalizedStyleConfigs.get(staticConfig)
       )
+      if (split?.nativeSystemFont) {
+        split.viewProps.style = { ...split.viewProps.style, fontFamily: nativeSystemFont }
+      }
+      return split
     } finally {
       if (previousStatic === undefined) delete process.env.IS_STATIC
       else process.env.IS_STATIC = previousStatic
@@ -3140,7 +3163,7 @@ export function createThestralUICompilerHost(
           !input.element.entries.some((entry) => entry.kind === 'spread')
         const nativeStyleImports = [
           {
-            content: `\nfunction ${nativeStyleLocal}() { return ${nativeStyleLocal}._ ?? (${nativeStyleLocal}._ = ${JSON.stringify(collapseNativeShorthands(nativeStyle) ?? {})}); } ${nativeStyleLocal}();`,
+            content: `\nfunction ${nativeStyleLocal}() { return ${nativeStyleLocal}._ ?? (${nativeStyleLocal}._ = ${serializeNativeStyle(collapseNativeShorthands(nativeStyle) ?? {})}); } ${nativeStyleLocal}();`,
             origin: input.element.component.span,
           },
         ]
@@ -3256,7 +3279,7 @@ export function createThestralUICompilerHost(
                   nativeDOMMetrics,
                   nativeTextMetrics(itemSplit)
                 )
-                value = JSON.stringify(itemStyle ?? {})
+                value = serializeNativeStyle(itemStyle ?? {})
               }
               const condition = item.condition
                 ? input.source.slice(item.condition.start, item.condition.end)
@@ -3660,7 +3683,7 @@ export function createThestralUICompilerHost(
               function serializeNativeTree(node: BranchDecisionNode): string {
                 if (node.kind === 'leaf') {
                   const diff = leafDiffs.get(node) ?? {}
-                  return JSON.stringify(diff)
+                  return serializeNativeStyle(diff)
                 }
                 const test = input.source.slice(node.test.start, node.test.end)
                 return `(${test}) ? ${serializeNativeTree(node.whenTrue)} : ${serializeNativeTree(node.whenFalse)}`
@@ -3696,7 +3719,9 @@ export function createThestralUICompilerHost(
                   )
                 }
                 for (const key of Object.keys(diff)) keys.add(key)
-                lookup.push(`${JSON.stringify(String(value))}: ${JSON.stringify(diff)}`)
+                lookup.push(
+                  `${JSON.stringify(String(value))}: ${serializeNativeStyle(diff)}`
+                )
               }
               const conflict = claimKeys(entry, keys)
               if (conflict) return conflict

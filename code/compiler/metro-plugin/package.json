@@ -29,9 +29,7 @@
       "default": "./dist/cjs/transformer.cjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "test:web": "vitest --run --config vitest.config.ts",
