@@ -1019,6 +1019,22 @@
     ]
   },
   {
+    "id": "glass",
+    "owner": "thestral-ui",
+    "exports": [
+      "@thestralui/glass:Glass",
+      "thestralui:Glass"
+    ],
+    "doc": "docs/reference/components/glass/1.0.0.mdx",
+    "stories": [
+      "code/demos/src/GlassDemo.tsx"
+    ],
+    "tests": [
+      "code/ui/components-test/Glass.native.test.tsx",
+      "code/ui/components-test/Glass.web.test.tsx"
+    ]
+  },
+  {
     "id": "group",
     "owner": "thestral-ui",
     "exports": [

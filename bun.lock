@@ -3539,6 +3539,7 @@
         "@thestralui/form": "workspace:*",
         "@thestralui/get-font-sized": "workspace:*",
         "@thestralui/get-token": "workspace:*",
+        "@thestralui/glass": "workspace:*",
         "@thestralui/group": "workspace:*",
         "@thestralui/helpers-thestralui": "workspace:*",
         "@thestralui/image": "workspace:*",

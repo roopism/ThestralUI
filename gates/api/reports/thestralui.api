@@ -1500,6 +1500,25 @@ GetRef = export type GetRef<C> = C extends ThestralUIComponent<any, infer Ref> ?
     ref?: infer R;
 }> ? R : C extends keyof JSX.IntrinsicElements ? JSX.IntrinsicElements[C]['ref'] : unknown) extends Ref<infer T> | string | undefined ? T : unknown;
 GetThemeValueForKey = export type GetThemeValueForKey<K extends string | symbol | number> = ThemeValueGet<K> | ThemeValueFallback;
+Glass = Glass: import("@thestralui/core").Combined<import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, keyof import("./types.js").GlassExtraProps | keyof import("@thestralui/core").RNThestralUIViewNonStyleProps | keyof import("@thestralui/core").StackStyleBase> & Omit<import("@thestralui/core").GetFinalProps<import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {}>, keyof import("./types.js").GlassExtraProps> & import("./types.js").GlassExtraProps, import("@thestralui/core").StackStyleBase, Omit<{}, keyof import("./types.js").GlassExtraProps | keyof import("@thestralui/core").RNThestralUIViewNonStyleProps | keyof import("@thestralui/core").StackStyleBase>, import("@thestralui/core").StaticConfigPublic>, {
+    Group: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "spacing" | keyof import("@thestralui/core").RNThestralUIViewNonStyleProps | keyof import("@thestralui/core").StackStyleBase> & Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, never> & Omit<import("@thestralui/core").WithThemeValues<Omit<import("@thestralui/core").StackStyleBase, never>> & import("@thestralui/core").WithFlatVariantValues<{}> & import("@thestralui/core").WithShorthands<import("@thestralui/core").WithThemeValues<import("@thestralui/core").StackStyleBase>>, keyof import("@thestralui/core").RNThestralUIViewNonStyleProps> & import("./types.js").GlassGroupExtraProps, import("@thestralui/core").StackStyleBase, Omit<{}, "spacing" | keyof import("@thestralui/core").RNThestralUIViewNonStyleProps | keyof import("@thestralui/core").StackStyleBase>, import("@thestralui/core").StaticConfigPublic>;
+}>
+GlassExtraProps = export type GlassExtraProps = {
+    /** `regular` frosts the backdrop; `clear` lets more of it through. Default `regular`. */
+    glassStyle?: 'regular' | 'clear';
+    /** Theme or color token that tints the material. */
+    tint?: ColorTokens | ThemeTokens;
+    /** iOS 26 Liquid Glass responds to touch. Other platforms ignore it. */
+    interactive?: boolean;
+    /** Theme or color token drawn when no material is available or transparency is reduced. Default `background`. */
+    surface?: ColorTokens | ThemeTokens;
+};
+GlassGroupExtraProps = export type GlassGroupExtraProps = {
+    /** Space token: how close Liquid Glass children get before they merge. */
+    spacing?: SpaceTokens;
+};
+GlassGroupProps = export type GlassGroupProps = GetProps<typeof YStack> & GlassGroupExtraProps;
+GlassProps = export type GlassProps = Omit<GetProps<typeof YStack>, keyof GlassExtraProps> & GlassExtraProps;
 Group = Group: import("@thestralui/helpers").Combined<import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "__scopeGroup" | keyof GroupExtraProps> & GroupExtraProps & {
     __scopeGroup?: Scope;
 }, import("@thestralui/core").StackStyleBase, Omit<{}, "__scopeGroup" | keyof GroupExtraProps>, import("@thestralui/core").StaticConfigPublic>, {

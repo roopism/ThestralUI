@@ -539,6 +539,13 @@
       "reject": "Symbol()"
     }
   },
+  "@thestralui/glass": {
+    "Glass": {
+      "prop": "glassStyle",
+      "accept": "\"clear\" as \"regular\" | \"clear\"",
+      "reject": "\"frosted\""
+    }
+  },
   "@thestralui/group": {
     "Group": {
       "prop": "orientation",
@@ -2549,6 +2556,11 @@
       "prop": "position",
       "accept": "\"unset\"",
       "reject": "Symbol()"
+    },
+    "Glass": {
+      "prop": "glassStyle",
+      "accept": "\"clear\" as \"regular\" | \"clear\"",
+      "reject": "\"frosted\""
     }
   },
   "@thestralui/text": {

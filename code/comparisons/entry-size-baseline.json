@@ -5559,6 +5559,114 @@
       "brotli": 40,
       "probe": "string"
     },
+    "@thestralui/glass": {
+      "gzip": 35170,
+      "brotli": 36054
+    },
+    "@thestralui/glass#Glass": {
+      "gzip": 35102,
+      "brotli": 36000,
+      "probe": "function"
+    },
+    "@thestralui/glass/package.json": {
+      "gzip": 666,
+      "brotli": 658
+    },
+    "@thestralui/glass/package.json#default": {
+      "gzip": 468,
+      "brotli": 451,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#dependencies": {
+      "gzip": 92,
+      "brotli": 73,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#devDependencies": {
+      "gzip": 111,
+      "brotli": 88,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#exports": {
+      "gzip": 164,
+      "brotli": 147,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#files": {
+      "gzip": 71,
+      "brotli": 52,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#license": {
+      "gzip": 61,
+      "brotli": 45,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#main": {
+      "gzip": 59,
+      "brotli": 43,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#module": {
+      "gzip": 59,
+      "brotli": 43,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#module:jsx": {
+      "gzip": 59,
+      "brotli": 43,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#name": {
+      "gzip": 68,
+      "brotli": 52,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#peerDependencies": {
+      "gzip": 107,
+      "brotli": 93,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#peerDependenciesMeta": {
+      "gzip": 91,
+      "brotli": 75,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#publishConfig": {
+      "gzip": 51,
+      "brotli": 35,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#scripts": {
+      "gzip": 107,
+      "brotli": 95,
+      "probe": "object"
+    },
+    "@thestralui/glass/package.json#sideEffects": {
+      "gzip": 51,
+      "brotli": 35,
+      "probe": "boolean"
+    },
+    "@thestralui/glass/package.json#source": {
+      "gzip": 63,
+      "brotli": 45,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#type": {
+      "gzip": 57,
+      "brotli": 41,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#types": {
+      "gzip": 69,
+      "brotli": 50,
+      "probe": "string"
+    },
+    "@thestralui/glass/package.json#version": {
+      "gzip": 56,
+      "brotli": 40,
+      "probe": "string"
+    },
     "@thestralui/group": {
       "gzip": 35879,
       "brotli": 36853
@@ -13992,6 +14100,11 @@
       "brotli": 995,
       "probe": "function"
     },
+    "thestralui#Glass": {
+      "gzip": 35079,
+      "brotli": 35940,
+      "probe": "function"
+    },
     "thestralui#Group": {
       "gzip": 35685,
       "brotli": 36669,
@@ -16484,6 +16597,11 @@
       "brotli": 224455,
       "probe": "function"
     },
+    "thestralui/native#Glass": {
+      "gzip": 236749,
+      "brotli": 233651,
+      "probe": "function"
+    },
     "thestralui/native#Group": {
       "gzip": 227004,
       "brotli": 224454,
@@ -18731,6 +18849,11 @@
     "thestralui/native-test#ForwardSelectContext": {
       "gzip": 230363,
       "brotli": 227738,
+      "probe": "function"
+    },
+    "thestralui/native-test#Glass": {
+      "gzip": 240812,
+      "brotli": 237101,
       "probe": "function"
     },
     "thestralui/native-test#Group": {
@@ -23590,6 +23713,11 @@
     "thestralui/web#ForwardSelectContext": {
       "gzip": 977,
       "brotli": 995,
+      "probe": "function"
+    },
+    "thestralui/web#Glass": {
+      "gzip": 35079,
+      "brotli": 35940,
       "probe": "function"
     },
     "thestralui/web#Group": {
