@@ -40,6 +40,7 @@ The enclosing theme supplies foreground, background and border colors. Size vari
 ## Evidence
 
 - [Reference and live example](../../reference/components/kbd/1.0.0.mdx)
+- [Visual matrix fixture](../../../code/test-app/src/families/KbdFixture.tsx)
 - [Web rendering and spoken output](../../../code/ui/components-test/Kbd.web.test.tsx)
 - [iOS rendering, accessibility and themes](../../../code/ui/components-test/Kbd.native.test.tsx)
 - [Android modifier selection](../../../code/ui/components-test/Kbd.android.test.tsx)

@@ -22,6 +22,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   HeadingsFixture: () => require('../families/HeadingsFixture').HeadingsFixture,
   ImageFixture: () => require('../families/ImageFixture').ImageFixture,
   InputsFixture: () => require('../families/InputsFixture').InputsFixture,
+  KbdFixture: () => require('../families/KbdFixture').KbdFixture,
   LabelFixture: () => require('../families/LabelFixture').LabelFixture,
   LinearGradientFixture: () =>
     require('../families/LinearGradientFixture').LinearGradientFixture,

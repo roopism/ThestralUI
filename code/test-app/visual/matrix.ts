@@ -21,6 +21,7 @@ export const families = {
   Headings: 'test=HeadingsFixture',
   Image: 'test=ImageFixture',
   Inputs: 'test=InputsFixture',
+  Kbd: 'test=KbdFixture',
   Label: 'test=LabelFixture',
   LinearGradient: 'test=LinearGradientFixture',
   ListItem: 'test=ListItemFixture',
