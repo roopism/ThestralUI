@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  test_container_app_path: code/kitchen-sink
+  test_container_app_path: code/test-app
   MAESTRO_DRIVER_STARTUP_TIMEOUT: 360000
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
     if: >-
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta') &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    uses: ./.github/workflows/build-ios-kitchensink-app.yml
+    uses: ./.github/workflows/build-ios-test-app.yml
     with:
       configuration: Debug
     secrets: inherit
@@ -112,7 +112,7 @@ jobs:
         run: |
           # start Metro in background, capture output for debugging
           cd "${{ env.test_container_app_path }}"
-          EXPO_NO_TELEMETRY=true bunx expo start --dev-client --offline --reset-cache > /tmp/metro.log 2>&1 &
+          EXPO_NO_TELEMETRY=true bunx expo start --dev-client --offline --port 9034 --reset-cache > /tmp/metro.log 2>&1 &
           METRO_PID=$!
           echo "$METRO_PID" > /tmp/metro-pid
           cd "${{ github.workspace }}"
@@ -121,7 +121,7 @@ jobs:
 
           # install app and verify FrontBoard registration
           APP_PATH="${{ needs.build.outputs.built-app-path }}"
-          BUNDLE_ID="com.thestralui.thestraluikitchensink"
+          BUNDLE_ID="com.thestralui.thestraluitestapp"
           for attempt in 1 2 3; do
             xcrun simctl install "$SIM_DEVICE_ID" "$APP_PATH"
             sleep 3
@@ -149,7 +149,7 @@ jobs:
               cat /tmp/metro.log
               exit 1
             fi
-            if curl -s "http://127.0.0.1:8081/" -H "Expo-Platform: ios" > /dev/null 2>&1; then
+            if curl -s "http://127.0.0.1:9034/" -H "Expo-Platform: ios" > /dev/null 2>&1; then
               echo "Metro is responding after ~$((i*2))s"
               METRO_READY=true
               break
@@ -167,7 +167,7 @@ jobs:
         if: env.SKIP_MAESTRO_TESTS != 'true'
         run: |
           echo "Pre-warming JS bundle (Metro build + cache)..."
-          MANIFEST=$(curl -s "http://127.0.0.1:8081/" -H "Expo-Platform: ios")
+          MANIFEST=$(curl -s "http://127.0.0.1:9034/" -H "Expo-Platform: ios")
           BUNDLE_URL=$(echo "$MANIFEST" | jq -r '.launchAsset.url')
           if [ -z "$BUNDLE_URL" ] || [ "$BUNDLE_URL" = "null" ]; then
             echo "::error::Failed to get bundle URL from manifest"
@@ -186,7 +186,7 @@ jobs:
         if: env.SKIP_MAESTRO_TESTS != 'true'
         run: |
           # capture simulator device logs in background for debugging app crashes
-          xcrun simctl spawn "$SIM_DEVICE_ID" log stream --predicate 'process == "thestraluikitchensink" OR subsystem == "com.thestralui.thestraluikitchensink"' --level debug > /tmp/simulator-app.log 2>&1 &
+          xcrun simctl spawn "$SIM_DEVICE_ID" log stream --predicate 'process == "thestraluitestapp" OR subsystem == "com.thestralui.thestraluitestapp"' --level debug > /tmp/simulator-app.log 2>&1 &
           echo $! > /tmp/simlog-pid
           # also capture broader crash/error logs
           xcrun simctl spawn "$SIM_DEVICE_ID" log stream --predicate 'eventMessage CONTAINS "crash" OR eventMessage CONTAINS "fatal" OR eventMessage CONTAINS "error" OR process == "ReportCrash"' --level error > /tmp/simulator-errors.log 2>&1 &
@@ -226,7 +226,7 @@ jobs:
           tail -100 /tmp/metro.log 2>/dev/null || echo "No metro logs captured"
           echo "::endgroup::"
           echo "::group::Crash Reports"
-          find ~/Library/Logs/DiagnosticReports -name "*thestraluikitchensink*" -newer /tmp/simulator-app.log 2>/dev/null | while read f; do
+          find ~/Library/Logs/DiagnosticReports -name "*thestraluitestapp*" -newer /tmp/simulator-app.log 2>/dev/null | while read f; do
             echo "=== $f ==="
             head -50 "$f"
           done || echo "No crash reports found"

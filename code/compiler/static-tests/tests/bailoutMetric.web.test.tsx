@@ -1,4 +1,4 @@
-// the decision-24 standing metric: how much of kitchen-sink compiles to the
+// the decision-24 standing metric: how much of test-app compiles to the
 // static fast path. run on demand:
 //   bun run test:bailout-metric
 // found/lowered/flattened/bailed come from the compiler's own LoweredModuleStats;
@@ -22,7 +22,9 @@ const structurallyRetainedComponents: Record<string, string> = {
   Checkbox: 'behavior HOC: checked state, press handling, and descendant context',
   Field:
     'behavior HOC: field registry, control ids, and label/description/error a11y wiring',
+  FocusInput: 'inherits the Input behavior HOC',
   Form: 'behavior HOC: form registry and submission handling',
+  FramedInput: 'inherits the Input behavior HOC',
   Image: 'behavior HOC: image source, load, and host-prop adaptation',
   Input:
     'behavior HOC: input prop adaptation, focus registration, selection sync, and refs',
@@ -32,18 +34,17 @@ const structurallyRetainedComponents: Record<string, string> = {
   Progress: 'behavior HOC: progress state and indicator context',
   RadioGroup: 'behavior HOC: selection state, roving focus, and descendant context',
   ScrollView: 'custom scrolling host explicitly marked never-flatten',
+  Section: 'inherits the Card styled-context contract',
   Spinner: 'behavior HOC: theme color resolution and activity-indicator rendering',
-  StyledAnchor1: 'inherits the Anchor behavior HOC',
-  StyledAnchor2: 'inherits the Anchor behavior HOC',
   StyledButton: 'inherits the Button behavior HOC',
   StyledButtonVariantTheme: 'inherits the Button behavior HOC',
-  StyledCard: 'inherits the Card styled-context contract',
   StyledInput: 'inherits the Input behavior HOC',
+  StyleOnly: 'inherits the Anchor behavior HOC',
   Switch: 'behavior HOC: controlled state, press handling, and thumb context',
   Tabs: 'behavior HOC: selection state, roving focus, and descendant context',
   TextArea: 'inherits the Input behavior HOC',
   TextInput2: 'inherits the Input behavior HOC',
-  TransparentInput: 'inherits the Input behavior HOC',
+  WithTarget: 'inherits the Anchor behavior HOC',
   XGroup: 'behavior HOC: orientation, child indexing, and group context',
 }
 
@@ -62,10 +63,10 @@ const structuralClassJustifications = {
 } as const
 
 test.skipIf(!process.env.BAILOUT_METRIC)(
-  'kitchen-sink usecase bailout rate',
+  'test-app usecase bailout rate',
   { timeout: 300_000 },
   async () => {
-    const dir = resolve(process.cwd(), '../../kitchen-sink/src/usecases')
+    const dir = resolve(process.cwd(), '../../test-app/src/usecases')
     const files = readdirSync(dir)
       .filter((name) => name.endsWith('.tsx'))
       .sort()

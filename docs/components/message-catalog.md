@@ -41,6 +41,6 @@ Import `MessageProvider` and the `MessageCatalog` type from `@thestralui/core` o
 
 ## Evidence
 
-The dialog close button inherits a French accessible name. [Message catalog demo](../../code/demos/src/MessageCatalogDemo.tsx)
+The dialog close control inherits a translated accessible name. [Message catalog fixture](../../code/test-app/src/families/MessageCatalogFixture.tsx)
 
 The suite checks inherited messages and component overrides. [Message catalog tests](../../code/ui/components-test/MessageCatalog.web.test.tsx)

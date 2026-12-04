@@ -16598,8 +16598,8 @@
       "probe": "function"
     },
     "thestralui/native#Glass": {
-      "gzip": 236749,
-      "brotli": 233651,
+      "gzip": 236753,
+      "brotli": 233600,
       "probe": "function"
     },
     "thestralui/native#Group": {
@@ -18852,8 +18852,8 @@
       "probe": "function"
     },
     "thestralui/native-test#Glass": {
-      "gzip": 240812,
-      "brotli": 237101,
+      "gzip": 240818,
+      "brotli": 237062,
       "probe": "function"
     },
     "thestralui/native-test#Group": {

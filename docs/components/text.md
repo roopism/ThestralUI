@@ -30,9 +30,9 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| candidate slot exposes target context, accessibility label, and native input/press focus path | [AdaptLiveSlotSpike.test.ts](../../code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts) |
-| nested thestralui Text does NOT inherit color (sets own theme color) | [TextNestedInheritance.test.tsx](../../code/kitchen-sink/tests/TextNestedInheritance.test.tsx) |
-| standard Button passes color to text children | [StyledContextColor.test.tsx](../../code/kitchen-sink/tests/StyledContextColor.test.tsx) |
+| candidate slot exposes target context, accessibility label, and native input/press focus path | [AdaptLiveSlotSpike.test.ts](../../code/test-app/e2e/AdaptLiveSlotSpike.test.ts) |
+| nested thestralui Text does NOT inherit color (sets own theme color) | [TextNestedInheritance.test.tsx](../../code/test-app/tests/TextNestedInheritance.test.tsx) |
+| standard Button passes color to text children | [StyledContextColor.test.tsx](../../code/test-app/tests/StyledContextColor.test.tsx) |
 
 ## Tokens
 
@@ -44,8 +44,8 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [TextDemo.tsx](../../code/demos/src/TextDemo.tsx)
-- Demo — [ContextMenuDemo.tsx](../../code/demos/src/ContextMenuDemo.tsx)
-- Test — [AdaptLiveSlotSpike.test.ts](../../code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts)
-- Test — [TextNestedInheritance.test.tsx](../../code/kitchen-sink/tests/TextNestedInheritance.test.tsx)
-- Test — [StyledContextColor.test.tsx](../../code/kitchen-sink/tests/StyledContextColor.test.tsx)
+- Fixture — [TextFixture.tsx](../../code/test-app/src/families/TextFixture.tsx)
+- Fixture — [ContextMenuFixture.tsx](../../code/test-app/src/families/ContextMenuFixture.tsx)
+- Test — [AdaptLiveSlotSpike.test.ts](../../code/test-app/e2e/AdaptLiveSlotSpike.test.ts)
+- Test — [TextNestedInheritance.test.tsx](../../code/test-app/tests/TextNestedInheritance.test.tsx)
+- Test — [StyledContextColor.test.tsx](../../code/test-app/tests/StyledContextColor.test.tsx)

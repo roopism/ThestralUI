@@ -1,6 +1,6 @@
 # V3 engine consolidation: one parser, one emit pipeline
 
-Status: revision 3, after the assigned Codex max critique in
+Status: revision 3, after the design review in
 `plans/v3-engine-consolidation-review.md` and p28302's final-pass audit.
 Author: Fable session p28910, 2026-08-22. Supersedes the checkpoint sequence
 in `plans/v3-single-pass.md` (checkpoints 1c through 4); its settled

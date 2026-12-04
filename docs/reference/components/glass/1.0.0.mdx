@@ -4,7 +4,6 @@ description: The platform's translucent material, with token tint and solid fall
 name: glass
 component: Glass
 package: glass
-demoName: Glass
 ---
 
 <IntroParagraph>
@@ -25,9 +24,9 @@ demoName: Glass
 
 ## Installation
 
-Glass is an opt-in package, `@thestralui/glass`. It is not part of the
-`thestralui` umbrella, so apps that do not use it pay nothing. It is not yet
-published: until its first release, use it from the ThestralUI workspace.
+Import `Glass` from `thestralui`, or use `@thestralui/glass` as a standalone
+package. Until the first release containing Glass, use the workspace version.
+To install the standalone package after release, run the following command.
 
 ```bash
 npm install @thestralui/glass
@@ -48,8 +47,7 @@ Metro config both allow these optional requires. A custom Metro config needs
 ## Usage
 
 ```tsx
-import { Paragraph } from 'thestralui'
-import { Glass } from '@thestralui/glass'
+import { Glass, Paragraph } from 'thestralui'
 
 export function NowPlaying() {
   return (
@@ -116,7 +114,7 @@ Glass extends YStack, inheriting `View` props and the
 
 ### Glass.Group
 
-Also exported as `GlassGroup`. It extends YStack, plus:
+`Glass.Group` extends YStack and accepts the following prop.
 
 | Prop | Type | Description |
 | --- | --- | --- |

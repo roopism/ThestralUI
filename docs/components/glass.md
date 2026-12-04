@@ -48,6 +48,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [GlassDemo.tsx](../../code/demos/src/GlassDemo.tsx)
+- Fixture — [GlassFixture.tsx](../../code/test-app/src/families/GlassFixture.tsx)
 - Test — [Glass.native.test.tsx](../../code/ui/components-test/Glass.native.test.tsx)
 - Test — [Glass.web.test.tsx](../../code/ui/components-test/Glass.web.test.tsx)

@@ -18,11 +18,11 @@ import { sha256File } from '../v3-release-dry-run-lib'
 
 const {
   withEmbeddedCompilerFixturesSync,
-} = require('../../code/kitchen-sink/e2e/compiler-fixtures')
+} = require('../../code/test-app/e2e/compiler-fixtures')
 const runtime = 'com.apple.CoreSimulator.SimRuntime.iOS-26-3'
 const model = 'com.apple.CoreSimulator.SimDeviceType.iPhone-17'
-const kitchen = resolve(import.meta.dir, '../../code/kitchen-sink')
-const bundleId = JSON.parse(readFileSync(join(kitchen, 'app.json'), 'utf8')).expo.ios
+const testApp = resolve(import.meta.dir, '../../code/test-app')
+const bundleId = JSON.parse(readFileSync(join(testApp, 'app.json'), 'utf8')).expo.ios
   .bundleIdentifier as string
 type Sim = (...args: string[]) => string
 type Phone = {
@@ -105,13 +105,13 @@ async function qualify(evidence: string) {
     RCT_NO_LAUNCH_PACKAGER: '1',
   }
   const run = (cmd: string, args: string[], extra?: Record<string, string>) =>
-    execFileSync(cmd, args, { cwd: kitchen, env: { ...env, ...extra }, stdio: 'inherit' })
+    execFileSync(cmd, args, { cwd: testApp, env: { ...env, ...extra }, stdio: 'inherit' })
   const output = (cmd: string, args: string[]) =>
-    execFileSync(cmd, args, { cwd: kitchen, env, encoding: 'utf8' }).trim()
+    execFileSync(cmd, args, { cwd: testApp, env, encoding: 'utf8' }).trim()
   const sim: Sim = (...args) => output('xcrun', ['simctl', ...args])
   const name = 'thestralui-w12-' + randomUUID()
   let udid: string | undefined
-  const ios = join(kitchen, 'ios')
+  const ios = join(testApp, 'ios')
   const generated = !existsSync(ios)
   const maestroHome = join(derived, 'maestro-home')
   mkdirSync(maestroHome)
@@ -127,7 +127,7 @@ async function qualify(evidence: string) {
   const flow = '.maestro/flows/w12-appearance.yaml'
   const app = join(
     derived,
-    'Build/Products/Release-iphonesimulator/thestraluikitchensink.app'
+    'Build/Products/Release-iphonesimulator/thestraluitestapp.app'
   )
   try {
     run(maestro, ['check-syntax', flow], maestroEnv)
@@ -148,9 +148,9 @@ async function qualify(evidence: string) {
     withEmbeddedCompilerFixturesSync(() => {
       run('xcodebuild', [
         '-workspace',
-        'ios/thestraluikitchensink.xcworkspace',
+        'ios/thestraluitestapp.xcworkspace',
         '-scheme',
-        'thestraluikitchensink',
+        'thestraluitestapp',
         '-configuration',
         'Release',
         '-sdk',

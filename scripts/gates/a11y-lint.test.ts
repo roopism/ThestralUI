@@ -18,11 +18,11 @@ test('W02 rejects seeded JSX, form labels and inline waivers in a source export'
       join(root, 'scripts/gates/a11y-lint.gate.ts')
     )
     const library = 'code/ui/test/src/Photo.tsx'
-    const demo = 'code/demos/src/Email.tsx'
+    const fixture = 'code/test-app/src/Email.tsx'
     const docs = 'docs/reference/email.mdx'
     const scan = () => runFixtureGate(root, ['a11y-lint'])
     await put(library, 'export const Photo = () => <img alt="Profile" src="me.png" />')
-    await put(demo, 'export const Email = () => <Input aria-label="Email" />')
+    await put(fixture, 'export const Email = () => <Input aria-label="Email" />')
     await put(
       docs,
       [
@@ -43,9 +43,9 @@ test('W02 rejects seeded JSX, form labels and inline waivers in a source export'
       library,
       '// oxlint-disable-next-line jsx-a11y/alt-text\nexport const Photo = () => <>🐴<img src="me.png" /></>'
     )
-    await put(demo, '/* eslint-disable */\nexport const Email = () => <Input />')
+    await put(fixture, '/* eslint-disable */\nexport const Email = () => <Input />')
     await put(
-      'code/demos/src/Links.tsx',
+      'code/test-app/src/Links.tsx',
       'export const Links = () => <><a href="/docs">click here</a><a href="/docs">learn more</a></>'
     )
     await put(docs, ['# Email', '```tsx', '<TextArea />', '```'].join('\n'))
@@ -54,15 +54,15 @@ test('W02 rejects seeded JSX, form labels and inline waivers in a source export'
     proveGateRejection('a11y-lint', clean, seeded, /Photo\.tsx:2 \[jsx-a11y\/alt-text\]/)
     expect(seeded.output).toContain(library + ':2 [jsx-a11y/alt-text]')
     expect(seeded.output).toContain(library + ':1 [a11y-inline-disable]')
-    expect(seeded.output).toContain(demo + ':2 [local/form-control-has-label]')
-    expect(seeded.output).toContain(demo + ':1 [a11y-inline-disable]')
+    expect(seeded.output).toContain(fixture + ':2 [local/form-control-has-label]')
+    expect(seeded.output).toContain(fixture + ':1 [a11y-inline-disable]')
     expect(seeded.output).toContain(docs + ':3 [local/form-control-has-label]')
     expect(seeded.output).not.toContain('Photo.native')
     for (const label of ['click here', 'learn more']) {
       expect(seeded.output).toContain(
         fingerprint(
           {
-            path: 'code/demos/src/Links.tsx',
+            path: 'code/test-app/src/Links.tsx',
             rule: 'jsx-a11y/anchor-ambiguous-text',
             snippet: 'Links\n<a href="/docs">' + label + '</a>',
           },

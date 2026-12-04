@@ -7,7 +7,6 @@
     "noEmit": true
   },
   "references": [
-    { "path": "code/kitchen-sink" },
-    { "path": "code/demos" }
+    { "path": "code/test-app" }
   ]
 }
