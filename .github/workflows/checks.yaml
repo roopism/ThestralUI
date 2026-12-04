@@ -284,14 +284,10 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        # Playwright prefixes grep titles with the project name. Split the slow
-        # animated cases across three runners and run the default suite on its own.
-        shard: [1/3, 2/3, 3/3]
-        project_pattern: ['^animated-']
-        include:
-          - shard: 1/1
-            project_pattern: '^default '
+        shard: [1/4, 2/4, 3/4, 4/4]
+        project_pattern: ['^default ', '^animated-']
     env:
       NODE_OPTIONS: '--max-old-space-size=6144'
     steps:
