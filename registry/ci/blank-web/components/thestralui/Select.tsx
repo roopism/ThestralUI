@@ -13,6 +13,7 @@ import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import {
   type ComponentSize,
   createStyledContext,
+  isWeb,
   styled,
   withStaticProperties,
 } from '@thestralui/core'
@@ -46,10 +47,6 @@ function frameSize(
   return { paddingInline, paddingBlock, borderRadius, gap: paddingBlock }
 }
 
-function textSize(fontSize: SelectSizeRecipe[3]) {
-  return { fontSize, lineHeight: fontSize }
-}
-
 function selectSizing<Style extends object>(
   style: (...recipe: SelectSizeRecipe) => Style
 ) {
@@ -69,9 +66,10 @@ function selectSizing<Style extends object>(
   } as const
 }
 
-const selectTextSizing = selectSizing((_inline, _block, _radius, fontSize) =>
-  textSize(fontSize)
-)
+const selectTextSizing = selectSizing((_inline, _block, _radius, fontSize) => ({
+  fontSize,
+  lineHeight: fontSize,
+}))
 
 // appearance: none drops the platform arrow, so the skin draws its own chevron:
 // two 5px gradient strokes in currentColor (it follows the theme), centered in
@@ -86,7 +84,8 @@ const selectNativeSizing = selectSizing(
     const center = padding + 8
     return {
       ...frameSize(paddingInline, paddingBlock, radius),
-      ...textSize(fontSize),
+      fontSize,
+      lineHeight: fontSize,
       paddingRight: padding + 20,
       backgroundPosition: `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`,
     }
@@ -148,6 +147,7 @@ const downChevron = <IconGlyph>▾</IconGlyph>
 export const SelectIcon = styled(SelectBehavior.Icon, {
   context: SelectContext,
   displayName: 'SelectIcon',
+  ...(isWeb && { lineHeight: 1 }),
   marginLeft: 'auto',
   children: downChevron,
 })
