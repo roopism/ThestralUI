@@ -1,0 +1,23 @@
+{
+  "name": "@starter/design",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./FieldNotes.tsx",
+    "./config": "./config.ts",
+    "./styles.css": "./thestralui.generated.css"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test notes.test.ts"
+  },
+  "dependencies": {
+    "@thestralui/config": "workspace:*",
+    "thestralui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.0"
+  }
+}

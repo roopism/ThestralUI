@@ -195,3 +195,37 @@ describe('create-thestralui CLI with --template flag', () => {
     expect(output).not.toContain('Error:')
   })
 })
+
+it('scaffolds Expo and Next with a local design workspace and released library versions', async () => {
+  const name = 'client-app'
+  const output = await runCli([name, '--template', 'expo-next', '--skip-install'])
+  const project = path.join(tempDir, name)
+  expect(output).toContain('bun run dev:next')
+  expect(output).toContain('bun run dev:expo')
+  const manifest = readManifest(path.join(project, 'package.json'))
+  expect(manifest.name).toBe(name)
+  expect(manifest.devDependencies['@thestralui/eslint-plugin']).toBe(
+    readManifest(path.join(root, 'code/core/eslint-plugin/package.json')).version
+  )
+  for (const app of ['expo', 'next']) {
+    expect(
+      readManifest(path.join(project, 'apps', app, 'package.json')).dependencies[
+        '@starter/design'
+      ]
+    ).toBe('workspace:*')
+  }
+  const design = readManifest(path.join(project, 'packages/design/package.json'))
+  for (const [name, file] of Object.entries({
+    thestralui: workspaceManifests.thestralui,
+    '@thestralui/config': workspaceManifests.config,
+  })) {
+    expect(design.dependencies[name]).toBe(readManifest(path.join(root, file)).version)
+  }
+  for (const file of [
+    ...Object.values(manifest.patchedDependencies),
+    '.maestro/smoke.yaml',
+    '.github/workflows/ci.yml',
+  ]) {
+    expect(fs.existsSync(path.join(project, String(file)))).toBe(true)
+  }
+})

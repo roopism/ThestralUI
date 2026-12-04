@@ -4,11 +4,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { templates } from '../templates'
 
-// The Remix starter uses independently versioned workspaces.
+// Library packages can have different versions at the selected ref.
 const workspaceManifests: Record<string, string> = {
   thestralui: 'code/ui/thestralui/package.json',
   '@thestralui/config': 'code/core/config/package.json',
+  '@thestralui/core': 'code/core/core/package.json',
   '@thestralui/vite-plugin': 'code/compiler/vite-plugin/package.json',
+  '@thestralui/eslint-plugin': 'code/core/eslint-plugin/package.json',
 }
 
 const git = (args: string[], cwd?: string) => {
@@ -51,6 +53,7 @@ export const cloneStarter = async (
         '--no-cone',
         `/${repo.dir}/`,
         ...Object.values(workspaceManifests).map((file) => '/' + file),
+        ...(template.patches ?? []).map((file) => '/' + file),
       ],
       checkout
     )
@@ -58,21 +61,39 @@ export const cloneStarter = async (
     git(['checkout', '--detach', 'FETCH_HEAD'], checkout)
 
     const starter = join(checkout, repo.dir)
-    const manifestPath = join(starter, 'package.json')
-    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
-    manifest.name = projectName
-    for (const dependencies of [manifest.dependencies, manifest.devDependencies]) {
-      for (const [name, spec] of Object.entries(dependencies ?? {})) {
-        if (spec !== 'workspace:*') continue
-        const file = workspaceManifests[name]
-        if (!file) throw new Error(`Unknown workspace dependency ${name} in ${repo.dir}`)
-        const pkg = JSON.parse(await readFile(join(checkout, file), 'utf8'))
-        if (pkg.name !== name || !pkg.version)
-          throw new Error(`Invalid workspace manifest at ${file}`)
-        dependencies[name] = `^${pkg.version}`
+    const directories = ['', ...(template.workspaceDirs ?? [])]
+    const manifests = await Promise.all(
+      directories.map(async (dir) => {
+        const file = join(starter, dir, 'package.json')
+        return { file, pkg: JSON.parse(await readFile(file, 'utf8')) }
+      })
+    )
+    const localNames = new Set(manifests.slice(1).map(({ pkg }) => pkg.name))
+    manifests[0].pkg.name = projectName
+    for (const { file, pkg } of manifests) {
+      for (const deps of [
+        pkg.dependencies,
+        pkg.devDependencies,
+        pkg.peerDependencies,
+        pkg.optionalDependencies,
+      ]) {
+        for (const [name, spec] of Object.entries(deps ?? {})) {
+          if (spec !== 'workspace:*' || localNames.has(name)) continue
+          const source = workspaceManifests[name]
+          if (!source)
+            throw new Error(`Unknown workspace dependency ${name} in ${repo.dir}`)
+          const released = JSON.parse(await readFile(join(checkout, source), 'utf8'))
+          if (released.name !== name || !released.version)
+            throw new Error(`Invalid workspace manifest at ${source}`)
+          deps[name] = template.workspaceDirs ? released.version : `^${released.version}`
+        }
       }
+      await writeFile(file, JSON.stringify(pkg, null, 2) + '\n')
     }
-    await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
+    for (const file of template.patches ?? []) {
+      await mkdir(dirname(join(starter, file)), { recursive: true })
+      await cp(join(checkout, file), join(starter, file))
+    }
 
     console.info(`Copying ${template.title} into ${projectName}...`)
     await mkdir(dirname(resolvedProjectPath), { recursive: true })

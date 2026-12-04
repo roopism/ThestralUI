@@ -1,0 +1,32 @@
+appId: com.example.fieldnotes
+name: Edit a field note and change appearance
+---
+- launchApp:
+    clearState: true
+- assertVisible: Field notes
+- tapOn:
+    id: open-trail
+- assertVisible: Trail survey
+- tapOn:
+    id: edit-note
+- tapOn:
+    id: note-title
+- eraseText
+- inputText: Ridge survey
+- pressKey: Enter
+- assertNotVisible:
+    id: note-title
+- assertVisible: Ridge survey
+- tapOn:
+    id: back-to-notes
+- assertVisible: Ridge survey
+- runFlow:
+    when:
+      visible: Use light mode
+    commands:
+      - tapOn:
+          id: change-theme
+- assertVisible: Use dark mode
+- tapOn:
+    id: change-theme
+- assertVisible: Use light mode

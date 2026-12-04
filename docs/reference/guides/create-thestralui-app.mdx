@@ -1,46 +1,54 @@
 ---
 title: Bootstrapping
-description: Create a Remix web app with ThestralUI
+description: Create an Expo and Next.js monorepo or a Remix web app with ThestralUI
 ---
 
 <IntroParagraph>
-  Create a Remix web app with React Router, Vite, and ThestralUI.
+  Create an Expo and Next.js project with a shared ThestralUI design system, or a
+  standalone Remix web app with React Router and Vite.
 </IntroParagraph>
 
-## Run the included starter
+## Expo and Next.js
 
-From the repository root, install the workspace packages and start the Remix app:
+From a ThestralUI checkout, run:
+
+```bash
+bun run create my-app --template expo-next --skip-install
+cd my-app
+bun install
+bun run dev:next
+```
+
+With the CLI installed, use `create-thestralui my-app --template expo-next --skip-install`.
+Configure your private package registry before installing. Use Node 24.22.3 and Bun 1.4.4.
+Next.js serves the App Router page on port 19750. Run `bun run dev:expo` in another
+terminal for iOS, Android, or Expo web on port 19751.
+
+Edit `packages/design/config.ts` to change themes, tokens, and system fonts for all
+targets. The sample list opens a detail view with a keyboard-aware edit sheet.
+The web apps import the generated design CSS. Run `bun run generate:css` after
+editing the config. Production builds reject a missing or stale stylesheet.
+
+Use `bun run typecheck`, `bun run lint`, and `bun run test` to check the shared
+package and apps. Run `bun run build` for the Next production server, Expo web
+export, and iOS JavaScript bundle. The generated README covers Playwright,
+Maestro, native identifiers, and the CI registry settings.
+
+## Remix
+
+To generate a standalone Remix project, use `--template remix`. In the generated
+directory, run `bun install` and `bun run dev`. To run the included Remix starter
+directly from the repository root:
 
 ```bash
 bun install
 bun run --cwd code/starters/remix dev
 ```
 
-## Create a separate project
-
-From a ThestralUI checkout, run:
-
-```bash
-bun run create my-app --template remix --skip-install
-```
-
-With the CLI installed, use `create-thestralui my-app --template remix --skip-install`.
-The CLI prompts for the project name and template when you omit them.
-
-## Install and start
-
-`--skip-install` lets you generate the project before installing dependencies.
-Once Bun can resolve the generated manifest’s pinned `thestralui` and
-`@thestralui/*` versions from your package registry, run:
-
-```bash
-cd my-app
-bun install
-bun run dev
-```
-
 ## Starter source
 
-The CLI copies [the Remix starter](https://github.com/thestralui/ThestralUI/tree/main/code/starters/remix)
-from `main`. Use `THESTRALUI_STARTER_SOURCE` for an alternative Git URL or local repository
-and `THESTRALUI_STARTER_REF` for a branch, tag, or commit.
+The CLI prompts for the project name and template when you omit them.
+`--skip-install` lets you generate the project before installing dependencies.
+The CLI copies the selected starter from `main`. Use `THESTRALUI_STARTER_SOURCE` for
+an alternative Git URL or local repository and `THESTRALUI_STARTER_REF` for a branch,
+tag, or commit.
