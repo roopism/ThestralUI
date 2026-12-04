@@ -54,19 +54,22 @@ function Divider({ vertical }: { vertical?: boolean }) {
 const verticalDivider = () => <Divider vertical />
 const horizontalDivider = () => <Divider />
 
-export function useListDefaults<Item>({
-  ref,
-  horizontal,
-  ItemSeparatorComponent = horizontal ? verticalDivider : horizontalDivider,
-  estimatedItemSize,
-  indicatorStyle,
-  ...props
-}: FastListProps<Item>) {
+export function useListDefaults<Item>(
+  {
+    ref,
+    horizontal,
+    ItemSeparatorComponent = horizontal ? verticalDivider : horizontalDivider,
+    estimatedItemSize,
+    indicatorStyle,
+    ...props
+  }: FastListProps<Item>,
+  localRef?: Ref<FastListRef>
+) {
   const themeName = useThemeName()
   const size: unknown = estimatedItemSize ?? getTokens().size?.[4]?.val
   return {
     ...props,
-    ref: useComposedRefs<FastListRef | null>(ref),
+    ref: useComposedRefs<FastListRef | null>(ref, localRef),
     horizontal,
     estimatedItemSize:
       typeof size === 'number' && Number.isFinite(size) && size > 0 ? size : 44,

@@ -14,7 +14,7 @@ export type FastListProps<Item> = Pick<LegendListProps<Item>, 'estimatedItemSize
     refreshing?: boolean;
     ref?: Ref<FastListRef>;
 };
-export declare function useListDefaults<Item>({ ref, horizontal, ItemSeparatorComponent, estimatedItemSize, indicatorStyle, ...props }: FastListProps<Item>): {
+export declare function useListDefaults<Item>({ ref, horizontal, ItemSeparatorComponent, estimatedItemSize, indicatorStyle, ...props }: FastListProps<Item>, localRef?: Ref<FastListRef>): {
     extraData?: any;
     getFixedItemSize?: ((item: Item, index: number, type: string | undefined) => number | undefined) | undefined;
     getItemType?: ((item: Item, index: number) => string | undefined) | undefined;

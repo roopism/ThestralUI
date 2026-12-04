@@ -169,6 +169,49 @@ afterEach(async () => {
   press.mockClear()
 })
 
+test.each([false, true])(
+  'places the initial iOS RTL viewport at the first item (starts empty: %s)',
+  async (startsEmpty) => {
+    reader.enabled = true
+    const scrollTo = vi.fn()
+    let contentWidth = 0
+    const scroller = {
+      scrollTo,
+      scrollToEnd: ({ animated }: { animated: boolean }) =>
+        scrollTo({ animated, x: Math.max(0, contentWidth - viewport.width), y: 0 }),
+      measure: (report: (...dimensions: number[]) => void) =>
+        report(0, 0, viewport.width, viewport.height, 0, 0),
+    }
+    async function measureContent(width: number) {
+      contentWidth = width
+      await act(async () =>
+        scrollView().props.onContentSizeChange(width, viewport.height)
+      )
+    }
+    await act(async () => {
+      tree = TestRenderer.create(contents(startsEmpty ? [] : items), {
+        createNodeMock: ({ type }) => (type === 'ScrollView' ? scroller : null),
+      })
+    })
+    await act(async () => layout())
+    if (startsEmpty) {
+      await measureContent(0)
+      await act(async () => tree.update(contents(items)))
+    }
+    const width = items.length * itemWidth
+    await measureContent(width)
+    expect(scrollTo).toHaveBeenCalledWith({
+      animated: false,
+      x: width - viewport.width,
+      y: 0,
+    })
+    scrollTo.mockClear()
+    await act(async () => tree.update(contents([...items, 'New stop'])))
+    await measureContent(width + itemWidth)
+    expect(scrollTo).not.toHaveBeenCalled()
+  }
+)
+
 test('exposes every RTL row and its action in data order after scrolling and reordering', async () => {
   await act(async () => {
     tree = TestRenderer.create(contents(items))
@@ -202,6 +245,13 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   await act(async () => layout())
   expect(scrollView().props.style).toMatchObject({ direction: 'ltr' })
   expect(labels()).toEqual(expected(items))
+  const groups = tree.root.findAll(
+    (node) => String(node.type) === 'View' && node.props.style?.direction === 'rtl'
+  )
+  expect(groups).toHaveLength(items.length)
+  for (const row of groups) {
+    expect(row.props).toMatchObject({ accessible: false, collapsable: false })
+  }
   expect(cellPositions()).toEqual(items.map((_, i) => (items.length - 1 - i) * itemWidth))
 
   const lastAction = accessibleHosts().at(-1)!
