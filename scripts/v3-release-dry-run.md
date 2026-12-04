@@ -1,29 +1,29 @@
 # V3 G1 packed release dry run
 
-This harness validates the release artifacts in isolation. It never publishes. The only
-source-tree writes it permits are the package builds explicitly requested before packing;
-all manifest rewriting, tarballs, extraction, installs, and reports live under a new
-directory in the operating-system temp root.
+This harness validates the release artifacts in isolation. It never publishes. Package
+builds write to the workspace. Manifest rewriting, tarballs, extraction, installs, and
+reports live under a new directory in the operating-system temp root.
 
-## Automatic beta publishing
+## Private registry
 
-Successful push CI on `v3-beta` publishes an immutable
-`3.0.0-beta.<workflow-run>.<attempt>` version to the npm `beta` tag. The release uses
-GitHub OIDC through `.github/workflows/release.yml`; it does not write a version commit or
-tag back to `v3-beta`. GitHub evaluates `workflow_run` from the default branch, so the
-same release workflow must be present on `main` before beta automation can run.
+Release artifacts use the `@thestralui` scope. The publish command sets
+`--registry https://npm.pkg.github.com --access restricted` at upload time.
+The package metadata links each artifact to
+`thestralui/ThestralUI`. Staging gives legacy unscoped packages a scoped name
+and preserves dependency import keys with npm aliases.
 
-Seven v3 public package names are absent from the current main release set. Check their
-one-time npm bootstrap and trusted-publisher setup without changing external state:
+Run `bun release --dry-run --version <candidate> --force-publish-all --ci` to
+build and verify the full release set. The command stops after the packed
+consumer checks and prints the path to the release preview. Use `--plan-only`
+for package selection alone. To rehearse with a local npm registry, set
+`THESTRALUI_RELEASE_REGISTRY` to its loopback origin and `NODE_AUTH_TOKEN` to
+a token issued by that local registry. Preview commands include the registry
+and access explicitly. Check tarball hashes against the report before importing
+them into the local registry.
 
-```sh
-bun scripts/bootstrap-v3-beta-oidc.ts
-```
-
-After reviewing the plan and explicitly approving the initial npm package claims, run
-the guarded interactive setup with `--execute`. It publishes missing names only under
-the `bootstrap` tag, then configures `roopism/thestralUI` and `release.yml` as the trusted
-publisher for all seven names.
+Publishing requires a confirmed manual release workflow. GitHub Actions supplies
+its package-write token as `NODE_AUTH_TOKEN`. Client apps use a package-read
+credential. See [Installing ThestralUI in an app](../docs/reference/intro/installation.mdx).
 
 ## Canary contract
 
@@ -31,6 +31,14 @@ Pass the G0 canary with `--canary`. The harness copies it to `/tmp`, excludes it
 workspace links, caches, and build output, and writes a new package manifest only in that
 copy. The copied manifest installs every staged ThestralUI package by absolute `file:` tarball.
 Any canary ThestralUI workspace dependency without a staged tarball is fatal.
+
+A fresh run builds declarations before packing. It keeps the full release archives,
+including declaration maps, and runs the CI JS build for the selected workspaces before
+checking their exact bytes against `gates/packed-canary.lock`. That CI build removes
+generated declaration maps from the workspace. The frozen consumer installs the original
+staged archives. `--built-release` uses already built release candidates and still prepares
+the CI workspace for this comparison. `--skip-build` requires the reviewed CI outputs
+to be present already.
 
 The canary may define:
 

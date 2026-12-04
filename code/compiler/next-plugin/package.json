@@ -24,9 +24,7 @@
       "default": "./dist/cjs/index.cjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "thestralui-build --skip-native --watch",

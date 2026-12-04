@@ -2,6 +2,8 @@ import { thestraluiPlugin } from '@thestralui/tailwind/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const devPort = Number(process.env.THESTRALUI_CANARY_PORT ?? 5188)
+
 export default defineConfig({
   clearScreen: false,
   plugins: [
@@ -13,11 +15,11 @@ export default defineConfig({
     }),
   ],
   server: {
-    port: 5188,
+    port: devPort,
     strictPort: true,
   },
   preview: {
-    port: 5189,
+    port: devPort + 1,
     strictPort: true,
   },
 })

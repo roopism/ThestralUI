@@ -1,39 +1,38 @@
 import { describe, expect, test } from 'bun:test'
-import {
-  isTransientNpmOidcError,
-  retryTransientNpmOidcPublish,
-} from './release-publish-retry'
+import { isTransientRegistryError, retryTransientPublish } from './release-publish-retry'
 
-describe('isTransientNpmOidcError', () => {
-  test('recognizes npm OIDC rate limits and server failures', () => {
+describe('isTransientRegistryError', () => {
+  test('recognizes registry rate limits and server failures', () => {
     expect(
-      isTransientNpmOidcError(
-        'npm http fetch POST 503 https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@thestralui%2ftooltip'
+      isTransientRegistryError(
+        'npm error code E503 from https://npm.pkg.github.com/@thestralui%2ftooltip'
       )
     ).toBe(true)
     expect(
-      isTransientNpmOidcError(
-        'https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/foo returned 429'
+      isTransientRegistryError(
+        'https://npm.pkg.github.com/@thestralui%2fcore returned 429'
       )
     ).toBe(true)
   })
 
   test('does not retry ordinary auth or publish failures', () => {
-    expect(isTransientNpmOidcError('npm error code ENEEDAUTH')).toBe(false)
-    expect(isTransientNpmOidcError('npm error code EPUBLISHCONFLICT')).toBe(false)
+    expect(isTransientRegistryError('npm error code ENEEDAUTH')).toBe(false)
+    expect(isTransientRegistryError('npm error code EPUBLISHCONFLICT')).toBe(false)
   })
 })
 
-describe('retryTransientNpmOidcPublish', () => {
-  test('backs off transient OIDC failures and then succeeds', async () => {
+describe('retryTransientPublish', () => {
+  test('backs off transient registry failures and then succeeds', async () => {
     let publishes = 0
     const waits: number[] = []
 
-    await retryTransientNpmOidcPublish({
+    await retryTransientPublish({
       publish: async () => {
         publishes++
         if (publishes < 3) {
-          throw new Error('npm http fetch POST 503 /oidc/token/exchange/package/foo')
+          throw new Error(
+            'npm http fetch PUT 503 https://npm.pkg.github.com/@thestralui%2fcore'
+          )
         }
       },
       isPublished: async () => false,
@@ -50,7 +49,7 @@ describe('retryTransientNpmOidcPublish', () => {
     let publishes = 0
 
     await expect(
-      retryTransientNpmOidcPublish({
+      retryTransientPublish({
         publish: async () => {
           publishes++
           throw new Error('npm error code ENEEDAUTH')
@@ -66,7 +65,7 @@ describe('retryTransientNpmOidcPublish', () => {
   test('accepts a version the registry committed after npm exited', async () => {
     let publishes = 0
 
-    await retryTransientNpmOidcPublish({
+    await retryTransientPublish({
       publish: async () => {
         publishes++
         throw new Error('npm error code ECONNRESET')

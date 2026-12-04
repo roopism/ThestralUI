@@ -1,11 +1,3 @@
-export function isTrustedPublishingEnvironment(env: NodeJS.ProcessEnv) {
-  return (
-    env.GITHUB_ACTIONS === 'true' &&
-    !!env.ACTIONS_ID_TOKEN_REQUEST_URL &&
-    !!env.ACTIONS_ID_TOKEN_REQUEST_TOKEN
-  )
-}
-
 export async function ensureNpmAuthentication({
   env,
   interactive,
@@ -17,22 +9,25 @@ export async function ensureNpmAuthentication({
   check: () => Promise<unknown>
   login: () => Promise<unknown>
 }) {
-  if (isTrustedPublishingEnvironment(env)) {
-    return
+  if ((env.GITHUB_ACTIONS === 'true' || env.CI === 'true') && !env.NODE_AUTH_TOKEN) {
+    throw new Error(
+      'Package publishing in CI requires NODE_AUTH_TOKEN with packages:write'
+    )
   }
 
   try {
     await check()
     return
-  } catch {}
-
-  if (!interactive) {
-    throw new Error(
-      'npm is not authenticated for publishing. Run `npm login` and then re-run the release.'
-    )
+  } catch (error) {
+    if (!interactive) {
+      throw new Error(
+        'Package registry authentication failed. Check NODE_AUTH_TOKEN and package access.',
+        { cause: error }
+      )
+    }
   }
 
-  console.info('\nnpm is not authenticated. `npm login` will open your browser.')
+  console.info('\nLog in to the package registry with a token that can write packages.')
   try {
     await login()
   } catch {}
@@ -41,7 +36,7 @@ export async function ensureNpmAuthentication({
     await check()
   } catch (err) {
     throw new Error(
-      `npm is still not authenticated after login. Run \`npm login\` and then re-run the release.\n\n${err}`
+      `npm is still not authenticated after login. Check package write access and rerun the release.\n\n${err}`
     )
   }
 }

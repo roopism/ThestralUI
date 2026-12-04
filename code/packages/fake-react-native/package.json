@@ -18,9 +18,7 @@
       "default": "./pressEvent.js"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "peerDependencies": {
     "@babel/core": "*",
     "@react-native/babel-preset": "*",

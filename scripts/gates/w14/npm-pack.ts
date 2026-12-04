@@ -27,14 +27,13 @@ export function packNpmWorkspaces(
   const versions = new Map(
     workspaces.map(({ manifest }) => [manifest.name, manifest.version])
   )
-  const expected = new Map<string, string>()
+  const expected = new Map<string, { name: string; version: string }>()
   const directories: string[] = []
   const ignored = new Set(['.git', '.turbo', 'node_modules'])
   const out = resolve(destination)
   try {
     for (const { path, manifest } of workspaces) {
       if (manifest.private) continue
-      assert(!expected.has(manifest.name), 'Duplicate public workspace ' + manifest.name)
       const directory = dirname(path)
       const original = JSON.parse(readFileSync(join(snapshot, path), 'utf8'))
       const released = createTemporaryPackManifest(
@@ -50,7 +49,11 @@ export function packNpmWorkspaces(
         filter: (file) => !ignored.has(basename(file)),
       })
       writeFileSync(join(copy, 'package.json'), stableJson(released))
-      expected.set(manifest.name, manifest.version)
+      assert(
+        released.name && !expected.has(released.name),
+        'Duplicate release archive ' + released.name
+      )
+      expected.set(released.name, manifest)
       directories.push(copy)
     }
     assert(directories.length, 'No public workspaces to pack with npm')
@@ -76,7 +79,7 @@ export function packNpmWorkspaces(
     const filenames = new Set<string>()
     for (const { name, version, filename } of records) {
       assert(
-        expected.has(name) && expected.get(name) === version,
+        expected.get(name)?.version === version,
         'Unexpected npm archive ' + name + '@' + version
       )
       assert(
@@ -85,16 +88,17 @@ export function packNpmWorkspaces(
           filename.endsWith('.tgz'),
         'Invalid npm archive filename for ' + name
       )
+      const workspace = expected.get(name)!.name
       assert(
-        !packages.has(name) && !filenames.has(filename),
+        !packages.has(workspace) && !filenames.has(filename),
         'Duplicate npm archive ' + filename
       )
       const archive = join(out, filename)
       assert(existsSync(archive), 'Missing npm archive ' + archive)
-      packages.set(name, archive)
+      packages.set(workspace, archive)
       filenames.add(filename)
     }
-    for (const name of expected.keys())
+    for (const { name } of expected.values())
       assert(packages.has(name), 'npm pack did not report ' + name)
     return packages
   } finally {

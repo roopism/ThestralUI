@@ -5,6 +5,9 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
+const devPort = Number(process.env.THESTRALUI_CANARY_PORT ?? 5188)
+const devUrl = `http://127.0.0.1:${devPort}`
+const previewUrl = `http://127.0.0.1:${devPort + 1}`
 const hmrValuePath = join(root, 'src/imported/hmrValue.ts')
 const diagnosticLimit = 8_000
 const childLogs = new WeakMap<ChildProcess, { stderr: string; stdout: string }>()
@@ -154,8 +157,8 @@ test.describe.serial('v3 integrated canary', () => {
 
     try {
       server = start('web:dev')
-      await waitForURL('http://127.0.0.1:5188', server)
-      const failures = await assertCanary(page, 'http://127.0.0.1:5188', server)
+      await waitForURL(devUrl, server)
+      const failures = await assertCanary(page, devUrl, server)
 
       await writeFile(
         hmrValuePath,
@@ -198,8 +201,8 @@ test.describe.serial('v3 integrated canary', () => {
     let server: ChildProcess | undefined
     try {
       server = start('web:preview')
-      await waitForURL('http://127.0.0.1:5189', server)
-      await assertCanary(page, 'http://127.0.0.1:5189', server)
+      await waitForURL(previewUrl, server)
+      await assertCanary(page, previewUrl, server)
     } finally {
       await stop(server)
     }
