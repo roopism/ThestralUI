@@ -6,9 +6,10 @@
   "include": [
     "*.ts",
     "*.tsx",
+    "../fast-list/src",
     "../../kitchen-sink/src/usecases/CombinedFormScreen.tsx"
   ],
-  "references": [{ "path": "../../demos" }, { "path": "../fast-list" }],
+  "references": [{ "path": "../../demos" }],
   "exclude": [
     "types",
     "dist"
