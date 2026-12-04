@@ -3,18 +3,18 @@
   "totals": {
     "files": 285,
     "failed": 0,
-    "found": 1990,
+    "found": 1992,
     "lowered": 1346,
     "flattened": 1340,
     "styled": 36,
-    "bailed": 644
+    "bailed": 646
   },
   "classifications": {
     "recoverable": 38,
-    "structurallyRetained": 606
+    "structurallyRetained": 608
   },
   "structuralClasses": {
-    "component runtime contract": 450,
+    "component runtime contract": 452,
     "dynamic value": 73,
     "animation runtime": 34,
     "runtime event mapping": 23,
@@ -22,10 +22,10 @@
     "theme boundary": 3
   },
   "structuralComponents": {
-    "Button": 308,
+    "Button": 309,
     "Input": 50,
     "Label": 17,
-    "ListItem": 9,
+    "ListItem": 10,
     "ScrollView": 8,
     "StyledButton": 7,
     "Tabs": 6,
@@ -53,7 +53,7 @@
     "WithTarget": 1
   },
   "reasons": {
-    "local/unsupported-target: Button is never flattened (behavior HOC)": 308,
+    "local/unsupported-target: Button is never flattened (behavior HOC)": 309,
     "local/unsupported-target: Input is never flattened (behavior HOC)": 50,
     "local/unsupported-target: Animated candidates remain on the runtime path": 34,
     "local/unsafe-style-spread: Unevaluated spread may change style and duplicate-prop precedence": 23,
@@ -63,7 +63,7 @@
     "local/dynamic-style-value: Component resolver prop testID could not be evaluated": 13,
     "local/unsupported-target: onLayout requires ThestralUI runtime event mapping": 12,
     "local/unsupported-target: onPress requires ThestralUI runtime event mapping": 10,
-    "local/unsupported-target: ListItem is never flattened (behavior HOC)": 9,
+    "local/unsupported-target: ListItem is never flattened (behavior HOC)": 10,
     "local/dynamic-style-value: Component resolver prop key could not be evaluated": 8,
     "local/unsupported-target: ScrollView is never flattened (behavior HOC)": 8,
     "local/unsupported-target: StyledButton is never flattened (behavior HOC)": 7,
