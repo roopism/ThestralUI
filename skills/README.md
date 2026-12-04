@@ -1,8 +1,8 @@
 # ThestralUI agent skills
 
 Agent skills for [ThestralUI](https://github.com/roopism/thestralUI), the universal React UI framework.
-They install into Claude Code, Codex, Cursor and the other agents the
-[`skills`](https://github.com/vercel-labs/skills) CLI supports.
+They install into editors and coding assistants supported by the
+[`skills`](https://github.com/vercel-labs/skills) CLI.
 
 | Skill | What it covers |
 | --- | --- |

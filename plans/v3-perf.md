@@ -325,13 +325,9 @@ icons/fonts are lean metadata, not glyph payloads.
   invalid — the shared tree contains another agent's in-progress hook changes and the
   machine is under multi-agent load (all scenarios ~2x slower including untouched paths).
   Re-profile after the optimizeFor work lands, from a clean HEAD.
-- **Lane A delegated**: Sol xhigh agent `ab-mrnwi4j9-75480`, brief in
-  `plans/v3-optimize-for-brief.md`.
-- **Lane D3 expanded + delegated**: confirmed worse than written — `v5-themes.ts:618`
-  runs `createV5Theme()` (full theme-builder) at module load and the result is shadowed
-  by the pregenerated `themes`; Metro consumers bundle theme-builder + radix palettes
-  AND pay startup execution for nothing. Split brief in `plans/v3-themes-split-brief.md`,
-  Opus agent `ab-mrnwvjot-71256`.
+- In the v5 themes entry point, `createV5Theme()` runs at module load and its
+  result is shadowed by pregenerated themes. Metro consumers pay for the theme
+  builder and radix palettes without using that result.
 - **Next up**: C1 (motion per-frame pipeline) once the tree settles; then D1/D2.
 
 ### 2026-07-16 (later)

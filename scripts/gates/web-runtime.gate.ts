@@ -144,7 +144,7 @@ async function checkRuntime(forceMeasurement: boolean) {
     process.env.CI === 'true' ||
     keys.some((key) => candidate.budgets[key].baseline !== pending)
   await withRuntimeBuild(async (dir) => {
-    notes.push('Built the production kitchen-sink runtime fixture')
+    notes.push('Built the production test-app runtime fixture')
     if (!needsTrial) return
     const [trial] = await measureTrials(dir, 1)
     assertRuntimeBudgets(trial!, candidate, base)

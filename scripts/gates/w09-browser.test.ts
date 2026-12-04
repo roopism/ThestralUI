@@ -6,9 +6,9 @@ import { proveGateRejection, runFixtureGate } from './self-test'
 
 test('an engine-specific failure or missing case fails the browser matrix', async () => {
   const root = await mkdtemp(join(tmpdir(), 'thestralui-browser-fixture-'))
-  const kitchen = join(root, 'code/kitchen-sink')
+  const testApp = join(root, 'code/test-app')
   const name = 'w09-browser'
-  const spec = join(kitchen, 'tests/behavior.test.ts')
+  const spec = join(testApp, 'tests/behavior.test.ts')
   const config = (omitWebkit = false) => `
     module.exports = {
       testDir: './tests',
@@ -27,14 +27,14 @@ test('an engine-specific failure or missing case fails the browser matrix', asyn
     })
   `
   try {
-    await mkdir(join(kitchen, 'tests'), { recursive: true })
+    await mkdir(join(testApp, 'tests'), { recursive: true })
     await mkdir(join(root, 'scripts/gates'), { recursive: true })
     await symlink(resolve('node_modules'), join(root, 'node_modules'))
     await symlink(
       join(import.meta.dir, name + '.gate.ts'),
       join(root, 'scripts/gates', name + '.gate.ts')
     )
-    await writeFile(join(kitchen, 'playwright.config.ts'), config())
+    await writeFile(join(testApp, 'playwright.config.ts'), config())
     await writeFile(spec, scenario(false))
 
     // These fixtures use only browserName, a string option. They launch no browsers.
@@ -49,12 +49,12 @@ test('an engine-specific failure or missing case fails the browser matrix', asyn
     expect(failed.output).toMatch(/firefox.*opens the dialog/)
 
     await writeFile(spec, scenario(false))
-    await writeFile(join(kitchen, 'playwright.config.ts'), config(true))
+    await writeFile(join(testApp, 'playwright.config.ts'), config(true))
     const missing = runFixtureGate(root, [name], env)
     expect(missing.status, missing.output).toBe(1)
     expect(missing.output).toMatch(/webkit.*missing.*opens the dialog/i)
 
-    await writeFile(join(kitchen, 'playwright.config.ts'), config())
+    await writeFile(join(testApp, 'playwright.config.ts'), config())
     await writeFile(
       spec,
       scenario(false).replace(
@@ -63,7 +63,7 @@ test('an engine-specific failure or missing case fails the browser matrix', asyn
       )
     )
     const restricted = runFixtureGate(root, [name], { ...env, W09_CHROMIUM_ONLY: '1' })
-    expect(await readFile(join(kitchen, 'engines.txt'), 'utf8')).toBe('chromium\n')
+    expect(await readFile(join(testApp, 'engines.txt'), 'utf8')).toBe('chromium\n')
     expect(restricted.status, restricted.output).toBe(1)
     expect(restricted.output).toContain('PENDING-HOST-RUN')
 

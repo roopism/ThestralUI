@@ -21,7 +21,7 @@ import {
 test('embedded builds restore edited and absent fixture sources on success and failure', () => {
   const {
     withEmbeddedCompilerFixturesSync,
-  } = require('../../code/kitchen-sink/e2e/compiler-fixtures')
+  } = require('../../code/test-app/e2e/compiler-fixtures')
   const root = mkdtempSync(join(tmpdir(), 'thestralui-w12-fixture-test-'))
   const dir = join(root, 'src/usecases')
   mkdirSync(dir, { recursive: true })

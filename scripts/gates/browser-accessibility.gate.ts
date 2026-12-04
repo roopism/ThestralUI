@@ -7,8 +7,7 @@ import type { Gate } from './run'
 
 export default {
   name: 'browser-accessibility',
-  description:
-    'Exercise kitchen-sink accessibility and interaction in headless Playwright.',
+  description: 'Exercise test-app accessibility and interaction in headless Playwright.',
   async run() {
     const temp = await mkdtemp(join(tmpdir(), 'thestralui-w10-'))
     try {
@@ -18,7 +17,7 @@ export default {
       const project = process.env.W10_PROJECT
       if (project) args.push('--project', project)
       const run = spawnSync('bun', args, {
-        cwd: 'code/kitchen-sink',
+        cwd: 'code/test-app',
         env: { ...process.env, W10_FINDINGS_DIR: dir },
         stdio: 'inherit',
       })

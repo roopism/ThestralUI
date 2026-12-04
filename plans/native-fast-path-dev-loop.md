@@ -18,9 +18,9 @@ Everything here was paid for in lost hours; read it before touching the loop.
 1. Core changes require rebuilding dists in order: `bun run build` in
    `code/core/web` FIRST, then `code/core/core`. The test bundle
    (`dist/test.native.cjs`) and metro both consume web's dist through core.
-2. Metro runs with `useWatchman=false`: it picks up KITCHEN-SINK SOURCE edits
+2. Metro runs with `useWatchman=false`: it picks up test app source edits
    but NOT rebuilt dists in node_modules. After a core rebuild, restart metro
-   with `bun expo start --clear --port 8081` (in `code/kitchen-sink`); the
+   with `bun expo start --clear --port 8081` (in `code/test-app`); the
    clear rebundle takes ~3.5 min.
 3. Killing the metro wrapper does not kill metro. Free the port with
    `kill $(lsof -nP -iTCP:8081 -sTCP:LISTEN -t)`.
@@ -34,7 +34,7 @@ Everything here was paid for in lost hours; read it before touching the loop.
   osascript/cliclick — that grabs the user's input devices and rotation via
   the Device menu doesn't work from AX anyway.
 - Launch a case directly:
-  `xcrun simctl launch <UDID> com.thestralui.thestraluikitchensink -directUseCase NativeRegistryParityCase`
+  `xcrun simctl launch <UDID> com.thestralui.thestraluitestapp -directUseCase NativeRegistryParityCase`
   (fresh launch required for the arg to apply; terminate first).
 - Tap via `xcodebuildmcp ui-automation tap --simulator-id <UDID> --id <testID>`
   (or `-x/-y` from `snapshot-ui` frames). These go through simulator HID.
@@ -83,11 +83,11 @@ harness measures without changing a line of your source:
   gradle-sized log output.
 - Check what actually shipped without waiting on a 4-minute bundle fetch: the
   plan lives in
-  `code/kitchen-sink/node_modules/.cache/thestralui/metro-compiler/ios/v4/`
+  `code/test-app/node_modules/.cache/thestralui/metro-compiler/ios/v4/`
   (`manifest.json` maps absolute path to a blob hash; the blob's `plan.edits`
   hold the emitted `_withStableStyle` / `_withNativeStyle` wrappers). To see
   the served module instead:
-  `curl -s "http://localhost:8081/code/kitchen-sink/index.bundle?platform=ios&dev=true&minify=false"`.
+  `curl -s "http://localhost:8081/code/test-app/index.bundle?platform=ios&dev=true&minify=false"`.
 - Do not build a harness that assumes either answer. Any scenario whose meaning
   depends on being lowered (or not) must prove it at runtime: the bench reports
   engine call counts and linked view count per scenario, and the runtime-mode
@@ -127,8 +127,8 @@ running the uncompiled `.tsx` and every compiler-mode assertion reads zero.
   next regeneration silently reverts it. The same commit that added this fixture also
   shipped `backgroundColor="$background"` and `borderColor="$color"` in
   `NativeRegistryCorrectnessCase.tsx`, which failed the `codemod-flat-values`
-  kitchen-sink corpus gate. That gate asserts the default corpus has zero v1
-  conversion sites, so any v5 `$token` syntax anywhere in kitchen-sink source fails
+  test app corpus gate. That gate asserts the default corpus has zero v1
+  conversion sites, so any v5 `$token` syntax anywhere in test app source fails
   Checks. Run the codemod against the corpus before pushing a new case:
   `bun src/index.ts --json /tmp/corpus.json` from `code/core/codemod-flat-values`.
 - Harness note: the case's control row sits under the status bar on iPhone 17,
@@ -139,7 +139,7 @@ running the uncompiled `.tsx` and every compiler-mode assertion reads zero.
 ## Running the compiler-mode bench
 
 1. `THESTRALUI_NATIVE_FAST_PATH=1 bun expo start --clear --port 8081` in
-   `code/kitchen-sink`. The flag is env-gated in `metro.config.js` so normal
+   `code/test-app`. The flag is env-gated in `metro.config.js` so normal
    sessions and CI are unaffected; with no engine installed the emitted
    `_withNativeStyle` wrapper falls back to the ordinary theme-hook path.
 2. Wait for "Bundled", then launch with
@@ -150,9 +150,9 @@ running the uncompiled `.tsx` and every compiler-mode assertion reads zero.
 
 ## Android
 
-- `code/kitchen-sink/android/` is gitignored and locally prebuilt, same as
+- `code/test-app/android/` is gitignored and locally prebuilt, same as
   `ios/`. Build and install with
-  `npx expo run:android --no-bundler --device test` from `code/kitchen-sink`
+  `npx expo run:android --no-bundler --device test` from `code/test-app`
   (about 7 min clean, most of it the Nitro C++ NDK compile). `--device` wants
   the AVD NAME (`test`), not the adb serial: `--device emulator-5554` fails
   with "Could not find device with name".
@@ -160,7 +160,7 @@ running the uncompiled `.tsx` and every compiler-mode assertion reads zero.
   `$ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -gpu swiftshader_indirect`,
   then `adb reverse tcp:8081 tcp:8081` so the app reaches metro on localhost.
 - Launch a case:
-  `adb shell am start -n com.thestralui.thestraluikitchensink/.MainActivity -e directUseCase NativeRegistryParityCase`
+  `adb shell am start -n com.thestralui.thestraluitestapp/.MainActivity -e directUseCase NativeRegistryParityCase`
   (`react-native-launch-arguments` reads intent extras). Drive it with
   `adb shell input tap X Y`, with coordinates from
   `adb shell uiautomator dump /sdcard/ui.xml && adb shell cat /sdcard/ui.xml`.
@@ -203,7 +203,7 @@ Before touching engine code, check the harness for these known shapes:
   parent render and every square remounts — this alone faked "1 re-render
   per toggle" in the bench until fixed.
 - Bare v6 defaultConfig has no `blue` theme: `<Theme name="blue">` is a
-  silent no-op there (kitchen-sink adds blue via themeDev). A "pinned theme
+  silent no-op there (the test app adds blue via themeDev). A "pinned theme
   received pushes" failure may be a nonexistent theme.
 - The real core bugs both had the same signature: values correct in JS
   tests, wrong on device. `$`-token normalization (directStyle
@@ -215,7 +215,7 @@ Before touching engine code, check the harness for these known shapes:
 ## Release builds
 
 - `THESTRALUI_NATIVE_FAST_PATH=1 npx expo run:ios --configuration Release --device <UDID>`
-  from `code/kitchen-sink` builds and installs a release app with the JS bundle
+  from `code/test-app` builds and installs a release app with the JS bundle
   embedded (about 25 min cold). It replaces the debug app on that sim, so
   rebuild debug afterwards if you still need the dev loop.
 - Grepping the embedded `main.jsbundle` for `_withNativeStyle` proves nothing:

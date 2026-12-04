@@ -358,7 +358,7 @@ if (import.meta.main) {
     } else if (command === 'detox' && (arg === 'ios' || arg === 'android') && report) {
       const revision = readNativeRevision(root, report)
       const files = rest.map((file) =>
-        relative(root, resolve(root, 'code/kitchen-sink', file))
+        relative(root, resolve(root, 'code/test-app', file))
       )
       const expected = expectedCases(root, 'detox', files, arg)
       const data = json(report)
@@ -368,7 +368,7 @@ if (import.meta.main) {
       await enforceSkips(root, 'detox', expected, violations)
       junit(
         report + '.xml',
-        cases.map((c) => ({ name: c.name, file: relative('code/kitchen-sink', c.file) })),
+        cases.map((c) => ({ name: c.name, file: relative('code/test-app', c.file) })),
         revision
       )
       writeFileSync(report, JSON.stringify(data) + '\n')

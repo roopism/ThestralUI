@@ -14,7 +14,7 @@ export function apkIdentity(path: string): {
   )
 }
 
-export const perf = 'code/kitchen-sink/perf'
+export const perf = 'code/test-app/perf'
 export const budgetPath = perf + '/low-end-budget.json'
 export function probeBlobs(root: string) {
   const paths = [

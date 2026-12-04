@@ -9,7 +9,7 @@ import {
   targetIds,
   type DeviceFrames,
   nativeFrameFindings,
-} from '../../code/kitchen-sink/e2e/utils/touchTarget'
+} from '../../code/test-app/e2e/utils/touchTarget'
 import { proveGateRejection, runCanaryProbe } from './self-test'
 import { compare } from '../lib/exceptions'
 
@@ -18,7 +18,7 @@ test('installs Detox instrumentation once in the pinned Expo Android template', 
   const template = join(import.meta.dir, '../../node_modules/expo/template.tgz')
   const setup = join(
     import.meta.dir,
-    '../../code/kitchen-sink/scripts/prepare-detox-android.sh'
+    '../../code/test-app/scripts/prepare-detox-android.sh'
   )
   try {
     execFileSync(

@@ -33,8 +33,8 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| keeps flex direction for styled(Button) | [ButtonCustom.test.tsx](../../code/kitchen-sink/tests/ButtonCustom.test.tsx) |
-| keeps the red theme through the Button level | [ThemeLevels.test.ts](../../code/kitchen-sink/e2e/ThemeLevels.test.ts) |
+| keeps flex direction for styled(Button) | [ButtonCustom.test.tsx](../../code/test-app/tests/ButtonCustom.test.tsx) |
+| keeps the red theme through the Button level | [ThemeLevels.test.ts](../../code/test-app/e2e/ThemeLevels.test.ts) |
 
 ## Tokens
 
@@ -46,6 +46,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [BuildAButtonDemo.tsx](../../code/demos/src/BuildAButtonDemo.tsx)
-- Test — [ButtonCustom.test.tsx](../../code/kitchen-sink/tests/ButtonCustom.test.tsx)
-- Test — [ThemeLevels.test.ts](../../code/kitchen-sink/e2e/ThemeLevels.test.ts)
+- Fixture — [ButtonFixture.tsx](../../code/test-app/src/families/ButtonFixture.tsx)
+- Test — [ButtonCustom.test.tsx](../../code/test-app/tests/ButtonCustom.test.tsx)
+- Test — [ThemeLevels.test.ts](../../code/test-app/e2e/ThemeLevels.test.ts)

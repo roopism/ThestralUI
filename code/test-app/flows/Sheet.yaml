@@ -1,0 +1,14 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      RCT_jsLocation: localhost:9034
+      directUseCase: SheetFixture
+- assertVisible: 'Open'
+# Test: sheet opens when button tapped
+- tapOn: 'Open'
+- assertVisible: 'Close'
+- tapOn: 'Close'
+- assertNotVisible: 'Close'
