@@ -39,7 +39,7 @@ bun run --cwd apps/expo ios --configuration Release
 bun run test:expo
 ```
 
-For Android, use `bun run --cwd apps/expo android --variant release` followed by the same flow. Update the iOS bundle identifier, Android application ID in `apps/expo/app.json`, and the matching Maestro `appId` before distributing a client app.
+For Android, use `bun run --cwd apps/expo android --variant release` followed by the same flow. For store distribution, set your iOS bundle identifier and Android application ID in `apps/expo/app.json`, update the matching Maestro `appId`, and configure your iOS provisioning profile and Android release signing key. The CI APK uses development signing for emulator tests.
 
 ## CI
 

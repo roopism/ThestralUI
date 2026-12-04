@@ -60,6 +60,24 @@ try {
   const run = (...args: string[]) => execFileSync('bun', ['run', ...args], options)
   run('typecheck')
   run('lint')
+  for (const file of [
+    'apps/next/app/page.tsx',
+    'apps/expo/App.tsx',
+    'packages/design/FieldNotes.tsx',
+  ]) {
+    const guard = spawnSync(
+      'bun',
+      ['x', '--no-install', 'eslint', '--stdin', '--stdin-filename', file],
+      {
+        ...options,
+        stdio: 'pipe',
+        encoding: 'utf8',
+        input: 'export const Example = () => <div />',
+      }
+    )
+    assert.equal(guard.status, 1)
+    assert.match(guard.stdout, /thestralui\/no-host-elements/)
+  }
   run('test')
 
   const css = join(project, 'packages/design/thestralui.generated.css')

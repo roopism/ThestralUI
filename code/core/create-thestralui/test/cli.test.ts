@@ -214,6 +214,11 @@ it('scaffolds Expo and Next with a local design workspace and released library v
       ]
     ).toBe('workspace:*')
   }
+  expect(
+    readManifest(path.join(project, 'apps/next/package.json')).dependencies[
+      '@thestralui/core'
+    ]
+  ).toBe(readManifest(path.join(root, 'code/core/core/package.json')).version)
   const design = readManifest(path.join(project, 'packages/design/package.json'))
   for (const [name, file] of Object.entries({
     thestralui: workspaceManifests.thestralui,
