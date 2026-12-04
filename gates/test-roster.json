@@ -2998,6 +2998,10 @@
         "Tooltip-light-desktop",
         "Tooltip-light-phone"
       ],
+      "code/starters/monorepos/expo-next/apps/next/tests/field-notes.spec.ts": [
+        "edits a note with the keyboard and switches themes",
+        "server-rendered notes > renders the list and its design tokens before hydration"
+      ],
       "code/tests/integration/tests/simple.integration.test.js": [
         "D3 layers runtime ThestralUI CSS with grammar-owned and passthrough Tailwind rules",
         "builds SSR without virtual CSS and hydrates it with the hybrid client",
@@ -3024,6 +3028,71 @@
       "code/tests/v3-canary/tests/web-canary.test.ts": [
         "v3 integrated canary > builds production and hydrates real SSR markup without browser failures",
         "v3 integrated canary > shares the tree with Vite dev and invalidates a cross-file styled value"
+      ],
+      "docs/site/browser.test.ts": [
+        "accordion renders its live example",
+        "adapt renders its live example",
+        "alert-dialog renders its live example",
+        "anchor renders its live example",
+        "animate renders its live example",
+        "animate-presence renders its live example",
+        "avatar renders its live example",
+        "button counts presses and copies its displayed source",
+        "button renders its live example",
+        "card renders its live example",
+        "checkbox renders its live example",
+        "collapsible renders its live example",
+        "context-menu renders its live example",
+        "core renders its live example",
+        "desktop navigation filters and opens component pages",
+        "dialog opens with a name and returns to its trigger",
+        "dialog renders its live example",
+        "dismissable renders its live example",
+        "ensure-flexed renders its live example",
+        "field renders its live example",
+        "fieldset renders its live example",
+        "focus-guard renders its live example",
+        "focus-scope renders its live example",
+        "form renders its live example",
+        "group renders its live example",
+        "image renders its live example",
+        "input renders its live example",
+        "label renders its live example",
+        "linear-gradient renders its live example",
+        "list-item renders its live example",
+        "menu renders its live example",
+        "message-catalog renders its live example",
+        "mobile navigation opens on demand and closes after following a link",
+        "popover renders its live example",
+        "popper renders its live example",
+        "portal renders its live example",
+        "progress renders its live example",
+        "provider renders its live example",
+        "radio-group renders its live example",
+        "react-native-web renders its live example",
+        "remove-scroll renders its live example",
+        "roving-focus renders its live example",
+        "scroll-view renders its live example",
+        "select renders its live example",
+        "separator renders its live example",
+        "shapes renders its live example",
+        "sheet renders its live example",
+        "slider renders its live example",
+        "slot renders its live example",
+        "spacer renders its live example",
+        "spinner renders its live example",
+        "stacks renders its live example",
+        "surface renders its live example",
+        "switch renders its live example",
+        "tabs renders its live example",
+        "text renders its live example",
+        "theme renders its live example",
+        "thestralui-provider renders its live example",
+        "toast renders its live example",
+        "toggle-group renders its live example",
+        "tooltip renders its live example",
+        "visually-hidden renders its live example",
+        "z-index-stack renders its live example"
       ],
       "registry/ci/blank-web/tests/smoke.spec.ts": [
         "installed Button renders and responds to press"
@@ -8089,6 +8158,9 @@
       "code/core/core-test/styledHOCDefaultsThemeSwitch.native.test.tsx": [
         "a styled HOC re-resolves its own theme styles when the theme switches (native)"
       ],
+      "code/core/core-test/styledHOCFragment.web.test.tsx": [
+        "a styled HOC that renders a Fragment passes no props to the Fragment"
+      ],
       "code/core/core-test/styledHOCThemeProp.native.test.tsx": [
         "a frame default resolves inside its HOC theme and follows the parent scheme",
         "styled HOC resolves its own styles in its theme prop (native)"
@@ -8461,7 +8533,9 @@
         "create-thestralui CLI with --template flag > should create the project directory",
         "create-thestralui CLI with --template flag > should indicate successful project creation",
         "create-thestralui CLI with --template flag > should not contain any errors",
-        "create-thestralui CLI with --template flag > should skip the template picker step"
+        "create-thestralui CLI with --template flag > should skip the template picker step",
+        "generates an app from the exact release recorded in the installed CLI",
+        "scaffolds Expo and Next with a local design workspace and released library versions"
       ],
       "code/core/create-thestralui/test/cloneStarter.test.ts": [
         "passes the CI branch to Git as one argument without a shell"
