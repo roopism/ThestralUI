@@ -29,11 +29,20 @@ function baseBudget() {
     }).trim() === ''
   )
     return
-  const git = spawnSync('git', ['show', base + ':' + budgetPath], { encoding: 'utf8' })
-  if (git.status === 0) return JSON.parse(git.stdout) as Budget
-  if (!process.env.W13_BASE_REF && /not a git repository/.test(git.stderr)) return
-  if (!/path .* (does not exist in|exists on disk, but not in)/.test(git.stderr))
-    throw Error(git.stderr)
+  const tree = spawnSync('git', ['ls-tree', '-r', '--name-only', base, '--', 'code'], {
+    encoding: 'utf8',
+  })
+  if (!process.env.W13_BASE_REF && /not a git repository/.test(tree.stderr)) return
+  if (tree.status !== 0) throw Error(tree.stderr)
+  const paths = tree.stdout
+    .split('\n')
+    .filter((path) => path.endsWith('/perf/low-end-budget.json'))
+  assert(paths.length <= 1, 'Ambiguous native timing reference')
+  if (paths[0]) {
+    return JSON.parse(
+      execFileSync('git', ['show', base + ':' + paths[0]], { encoding: 'utf8' })
+    ) as Budget
+  }
 }
 export default {
   name: 'native-timing',

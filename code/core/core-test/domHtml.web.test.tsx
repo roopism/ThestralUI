@@ -198,7 +198,7 @@ describe('the is_DOM host class', () => {
 
 describe('styled(html.*)', () => {
   test('keeps the tag, the dom props and the host class', () => {
-    // mirrors the kitchen-sink anchor case: styled(html.a) with an href
+    // mirrors the test-app anchor case: styled(html.a) with an href
     const StyledAnchor = styled(html.a, { color: 'red', padding: 4 })
     const { container } = show(
       <StyledAnchor data-testid="anchor" href="#">

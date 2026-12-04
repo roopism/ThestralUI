@@ -197,11 +197,11 @@ export function calibration(result: ReturnType<typeof replay>): Budget {
   return { reference, limits, probes: session.probes }
 }
 export function verifyBudget(b: Budget, root: string) {
-  const profiles = join(root, 'code/kitchen-sink/e2e/android-profiles.json')
+  const profiles = join(root, 'code/test-app/e2e/android-profiles.json')
   if (existsSync(profiles)) {
     assert.deepEqual(
       json<{ id: string }[]>(profiles).filter((p) => p.id === 'low-end'),
-      [json(join(root, 'code/kitchen-sink/perf/low-end-profile.json'))],
+      [json(join(root, 'code/test-app/perf/low-end-profile.json'))],
       'W13 low-end profile differs from W12'
     )
   }
@@ -215,7 +215,7 @@ export function verifyBudget(b: Budget, root: string) {
     deriveLimits(medianTrial(b.reference.trials)),
     'Reference limits must be derived'
   )
-  const dir = join(root, 'code/kitchen-sink/perf/reference')
+  const dir = join(root, 'code/test-app/perf/reference')
   verifyReleased(dir)
   const result = replay(dir, b.probes)
   assert.deepEqual(

@@ -1,0 +1,16 @@
+appId: com.thestralui.thestraluitestapp
+---
+# Test that shorthand CSS properties with theme variables render correctly on native
+- launchApp:
+    arguments:
+      directUseCase: ShorthandVariables
+- assertVisible:
+    id: 'boxshadow-var'
+- assertVisible:
+    id: 'boxshadow-multi'
+- assertVisible:
+    id: 'border-var'
+- assertVisible:
+    id: 'boxshadow-plain'
+# Note: boxShadow with a theme variable resolves to an actual color on native (RN 0.77+)
+# border shorthand is web-only; native falls back to individual border props

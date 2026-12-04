@@ -7,7 +7,7 @@
 Run Metro separately for faster iteration:
 
 ```bash
-cd code/kitchen-sink
+cd code/test-app
 bun run start > /tmp/metro.log 2>&1 &
 ```
 

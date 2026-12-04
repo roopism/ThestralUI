@@ -9,11 +9,11 @@
     ],
     "doc": "docs/reference/components/accordion/2.0.0.mdx",
     "stories": [
-      "code/demos/src/AccordionDemo.tsx"
+      "code/test-app/src/families/AccordionFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/CollapsibleAria.web.test.tsx",
-      "code/kitchen-sink/e2e/Accordion.test.ts"
+      "code/test-app/e2e/Accordion.test.ts"
     ]
   },
   {
@@ -61,7 +61,7 @@
     "stories": [],
     "tests": [
       "code/ui/components-test/Adapt.native.test.tsx",
-      "code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts"
+      "code/test-app/e2e/DialogSheetAdaptHandoff.test.ts"
     ]
   },
   {
@@ -101,7 +101,7 @@
     ],
     "doc": "docs/reference/components/alert-dialog/2.0.0.mdx",
     "stories": [
-      "code/demos/src/AlertDialogDemo.tsx"
+      "code/test-app/src/families/AlertDialogFixture.tsx"
     ],
     "tests": []
   },
@@ -114,7 +114,7 @@
     "doc": "docs/reference/components/anchor/2.0.0.mdx",
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/StyledAnchor.test.tsx"
+      "code/test-app/tests/StyledAnchor.test.tsx"
     ]
   },
   {
@@ -143,7 +143,7 @@
     "doc": null,
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx"
+      "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx"
     ]
   },
   {
@@ -171,7 +171,7 @@
     ],
     "doc": "docs/reference/components/avatar/3.0.0.mdx",
     "stories": [
-      "code/demos/src/AvatarDemo.tsx"
+      "code/test-app/src/families/AvatarFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/Avatar.web.test.tsx"
@@ -197,11 +197,11 @@
     ],
     "doc": "docs/reference/components/button/3.0.0.mdx",
     "stories": [
-      "code/demos/src/BuildAButtonDemo.tsx"
+      "code/test-app/src/families/ButtonFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ButtonCustom.test.tsx",
-      "code/kitchen-sink/e2e/ThemeLevels.test.ts"
+      "code/test-app/tests/ButtonCustom.test.tsx",
+      "code/test-app/e2e/ThemeLevels.test.ts"
     ]
   },
   {
@@ -226,7 +226,7 @@
     ],
     "doc": "docs/reference/components/card/3.0.0.mdx",
     "stories": [
-      "code/demos/src/CardDemo.tsx"
+      "code/test-app/src/families/CardFixture.tsx"
     ],
     "tests": []
   },
@@ -253,11 +253,11 @@
     ],
     "doc": "docs/reference/components/checkbox/3.0.0.mdx",
     "stories": [
-      "code/demos/src/CheckboxDemo.tsx"
+      "code/test-app/src/families/CheckboxFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/Checkbox.native.test.tsx",
-      "code/kitchen-sink/tests/StyledCheckboxTheme.test.tsx"
+      "code/test-app/tests/StyledCheckboxTheme.test.tsx"
     ]
   },
   {
@@ -319,7 +319,7 @@
     "doc": "docs/reference/components/context-menu/2.0.0.mdx",
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/ContextMenuControlled.test.tsx"
+      "code/test-app/tests/ContextMenuControlled.test.tsx"
     ]
   },
   {
@@ -831,10 +831,10 @@
     ],
     "doc": "docs/reference/components/dialog/3.0.0.mdx",
     "stories": [
-      "code/demos/src/DialogDemo.tsx"
+      "code/test-app/src/families/DialogFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts"
+      "code/test-app/e2e/DialogSheetAdaptHandoff.test.ts"
     ]
   },
   {
@@ -853,7 +853,7 @@
     "doc": null,
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/DismissableLayerToggle.test.tsx"
+      "code/test-app/tests/DismissableLayerToggle.test.tsx"
     ]
   },
   {
@@ -925,7 +925,7 @@
     ],
     "doc": "docs/reference/components/field/1.0.0.mdx",
     "stories": [
-      "code/demos/src/FieldDemo.tsx"
+      "code/test-app/src/families/FieldFixture.tsx"
     ],
     "tests": []
   },
@@ -965,7 +965,7 @@
     "doc": "docs/reference/components/focus-scope/3.0.0.mdx",
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/FocusScopeNoFocus.test.tsx"
+      "code/test-app/tests/FocusScopeNoFocus.test.tsx"
     ]
   },
   {
@@ -1012,10 +1012,10 @@
     ],
     "doc": "docs/reference/components/form/3.0.0.mdx",
     "stories": [
-      "code/demos/src/FormsDemo.tsx"
+      "code/test-app/src/families/FormsFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/e2e/FieldForm.test.ts"
+      "code/test-app/e2e/FieldForm.test.ts"
     ]
   },
   {
@@ -1043,10 +1043,10 @@
     ],
     "doc": "docs/reference/components/group/2.0.0.mdx",
     "stories": [
-      "code/demos/src/GroupDemo.tsx"
+      "code/test-app/src/families/GroupFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ToggleGroup.test.tsx"
+      "code/test-app/tests/ToggleGroupXGroup.test.tsx"
     ]
   },
   {
@@ -1062,10 +1062,10 @@
     ],
     "doc": "docs/reference/components/image/2.0.0.mdx",
     "stories": [
-      "code/demos/src/ImageDemo.tsx"
+      "code/test-app/src/families/ImageFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ImageTokenStyle.test.tsx"
+      "code/test-app/tests/ImageTokenStyle.test.tsx"
     ]
   },
   {
@@ -1081,12 +1081,12 @@
     ],
     "doc": "docs/reference/components/inputs/2.0.0.mdx",
     "stories": [
-      "code/demos/src/InputsDemo.tsx"
+      "code/test-app/src/families/InputsFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/InputRef.test.tsx",
-      "code/kitchen-sink/tests/StyledInputFocusStyle.test.tsx",
-      "code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts"
+      "code/test-app/tests/InputRef.test.tsx",
+      "code/test-app/tests/StyledInputFocusStyle.test.tsx",
+      "code/test-app/e2e/AdaptLiveSlotSpike.test.ts"
     ]
   },
   {
@@ -1105,7 +1105,7 @@
     ],
     "doc": "docs/reference/components/label/2.0.0.mdx",
     "stories": [
-      "code/demos/src/LabelDemo.tsx"
+      "code/test-app/src/families/LabelFixture.tsx"
     ],
     "tests": []
   },
@@ -1117,7 +1117,7 @@
     ],
     "doc": "docs/reference/components/linear-gradient/3.0.0.mdx",
     "stories": [
-      "code/demos/src/LinearGradientDemo.tsx"
+      "code/test-app/src/families/LinearGradientFixture.tsx"
     ],
     "tests": []
   },
@@ -1147,7 +1147,7 @@
     ],
     "doc": "docs/reference/components/list-item/3.0.0.mdx",
     "stories": [
-      "code/demos/src/ListItemDemo.tsx"
+      "code/test-app/src/families/ListItemFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/ListItem.native.test.tsx"
@@ -1164,7 +1164,7 @@
     "doc": "docs/reference/components/menu/2.0.0.mdx",
     "stories": [],
     "tests": [
-      "code/kitchen-sink/e2e/MenuRadioGroup.test.ts"
+      "code/test-app/e2e/MenuRadioGroup.test.ts"
     ]
   },
   {
@@ -1176,7 +1176,7 @@
     ],
     "doc": "docs/reference/components/message-catalog/3.0.0.mdx",
     "stories": [
-      "code/demos/src/MessageCatalogDemo.tsx"
+      "code/test-app/src/families/MessageCatalogFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/MessageCatalog.web.test.tsx"
@@ -1243,11 +1243,11 @@
     ],
     "doc": "docs/reference/components/popover/3.0.0.mdx",
     "stories": [
-      "code/demos/src/PopoverDemo.tsx"
+      "code/test-app/src/families/PopoverFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/Popover.animated.test.tsx",
-      "code/kitchen-sink/e2e/NativePortal.test.ts"
+      "code/test-app/tests/Popover.animated.test.tsx",
+      "code/test-app/e2e/NativePortal.test.ts"
     ]
   },
   {
@@ -1375,10 +1375,10 @@
     ],
     "doc": "docs/reference/components/progress/3.0.0.mdx",
     "stories": [
-      "code/demos/src/ProgressDemo.tsx"
+      "code/test-app/src/usecases/ProgressFirstPaint.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/Progress.animated.test.tsx"
+      "code/test-app/tests/Progress.animated.test.tsx"
     ]
   },
   {
@@ -1438,8 +1438,7 @@
     ],
     "doc": "docs/reference/components/radio-group/3.0.0.mdx",
     "stories": [
-      "code/demos/src/RadioGroupCustomDemo.tsx",
-      "code/demos/src/RadioGroupDemo.tsx"
+      "code/test-app/src/families/RadioGroupFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/RadioGroup.web.test.tsx"
@@ -1511,10 +1510,10 @@
     ],
     "doc": "docs/reference/components/scroll-view/3.0.0.mdx",
     "stories": [
-      "code/demos/src/ScrollViewDemo.tsx"
+      "code/test-app/src/usecases/ScrollViewRefCase.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ScrollViewRef.test.tsx"
+      "code/test-app/tests/ScrollViewRef.test.tsx"
     ]
   },
   {
@@ -1630,11 +1629,11 @@
     ],
     "doc": "docs/reference/components/select/3.0.0.mdx",
     "stories": [
-      "code/demos/src/SelectDemo.tsx"
+      "code/test-app/src/families/SelectFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/Select.native.test.tsx",
-      "code/kitchen-sink/tests/SelectRenderBudget.test.tsx"
+      "code/test-app/tests/SelectRenderBudget.test.tsx"
     ]
   },
   {
@@ -1647,10 +1646,10 @@
     ],
     "doc": "docs/reference/components/separator/3.0.0.mdx",
     "stories": [
-      "code/demos/src/SeparatorDemo.tsx"
+      "code/test-app/src/families/SeparatorFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/Separator.test.tsx"
+      "code/test-app/tests/Separator.test.tsx"
     ]
   },
   {
@@ -1669,10 +1668,10 @@
     ],
     "doc": "docs/reference/components/shapes/2.0.0.mdx",
     "stories": [
-      "code/demos/src/ShapesDemo.tsx"
+      "code/test-app/src/families/ShapesFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx"
+      "code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx"
     ]
   },
   {
@@ -1736,11 +1735,11 @@
     ],
     "doc": "docs/reference/components/sheet/3.0.0.mdx",
     "stories": [
-      "code/demos/src/SheetDemo.tsx"
+      "code/test-app/src/families/SheetFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/SheetFirstOpen.native.test.tsx",
-      "code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts"
+      "code/test-app/e2e/DialogSheetAdaptHandoff.test.ts"
     ]
   },
   {
@@ -1786,10 +1785,10 @@
     ],
     "doc": "docs/reference/components/slider/3.0.0.mdx",
     "stories": [
-      "code/demos/src/SliderDemo.tsx"
+      "code/test-app/src/families/SliderFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/SliderForm.test.tsx"
+      "code/test-app/tests/SliderForm.test.tsx"
     ]
   },
   {
@@ -1825,10 +1824,10 @@
     ],
     "doc": "docs/reference/components/spinner/2.0.0.mdx",
     "stories": [
-      "code/demos/src/SpinnerDemo.tsx"
+      "code/test-app/src/families/SpinnerFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/SpinnerCustomColors.test.tsx"
+      "code/test-app/tests/SpinnerCustomColors.test.tsx"
     ]
   },
   {
@@ -1854,12 +1853,12 @@
     ],
     "doc": "docs/reference/components/stacks/2.0.0.mdx",
     "stories": [
-      "code/demos/src/StacksDemo.tsx"
+      "code/test-app/src/families/StacksFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/DialogFocusScope.animated.test.tsx",
-      "code/kitchen-sink/e2e/SheetPressRegression.test.ts",
-      "code/kitchen-sink/tests/RenderProp.test.tsx"
+      "code/test-app/tests/DialogFocusScope.animated.test.tsx",
+      "code/test-app/e2e/SheetPressRegression.test.ts",
+      "code/test-app/tests/RenderProp.test.tsx"
     ]
   },
   {
@@ -1871,7 +1870,7 @@
     "doc": "docs/reference/components/surface/3.0.0.mdx",
     "stories": [],
     "tests": [
-      "code/kitchen-sink/tests/Surface.test.tsx"
+      "code/test-app/tests/Surface.test.tsx"
     ]
   },
   {
@@ -1902,10 +1901,10 @@
     ],
     "doc": "docs/reference/components/switch/3.0.0.mdx",
     "stories": [
-      "code/demos/src/SwitchDemo.tsx"
+      "code/test-app/src/families/SwitchFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/SwitchStyled.test.tsx"
+      "code/test-app/tests/SwitchStyled.test.tsx"
     ]
   },
   {
@@ -1955,11 +1954,10 @@
     ],
     "doc": "docs/reference/components/tabs/3.0.0.mdx",
     "stories": [
-      "code/demos/src/TabsCustomDemo.tsx",
-      "code/demos/src/TabsAdvancedDemo.tsx"
+      "code/test-app/src/families/TabsFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/e2e/TabsOnInteraction.test.ts"
+      "code/test-app/e2e/TabsOnInteraction.test.ts"
     ]
   },
   {
@@ -2043,13 +2041,13 @@
     ],
     "doc": "docs/reference/components/text/2.0.0.mdx",
     "stories": [
-      "code/demos/src/TextDemo.tsx",
-      "code/demos/src/ContextMenuDemo.tsx"
+      "code/test-app/src/families/TextFixture.tsx",
+      "code/test-app/src/families/ContextMenuFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts",
-      "code/kitchen-sink/tests/TextNestedInheritance.test.tsx",
-      "code/kitchen-sink/tests/StyledContextColor.test.tsx"
+      "code/test-app/e2e/AdaptLiveSlotSpike.test.ts",
+      "code/test-app/tests/TextNestedInheritance.test.tsx",
+      "code/test-app/tests/StyledContextColor.test.tsx"
     ]
   },
   {
@@ -2067,12 +2065,12 @@
     ],
     "doc": null,
     "stories": [
-      "code/demos/src/AddThemeDemo.tsx"
+      "code/test-app/src/families/ThemeFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ThemeUpdate.test.tsx",
-      "code/kitchen-sink/tests/FontLanguageSwap.test.tsx",
-      "code/kitchen-sink/e2e/ThemeChangeBasic.test.ts"
+      "code/test-app/tests/ThemeUpdate.test.tsx",
+      "code/test-app/tests/FontLanguageSwap.test.tsx",
+      "code/test-app/e2e/ThemeChangeBasic.test.ts"
     ]
   },
   {
@@ -2102,10 +2100,10 @@
     ],
     "doc": "docs/reference/components/toast/3.0.0.mdx",
     "stories": [
-      "code/demos/src/ToastDemo.tsx"
+      "code/test-app/src/families/ToastFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/Toast.test.tsx"
+      "code/test-app/tests/Toast.test.tsx"
     ]
   },
   {
@@ -2121,10 +2119,10 @@
     ],
     "doc": "docs/reference/components/toggle-group/2.0.0.mdx",
     "stories": [
-      "code/demos/src/ToggleGroupDemo.tsx"
+      "code/test-app/src/families/ToggleGroupFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/ToggleGroup.test.tsx"
+      "code/test-app/tests/ToggleGroup.test.tsx"
     ]
   },
   {
@@ -2146,11 +2144,11 @@
     ],
     "doc": "docs/reference/components/tooltip/3.0.0.mdx",
     "stories": [
-      "code/demos/src/TooltipDemo.tsx"
+      "code/test-app/src/families/TooltipFixture.tsx"
     ],
     "tests": [
-      "code/kitchen-sink/tests/TooltipEnterInterrupt.animated.test.tsx",
-      "code/kitchen-sink/tests/TooltipFocus.test.tsx"
+      "code/test-app/tests/TooltipEnterInterrupt.animated.test.tsx",
+      "code/test-app/tests/TooltipFocus.test.tsx"
     ]
   },
   {

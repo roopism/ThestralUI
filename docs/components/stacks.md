@@ -32,9 +32,9 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| nested dialog appears above parent dialog (z-index stacking) | [DialogFocusScope.animated.test.tsx](../../code/kitchen-sink/tests/DialogFocusScope.animated.test.tsx) |
-| scrollview button + poll-style View + media card fire onPress | [SheetPressRegression.test.ts](../../code/kitchen-sink/e2e/SheetPressRegression.test.ts) |
-| View renders as section | [RenderProp.test.tsx](../../code/kitchen-sink/tests/RenderProp.test.tsx) |
+| nested dialog appears above parent dialog (z-index stacking) | [DialogFocusScope.animated.test.tsx](../../code/test-app/tests/DialogFocusScope.animated.test.tsx) |
+| scrollview button + poll-style View + media card fire onPress | [SheetPressRegression.test.ts](../../code/test-app/e2e/SheetPressRegression.test.ts) |
+| View renders as section | [RenderProp.test.tsx](../../code/test-app/tests/RenderProp.test.tsx) |
 
 ## Tokens
 
@@ -46,7 +46,7 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [StacksDemo.tsx](../../code/demos/src/StacksDemo.tsx)
-- Test — [DialogFocusScope.animated.test.tsx](../../code/kitchen-sink/tests/DialogFocusScope.animated.test.tsx)
-- Test — [SheetPressRegression.test.ts](../../code/kitchen-sink/e2e/SheetPressRegression.test.ts)
-- Test — [RenderProp.test.tsx](../../code/kitchen-sink/tests/RenderProp.test.tsx)
+- Fixture — [StacksFixture.tsx](../../code/test-app/src/families/StacksFixture.tsx)
+- Test — [DialogFocusScope.animated.test.tsx](../../code/test-app/tests/DialogFocusScope.animated.test.tsx)
+- Test — [SheetPressRegression.test.ts](../../code/test-app/e2e/SheetPressRegression.test.ts)
+- Test — [RenderProp.test.tsx](../../code/test-app/tests/RenderProp.test.tsx)

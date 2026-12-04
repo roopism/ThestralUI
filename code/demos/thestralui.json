@@ -1,4 +1,0 @@
-{
-  "config": "./src/thestralui.config.ts",
-  "components": ["thestralui"]
-}

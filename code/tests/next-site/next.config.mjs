@@ -14,6 +14,8 @@ const plugins = [
       ...config,
       webpack(webpackConfig, options) {
         webpackConfig.resolve.alias ??= {}
+        webpackConfig.resolve.alias['@react-native/assets-registry/registry$'] =
+          'react-native-web/dist/modules/AssetRegistry'
 
         if (process.env.PROFILE) {
           webpackConfig.resolve.alias['react-dom'] =

@@ -166,7 +166,7 @@ So the new animation runs `[currentMidFlightValue, ..., targetValue]` with the c
 | `framer-motion@11.0.2` | 2024-01-23 | Fixed velocity calculations when interrupting WAAPI animations |
 | `framer-motion@11.0.17` | 2024-03-20 | **"Interruption of WAAPI animations now animates from correct value"** — PR #2575 `fix/waapi-interrupt` |
 | `framer-motion@11.0.21` | 2024-03-26 | Fixed interrupting WAAPI **spring** animations specifically (needed to preserve `type`, `ease`, `times` in the resolved object for correct sampling) — commit `db77156de` |
-| `motion@12.24.11` | 2026-01-07 | Fixed transform animation **jumping under CPU load** when rapidly interrupting — added `startedAt` wall-clock timestamp to `NativeAnimationExtended`, uses `time.now()` instead of WAAPI's `currentTime` for sampling — commit `b6841817b` (Claude-generated) |
+| `motion@12.24.11` | 2026-01-07 | Fixed transform animation **jumping under CPU load** when rapidly interrupting — added `startedAt` wall-clock timestamp to `NativeAnimationExtended`, uses `time.now()` instead of WAAPI's `currentTime` for sampling — commit `b6841817b` |
 
 The key PR that established the core fix is `#2575` (merged as commit `3c45b2f79`). The code was later refactored from `AcceleratedAnimation.ts` in framer-motion to the `NativeAnimation`/`NativeAnimationExtended` split in `motion-dom`.
 

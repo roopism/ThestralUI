@@ -10,12 +10,7 @@ import {
 describe('private package distribution', () => {
   test('scopes release artifacts and rejects foreign scopes', () => {
     expect(publishedPackageName('@thestralui/core')).toBe('@thestralui/core')
-    for (const name of [
-      'thestralui',
-      'create-thestralui',
-      'thestralui-loader',
-      'bento-get',
-    ]) {
+    for (const name of ['thestralui', 'create-thestralui', 'thestralui-loader']) {
       expect(publishedPackageName(name)).toBe(`@thestralui/${name}`)
     }
     expect(() => publishedPackageName('@other/core')).toThrow('Invalid')

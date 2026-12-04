@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/install
       - name: Prepare the simulator app
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         run: |
           brew tap wix/brew
           brew install applesimutils
@@ -60,7 +60,7 @@ jobs:
         with:
           packages: platform-tools
       - name: Prepare the instrumented Android app
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         run: |
           bunx expo prebuild --platform android --no-install
           bash scripts/prepare-detox-android.sh

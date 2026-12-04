@@ -30,6 +30,9 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
           version: '1.0.0',
           files: ['index.d.ts'],
           exports: {
+            ...(id === 'button' && {
+              './parts': { types: './index.d.ts', default: './index.js' },
+            }),
             '.': {
               types: './index.d.ts',
               browser: './index.js',
@@ -46,11 +49,11 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
       )
     }
     const doc = 'docs/reference/components/button/1.0.0.mdx'
-    const story = 'code/demos/src/ButtonDemo.tsx'
+    const story = 'code/test-app/src/families/ButtonFixture.tsx'
     const suite = 'code/ui/components-test/Button.test.tsx'
     const usage =
       "import { Button as Binding } from 'thestralui'\nBinding({mode:'small'})\n"
-    await put(story, usage)
+    await put(story, usage.replace("from 'thestralui'", "from 'thestralui/parts'"))
     await put(
       suite,
       "import { test } from 'bun:test'\nimport { Button as Binding } from 'thestralui'\ntest('Small', () => Binding({mode:'small'}))\n"
@@ -117,7 +120,7 @@ test('the packed family gate rejects independent inventory, prop, scenario and e
     await symlink(tmpdir(), tempAlias, 'dir')
     const env = { ...process.env, TMPDIR: tempAlias }
     const before = runFixtureGate(root, [name], env)
-    const unrelated = 'code/demos/src/SheetDemo.tsx'
+    const unrelated = 'code/test-app/src/families/SheetFixture.tsx'
     await put(unrelated, usage)
     await put(story, "import { Button } from 'elsewhere'\nButton({mode:'small'})\n")
     await put(

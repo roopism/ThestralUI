@@ -1,0 +1,27 @@
+appId: host.exp.Exponent
+tags:
+  - component
+---
+- runFlow: OpenApp.yaml
+- scrollUntilVisible:
+    element: 'Toast'
+    centerElement: true
+- tapOn: 'Toast'
+- waitForAnimationToEnd
+- tapOn:
+    id: 'toast-show-button'
+- extendedWaitUntil:
+    visible:
+      id: 'toast-item'
+    timeout: 3000
+- assertVisible:
+    id: 'toast-item'
+- swipe:
+    from:
+      id: 'toast-item'
+    direction: DOWN
+    duration: 200
+- extendedWaitUntil:
+    notVisible:
+      id: 'toast-item'
+    timeout: 5000

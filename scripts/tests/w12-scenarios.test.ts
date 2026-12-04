@@ -2,16 +2,16 @@ import { expect, test } from 'bun:test'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { readScenarios, runScenario } from '../../code/kitchen-sink/scenarios/contract'
+import { readScenarios, runScenario } from '../../code/test-app/scenarios/contract'
 import {
   androidHierarchy,
   assertAppearance,
   assertNamedField,
   iosHierarchy,
   nativeTarget,
-} from '../../code/kitchen-sink/scenarios/hierarchy'
+} from '../../code/test-app/scenarios/hierarchy'
 
-const directory = resolve('code/kitchen-sink/scenarios')
+const directory = resolve('code/test-app/scenarios')
 const scenarios = readScenarios(directory)
 
 test('T-28 rejects an unsupported verb in a registered family', () => {

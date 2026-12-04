@@ -102,14 +102,3 @@ green. That trade is deliberate and approved.
 - Escalate only genuine product ambiguity (a naming collision, a user-visible
   API shape question). Everything else, decide per the rulings and keep
   moving.
-
-## Team and review disposition
-
-- implementer (Codex gpt-5.6-sol, xhigh, fast tier): owns the entire plan end
-  to end. REVIEW: sol-reviewer and opus-reviewer at phase checkpoints.
-- sol-reviewer (Codex gpt-5.6-sol, xhigh) and opus-reviewer (Claude Opus,
-  xhigh): verify plan adherence at phase checkpoints, not per commit. The two
-  violations that matter most: reintroduced `$` acceptance or compat shims,
-  and baby-stepping (per-edit check loops, incremental green-keeping). Message
-  the implementer only for violations or blockers; report checkpoint results
-  to the coordinator. REVIEW: none, you are the review.

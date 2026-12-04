@@ -92,7 +92,7 @@ async function drift() {
   const strict = flags.has('--strict')
   // --only-authorized restricts to generator-owned consumers (the blank CI
   // apps) — those ARE the shipped registry copy and must never drift. held
-  // consumers (demos/kitchen-sink/site/canary) are reported until the campaign
+  // consumers (site/canary) are reported until the campaign
   // flips them to generated copies.
   const onlyAuthorized = flags.has('--only-authorized')
   const authorizedKeys = new Set(
@@ -132,7 +132,7 @@ async function drift() {
 }
 
 // write generated copies into authorized consumers' real files (the blank CI
-// apps). held consumers (demos/kitchen-sink/site/canary) are never written.
+// apps). held consumers (site/canary) are never written.
 async function writeConsumersCmd() {
   const written = await writeConsumers()
   if (!written.length) {
