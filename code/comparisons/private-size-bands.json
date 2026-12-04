@@ -1,40 +1,40 @@
 {
   "@thestralui/aspect-ratio": {
     "band": "primitives",
-    "marginalGzip": 697,
-    "entryGzip": 35120,
-    "entryBrotli": 36035
+    "marginalGzip": 694,
+    "entryGzip": 35073,
+    "entryBrotli": 36003
   },
   "@thestralui/badge": {
     "band": "simple",
-    "marginalGzip": 1317
+    "marginalGzip": 1316
   },
   "@thestralui/breadcrumbs": {
     "band": "inputs",
-    "marginalGzip": 2542
+    "marginalGzip": 2567
   },
   "@thestralui/chip": {
     "band": "inputs",
-    "marginalGzip": 4535
+    "marginalGzip": 4496
   },
   "@thestralui/empty": {
     "band": "simple",
-    "marginalGzip": 1100
+    "marginalGzip": 1110
   },
   "@thestralui/fast-list": {
     "band": "heavy",
-    "marginalGzip": 56573
+    "marginalGzip": 56596
   },
   "@thestralui/kbd": {
     "band": "simple",
-    "marginalGzip": 1585
+    "marginalGzip": 1595
   },
   "@thestralui/native-nav-theme": {
     "band": "primitives",
-    "marginalGzip": 637
+    "marginalGzip": 655
   },
   "@thestralui/skeleton": {
     "band": "simple",
-    "marginalGzip": 1211
+    "marginalGzip": 1224
   }
 }

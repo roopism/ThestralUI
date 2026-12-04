@@ -5025,30 +5025,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "02345bd0b2de1bb5d23d56205f016d791c98d1e8c67315cc10709b085b9afe53",
-      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
-      "rule": "eslint(no-useless-assignment)",
-      "owner": "thestral-ui",
-      "reason": "let usesSafeArea = false — Confirm the overwritten value and its initializer have no required side effects before deleting the assignment.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5b7fc1f5864223edfbc9b593d897b92026b93942e6c87392d98639399a33a280",
-      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
-      "rule": "eslint(no-useless-assignment)",
-      "owner": "thestral-ui",
-      "reason": "let hasMedia: boolean | Set<string> = false — Confirm the overwritten value and its initializer have no required side effects before deleting the assignment.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "76927464fd94b7c49a4cd2868d92ba1e79e8f19b058b8b2e741bc545aebe9003",
-      "path": "code/core/web/src/helpers/getSplitStyles.tsx",
-      "rule": "eslint(no-useless-assignment)",
-      "owner": "thestral-ui",
-      "reason": "let conditionalStates: Set<string> | null = null — Confirm the overwritten value and its initializer have no required side effects before deleting the assignment.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "8b14c7b1bcfeb84bf38943572eeae259abb3d60a1606b919f1d09b5fd7895e33",
       "path": "code/core/web/src/helpers/getThemeCSSRules.ts",
       "rule": "eslint(array-callback-return)",
