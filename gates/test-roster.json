@@ -3036,6 +3036,7 @@
         "group renders its live example",
         "image renders its live example",
         "input renders its live example",
+        "keyboard-avoiding-view renders its live example",
         "label renders its live example",
         "linear-gradient renders its live example",
         "list-item renders its live example",
