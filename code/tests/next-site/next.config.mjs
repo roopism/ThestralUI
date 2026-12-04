@@ -6,9 +6,8 @@ process.env.IGNORE_TS_CONFIG_PATHS = 'true'
 // process.env.THESTRALUI_ENABLE_DYNAMIC_LOAD = '1'
 
 const plugins = [
-  withThestralUI(
-    // see thestralui.build.ts for details
-  ),
+  // see thestralui.build.ts for details
+  withThestralUI({ useThestralUISVG: true }),
   (config) => {
     return {
       ...config,
@@ -58,6 +57,7 @@ const plugins = [
 export default (name, { defaultConfig }) => {
   /** @type {import('next').NextConfig} */
   let config = {
+    agentRules: false,
     productionBrowserSourceMaps: process.env.ANALYZE === 'true',
     // must set to false if using reanimated
     reactStrictMode: true,
