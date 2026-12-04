@@ -148,7 +148,11 @@ export const SelectTrigger = createStyledHOC(
 
     return (
       <SelectTriggerFrame
-        accessible={isWeb ? undefined : true}
+        {...(!isWeb && {
+          accessible: true,
+          accessibilityRole: 'button' as const,
+          accessibilityState: { expanded: context.open, disabled },
+        })}
         render="button"
         type="button"
         tabIndex={isWeb && disabled ? -1 : undefined}
@@ -169,8 +173,6 @@ export const SelectTrigger = createStyledHOC(
           'data-state': context.open ? 'open' : 'closed',
         })}
         aria-autocomplete="none"
-        accessibilityRole={isWeb ? undefined : 'button'}
-        accessibilityState={isWeb ? undefined : { expanded: context.open, disabled }}
         dir={context.dir}
         disabled={disabled}
         data-disabled={disabled ? '' : undefined}
