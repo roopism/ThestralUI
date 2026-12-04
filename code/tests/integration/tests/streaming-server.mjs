@@ -29,7 +29,7 @@ const types = {
 }
 
 createServer((req, res) => {
-  const url = (req.url || '/').split('?')[0]
+  const [url, query] = (req.url || '/').split('?')
 
   if (url !== '/') {
     const file = path.join(dist, url)
@@ -65,10 +65,24 @@ createServer((req, res) => {
     res.end()
   })
 
+  // A test observing the shell releases its request after checking the first paint.
+  const boundary = new URLSearchParams(query).get('hold')
+  const waitForChunk = boundary
+    ? new Promise((resolve) => {
+        const release = (id) => {
+          if (id === boundary) {
+            process.off('message', release)
+            resolve()
+          }
+        }
+        process.on('message', release)
+        res.once('close', () => process.off('message', release))
+      })
+    : undefined
   const stream = renderStream(() => {
     res.write(`${head}<div id="root">`)
     stream.pipe(body)
-  })
+  }, waitForChunk)
   // a browser that navigates away mid-stream closes the response; abort only
   // then, or React logs an aborted render for every completed page
   res.on('close', () => {
