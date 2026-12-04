@@ -15,7 +15,7 @@
   },
   "@thestralui/chip": {
     "band": "inputs",
-    "marginalGzip": 4432
+    "marginalGzip": 4499
   },
   "@thestralui/empty": {
     "band": "simple",

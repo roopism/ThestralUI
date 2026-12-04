@@ -1,6 +1,7 @@
 import { isWeb } from '@thestralui/constants'
 import { getConfig, styled, Text, Theme, View, type GetProps } from '@thestralui/core'
 import { useState, type ReactElement } from 'react'
+import { english } from './messages/en'
 import { useAnnouncement } from './useAnnouncement'
 
 export type AlertSize = 'sm' | 'md' | 'lg'
@@ -21,6 +22,8 @@ export type AlertProps = Omit<
   role?: 'alert' | 'status'
   /** Show the dismiss button and receive its activation. */
   onDismiss?: () => void
+  /** Localized name and visible mark for the dismiss action. */
+  messages?: Partial<typeof english>
   dismissLabel?: string
 }
 
@@ -85,7 +88,8 @@ export function Alert({
   icon,
   action,
   onDismiss,
-  dismissLabel = 'Dismiss',
+  messages,
+  dismissLabel = messages?.dismissLabel ?? english.dismissLabel,
   theme,
   accessibilityLabel,
   'aria-label': label = accessibilityLabel,
@@ -156,14 +160,14 @@ export function Alert({
             onDismiss()
           }}
         >
-          {isWeb ? (
+          {isWeb && messages?.dismissMark === undefined ? (
             <>
               <DismissStroke rotate="45deg" />
               <DismissStroke rotate="-45deg" />
             </>
           ) : (
-            <MessageText accessible={false} fontSize="7">
-              ×
+            <MessageText accessible={false} aria-hidden fontSize="7">
+              {messages?.dismissMark ?? english.dismissMark}
             </MessageText>
           )}
         </DismissButton>
