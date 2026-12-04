@@ -89,14 +89,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5437e8006c56e49ea4875932d7001e8174b1846089b3f93d39ba9541976205e9",
-      "path": "code/core/core/reset.css",
-      "rule": "style-scope",
-      "owner": "thestral-ui",
-      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "cf81831f4a5b61df913cf715314522844aa53a13b8d6de277e147ccd8b31877b",
       "path": "code/core/core/reset.css",
       "rule": "style-scope",
@@ -202,14 +194,6 @@
     },
     {
       "fingerprint": "8317155e1201cb1f9a66938ff97794a344d263150838cb3d8f8af4dd1fd1fc6c",
-      "path": "code/core/web/reset.css",
-      "rule": "style-scope",
-      "owner": "thestral-ui",
-      "reason": "Consumers explicitly import this global reset to normalize host elements. Scoping this selector changes the documented reset contract.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "51ee7065e9a827af3a8d3acdf3259f89b97b5e6cc09268d13bd0d64d86bd7582",
       "path": "code/core/web/reset.css",
       "rule": "style-scope",
       "owner": "thestral-ui",
