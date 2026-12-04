@@ -6,7 +6,7 @@ import {
   type SelectProps as SelectBehaviorProps,
   type SelectScopedProps,
 } from '@thestralui/select'
-import { createStyledContext, styled, withStaticProperties } from 'thestralui'
+import { createStyledContext, isWeb, styled, withStaticProperties } from 'thestralui'
 
 type SelectSize = 'sm' | 'md'
 
@@ -39,6 +39,11 @@ const SelectValue = styled(SelectBehavior.Value, {
   color: 'color',
   variants: { size: textSize } as const,
   defaultVariants: { size: 'md' },
+})
+
+const SelectIcon = styled(SelectBehavior.Icon, {
+  displayName: 'CanarySelectIcon',
+  ...(isWeb && { lineHeight: 1 }),
 })
 
 const SelectItem = styled(SelectBehavior.Item, {
@@ -88,7 +93,7 @@ function SelectRoot<
 export const Select = withStaticProperties(SelectRoot, {
   Content: SelectBehavior.Content,
   Group: SelectBehavior.Group,
-  Icon: SelectBehavior.Icon,
+  Icon: SelectIcon,
   Item: SelectItem,
   ItemIndicator: SelectBehavior.ItemIndicator,
   ItemText: SelectItemText,
