@@ -42,6 +42,8 @@ h6 {
 
 :where(:focus-visible) {
   outline: revert;
+  /* WebKit omits the outline style on readonly text fields. */
+  outline-style: auto;
 }
 
 /* `all: unset` above also unsets display, and this rule and the design
