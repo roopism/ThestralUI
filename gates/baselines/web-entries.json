@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "81f8cb612690f17373678c4a793f7beff533cbe93b5d914aff023696cc21f7ee",
+      "fingerprint": "bcb8271e36c2af27c57df2a40cad0c52bf752f354fdd8e8ac59805c9916408af",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141010 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141022 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {

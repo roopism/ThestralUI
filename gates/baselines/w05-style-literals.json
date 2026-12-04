@@ -329,46 +329,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6de07f7099c8d85f281a84f7011ae52b9ce4269650665f9b5a2eb05496d2c402",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "36e537bf52bc018e8afeb77f96f562cac1236b28c34d48bc57914fb6164e3ac7",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7610089b4a13f20dbfb4b0090924cbf2e2d1b7fdb20f682e7f8277b1005ca48a",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "99d2867f1bd09014aa06ba4a70b9b5afc04268091807fd5aa7dddb61a4f49894",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5e7831d3ba0400793ed84c162966c52bfb54f4aaa2144f046e0749d4e52921b0",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e7c164fc6e5b05c646999fbbb69881dfd7c1c9197430ea7e08d130c897a50619",
       "path": "code/ui/thestralui/src/components/Select.tsx",
       "rule": "raw-space",
@@ -502,38 +462,6 @@
       "rule": "raw-space",
       "owner": "thestral-ui",
       "reason": "The offscreen accessibility technique needs an exact negative one-pixel margin across custom scales.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1c6328b4a94232a905d6636f550a3e0235c54103306b0fc10f67ccc0558ecd12",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b5caba03097ecbc278d4a1ff46dcacb77ab7005047447f1e9510165087082acb",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "73051c47feb18d2213d8b9ae209b6a2bc5bf490dbee502e34960e389422e63b4",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1395f833e6e79d5dc0ed3454a189a52ccb2cabf14159580e433e3711c90c5f2f",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
       "expires": "2027-03-01"
     },
     {
