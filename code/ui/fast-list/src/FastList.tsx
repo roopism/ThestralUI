@@ -1,6 +1,6 @@
 import { LegendList } from '@legendapp/list/react'
 import { useDirection } from '@thestralui/use-direction'
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { type FastListProps, useListDefaults } from './shared'
 
 export function FastList<Item>(props: FastListProps<Item>) {
@@ -11,14 +11,32 @@ export function FastList<Item>(props: FastListProps<Item>) {
     indicatorStyle,
     onRefresh,
     refreshing,
+    ItemSeparatorComponent: Separator,
+    renderItem,
     ...list
   } = useListDefaults(props)
   const direction = useDirection(dir)
+  const horizontalRTL = list.horizontal && direction === 'rtl'
+  // The recycler positions RTL cells in physical coordinates. Restore reading
+  // direction inside each cell so its text and trailing separator flow together.
+  const renderRTLItem = useCallback(
+    (info: Parameters<typeof renderItem>[0]) => (
+      <div dir="rtl" style={{ display: 'flex' }}>
+        {renderItem(info)}
+        {Separator && info.index < list.data.length - 1 && (
+          <Separator leadingItem={info.item} />
+        )}
+      </div>
+    ),
+    [renderItem, Separator, list.data.length]
+  )
   const start = useRef<React.Touch | undefined>(undefined)
   const canPull = !list.horizontal && !!onRefresh && !refreshing
   return (
     <LegendList
       {...list}
+      renderItem={horizontalRTL ? renderRTLItem : renderItem}
+      ItemSeparatorComponent={horizontalRTL ? undefined : Separator}
       recycleItems
       rtl={direction === 'rtl'}
       dir={direction}

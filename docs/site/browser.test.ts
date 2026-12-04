@@ -54,6 +54,8 @@ test('horizontal RTL exposes every checkpoint while scrolling left', async ({ pa
   const second = checkpoint(2)
   await expect(first).toBeInViewport()
   await expect(second).toBeInViewport()
+  await expect(first).toHaveAttribute('aria-posinset', '1')
+  await expect(first).toHaveAttribute('aria-setsize', '64')
   const start = await first.boundingBox()
   const next = await second.boundingBox()
   const divider = await first
@@ -70,6 +72,8 @@ test('horizontal RTL exposes every checkpoint while scrolling left', async ({ pa
   for (let number = 2; number <= 64; number++) {
     await page.mouse.wheel(-128, 0)
     await expect(checkpoint(number)).toBeInViewport()
+    await expect(checkpoint(number)).toHaveAttribute('aria-posinset', String(number))
+    await expect(checkpoint(number)).toHaveAttribute('aria-setsize', '64')
   }
 })
 

@@ -21,10 +21,12 @@ function Route() {
           estimatedItemSize={horizontal ? 128 : 40}
           data={checkpoints}
           keyExtractor={(name) => name}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <YStack
               role="listitem"
               aria-label={item}
+              aria-posinset={index + 1}
+              aria-setsize={checkpoints.length}
               w={horizontal ? 128 : '100%'}
               minH={horizontal ? 64 : 40}
               justify="center"

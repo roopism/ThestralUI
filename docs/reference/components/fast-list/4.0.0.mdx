@@ -6,7 +6,7 @@ component: FastList
 package: fast-list
 ---
 
-`FastList` uses Legend List to reuse row views as items enter the viewport. Give the list a bounded height and give each item a stable key. Store per-item state against that key so a recycled row displays the new item’s state.
+`FastList` uses Legend List to reuse row views as items enter the viewport. Give the list a bounded viewport and each item a stable key. Store per-item state against that key so a recycled row displays the new item’s state.
 
 ## Explore the route
 
@@ -57,5 +57,7 @@ export function Route() {
 Separators use the theme’s border color. Pass `ItemSeparatorComponent` to customize them, or `null` to remove them. Scroll indicators follow the theme on iOS and use the browser’s color scheme on web. Android draws its system indicator.
 
 Use `horizontal` with `dir="rtl"` for a route that starts at the right edge. Supply items in reading order and label each actionable row with its purpose. While a native screen reader is active, horizontal lists keep every row mounted so focus can reach offscreen items. Memory use then grows with the number of items.
+
+On web, the example marks each rendered row as a `listitem` inside a `list`. It sets `aria-posinset` to the one-based data index and `aria-setsize` to the total number of checkpoints. This gives the screen reader each row’s place in the full route as the mounted rows change.
 
 For pull-to-refresh on a vertical list, pass `onRefresh` and a controlled `refreshing` value. Set `refreshing` while the request is in flight and clear it when the request settles. A touch user on web can pull down from the top of the list.

@@ -10,15 +10,22 @@ const viewportHeight = 384
 const distance = rows.length * rowHeight - viewportHeight
 const scrollMs = 2000
 
-type Trial = { kind: 'FastList' | 'FlatList'; start: number }
+type Trial = { kind: 'FastList' | 'FlatList'; run: number }
 type ListHandle = {
   scrollToOffset: (args: { offset: number; animated: boolean }) => void
 }
 
-function MeasureList({ kind, start }: Trial) {
+function MeasureList({ kind, run }: Trial) {
   const list = useRef<ListHandle | null>(null)
+  const [start, setStart] = useState<number>()
   const [mountMs, setMountMs] = useState<number>()
   const [frameDrops, setFrameDrops] = useState<number>()
+
+  // Start the mount clock after the previous list has finished unmounting.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setStart(performance.now()))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     if (mountMs === undefined) return
@@ -48,6 +55,7 @@ function MeasureList({ kind, start }: Trial) {
     }
   }, [mountMs])
 
+  if (start === undefined) return null
   const props = {
     data: rows,
     keyExtractor: (item: string) => item,
@@ -92,7 +100,7 @@ function MeasureList({ kind, start }: Trial) {
         )}
       </View>
       {mountMs !== undefined && frameDrops !== undefined && (
-        <Text testID={`result-${kind}`}>
+        <Text testID={`result-${kind}-${run}`}>
           {mountMs.toFixed(2)} ms, {frameDrops} missed JS frames
         </Text>
       )}
@@ -108,12 +116,12 @@ export function FastListBench() {
         <Button
           key={kind}
           accessibilityLabel={kind}
-          onPress={() => setTrial({ kind, start: performance.now() })}
+          onPress={() => setTrial((last) => ({ kind, run: (last?.run ?? 0) + 1 }))}
         >
           {kind}
         </Button>
       ))}
-      {trial && <MeasureList key={trial.start} {...trial} />}
+      {trial && <MeasureList key={trial.run} {...trial} />}
     </View>
   )
 }

@@ -1,7 +1,7 @@
 import type { LegendListProps, LegendListRef } from '@legendapp/list/react'
 import {
   View,
-  getTokens,
+  getTokenValue,
   useComposedRefs,
   useTheme,
   useThemeName,
@@ -62,11 +62,12 @@ export function useListDefaults<Item>({
   ...props
 }: FastListProps<Item>) {
   const themeName = useThemeName()
+  const size = estimatedItemSize ?? getTokenValue('4', 'size')
   return {
     ...props,
     ref: useComposedRefs<FastListRef | null>(ref),
     horizontal,
-    estimatedItemSize: estimatedItemSize ?? getTokens().size['4']?.val ?? 44,
+    estimatedItemSize: typeof size === 'number' && size > 0 ? size : 44,
     ItemSeparatorComponent: ItemSeparatorComponent ?? undefined,
     indicatorStyle: indicatorStyle ?? (themeName.startsWith('dark') ? 'white' : 'black'),
   }

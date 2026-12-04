@@ -10,10 +10,11 @@ test('compare mount and scroll frame drops across 1,000 rows', async ({ page }) 
   }
   const kinds = ['FastList', 'FlatList'] as const
 
+  let run = 0
   for (let pass = 0; pass < 4; pass++) {
     for (const kind of pass % 2 === 0 ? kinds : [...kinds].reverse()) {
       await page.getByRole('button', { name: kind, exact: true }).click()
-      const result = page.getByTestId(`result-${kind}`)
+      const result = page.getByTestId(`result-${kind}-${++run}`)
       await expect(result).toHaveText(/^\d+\.\d+ ms, \d+ missed JS frames$/)
       await expect(page.getByText('Row 1000', { exact: true })).toBeInViewport()
       const [mount, drops] = (await result.innerText()).split(', ')
