@@ -10,6 +10,7 @@ export const families = {
   AlertDialog: 'test=AlertDialogFixture',
   Anchor: 'test=StyledAnchor',
   Avatar: 'test=AvatarFixture',
+  Badge: 'test=BadgeFixture',
   Button: 'test=ButtonFixture',
   Card: 'test=CardFixture',
   Checkbox: 'test=CheckboxFixture',

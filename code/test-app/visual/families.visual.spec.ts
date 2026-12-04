@@ -40,6 +40,15 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     expect(first!.width).toBe(first!.height)
     expect(second!.width).toBe(second!.height)
   },
+  async Badge(page) {
+    for (const label of ['New', 'In review', 'Archived']) {
+      await expect(page.getByText(label, { exact: true })).toBeVisible()
+    }
+    await expect(page.getByRole('status', { name: 'Online' })).toBeVisible()
+    await expect(page.getByRole('status', { name: '120 unread messages' })).toHaveText(
+      '99+'
+    )
+  },
   async Button(page) {
     const button = page.getByRole('button', { name: 'Outlined', exact: true })
     await button.focus()
