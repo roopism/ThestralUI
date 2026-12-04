@@ -354,7 +354,7 @@ ButtonFrame = ButtonFrame: import("@thestralui/web").ThestralUIComponent<import(
     variant?: "soft" | undefined;
 }, import("@thestralui/web").StaticConfigPublic>
 ButtonFrameProps = export type ButtonFrameProps = GetProps<typeof ButtonFrame>;
-ButtonIcon = ButtonIcon: ({ children, color, scaleIcon, size }: ButtonIconProps) => any
+ButtonIcon = ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon>
 ButtonIconProps = export type ButtonIconProps = {
     children: ReactNode;
     color?: string;

@@ -1,5 +1,6 @@
 import { type GetThemeContext, type ThemeDefinitionContext, type ThemeInputValue } from '@thestralui/create-theme';
 import type { Theme, ThemeNames } from './generated.js';
+import type { AuthoredTheme } from './themeTypes.js';
 import { colorTokens as baseColorTokens, tokens, type ColorTokenName } from './tokens.js';
 export { createThemes } from '@thestralui/create-theme';
 export type { GetThemeContext, ThemeDefinitionContext } from '@thestralui/create-theme';
@@ -31,8 +32,8 @@ type PaletteFromToken<Token> = Token extends `${infer Name}-${Shade}` ? Name : n
 export type Palette = PaletteFromToken<ColorTokenName>;
 export type Scheme = 'light' | 'dark';
 export type Level = 1 | 2 | 3 | 4;
-export declare const semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color', 'border-color-disabled'];
-export type SemanticThemeKey = (typeof semanticThemeKeys)[number];
+export declare const semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color'];
+export type SemanticThemeKey = (typeof semanticThemeKeys)[number] | 'border-color-disabled';
 export type ThemeScale<TokenName extends string = ColorTokenName> = Record<Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>, Shade | TokenName> & {
     'shadow-color': ShadowName;
 };
@@ -329,7 +330,8 @@ export type PaletteRecipe = {
     level?: Level;
     active?: boolean;
 };
-export type PaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>;
+type ResolvedPaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>;
+export type PaletteTheme = AuthoredTheme<ResolvedPaletteTheme>;
 export declare function getTheme({ recipe, tokens: themeTokens, }: GetThemeContext<typeof tokens, DefaultRecipe> | GetThemeContext<{
     color: Record<string, string>;
 }, PaletteRecipe>): Record<keyof Ramp | SemanticThemeKey | ShadowName, ThemeInputValue<typeof tokens>>;
@@ -562,5 +564,5 @@ export declare const themes: import("@thestralui/create-theme").CreatedThemes<im
             };
         };
     };
-}>, PaletteTheme>;
+}>, ResolvedPaletteTheme>;
 //# sourceMappingURL=builder.d.ts.map

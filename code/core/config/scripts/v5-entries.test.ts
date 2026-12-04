@@ -48,6 +48,10 @@ describe('v5 compatibility config', () => {
 
     expect(converted.light['background-hover']).toBe(themes.light.backgroundHover)
     expect(converted.light['border-color']).toBe(themes.light.borderColor)
+    expect(converted.light['border-color-disabled']).toBe(
+      themes.light.borderColorDisabled
+    )
+    expect(converted.light.borderColorDisabled).toBe(themes.light.borderColorDisabled)
     // the ramp keeps its v5 step numbers and values; only the spelling moves
     expect(converted.light['color-11']).toBe(themes.light.color11)
     expect(converted.light).not.toHaveProperty('backgroundHover')

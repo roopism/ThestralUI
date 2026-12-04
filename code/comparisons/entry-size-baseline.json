@@ -13688,18 +13688,18 @@
       "probe": "function"
     },
     "thestralui#Button": {
-      "gzip": 35248,
-      "brotli": 36038,
+      "gzip": 35117,
+      "brotli": 35950,
       "probe": "function"
     },
     "thestralui#ButtonFrame": {
-      "gzip": 35247,
-      "brotli": 36035,
+      "gzip": 35122,
+      "brotli": 35945,
       "probe": "object"
     },
     "thestralui#ButtonIcon": {
-      "gzip": 35260,
-      "brotli": 36045,
+      "gzip": 35115,
+      "brotli": 35923,
       "probe": "function"
     },
     "thestralui#ButtonNestingContext": {
@@ -13708,8 +13708,8 @@
       "probe": "object"
     },
     "thestralui#ButtonText": {
-      "gzip": 35258,
-      "brotli": 36026,
+      "gzip": 35110,
+      "brotli": 35935,
       "probe": "object"
     },
     "thestralui#Card": {
@@ -15836,27 +15836,27 @@
       "probe": "object"
     },
     "thestralui/button": {
-      "gzip": 35274,
-      "brotli": 36026
+      "gzip": 35134,
+      "brotli": 35999
     },
     "thestralui/button#Button": {
-      "gzip": 35178,
-      "brotli": 36073,
+      "gzip": 35039,
+      "brotli": 35827,
       "probe": "function"
     },
     "thestralui/button#ButtonFrame": {
-      "gzip": 35178,
-      "brotli": 36141,
+      "gzip": 35043,
+      "brotli": 35842,
       "probe": "object"
     },
     "thestralui/button#ButtonIcon": {
-      "gzip": 35175,
-      "brotli": 36145,
+      "gzip": 35042,
+      "brotli": 35835,
       "probe": "function"
     },
     "thestralui/button#ButtonText": {
-      "gzip": 35179,
-      "brotli": 36147,
+      "gzip": 35041,
+      "brotli": 35834,
       "probe": "object"
     },
     "thestralui/card": {
@@ -23288,18 +23288,18 @@
       "probe": "function"
     },
     "thestralui/web#Button": {
-      "gzip": 35248,
-      "brotli": 36038,
+      "gzip": 35117,
+      "brotli": 35950,
       "probe": "function"
     },
     "thestralui/web#ButtonFrame": {
-      "gzip": 35247,
-      "brotli": 36035,
+      "gzip": 35122,
+      "brotli": 35945,
       "probe": "object"
     },
     "thestralui/web#ButtonIcon": {
-      "gzip": 35260,
-      "brotli": 36045,
+      "gzip": 35115,
+      "brotli": 35923,
       "probe": "function"
     },
     "thestralui/web#ButtonNestingContext": {
@@ -23308,8 +23308,8 @@
       "probe": "object"
     },
     "thestralui/web#ButtonText": {
-      "gzip": 35258,
-      "brotli": 36026,
+      "gzip": 35110,
+      "brotli": 35935,
       "probe": "object"
     },
     "thestralui/web#Card": {

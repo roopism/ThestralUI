@@ -82,6 +82,7 @@ console.info('generate-themes authored-scheme probe passed')
 const partialThemes = {
   light: { color: '#111', background: '#eee', 'border-color-disabled': '#666' },
   light_accent: { 'border-color-disabled': '#777', color: '#222' },
+  dark: { 'border-color-disabled': '#999', 'outline-color': '#aaa' },
 }
 const partial = await generateThemes(writeThemeFile('partial.js', partialThemes))
 const partialJs = transformSync(partial.generated, { loader: 'ts', format: 'esm' }).code

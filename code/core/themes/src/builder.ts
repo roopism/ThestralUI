@@ -8,6 +8,7 @@ import {
 } from '@thestralui/create-theme'
 
 import type { Theme, ThemeNames } from './generated'
+import type { AuthoredTheme } from './themeTypes'
 import { colorTokens as baseColorTokens, tokens, type ColorTokenName } from './tokens'
 
 export { createThemes } from '@thestralui/create-theme'
@@ -68,10 +69,12 @@ export const semanticThemeKeys = [
   'shadow-color',
   'accent-background',
   'accent-color',
-  'border-color-disabled',
 ] as const
 
-export type SemanticThemeKey = (typeof semanticThemeKeys)[number]
+// The public tuple lists the roles supplied by a scale. The disabled stroke is derived.
+export type SemanticThemeKey =
+  | (typeof semanticThemeKeys)[number]
+  | 'border-color-disabled'
 export type ThemeScale<TokenName extends string = ColorTokenName> = Record<
   Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>,
   Shade | TokenName
@@ -373,7 +376,8 @@ export type PaletteRecipe = {
   active?: boolean
 }
 
-export type PaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>
+type ResolvedPaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>
+export type PaletteTheme = AuthoredTheme<ResolvedPaletteTheme>
 
 // sRGB channels of a hex, rgb() or hsl() color, which is every form a palette
 // is authored in. anything else is unknown and leaves the theme untouched.
@@ -405,7 +409,14 @@ function channels(color: string, opaqueOnly: boolean): [number, number, number] 
   }
   const numbers = parts.slice(0, 3).map((part) => Number.parseFloat(part))
   if (numbers.some((number) => Number.isNaN(number))) return null
-  if (fn[1].startsWith('rgb')) return numbers as [number, number, number]
+  if (fn[1].startsWith('rgb')) {
+    return numbers.map((channel, index) =>
+      Math.max(
+        0,
+        Math.min(255, parts[index].endsWith('%') ? (channel * 255) / 100 : channel)
+      )
+    ) as [number, number, number]
+  }
   const [hue, saturation, lightness] = [numbers[0], numbers[1] / 100, numbers[2] / 100]
   const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation
   const x = chroma * (1 - Math.abs(((hue / 60) % 2) - 1))
@@ -460,11 +471,11 @@ const mirroredShade: Record<Shade, Shade> = {
 // 4.5:1 on its fill gives way to its mirror across the ramp (50 to 950, 200
 // to 800) when that reads better. neutral surfaces keep the scale's word, and the ramp stays absolute.
 function readable(
-  theme: PaletteTheme,
+  theme: ResolvedPaletteTheme,
   colors: Record<string, string>,
   bold: boolean
-): PaletteTheme {
-  const pairs: [keyof PaletteTheme, (keyof PaletteTheme)[]][] = [
+): ResolvedPaletteTheme {
+  const pairs: [keyof ResolvedPaletteTheme, (keyof ResolvedPaletteTheme)[]][] = [
     ['accent-background', ['accent-color']],
   ]
   if (bold)
@@ -617,7 +628,7 @@ export function createPaletteThemes<const Palettes extends PaletteThemesInput>(
   const themes: Record<ThemeNames, Theme> = createThemes<
     { color: Record<string, string> },
     typeof paletteTree,
-    PaletteTheme
+    ResolvedPaletteTheme
   >({ color: colorTokens }, paletteTree, { getTheme })
   return { colorTokens, themes }
 }
@@ -721,5 +732,5 @@ export const tree = {
 export const themes = createThemes<
   { color: Record<string, string> },
   typeof tree,
-  PaletteTheme
+  ResolvedPaletteTheme
 >(tokens, tree, { getTheme })

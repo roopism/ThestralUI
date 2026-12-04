@@ -153,7 +153,10 @@ export const ButtonText = styled(ButtonBehaviorText, {
   },
 })
 
-export const ButtonIcon = ({ size, ...props }: ButtonBehaviorIconProps) => {
+export const ButtonIcon = ({
+  size,
+  ...props
+}: ButtonBehaviorIconProps): React.JSX.Element => {
   const context = ButtonContext.useStyledContext()
   return <ButtonBehaviorIcon {...props} size={size ?? buttonIconSize(context?.size)} />
 }
@@ -164,30 +167,19 @@ const ButtonComponent = createStyledHOC(
     props: ButtonBehaviorProps & { size?: ButtonSize; theme?: ThemeProps['name'] },
     ref
   ) {
+    const context = ButtonContext.useStyledContext()
+    const { props: buttonProps } = useButton(props, {
+      Text: ButtonText,
+      iconSize: buttonIconSize(props.size ?? context?.size ?? 'md'),
+    })
     return (
       <Theme name="level2">
-        <ButtonInner ref={ref} props={props} />
+        <ButtonFrame ref={ref} {...buttonProps} />
       </Theme>
     )
   },
   { staticConfig: { inlineProps: textParentInlineProps } }
 )
-
-function ButtonInner({
-  props,
-  ref,
-}: {
-  props: ButtonBehaviorProps & { size?: ButtonSize }
-  ref: React.Ref<React.ComponentRef<typeof ButtonFrame>>
-}) {
-  const context = ButtonContext.useStyledContext()
-  const { props: buttonProps } = useButton(props, {
-    Text: ButtonText,
-    iconSize: buttonIconSize(props.size ?? context?.size ?? 'md'),
-  })
-
-  return <ButtonFrame ref={ref} {...buttonProps} />
-}
 
 export const Button = withStaticProperties(ButtonComponent, {
   Frame: ButtonFrame,

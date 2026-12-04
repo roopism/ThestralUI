@@ -54,6 +54,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `active?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
 | `children?` | `ReactNode` |
 | `color?` | `((GetThemeValueForKey<"color"> \| FlatStyleObject<GetThemeValueForKey<"color"> \| undefined>) & Color) \| undefined` |
+| `disabled?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
 | `ellipsis?` | `FlatStyleValue<boolean \| "unset" \| undefined>` |
 | `font?` | `FlatStyleValue<string \| undefined>` |
 | `fontStyle?` | `FlatStyleValue<"unset" \| "normal" \| "italic" \| undefined>` |

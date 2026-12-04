@@ -2,7 +2,7 @@
 
 [. types] types/index.d.ts
 ColorTokenName = export type ColorTokenName = keyof typeof colorTokens;
-Theme = export type Theme = {
+GeneratedTheme = export type Theme = {
     'color-1': string;
     'color-2': string;
     'color-3': string;
@@ -41,6 +41,8 @@ Theme = export type Theme = {
     'shadow-6': string;
     'shadow-7': string;
 };
+GeneratedThemes = export type Themes = Record<ThemeNames, Theme>;
+Theme = export type Theme = AuthoredTheme<GeneratedTheme>;
 ThemeNames = export type ThemeNames = 'light' | 'light_white' | 'dark_brand' | 'dark_inverse' | 'dark_white' | 'light_level2' | 'light_white_level2' | 'dark_brand_level2' | 'dark_inverse_level2' | 'dark_white_level2' | 'light_level2_level2' | 'light_level3' | 'light_white_level2_level2' | 'light_white_level3' | 'dark_brand_level2_level2' | 'dark_brand_level3' | 'dark_inverse_level2_level2' | 'dark_inverse_level3' | 'dark_white_level2_level2' | 'dark_white_level3' | 'light_level2_level2_level2' | 'light_level2_level2_level3' | 'light_level2_level2_level4' | 'light_level2_level3' | 'light_level2_level4' | 'light_level3_level2' | 'light_level3_level3' | 'light_level3_level4' | 'light_level4' | 'light_white_level2_level2_level2' | 'light_white_level2_level2_level3' | 'light_white_level2_level2_level4' | 'light_white_level2_level3' | 'light_white_level2_level4' | 'light_white_level3_level2' | 'light_white_level3_level3' | 'light_white_level3_level4' | 'light_white_level4' | 'dark_brand_level2_level2_level2' | 'dark_brand_level2_level2_level3' | 'dark_brand_level2_level2_level4' | 'dark_brand_level2_level3' | 'dark_brand_level2_level4' | 'dark_brand_level3_level2' | 'dark_brand_level3_level3' | 'dark_brand_level3_level4' | 'dark_brand_level4' | 'dark_inverse_level2_level2_level2' | 'dark_inverse_level2_level2_level3' | 'dark_inverse_level2_level2_level4' | 'dark_inverse_level2_level3' | 'dark_inverse_level2_level4' | 'dark_inverse_level3_level2' | 'dark_inverse_level3_level3' | 'dark_inverse_level3_level4' | 'dark_inverse_level4' | 'dark_white_level2_level2_level2' | 'dark_white_level2_level2_level3' | 'dark_white_level2_level2_level4' | 'dark_white_level2_level3' | 'dark_white_level2_level4' | 'dark_white_level3_level2' | 'dark_white_level3_level3' | 'dark_white_level3_level4' | 'dark_white_level4' | 'light_accent' | 'light_accent_level2' | 'light_accent_level2_level2' | 'light_accent_level2_level3' | 'light_accent_level2_level4' | 'light_accent_level3' | 'light_accent_level4' | 'light_brand' | 'light_inverse' | 'light_black' | 'dark' | 'dark_black' | 'light_brand_level2' | 'light_inverse_level2' | 'light_black_level2' | 'dark_level2' | 'dark_black_level2' | 'light_brand_level2_level2' | 'light_brand_level3' | 'light_inverse_level2_level2' | 'light_inverse_level3' | 'light_black_level2_level2' | 'light_black_level3' | 'dark_level2_level2' | 'dark_level3' | 'dark_black_level2_level2' | 'dark_black_level3' | 'light_brand_level2_level2_level2' | 'light_brand_level2_level2_level3' | 'light_brand_level2_level2_level4' | 'light_brand_level2_level3' | 'light_brand_level2_level4' | 'light_brand_level3_level2' | 'light_brand_level3_level3' | 'light_brand_level3_level4' | 'light_brand_level4' | 'light_inverse_level2_level2_level2' | 'light_inverse_level2_level2_level3' | 'light_inverse_level2_level2_level4' | 'light_inverse_level2_level3' | 'light_inverse_level2_level4' | 'light_inverse_level3_level2' | 'light_inverse_level3_level3' | 'light_inverse_level3_level4' | 'light_inverse_level4' | 'light_black_level2_level2_level2' | 'light_black_level2_level2_level3' | 'light_black_level2_level2_level4' | 'light_black_level2_level3' | 'light_black_level2_level4' | 'light_black_level3_level2' | 'light_black_level3_level3' | 'light_black_level3_level4' | 'light_black_level4' | 'dark_level2_level2_level2' | 'dark_level2_level2_level3' | 'dark_level2_level2_level4' | 'dark_level2_level3' | 'dark_level2_level4' | 'dark_level3_level2' | 'dark_level3_level3' | 'dark_level3_level4' | 'dark_level4' | 'dark_black_level2_level2_level2' | 'dark_black_level2_level2_level3' | 'dark_black_level2_level2_level4' | 'dark_black_level2_level3' | 'dark_black_level2_level4' | 'dark_black_level3_level2' | 'dark_black_level3_level3' | 'dark_black_level3_level4' | 'dark_black_level4' | 'light_active' | 'light_active_level2' | 'light_active_level2_level2' | 'light_active_level3' | 'light_active_level2_level2_level2' | 'light_active_level2_level2_level3' | 'light_active_level2_level2_level4' | 'light_active_level2_level3' | 'light_active_level2_level4' | 'light_active_level3_level2' | 'light_active_level3_level3' | 'light_active_level3_level4' | 'light_active_level4' | 'light_red' | 'light_red_level2' | 'light_red_level2_level2' | 'light_red_level2_level3' | 'light_red_level2_level4' | 'light_red_level3' | 'light_red_level4' | 'light_yellow' | 'light_yellow_level2' | 'light_yellow_level2_level2' | 'light_yellow_level2_level3' | 'light_yellow_level2_level4' | 'light_yellow_level3' | 'light_yellow_level4' | 'light_green' | 'light_green_level2' | 'light_green_level2_level2' | 'light_green_level2_level3' | 'light_green_level2_level4' | 'light_green_level3' | 'light_green_level4' | 'dark_accent' | 'dark_accent_level2' | 'dark_accent_level2_level2' | 'dark_accent_level2_level3' | 'dark_accent_level2_level4' | 'dark_accent_level3' | 'dark_accent_level4' | 'dark_active' | 'dark_active_level2' | 'dark_active_level2_level2' | 'dark_active_level3' | 'dark_active_level2_level2_level2' | 'dark_active_level2_level2_level3' | 'dark_active_level2_level2_level4' | 'dark_active_level2_level3' | 'dark_active_level2_level4' | 'dark_active_level3_level2' | 'dark_active_level3_level3' | 'dark_active_level3_level4' | 'dark_active_level4' | 'dark_red' | 'dark_red_level2' | 'dark_red_level2_level2' | 'dark_red_level2_level3' | 'dark_red_level2_level4' | 'dark_red_level3' | 'dark_red_level4' | 'dark_yellow' | 'dark_yellow_level2' | 'dark_yellow_level2_level2' | 'dark_yellow_level2_level3' | 'dark_yellow_level2_level4' | 'dark_yellow_level3' | 'dark_yellow_level4' | 'dark_green' | 'dark_green_level2' | 'dark_green_level2_level2' | 'dark_green_level2_level3' | 'dark_green_level2_level4' | 'dark_green_level3' | 'dark_green_level4';
 Themes = export type Themes = Record<ThemeNames, Theme>;
 colorTokens = colorTokens: {
@@ -981,7 +983,7 @@ PaletteRecipe = export type PaletteRecipe = {
     level?: Level;
     active?: boolean;
 };
-PaletteTheme = export type PaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>;
+PaletteTheme = export type PaletteTheme = AuthoredTheme<ResolvedPaletteTheme>;
 PaletteThemesInput = export type PaletteThemesInput = {
     surface?: PaletteRamp;
     brand?: PaletteRamp;
@@ -991,7 +993,7 @@ PaletteTokens = export type PaletteTokens<Palettes extends Record<string, Palett
 };
 Ramp = export type Ramp<PaletteName extends string = Palette> = Record<`color-${Level | 5 | 6 | 7 | 8 | 9 | 10 | 11}`, `${PaletteName}-${Shade}`>;
 Scheme = export type Scheme = 'light' | 'dark';
-SemanticThemeKey = export type SemanticThemeKey = (typeof semanticThemeKeys)[number];
+SemanticThemeKey = export type SemanticThemeKey = (typeof semanticThemeKeys)[number] | 'border-color-disabled';
 Shade = export type Shade = (typeof shades)[number];
 ShadowName = export type ShadowName = keyof (typeof shadows)['light'];
 ThemeDefinitionContext = export type ThemeDefinitionContext<Parent extends ThemeRecipe = ThemeRecipe> = {
@@ -1601,7 +1603,7 @@ scales = scales: {
         };
     };
 }
-semanticThemeKeys = semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color', 'border-color-disabled']
+semanticThemeKeys = semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color']
 shades = shades: readonly [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 shadows = shadows: {
     readonly light: {
@@ -2003,7 +2005,7 @@ themes = themes: import("@thestralui/create-theme").CreatedThemes<import("@thest
             };
         };
     };
-}>, PaletteTheme>
+}>, ResolvedPaletteTheme>
 tokens = tokens: {
     readonly color: {
         readonly white: string;
@@ -2636,15 +2638,16 @@ V5Theme = export type Theme = {
     background0025: string;
     background002: string;
     background001: string;
-    borderColorDisabled: string;
+    borderColorDisabled?: string;
+    'border-color-disabled'?: string;
     outlineColor: string;
 } & {
-    [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string;
+    [K in Exclude<keyof typeof kebabKeys, 'borderColorDisabled'> as (typeof kebabKeys)[K]]: string;
 };
 V5ThemeNames = export type ThemeNames = 'light' | 'dark' | 'light_accent' | 'dark_accent' | 'light_black' | 'light_white' | 'light_gray' | 'light_blue' | 'light_red' | 'light_yellow' | 'light_green' | 'light_orange' | 'light_pink' | 'light_purple' | 'light_teal' | 'light_neutral' | 'dark_black' | 'dark_white' | 'dark_gray' | 'dark_blue' | 'dark_red' | 'dark_yellow' | 'dark_green' | 'dark_orange' | 'dark_pink' | 'dark_purple' | 'dark_teal' | 'dark_neutral' | 'light_surface1' | 'light_white_surface1' | 'light_surface2' | 'light_white_surface2' | 'dark_surface1' | 'dark_black_surface1' | 'dark_surface2' | 'dark_black_surface2' | 'light_black_accent' | 'light_black_surface1' | 'light_black_surface2' | 'light_white_accent' | 'light_gray_accent' | 'light_gray_surface1' | 'light_gray_surface2' | 'light_blue_accent' | 'light_blue_surface1' | 'light_blue_surface2' | 'light_red_accent' | 'light_red_surface1' | 'light_red_surface2' | 'light_yellow_accent' | 'light_yellow_surface1' | 'light_yellow_surface2' | 'light_green_accent' | 'light_green_surface1' | 'light_green_surface2' | 'light_orange_accent' | 'light_orange_surface1' | 'light_orange_surface2' | 'light_pink_accent' | 'light_pink_surface1' | 'light_pink_surface2' | 'light_purple_accent' | 'light_purple_surface1' | 'light_purple_surface2' | 'light_teal_accent' | 'light_teal_surface1' | 'light_teal_surface2' | 'light_neutral_accent' | 'light_neutral_surface1' | 'light_neutral_surface2' | 'dark_black_accent' | 'dark_white_accent' | 'dark_white_surface1' | 'dark_white_surface2' | 'dark_gray_accent' | 'dark_gray_surface1' | 'dark_gray_surface2' | 'dark_blue_accent' | 'dark_blue_surface1' | 'dark_blue_surface2' | 'dark_red_accent' | 'dark_red_surface1' | 'dark_red_surface2' | 'dark_yellow_accent' | 'dark_yellow_surface1' | 'dark_yellow_surface2' | 'dark_green_accent' | 'dark_green_surface1' | 'dark_green_surface2' | 'dark_orange_accent' | 'dark_orange_surface1' | 'dark_orange_surface2' | 'dark_pink_accent' | 'dark_pink_surface1' | 'dark_pink_surface2' | 'dark_purple_accent' | 'dark_purple_surface1' | 'dark_purple_surface2' | 'dark_teal_accent' | 'dark_teal_surface1' | 'dark_teal_surface2' | 'dark_neutral_accent' | 'dark_neutral_surface1' | 'dark_neutral_surface2';
 V5Themes = export type Themes = Record<ThemeNames, Theme>;
 V5Tokens = export type V5Tokens = typeof tokens;
-themes = themes: Themes
+themes = themes: Record<ThemeNames, Required<Theme>>
 tokens = tokens: {
     readonly radius: {
         0: number;
@@ -3046,15 +3049,16 @@ V5SubtleTheme = export type Theme = {
     background0025: string;
     background002: string;
     background001: string;
-    borderColorDisabled: string;
+    borderColorDisabled?: string;
+    'border-color-disabled'?: string;
     outlineColor: string;
 } & {
-    [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string;
+    [K in Exclude<keyof typeof kebabKeys, 'borderColorDisabled'> as (typeof kebabKeys)[K]]: string;
 };
 V5SubtleThemeNames = export type ThemeNames = 'light' | 'dark' | 'light_accent' | 'dark_accent' | 'light_black' | 'light_white' | 'light_gray' | 'light_blue' | 'light_red' | 'light_yellow' | 'light_green' | 'light_orange' | 'light_pink' | 'light_purple' | 'light_teal' | 'light_neutral' | 'dark_black' | 'dark_white' | 'dark_gray' | 'dark_blue' | 'dark_red' | 'dark_yellow' | 'dark_green' | 'dark_orange' | 'dark_pink' | 'dark_purple' | 'dark_teal' | 'dark_neutral' | 'light_surface1' | 'light_white_surface1' | 'light_surface2' | 'light_white_surface2' | 'dark_surface1' | 'dark_black_surface1' | 'dark_surface2' | 'dark_black_surface2' | 'light_black_accent' | 'light_black_surface1' | 'light_black_surface2' | 'light_white_accent' | 'light_gray_accent' | 'light_gray_surface1' | 'light_gray_surface2' | 'light_blue_accent' | 'light_blue_surface1' | 'light_blue_surface2' | 'light_red_accent' | 'light_red_surface1' | 'light_red_surface2' | 'light_yellow_accent' | 'light_yellow_surface1' | 'light_yellow_surface2' | 'light_green_accent' | 'light_green_surface1' | 'light_green_surface2' | 'light_orange_accent' | 'light_orange_surface1' | 'light_orange_surface2' | 'light_pink_accent' | 'light_pink_surface1' | 'light_pink_surface2' | 'light_purple_accent' | 'light_purple_surface1' | 'light_purple_surface2' | 'light_teal_accent' | 'light_teal_surface1' | 'light_teal_surface2' | 'light_neutral_accent' | 'light_neutral_surface1' | 'light_neutral_surface2' | 'dark_black_accent' | 'dark_white_accent' | 'dark_white_surface1' | 'dark_white_surface2' | 'dark_gray_accent' | 'dark_gray_surface1' | 'dark_gray_surface2' | 'dark_blue_accent' | 'dark_blue_surface1' | 'dark_blue_surface2' | 'dark_red_accent' | 'dark_red_surface1' | 'dark_red_surface2' | 'dark_yellow_accent' | 'dark_yellow_surface1' | 'dark_yellow_surface2' | 'dark_green_accent' | 'dark_green_surface1' | 'dark_green_surface2' | 'dark_orange_accent' | 'dark_orange_surface1' | 'dark_orange_surface2' | 'dark_pink_accent' | 'dark_pink_surface1' | 'dark_pink_surface2' | 'dark_purple_accent' | 'dark_purple_surface1' | 'dark_purple_surface2' | 'dark_teal_accent' | 'dark_teal_surface1' | 'dark_teal_surface2' | 'dark_neutral_accent' | 'dark_neutral_surface1' | 'dark_neutral_surface2';
 V5SubtleThemes = export type Themes = Record<ThemeNames, Theme>;
 V5Tokens = export type V5Tokens = typeof tokens;
-themes = themes: Themes
+themes = themes: Record<ThemeNames, Required<Theme>>
 tokens = tokens: {
     readonly radius: {
         0: number;

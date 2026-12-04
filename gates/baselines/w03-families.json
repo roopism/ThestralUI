@@ -1521,14 +1521,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b9e1559327bf831bb71ff3756c516327b00f7dfed311b22ddbc76fecb035af08",
-      "path": "docs/reference/components/button/3.0.0.mdx",
-      "rule": "S-39-site-type",
-      "owner": "thestral-ui",
-      "reason": "The hand-authored website type differs from the packed declaration: API reference.variant.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "67a917a2018322f786bc5aeedb0871d3a119cc9aa81dff4e1571f2c46c7b407e",
       "path": "docs/reference/components/button/3.0.0.mdx",
       "rule": "S-39-site-type",

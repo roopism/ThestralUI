@@ -236,10 +236,14 @@ export type Theme = {
   background0025: string
   background002: string
   background001: string
-  borderColorDisabled: string
+  borderColorDisabled?: string
+  'border-color-disabled'?: string
   outlineColor: string
 } & {
-  [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string
+  [K in Exclude<
+    keyof typeof kebabKeys,
+    'borderColorDisabled'
+  > as (typeof kebabKeys)[K]]: string
 }
 
 // v3 component skins read kebab-case semantic keys, so every v5 theme carries both spellings
@@ -272,7 +276,7 @@ function t(a: [number, number][]) {
     const kebab = kebabKeys[key as keyof typeof kebabKeys]
     if (kebab) res[kebab] = value
   }
-  return res as Theme
+  return res as Required<Theme>
 }
 export const colors = [
   'hsla(0, 0%, 10%, 1)',
@@ -2234,6 +2238,7 @@ const n5 = t([
   [236, 340],
   [237, 196],
 ])
+// light_white inherits the light stroke so its shared classes leave descendant strokes intact.
 const n6 = t([
   [0, 0],
   [1, 1],
@@ -2287,7 +2292,6 @@ const n6 = t([
   [234, 209],
   [235, 210],
   [236, 211],
-  [237, 14],
 ])
 const n7 = t([
   [0, 0],
@@ -3752,6 +3756,7 @@ const n35 = t([
   [236, 340],
   [237, 197],
 ])
+// The white accent aliases can resolve against the light surface under the system scheme.
 const n36 = t([
   [0, 1],
   [1, 0],
@@ -3805,7 +3810,7 @@ const n36 = t([
   [234, 209],
   [235, 210],
   [236, 211],
-  [237, 12],
+  [237, 14],
 ])
 const n37 = t([
   [0, 1],
@@ -7304,7 +7309,9 @@ export type ThemeNames =
 
 export type Themes = Record<ThemeNames, Theme>
 
-export const themes: Themes = {
+export const themes: Record<Exclude<ThemeNames, 'light_white'>, Required<Theme>> & {
+  light_white: Theme
+} = {
   light: n1,
   dark: n2,
   light_accent: n3,

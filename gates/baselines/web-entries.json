@@ -121,11 +121,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "72d983580db6882854ad80b444af55cb73c2ffc8afb32cec9a1d55b0312bd073",
+      "fingerprint": "985f5f01d5cffe144efe06908dcd134797a1b0785205f30b37eca534aa6fde55",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/slider adds 8008 B over styled View in the inputs band. The slider includes pointer gestures and keyboard interactions across its range and thumb parts.",
+      "reason": "@thestralui/slider adds 7968 B over styled View in the inputs band. The slider includes pointer gestures and keyboard interactions across its range and thumb parts.",
       "expires": "2027-03-01"
     },
     {
@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d2486f2c60ec2538afedea3421c2389a244b64ab4eae32c90b92c7ae04ea084e",
+      "fingerprint": "2a4d3f8ce617fc05de2413e401496d2f2bedc33236b6ca927ff80f2347804b93",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141295 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141269 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5a37c7d0598c5a212810634bee7f67700fa522b02fbe48b6f1f36bb52664e48d",
+      "fingerprint": "421fb2f696bed6e286ab698c9ba63b9bd4dfc0aac2d1eb7e2f4df5722b3ac364",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122979 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122975 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

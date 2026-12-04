@@ -346,6 +346,7 @@
           "border-color-hover",
           "outline-color",
           "color",
+          "placeholder-color",
           "color-10"
         ],
         "states": [
@@ -457,6 +458,7 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "shadow-color",
@@ -485,6 +487,7 @@
       "meta": {
         "tokens": [
           "background",
+          "border-color-disabled",
           "outline-color"
         ],
         "themes": [
@@ -515,7 +518,9 @@
           "background",
           "background-hover",
           "background-press",
-          "outline-color"
+          "border-color-disabled",
+          "outline-color",
+          "placeholder-color"
         ],
         "states": [
           "disabled",
@@ -607,12 +612,14 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "shadow-color",
           "outline-color"
         ],
         "states": [
+          "disabled",
           "pressed"
         ]
       }

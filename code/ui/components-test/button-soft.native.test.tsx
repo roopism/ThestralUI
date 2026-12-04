@@ -5,6 +5,8 @@ import { Button } from 'thestralui'
 import { expect, test } from 'vitest'
 
 const config = createThestralUI(defaultConfig)
+const hostNodes = (tree: TestRenderer.ReactTestRenderer, type: string) =>
+  tree.root.findAll((node) => node.type === type)
 const hostStyle = (node: TestRenderer.ReactTestInstance) =>
   Object.assign({}, ...[node.props.style].flat(Infinity))
 
@@ -26,8 +28,8 @@ test.each(['light', 'dark'] as const)(
       )
     })
 
-    const [enabled, disabled] = rendered.root
-      .findAll((node) => node.type === 'View' && node.props.role === 'button')
+    const [enabled, disabled] = hostNodes(rendered, 'View')
+      .filter((node) => node.props.role === 'button')
       .map(hostStyle)
     expect(enabled).toMatchObject({
       width: '100%',
@@ -38,7 +40,7 @@ test.each(['light', 'dark'] as const)(
     expect(disabled.borderTopColor).toBe(theme['border-color-disabled'])
     expect(disabled.backgroundColor).not.toBe(enabled.backgroundColor)
     expect(disabled.opacity).toBe(1)
-    const texts = rendered.root.findAll((node) => node.type === 'Text').map(hostStyle)
+    const texts = hostNodes(rendered, 'Text').map(hostStyle)
     expect(texts.map((style) => style.fontWeight)).toEqual([400, 400])
     expect(texts[1].color).toBe(theme['placeholder-color'])
     await act(async () => rendered.unmount())

@@ -121,6 +121,14 @@ for (const theme of ['light', 'dark'] as const) {
       'color',
       await enabled.evaluate((el) => getComputedStyle(el).color)
     )
+    await expect(surface.getByText('Upcoming')).not.toHaveCSS(
+      'color',
+      await surface.getByText('Current').evaluate((el) => getComputedStyle(el).color)
+    )
+    await expect(surface.getByText('Details')).toHaveCSS(
+      'color',
+      await surface.getByText('Upcoming').evaluate((el) => getComputedStyle(el).color)
+    )
   })
 }
 

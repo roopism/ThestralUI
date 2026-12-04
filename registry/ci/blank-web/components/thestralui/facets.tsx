@@ -57,9 +57,10 @@ export const rounded = {
 export const interactive = {
   true: {
     backgroundColor: 'hover:background-hover press:background-press',
-    borderColor: 'hover:border-color-hover press:border-color-press',
+    borderColor:
+      'hover:border-color-hover press:border-color-press disabled:border-color-disabled',
     scale: 'press:0.97',
-    outlineColor: 'focus-visible:outline-color',
+    outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
     outlineWidth: 'focus-visible:2px',
     outlineStyle: 'focus-visible:solid',
   },

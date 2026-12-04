@@ -11,9 +11,9 @@ import { Tabs as TabsBehavior } from '@thestralui/tabs'
 
 export type TabsSize = ComponentSize | boolean
 
-const TabsContext = createStyledContext<{ size?: TabsSize; disabled?: boolean }>({
+const TabsContext = createStyledContext<{ size?: TabsSize; color?: string }>({
   size: 'md',
-  disabled: false,
+  color: undefined,
 })
 
 const tabsTabSize = {
@@ -73,6 +73,7 @@ const TabsTabFrame = styled(TabsBehavior.Tab, {
       true: {
         cursor: 'not-allowed',
         borderColor: 'border-color-disabled',
+        color: 'placeholder-color',
       },
     },
   } as const,
@@ -87,9 +88,6 @@ const TabsTabText = styled(Text, {
   fontFamily: 'body',
   color: 'color',
   variants: {
-    disabled: {
-      true: { color: 'placeholder-color' },
-    },
     size: {
       ...tabsTextSize,
       true: tabsTextSize.md,
@@ -102,11 +100,9 @@ const TabsTabText = styled(Text, {
 
 export const TabsTab = createStyledHOC(TabsTabFrame, function TabsTab(props, ref) {
   const { children, ...frameProps } = props
-  const contextSize = TabsContext.useStyledContext()?.size
-  const size = props.size ?? contextSize ?? 'md'
   return (
     <TabsTabFrame {...frameProps} ref={ref}>
-      {wrapChildrenInText(TabsTabText, { children, size })}
+      {wrapChildrenInText(TabsTabText, { children })}
     </TabsTabFrame>
   )
 })

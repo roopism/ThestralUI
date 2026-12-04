@@ -12,6 +12,7 @@ import {
   styled,
   useConfiguration,
   useCreateShallowSetState,
+  useEvent,
   useMessages,
 } from '@thestralui/core'
 import { clamp, composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
@@ -58,23 +59,17 @@ let activeSliderMeasureInterval: ReturnType<typeof setInterval> | undefined
 
 // run an interval on web as using translate can move things at any moment
 // without triggering layout or intersection observers
-function startSliderMeasureInterval() {
-  if (
-    process.env.THESTRALUI_TARGET !== 'web' ||
-    activeSliderMeasureInterval !== undefined ||
-    process.env.THESTRALUI_DISABLE_SLIDER_INTERVAL
-  ) {
-    return
-  }
-
-  activeSliderMeasureInterval = setInterval(() => {
-    activeSliderMeasureListeners.forEach((cb) => cb())
-  }, 1000)
-}
-
 function addActiveSliderMeasureListener(listener: Function) {
   activeSliderMeasureListeners.add(listener)
-  startSliderMeasureInterval()
+  if (
+    process.env.THESTRALUI_TARGET === 'web' &&
+    activeSliderMeasureInterval === undefined &&
+    !process.env.THESTRALUI_DISABLE_SLIDER_INTERVAL
+  ) {
+    activeSliderMeasureInterval = setInterval(() => {
+      activeSliderMeasureListeners.forEach((cb) => cb())
+    }, 1000)
+  }
 }
 
 function removeActiveSliderMeasureListener(listener: Function) {
@@ -194,16 +189,14 @@ const SliderVertical = createRefComponent<View, SliderVerticalProps>(
     const [state, setState_] = React.useState(() => ({ size: 0, offset: 0 }))
     const setState = useCreateShallowSetState(setState_)
     const sliderRef = React.useRef<View>(null)
-    const configuration = useConfiguration()
-    // these insets are insets passed from ThestralUIProvider by useSafeAreaInsets()
-    const insets =
-      isIos && configuration.insets ? configuration.insets : { top: 0, bottom: 0 }
+    const { insets } = useConfiguration()
+    const insetTop = isIos ? (insets?.top ?? 0) : 0
 
     const measure = () => {
       sliderRef.current?.measure((_x, _y, _width, height, _pageX, pageY) => {
         setState({
           size: height,
-          offset: pageY + (isIos ? insets.top : 0),
+          offset: pageY + insetTop,
         })
       })
     }
@@ -237,34 +230,16 @@ const SliderVertical = createRefComponent<View, SliderVerticalProps>(
   }
 )
 
-function useOnDebouncedWindowResize(callback: Function, amt = 200) {
-  React.useEffect(() => {
-    let last
-    const onResize = () => {
-      clearTimeout(last)
-      last = setTimeout(callback, amt)
-    }
-    window.addEventListener('resize', onResize)
-    return () => {
-      clearTimeout(last)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [])
-}
-
 function useSliderMeasure(sliderRef: React.RefObject<View | null>, measure: () => void) {
-  useOnDebouncedWindowResize(measure)
-
+  const measureLayout = useEvent(measure)
   React.useEffect(() => {
     const node = sliderRef.current as any as HTMLDivElement
     if (!node) return
 
-    let measureTm
+    let measureTm: ReturnType<typeof setTimeout> | undefined
     const debouncedMeasure = () => {
       clearTimeout(measureTm)
-      measureTm = setTimeout(() => {
-        measure()
-      }, 200)
+      measureTm = setTimeout(measureLayout, 200)
     }
 
     const io = new IntersectionObserver(
@@ -284,12 +259,15 @@ function useSliderMeasure(sliderRef: React.RefObject<View | null>, measure: () =
     )
 
     io.observe(node)
+    window.addEventListener('resize', debouncedMeasure)
 
     return () => {
+      clearTimeout(measureTm)
+      window.removeEventListener('resize', debouncedMeasure)
       removeActiveSliderMeasureListener(debouncedMeasure)
       io.disconnect()
     }
-  }, [])
+  }, [sliderRef, measureLayout])
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -349,8 +327,6 @@ const SliderActive = createStyledHOC(
     const { __scopeSlider, ...rangeProps } = props
     const context = useSliderContext(__scopeSlider)
     const orientation = useSliderOrientationContext(__scopeSlider)
-    const ref = React.useRef<View>(null)
-    const composedRefs = useComposedRefs(forwardedRef, ref)
     const valuesCount = context.values.length
     const percentages = context.values.map((value) =>
       convertValueToPercentage(value, context.min, context.max)
@@ -364,7 +340,7 @@ const SliderActive = createStyledHOC(
         data-orientation={context.orientation}
         data-disabled={context.disabled ? '' : undefined}
         {...rangeProps}
-        ref={composedRefs}
+        ref={forwardedRef}
         {...{
           [orientation.startEdge]: `${offsetStart}%`,
           [orientation.endEdge]: `${offsetEnd}%`,
@@ -508,7 +484,7 @@ const SliderThumb = createStyledHOC(
         aria-valuenow={value}
         aria-valuemax={context.max}
         aria-orientation={context.orientation}
-        aria-disabled={context.disabled || undefined}
+        disabled={context.disabled}
         data-orientation={context.orientation}
         data-disabled={context.disabled ? '' : undefined}
         tabIndex={context.disabled ? undefined : 0}
@@ -588,7 +564,7 @@ const SliderComponent = createRefComponent(
         // @ts-ignore
         const node = sliderRef.current as HTMLElement
         if (!node) return
-        const preventDefault = (e) => {
+        const preventDefault = (e: TouchEvent) => {
           e.preventDefault()
         }
         node.addEventListener('touchstart', preventDefault)

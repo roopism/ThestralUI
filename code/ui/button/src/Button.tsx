@@ -50,7 +50,18 @@ export type ButtonIconProps = {
   size?: number
 }
 
-export const ButtonIcon = ({ children, color, scaleIcon = 1, size }: ButtonIconProps) => {
+type ButtonIconInput =
+  | JSX.Element
+  | FunctionComponent<{ color?: any; size?: any }>
+  | ((props: { color?: any; size?: any }) => ReactNode)
+  | null
+
+function ThemedIcon({
+  children,
+  color,
+  scaleIcon = 1,
+  size,
+}: Omit<ButtonIconProps, 'children'> & { children: ReactNode | ButtonIconInput }) {
   const getThemedIcon = useGetThemedIcon({
     color,
     size: size === undefined ? undefined : size * scaleIcon,
@@ -59,11 +70,8 @@ export const ButtonIcon = ({ children, color, scaleIcon = 1, size }: ButtonIconP
   return getThemedIcon(children)
 }
 
-type ButtonIconInput =
-  | JSX.Element
-  | FunctionComponent<{ color?: any; size?: any }>
-  | ((props: { color?: any; size?: any }) => ReactNode)
-  | null
+export const ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon> =
+  ThemedIcon
 
 /**
  * The props `useButton` reads and replaces. It hands the frame everything else
@@ -200,11 +208,16 @@ export function useButton<Props extends ButtonBehaviorProps>(
 
   useIconNameWarning(propsIn, isNested)
 
-  const resolvedIconSize = iconSize ?? iconSizeOption
-  const getThemedIcon = useGetThemedIcon({
-    color: iconColor,
-    size: resolvedIconSize === undefined ? undefined : resolvedIconSize * scaleIcon,
-  })
+  const renderIcon = (child: ButtonIconInput | undefined) =>
+    child && (
+      <ThemedIcon
+        color={iconColor}
+        size={iconSize ?? iconSizeOption}
+        scaleIcon={scaleIcon}
+      >
+        {child}
+      </ThemedIcon>
+    )
   // adjacent text children join into one Text: `<Button>hi {name}</Button>` is
   // two children, and wrapping them separately lays them out with a gap,
   // ellipsizes per fragment, reads as fragments to assistive tech, and throws
@@ -250,9 +263,9 @@ export function useButton<Props extends ButtonBehaviorProps>(
     }),
     children: (
       <ButtonNestingContext.Provider value={true}>
-        {getThemedIcon(icon)}
+        {renderIcon(icon)}
         {wrappedChildren}
-        {getThemedIcon(iconAfter)}
+        {renderIcon(iconAfter)}
       </ButtonNestingContext.Provider>
     ),
   }

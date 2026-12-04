@@ -28,12 +28,16 @@ const resolveSliderSize = (size: unknown): keyof typeof sliderThumbSize =>
     : 'md'
 
 // the thumb is a line-height tall circle
+function thumbBox(side: number) {
+  return { width: side, height: side, minWidth: side, minHeight: side }
+}
+
 const sliderThumbSize = {
-  xs: { width: 16, height: 16, minWidth: 16, minHeight: 16 },
-  sm: { width: 20, height: 20, minWidth: 20, minHeight: 20 },
-  md: { width: 20, height: 20, minWidth: 20, minHeight: 20 },
-  lg: { width: 24, height: 24, minWidth: 24, minHeight: 24 },
-  xl: { width: 28, height: 28, minWidth: 28, minHeight: 28 },
+  xs: thumbBox(16),
+  sm: thumbBox(20),
+  md: thumbBox(20),
+  lg: thumbBox(24),
+  xl: thumbBox(28),
 } as const
 
 // the track is a thin bar: the control height over six, rounded
@@ -54,14 +58,8 @@ export const SliderTrackFrame = styled(UiSlider.Track, {
   const size = props.size as SliderSize | undefined
   if (size == null || size === false) return
   const thickness = sliderTrackSize[resolveSliderSize(size)]
-  if (props.orientation === 'vertical') {
-    return {
-      width: thickness,
-      borderRadius: thickness,
-    }
-  }
   return {
-    height: thickness,
+    [props.orientation === 'vertical' ? 'width' : 'height']: thickness,
     borderRadius: thickness,
   }
 })
@@ -107,15 +105,16 @@ const SliderRoot = createRefComponent<
   ThestralUIElement,
   React.ComponentProps<typeof UiSlider>
 >(function Slider(props, ref) {
+  const size = resolveSliderSize(props.size)
   return (
     <SliderSizeContext.Provider
-      size={resolveSliderSize(props.size)}
+      size={size}
       orientation={props.orientation ?? 'horizontal'}
     >
       <UiSlider
         {...props}
         // the behavior thumb positions itself by px before its first layout
-        size={sliderThumbSize[resolveSliderSize(props.size)].width}
+        size={sliderThumbSize[size].width}
         ref={ref}
       />
     </SliderSizeContext.Provider>

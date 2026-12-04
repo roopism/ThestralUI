@@ -10,13 +10,21 @@ import {
   themes as authoredThemes,
 } from '../src/builder'
 import { themes } from '../src/generated'
-import { tokens } from '../src/tokens'
+import { tokens, type ColorTokenName } from '../src/tokens'
 
-function luminance(hex: string) {
-  const [r, g, b] = [1, 3, 5]
-    .map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+function luminance(color: string, surface = color) {
+  const [red, green, blue, alpha] = Bun.color(color, '[rgba]')!
+  const canvas = Bun.color(surface, '[rgb]')!
+  const [r, g, b] = [red, green, blue]
+    .map((channel, i) => (channel * alpha + canvas[i]! * (255 - alpha)) / 255 ** 2)
     .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+
+function contrast(stroke: string, surface: string) {
+  const a = luminance(stroke, surface)
+  const b = luminance(surface)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
 describe('v6 themes', () => {
@@ -33,12 +41,9 @@ describe('v6 themes', () => {
 
   test('disabled strokes contrast with the surface and the ground around a raised control', () => {
     for (const [name, theme] of Object.entries(themes)) {
-      const stroke = luminance(theme['border-color-disabled'])
       const parent = name.replace(/_level[234]$/, '') as keyof typeof themes
       for (const surface of [theme.background, themes[parent].background]) {
-        const ground = luminance(surface)
-        const ratio =
-          (Math.max(stroke, ground) + 0.05) / (Math.min(stroke, ground) + 0.05)
+        const ratio = contrast(theme['border-color-disabled'], surface)
         expect(ratio, name + ' on ' + surface).toBeGreaterThanOrEqual(3)
       }
     }
@@ -141,7 +146,7 @@ describe('v6 themes', () => {
   })
 
   test('raises only background and border shade families and clamps endpoints', () => {
-    const raised = raise(scales.normal.light[1], 20)
+    const raised = raise<ColorTokenName>(scales.normal.light[1], 20)
     expect(raised.background).toBe('black')
     expect(raised['background-active']).toBe('black')
     expect(raised['border-color']).toBe('black')
@@ -241,8 +246,12 @@ describe('v6 themes', () => {
   test('disabled strokes stay visible when a custom surface ramp lacks contrast', () => {
     const { themes: pale } = createPaletteThemes({ surface: Array(11).fill('#eee') })
     const { themes: deep } = createPaletteThemes({ surface: Array(11).fill('#222') })
+    const { themes: white } = createPaletteThemes({
+      surface: Array(11).fill('rgb(100% 100% 100%)'),
+    })
     expect(pale.light['border-color-disabled']).toBe(tokens.color.black)
     expect(deep.dark['border-color-disabled']).toBe(tokens.color.white)
+    expect(white.light['border-color-disabled']).toBe(tokens.color.black)
   })
 
   test('translucent palette strokes cannot pass on their unpainted RGB channels', () => {
@@ -304,13 +313,33 @@ describe('v6 themes', () => {
 })
 
 describe('v5 compat themes', () => {
+  test('white descendants have legible strokes on their explicit and system surfaces', async () => {
+    for (const pack of [await import('../src/v5'), await import('../src/v5-subtle')]) {
+      for (const name of [
+        'light_white_accent',
+        'light_white_Tooltip',
+        'light_white_SwitchThumb',
+        'light_white_ProgressIndicator',
+        'light_white_SliderActive',
+      ] as const) {
+        const theme = pack.themes[name]
+        for (const surface of [theme.background, pack.themes.light_white.background]) {
+          expect(
+            contrast(theme['border-color-disabled'], surface),
+            name
+          ).toBeGreaterThanOrEqual(3)
+        }
+      }
+    }
+  })
+
   test('carry every kebab-case key v3 skins read, matching the camelCase value', async () => {
     const { semanticThemeKeys } = await import('../src/builder')
     const camel = (key: string) => key.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
     for (const pack of [await import('../src/v5'), await import('../src/v5-subtle')]) {
-      for (const name of ['light', 'dark', 'light_blue', 'dark_red']) {
+      for (const name of ['light', 'dark', 'light_blue', 'dark_red'] as const) {
         const theme = pack.themes[name] as Record<string, string>
-        for (const key of semanticThemeKeys) {
+        for (const key of [...semanticThemeKeys, 'border-color-disabled']) {
           expect([name, key, theme[key]]).toEqual([name, key, theme[camel(key)]])
           if (name === 'light' || name === 'dark') expect(theme[key]).toBeString()
         }
