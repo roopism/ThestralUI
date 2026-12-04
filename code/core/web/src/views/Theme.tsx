@@ -1,7 +1,7 @@
 import { createRefComponent } from '@thestralui/compose-refs'
 import { isWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { getThemeClassNames, reservedThemeProps } from '@thestralui/helpers'
-import React, { Children, cloneElement, isValidElement } from 'react'
+import React, { Children, Fragment, cloneElement, isValidElement } from 'react'
 import { variableToString } from '../createVariable'
 import {
   removeNativeStyleScope,
@@ -68,9 +68,7 @@ const ActiveTheme = createRefComponent(function ActiveTheme(
 
   let finalChildren = disableDirectChildTheme
     ? Children.map(props.children, (child) =>
-        passThrough || !isValidElement(child)
-          ? child
-          : cloneElement(child, { ['data-disable-theme']: true } as any)
+        passThrough ? child : disableChildTheme(child)
       )
     : props.children
 
@@ -145,4 +143,15 @@ export function getThemedChildren(
       {children}
     </span>
   )
+}
+
+// A Fragment accepts only key, ref and children, so the marker goes to its children;
+// host elements would only render it as a DOM attribute.
+function disableChildTheme(child: React.ReactNode): React.ReactNode {
+  if (!isValidElement(child) || typeof child.type === 'string') return child
+  if (child.type === Fragment) {
+    const { children } = child.props as { children?: React.ReactNode }
+    return cloneElement(child, undefined, Children.map(children, disableChildTheme))
+  }
+  return cloneElement(child, { ['data-disable-theme']: true } as any)
 }
