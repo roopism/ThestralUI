@@ -8,10 +8,25 @@ import type {
   ZeroRuntimeResolved,
   ZeroViolationSite,
 } from '@thestralui/static'
-import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
+
+const nodeRequire = createRequire(
+  typeof __filename === 'string' ? __filename : import.meta.url
+)
+const { finalizeIslandScript } = nodeRequire(
+  path.join(
+    path.dirname(nodeRequire.resolve('@thestralui/static/package.json')),
+    'src/zero/islandScript.cjs'
+  )
+) as {
+  finalizeIslandScript(
+    file: string,
+    production: boolean
+  ): Promise<{ file: string; hash: string }>
+}
 
 /**
  * Vite's half of the zero-runtime mode.
@@ -173,12 +188,9 @@ export async function buildIsland(input: {
   })
 
   const file = path.join(islandOutDir, `${input.island.id}.js`)
-  const contents = readFileSync(file)
+  const result = await finalizeIslandScript(file, input.mode === 'production')
   input.controller.artifact.markIslandComplete(input.island.id)
-  return {
-    file,
-    hash: createHash('sha256').update(contents).digest('hex').slice(0, 16),
-  }
+  return result
 }
 
 export function finalizeZeroCSS(

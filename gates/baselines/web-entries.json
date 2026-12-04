@@ -1,11 +1,11 @@
 {
   "entries": [
     {
-      "fingerprint": "5fbcdfd0785a9c2a67f0607c48c3c84580c18df5770ce295f2180d5f7f054ec5",
+      "fingerprint": "9c17a914820d4756809782140110e71628df0b07fb380e4716f889975b1db238",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/accordion adds 5194 B over styled View in the inputs band. Collapsible panels and collection navigation ship together in the accordion entry.",
+      "reason": "@thestralui/accordion adds 5192 B over styled View in the inputs band. Collapsible panels and collection navigation ship together in the accordion entry.",
       "expires": "2027-03-01"
     },
     {
@@ -81,11 +81,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c7b5813b3e3402f309c09c2ddef187398ab4d9e5700c4ee445c8a0ebf5009963",
+      "fingerprint": "806668e08dcb72616153f1ae0700aab838d616aacb849b9f861e7e315c1ff474",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/popover adds 29574 B over styled View in the overlays band. The popover includes floating positioning, focus handling and sheet adaptation.",
+      "reason": "@thestralui/popover adds 29553 B over styled View in the overlays band. The popover includes floating positioning, focus handling and sheet adaptation.",
       "expires": "2027-03-01"
     },
     {
@@ -105,11 +105,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fc10e5a00d6da9b8d56284dca431e868f2b4efe38870baaa19bd43d53289c295",
+      "fingerprint": "1a0689589b60aaa28c80b030bd254c18e54110f52b075dce90c23dc34d3a5573",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/select adds 28802 B over styled View in the heavy band. The select entry includes item collections, positioning and sheet adaptations.",
+      "reason": "@thestralui/select adds 28754 B over styled View in the heavy band. The select entry includes item collections, positioning and sheet adaptations.",
       "expires": "2027-03-01"
     },
     {
@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0c57eeb56064e5a3814501872228c7e2f888090090bd5ba43afe64530da44ed4",
+      "fingerprint": "da5d091de2772fb499da24fcf0326b9fd6d8f8140bf9d86a6f80a69dce890de8",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141467 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141457 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d252cb0adc7c42ab5f9399edc6ae3e74ce2bd3c0d6148a1e4074e79eb4385459",
+      "fingerprint": "49fc275e22c9dbf4ef790edf820b3e5a57252d4cba70149c8db3330ad2b78b65",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122302 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122286 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

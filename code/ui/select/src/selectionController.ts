@@ -268,6 +268,30 @@ export function selectedValuesFromSelection(value: SelectSelection): string[] {
   return Array.isArray(value) ? value : value ? [value] : []
 }
 
+export function toggleSelectedValue(
+  mode: SelectMode,
+  values: string[],
+  itemValue: string
+): SelectSelection {
+  if (mode === 'single') return itemValue
+  return values.includes(itemValue)
+    ? values.filter((value) => value !== itemValue)
+    : [...values, itemValue]
+}
+
+export function getSelectionAnchorIndex(registry: SelectItemRegistry, values: string[]) {
+  for (let index = values.length - 1; index >= 0; index--) {
+    const itemIndex = registry.getIndex(values[index])
+    if (itemIndex >= 0) return itemIndex
+  }
+  return registry.firstEnabledIndex()
+}
+
+export function getInitialActiveIndex(registry: SelectItemRegistry, values: string[]) {
+  const index = getSelectionAnchorIndex(registry, values)
+  return registry.getItems()[index]?.disabled ? registry.firstEnabledIndex() : index
+}
+
 export function createSelectSelectionController({
   mode: initialMode,
   value: initialValue,
@@ -295,39 +319,16 @@ export function createSelectSelectionController({
   }
 
   const isSelected = (itemValue: string) => selectedValues().includes(itemValue)
-
   const toggle = (itemValue: string) => {
     const item = registry.getItem(itemValue)
-    if (!item || item.disabled) return value
-    if (mode === 'single') {
-      value = itemValue
-      return value
-    }
-    const current = selectedValues()
-    value = current.includes(itemValue)
-      ? current.filter((currentValue) => currentValue !== itemValue)
-      : [...current, itemValue]
+    if (item && !item.disabled)
+      value = toggleSelectedValue(mode, selectedValues(), itemValue)
     return value
   }
-
-  const selectionAnchorIndex = () => {
-    const values = selectedValues()
-    for (let index = values.length - 1; index >= 0; index--) {
-      const itemIndex = registry.getIndex(values[index])
-      if (itemIndex >= 0) return itemIndex
-    }
-    return registry.firstEnabledIndex()
-  }
-
+  const selectionAnchorIndex = () => getSelectionAnchorIndex(registry, selectedValues())
   const selectionAnchor = (): SelectRegisteredItem | undefined =>
     registry.getItems()[selectionAnchorIndex()]
-
-  const initialActiveIndex = () => {
-    const anchorIndex = selectionAnchorIndex()
-    return registry.getItems()[anchorIndex]?.disabled
-      ? registry.firstEnabledIndex()
-      : anchorIndex
-  }
+  const initialActiveIndex = () => getInitialActiveIndex(registry, selectedValues())
 
   const activeItem = () =>
     activeIndex == null ? undefined : registry.getItems()[activeIndex]

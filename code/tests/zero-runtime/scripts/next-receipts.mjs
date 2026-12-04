@@ -3,7 +3,8 @@
 // The control pages live outside `pages/` so they are not part of the normal
 // build; each control copies exactly one of them in, builds, and removes it.
 import { sourceRevision } from '../../../../scripts/lib/source-revision.mjs'
-import { execFileSync } from 'node:child_process'
+import { runReceiptCommand } from '../../../../scripts/lib/run-receipt-command.mjs'
+import { randomBytes } from 'node:crypto'
 import { copyFileSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
@@ -13,34 +14,31 @@ import { assertMultiFileRules } from './multiFileRules.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const zeroDir = path.join(root, '.thestralui/zero')
+// Next includes this key in webpack's cache version and regenerates it in containers.
+const serverActionsKey =
+  process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY || randomBytes(32).toString('base64')
 
 function build(env = {}) {
-  try {
-    const stdout = execFileSync('npx', ['next', 'build', '--webpack'], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: {
-        ...process.env,
-        NODE_ENV: 'production',
-        NEXT_TELEMETRY_DISABLED: '1',
-        ...env,
-      },
-    })
-    return { ok: true, output: stdout }
-  } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` }
-  }
+  return runReceiptCommand('npx', ['next', 'build', '--webpack'], {
+    cwd: root,
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      NEXT_TELEMETRY_DISABLED: '1',
+      NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: serverActionsKey,
+      ...env,
+    },
+  })
 }
 
 // The zero tier's pages carry the `zero.tsx` extension, so a control page must
 // too or `pageExtensions` leaves it out of the build entirely.
 
-function buildWithControlPage(fixture, pageName) {
+async function buildWithControlPage(fixture, pageName, env) {
   const target = path.join(root, 'pages', pageName)
   copyFileSync(path.join(root, 'fixtures', fixture), target)
   try {
-    return build()
+    return await build(env)
   } finally {
     rmSync(target, { force: true })
   }
@@ -50,7 +48,7 @@ const read = (file) => JSON.parse(readFileSync(path.join(zeroDir, file), 'utf8')
 const receipts = { ...sourceRevision(path.resolve(root, '../../..')) }
 
 // 1. the zero build
-const zero = build()
+const zero = await build()
 if (!zero.ok) throw new Error(`zero build failed:\n${zero.output}`)
 const zeroGraph = read('next-zero.graph.json')
 const zeroIdentity = read('next-zero.bridges.json')
@@ -88,7 +86,7 @@ for (const [key, value] of Object.entries(receipts.serverHtml)) {
 }
 
 // 2. the negative control: the same graph check must fail
-const negative = buildWithControlPage(
+const negative = await buildWithControlPage(
   'next-negative-control.tsx',
   'negative-control.zero.tsx'
 )
@@ -106,7 +104,10 @@ if (!negativeGraph.forbidden.length) {
 }
 
 // 2b. a live design-state read the compiler CAN see
-const live = buildWithControlPage('next-live-reference.tsx', 'live-reference.zero.tsx')
+const live = await buildWithControlPage(
+  'next-live-reference.tsx',
+  'live-reference.zero.tsx'
+)
 receipts.liveReferenceControl = {
   buildFailed: !live.ok,
   reportedByCompiler: live.output.includes('Rule 7 zero/design-state-read'),
@@ -126,7 +127,7 @@ if (!receipts.liveReferenceControl.namedTheBinding) {
 // failing, in one deterministic order. Webpack's own module cache and its
 // concatenated modules both hide sites from a walk that reads only the top
 // level, so this asserts the whole list rather than that something failed.
-const multi = buildWithControlPage('next-rule-multi.tsx', 'rule-multi.zero.tsx')
+const multi = await buildWithControlPage('next-rule-multi.tsx', 'rule-multi.zero.tsx')
 const multiViolations = read('next-zero.violations.json')
 receipts.multiFileAggregation = {
   buildFailed: !multi.ok,
@@ -145,15 +146,11 @@ assertMultiFileRules('next', multiViolations.violations)
 // 2d. report mode. The same control page, every analysis run, and the build
 // exits successfully: an integration whose preview quietly reported less than
 // its enforcing build would send an author to fix a list that is not the list.
-const multiReport = (() => {
-  const target = path.join(root, 'pages', 'rule-multi.report.tsx')
-  copyFileSync(path.join(root, 'fixtures', 'next-rule-multi.tsx'), target)
-  try {
-    return build({ THESTRALUI_ZERO_FIXTURE: 'report' })
-  } finally {
-    rmSync(target, { force: true })
-  }
-})()
+const multiReport = await buildWithControlPage(
+  'next-rule-multi.tsx',
+  'rule-multi.report.tsx',
+  { THESTRALUI_ZERO_FIXTURE: 'report' }
+)
 // both modes write the same hardcoded receipt name, so the report build
 // overwrites the enforce one on disk. `multiViolations` was read before it ran,
 // which is what makes the comparison below a comparison at all.
@@ -184,7 +181,10 @@ if (!receipts.reportMode.sameViolations) {
 }
 
 // 3. an illegal static import of a declared island
-const illegal = buildWithControlPage('next-illegal-static.tsx', 'illegal-static.zero.tsx')
+const illegal = await buildWithControlPage(
+  'next-illegal-static.tsx',
+  'illegal-static.zero.tsx'
+)
 receipts.illegalStaticImport = {
   buildFailed: !illegal.ok,
   message: illegal.output.includes('zero/static-island-import'),
@@ -210,13 +210,13 @@ const original = readFileSync(islandFile, 'utf8')
 let perturbedIdentity
 try {
   writeFileSync(islandFile, original.replace('width={137}', 'width={141}'))
-  const perturbed = build()
+  const perturbed = await build()
   if (!perturbed.ok) throw new Error(`perturbed zero build failed:\n${perturbed.output}`)
   perturbedIdentity = read('next-zero.bridges.json')
 } finally {
   writeFileSync(islandFile, original)
 }
-const restored = build()
+const restored = await build()
 if (!restored.ok) throw new Error(`restore build failed:\n${restored.output}`)
 
 const base = zeroIdentity.identityInputs
@@ -262,7 +262,7 @@ if (!receipts.cacheIdentity.matchesBuild) {
 // build emitted an artifact missing every rule its loaders never collected while
 // still deriving THESTRALUI_DID_OUTPUT_CSS from it.
 rmSync(path.join(root, '.next'), { recursive: true, force: true })
-const cold = build()
+const cold = await build()
 if (!cold.ok) throw new Error(`cold rebuild failed:\n${cold.output}`)
 const coldGraph = read('next-zero.graph.json')
 const coldIdentity = read('next-zero.bridges.json')
@@ -271,7 +271,7 @@ const coldCSS = readFileSync(
   'utf8'
 )
 
-const warm = build()
+const warm = await build()
 if (!warm.ok) throw new Error(`warm rebuild failed:\n${warm.output}`)
 const warmGraph = read('next-zero.graph.json')
 const warmIdentity = read('next-zero.bridges.json')
@@ -335,7 +335,7 @@ const clientChunkBytes = (distDir) => {
   return { raw, gzip, isView, rootRules: root_ }
 }
 
-const globalBuild = build({ THESTRALUI_ZERO_FIXTURE: 'global' })
+const globalBuild = await build({ THESTRALUI_ZERO_FIXTURE: 'global' })
 if (!globalBuild.ok) {
   throw new Error(`compiled-global-css build failed:\n${globalBuild.output}`)
 }
@@ -343,7 +343,7 @@ const derived = clientChunkBytes('.next-global')
 
 // the same source, same entry and same imported artifact on the ordinary tier:
 // mutates-themes declares runtime theme mutation, so the claim is refused
-const ordinaryBuild = build({
+const ordinaryBuild = await build({
   THESTRALUI_ZERO_FIXTURE: 'global',
   THESTRALUI_DOES_SSR_CSS: 'mutates-themes',
 })
@@ -358,7 +358,7 @@ for (const [name, fixture] of [
   ['missing', 'global-missing'],
   ['stale', 'global-stale'],
 ]) {
-  const result = build({ THESTRALUI_ZERO_FIXTURE: fixture })
+  const result = await build({ THESTRALUI_ZERO_FIXTURE: fixture })
   artifactControls[name] = {
     buildFailed: !result.ok,
     reportedItsOwnReason: result.output.includes(
@@ -377,7 +377,7 @@ for (const [name, fixture] of [
   }
 }
 // leave the tier's own build output in the state the browser assertions read
-const globalRestore = build({ THESTRALUI_ZERO_FIXTURE: 'global' })
+const globalRestore = await build({ THESTRALUI_ZERO_FIXTURE: 'global' })
 if (!globalRestore.ok) {
   throw new Error(`compiled-global-css restore failed:\n${globalRestore.output}`)
 }

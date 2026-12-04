@@ -561,13 +561,13 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
     }
   }
 
-  // Commit the measured start before sending the close target. CSS needs a
-  // style flush, and JS drivers publish their committed styles in a microtask.
+  // Flush the pinned pixel height before releasing it. A layout-effect update
+  // commits the web close target before a queued task can delay the animation.
   useIsomorphicLayoutEffect(() => {
     if (!pinned) return
     if (isWeb) {
       void (outerRef.current as HTMLElement | null)?.offsetHeight
-      queueMicrotask(() => setPinnedHeight(null))
+      setPinnedHeight(null)
       return
     }
     const frame = requestAnimationFrame(() => setPinnedHeight(null))

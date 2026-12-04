@@ -11,7 +11,12 @@ import {
   type SideObject,
 } from '@thestralui/floating'
 import { useIsomorphicLayoutEffect } from '@thestralui/constants'
-import { createChangeEventDetails, useEvent, useIsTouchDevice } from '@thestralui/core'
+import {
+  createChangeEventDetails,
+  Text,
+  useEvent,
+  useIsTouchDevice,
+} from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 import { SCROLL_ARROW_THRESHOLD } from './constants'
@@ -58,41 +63,27 @@ export const SelectInlineImpl = (
   const allowMouseUpRef = React.useRef(true)
   const selectTimeoutRef = React.useRef<any>(null)
   const latestKeyboardEventRef = React.useRef<Event | undefined>(undefined)
-  const state = React.useRef({
-    isMouseOutside: false,
-    isTyping: false,
-  })
+  const isMouseOutside = React.useRef(false)
 
   const [controlledScrolling, setControlledScrolling] = React.useState(false)
   const [fallback, setFallback] = React.useState(false)
 
-  React.useEffect(() => {
-    if (!open) {
-      setCanScrollUp(false)
-      setCanScrollDown(false)
-      setFallback(false)
-      setControlledScrolling(false)
-    }
-  }, [open])
-
   // close when mouseup outside select
-  if (process.env.THESTRALUI_TARGET === 'web') {
-    useIsomorphicLayoutEffect(() => {
-      if (!open) return
-      const mouseUp = (e: MouseEvent) => {
-        if (state.current.isMouseOutside) {
-          requestOpenChange(
-            false,
-            createChangeEventDetails('outside-press', e) as SelectOpenChangeDetails
-          )
-        }
+  useIsomorphicLayoutEffect(() => {
+    if (process.env.THESTRALUI_TARGET !== 'web' || !open) return
+    const mouseUp = (e: MouseEvent) => {
+      if (isMouseOutside.current) {
+        requestOpenChange(
+          false,
+          createChangeEventDetails('outside-press', e) as SelectOpenChangeDetails
+        )
       }
-      document.addEventListener('mouseup', mouseUp)
-      return () => {
-        document.removeEventListener('mouseup', mouseUp)
-      }
-    }, [open])
-  }
+    }
+    document.addEventListener('mouseup', mouseUp)
+    return () => {
+      document.removeEventListener('mouseup', mouseUp)
+    }
+  }, [open, requestOpenChange])
 
   const {
     x,
@@ -145,9 +136,6 @@ export const SelectInlineImpl = (
     )
   }, [refs])
 
-  const showUpArrow = open && canScrollUp
-  const showDownArrow = open && canScrollDown
-
   // the list is placed once per open, not kept in sync: the inner middleware
   // scrolls the list to align the selected item, so recomputing on a page
   // scroll would yank the list out from under the user's own scroll. the list
@@ -159,18 +147,25 @@ export const SelectInlineImpl = (
     return () => window.removeEventListener('resize', update)
   }, [update, open])
 
-  const onMatch = useEvent((index: number) => {
-    if (!open) return
-    setActiveIndex(
-      index,
-      activeChangeDetails('keyboard', index, latestKeyboardEventRef.current)
-    )
-  })
+  const navigate = useEvent(
+    (index: number | null, reason: 'keyboard' | 'list-navigation') => {
+      if (index !== null) {
+        setActiveIndex(
+          index,
+          activeChangeDetails(reason, index, latestKeyboardEventRef.current)
+        )
+      }
+    }
+  )
 
   // the interaction context for the floating hooks. every hook memoizes its
   // props on this object, and those props sit in the item context, so a new
   // identity here re-renders every item
-  const dataRef = React.useRef<{ openEvent?: Event; placement?: string }>({})
+  const dataRef = React.useRef<{
+    openEvent?: Event
+    placement?: string
+    typing?: boolean
+  }>({})
   dataRef.current.placement = computedPlacement
   const onOpenChange = useEvent(
     (nextOpen: boolean, event?: Event | React.MouseEvent, reason?: string) => {
@@ -184,8 +179,8 @@ export const SelectInlineImpl = (
       )
     }
   )
-  const referenceElement = (refs.reference.current as Element | null) || null
-  const floatingElement = refs.floating.current || null
+  const referenceElement = refs.reference.current as Element | null
+  const floatingElement = refs.floating.current
   const interactionContext: FloatingInteractionContext = React.useMemo(
     () => ({
       open,
@@ -241,14 +236,7 @@ export const SelectInlineImpl = (
       // own index syncs from item focus, so it never needs the value
       activeIndex: null,
       selectedIndex,
-      onNavigate: (index) => {
-        if (index !== null) {
-          setActiveIndex(
-            index,
-            activeChangeDetails('list-navigation', index, latestKeyboardEventRef.current)
-          )
-        }
-      },
+      onNavigate: (index) => navigate(index, 'list-navigation'),
       disabledIndices: registry.getDisabledIndices(),
       scrollItemIntoView: false,
       // items own hover: the hook's leave handler would focus the viewport when
@@ -257,12 +245,11 @@ export const SelectInlineImpl = (
     }),
     useTypeahead(interactionContext, {
       listRef: listContentRef,
-      onMatch,
+      onMatch: (index) => {
+        if (open) navigate(index, 'keyboard')
+      },
       selectedIndex,
       activeIndex: null,
-      onTypingChange: (e) => {
-        state.current.isTyping = e
-      },
     }),
   ])
 
@@ -289,24 +276,17 @@ export const SelectInlineImpl = (
             if (
               event.key === 'Enter' ||
               event.code === 'Space' ||
-              (event.key === ' ' && !state.current.isTyping)
+              (event.key === ' ' && !dataRef.current.typing)
             ) {
               event.preventDefault()
-              requestOpenChange(
-                true,
-                createChangeEventDetails(
-                  'keyboard',
-                  nativeEvent,
-                  refs.reference.current
-                ) as SelectOpenChangeDetails
-              )
+              onOpenChange(true, nativeEvent, 'list-navigation')
             }
           }),
         })
       },
       getFloatingProps(props?: Parameters<typeof interactions.getFloatingProps>[0]) {
         const onPointerInside = () => {
-          state.current.isMouseOutside = false
+          isMouseOutside.current = false
           setControlledScrolling(false)
         }
         return interactions.getFloatingProps({
@@ -314,7 +294,7 @@ export const SelectInlineImpl = (
           ...props,
           onPointerEnter: onPointerInside,
           onPointerLeave() {
-            state.current.isMouseOutside = true
+            isMouseOutside.current = true
           },
           onPointerMove: onPointerInside,
           onKeyDown(event) {
@@ -328,7 +308,15 @@ export const SelectInlineImpl = (
         })
       },
     }
-  }, [refs, interactions, requestOpenChange, updateScrollArrows])
+  }, [
+    refs,
+    interactions,
+    onOpenChange,
+    updateScrollArrows,
+    lastPointerRef,
+    dataRef,
+    setControlledScrolling,
+  ])
 
   const floatingPosition = React.useMemo(
     () => ({ position: strategy, top: y ?? '', left: x ?? '' }),
@@ -352,8 +340,11 @@ export const SelectInlineImpl = (
     }
     allowSelectRef.current = false
     allowMouseUpRef.current = true
-    state.current.isMouseOutside = false
+    isMouseOutside.current = false
+    setCanScrollUp(false)
+    setCanScrollDown(false)
     setFallback(false)
+    setControlledScrolling(false)
   }, [open])
 
   // scroll activeIndex into view during keyboard nav
@@ -411,8 +402,8 @@ export const SelectInlineImpl = (
       floatingContext={floatingContext as any}
       interactions={interactionsContext}
       floatingPosition={floatingPosition}
-      canScrollDown={!!showDownArrow}
-      canScrollUp={!!showUpArrow}
+      canScrollDown={open && canScrollDown}
+      canScrollUp={open && canScrollUp}
       controlledScrolling={controlledScrolling}
       blockSelection={false}
       upArrowRef={upArrowRef}
@@ -432,5 +423,77 @@ export const SelectInlineImpl = (
         {children}
       </SelectItemParentProvider>
     </SelectProvider>
+  )
+}
+
+export function NativeSelectValue() {
+  const ref = React.useRef<React.ComponentRef<typeof Text>>(null)
+  useIsomorphicLayoutEffect(() => {
+    const text = ref.current as HTMLSpanElement | null
+    if (!text) return
+    const field = text.previousElementSibling as HTMLSelectElement
+    const style = getComputedStyle(field)
+    if (field.size > 1 || style.whiteSpace !== 'nowrap') return
+
+    // The collapsed field keeps its native chrome and input. The picker draws
+    // its options separately, so indenting the single displayed value leaves
+    // their labels visible while the adjacent text supplies the wrapping lines.
+    const { textIndent } = field.style
+    text.style.textIndent = style.textIndent
+    field.style.textIndent = '100%'
+    text.style.display = 'block'
+    const update = () => {
+      for (const property of [
+        'font',
+        'color',
+        'direction',
+        'letterSpacing',
+        'textAlign',
+        'textTransform',
+        'padding',
+        'borderWidth',
+      ] as const) {
+        text.style[property] = style[property]
+      }
+      text.style.lineHeight =
+        style.lineHeight === 'normal' ? 'normal' : `max(1em, ${style.lineHeight})`
+      text.textContent = field.selectedOptions[0]?.label ?? ''
+    }
+    const sizes = new ResizeObserver(update)
+    sizes.observe(field)
+    const options = new MutationObserver(update)
+    options.observe(field, {
+      attributes: true,
+      childList: true,
+      characterData: true,
+      subtree: true,
+    })
+    const controller = new AbortController()
+    const { signal } = controller
+    field.addEventListener('input', update, { signal })
+    field.form?.addEventListener('reset', () => queueMicrotask(update), { signal })
+    update()
+    return () => {
+      controller.abort()
+      sizes.disconnect()
+      options.disconnect()
+      field.style.textIndent = textIndent
+    }
+  }, [])
+
+  return (
+    <Text
+      aria-hidden
+      display="none"
+      gridColumn="1"
+      gridRow="1"
+      contain="inline-size"
+      pointerEvents="none"
+      whiteSpace="break-spaces"
+      overflowWrap="anywhere"
+      borderColor="transparent"
+      borderStyle="solid"
+      ref={ref}
+    />
   )
 }

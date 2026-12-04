@@ -4,7 +4,7 @@
 // REQUEST: it is built first, leaves its CSS fragment on disk, and the zero
 // build finalizes the one artifact from those fragments plus its own rules.
 import { sourceRevision } from '../../../../scripts/lib/source-revision.mjs'
-import { execFileSync } from 'node:child_process'
+import { runReceiptCommand } from '../../../../scripts/lib/run-receipt-command.mjs'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,38 +16,31 @@ const zeroDir = path.join(root, '.thestralui/zero')
 
 function bundle(entry, out, env = {}) {
   mkdirSync(path.dirname(path.join(root, out)), { recursive: true })
-  try {
-    const stdout = execFileSync(
-      'npx',
-      [
-        'metro',
-        'build',
-        entry,
-        '--out',
-        out,
-        '--platform',
-        'web',
-        '--dev',
-        'false',
-        '--config',
-        'metro.config.cjs',
-      ],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe'],
-        env: { ...process.env, NODE_ENV: 'production', ...env },
-        // Metro does not exit on its own when transformer construction fails:
-        // it logs, dies inside Bundler.end, and then sits forever. A bounded
-        // build turns that into a reported failure instead of a hang.
-        timeout: 10 * 60 * 1000,
-        killSignal: 'SIGKILL',
-      }
-    )
-    return { ok: true, output: stdout }
-  } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` }
-  }
+  return runReceiptCommand(
+    'npx',
+    [
+      'metro',
+      'build',
+      entry,
+      '--out',
+      out,
+      '--platform',
+      'web',
+      '--dev',
+      'false',
+      '--config',
+      'metro.config.cjs',
+    ],
+    {
+      cwd: root,
+      env: { ...process.env, NODE_ENV: 'production', ...env },
+      // Metro does not exit on its own when transformer construction fails:
+      // it logs, dies inside Bundler.end, and then sits forever. A bounded
+      // build turns that into a reported failure instead of a hang.
+      timeout: 10 * 60 * 1000,
+      killSignal: 'SIGKILL',
+    }
+  )
 }
 
 const buildIsland = () =>
@@ -64,9 +57,9 @@ const read = (file) => JSON.parse(readFileSync(path.join(zeroDir, file), 'utf8')
 const receipts = { ...sourceRevision(path.resolve(root, '../../..')) }
 
 // 1. the island bundle, then the zero bundle
-const island = buildIsland()
+const island = await buildIsland()
 if (!island.ok) throw new Error(`island bundle failed:\n${island.output}`)
-const zero = buildZero()
+const zero = await buildZero()
 if (!zero.ok) throw new Error(`zero bundle failed:\n${zero.output}`)
 const zeroGraph = read('metro-zero.graph.json')
 const zeroIdentity = read('metro-zero.bridges.json')
@@ -83,7 +76,7 @@ if (zeroGraph.forbidden.length) throw new Error('zero bundle shipped forbidden m
 
 // 2. the module-graph control: the runtime reached through a dynamic import, so
 // the compiler-local accounting has no import declaration to attribute
-const negative = buildZero('src/negative-main.tsx')
+const negative = await buildZero('src/negative-main.tsx')
 const negativeGraph = read('metro-zero.graph.json')
 receipts.negativeControl = {
   buildFailed: !negative.ok,
@@ -103,7 +96,7 @@ if (!receipts.negativeControl.failureNamesForbiddenModule) {
 }
 
 // 2b. the compiler-local control: a static design-state read
-const live = buildZero('src/live-reference.tsx')
+const live = await buildZero('src/live-reference.tsx')
 receipts.liveReferenceControl = {
   buildFailed: !live.ok,
   reportedByCompiler: live.output.includes('Rule 7 zero/design-state-read'),
@@ -121,7 +114,7 @@ if (!receipts.liveReferenceControl.namedTheBinding) {
 
 // 2c. every violating site in every module of the entry graph, collected before
 // failing, in one deterministic order
-const multi = buildZero('src/rules/multi.tsx')
+const multi = await buildZero('src/rules/multi.tsx')
 const multiViolations = read('metro-zero.violations.json')
 receipts.multiFileAggregation = {
   buildFailed: !multi.ok,
@@ -139,7 +132,7 @@ assertMultiFileRules('metro', multiViolations.violations)
 
 // report mode: the same control module, every analysis run, exits successfully
 // its own out path so the enforcing zero bundle stays on disk for later steps
-const multiReport = bundle('src/rules/multi.tsx', 'dist-metro-report/main.js', {
+const multiReport = await bundle('src/rules/multi.tsx', 'dist-metro-report/main.js', {
   THESTRALUI_ZERO_FIXTURE: 'report',
 })
 // both modes write the same hardcoded receipt name, so the report build
@@ -172,7 +165,7 @@ if (!receipts.reportMode.sameViolations) {
 }
 
 // 3. an illegal static import of a declared island
-const illegal = buildZero('src/illegal-static.tsx')
+const illegal = await buildZero('src/illegal-static.tsx')
 receipts.illegalStaticImport = {
   buildFailed: !illegal.ok,
   message: illegal.output.includes('zero/static-island-import'),
@@ -198,15 +191,15 @@ const original = readFileSync(islandFile, 'utf8')
 let perturbedIdentity
 try {
   writeFileSync(islandFile, original.replace('width={137}', 'width={141}'))
-  if (!buildIsland().ok) throw new Error('perturbed island bundle failed')
-  const perturbed = buildZero()
+  if (!(await buildIsland()).ok) throw new Error('perturbed island bundle failed')
+  const perturbed = await buildZero()
   if (!perturbed.ok) throw new Error(`perturbed zero bundle failed:\n${perturbed.output}`)
   perturbedIdentity = read('metro-zero.bridges.json')
 } finally {
   writeFileSync(islandFile, original)
 }
-if (!buildIsland().ok) throw new Error('restore island bundle failed')
-const restored = buildZero()
+if (!(await buildIsland()).ok) throw new Error('restore island bundle failed')
+const restored = await buildZero()
 if (!restored.ok) throw new Error(`restore zero bundle failed:\n${restored.output}`)
 
 const base = zeroIdentity.identityInputs
@@ -255,7 +248,7 @@ rmSync(path.join(root, 'node_modules/.cache/thestralui/metro-compiler'), {
   recursive: true,
   force: true,
 })
-const cold = buildZero()
+const cold = await buildZero()
 if (!cold.ok) throw new Error(`cold rebuild failed:\n${cold.output}`)
 const coldGraph = read('metro-zero.graph.json')
 const coldIdentity = read('metro-zero.bridges.json')
@@ -264,7 +257,7 @@ const coldCSS = readFileSync(
   'utf8'
 )
 
-const warm = buildZero()
+const warm = await buildZero()
 if (!warm.ok) throw new Error(`warm rebuild failed:\n${warm.output}`)
 const warmGraph = read('metro-zero.graph.json')
 const warmIdentity = read('metro-zero.bridges.json')

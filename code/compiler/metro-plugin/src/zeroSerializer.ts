@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { gzipSync } from 'node:zlib'
 
 import Static from '@thestralui/static'
@@ -45,6 +46,21 @@ export function applyMetroZeroRuntime(
   zero: MetroZeroController
 ): void {
   if (zero.islandBuild) {
+    const transformer = metroConfig.transformer
+    const metroRequire = createRequire(requireFromPlugin.resolve('metro/package.json'))
+    const defaults = metroRequire('metro-config').getDefaultConfig.getDefaultValues(
+      zero.root
+    ).transformer
+    if (
+      transformer?.minifierPath === defaults.minifierPath &&
+      isDeepStrictEqual(transformer.minifierConfig, defaults.minifierConfig)
+    ) {
+      // Metro composes these module maps when it serializes the island.
+      transformer.minifierPath = path.join(
+        path.dirname(requireFromPlugin.resolve('@thestralui/metro-plugin/package.json')),
+        'src/islandMinifier.cjs'
+      )
+    }
     // Metro has no externals option, so React is redirected through generated
     // shim modules that read the handoff the island loader publishes
     const shims = writeIslandRuntimeShims(zero.resolved.outDir)
@@ -78,7 +94,7 @@ export function applyMetroZeroRuntime(
               ...preModules.map((entry: { path: string }) => entry.path),
             ]
           : [],
-        bundleCode: typeof output === 'string' ? output : '',
+        bundleCode: typeof output === 'string' ? output : output.code,
       })
 
       if (!zero.islandBuild) {

@@ -90,7 +90,7 @@ export const SelectTrigger = createStyledHOC(
           } as any)
         : {
             ...triggerProps,
-            ...(isWeb
+            ...(process.env.THESTRALUI_TARGET === 'web' || isWeb
               ? {
                   // a mouse opens on press so a press, drag and release picks
                   // in one gesture. a touch opens on release, as a native
@@ -148,11 +148,12 @@ export const SelectTrigger = createStyledHOC(
 
     return (
       <SelectTriggerFrame
-        {...(!isWeb && {
-          accessible: true,
-          accessibilityRole: 'button' as const,
-          accessibilityState: { expanded: context.open, disabled },
-        })}
+        {...(process.env.THESTRALUI_TARGET !== 'web' &&
+          !isWeb && {
+            accessible: true,
+            accessibilityRole: 'button' as const,
+            accessibilityState: { expanded: context.open, disabled },
+          })}
         render="button"
         type="button"
         tabIndex={isWeb && disabled ? -1 : undefined}

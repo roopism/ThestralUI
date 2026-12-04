@@ -11,23 +11,18 @@ type PropGetter = (userProps?: Record<string, any>) => Record<string, any>
 // the getters are memoized on the hook outputs so a consumer can hold the
 // result in context: every interaction hook memoizes its props, so a render
 // that changes none of them keeps the same getters
-export function useInteractions(propsList: Array<ElementProps | void>) {
-  const referenceDeps = propsList.map((props) => props?.reference)
-  const floatingDeps = propsList.map((props) => props?.floating)
-  const itemDeps = propsList.map((props) => props?.item)
+function usePropGetter(list: Array<ElementProps | void>, key: keyof ElementProps) {
+  const outputs = list.map((props) => props?.[key])
+  return useCallback<PropGetter>(
+    (props) => mergeProps(outputs, props, key === 'item'),
+    outputs
+  )
+}
 
-  const getReferenceProps = useCallback<PropGetter>(
-    (userProps) => mergeProps(referenceDeps, userProps),
-    referenceDeps
-  )
-  const getFloatingProps = useCallback<PropGetter>(
-    (userProps) => mergeProps(floatingDeps, userProps),
-    floatingDeps
-  )
-  const getItemProps = useCallback<PropGetter>(
-    (userProps) => mergeProps(itemDeps, userProps, true),
-    itemDeps
-  )
+export function useInteractions(propsList: Array<ElementProps | void>) {
+  const getReferenceProps = usePropGetter(propsList, 'reference')
+  const getFloatingProps = usePropGetter(propsList, 'floating')
+  const getItemProps = usePropGetter(propsList, 'item')
 
   return useMemo(
     () => ({
@@ -50,21 +45,15 @@ function mergeProps(
   userProps?: Record<string, any>,
   objectsOnly = false
 ): Record<string, any> {
-  const fnMap = new Map<string, Array<(...args: any[]) => any>>()
+  const handlers: Record<string, Array<(...args: any[]) => any>> = Object.create(null)
   // hook static props first, then user props override
   const result: Record<string, any> = {}
 
   for (const props of list) {
     if (!props || (objectsOnly && typeof props !== 'object')) continue
-    for (const key of Object.keys(props)) {
-      const value = (props as Record<string, any>)[key]
+    for (const [key, value] of Object.entries(props)) {
       if (typeof value === 'function') {
-        let arr = fnMap.get(key)
-        if (!arr) {
-          arr = []
-          fnMap.set(key, arr)
-        }
-        arr.push(value)
+        ;(handlers[key] ??= []).push(value)
       } else {
         result[key] = value
       }
@@ -72,7 +61,7 @@ function mergeProps(
   }
 
   // merge event handlers from hooks
-  for (const [key, fns] of fnMap) {
+  for (const [key, fns] of Object.entries(handlers)) {
     result[key] = (...args: any[]) => {
       for (const fn of fns) {
         const out = fn(...args)
@@ -82,20 +71,17 @@ function mergeProps(
   }
 
   // user props override everything — but chain event handlers
-  if (userProps) {
-    for (const key of Object.keys(userProps)) {
-      if (key === 'style') {
-        result.style = { ...result.style, ...userProps.style }
-      } else if (typeof userProps[key] === 'function' && result[key]) {
-        const hookFn = result[key]
-        const userFn = userProps[key]
-        result[key] = (...args: any[]) => {
-          userFn(...args)
-          hookFn(...args)
-        }
-      } else {
-        result[key] = userProps[key]
+  for (const [key, value] of Object.entries(userProps ?? {})) {
+    if (key === 'style') {
+      result.style = { ...result.style, ...value }
+    } else if (typeof value === 'function' && result[key]) {
+      const hookFn = result[key]
+      result[key] = (...args: any[]) => {
+        value(...args)
+        hookFn(...args)
       }
+    } else {
+      result[key] = value
     }
   }
 

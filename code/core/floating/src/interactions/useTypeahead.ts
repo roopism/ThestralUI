@@ -13,8 +13,8 @@ export function useTypeahead(
   const {
     listRef,
     activeIndex,
-    onMatch: unstable_onMatch,
-    onTypingChange: unstable_onTypingChange,
+    onMatch,
+    onTypingChange,
     enabled = true,
     findMatch = null,
     resetMs = 750,
@@ -26,16 +26,6 @@ export function useTypeahead(
   const stringRef = useRef('')
   const prevIndexRef = useRef<number | null>(selectedIndex ?? activeIndex ?? -1)
   const matchIndexRef = useRef<number | null>(null)
-
-  // stable callbacks via useEvent
-  const onMatch = useEvent(unstable_onMatch || (() => {}))
-  const onTypingChange = useEvent(unstable_onTypingChange || (() => {}))
-
-  // latest-value refs
-  const findMatchRef = useRef(findMatch)
-  findMatchRef.current = findMatch
-  const ignoreKeysRef = useRef(ignoreKeys)
-  ignoreKeysRef.current = ignoreKeys
 
   useLayoutEffect(() => {
     if (open) {
@@ -52,28 +42,21 @@ export function useTypeahead(
     }
   }, [open, selectedIndex, activeIndex])
 
-  const setTypingChange = (value: boolean) => {
-    if (value) {
-      if (!dataRef.current.typing) {
-        dataRef.current.typing = value
-        onTypingChange(value)
-      }
-    } else {
-      if (dataRef.current.typing) {
-        dataRef.current.typing = value
-        onTypingChange(value)
-      }
+  const setTypingChange = useEvent((value: boolean) => {
+    if (!!dataRef.current.typing !== value) {
+      dataRef.current.typing = value
+      onTypingChange?.(value)
     }
-  }
+  })
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
+  const onKeyDown = useEvent((event: React.KeyboardEvent) => {
     function getMatchingIndex(
       list: Array<string | null>,
       orderedList: Array<string | null>,
       string: string
     ) {
-      const str = findMatchRef.current
-        ? findMatchRef.current(orderedList, string)
+      const str = findMatch
+        ? findMatch(orderedList, string)
         : orderedList.find(
             (text) => text?.toLocaleLowerCase().indexOf(string.toLocaleLowerCase()) === 0
           )
@@ -93,7 +76,7 @@ export function useTypeahead(
 
     if (
       listContent == null ||
-      ignoreKeysRef.current.includes(event.key) ||
+      ignoreKeys.includes(event.key) ||
       // character key
       event.key.length !== 1 ||
       // modifier key
@@ -141,33 +124,24 @@ export function useTypeahead(
     )
 
     if (index !== -1) {
-      onMatch(index)
+      onMatch?.(index)
       matchIndexRef.current = index
     } else if (event.key !== ' ') {
       stringRef.current = ''
       setTypingChange(false)
     }
-  }
+  })
 
-  const reference: ElementProps['reference'] = useMemo(
-    () => ({ onKeyDown: onKeyDown as any }),
-    [open, enabled]
-  )
-
-  const floating: ElementProps['floating'] = useMemo(
-    () => ({
-      onKeyDown: onKeyDown as any,
-      onKeyUp(event: React.KeyboardEvent) {
-        if (event.key === ' ') {
-          setTypingChange(false)
-        }
+  return useMemo(() => {
+    if (!enabled) return {}
+    return {
+      reference: { onKeyDown },
+      floating: {
+        onKeyDown,
+        onKeyUp(event: React.KeyboardEvent) {
+          if (event.key === ' ') setTypingChange(false)
+        },
       },
-    }),
-    [open, enabled]
-  )
-
-  return useMemo(
-    () => (enabled ? { reference, floating } : {}),
-    [enabled, reference, floating]
-  )
+    }
+  }, [enabled, onKeyDown, setTypingChange])
 }

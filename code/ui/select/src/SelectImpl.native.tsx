@@ -5,3 +5,5 @@ export const SelectInlineImpl = (
 ) => {
   return <>{props.children}</>
 }
+
+export const NativeSelectValue = () => null
