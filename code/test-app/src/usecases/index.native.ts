@@ -14,6 +14,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   BadgeFixture: () => require('../families/BadgeFixture').BadgeFixture,
   SelectFixture: () => require('../families/SelectFixture').SelectFixture,
   SheetFixture: () => require('../families/SheetFixture').SheetFixture,
+  SkeletonFixture: () => require('../families/SkeletonFixture').SkeletonFixture,
   TabsFixture: () => require('../families/TabsFixture').TabsFixture,
   ToastFixture: () => require('../families/ToastFixture').ToastFixture,
   KeyboardAvoidingViewCase: () =>

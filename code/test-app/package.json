@@ -67,6 +67,7 @@
     "@thestralui/react-native-svg": "workspace:*",
     "@thestralui/scroll-view": "workspace:*",
     "@thestralui/sheet": "workspace:*",
+    "@thestralui/skeleton": "workspace:*",
     "@thestralui/tabs-headless": "workspace:*",
     "@thestralui/tailwind": "workspace:*",
     "@thestralui/theme": "workspace:*",

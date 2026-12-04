@@ -40,6 +40,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   SeparatorFixture: () => require('../families/SeparatorFixture').SeparatorFixture,
   ShapesFixture: () => require('../families/ShapesFixture').ShapesFixture,
   SheetFixture: () => require('../families/SheetFixture').SheetFixture,
+  SkeletonFixture: () => require('../families/SkeletonFixture').SkeletonFixture,
   SliderFixture: () => require('../families/SliderFixture').SliderFixture,
   SpinnerFixture: () => require('../families/SpinnerFixture').SpinnerFixture,
   StacksFixture: () => require('../families/StacksFixture').StacksFixture,

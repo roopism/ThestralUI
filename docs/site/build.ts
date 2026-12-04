@@ -15,6 +15,7 @@ export async function buildSite(output = join(site, 'dist')) {
       out: 'examples/' + id,
     })),
     { in: './fast-list-example.tsx', out: 'examples/fast-list' },
+    { in: 'skeleton-demo.tsx', out: 'reference/skeleton' },
   ]
   const cache = join(site, '.thestralui')
   await mkdir(cache, { recursive: true })

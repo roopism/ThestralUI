@@ -35,6 +35,7 @@ export const families = {
   Separator: 'test=SeparatorFixture',
   Shapes: 'test=ShapesFixture',
   Sheet: 'test=SheetFixture',
+  Skeleton: 'test=SkeletonFixture',
   Slider: 'test=SliderFixture',
   Spinner: 'test=SpinnerFixture',
   Stacks: 'test=StacksFixture',

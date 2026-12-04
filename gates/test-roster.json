@@ -820,6 +820,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
       ],
+      "code/test-app/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
+      ],
       "code/test-app/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
         "pseudo + variant with pseudo should merge",
@@ -1214,6 +1217,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > short content: sheet renders with non-zero height (not collapsed)",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
+      ],
+      "code/test-app/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
       ],
       "code/test-app/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
@@ -1610,6 +1616,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
       ],
+      "code/test-app/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
+      ],
       "code/test-app/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
         "pseudo + variant with pseudo should merge",
@@ -1783,6 +1792,7 @@
         "SeparatorFixture renders without errors",
         "ShapesFixture renders without errors",
         "SheetFixture renders without errors",
+        "SkeletonFixture renders without errors",
         "SliderFixture renders without errors",
         "SpinnerFixture renders without errors",
         "StacksFixture renders without errors",
@@ -2986,6 +2996,10 @@
         "Sheet-dark-phone",
         "Sheet-light-desktop",
         "Sheet-light-phone",
+        "Skeleton-dark-desktop",
+        "Skeleton-dark-phone",
+        "Skeleton-light-desktop",
+        "Skeleton-light-phone",
         "Slider-dark-desktop",
         "Slider-dark-phone",
         "Slider-light-desktop",
@@ -3255,6 +3269,7 @@
         "SeparatorFixture renders without errors",
         "ShapesFixture renders without errors",
         "SheetFixture renders without errors",
+        "SkeletonFixture renders without errors",
         "SliderFixture renders without errors",
         "SpinnerFixture renders without errors",
         "StacksFixture renders without errors",
@@ -4438,6 +4453,7 @@
         "SeparatorFixture renders without errors",
         "ShapesFixture renders without errors",
         "SheetFixture renders without errors",
+        "SkeletonFixture renders without errors",
         "SliderFixture renders without errors",
         "SpinnerFixture renders without errors",
         "StacksFixture renders without errors",
@@ -5635,6 +5651,10 @@
         "Sheet-dark-phone",
         "Sheet-light-desktop",
         "Sheet-light-phone",
+        "Skeleton-dark-desktop",
+        "Skeleton-dark-phone",
+        "Skeleton-light-desktop",
+        "Skeleton-light-phone",
         "Slider-dark-desktop",
         "Slider-dark-phone",
         "Slider-light-desktop",
@@ -5963,6 +5983,10 @@
         "Sheet-dark-phone",
         "Sheet-light-desktop",
         "Sheet-light-phone",
+        "Skeleton-dark-desktop",
+        "Skeleton-dark-phone",
+        "Skeleton-light-desktop",
+        "Skeleton-light-phone",
         "Slider-dark-desktop",
         "Slider-dark-phone",
         "Slider-light-desktop",
@@ -11582,6 +11606,16 @@
       "code/ui/components-test/SheetViewport.web.test.tsx": [
         "retains the largest viewport without measuring layout on each sheet render",
         "the visible viewport follows the larger of layout and inner height without reading layout"
+      ],
+      "code/ui/components-test/Skeleton.native.test.tsx": [
+        "circles and rectangles resolve their dimensions and nested theme colors",
+        "native Reduce Motion removes the shimmer and preserves the loading surface",
+        "native shimmer travel follows the measured width and reading direction in points",
+        "native text placeholders form a single accessible, busy progress indicator"
+      ],
+      "code/ui/components-test/Skeleton.web.test.tsx": [
+        "a multiline placeholder exposes one named, busy loading indicator",
+        "the default placeholder announces loading and forwards its host ref"
       ],
       "code/ui/components-test/SkinIsolation.web.test.tsx": [
         "skins still expose the behavior parts they do not restyle",
