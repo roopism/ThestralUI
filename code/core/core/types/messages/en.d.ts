@@ -1,6 +1,7 @@
 declare const _default: {
     'dialog.close': string;
     'select.valueSeparator': string;
+    'sheet.handle': string;
     'slider.minimum': string;
     'slider.maximum': string;
     'slider.value': string;

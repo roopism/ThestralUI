@@ -5,13 +5,11 @@ import type { ScrollBridge } from './types'
 type GestureOwner = 'none' | 'pan' | 'scroll'
 
 interface GestureState {
-  startY: number
   lastY: number
   owner: GestureOwner
   hadPanOwner: boolean
   panDragOffset: number
   dys: number[]
-  scrollYAtGestureStart: number
 }
 
 interface UseSheetScrollViewGesturesProps {
@@ -23,21 +21,17 @@ interface UseSheetScrollViewGesturesProps {
   onManualScroll?: (node: HTMLElement, y: number) => void
 }
 
+function initialGesture(lastY: number): GestureState {
+  return { lastY, owner: 'none', hadPanOwner: false, panDragOffset: 0, dys: [] }
+}
+
 export function useSheetScrollViewGestures({
   scrollRef,
   scrollBridge,
   hasScrollableContent,
   onManualScroll,
 }: UseSheetScrollViewGesturesProps) {
-  const state = useRef<GestureState>({
-    startY: 0,
-    lastY: 0,
-    owner: 'none',
-    hadPanOwner: false,
-    panDragOffset: 0,
-    dys: [],
-    scrollYAtGestureStart: 0,
-  })
+  const state = useRef(initialGesture(0))
   const onManualScrollRef = useRef(onManualScroll)
 
   useEffect(() => {
@@ -45,12 +39,11 @@ export function useSheetScrollViewGestures({
   }, [onManualScroll])
 
   useEffect(() => {
-    if (!scrollRef.current) return
-
-    const controller = new AbortController()
     const node = scrollRef.current?.getScrollableNode() as HTMLElement | undefined
 
     if (!node) return
+    const controller = new AbortController()
+    const passive = { signal: controller.signal, passive: true }
 
     node.style.overscrollBehavior = 'contain'
 
@@ -79,18 +72,7 @@ export function useSheetScrollViewGestures({
       const touch = e.touches[0]
       if (!touch) return
 
-      const currentScrollY = node.scrollTop
-
-      state.current = {
-        startY: touch.pageY,
-        lastY: touch.pageY,
-        owner: 'none',
-        hadPanOwner: false,
-        panDragOffset: 0,
-        dys: [],
-        scrollYAtGestureStart: currentScrollY,
-      }
-
+      state.current = initialGesture(touch.pageY)
       scrollBridge.scrollStartY = touch.pageY
       // claim this touch for the scroll-view gesture hook so the PanResponder
       // (which also negotiates this touch via RNW's responder system) defers
@@ -116,21 +98,8 @@ export function useSheetScrollViewGestures({
 
       scrollBridge.y = currentScrollY
 
-      // simple ownership rules:
-      // - pan owns when: sheet not at top, OR (sheet at top AND scrollY=0 AND dragging down)
-      // - scroll owns otherwise
-
-      let shouldPanOwn = false
-
-      if (!isPaneAtTop) {
-        // sheet not at top - pan always owns
-        shouldPanOwn = true
-      } else if (currentScrollY <= 0 && isDraggingDown) {
-        // at top, scroll at 0, dragging down - pan owns (pull sheet down)
-        shouldPanOwn = true
-      }
-
-      const newOwner: GestureOwner = shouldPanOwn ? 'pan' : 'scroll'
+      const newOwner: GestureOwner =
+        !isPaneAtTop || (currentScrollY <= 0 && isDraggingDown) ? 'pan' : 'scroll'
 
       // handle transitions
       if (newOwner !== s.owner) {
@@ -163,8 +132,8 @@ export function useSheetScrollViewGestures({
         scrollBridge.drag(s.panDragOffset)
 
         s.dys.push(dy)
-        if (s.dys.length > 100) s.dys = s.dys.slice(-10)
-      } else if (s.owner === 'scroll' && (!e.isTrusted || s.hadPanOwner)) {
+        if (s.dys.length > 10) s.dys.shift()
+      } else if (!e.isTrusted || s.hadPanOwner) {
         // synthetic events don't trigger native overflow scroll, so tests need us
         // to move scrollTop directly. real mixed gestures need the same direct
         // path after pan ownership: ios safari may not resume native scrolling
@@ -191,9 +160,8 @@ export function useSheetScrollViewGestures({
 
         let vy = 0
         if (s.dys.length) {
-          const recentDys = s.dys.slice(-10)
-          const dist = recentDys.reduce((a, b) => a + b, 0)
-          vy = (dist / recentDys.length) * 0.04
+          const dist = s.dys.reduce((a, b) => a + b, 0)
+          vy = (dist / s.dys.length) * 0.04
         }
 
         scrollBridge.release({ dragAt: s.panDragOffset, vy })
@@ -207,29 +175,17 @@ export function useSheetScrollViewGestures({
       }
 
       enableScroll()
-      s.owner = 'none'
-      s.hadPanOwner = false
-      s.panDragOffset = 0
-      s.dys = []
+      state.current = initialGesture(s.lastY)
       scrollBridge.scrollNodeTouched = false
     }
 
-    node.addEventListener('touchstart', handleTouchStart, {
-      signal: controller.signal,
-      passive: true,
-    })
+    node.addEventListener('touchstart', handleTouchStart, passive)
     node.addEventListener('touchmove', handleTouchMove, {
       signal: controller.signal,
       passive: false,
     })
-    node.addEventListener('touchend', handleTouchEnd, {
-      signal: controller.signal,
-      passive: true,
-    })
-    node.addEventListener('touchcancel', handleTouchEnd, {
-      signal: controller.signal,
-      passive: true,
-    })
+    node.addEventListener('touchend', handleTouchEnd, passive)
+    node.addEventListener('touchcancel', handleTouchEnd, passive)
 
     return () => {
       enableScroll()

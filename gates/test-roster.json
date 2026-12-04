@@ -123,6 +123,16 @@
         "PressStyleScrollStuck > fires pressOut when scroll takes ownership mid-press",
         "PressStyleScrollStuck > renders the pill strip"
       ],
+      "code/test-app/e2e/PressTarget.test.ts": [
+        "Press targets with gestures > accepts the four corners of a 44 pt target around a 16 pt button",
+        "Press targets with gestures > exposes the current nested text and explicit label on the press host",
+        "Press targets with gestures > selects a compact 64 by 40 tab from above its visible frame",
+        "Press targets with gestures > toggles the system switch at the edge of its 44 pt target",
+        "Press targets with responders > accepts the four corners of a 44 pt target around a 16 pt button",
+        "Press targets with responders > exposes the current nested text and explicit label on the press host",
+        "Press targets with responders > selects a compact 64 by 40 tab from above its visible frame",
+        "Press targets with responders > toggles the system switch at the edge of its 44 pt target"
+      ],
       "code/test-app/e2e/SelectAndroidOnPress.test.ts": [
         "SelectAndroidOnPress (#3436) > should allow multiple selections",
         "SelectAndroidOnPress (#3436) > should open the Select sheet when trigger is tapped",
@@ -364,6 +374,16 @@
         "PressStyleScrollStuck > fires one pressIn/pressOut pair per tap",
         "PressStyleScrollStuck > fires pressOut when scroll takes ownership mid-press",
         "PressStyleScrollStuck > renders the pill strip"
+      ],
+      "code/test-app/e2e/PressTarget.test.ts": [
+        "Press targets with gestures > accepts the four corners of a 44 pt target around a 16 pt button",
+        "Press targets with gestures > exposes the current nested text and explicit label on the press host",
+        "Press targets with gestures > selects a compact 64 by 40 tab from above its visible frame",
+        "Press targets with gestures > toggles the system switch at the edge of its 44 pt target",
+        "Press targets with responders > accepts the four corners of a 44 pt target around a 16 pt button",
+        "Press targets with responders > exposes the current nested text and explicit label on the press host",
+        "Press targets with responders > selects a compact 64 by 40 tab from above its visible frame",
+        "Press targets with responders > toggles the system switch at the edge of its 44 pt target"
       ],
       "code/test-app/e2e/SelectMultiple.test.ts": [
         "Select multiple > keeps the native Sheet open across toggles and preserves values after dismissal",
@@ -2154,6 +2174,9 @@
         "Multi-driver group hover transitions > group hover with css driver uses CSS transitions",
         "Multi-driver group hover transitions > group hover with motion driver animates child"
       ],
+      "code/test-app/tests/NativeFormTargets.test.tsx": [
+        "the enlarged label activates each compact HTML form control"
+      ],
       "code/test-app/tests/NewInputBasic.test.tsx": [
         "disabled textarea forwards the disabled attribute and is not editable",
         "renders basic input",
@@ -2303,6 +2326,13 @@
         "Popover popup conformance > keeps the popup open when Escape details are canceled",
         "Popover popup conformance > keeps the popup open when focus-outside details are canceled",
         "Popover popup conformance > keeps the popup open when pointer-outside details are canceled"
+      ],
+      "code/test-app/tests/PressTarget.test.tsx": [
+        "activates a compact list item and toast actions by their extended targets",
+        "activates a dialog close and sheet handle by their extended targets",
+        "exposes visible text and explicit names on the interactive elements",
+        "keeps compact visuals and accepts the four corners of the 24 px target",
+        "keeps each control target hittable across the size scale"
       ],
       "code/test-app/tests/ProgramBlockDelivery.test.tsx": [
         "a late code-split chunk does not disturb what the page already resolved",
@@ -3610,6 +3640,9 @@
         "Multi-driver group hover transitions > group hover with css driver uses CSS transitions",
         "Multi-driver group hover transitions > group hover with motion driver animates child"
       ],
+      "code/test-app/tests/NativeFormTargets.test.tsx": [
+        "the enlarged label activates each compact HTML form control"
+      ],
       "code/test-app/tests/NewInputBasic.test.tsx": [
         "disabled textarea forwards the disabled attribute and is not editable",
         "renders basic input",
@@ -3759,6 +3792,13 @@
         "Popover popup conformance > keeps the popup open when Escape details are canceled",
         "Popover popup conformance > keeps the popup open when focus-outside details are canceled",
         "Popover popup conformance > keeps the popup open when pointer-outside details are canceled"
+      ],
+      "code/test-app/tests/PressTarget.test.tsx": [
+        "activates a compact list item and toast actions by their extended targets",
+        "activates a dialog close and sheet handle by their extended targets",
+        "exposes visible text and explicit names on the interactive elements",
+        "keeps compact visuals and accepts the four corners of the 24 px target",
+        "keeps each control target hittable across the size scale"
       ],
       "code/test-app/tests/ProgramBlockDelivery.test.tsx": [
         "a late code-split chunk does not disturb what the page already resolved",
@@ -4782,6 +4822,9 @@
         "Multi-driver group hover transitions > group hover with css driver uses CSS transitions",
         "Multi-driver group hover transitions > group hover with motion driver animates child"
       ],
+      "code/test-app/tests/NativeFormTargets.test.tsx": [
+        "the enlarged label activates each compact HTML form control"
+      ],
       "code/test-app/tests/NewInputBasic.test.tsx": [
         "disabled textarea forwards the disabled attribute and is not editable",
         "renders basic input",
@@ -4931,6 +4974,13 @@
         "Popover popup conformance > keeps the popup open when Escape details are canceled",
         "Popover popup conformance > keeps the popup open when focus-outside details are canceled",
         "Popover popup conformance > keeps the popup open when pointer-outside details are canceled"
+      ],
+      "code/test-app/tests/PressTarget.test.tsx": [
+        "activates a compact list item and toast actions by their extended targets",
+        "activates a dialog close and sheet handle by their extended targets",
+        "exposes visible text and explicit names on the interactive elements",
+        "keeps compact visuals and accepts the four corners of the 24 px target",
+        "keeps each control target hittable across the size scale"
       ],
       "code/test-app/tests/ProgramBlockDelivery.test.tsx": [
         "a late code-split chunk does not disturb what the page already resolved",
@@ -7645,6 +7695,10 @@
         "web press pairing > a mouse press long after a touch still presses",
         "web press pairing > a tap presses once although the browser echoes it as mouse events"
       ],
+      "code/core/core-test/pressTarget.native.test.tsx": [
+        "a slotted native pressable keeps its larger edge and the measured minimum",
+        "recomputes each hit inset after layout and retains larger caller insets"
+      ],
       "code/core/core-test/programEligibility.native.test.tsx": [
         "a clause on a legacy transform part drops",
         "a shadowColor clause selects a plain native color",
@@ -8509,6 +8563,15 @@
         "no-style-overrides > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <YStack p=\"4\" gap=\"6\" bg=\"blue\" />",
         "no-style-overrides > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <YStack width=\"100%\" />",
         "no-style-overrides > valid > import { Local } from './local'; const a = <Local style={{ padding: 3 }} className=\"x\" />",
+        "require-icon-button-label > invalid > import { Button as Action } from '@thestralui/button'; const a = <Action icon={Pin} />",
+        "require-icon-button-label > invalid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <T.Button aria-label=\" \" iconAfter={Pin}>{/* icon */}</T.Button>",
+        "require-icon-button-label > valid > import { Button } from './local'; const a = <Button icon={Pin} />",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button icon={Pin} aria-label=\"Pin\" />",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button icon={Pin} aria-labelledby={labelId} />",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button icon={Pin} id=\"externally-labelled\" />",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button icon={Pin} {...labels} />",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; const a = <Button icon={Pin}><Text>Pin</Text></Button>",
+        "require-icon-button-label > valid > import { Button, YStack } from 'thestralui'; import * as T from '@thestralui/ui'; function render(Button) { return <Button icon={Pin} /> }",
         "strict-tokens > invalid > createThestralUI({ ...config })",
         "strict-tokens > invalid > createThestralUI({ settings: { allowedStyleValues: 'somewhat-strict' } })",
         "strict-tokens > valid > createThestralUI(config)",
@@ -11350,6 +11413,24 @@
       "code/ui/components-test/Portal.native.test.tsx": [
         "native Portal zIndex > clamps an out-of-range zIndex instead of letting it wrap negative",
         "native Portal zIndex > leaves an in-range zIndex untouched"
+      ],
+      "code/ui/components-test/PressName.native.test.tsx": [
+        "a native press host owns the current visible label and preserves explicit names"
+      ],
+      "code/ui/components-test/PressName.web.test.tsx": [
+        "a custom close caption names its host and a custom glyph uses the localized fallback",
+        "a pressable view exposes its computed name and keyboard activation",
+        "a select trigger uses its contents, explicit label, or associated HTML label",
+        "a slotted press host preserves its name and native link semantics"
+      ],
+      "code/ui/components-test/PressableFamilies.native.test.tsx": [
+        "applies the minimum to measured press hosts at size lg",
+        "applies the minimum to measured press hosts at size md",
+        "applies the minimum to measured press hosts at size sm",
+        "applies the minimum to measured press hosts at size undefined",
+        "applies the minimum to measured press hosts at size xl",
+        "applies the minimum to measured press hosts at size xs",
+        "extends the native press areas of toast actions, close controls, and sheet handles"
       ],
       "code/ui/components-test/RadioGroup.web.test.tsx": [
         "RadioGroup indicator > does not forward theme interaction props to the DOM",

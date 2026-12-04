@@ -276,17 +276,11 @@ function thestraluiAutoUpdate(
       const entry = entries[entries.length - 1]
       if (!entry) return
       const { width, height } = entry.contentRect
-      // skip the initial observe callback so we don't double the initial update
-      if (lastWidth === -1) {
-        lastWidth = width
-        lastHeight = height
-        return
-      }
-      if (width !== lastWidth || height !== lastHeight) {
-        lastWidth = width
-        lastHeight = height
-        update()
-      }
+      // The initial notification supplies the dimensions for subsequent comparisons.
+      const changed = lastWidth !== -1 && (width !== lastWidth || height !== lastHeight)
+      lastWidth = width
+      lastHeight = height
+      if (changed) update()
     })
     ro.observe(floating)
     cleanups.push(() => ro.disconnect())
@@ -294,21 +288,13 @@ function thestraluiAutoUpdate(
 
   // scroll listeners for immediate response (only for real DOM elements)
   const refAncestors = reference instanceof Element ? getOverflowAncestors(reference) : []
-  const ancestors = [...refAncestors, ...getOverflowAncestors(floating)]
-  const uniqueAncestors = [...new Set(ancestors)]
-  for (const ancestor of uniqueAncestors) {
+  for (const ancestor of new Set([...refAncestors, ...getOverflowAncestors(floating)])) {
     ancestor.addEventListener('scroll', update, { passive: true })
+    cleanups.push(() => ancestor.removeEventListener('scroll', update))
   }
 
-  // window resize
   window.addEventListener('resize', update)
-
-  cleanups.push(() => {
-    for (const ancestor of uniqueAncestors) {
-      ancestor.removeEventListener('scroll', update)
-    }
-    window.removeEventListener('resize', update)
-  })
+  cleanups.push(() => window.removeEventListener('resize', update))
 
   return () => cleanups.forEach((fn) => fn())
 }
@@ -342,7 +328,7 @@ export function Popper(props: PopperProps) {
   if (isOpen) {
     middlewareRef.current = [
       // order matters: offset first, then flip, then shift, then arrow
-      typeof offsetOptions !== 'undefined' ? offsetFn(offsetOptions) : (null as any),
+      offsetFn(offsetOptions),
       allowFlip ? flip(typeof allowFlip === 'boolean' ? {} : allowFlip) : (null as any),
       // NOTE: shift's axis terminology is reversed vs flip/offset:
       // for top/bottom placements: mainAxis = horizontal, crossAxis = vertical
@@ -384,23 +370,16 @@ export function Popper(props: PopperProps) {
         ? sizeMiddleware({
             apply({ elements, rects, availableWidth, availableHeight }) {
               const { width: anchorWidth, height: anchorHeight } = rects.reference
-              const contentStyle = elements.floating.style
-              contentStyle.setProperty(
-                '--thestralui-popper-available-width',
-                `${availableWidth}px`
-              )
-              contentStyle.setProperty(
-                '--thestralui-popper-available-height',
-                `${availableHeight}px`
-              )
-              contentStyle.setProperty(
-                '--thestralui-popper-anchor-width',
-                `${anchorWidth}px`
-              )
-              contentStyle.setProperty(
-                '--thestralui-popper-anchor-height',
-                `${anchorHeight}px`
-              )
+              function setSize(name: string, value: number) {
+                elements.floating.style.setProperty(
+                  `--thestralui-popper-${name}`,
+                  `${value}px`
+                )
+              }
+              setSize('available-width', availableWidth)
+              setSize('available-height', availableHeight)
+              setSize('anchor-width', anchorWidth)
+              setSize('anchor-height', anchorHeight)
             },
           })
         : (null as any),
@@ -452,27 +431,19 @@ export function Popper(props: PopperProps) {
 
   useRepositionOnNative(floating.update, passThrough)
 
-  const popperContext = React.useMemo(() => {
-    return {
-      arrowRef: setArrow,
-      arrowStyle: middlewareData.arrow,
-      onArrowSize: setArrowSize,
-      hasFloating: middlewareData.checkFloating?.hasFloating,
-      transformOrigin: middlewareData.transformOrigin as
-        | { x: string; y: string }
-        | undefined,
-      open: !!open,
-      ...floating,
-    } satisfies PopperContextValue
-  }, [
-    open,
-    floating,
-    JSON.stringify(middlewareData.arrow || null),
-    JSON.stringify(middlewareData.transformOrigin || null),
-  ])
-
   return (
-    <PopperProvider scope={scope} {...popperContext}>
+    <PopperProvider
+      scope={scope}
+      arrowRef={setArrow}
+      arrowStyle={middlewareData.arrow}
+      onArrowSize={setArrowSize}
+      hasFloating={middlewareData.checkFloating?.hasFloating}
+      transformOrigin={
+        middlewareData.transformOrigin as PopperContextValue['transformOrigin']
+      }
+      open={!!open}
+      {...floating}
+    >
       {/* reset FloatingOverrideContext so it doesn't leak into nested Poppers —
           each Popper consumes the override for its own useFloating, children
           should not inherit it (e.g. a Menu inside a Tooltip's tree) */}
@@ -494,6 +465,10 @@ export type PopperAnchorExtraProps = {
   scope?: string
 }
 export type PopperAnchorProps = ViewProps
+
+function isAnchorEventPrevented(event: { defaultPrevented?: boolean }) {
+  return event.defaultPrevented || ('isCanceled' in event && event.isCanceled)
+}
 
 export const PopperAnchor = createStyledHOC(
   ThestralUIView,
@@ -522,13 +497,15 @@ export const PopperAnchor = createStyledHOC(
         // recompute position after setting virtual reference
         update()
       }
-    }, [virtualRef])
+    }, [virtualRef, refs, update])
 
     const refProps =
       getReferenceProps?.({
         ...rest,
         ref,
       }) || null
+
+    const interactionProps = refProps ?? rest
 
     // Wrap setReference in startTransition to avoid React #185 (setState during render)
     const safeSetReference = React.useCallback(
@@ -573,9 +550,8 @@ export const PopperAnchor = createStyledHOC(
         ref={composedRefs}
         {...(isScopedWeb && {
           onFocus: (e) => {
-            const focusProps = refProps ?? rest
-            focusProps.onFocus?.(e)
-            if (e.defaultPrevented || ('isCanceled' in e && e.isCanceled)) return
+            interactionProps.onFocus?.(e)
+            if (isAnchorEventPrevented(e)) return
             if (virtualRef) return
 
             // keyboard activation must position against the focused trigger too.
@@ -604,11 +580,10 @@ export const PopperAnchor = createStyledHOC(
               React.isValidElement<ViewProps>(anchorProps.children)
             ) {
               anchorProps.children.props.onPointerEnter?.(e as any)
-              if (e.defaultPrevented || ('isCanceled' in e && e.isCanceled)) return
+              if (isAnchorEventPrevented(e)) return
             }
-            const hoverProps = refProps ?? rest
-            hoverProps.onPointerEnter?.(e)
-            if (e.defaultPrevented || ('isCanceled' in e && e.isCanceled)) return
+            interactionProps.onPointerEnter?.(e)
+            if (isAnchorEventPrevented(e)) return
 
             const el = (e.currentTarget ?? ref.current) as HTMLElement | null
             if (el instanceof HTMLElement) {

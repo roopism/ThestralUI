@@ -102,7 +102,6 @@ const SelectNative = styled(SizableText, {
   borderColor: 'border-color disabled:border-color-disabled',
   borderWidth: 1,
   color: 'color disabled:placeholder-color',
-  outlineWidth: 0,
   userSelect: 'none',
   backgroundImage: `${nativeChevronStroke(45)}, ${nativeChevronStroke(-45)}`,
   backgroundRepeat: 'no-repeat',
@@ -114,7 +113,6 @@ const selectRow = {
   context: SelectContext,
   width: '100%',
   maxWidth: '100%',
-  overflow: 'hidden',
   flexWrap: 'nowrap',
   justifyContent: 'space-between',
   outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
@@ -174,6 +172,7 @@ export const SelectLabel = styled(SelectBehavior.Label, {
 export const SelectItem = styled(SelectBehavior.Item, {
   displayName: 'SelectItem',
   ...selectRow,
+  overflow: 'hidden',
   cursor: 'default',
   outlineOffset: -1,
   borderRadius: 6,

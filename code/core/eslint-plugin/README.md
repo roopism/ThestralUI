@@ -86,6 +86,7 @@ export default [
 | `no-foreign-ui` | React Native UI primitives that ThestralUI replaces (`View`, `Text`, `Pressable`, `TextInput`, …) and imports from other UI kits. `allow` keeps named exceptions; `packages` bans more libraries. |
 | `no-host-elements` | Lowercase JSX such as `<div>` or `<button>`. `allow` lists permitted elements (for example SVG internals). |
 | `no-style-overrides` | `style` and `className` on ThestralUI components, and raw numbers or px/rem/em lengths in spacing props. Use tokens or a variant. |
+| `require-icon-button-label` | An icon-only Button with no visible text or accessible label. Supply an `aria-label` or associate a label with the control. |
 | `strict-tokens` | A `createThestralUI` call whose settings do not set `allowedStyleValues: 'strict'`, the setting that makes only tokens type-check. |
 | `no-glass-in-list` | A `Glass` from `@thestralui/glass` rendered in a list cell: an inline `renderItem`, `renderSectionHeader` or `renderSectionFooter` callback, or a `.map` callback in JSX. Each Glass is its own GPU pass. A warning. |
 | `no-nested-glass` | A `Glass` inside another `Glass` in the same JSX tree. `Glass.Group` is not a Glass and may wrap them. A warning. |

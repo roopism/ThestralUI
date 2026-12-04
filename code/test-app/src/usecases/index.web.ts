@@ -128,6 +128,9 @@ const loaders: Record<string, () => ComponentType<any>> = {
   CompilerTernaryActive: () => require('./CompilerTernaryActive').CompilerTernaryActive,
   ComplexVariants: () => require('./ComplexVariants').ComplexVariants,
   ControlSizesCase: () => require('./ControlSizesCase').ControlSizesCase,
+  PressTargetCase: () => require('./PressTargetCase').PressTargetCase,
+  NativeFormTargetsCase: () => require('./NativeFormTargetsCase').NativeFormTargetsCase,
+  PressPartsCase: () => require('./PressPartsCase').PressPartsCase,
   CrashAdaptSheet: () => require('./CrashAdaptSheet').CrashAdaptSheet,
   CustomStyledAnimatedPopover: () =>
     require('./CustomStyledAnimatedPopover').CustomStyledAnimatedPopover,

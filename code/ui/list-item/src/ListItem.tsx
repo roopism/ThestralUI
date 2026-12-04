@@ -13,6 +13,7 @@ import {
   View,
 } from '@thestralui/web'
 import type { FunctionComponent, JSX, ReactNode } from 'react'
+import { useId } from 'react'
 
 type IconProp = JSX.Element | FunctionComponent<{ color?: any; size?: any }> | null
 
@@ -45,7 +46,6 @@ export const ListItemFrame = styled(View, {
   flexWrap: 'nowrap',
   width: '100%',
   maxWidth: '100%',
-  overflow: 'hidden',
   flexDirection: 'row',
 
   variants: {
@@ -155,6 +155,13 @@ export function useListItem<Props extends ListItemBehaviorProps>(
     ...frameProps
   } = listItemProps
   const { noTextWrap, textProps, ...textStyleProps } = wrappedTextProps
+  const host: GetProps<typeof ListItemFrame> = frameProps
+  const fallbackId = useId()
+  const nameFromContents =
+    process.env.THESTRALUI_TARGET === 'web' &&
+    (host.onPress || host.onClick || host.onLongPress) &&
+    !host['aria-label'] &&
+    !host['aria-labelledby']
 
   // the frame publishes size and color to every part below it, but an `icon`
   // prop is themed here, before the frame renders, so it reads them itself
@@ -176,6 +183,10 @@ export function useListItem<Props extends ListItemBehaviorProps>(
   return {
     props: {
       ...frameProps,
+      ...(nameFromContents && {
+        id: host.id ?? fallbackId,
+        'aria-labelledby': host.id ?? fallbackId,
+      }),
       color: propsIn.color,
       children: (
         <>

@@ -151,70 +151,48 @@ function useAssociation(prefix: string, parent?: AssociationContextValue | null)
   const messagesRef = React.useRef(new Map<symbol, { id: string; text?: string }>())
   const [, update] = React.useReducer((value) => value + 1, 0)
 
-  const registerControlId = React.useCallback((id: string) => {
+  function register<T>(entries: Map<symbol, T>, value: T) {
     const source = Symbol()
-    controlIdsRef.current.set(source, id)
+    entries.set(source, value)
     update()
     return () => {
-      controlIdsRef.current.delete(source)
+      entries.delete(source)
       update()
     }
-  }, [])
+  }
 
-  const registerLabel = React.useCallback((id: string, text?: string) => {
-    const source = Symbol()
-    labelsRef.current.set(source, { id, text })
-    update()
-    return () => {
-      labelsRef.current.delete(source)
-      update()
-    }
-  }, [])
-
-  const registerMessage = React.useCallback((id: string, text?: string) => {
-    const source = Symbol()
-    messagesRef.current.set(source, { id, text })
-    update()
-    return () => {
-      messagesRef.current.delete(source)
-      update()
-    }
-  }, [])
+  const registerControlId = React.useCallback(
+    (id: string) => register(controlIdsRef.current, id),
+    []
+  )
+  const registerLabel = React.useCallback(
+    (id: string, text?: string) => register(labelsRef.current, { id, text }),
+    []
+  )
+  const registerMessage = React.useCallback(
+    (id: string, text?: string) => register(messagesRef.current, { id, text }),
+    []
+  )
 
   const controlId = Array.from(controlIdsRef.current.values()).at(-1) ?? defaultControlId
   const label = Array.from(labelsRef.current.values()).at(-1)
   const messages = Array.from(messagesRef.current.values())
 
-  return React.useMemo<AssociationContextValue>(
-    () => ({
-      controlId,
-      labelId: [parent?.labelId, label?.id].filter(Boolean).join(' ') || undefined,
-      labelText: [parent?.labelText, label?.text].filter(Boolean).join(' ') || undefined,
-      messageIds: Array.from(
-        new Set([...(parent?.messageIds ?? []), ...messages.map((message) => message.id)])
-      ),
-      messageTexts: [
-        ...(parent?.messageTexts ?? []),
-        ...messages.flatMap((message) => (message.text ? [message.text] : [])),
-      ],
-      registerControlId,
-      registerLabel,
-      registerMessage,
-    }),
-    [
-      controlId,
-      label?.id,
-      label?.text,
-      messages,
-      parent?.labelId,
-      parent?.labelText,
-      parent?.messageIds,
-      parent?.messageTexts,
-      registerControlId,
-      registerLabel,
-      registerMessage,
-    ]
-  )
+  return {
+    controlId,
+    labelId: [parent?.labelId, label?.id].filter(Boolean).join(' ') || undefined,
+    labelText: [parent?.labelText, label?.text].filter(Boolean).join(' ') || undefined,
+    messageIds: Array.from(
+      new Set([...(parent?.messageIds ?? []), ...messages.map((message) => message.id)])
+    ),
+    messageTexts: [
+      ...(parent?.messageTexts ?? []),
+      ...messages.flatMap((message) => (message.text ? [message.text] : [])),
+    ],
+    registerControlId,
+    registerLabel,
+    registerMessage,
+  } satisfies AssociationContextValue
 }
 
 function getStyleState(state: FieldState, disabled = state.disabled): FieldStyleState {
@@ -251,6 +229,8 @@ function useControlContext(
   itemDisabled = false,
   isItem = false
 ) {
+  const { registerControlId } = association
+  const { registerControl: registerWithRoot } = root
   const disabled = root.state.disabled || itemDisabled
   const controlIdRef = React.useRef(association.controlId)
   const registrationDisabledRef = React.useRef(root.rootDisabled || itemDisabled)
@@ -259,7 +239,7 @@ function useControlContext(
   const registerControl = React.useCallback(
     (registration: FieldControlRegistration) => {
       const id = registration.id ?? controlIdRef.current
-      const unregisterId = association.registerControlId(id)
+      const unregisterId = registerControlId(id)
       const nextRegistration = {
         ...registration,
         id,
@@ -267,14 +247,14 @@ function useControlContext(
           return registrationDisabledRef.current || registration.disabled
         },
       }
-      const unregisterControl = root.registerControl(nextRegistration, !isItem)
+      const unregisterControl = registerWithRoot(nextRegistration, !isItem)
 
       return () => {
         unregisterControl()
         unregisterId()
       }
     },
-    [association.registerControlId, isItem, root.registerControl]
+    [registerControlId, registerWithRoot, isItem]
   )
 
   return React.useMemo<FieldControlContextValue>(

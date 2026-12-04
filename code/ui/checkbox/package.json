@@ -35,6 +35,7 @@
   "dependencies": {
     "@thestralui/checkbox-headless": "workspace:*",
     "@thestralui/core": "workspace:*",
+    "@thestralui/label": "workspace:*",
     "@thestralui/focusable": "workspace:*",
     "@thestralui/use-controllable-state": "workspace:*"
   },

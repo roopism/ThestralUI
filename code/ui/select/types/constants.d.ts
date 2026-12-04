@@ -5,4 +5,5 @@ export declare const SCROLL_ARROW_THRESHOLD = 8;
 export declare const MIN_HEIGHT = 80;
 export declare const FALLBACK_THRESHOLD = 16;
 export declare const VIEWPORT_NAME = "SelectViewport";
+export declare const isWeb: boolean;
 //# sourceMappingURL=constants.d.ts.map

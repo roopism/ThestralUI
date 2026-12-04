@@ -17,6 +17,7 @@ import {
   noHostElements,
   noNestedGlass,
   noStyleOverrides,
+  requireIconButtonLabel,
   strictTokens,
 } from './guard'
 
@@ -120,6 +121,7 @@ export interface ThestralUIGuardRules {
   'no-host-elements': Rule.RuleModule
   'no-nested-glass': Rule.RuleModule
   'no-style-overrides': Rule.RuleModule
+  'require-icon-button-label': Rule.RuleModule
   'strict-tokens': Rule.RuleModule
 }
 
@@ -137,6 +139,7 @@ export const rules: ThestralUIEslintRules & ThestralUIGuardRules = {
   'no-host-elements': noHostElements,
   'no-nested-glass': noNestedGlass,
   'no-style-overrides': noStyleOverrides,
+  'require-icon-button-label': requireIconButtonLabel,
   'strict-tokens': strictTokens,
 }
 
@@ -162,6 +165,7 @@ export const configs: { app: ThestralUIEslintConfig } = {
       'thestralui/no-foreign-ui': 'error',
       'thestralui/no-host-elements': 'error',
       'thestralui/no-style-overrides': 'error',
+      'thestralui/require-icon-button-label': 'error',
       'thestralui/strict-tokens': 'error',
       'thestralui/no-glass-in-list': 'warn',
       'thestralui/no-nested-glass': 'warn',

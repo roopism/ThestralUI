@@ -1,5 +1,6 @@
 import { composeRefs } from '@thestralui/compose-refs'
 import { composeEventHandlers } from '@thestralui/helpers'
+import { mergeHitSlop } from './pressTarget'
 
 const isEventHandler = /^on[A-Z]/
 
@@ -24,6 +25,12 @@ export function mergeSlotStyleProps(
     if (key === 'style') {
       base.style =
         baseVal && overlayVal ? { ...baseVal, ...overlayVal } : overlayVal || baseVal
+    } else if (
+      process.env.THESTRALUI_TARGET === 'native' &&
+      key === 'hitSlop' &&
+      baseVal != null
+    ) {
+      base.hitSlop = mergeHitSlop(baseVal, overlayVal)
     } else if (key === 'className') {
       base.className =
         baseVal && overlayVal ? `${baseVal} ${overlayVal}` : overlayVal || baseVal

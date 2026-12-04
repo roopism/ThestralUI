@@ -1,10 +1,12 @@
-import { AdaptCapabilities, useAdaptContext, useAdaptIsActive } from '@thestralui/adapt'
+import { AdaptCapabilities, useAdaptContext } from '@thestralui/adapt'
 import { useComposedRefs } from '@thestralui/compose-refs'
 import { isWeb } from '@thestralui/constants'
 import {
   createRefComponent,
   createStyledHOC,
   styled,
+  getPressLabelProps,
+  useMessages,
   View,
   type GetProps,
   type ThestralUIElement,
@@ -17,7 +19,7 @@ import { XStack, YStack } from '@thestralui/stacks'
 import { useDidFinishSSR } from '@thestralui/use-did-finish-ssr'
 import { StackZIndexContext } from '@thestralui/z-index-stack'
 import type { FunctionComponent, Ref } from 'react'
-import { useContext, useEffect, useMemo, useRef } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import type { ViewInstance as RNView } from '@thestralui/react-native-types'
 import {
   SHEET_BACKGROUND_NAME,
@@ -51,21 +53,19 @@ type SheetViewProps<ExtraProps extends object = {}> = SheetScopedProps<
   GetProps<typeof View> & SheetStyleShorthandProps & ExtraProps
 >
 
+const openPointerEvents = {
+  open: {
+    true: { pointerEvents: 'auto' },
+    false: { pointerEvents: 'none' },
+  },
+} as const
+
 const SheetHandleFrame = styled(XStack, {
   displayName: SHEET_HANDLE_NAME,
 
   // the behavior Handle ships no opacity rules; open/close aesthetics (fade in
   // when open, dim when idle) live in the copied skin. see the canonical skin.
-  variants: {
-    open: {
-      true: {
-        pointerEvents: 'auto',
-      },
-      false: {
-        pointerEvents: 'none',
-      },
-    },
-  } as const,
+  variants: openPointerEvents,
 })
 
 const SheetOverlayFrame = styled(YStack, {
@@ -75,16 +75,7 @@ const SheetOverlayFrame = styled(YStack, {
   zIndex: 100_000 - 1,
   pointerEvents: 'auto',
 
-  variants: {
-    open: {
-      true: {
-        pointerEvents: 'auto',
-      },
-      false: {
-        pointerEvents: 'none',
-      },
-    },
-  } as const,
+  variants: openPointerEvents,
 })
 
 Object.assign(SheetOverlayFrame.staticConfig, { [SHEET_OVERLAY_MARKER]: true })
@@ -112,6 +103,7 @@ export const SheetHandle = createStyledHOC(
   (propsIn: SheetScopedProps<{}>, forwardedRef) => {
     const { scope, ...props }: SheetViewProps = propsIn
     const context = useSheetContext(scope)
+    const messages = useMessages()
     const composedRef = useComposedRefs<ThestralUIElement>(
       context.handleRef,
       forwardedRef
@@ -134,6 +126,8 @@ export const SheetHandle = createStyledHOC(
     return (
       <SheetHandleFrame
         ref={composedRef}
+        role={isWeb ? undefined : 'button'}
+        {...getPressLabelProps(props.children, messages['sheet.handle'])}
         onPressIn={() => {
           wasDraggingRef.current = false
         }}
@@ -223,67 +217,40 @@ export const SheetContainer = createStyledHOC(
       }
     }, [open, frameSize])
 
-    const sheetContents = useMemo(() => {
-      if (context.onlyShowContainer) {
-        return (
-          <SheetContainerFrame
-            ref={composedContentRef}
-            flex={hasFit ? 0 : 1}
-            flexBasis={hasFit ? 'auto' : undefined}
-            maxHeight={hasFit ? undefined : '100%'}
-            pointerEvents={open ? 'auto' : 'none'}
-            data-state={open ? 'open' : 'closed'}
-            {...props}
-            onLayout={composeEventHandlers(props.onLayout, (event) => {
-              context.setFrameSize(event.nativeEvent.layout.height)
-            })}
-          >
-            <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
-              {children}
-            </StackZIndexContext>
-          </SheetContainerFrame>
-        )
-      }
-      const shouldUseFixedHeight = hasFit && !open && stableFrameSize.current
+    const onlyContainer = context.onlyShowContainer
+    const height = onlyContainer
+      ? undefined
+      : hasFit
+        ? open
+          ? undefined
+          : stableFrameSize.current || undefined
+        : frameSize
+    const sheetContents = (
+      <SheetContainerFrame
+        ref={composedContentRef}
+        flex={hasFit && (open || onlyContainer) ? 0 : 1}
+        flexBasis={hasFit ? 'auto' : undefined}
+        maxHeight={onlyContainer && hasFit ? undefined : '100%'}
+        height={height}
+        pointerEvents={open ? 'auto' : 'none'}
+        data-state={open ? 'open' : 'closed'}
+        {...props}
+        {...(onlyContainer && {
+          onLayout: composeEventHandlers(props.onLayout, (event) => {
+            context.setFrameSize(event.nativeEvent.layout.height)
+          }),
+        })}
+      >
+        <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
+          {children}
+        </StackZIndexContext>
+        {!onlyContainer && adjustPaddingForOffscreenContent && (
+          <View data-sheet-offscreen-pad height={offscreenSize} width="100%" />
+        )}
+      </SheetContainerFrame>
+    )
 
-      return (
-        <SheetContainerFrame
-          ref={composedContentRef}
-          flex={hasFit && open ? 0 : 1}
-          flexBasis={hasFit ? 'auto' : undefined}
-          maxHeight="100%"
-          height={
-            shouldUseFixedHeight
-              ? stableFrameSize.current
-              : hasFit
-                ? undefined
-                : frameSize
-          }
-          pointerEvents={open ? 'auto' : 'none'}
-          data-state={open ? 'open' : 'closed'}
-          {...props}
-        >
-          <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
-            {children}
-          </StackZIndexContext>
-
-          {adjustPaddingForOffscreenContent && (
-            <View data-sheet-offscreen-pad height={offscreenSize} width="100%" />
-          )}
-        </SheetContainerFrame>
-      )
-    }, [
-      open,
-      props,
-      frameSize,
-      offscreenSize,
-      adjustPaddingForOffscreenContent,
-      hasFit,
-      context.onlyShowContainer,
-      context.setFrameSize,
-    ])
-
-    if (context.onlyShowContainer) return sheetContents
+    if (onlyContainer) return sheetContents
 
     return (
       <RemoveScroll enabled={!context.disableRemoveScroll && context.open}>
@@ -329,14 +296,9 @@ export const SheetBackground = createStyledHOC(
 export const SheetRoot = createRefComponent<RNView, SheetProps>(
   function SheetRoot(props, ref) {
     const hydrated = useDidFinishSSR()
-    const isAdapted = useAdaptIsActive()
     const adaptContext = useAdaptContext()
     const { isShowingNonSheet } = useSheetController(props.scope)
-    const shouldUseAdapt = Boolean(
-      adaptContext.open !== undefined || adaptContext.onOpenChange
-    )
-    const isShowingAdaptNonSheet =
-      shouldUseAdapt && !adaptContext.active && adaptContext.open
+    const isShowingAdaptNonSheet = !adaptContext.active && adaptContext.open
 
     const nativeImplementation =
       props.native === true ||
@@ -351,7 +313,7 @@ export const SheetRoot = createRefComponent<RNView, SheetProps>(
 
     const implementation = <SheetImplementation ref={ref} {...props} />
 
-    return isAdapted ? (
+    return adaptContext.active ? (
       <AdaptCapabilities scroll overlay dismiss>
         {implementation}
       </AdaptCapabilities>

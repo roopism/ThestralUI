@@ -2418,6 +2418,7 @@
         "@thestralui/checkbox-headless": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/focusable": "workspace:*",
+        "@thestralui/label": "workspace:*",
         "@thestralui/use-controllable-state": "workspace:*",
       },
       "devDependencies": {
@@ -2829,7 +2830,6 @@
         "@thestralui/constants": "workspace:*",
         "@thestralui/create-context": "workspace:*",
         "@thestralui/focusable": "workspace:*",
-        "@thestralui/get-font-sized": "workspace:*",
         "@thestralui/text": "workspace:*",
         "@thestralui/web": "workspace:*",
       },
@@ -3043,6 +3043,7 @@
       "version": "4.0.0",
       "dependencies": {
         "@thestralui/core": "workspace:*",
+        "@thestralui/label": "workspace:*",
         "@thestralui/radio-headless": "workspace:*",
         "@thestralui/roving-focus": "workspace:*",
       },
@@ -3110,7 +3111,6 @@
       "version": "3.3.3",
       "dependencies": {
         "@thestralui/collection": "workspace:*",
-        "@thestralui/compose-refs": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/create-context": "workspace:*",
@@ -3161,6 +3161,7 @@
         "@thestralui/focusable": "workspace:*",
         "@thestralui/get-token": "workspace:*",
         "@thestralui/helpers": "workspace:*",
+        "@thestralui/label": "workspace:*",
         "@thestralui/list-item": "workspace:*",
         "@thestralui/native": "workspace:*",
         "@thestralui/portal": "workspace:*",

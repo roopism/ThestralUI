@@ -11,14 +11,12 @@ export function composeEventHandlers<E extends Events>(
     return next || og || undefined
   }
   return (event: E) => {
-    og?.(event)
-    const isPrevented =
-      !!event &&
-      typeof event === 'object' &&
-      (('defaultPrevented' in event && Boolean(event.defaultPrevented)) ||
-        ('isCanceled' in event && Boolean(event.isCanceled)))
-    if (!event || !checkDefaultPrevented || !isPrevented) {
-      return next?.(event)
+    og(event)
+    const state = event as { defaultPrevented?: boolean; isCanceled?: boolean }
+    const prevented =
+      event && typeof event === 'object' && (state.defaultPrevented || state.isCanceled)
+    if (!checkDefaultPrevented || !prevented) {
+      return next(event)
     }
   }
 }

@@ -110,14 +110,19 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
     ]
 
     const panGestureRef = gestureContext?.panGestureRef
-    const { ScrollView: RNGHScrollView } = getGestureHandlerState()
-    const useRNGHScrollView = isGestureHandlerEnabled() && RNGHScrollView && panGestureRef
+    const { enabled, ScrollView: RNGHScrollView } = getGestureHandlerState()
+    const nativeScroll = enabled && RNGHScrollView && panGestureRef
+    const Component = nativeScroll ? (RNGHScrollView as typeof ScrollView) : ScrollView
 
     // RNGH scroll locking state
     const currentScrollOffset = useRef(0)
     const lastEmittedScrollOffset = useRef(0)
-    const lockedScrollY = useRef(0)
     const focusedInputScrollFrame = useRef(0)
+
+    const forceScrollTo = (y: number) => {
+      scrollRef.current?.scrollTo?.({ x: 0, y, animated: false })
+      currentScrollOffset.current = y
+    }
 
     const setScrollEnabled = (next: boolean, lockTo?: number) => {
       if (!next) {
@@ -126,25 +131,15 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
           return
         }
         scrollBridge.enabled = false
-        lockedScrollY.current = lockY
         scrollBridge.scrollLockY = lockY
-        if (currentScrollOffset.current !== lockY) {
-          scrollRef.current?.scrollTo?.({ x: 0, y: lockY, animated: false })
-          currentScrollOffset.current = lockY
-        }
+        if (currentScrollOffset.current !== lockY) forceScrollTo(lockY)
       } else {
         if (scrollBridge.enabled === true && scrollBridge.scrollLockY === undefined) {
           return
         }
         scrollBridge.enabled = true
-        lockedScrollY.current = currentScrollOffset.current
         scrollBridge.scrollLockY = undefined
       }
-    }
-
-    const forceScrollTo = (y: number) => {
-      scrollRef.current?.scrollTo?.({ x: 0, y, animated: false })
-      currentScrollOffset.current = y
     }
 
     const emitManualScroll = React.useCallback(
@@ -254,12 +249,6 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
       }
     }
 
-    // track the fit height for the scrollable-content check. the keyboard-freeze
-    // height is supplied by the sheet (frozenFrameHeight), not derived here.
-    const recordFitHeight = (height: number) => {
-      parentHeight.current = height
-    }
-
     useEffect(() => {
       scrollBridge.hasScrollableContent = hasScrollableContent
     }, [hasScrollableContent])
@@ -299,93 +288,55 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
       </View>
     )
 
-    // RNGH ScrollView path
-    if (useRNGHScrollView && RNGHScrollView && panGestureRef) {
-      const RNGHComponent = RNGHScrollView as any
-      return (
-        <RNGHComponent
-          ref={composeRefs(scrollRef as any, ref)}
-          style={[fitSizingProps, ...scrollViewStyle]}
-          scrollEventThrottle={1}
-          scrollEnabled={scrollEnabled}
-          simultaneousHandlers={[panGestureRef]}
-          onLayout={(e: any) => {
-            recordFitHeight(Math.ceil(e.nativeEvent.layout.height))
-            updateScrollable()
-          }}
-          onScroll={(e: any) => {
-            const { y } = e.nativeEvent.contentOffset
-            currentScrollOffset.current = y
-
-            if (scrollBridge.scrollLockY !== undefined) {
-              if (y !== scrollBridge.scrollLockY) {
-                scrollRef.current?.scrollTo?.({
-                  x: 0,
-                  y: scrollBridge.scrollLockY,
-                  animated: false,
-                })
-              }
-              currentScrollOffset.current = scrollBridge.scrollLockY
-              scrollBridge.y = scrollBridge.scrollLockY
-              if (lastEmittedScrollOffset.current !== scrollBridge.scrollLockY) {
-                lastEmittedScrollOffset.current = scrollBridge.scrollLockY
-                onScroll?.({
-                  ...e,
-                  nativeEvent: {
-                    ...e.nativeEvent,
-                    contentOffset: {
-                      ...e.nativeEvent.contentOffset,
-                      y: scrollBridge.scrollLockY,
-                    },
-                  },
-                })
-              }
-              return
-            }
-
-            scrollBridge.y = y
-            if (y > 0) scrollBridge.scrollStartY = -1
-            lastEmittedScrollOffset.current = y
-            onScroll?.(e)
-          }}
-          contentContainerStyle={contentContainerStyle}
-          bounces={false}
-          keyboardShouldPersistTaps="always"
-          keyboardDismissMode="none"
-          {...props}
-        >
-          {contentWrapper}
-        </RNGHComponent>
-      )
-    }
-
-    // fallback ScrollView with platform-specific gesture props
     return (
-      <ScrollView
-        {...fitSizingProps}
-        onLayout={(e) => {
-          recordFitHeight(Math.ceil(e.nativeEvent.layout.height))
-          updateScrollable()
-        }}
+      <Component
+        {...(nativeScroll
+          ? {
+              simultaneousHandlers: [panGestureRef],
+              bounces: false,
+              keyboardShouldPersistTaps: 'always' as const,
+              keyboardDismissMode: 'none' as const,
+            }
+          : { ...fitSizingProps, className: '_ovs-contain', ...gestureProps })}
         ref={composeRefs(scrollRef as any, ref)}
         scrollEventThrottle={1}
-        className="_ovs-contain"
         scrollEnabled={scrollEnabled}
-        onScroll={(e) => {
-          const { y } = e.nativeEvent.contentOffset
+        contentContainerStyle={contentContainerStyle}
+        onLayout={(event) => {
+          parentHeight.current = Math.ceil(event.nativeEvent.layout.height)
+          updateScrollable()
+        }}
+        onScroll={(event) => {
+          const { y } = event.nativeEvent.contentOffset
           currentScrollOffset.current = y
+
+          const locked = scrollBridge.scrollLockY
+          if (nativeScroll && locked !== undefined) {
+            if (y !== locked) forceScrollTo(locked)
+            scrollBridge.y = locked
+            if (lastEmittedScrollOffset.current !== locked) {
+              lastEmittedScrollOffset.current = locked
+              onScroll?.({
+                ...event,
+                nativeEvent: {
+                  ...event.nativeEvent,
+                  contentOffset: { ...event.nativeEvent.contentOffset, y: locked },
+                },
+              })
+            }
+            return
+          }
+
           scrollBridge.y = y
           if (y > 0) scrollBridge.scrollStartY = -1
           lastEmittedScrollOffset.current = y
-          onScroll?.(e)
+          onScroll?.(event)
         }}
-        contentContainerStyle={contentContainerStyle}
-        {...gestureProps}
         {...props}
-        style={scrollViewStyle}
+        style={nativeScroll ? [fitSizingProps, ...scrollViewStyle] : scrollViewStyle}
       >
         {contentWrapper}
-      </ScrollView>
+      </Component>
     )
   }
 )

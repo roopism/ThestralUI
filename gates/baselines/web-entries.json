@@ -9,19 +9,19 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "99ca8cb11e33caec8a91ce66345212d3875bca5e6e876afef878f195ea034f2b",
+      "fingerprint": "a755904fc0d18d40530b0a5b7ebea57075aa559bc0cbe5995c459e788dd5c3b2",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/adapt adds 2146 B over styled View in the primitives band. The adaptation entry includes portal and stacking integration.",
+      "reason": "@thestralui/adapt adds 2074 B over styled View in the primitives band. The adaptation entry includes portal and stacking integration.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "129c7e3b1aee7ae3ab41739d327da319fdc505289f633ec9d148f21f6b6067a0",
+      "fingerprint": "1041390ed67372c73ac7a153d4a315aa8b718eebdafc0295d48b78bf5f25505a",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/alert-dialog adds 13975 B over styled View in the overlays band. The alert dialog entry includes dialog focus, portal and dismissal behavior.",
+      "reason": "@thestralui/alert-dialog adds 13919 B over styled View in the overlays band. The alert dialog entry includes dialog focus, portal and dismissal behavior.",
       "expires": "2027-03-01"
     },
     {
@@ -49,11 +49,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8062f6494fec6012d6120d8b3dae5a0810a9cb58d6b478e3397aa2341b56cb35",
+      "fingerprint": "5405c855acc45a61650badabb3a4c80fb6cbe161c6cad01d2e0aa7a448658b6c",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/dialog adds 13298 B over styled View in the overlays band. The dialog includes portal mounting, focus containment and sheet adaptation.",
+      "reason": "@thestralui/dialog adds 13287 B over styled View in the overlays band. The dialog includes portal mounting, focus containment and sheet adaptation.",
       "expires": "2027-03-01"
     },
     {
@@ -65,11 +65,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f7ae036259334986b4af451cb12b5189e57e4e7f096f21460659c42b750cdfba",
+      "fingerprint": "7f269e54d457f3ddbb92bece3302c1c3a6fd2db9a767f10af2cec31e2d494d64",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/label adds 1605 B over styled View in the primitives band. The label includes text sizing and control focus association.",
+      "reason": "@thestralui/label adds 1592 B over styled View in the primitives band. The label includes text sizing and control focus association.",
       "expires": "2027-03-01"
     },
     {
@@ -97,11 +97,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b4140849cd0d4fe398701d236fde08669460a3886253b8f1441e9882cf0896ec",
+      "fingerprint": "ac1e564570cd32b4c7ffe9893b72ce9b8d01efd135bc875b0e9df114fb8e73a5",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/radio-headless adds 1905 B over styled View in the primitives band. The radio control includes checked state, label association and form integration.",
+      "reason": "@thestralui/radio-headless adds 1873 B over styled View in the primitives band. The radio control includes checked state, label association and form integration.",
       "expires": "2027-03-01"
     },
     {
@@ -113,11 +113,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "82a85a43581f3d16164a644fdd4a74a6e130e55167d813b283e49d05be52779d",
+      "fingerprint": "e4c339cb3aca1b20f11628587abb279618bb1d306211d17fb334a3c46a3eea45",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/sheet adds 24752 B over styled View in the heavy band. The sheet includes its gesture controller, scrolling and portal integration.",
+      "reason": "@thestralui/sheet adds 24745 B over styled View in the heavy band. The sheet includes its gesture controller, scrolling and portal integration.",
       "expires": "2027-03-01"
     },
     {
@@ -129,11 +129,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ef29a608ecfdd46d455781c666600a8306d33f69e061d483a92eb81edb440758",
+      "fingerprint": "3b895735016c24121fcf5a1abd8bfdd88cba5be4d9c8e28ef08d9c3a95f4535f",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs-headless adds 1180 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
+      "reason": "@thestralui/tabs-headless adds 1164 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
       "expires": "2027-03-01"
     },
     {

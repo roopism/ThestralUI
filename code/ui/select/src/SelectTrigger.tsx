@@ -1,23 +1,21 @@
 import { useComposedRefs } from '@thestralui/compose-refs'
-import { isWeb as runtimeIsWeb } from '@thestralui/constants'
 import {
   createChangeEventDetails,
   createStyledHOC,
   styled,
+  Text,
   View,
   type GetProps,
 } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
+import { LabelFrame } from '@thestralui/label'
 import * as React from 'react'
 
 import { useSelectContext, useSelectItemParentContext } from './context'
+import { isWeb } from './constants'
 import type { SelectOpenChangeDetails, SelectScopedProps } from './types'
 
 const TRIGGER_NAME = 'SelectTrigger'
-const isWeb =
-  process.env.THESTRALUI_TARGET === 'web' ||
-  (process.env.THESTRALUI_TARGET !== 'native' && runtimeIsWeb)
-
 export const SelectTriggerFrame = styled(View, {
   displayName: TRIGGER_NAME,
   alignItems: 'center',
@@ -34,15 +32,37 @@ export const SelectTrigger = createStyledHOC(
     const { scope, disabled = false, ...triggerProps } = props
     const context = useSelectContext(scope)
     const itemParentContext = useSelectItemParentContext(scope)
+    const labelId = React.useId()
+    const [button, setButton] = React.useState<React.ComponentRef<
+      typeof SelectTriggerFrame
+    > | null>(null)
     const composedRefs = useComposedRefs(
       forwardedRef,
-      context.floatingContext?.refs.setReference as any
+      context.floatingContext?.refs.setReference as any,
+      isWeb ? setButton : undefined
     )
     // whether the press in flight began as a touch, so its click opens
     const pressIsTouch = React.useRef(false)
 
     if (itemParentContext.shouldRenderWebNative) {
-      return null
+      const labelledBy =
+        triggerProps['aria-labelledby'] ?? triggerProps.accessibilityLabelledBy
+      return (
+        <LabelFrame
+          id={triggerProps.id === itemParentContext.id ? undefined : triggerProps.id}
+          position="absolute"
+          width={1}
+          height={1}
+          overflow="hidden"
+          clipPath="inset(50%)"
+          htmlFor={itemParentContext.id}
+          aria-labelledby={Array.isArray(labelledBy) ? labelledBy.join(' ') : labelledBy}
+        >
+          {triggerProps['aria-label'] ??
+            triggerProps.accessibilityLabel ??
+            triggerProps.children}
+        </LabelFrame>
+      )
     }
 
     const toggleOpen = (
@@ -109,11 +129,38 @@ export const SelectTrigger = createStyledHOC(
             ),
           }
 
+    let children = triggerProps.children
+    const slot =
+      triggerProps.asChild &&
+      React.isValidElement<{ children?: React.ReactNode; 'aria-label'?: string }>(
+        children
+      )
+        ? children
+        : null
+    const labelContents = slot ? slot.props.children : children
+    const label =
+      isWeb && labelContents != null ? (
+        <Text id={labelId} display="contents">
+          {labelContents}
+        </Text>
+      ) : null
+    if (label) children = slot ? React.cloneElement(slot, undefined, label) : label
+
     return (
       <SelectTriggerFrame
         accessible={isWeb ? undefined : true}
+        render="button"
         type="button"
+        tabIndex={isWeb && disabled ? -1 : undefined}
         id={itemParentContext.id}
+        aria-labelledby={
+          label &&
+          !triggerProps['aria-label'] &&
+          !slot?.props['aria-label'] &&
+          !(button as HTMLButtonElement | null)?.labels?.length
+            ? labelId
+            : undefined
+        }
         role="combobox"
         aria-haspopup="listbox"
         aria-expanded={context.open}
@@ -127,13 +174,11 @@ export const SelectTrigger = createStyledHOC(
         dir={context.dir}
         disabled={disabled}
         data-disabled={disabled ? '' : undefined}
-        // like Button: the frame's render element hides its <button> tag from the
-        // core disabled mapping, so a disabled trigger renders a plain 'button' tag that the
-        // core maps to a native disabled button
-        {...(isWeb && disabled && { render: 'button', type: 'button', tabIndex: -1 })}
         {...interactionProps}
         ref={composedRefs}
-      />
+      >
+        {children}
+      </SelectTriggerFrame>
     )
   }
 )

@@ -37,7 +37,6 @@
     "@thestralui/constants": "workspace:*",
     "@thestralui/create-context": "workspace:*",
     "@thestralui/focusable": "workspace:*",
-    "@thestralui/get-font-sized": "workspace:*",
     "@thestralui/text": "workspace:*",
     "@thestralui/web": "workspace:*"
   },
