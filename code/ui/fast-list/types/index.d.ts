@@ -1,3 +1,3 @@
-export { FastList } from './FastList.js';
-export type { FastListProps, FastListRef } from './shared.js';
+export { FastList } from './FastList';
+export type { FastListProps, FastListRef } from './shared';
 //# sourceMappingURL=index.d.ts.map

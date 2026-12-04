@@ -30,7 +30,7 @@ export declare function useListDefaults<Item>({ ref, horizontal, ItemSeparatorCo
     refreshing?: boolean;
     ref: (node: FastListRef | null) => void;
     horizontal: boolean | undefined;
-    estimatedItemSize: any;
+    estimatedItemSize: number;
     ItemSeparatorComponent: import("react").ComponentType<{
         leadingItem: Item;
     }> | undefined;

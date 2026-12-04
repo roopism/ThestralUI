@@ -14,10 +14,13 @@ const reader = vi.hoisted(() => ({
 vi.mock('@legendapp/list/react-native', () => ({
   LegendList: (props: {
     ItemSeparatorComponent?: React.ComponentType<{ leadingItem: string }>
+    data: string[]
+    renderItem: (info: { item: string; index: number }) => React.ReactNode
   }) =>
     createElement(
       'LegendList',
       props,
+      props.renderItem({ item: props.data[0], index: 0 }),
       props.ItemSeparatorComponent
         ? createElement(props.ItemSeparatorComponent, { leadingItem: 'first' })
         : null
@@ -87,8 +90,9 @@ test('resolves sizing, separators and indicators through the active theme', asyn
   expect(list.ItemSeparatorComponent).toEqual(expect.any(Function))
   expect(list.indicatorStyle).toBe('black')
   const separatorStyle = () => {
-    const node = tree!.root.find(
-      (node) => String(node.type) === 'View' && node.props.style
+    const node = tree!.root.find((node) =>
+      String(node.type) === 'View' && node.props.accessible === false &&
+      [node.props.style].flat(Infinity).some((style) => style?.backgroundColor)
     )
     return Object.assign({}, ...[node.props.style].flat(Infinity))
   }

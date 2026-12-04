@@ -69,11 +69,18 @@ test('horizontal RTL exposes every checkpoint while scrolling left', async ({ pa
   )
   await expect(checkpoint(64)).toHaveCount(0)
   await first.hover()
+  const route = preview.getByRole('list', { name: 'Route checkpoints' })
   for (let number = 2; number <= 64; number++) {
     await page.mouse.wheel(-128, 0)
     await expect(checkpoint(number)).toBeInViewport()
     await expect(checkpoint(number)).toHaveAttribute('aria-posinset', String(number))
     await expect(checkpoint(number)).toHaveAttribute('aria-setsize', '64')
+    const snapshot = await route.ariaSnapshot()
+    const positions = Array.from(snapshot.matchAll(/- listitem "Checkpoint (\d+)"/g), (m) =>
+      Number(m[1])
+    )
+    expect(positions).toContain(number)
+    expect(positions).toEqual([...new Set(positions)].sort((a, b) => a - b))
   }
 })
 

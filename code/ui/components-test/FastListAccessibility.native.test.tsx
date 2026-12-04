@@ -5,15 +5,19 @@ import TestRenderer, { act } from 'react-test-renderer'
 import { afterEach, expect, test, vi } from 'vitest'
 import { FastList } from '../fast-list/src/FastList.native'
 
-const { reader, viewport } = vi.hoisted(() => ({
-  reader: { enabled: false, listeners: new Set<(enabled: boolean) => void>() },
-  viewport: { width: 144, height: 60 },
-}))
+const { reader, viewport } = vi.hoisted(() => {
+  vi.stubGlobal('nativeFabricUIManager', {})
+  return {
+    reader: { enabled: false, listeners: new Set<(enabled: boolean) => void>() },
+    viewport: { width: 144, height: 60 },
+  }
+})
 
 vi.mock('react-native', async (load) => {
   const rn = await load<typeof import('react-native')>()
   return {
     ...rn,
+    unstable_batchedUpdates: (update: () => void) => update(),
     Platform: { ...rn.Platform, OS: 'ios' },
     I18nManager: { ...rn.I18nManager, isRTL: true },
     Dimensions: { ...rn.Dimensions, get: () => ({ ...viewport, scale: 2, fontScale: 1 }) },
