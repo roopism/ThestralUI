@@ -6,7 +6,7 @@ ThestralUIEslintConfig = export interface ThestralUIEslintConfig {
 	plugins: {
 		thestralui: ThestralUIEslintPlugin;
 	};
-	rules: Record<string, "error">;
+	rules: Record<string, "error" | "warn">;
 }
 ThestralUIEslintPlugin = export interface ThestralUIEslintPlugin {
 	meta: {
@@ -19,7 +19,9 @@ ThestralUIEslintRules = export interface ThestralUIEslintRules {
 }
 ThestralUIGuardRules = export interface ThestralUIGuardRules {
 	"no-foreign-ui": Rule.RuleModule;
+	"no-glass-in-list": Rule.RuleModule;
 	"no-host-elements": Rule.RuleModule;
+	"no-nested-glass": Rule.RuleModule;
 	"no-style-overrides": Rule.RuleModule;
 	"strict-tokens": Rule.RuleModule;
 }
