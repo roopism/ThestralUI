@@ -12,7 +12,7 @@
     "dev:analyze": "ANALYZE=true bun run dev",
     "dev:next": "bun run next dev --webpack",
     "test-bak": "./scripts/test.sh",
-    "test:run": "node -r esbuild-register ../../node_modules/.bin/playwright test",
+    "test:run": "playwright test",
     "test:dev": "bun run test:run",
     "test:prod": "RUN_ENV=production bun run test:run",
     "dev:inspect": "PORT=${PORT:-5005} NODE_OPTIONS='--no-deprecation' NODE_ENV=development node --inspect-brk ../../node_modules/next/dist/bin/next dev",

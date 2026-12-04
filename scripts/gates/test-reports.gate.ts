@@ -172,6 +172,8 @@ async function collect(
       )
     else {
       args.unshift('test', '--retries=0', '--fail-on-flaky-tests', '--reporter=json')
+      if (['scripts/gates/fixtures/next', 'scripts/gates/i18n'].includes(packagePath))
+        args.push('--output', join(reports, 'artifacts', String(count)))
       if (reviewed) {
         const titles = new Set<string>()
         for (const [project, entries] of Object.entries(reviewed)) {
