@@ -32,6 +32,23 @@ for (const contract of contracts) {
   })
 }
 
+test('alert reference lets the reader retry and dismiss a sync warning', async ({
+  page,
+}) => {
+  await page.goto('/docs/components/alert/')
+  const preview = page.locator('#live-example')
+  await expect(preview.getByRole('alert')).toContainText('Sync paused')
+  await preview.getByRole('button', { name: 'Retry sync' }).click()
+  await expect(preview.getByRole('status')).toContainText('Draft saved')
+  await preview.getByRole('button', { name: 'Dismiss sync update' }).click()
+  await expect(preview.getByRole('status')).toHaveCount(0)
+  await preview.getByRole('button', { name: 'Show sync warning' }).click()
+  await expect(preview.getByRole('alert')).toContainText('Sync paused')
+  await page.getByRole('link', { name: 'View the sync warning example source' }).click()
+  await expect(page.locator('#example-source')).toContainText("from '@thestralui/alert'")
+  await expect(preview.getByRole('alert')).toContainText('Sync paused')
+})
+
 test('desktop navigation filters and opens component pages', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Main' }).getByText('Components').click()

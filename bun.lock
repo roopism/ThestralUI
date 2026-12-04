@@ -1924,6 +1924,7 @@
       "version": "3.3.3",
       "dependencies": {
         "@expo/ui": "~58.0.20",
+        "@thestralui/alert": "workspace:*",
         "@thestralui/animate-presence": "workspace:*",
         "@thestralui/animations-css": "workspace:*",
         "@thestralui/animations-motion": "workspace:*",
@@ -2278,6 +2279,26 @@
         "react": ">=19",
       },
     },
+    "code/ui/alert": {
+      "name": "@thestralui/alert",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/constants": "workspace:*",
+        "@thestralui/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+        "react-native": "*",
+      },
+      "optionalPeers": [
+        "react-native",
+      ],
+    },
     "code/ui/alert-dialog": {
       "name": "@thestralui/alert-dialog",
       "version": "3.3.3",
@@ -2492,6 +2513,7 @@
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
+        "@thestralui/alert": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -3655,6 +3677,7 @@
       "name": "@thestralui/docs-site",
       "version": "4.0.0",
       "dependencies": {
+        "@thestralui/alert": "workspace:*",
         "@thestralui/config": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
@@ -4853,6 +4876,8 @@
     "@thestralui/accordion": ["@thestralui/accordion@workspace:code/ui/accordion"],
 
     "@thestralui/adapt": ["@thestralui/adapt@workspace:code/ui/adapt"],
+
+    "@thestralui/alert": ["@thestralui/alert@workspace:code/ui/alert"],
 
     "@thestralui/alert-dialog": ["@thestralui/alert-dialog@workspace:code/ui/alert-dialog"],
 

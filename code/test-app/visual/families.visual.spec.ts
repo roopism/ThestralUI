@@ -21,6 +21,21 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await trigger.click()
     await expect(page.getByText(/Panel contents are visible/)).toBeVisible()
   },
+  async Alert(page) {
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Saving draft' })
+    ).toBeVisible()
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Changes saved' })
+    ).toBeVisible()
+    const warning = page.getByRole('alert').filter({ hasText: 'Your session expires' })
+    await expect(
+      warning.getByRole('button', { name: 'Dismiss expiry warning' })
+    ).toBeVisible()
+    const error = page.getByRole('alert').filter({ hasText: 'Upload failed' })
+    await error.getByRole('button', { name: 'Show details' }).click()
+    await expect(error).toContainText('report.pdf exceeds the 10 MB limit.')
+  },
   async AlertDialog(page) {
     await page.getByRole('button', { name: 'Show Alert' }).click()
     await expect(page.getByRole('alertdialog')).toBeVisible()

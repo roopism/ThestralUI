@@ -1734,6 +1734,7 @@
       "code/test-app/tests/ComponentFixtures.test.tsx": [
         "AccordionFixture renders without errors",
         "AlertDialogFixture renders without errors",
+        "AlertFixture renders without errors",
         "AvatarFixture renders without errors",
         "ButtonFixture renders without errors",
         "CardFixture renders without errors",
@@ -2836,6 +2837,10 @@
         "Accordion-dark-phone",
         "Accordion-light-desktop",
         "Accordion-light-phone",
+        "Alert-dark-desktop",
+        "Alert-dark-phone",
+        "Alert-light-desktop",
+        "Alert-light-phone",
         "AlertDialog-dark-desktop",
         "AlertDialog-dark-phone",
         "AlertDialog-light-desktop",
@@ -3011,6 +3016,7 @@
       "docs/site/browser.test.ts": [
         "accordion renders its live example",
         "adapt renders its live example",
+        "alert reference lets the reader retry and dismiss a sync warning",
         "alert-dialog renders its live example",
         "anchor renders its live example",
         "animate renders its live example",
@@ -3166,6 +3172,7 @@
       "code/test-app/tests/ComponentFixtures.test.tsx": [
         "AccordionFixture renders without errors",
         "AlertDialogFixture renders without errors",
+        "AlertFixture renders without errors",
         "AvatarFixture renders without errors",
         "ButtonFixture renders without errors",
         "CardFixture renders without errors",
@@ -4327,6 +4334,7 @@
       "code/test-app/tests/ComponentFixtures.test.tsx": [
         "AccordionFixture renders without errors",
         "AlertDialogFixture renders without errors",
+        "AlertFixture renders without errors",
         "AvatarFixture renders without errors",
         "ButtonFixture renders without errors",
         "CardFixture renders without errors",
@@ -5423,6 +5431,10 @@
         "Accordion-dark-phone",
         "Accordion-light-desktop",
         "Accordion-light-phone",
+        "Alert-dark-desktop",
+        "Alert-dark-phone",
+        "Alert-light-desktop",
+        "Alert-light-phone",
         "AlertDialog-dark-desktop",
         "AlertDialog-dark-phone",
         "AlertDialog-light-desktop",
@@ -5734,6 +5746,10 @@
         "Accordion-dark-phone",
         "Accordion-light-desktop",
         "Accordion-light-phone",
+        "Alert-dark-desktop",
+        "Alert-dark-phone",
+        "Alert-light-desktop",
+        "Alert-light-phone",
         "AlertDialog-dark-desktop",
         "AlertDialog-dark-phone",
         "AlertDialog-light-desktop",
@@ -10789,6 +10805,18 @@
         "Adapt native live slot contents > merges adapt target capabilities through context",
         "Adapt native live slot contents > passes resolved state to the render callback escape hatch",
         "Adapt native live slot contents > platform narrows every when, including when={true}"
+      ],
+      "code/ui/components-test/Alert.android.test.tsx": [
+        "updates the Android live region when a status becomes urgent"
+      ],
+      "code/ui/components-test/Alert.native.test.tsx": [
+        "exposes the native announcement separately from the action and dismiss control",
+        "keeps title and description contrast at least 4.5:1 in light, dark and nested themes",
+        "scales the banner padding and lays out a row in the requested reading direction"
+      ],
+      "code/ui/components-test/Alert.web.test.tsx": [
+        "keeps the action independent and dismisses without submitting the surrounding form",
+        "updates the live message and lets the caller choose its urgency"
       ],
       "code/ui/components-test/AnimatePresence.web.test.tsx": [
         "an updated layout group receives the next completed exit",
