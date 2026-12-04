@@ -486,5 +486,5 @@ export function resolveThemeName(
   return found
 }
 
-export const hasThemeUpdatingProps = (props: UseThemeWithStateProps) =>
+const hasThemeUpdatingProps = (props: UseThemeWithStateProps) =>
   'name' in props || 'forceClassName' in props || '_themeUpdate' in props
