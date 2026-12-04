@@ -1934,6 +1934,7 @@
         "@thestralui/animations-motion": "workspace:*",
         "@thestralui/animations-react-native": "workspace:*",
         "@thestralui/animations-reanimated": "workspace:*",
+        "@thestralui/badge": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/context-menu": "workspace:*",
@@ -2366,6 +2367,20 @@
         "@thestralui/build": "workspace:*",
         "react": "19.3.0",
         "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
+    "code/ui/badge": {
+      "name": "@thestralui/badge",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
       },
       "peerDependencies": {
         "react": ">=19",
@@ -3724,6 +3739,7 @@
       "version": "4.0.0",
       "dependencies": {
         "@legendapp/list": "3.9.2",
+        "@thestralui/badge": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
         "react": "19.3.0",
@@ -4957,6 +4973,8 @@
     "@thestralui/avatar": ["@thestralui/avatar@workspace:code/ui/avatar"],
 
     "@thestralui/babel-plugin-fully-specified": ["@thestralui/babel-plugin-fully-specified@workspace:code/packages/babel-plugin-fully-specified"],
+
+    "@thestralui/badge": ["@thestralui/badge@workspace:code/ui/badge"],
 
     "@thestralui/build": ["@thestralui/build@workspace:code/packages/build"],
 

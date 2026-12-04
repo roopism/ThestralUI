@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@legendapp/list": "3.9.2",
+    "@thestralui/badge": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/fast-list": "workspace:*",
     "react": "19.3.0",

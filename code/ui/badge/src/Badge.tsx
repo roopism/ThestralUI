@@ -1,0 +1,135 @@
+import {
+  createStyledHOC,
+  isWeb,
+  styled,
+  Text,
+  View,
+  type GetProps,
+} from '@thestralui/core'
+import english from './messages/en'
+
+const BadgeFrame = styled(View, {
+  displayName: 'Badge',
+  ...(isWeb && { render: 'span', display: 'inline-flex' }),
+  alignSelf: 'flex-start',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+  borderRadius: 'full',
+  variants: {
+    variant: {
+      solid: { backgroundColor: 'color' },
+      soft: { backgroundColor: 'color/15' },
+      outline: { backgroundColor: 'transparent', borderColor: 'color', borderWidth: 1 },
+    },
+    placement: {
+      'top-start': {
+        position: 'absolute',
+        top: 0,
+        start: 0,
+        zIndex: 1,
+        pointerEvents: 'none',
+      },
+      'top-end': {
+        position: 'absolute',
+        top: 0,
+        end: 0,
+        zIndex: 1,
+        pointerEvents: 'none',
+      },
+    },
+  } as const,
+})
+
+const Label = styled(Text, {
+  displayName: 'BadgeLabel',
+  fontFamily: 'body',
+  textAlign: 'center',
+})
+
+const sizes = {
+  small: { font: 'xs', padding: '1.5', diameter: '1.5' },
+  medium: { font: 'sm', padding: '2', diameter: '2' },
+  large: { font: 'base', padding: '2.5', diameter: '2.5' },
+} as const
+
+type BadgeContentProps = {
+  size?: keyof typeof sizes
+  count?: number
+  /** Visible label for counts above 99. The exact count supplies the default accessible name. */
+  overflowLabel?: string
+  dot?: boolean
+}
+
+export type BadgeProps = GetProps<typeof BadgeFrame> & BadgeContentProps
+
+export const Badge = createStyledHOC(
+  BadgeFrame,
+  (
+    {
+      variant = 'solid',
+      size = 'medium',
+      count,
+      overflowLabel = english['badge.overflow'],
+      dot = false,
+      children,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      accessibilityLabel,
+      accessibilityLabelledBy,
+      ...props
+    }: BadgeProps,
+    ref
+  ) => {
+    const { font, padding, diameter } = sizes[size]
+    const label =
+      ariaLabel ??
+      accessibilityLabel ??
+      (!dot && count != null ? String(count) : undefined)
+    const labelledBy = ariaLabelledBy ?? accessibilityLabelledBy
+    const decorative = dot && !label && !labelledBy?.length
+    const live = !decorative && (dot || count != null)
+    const content = count == null ? children : count > 99 ? overflowLabel : count
+
+    return (
+      <BadgeFrame
+        ref={ref}
+        variant={variant}
+        {...(dot
+          ? { width: diameter, height: diameter }
+          : { paddingHorizontal: padding, paddingVertical: '0.5' })}
+        {...(isWeb
+          ? {
+              role: live ? 'status' : undefined,
+              'aria-live': live ? 'polite' : undefined,
+              'aria-label': label,
+              'aria-labelledby': Array.isArray(labelledBy)
+                ? labelledBy.join(' ')
+                : labelledBy,
+              'aria-hidden': decorative || undefined,
+            }
+          : {
+              accessible: !decorative,
+              accessibilityRole: decorative ? undefined : 'text',
+              accessibilityLabel: label,
+              accessibilityLabelledBy:
+                ariaLabelledBy?.trim().split(/\s+/) ?? accessibilityLabelledBy,
+              accessibilityLiveRegion: live ? 'polite' : undefined,
+              accessibilityElementsHidden: decorative,
+              importantForAccessibility: decorative ? 'no-hide-descendants' : undefined,
+            })}
+        {...props}
+      >
+        {dot ? null : (
+          <Label
+            color={variant === 'solid' ? 'background' : 'color'}
+            fontSize={font}
+            lineHeight={font}
+          >
+            {content}
+          </Label>
+        )}
+      </BadgeFrame>
+    )
+  }
+)

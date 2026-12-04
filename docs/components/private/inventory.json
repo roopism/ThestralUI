@@ -1,0 +1,13 @@
+[
+  {
+    "id": "badge",
+    "owner": "thestral-ui",
+    "exports": ["@thestralui/badge:Badge"],
+    "doc": "docs/reference/components/badge/1.0.0.mdx",
+    "stories": ["code/test-app/src/families/BadgeFixture.tsx"],
+    "tests": [
+      "code/ui/components-test/Badge.web.test.tsx",
+      "code/ui/components-test/Badge.native.test.tsx"
+    ]
+  }
+]
