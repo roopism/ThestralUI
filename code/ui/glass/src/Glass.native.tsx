@@ -1,6 +1,7 @@
 import {
   createStyledHOC,
   getTokenValue,
+  isAndroid,
   styled,
   useThemeName,
   withStaticProperties,
@@ -46,20 +47,11 @@ const GlassTint = styled(YStack, {
   pointerEvents: 'none',
 })
 
-// Expo's light chrome draws white on Android at 0.97 × intensity (62 → 60%, 26 → 25%).
+// On iOS intensity controls the blur effect. Android's light chrome draws white
+// at 0.97 × intensity, giving alpha bytes 153 (regular) and 64 (clear).
 const blurMaterial = {
-  regular: {
-    light: 'systemMaterialLight',
-    dark: 'systemMaterialDark',
-    intensity: 80,
-    whiteIntensity: 62,
-  },
-  clear: {
-    light: 'systemUltraThinMaterialLight',
-    dark: 'systemUltraThinMaterialDark',
-    intensity: 50,
-    whiteIntensity: 26,
-  },
+  regular: { intensity: 80, androidWhiteIntensity: 62 },
+  clear: { intensity: 50, androidWhiteIntensity: 26 },
 } as const
 
 // one Reduce Transparency subscription shared by every Glass
@@ -138,6 +130,7 @@ export const Glass = withStaticProperties(
     ) => {
       const reduce = useReduceTransparency()
       const scheme = useThemeName().startsWith('dark') ? 'dark' : 'light'
+      const fill = tint ?? defaultTint[glassStyle]
 
       if (LiquidFrame && !reduce) {
         return (
@@ -149,7 +142,7 @@ export const Glass = withStaticProperties(
             colorScheme={scheme}
           >
             {/* UIKit adapts its effect tint to the backdrop. Paint the authored alpha above it. */}
-            <GlassTint backgroundColor={tint ?? defaultTint[glassStyle]} />
+            <GlassTint backgroundColor={fill} />
             {children}
           </LiquidFrame>
         )
@@ -157,14 +150,19 @@ export const Glass = withStaticProperties(
 
       if (BlurFrame && !reduce) {
         const material = blurMaterial[glassStyle]
+        // Android's fallback already paints a fill. Clear it for an authored tint.
+        const androidIntensity = tint == null ? material.androidWhiteIntensity : 0
+        const overlay = isAndroid ? tint : fill
         return (
           <BlurFrame
             ref={ref}
             {...rest}
-            tint={tint ? material[scheme] : 'systemChromeMaterialLight'}
-            intensity={tint ? material.intensity : material.whiteIntensity}
+            tint={
+              isAndroid ? 'systemChromeMaterialLight' : 'systemUltraThinMaterialLight'
+            }
+            intensity={isAndroid ? androidIntensity : material.intensity}
           >
-            {tint ? <GlassTint backgroundColor={tint} /> : null}
+            {overlay != null ? <GlassTint backgroundColor={overlay} /> : null}
             {children}
           </BlurFrame>
         )

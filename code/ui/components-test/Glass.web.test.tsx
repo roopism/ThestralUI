@@ -32,8 +32,8 @@ const conf = createThestralUI({
   ...base,
   themes: {
     ...base.themes,
-    light: { ...base.themes.light, ink: '#141315' },
-    dark: { ...base.themes.dark, ink: '#f6f6f6' },
+    light: { ...base.themes.light, background: '#d8c8e8', ink: '#141315' },
+    dark: { ...base.themes.dark, background: '#392e50', ink: '#f6f6f6' },
   },
 })
 
@@ -49,6 +49,16 @@ function declared(element: Element, property: string) {
     }
   }
   return values.concat((element as HTMLElement).style.getPropertyValue(property) || [])
+}
+
+// jsdom exposes the theme variable and its root color alias separately.
+function themeColor(glass: Element, token: string) {
+  const scope = glass.closest('.t_light, .t_dark')!
+  const value = getComputedStyle(scope).getPropertyValue(token).trim()
+  const alias = /^var\((--[\w-]+)\)$/.exec(value)
+  return alias
+    ? getComputedStyle(document.documentElement).getPropertyValue(alias[1]).trim()
+    : value
 }
 
 function renderGlass(props: GlassExtraProps = {}, theme = 'light') {
@@ -101,6 +111,9 @@ test.each(['light', 'dark'])(
     expect(declared(getByTestId('glass'), 'background-color')).toEqual([
       'color-mix(in srgb, var(--ink) 80%, transparent)',
     ])
+    expect(themeColor(getByTestId('glass'), '--ink')).toBe(
+      theme === 'light' ? '#141315' : '#f6f6f6'
+    )
   }
 )
 
@@ -111,6 +124,7 @@ test('prefers-reduced-transparency renders the solid surface and follows changes
   expect(declared(getByTestId('glass'), 'background-color')).toEqual([
     'var(--background)',
   ])
+  expect(themeColor(getByTestId('glass'), '--background')).toBe('#d8c8e8')
   act(() => {
     env.reduced = false
     env.listeners.forEach((cb) => cb())
@@ -125,4 +139,39 @@ test('browsers without backdrop-filter get the solid surface', () => {
   expect(declared(glass, 'backdrop-filter')).toEqual([])
   expect(declared(glass, 'background-color').length).toBeGreaterThan(0)
   expect(declared(glass, 'background-color')).toEqual(['var(--ink)'])
+  expect(themeColor(glass, '--ink')).toBe('#f6f6f6')
+})
+
+test.each([
+  ['regular', 'blur(24px)', 'rgba(255,255,255,0.6)'],
+  ['clear', 'blur(8px)', 'rgba(255,255,255,0.25)'],
+] as const)(
+  '%s keeps its white fill in a colored light theme',
+  (glassStyle, filter, fill) => {
+    const { getByTestId } = renderGlass({ glassStyle }, 'light')
+    const glass = getByTestId('glass')
+    expect(declared(glass, 'backdrop-filter')).toEqual([filter])
+    expect(getComputedStyle(glass).backgroundColor.replaceAll(' ', '')).toBe(fill)
+  }
+)
+
+test('reduced transparency draws the dark theme background', () => {
+  env.reduced = true
+  const { getByTestId } = renderGlass({ glassStyle: 'clear', tint: 'ink/80' }, 'dark')
+  const glass = getByTestId('glass')
+  expect(declared(glass, 'backdrop-filter')).toEqual([])
+  expect(declared(glass, 'background-color')).toEqual(['var(--background)'])
+  expect(themeColor(glass, '--background')).toBe('#392e50')
+})
+
+test('a light theme uses its custom solid surface when blur is unavailable', () => {
+  env.blur = false
+  const { getByTestId } = renderGlass(
+    { glassStyle: 'clear', tint: 'color/50', surface: 'ink' },
+    'light'
+  )
+  const glass = getByTestId('glass')
+  expect(declared(glass, 'backdrop-filter')).toEqual([])
+  expect(declared(glass, 'background-color')).toEqual(['var(--ink)'])
+  expect(themeColor(glass, '--ink')).toBe('#141315')
 })
