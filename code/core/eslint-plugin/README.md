@@ -87,6 +87,8 @@ export default [
 | `no-host-elements` | Lowercase JSX such as `<div>` or `<button>`. `allow` lists permitted elements (for example SVG internals). |
 | `no-style-overrides` | `style` and `className` on ThestralUI components, and raw numbers or px/rem/em lengths in spacing props. Use tokens or a variant. |
 | `strict-tokens` | A `createThestralUI` call whose settings do not set `allowedStyleValues: 'strict'`, the setting that makes only tokens type-check. |
+| `no-glass-in-list` | A `Glass` from `@thestralui/glass` rendered in a list cell: an inline `renderItem`, `renderSectionHeader` or `renderSectionFooter` callback, or a `.map` callback in JSX. Each Glass is its own GPU pass. A warning. |
+| `no-nested-glass` | A `Glass` inside another `Glass` in the same JSX tree. `Glass.Group` is not a Glass and may wrap them. A warning. |
 
 Lists, `Platform`, `StyleSheet` and other React Native APIs stay available.
 Type-only imports are ignored. Record a reviewed exception with an ESLint

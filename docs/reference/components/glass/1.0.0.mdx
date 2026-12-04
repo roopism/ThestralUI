@@ -80,6 +80,19 @@ YStack.
 </Glass.Group>
 ```
 
+## Performance rules
+
+Every Glass is its own GPU blur or sample pass, so keep the count low.
+
+- Don't render a Glass inside each item of a list or repeated row. Fifty rows
+  means fifty passes and dropped frames. Put one Glass behind the list, or use
+  `Glass.Group` for a few nearby pieces.
+- Never nest a Glass inside another Glass. Liquid Glass can't sample glass, so
+  the inner one renders wrong and costs an extra pass.
+
+The `configs.app` preset in `@thestralui/eslint-plugin` warns about these two
+patterns with its `no-glass-in-list` and `no-nested-glass` rules.
+
 ## Fallbacks
 
 Glass picks the first material the platform can draw.
@@ -115,7 +128,7 @@ Glass extends YStack, inheriting `View` props and the
 
 ### Glass.Group
 
-Also exported as `GlassGroup`. It extends YStack, plus:
+`Glass.Group` accepts all YStack props and adds `spacing`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

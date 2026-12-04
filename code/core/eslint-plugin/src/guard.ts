@@ -250,3 +250,124 @@ export const strictTokens: Rule.RuleModule = {
     }
   },
 }
+
+// Glass rules: each Glass is its own GPU blur or sample pass.
+
+const glassSource = '@thestralui/glass'
+
+// Tracks local names bound to Glass so only the real component is judged.
+const glassTracker = () => {
+  const glass = new Set<string>()
+  const namespaces = new Set<string>()
+  const isGlass = (name: any): boolean =>
+    name.type === 'JSXIdentifier'
+      ? glass.has(name.name)
+      : // Glass.Group is a plain container, so only <NS.Glass> counts here
+        name.type === 'JSXMemberExpression' &&
+        name.object.type === 'JSXIdentifier' &&
+        namespaces.has(name.object.name) &&
+        name.property.name === 'Glass'
+  return {
+    ImportDeclaration(node: any) {
+      if (node.source.value !== glassSource || typeOnly(node)) return
+      for (const spec of node.specifiers) {
+        if (spec.type === 'ImportNamespaceSpecifier') namespaces.add(spec.local.name)
+        else if (
+          spec.type === 'ImportSpecifier' &&
+          !typeOnly(spec) &&
+          (spec.imported.name ?? spec.imported.value) === 'Glass'
+        )
+          glass.add(spec.local.name)
+      }
+    },
+    isGlassElement: (node: any) =>
+      node?.type === 'JSXElement' && isGlass(node.openingElement.name),
+  }
+}
+
+const isFunction = (node: any) =>
+  node.type === 'ArrowFunctionExpression' || node.type === 'FunctionExpression'
+
+const cellProps = new Set(['renderItem', 'renderSectionHeader', 'renderSectionFooter'])
+
+// Climbs out of plain expressions to see whether a `.map` call sits in JSX.
+const inJsx = (node: any): boolean => {
+  for (let at = node.parent; at && !isFunction(at); at = at.parent)
+    if (at.type === 'JSXExpressionContainer') return true
+  return false
+}
+
+// shortcut: only inline callbacks are seen; a renderItem passed by name is not, add scope lookup if that misses real code.
+const isCellCallback = (fn: any): boolean => {
+  const parent = fn.parent
+  if (parent.type === 'JSXExpressionContainer')
+    return (
+      parent.parent.type === 'JSXAttribute' &&
+      parent.parent.name.type === 'JSXIdentifier' &&
+      cellProps.has(parent.parent.name.name)
+    )
+  return (
+    parent.type === 'CallExpression' &&
+    parent.arguments[0] === fn &&
+    parent.callee.type === 'MemberExpression' &&
+    parent.callee.property.type === 'Identifier' &&
+    (parent.callee.property.name === 'map' ||
+      parent.callee.property.name === 'flatMap') &&
+    inJsx(parent)
+  )
+}
+
+export const noGlassInList: Rule.RuleModule = {
+  meta: {
+    type: 'suggestion',
+    docs: {
+      description:
+        'render one Glass behind a list instead of a Glass in every row or cell',
+    },
+    schema: [],
+    messages: {
+      glassInList:
+        'a Glass in every list row costs one GPU pass per row; put one Glass behind the list or use Glass.Group',
+    },
+  },
+  create(context) {
+    const tracker = glassTracker()
+    return {
+      ImportDeclaration: tracker.ImportDeclaration,
+      JSXElement(node: any) {
+        if (!tracker.isGlassElement(node)) return
+        for (let at = node.parent; at; at = at.parent)
+          if (isFunction(at) && isCellCallback(at)) {
+            context.report({ node, messageId: 'glassInList' })
+            return
+          }
+      },
+    }
+  },
+}
+
+export const noNestedGlass: Rule.RuleModule = {
+  meta: {
+    type: 'suggestion',
+    docs: { description: 'do not render a Glass inside another Glass' },
+    schema: [],
+    messages: {
+      nestedGlass:
+        'Liquid Glass cannot sample glass, so a nested Glass renders wrong and costs an extra pass',
+    },
+  },
+  create(context) {
+    const tracker = glassTracker()
+    return {
+      ImportDeclaration: tracker.ImportDeclaration,
+      JSXElement(node: any) {
+        if (!tracker.isGlassElement(node)) return
+        for (let at = node.parent; at; at = at.parent)
+          if (tracker.isGlassElement(at)) {
+            context.report({ node, messageId: 'nestedGlass' })
+            return
+          }
+      },
+    }
+  },
+}
