@@ -6,10 +6,12 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import {
   compare,
@@ -20,6 +22,7 @@ import {
 } from '../lib/exceptions'
 import { sourceRevision } from '../lib/source-revision.mjs'
 import { rosterSuites, type Runner } from './roster-suites'
+import { buildNextFixture } from './w09-next.gate'
 import {
   browserCases,
   stampReport,
@@ -169,6 +172,8 @@ async function collect(
       )
     else {
       args.unshift('test', '--retries=0', '--fail-on-flaky-tests', '--reporter=json')
+      // Keep each suite's output cleanup away from the raw reports.
+      args.push('--output', join(reports, 'suite-' + count))
       if (reviewed) {
         const titles = new Set<string>()
         for (const [project, entries] of Object.entries(reviewed)) {
@@ -195,10 +200,23 @@ async function collect(
     const command = nativeVitest
       ? join(root, 'node_modules/vitest-native/vitest.mjs')
       : join(root, 'node_modules/.bin', runner)
-    const scratch = ['code/tests/next-webpack', 'code/tests/next-turbopack'].includes(
-      packagePath
-    )
-      ? mkdtempSync(join(reports, 'fixture-'))
+    // Next writes into the app it serves, so these run from disposable copies.
+    const scratch = [
+      'code/tests/next-webpack',
+      'code/tests/next-turbopack',
+      'code/tests/next-site',
+      'scripts/gates/fixtures/next',
+    ].includes(packagePath)
+      ? // Playwright cleans test-results beside the nearest package.json; the Next
+        // fixture has none, so inside this checkout that would be the reports' own root.
+        mkdtempSync(
+          join(
+            packagePath === 'scripts/gates/fixtures/next'
+              ? realpathSync(tmpdir())
+              : reports,
+            'fixture-'
+          )
+        )
       : undefined
     const cwd = scratch ? join(scratch, packagePath) : suite.cwd
     try {
@@ -211,10 +229,34 @@ async function collect(
               basename(file)
             ),
         })
+        mkdirSync(join(scratch, 'code'), { recursive: true })
         symlinkSync(join(root, 'code/core'), join(scratch, 'code/core'), 'dir')
         if (existsSync(join(suite.cwd, 'node_modules')))
           symlinkSync(join(suite.cwd, 'node_modules'), join(cwd, 'node_modules'), 'dir')
         Object.assign(env, { W07_NEXT_FIXTURE_SOURCE: suite.cwd })
+      }
+      const production = { ...env, NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1' }
+      if (packagePath === 'scripts/gates/fixtures/next') {
+        // The fixture starts `node_modules/next` from a production build, as w09-next does.
+        symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir')
+        buildNextFixture(root, { cwd, env: production, stdio: 'inherit' })
+      }
+      if (packagePath === 'code/starters/monorepos/expo-next/apps/next') {
+        // Link the starter's design workspace as its own install would, then build what `next start` serves.
+        const starter = resolve(suite.cwd, '../..')
+        const design = join(starter, 'node_modules/@starter/design')
+        mkdirSync(dirname(design), { recursive: true })
+        if (!existsSync(design)) symlinkSync('../../packages/design', design, 'dir')
+        execFileSync('bun', ['run', 'generate:css'], {
+          cwd: starter,
+          env,
+          stdio: 'inherit',
+        })
+        execFileSync('bun', ['run', 'build'], {
+          cwd: suite.cwd,
+          env: production,
+          stdio: 'inherit',
+        })
       }
       if (selected.includes('code/compiler/static-tests/tests/webpack.test.tsx'))
         execFileSync('bun', ['run', 'pretest'], { cwd: suite.cwd, env, stdio: 'inherit' })
