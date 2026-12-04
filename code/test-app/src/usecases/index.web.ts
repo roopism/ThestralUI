@@ -11,6 +11,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   AccordionFixture: () => require('../families/AccordionFixture').AccordionFixture,
   AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
   AvatarFixture: () => require('../families/AvatarFixture').AvatarFixture,
+  BreadcrumbsFixture: () => require('../families/BreadcrumbsFixture').BreadcrumbsFixture,
   ButtonFixture: () => require('../families/ButtonFixture').ButtonFixture,
   CardFixture: () => require('../families/CardFixture').CardFixture,
   CheckboxFixture: () => require('../families/CheckboxFixture').CheckboxFixture,

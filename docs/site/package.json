@@ -9,6 +9,7 @@
     "test:browser": "playwright test --config playwright.config.ts"
   },
   "dependencies": {
+    "@thestralui/breadcrumbs": "workspace:*",
     "@thestralui/config": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",

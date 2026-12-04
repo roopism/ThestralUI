@@ -1929,6 +1929,7 @@
         "@thestralui/animations-motion": "workspace:*",
         "@thestralui/animations-react-native": "workspace:*",
         "@thestralui/animations-reanimated": "workspace:*",
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/context-menu": "workspace:*",
@@ -2362,6 +2363,23 @@
         "react": ">=19",
       },
     },
+    "code/ui/breadcrumbs": {
+      "name": "@thestralui/breadcrumbs",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/text": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/button": {
       "name": "@thestralui/button",
       "version": "3.4.0",
@@ -2492,6 +2510,7 @@
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -3655,6 +3674,7 @@
       "name": "@thestralui/docs-site",
       "version": "4.0.0",
       "dependencies": {
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/config": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
@@ -4877,6 +4897,8 @@
     "@thestralui/avatar": ["@thestralui/avatar@workspace:code/ui/avatar"],
 
     "@thestralui/babel-plugin-fully-specified": ["@thestralui/babel-plugin-fully-specified@workspace:code/packages/babel-plugin-fully-specified"],
+
+    "@thestralui/breadcrumbs": ["@thestralui/breadcrumbs@workspace:code/ui/breadcrumbs"],
 
     "@thestralui/build": ["@thestralui/build@workspace:code/packages/build"],
 

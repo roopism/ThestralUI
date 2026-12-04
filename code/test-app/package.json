@@ -43,6 +43,7 @@
     "@thestralui/animations-motion": "workspace:*",
     "@thestralui/animations-react-native": "workspace:*",
     "@thestralui/animations-reanimated": "workspace:*",
+    "@thestralui/breadcrumbs": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/constants": "workspace:*",
     "@thestralui/context-menu": "workspace:*",

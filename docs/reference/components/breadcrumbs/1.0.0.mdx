@@ -1,0 +1,75 @@
+---
+title: Breadcrumbs
+description: Show the current page and its ancestors in a navigable trail
+name: breadcrumbs
+component: Breadcrumbs
+package: breadcrumbs
+demoName: Breadcrumbs
+---
+
+<IntroParagraph>
+  Breadcrumbs shows where a page sits in a hierarchy. Supply the items in
+  order from the root to the current page. Readers can follow an ancestor link
+  or open the ellipsis to reach an ancestor in a longer trail.
+</IntroParagraph>
+
+## Live example
+
+Open the ellipsis to find the documentation index and component directory.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to try Breadcrumbs.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/breadcrumbs.js"></script>
+
+[View the example source](/components/breadcrumbs/#usage).
+
+## Usage
+
+Import Breadcrumbs directly from the private workspace package.
+
+```tsx
+import { Breadcrumbs } from '@thestralui/breadcrumbs'
+
+export function ArticleLocation({ navigate }: { navigate: (path: string) => void }) {
+  return (
+    <Breadcrumbs
+      accessibilityLabel="Article location"
+      items={[
+        { label: 'Library', onPress: () => navigate('/library') },
+        { label: 'Field guides', onPress: () => navigate('/library/guides') },
+        { label: 'Coastal birds' },
+      ]}
+    />
+  )
+}
+```
+
+On the web, `href` renders a link and can be a relative path. On iOS and
+Android, an `href` without an `onPress` handler opens through `Linking.openURL`.
+Use an absolute URL or a supported deep link for that case. Supply `onPress`
+when your app's router handles an in-app route, as in the example above.
+The last item always represents the current page.
+
+## API
+
+| Prop | Description |
+| --- | --- |
+| `items` | An ordered array of entries with a string `label` and optional `href`, `onPress`, and `accessibilityLabel`. |
+| `maxItems` | Number of visible slots, including the ellipsis. Defaults to 5. When the trail overflows, it keeps the first item and the last items visible. The minimum is 3. |
+| `size` | Size token for the trail’s text. |
+| `dir` | Set to `"rtl"` or `"ltr"` to override the reading direction. The separators point toward the current page. |
+| `accessibilityLabel` | Name of the navigation landmark. Defaults to `"Breadcrumbs"`. |
+| `overflowLabel` | Accessible name for the ellipsis control. Defaults to `"Show more pages"`. |
+
+The trail follows the surrounding theme, including light, dark, and nested
+themes. Pass translated labels when localizing a trail.
+
+## Accessibility
+
+On the web, Breadcrumbs renders a navigation landmark containing an ordered
+list. The last item has `aria-current="page"`. Separators are decorative, and
+the overflow control announces whether the menu is expanded. On iOS and
+Android the same entries expose native accessibility labels and actions.

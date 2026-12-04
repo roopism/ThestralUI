@@ -335,6 +335,9 @@
       "path": "code/ui/avatar"
     },
     {
+      "path": "code/ui/breadcrumbs"
+    },
+    {
       "path": "code/ui/button"
     },
     {
