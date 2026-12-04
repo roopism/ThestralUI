@@ -12,7 +12,7 @@ const config = createThestralUI(getDefaultThestralUIConfig('native'))
 
 test('Android uses Control for the primary modifier on the native text host', () => {
   const { getByTestId } = render(
-    <ThestralUIProvider config={config}>
+    <ThestralUIProvider config={config} defaultTheme="light">
       <Kbd testID="shortcut" keys={['Mod', 'Shift', 'K']} />
     </ThestralUIProvider>
   )

@@ -10,7 +10,11 @@ import { expect, test, vi } from 'vitest'
 const config = createThestralUI(getDefaultThestralUIConfig())
 
 function wrapper({ children }: { children: ReactNode }) {
-  return <ThestralUIProvider config={config}>{children}</ThestralUIProvider>
+  return (
+    <ThestralUIProvider config={config} defaultTheme="light">
+      {children}
+    </ThestralUIProvider>
+  )
 }
 
 test('literal keys use inline keyboard semantics and stay outside the tab order', () => {
