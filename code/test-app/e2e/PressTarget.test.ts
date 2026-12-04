@@ -3,6 +3,13 @@ import { safeLaunchApp } from './utils/detox'
 
 const target = (id: string) => element(by.id(id))
 
+async function expectRenderedText(id: string, value: string) {
+  await waitFor(element(by.text(value)))
+    .toBeVisible()
+    .withTimeout(5000)
+  await expect(target(id)).toHaveText(value)
+}
+
 async function switchCenter() {
   const area = await target('alerts-area').getAttributes()
   const control = await target('alerts-switch').getAttributes()
@@ -34,6 +41,7 @@ for (const disableGestureHandler of [false, true]) {
       await expect(target('count-button')).toHaveLabel('Add trip')
       await expect(target('trip-tab-saved')).toHaveLabel('saved')
       await expect(target('alerts-switch')).toHaveLabel('Trip alerts')
+      await expect(target('review-close')).toHaveLabel('Finish review')
     })
 
     it('accepts the four corners of a 44 pt target around a 16 pt button', async () => {
@@ -42,7 +50,7 @@ for (const disableGestureHandler of [false, true]) {
       for (const x of [10, 53]) {
         for (const y of [10, 53]) {
           await target('count-area').tap({ x, y })
-          await expect(target('trip-count')).toHaveText(String(++count))
+          await expectRenderedText('trip-count', String(++count))
         }
       }
     })
@@ -52,12 +60,12 @@ for (const disableGestureHandler of [false, true]) {
       await expect(target('saved-trips')).toBeVisible()
     })
 
-    it('toggles the system switch at each vertical edge of its 44 pt target', async () => {
+    it('toggles the system switch at the edge of its 44 pt target', async () => {
       const { x, y } = await switchCenter()
       await target('alerts-area').tap({ x, y: Math.ceil(y - 22) })
-      await expect(target('alerts-state')).toHaveText('Enabled')
+      await expectRenderedText('alerts-state', 'Enabled')
       await target('alerts-area').tap({ x, y: Math.floor(y + 21) })
-      await expect(target('alerts-state')).toHaveText('Disabled')
+      await expectRenderedText('alerts-state', 'Disabled')
       await target('alerts-switch').tap()
       await waitFor(target('alerts-state')).toHaveText('Enabled').withTimeout(5000)
     })

@@ -187,7 +187,6 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
     bubbleInput: (
       <BubbleInput
         isHidden={!native}
-        control={button}
         bubbles={!hasConsumerStoppedPropagationRef.current}
         name={name}
         value={value}
@@ -213,10 +212,6 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
       'aria-required': required,
       disabled: isDisabled,
       ref: composedRefs,
-      ...(isWeb && {
-        type: 'button',
-        value: value,
-      }),
       id,
       onPress: composeEventHandlers(onPress, (event: GestureResponderEvent) => {
         selectItem()
@@ -230,6 +225,8 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
         }
       }),
       ...(isWeb && {
+        type: 'button',
+        value,
         onKeyDown: composeEventHandlers(
           (event: RadioEvent<'onKeyDown'>) => {
             if ('key' in event) onKeyDown?.(event)

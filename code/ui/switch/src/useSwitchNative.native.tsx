@@ -11,6 +11,7 @@ import type { UseSwitchNativeProps } from './types'
 export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | null {
   const { id, disabled, native, nativeProps, checked, setChecked } = props
   const [frame, setFrame] = React.useState<LayoutRectangle>()
+  const [origin, setOrigin] = React.useState({ x: 0, y: 0 })
   const switchRef = React.useRef<React.ComponentRef<typeof NativeSwitch>>(null)
 
   React.useEffect(() => {
@@ -39,13 +40,21 @@ export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | 
         {frame && !inactive && (
           <View
             position="absolute"
-            left={frame.x}
-            top={frame.y}
+            left={0}
+            top={0}
+            x={frame.x - origin.x}
+            y={frame.y - origin.y}
             width={frame.width}
             height={frame.height}
             hitSlop={hitSlop}
             accessible={false}
             importantForAccessibility="no"
+            onLayout={(event) => {
+              // Yoga's absolute origin includes the parent border and can start
+              // on the right in RTL. Translate between measured coordinates.
+              const { x, y } = event.nativeEvent.layout
+              if (origin.x !== x || origin.y !== y) setOrigin({ x, y })
+            }}
             onPress={(event) => {
               const next = !switchProps.value
               if (switchProps.onChange) {

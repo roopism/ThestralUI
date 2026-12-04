@@ -117,8 +117,7 @@ const RadioGroupComponent = createStyledHOC(
     } = props
 
     const { providerValue, frameAttrs, rovingFocusGroupAttrs } = useRadioGroup({
-      // roving focus needs one concrete axis; a conditional flat value
-      // (clause string or object) can't drive it, so non-literals fall back
+      // A conditional style value cannot drive keyboard navigation.
       orientation: orientation === 'horizontal' ? 'horizontal' : 'vertical',
       name,
       defaultValue,
@@ -180,25 +179,25 @@ const RadioGroupItem = createStyledHOC(
       onFocus,
     })
 
+    if (isWeb && native) {
+      return (
+        <LabelFrame display="inline-flex" className="t_press_target">
+          {bubbleInput}
+        </LabelFrame>
+      )
+    }
+
     return (
       <RadioGroupItemContext.Provider value={providerValue}>
-        {isWeb && native ? (
-          <LabelFrame display="inline-flex" className="t_press_target">
-            {bubbleInput}
-          </LabelFrame>
-        ) : (
-          <>
-            <RovingFocusGroup.Item {...rovingFocusGroupAttrs}>
-              <RadioGroupItemFrame
-                theme={checked ? (activeTheme ?? null) : null}
-                {...frameAttrs}
-                {...rest}
-                style={[rest.style, checked && activeStyle]}
-              />
-            </RovingFocusGroup.Item>
-            {isFormControl && bubbleInput}
-          </>
-        )}
+        <RovingFocusGroup.Item {...rovingFocusGroupAttrs}>
+          <RadioGroupItemFrame
+            theme={checked ? (activeTheme ?? null) : null}
+            {...frameAttrs}
+            {...rest}
+            style={[rest.style, checked && activeStyle]}
+          />
+        </RovingFocusGroup.Item>
+        {isFormControl && bubbleInput}
       </RadioGroupItemContext.Provider>
     )
   }

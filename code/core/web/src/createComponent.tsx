@@ -133,9 +133,9 @@ if (process.env.THESTRALUI_TARGET !== 'native' && typeof window !== 'undefined')
     )
     componentSetStates.clear()
   }
-  addEventListener('mouseup', cancelPresses)
-  addEventListener('touchend', cancelPresses)
-  addEventListener('touchcancel', cancelPresses)
+  for (const type of ['mouseup', 'touchend', 'touchcancel']) {
+    addEventListener(type, cancelPresses)
+  }
 
   // hold option to see debug visualization
   if (!isProd && process.env.NODE_ENV === 'development') {
@@ -212,8 +212,7 @@ if (process.env.THESTRALUI_TARGET !== 'native' && typeof window !== 'undefined')
  * Only on native do we need the actual underlying View/Text
  * On the web we avoid react-native dep altogether.
  */
-let BaseText: any
-let BaseView: any
+let baseViews: ReturnType<NonNullable<typeof hooks.getBaseViews>> | undefined
 let hasSetupBaseViews = false
 
 let lastInteractionWasKeyboard = false
@@ -327,11 +326,7 @@ export function createComponent<
       // todo this could be moved to a cleaner location
       if (!hasSetupBaseViews) {
         hasSetupBaseViews = true
-        const baseViews = hooks.getBaseViews?.()
-        if (baseViews) {
-          BaseText = baseViews.Text
-          BaseView = baseViews.View
-        }
+        baseViews = hooks.getBaseViews?.()
       }
     }
 
@@ -607,8 +602,9 @@ export function createComponent<
         : Component
       : Component
 
-    const BaseTextComponent = BaseText || element || 'span'
-    const BaseViewComponent = BaseView || element || (hasTextAncestor ? 'span' : 'div')
+    const BaseTextComponent = baseViews?.Text || element || 'span'
+    const BaseViewComponent =
+      baseViews?.View || element || (hasTextAncestor ? 'span' : 'div')
     const BaseComponent = isText ? BaseTextComponent : BaseViewComponent
 
     let elementType = BaseComponent
@@ -1735,7 +1731,7 @@ export function createComponent<
     // allows for onPress={x ? function : undefined} without re-ordering dom
     const shouldAttach =
       !disabled &&
-      !props.asChild &&
+      !asChild &&
       (attachFocus || attachPress || attachHover || runtimeHoverStyle)
 
     if (!isProd && process.env.NODE_ENV === 'development' && time) time`events-setup`
@@ -1773,19 +1769,20 @@ export function createComponent<
           !viewProps.accessibilityLabelledBy
         ) {
           const name =
-            viewProps['aria-label'] ??
-            viewProps.accessibilityLabel ??
-            getPressLabel(children, BaseText, BaseView, isText)
-              ?.replace(/\s+/g, ' ')
-              .trim()
-          if (name) viewProps.accessibilityLabel = name
+            viewProps['aria-label']?.trim() ||
+            viewProps.accessibilityLabel?.trim() ||
+            getPressLabel(children, baseViews, isText)?.replace(/\s+/g, ' ').trim()
+          if (viewProps['aria-label'] != null) viewProps['aria-label'] = name || undefined
+          viewProps.accessibilityLabel = name || undefined
         }
       } else {
         viewProps['data-pressable'] = ''
+        const host = asChild ? children : elementType
+        const tag = host?.type ?? host
         if (
-          !asChild &&
           !role &&
-          (elementType === 'div' || elementType === 'span') &&
+          !host?.props?.role &&
+          (tag === 'div' || tag === 'span') &&
           pressAction &&
           (children != null || viewProps['aria-label'])
         ) {
@@ -1832,10 +1829,7 @@ export function createComponent<
               if (needsHoverState) {
                 next.hover = false
               }
-              if (needsPressState) {
-                next.press = false
-                next.pressIn = false
-              }
+              if (needsPressState) Object.assign(next, releasedPress)
               setStateShallow(next)
               onHoverOut?.(e)
               onMouseLeave?.(e)
@@ -1921,11 +1915,11 @@ export function createComponent<
     // definitionally stale — drop it. group subscribers keep theirs: their press
     // may be parent-driven, and the group channel still delivers its release.
     useIsomorphicLayoutEffect(() => {
-      const hadPressPlumbing = stateRef.current.hadAttachPress
-      stateRef.current.hadAttachPress = attachPress
+      const current = stateRef.current
+      const hadPressPlumbing = current.hadAttachPress
+      current.hadAttachPress = attachPress
       if (hadPressPlumbing && !attachPress && !pseudoGroups?.size) {
-        const clearPress =
-          stateRef.current.setStateShallow ?? stateRef.current.baseSetStateShallow
+        const clearPress = current.setStateShallow ?? current.baseSetStateShallow
         clearPress?.(releasedPress)
       }
     }, [attachPress, pseudoGroups])

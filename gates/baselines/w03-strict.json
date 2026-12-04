@@ -17633,30 +17633,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4540392369b07730436a7fea7dc47bdcc73afbc592b98463d4ecce3c50bf9b50",
-      "path": "code/core/web/src/views/Slot.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ onPress: string; onPressOut: string; onPressIn: string; } | { onPress?:…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "49ff89e0b92155cb9cfdef1dbcdb0f42e1541ec45a2ae5792a3f256659f0a1f8",
-      "path": "code/core/web/src/views/Slot.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ onPress: string; onPressOut: string; onPressIn: string; } | { onPress?:…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5c25caa8abbc0817f17672df59013117a2cfb3a22d934c5e12cf0d75fe005b10",
-      "path": "code/core/web/src/views/Slot.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"avoidForwardRef\"' can't be used to index type 'string | JSXElementConstructor<any>'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "0d0e019c4c38abfbbd705e41e3c7d16daebc1186d34413425ba3882490fe9a3e",
       "path": "code/core/web/src/views/Theme.tsx",
       "rule": "TS7053",
@@ -23657,14 +23633,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f6ee2fb3518eed04955d644f937f10cbe68adfa1627243e132bfc6b519cf3646",
-      "path": "code/ui/radio-headless/src/useRadioGroup.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'node' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "10fbd4d246db345dae149af235b66d5eb0fba8f0473a90feeed0231782cf0873",
       "path": "code/ui/react-native-web/src/Dimensions.ts",
       "rule": "TS7053",
@@ -23742,54 +23710,6 @@
       "rule": "TS7006",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Parameter 'obj' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3b58e7b1553cf34874c47f26b990e2d5faf40610074d51133105ba79de80a7df",
-      "path": "code/ui/roving-focus/src/RovingFocusGroup.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'event' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "59e0bdf73a3e15d5b326b8380fcb3b68b32dad8b5df868818ea53dde2dcc7999",
-      "path": "code/ui/roving-focus/src/RovingFocusGroup.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'tabStopId' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5f5fb5c9391338fc9ad94f651b4f656bb3259bea8e05562f74c75432aa3c7f4e",
-      "path": "code/ui/roving-focus/src/RovingFocusGroup.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'details' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1724ebffb858f46ac288df8fbbd12bb6f1ae74355c9ecd942c429d03558708e5",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5e79de50e021bb70ba46d0b78d20fe0b5cd86980943a2f46d759448714b0921e",
-      "path": "code/ui/select/src/SelectItem.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'event' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7e6348b255b49e230aa738da07794295a9c87cbc71be746250e90c78e053b613",
-      "path": "code/ui/select/src/SelectItem.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'event' implicitly has an 'any' type.",
       "expires": "2027-03-01"
     },
     {

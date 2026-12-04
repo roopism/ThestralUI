@@ -23,7 +23,8 @@ import {
   LayoutMeasurementController,
   styled,
   Theme,
-  hasReadableText,
+  getPressLabelProps,
+  useEvent,
   useMessages,
   useThemeName,
   View,
@@ -317,8 +318,7 @@ const PassthroughTheme = ({
 }
 
 function useDialogAnimationReporter(context: DialogContextValue) {
-  const onAnimationCompleteRef = React.useRef(context.onAnimationComplete)
-  onAnimationCompleteRef.current = context.onAnimationComplete
+  const onAnimationComplete = useEvent(context.onAnimationComplete)
 
   const openRef = React.useRef(context.open)
   const pendingTransitionRef = React.useRef<boolean | null>(context.open ? true : null)
@@ -333,14 +333,14 @@ function useDialogAnimationReporter(context: DialogContextValue) {
       // A transition is pending only for the most recently rendered open state.
       if (pendingTransitionRef.current !== open) return
       pendingTransitionRef.current = null
-      onAnimationCompleteRef.current?.({ open })
+      onAnimationComplete({ open })
     }
 
     return {
       onEnterComplete: () => reportComplete(true),
       onExitComplete: () => reportComplete(false),
     }
-  }, [])
+  }, [onAnimationComplete])
 }
 
 function useDialogPartPresence(
@@ -919,9 +919,7 @@ const DialogClose = createStyledHOC(
     return (
       <DialogCloseFrame
         // visible words name the close; only an icon or a bare symbol needs the label
-        aria-label={
-          hasReadableText(closeProps.children) ? undefined : messages['dialog.close']
-        }
+        {...getPressLabelProps(closeProps.children, messages['dialog.close'])}
         render={isInsideButton ? 'span' : 'button'}
         {...closeProps}
         ref={forwardedRef}
@@ -1067,7 +1065,6 @@ const Dialog = withStaticProperties(
 
     const setPartPresence = React.useCallback((id: string, present: boolean) => {
       const presentPartIds = presentPartIdsRef.current
-      if (presentPartIds.has(id) === present) return
       if (present) presentPartIds.add(id)
       else presentPartIds.delete(id)
       setPresentPartCount(presentPartIds.size)

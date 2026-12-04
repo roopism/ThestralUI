@@ -2505,14 +2505,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0a38dc63bedc81cc94ee824f2eb1f3e266818458be2f28ae4b853404ade47443",
-      "path": "code/ui/roving-focus/src/RovingFocusGroup.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `candidate.focus({ focusVisible: options?.focusVisible })`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "068495da0af5fad7fcaa81d280e55459bc4a6d4793fefedb914614347f84203e",
       "path": "code/ui/select/src/Select.tsx",
       "rule": "@ts-ignore",

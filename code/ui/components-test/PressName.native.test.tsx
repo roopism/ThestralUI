@@ -15,6 +15,9 @@ test('a native press host owns the current visible label and preserves explicit 
         <View aria-hidden>
           <Text>Star</Text>
         </View>
+        <NativeText style={[{ display: 'flex' }, [{ display: 'none' }]]}>
+          Hidden trip
+        </NativeText>
         <Text>
           Trips (<NativeText>{count}</NativeText>)
         </Text>
@@ -35,6 +38,8 @@ test('a native press host owns the current visible label and preserves explicit 
       accessibilityLabel: 'Trips (0)',
     })
     await act(async () => tree.update(render(12)))
+    expect(host().props.accessibilityLabel).toBe('Trips (12)')
+    await act(async () => tree.update(render(12, '  ')))
     expect(host().props.accessibilityLabel).toBe('Trips (12)')
     await act(async () => tree.update(render(12, 'All trips')))
     expect(host().props.accessibilityLabel).toBe('All trips')

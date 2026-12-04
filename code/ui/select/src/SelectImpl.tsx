@@ -2,7 +2,6 @@ import {
   inner,
   offset,
   size,
-  useClick,
   useFloatingRaw as useFloatingDom,
   useInteractions,
   useListNavigation,
@@ -163,16 +162,18 @@ export const SelectInlineImpl = (
   // identity here re-renders every item
   const dataRef = React.useRef<{ openEvent?: Event; placement?: string }>({})
   dataRef.current.placement = computedPlacement
-  const onOpenChange = useEvent((nextOpen: boolean, event?: Event, reason?: string) => {
-    requestOpenChange(
-      nextOpen,
-      createChangeEventDetails(
-        reason === 'list-navigation' ? 'keyboard' : 'trigger-press',
-        event,
-        refs.reference.current
-      ) as SelectOpenChangeDetails
-    )
-  })
+  const onOpenChange = useEvent(
+    (nextOpen: boolean, event?: Event | React.MouseEvent, reason?: string) => {
+      requestOpenChange(
+        nextOpen,
+        createChangeEventDetails(
+          reason === 'list-navigation' ? 'keyboard' : 'trigger-press',
+          event,
+          refs.reference.current
+        ) as SelectOpenChangeDetails
+      )
+    }
+  )
   const referenceElement = (refs.reference.current as Element | null) || null
   const floatingElement = refs.floating.current || null
   const interactionContext: FloatingInteractionContext = React.useMemo(
@@ -194,8 +195,35 @@ export const SelectInlineImpl = (
     [open, onOpenChange, refs, referenceElement, floatingElement]
   )
 
-  const interactionsProps = [
-    useClick(interactionContext, { event: 'mousedown', keyboardHandlers: false }),
+  // Mouse selection starts on down so the user can drag to an option. A
+  // keyboard or assistive click has no pointer sequence and toggles on click.
+  const pointerDown = React.useRef(false)
+  const triggerPress = React.useMemo(() => {
+    const toggle = (event: React.MouseEvent) =>
+      onOpenChange(!open, event.nativeEvent || event, 'click')
+    return {
+      reference: {
+        onPointerDown(event: React.PointerEvent) {
+          pointerDown.current = !!event.pointerType
+        },
+        onMouseDown(event: React.MouseEvent) {
+          if (event.button !== 0) return
+          if (!open) event.preventDefault()
+          toggle(event)
+        },
+        onClick(event: React.MouseEvent) {
+          if (!pointerDown.current) toggle(event)
+          pointerDown.current = false
+        },
+        onKeyDown() {
+          pointerDown.current = false
+        },
+      },
+    }
+  }, [open, onOpenChange])
+
+  const interactions = useInteractions([
+    triggerPress,
     // useDismiss removed - already handled by Dismissable in SelectContent
     useListNavigation(interactionContext, {
       listRef: listItemsRef,
@@ -226,13 +254,7 @@ export const SelectInlineImpl = (
         state.current.isTyping = e
       },
     }),
-  ]
-
-  const interactions = useInteractions(
-    React.useMemo(() => {
-      return interactionsProps
-    }, interactionsProps)
-  )
+  ])
 
   // the trigger and viewport getters. items get getItemProps alone, which is
   // stable once the list mounts, so the floating element mounting (a new

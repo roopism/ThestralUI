@@ -5,6 +5,7 @@ import {
   View,
   createChangeEventDetails,
   createStyledContext,
+  useEvent,
   createRefComponent,
   type GetRef,
   type ThestralUIChangeEventDetails,
@@ -89,24 +90,18 @@ const RovingFocusGroupImpl = createRefComponent<
       dir={direction}
       loop={loop}
       currentTabStopId={currentTabStopId}
-      onItemFocus={React.useCallback(
-        (tabStopId, event) => {
-          if (tabStopId === currentTabStopId) return
-          const details =
-            pendingFocusDetailsRef.current ??
-            createChangeEventDetails('trigger-focus', event, event.currentTarget)
-          pendingFocusDetailsRef.current = null
-          setCurrentTabStopId(tabStopId, details)
-        },
-        [currentTabStopId, setCurrentTabStopId]
-      )}
+      onItemFocus={useEvent((tabStopId, event) => {
+        if (tabStopId === currentTabStopId) return
+        const details =
+          pendingFocusDetailsRef.current ??
+          createChangeEventDetails('trigger-focus', event, event.currentTarget)
+        pendingFocusDetailsRef.current = null
+        setCurrentTabStopId(tabStopId, details)
+      })}
       pendingFocusDetails={pendingFocusDetailsRef}
       // commit before the browser moves focus: when keydown is dispatched from script
       // (e.g. Playwright's Firefox) no microtask runs before that default action
-      onItemShiftTab={React.useCallback(
-        () => flushSync(() => setIsTabbingBackOut(true)),
-        []
-      )}
+      onItemShiftTab={useEvent(() => flushSync(() => setIsTabbingBackOut(true)))}
       changeFocusableCount={changeFocusableCount}
     >
       <Comp
@@ -141,11 +136,7 @@ const RovingFocusGroupImpl = createRefComponent<
               const items = getItems().filter((item) => item.focusable)
               const activeItem = items.find((item) => item.active)
               const currentItem = items.find((item) => item.id === currentTabStopId)
-              const candidateItems = [activeItem, currentItem, ...items].filter(
-                Boolean
-              ) as typeof items
-              const candidateNodes = candidateItems.map((item) => item.ref.current!)
-              focusFirst(candidateNodes)
+              focusFirst([activeItem, currentItem, ...items])
             }
           }
 
@@ -250,16 +241,16 @@ const RovingFocusGroupItem = createRefComponent<
 
               if (focusIntent !== undefined) {
                 event.preventDefault()
-                const items = getItems().filter((item) => item.focusable)
-                let candidateNodes = items.map((item) => item.ref.current!)
+                const candidates = getItems().filter((item) => item.focusable)
 
-                if (focusIntent === 'last' || focusIntent === 'prev')
-                  candidateNodes.reverse()
+                if (focusIntent === 'last' || focusIntent === 'prev') candidates.reverse()
                 if (focusIntent === 'prev' || focusIntent === 'next') {
-                  const next = candidateNodes.indexOf(event.currentTarget) + 1
-                  const after = candidateNodes.slice(next)
-                  if (context.loop) after.push(...candidateNodes.slice(0, next))
-                  candidateNodes = after
+                  const next =
+                    candidates.findIndex(
+                      (item) => item.ref.current === event.currentTarget
+                    ) + 1
+                  const before = candidates.splice(0, next)
+                  if (context.loop) candidates.push(...before)
                 }
 
                 /**
@@ -277,7 +268,7 @@ const RovingFocusGroupItem = createRefComponent<
                   // may already have tabbed away, and focus must not jump back
                   if (origin.ownerDocument.activeElement !== origin) return
                   context.pendingFocusDetails.current = details
-                  focusFirst(candidateNodes)
+                  focusFirst(candidates)
                   context.pendingFocusDetails.current = null
                 })
               }
@@ -392,13 +383,18 @@ function getFocusIntent(
   }
 }
 
-function focusFirst(candidates: HTMLElement[]) {
+const keyboardFocus: FocusOptions & { focusVisible: boolean } = { focusVisible: true }
+
+function focusFirst(
+  candidates: ({ ref: React.RefObject<HTMLElement | null> } | undefined)[]
+) {
   const PREVIOUSLY_FOCUSED_ELEMENT = document.activeElement
-  for (const candidate of candidates) {
+  for (const item of candidates) {
+    const candidate = item?.ref.current
+    if (!candidate) continue
     // if focus is already where we want to go, we don't want to keep going through the candidates
     if (candidate === PREVIOUSLY_FOCUSED_ELEMENT) return
-    // @ts-ignore focusVisible is a newer API not yet in all TS libs
-    candidate.focus({ focusVisible: true })
+    candidate.focus(keyboardFocus)
     if (document.activeElement !== PREVIOUSLY_FOCUSED_ELEMENT) return
   }
 }

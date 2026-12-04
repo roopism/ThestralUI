@@ -1,6 +1,6 @@
 export { createRefComponent, type RefProp } from '@thestralui/compose-refs';
 export * from '@thestralui/web';
-export { hasReadableText } from './hasReadableText.js';
+export { getPressLabelProps } from './getPressLabelProps.js';
 export { MessageProvider, useMessages, type MessageCatalog } from './MessageProvider.js';
 import type { StackNonStyleProps, StackStyleBase, TamaDefer, ThestralUIComponent, ThestralUIElement, ThestralUITextElement, TextNonStyleProps, TextProps, TextStylePropsBase } from '@thestralui/web';
 import type { RNTextProps, RNViewProps } from './reactNativeTypes.js';

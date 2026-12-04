@@ -14,6 +14,25 @@ type PressProps = {
   onLayout?: (event: LayoutEvent) => void
 }
 
+export function mergeHitSlop(
+  first: PressProps['hitSlop'],
+  second: PressProps['hitSlop']
+) {
+  function edge(side: keyof Insets) {
+    return Math.max(
+      typeof first === 'number' ? first : (first?.[side] ?? 0),
+      typeof second === 'number' ? second : (second?.[side] ?? 0)
+    )
+  }
+
+  return {
+    left: edge('left'),
+    right: edge('right'),
+    top: edge('top'),
+    bottom: edge('bottom'),
+  }
+}
+
 export function applyNativePressTarget(
   props: PressProps,
   style: { width?: unknown; height?: unknown } | null | undefined,
@@ -26,14 +45,7 @@ export function applyNativePressTarget(
 
   // Keep the supplied insets until layout has resolved the actual frame.
   if (measured || requested == null) {
-    const all = typeof requested === 'number' ? requested : 0
-    const edges = typeof requested === 'object' ? requested : null
-    props.hitSlop = {
-      left: Math.max(x, edges?.left ?? all),
-      right: Math.max(x, edges?.right ?? all),
-      top: Math.max(y, edges?.top ?? all),
-      bottom: Math.max(y, edges?.bottom ?? all),
-    }
+    props.hitSlop = mergeHitSlop({ left: x, right: x, top: y, bottom: y }, requested)
   }
 
   const onLayout = props.onLayout

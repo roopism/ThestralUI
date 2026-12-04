@@ -21,12 +21,14 @@ export function PressPartsCase() {
   return (
     <YStack padding="6" gap="6" items="flex-start">
       <Text testID="part-result">{result}</Text>
-      <ListItem
-        {...compact}
-        title="Itinerary"
-        testID="trip-item"
-        onPress={() => setResult('Selected')}
-      />
+      <YStack render="ul" padding={0} margin={0}>
+        <ListItem
+          {...compact}
+          title="Itinerary"
+          testID="trip-item"
+          onPress={() => setResult('Selected')}
+        />
+      </YStack>
       <Toast position="top-center">
         <Button onPress={() => toast('Trip saved', { duration: Infinity })}>
           Show notice

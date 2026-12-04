@@ -1172,7 +1172,7 @@
     "owner": "thestral-ui",
     "exports": [
       "@thestralui/core:MessageProvider",
-      "@thestralui/core:hasReadableText",
+      "@thestralui/core:getPressLabelProps",
       "thestralui:MessageProvider"
     ],
     "doc": "docs/reference/components/message-catalog/3.0.0.mdx",

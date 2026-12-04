@@ -33,7 +33,7 @@ Import `useMessages` from `@thestralui/core` to read the current subtree’s
 `MessageCatalog` type. Use `Partial<MessageCatalog>` to check the keys in a
 translation passed to `MessageProvider`.
 
-A custom close control can use `hasReadableText(children)` from `@thestralui/core` to decide whether its contents supply words or need a localized fallback label.
+A custom close control can spread `getPressLabelProps(children, fallback)` from `@thestralui/core` onto its press host. Pass a localized fallback for the default icon and place any caller-supplied label after these props.
 
 ### MessageProvider
 

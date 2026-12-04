@@ -1090,6 +1090,11 @@ getMedia = getMedia: () => MediaQueryState
 getMutatedAutoVariableCSS = getMutatedAutoVariableCSS: () => string
 getNativeStyleEngine = export declare function getNativeStyleEngine(): NativeStyleEngine | null;
 getPlatformDriver = export declare function getPlatformDriver(): PlatformDriver | null;
+getPressLabelProps = export declare function getPressLabelProps(children: ReactNode, fallback: string): {
+    'aria-label'?: string;
+    title?: string;
+    accessibilityHint?: string;
+};
 getSetting = getSetting: <Key extends keyof GenericThestralUISettings>(key: Key) => GenericThestralUISettings[Key]
 getSplitStyles = getSplitStyles: StyleSplitter
 getStyleCompat = export declare function getStyleCompat(): StyleCompat;
@@ -1106,7 +1111,6 @@ getTokenValue = getTokenValue: (value: Token | 'unset' | 'auto', group?: keyof T
 getTokens = getTokens: () => TokensParsed
 getVariable = export declare function getVariable(nameOrVariable: Variable | string | any, group?: TokenCategories): any;
 getVariableValue = export declare function getVariableValue(v: Variable | any, group?: TokenCategories): any;
-hasReadableText = export declare function hasReadableText(node: ReactNode): boolean;
 hooks = hooks: InternalHooks
 html = html: {
     a: import("../index.js").ThestralUIComponent<MergeHTMLProps<StrictDOMAnchorProps, HtmlTextProps, TextNonStyleProps>, ThestralUITextElement, MergeHTMLProps<StrictDOMAnchorProps, TextNonStyleProps, TextNonStyleProps>, ThestralUIStyleProps, {}>;

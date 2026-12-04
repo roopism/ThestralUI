@@ -1,11 +1,11 @@
-import { AdaptCapabilities, useAdaptContext, useAdaptIsActive } from '@thestralui/adapt'
+import { AdaptCapabilities, useAdaptContext } from '@thestralui/adapt'
 import { useComposedRefs } from '@thestralui/compose-refs'
 import { isWeb } from '@thestralui/constants'
 import {
   createRefComponent,
   createStyledHOC,
   styled,
-  hasReadableText,
+  getPressLabelProps,
   useMessages,
   View,
   type GetProps,
@@ -127,9 +127,7 @@ export const SheetHandle = createStyledHOC(
       <SheetHandleFrame
         ref={composedRef}
         role={isWeb ? undefined : 'button'}
-        aria-label={
-          hasReadableText(props.children) ? undefined : messages['sheet.handle']
-        }
+        {...getPressLabelProps(props.children, messages['sheet.handle'])}
         onPressIn={() => {
           wasDraggingRef.current = false
         }}
@@ -298,14 +296,9 @@ export const SheetBackground = createStyledHOC(
 export const SheetRoot = createRefComponent<RNView, SheetProps>(
   function SheetRoot(props, ref) {
     const hydrated = useDidFinishSSR()
-    const isAdapted = useAdaptIsActive()
     const adaptContext = useAdaptContext()
     const { isShowingNonSheet } = useSheetController(props.scope)
-    const shouldUseAdapt = Boolean(
-      adaptContext.open !== undefined || adaptContext.onOpenChange
-    )
-    const isShowingAdaptNonSheet =
-      shouldUseAdapt && !adaptContext.active && adaptContext.open
+    const isShowingAdaptNonSheet = !adaptContext.active && adaptContext.open
 
     const nativeImplementation =
       props.native === true ||
@@ -320,7 +313,7 @@ export const SheetRoot = createRefComponent<RNView, SheetProps>(
 
     const implementation = <SheetImplementation ref={ref} {...props} />
 
-    return isAdapted ? (
+    return adaptContext.active ? (
       <AdaptCapabilities scroll overlay dismiss>
         {implementation}
       </AdaptCapabilities>

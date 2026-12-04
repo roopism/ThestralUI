@@ -7617,6 +7617,7 @@
         "web press pairing > a tap presses once although the browser echoes it as mouse events"
       ],
       "code/core/core-test/pressTarget.native.test.tsx": [
+        "a slotted native pressable keeps its larger edge and the measured minimum",
         "recomputes each hit inset after layout and retains larger caller insets"
       ],
       "code/core/core-test/programEligibility.native.test.tsx": [
@@ -11255,8 +11256,10 @@
         "a native press host owns the current visible label and preserves explicit names"
       ],
       "code/ui/components-test/PressName.web.test.tsx": [
+        "a custom close caption names its host and a custom glyph uses the localized fallback",
         "a pressable view exposes its computed name and keyboard activation",
-        "a select trigger uses its contents, explicit label, or associated HTML label"
+        "a select trigger uses its contents, explicit label, or associated HTML label",
+        "a slotted press host preserves its name and native link semantics"
       ],
       "code/ui/components-test/PressableFamilies.native.test.tsx": [
         "applies the minimum to measured press hosts at size lg",
@@ -11264,7 +11267,8 @@
         "applies the minimum to measured press hosts at size sm",
         "applies the minimum to measured press hosts at size undefined",
         "applies the minimum to measured press hosts at size xl",
-        "applies the minimum to measured press hosts at size xs"
+        "applies the minimum to measured press hosts at size xs",
+        "extends the native press areas of toast actions, close controls, and sheet handles"
       ],
       "code/ui/components-test/RadioGroup.web.test.tsx": [
         "RadioGroup indicator > does not forward theme interaction props to the DOM",

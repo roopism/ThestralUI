@@ -1,12 +1,12 @@
 import { AdaptPortalContents, useAdaptIsActive } from '@thestralui/adapt'
 import { AnimatePresence } from '@thestralui/animate-presence'
 import { useComposedRefs } from '@thestralui/compose-refs'
-import { isWeb as runtimeIsWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
+import { useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { createStyledHOC, splitStyleProps, styled, View } from '@thestralui/core'
 import { needsPortalRepropagation } from '@thestralui/portal'
 import { YStack } from '@thestralui/stacks'
 import * as React from 'react'
-import { VIEWPORT_NAME } from './constants'
+import { isWeb, VIEWPORT_NAME } from './constants'
 import {
   ForwardSelectContext,
   useSelectContext,
@@ -24,9 +24,6 @@ export const SelectViewportFrame = styled(View, {
   position: 'relative',
 })
 
-const isWeb =
-  process.env.THESTRALUI_TARGET === 'web' ||
-  (process.env.THESTRALUI_TARGET !== 'native' && runtimeIsWeb)
 const needsRepropagation = !isWeb && needsPortalRepropagation()
 
 // the viewport's styles dress the floating list (a capped height, a card

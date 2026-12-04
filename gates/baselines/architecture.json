@@ -913,14 +913,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ff65c964991d81dbaa9381dc090bc6dd441de02276c0390c4e742ff3090e11fc",
-      "path": "code/ui/sheet/src/webViewport.ts",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "The resize callback is registered only after the exported Sheet viewport helper checks for window. Move the callback into a web implementation while retaining mobile-browser measurements. Site: native DOM access: window.innerHeight",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "6166c393199d9d3e1a06129675263e2301fc4ec9bd7806c361e84e014a51a09b",
       "path": "code/ui/slider/src/Slider.tsx",
       "rule": "S-11",
@@ -1977,11 +1969,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "12f130ab1dc4fbeaf3839271613bfbb791b577147fb776136e461ce7273e2204",
+      "fingerprint": "41ef2368a3f6d2858c7e9c89f73dd65489840b13ac28547a907c66ea7c85aa63",
       "path": "code/ui/roving-focus/src/index.ts",
       "rule": "S-17",
       "owner": "thestral-ui",
-      "reason": "The public @thestralui/roving-focus entry reaches useRef in code/ui/roving-focus/src/RovingFocusGroup.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
+      "reason": "The public @thestralui/roving-focus entry reaches useDirection in code/ui/roving-focus/src/RovingFocusGroup.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
       "expires": "2027-03-01"
     },
     {

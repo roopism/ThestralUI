@@ -4281,7 +4281,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5cb6a56a7518639c0a5c87c80fc163831ef6d1986ee482be3055366f4b0f7938",
+      "fingerprint": "83943b2e99d154bec7e6bc95704a0c44245d3a6ede391966d6ee4b250a6d6a3f",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -4297,7 +4297,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fb9da968289a62a848c0f349caba6e9e60114aa0a5a4ef56363970a474811d76",
+      "fingerprint": "cddbd05ad9f867fc1197443a8f09cd3d497411b9690666586ba2e6b5514c3944",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4305,7 +4305,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b339f442903835fc6a71dcf813823f41511ce8adeb4b8f910641915826b16cf7",
+      "fingerprint": "473fdcb38e8137ccebf2675055565e783c5c1bf97a119fd7bffaf1c2b0f4f193",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4313,7 +4313,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1b63dc3d6f7fd6bec3a99e15b09c9e3266d7ab302c702c5dc9cbca44e8041103",
+      "fingerprint": "b03059be02b440f56be57b26cc58e405cbe88945718248fba2a98b3f75a6d4e3",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4321,7 +4321,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "766e5e9070ec382fc9da5cc6fcdba1f59232abf14622d8db826c8b8a4522a4f9",
+      "fingerprint": "5861c196237b67d0e8db1f4eca59306417d96188860084463e1635daad1b9297",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4329,7 +4329,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4a617be8184e88d9853fac376940b6a60ba20574e268236e0d31e4c3b395ccb0",
+      "fingerprint": "10f542550428c91dfbcc3c00a68939852f1979cb96652f2eba49590d9bea74ca",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4337,7 +4337,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "71231b9405c4b0bea3ada71255e8318dedda8efe85443ddb62dbc5ec08c04bfa",
+      "fingerprint": "c34f2733b4447c05977844b1ea12891d3c1514b8fc38c5b1c0a258a1fc64e533",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4345,7 +4345,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "266c79398f9c551086b1c649e7acc572de3c2556b348f7714cb4c4b429f01c9f",
+      "fingerprint": "ea9a1945ac108a2a0b6f142ee452d4c2545d90838d8255b5bee91899e1943623",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4353,7 +4353,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cec448e9fe64a9107351dfd20fb76d9bdaf794bb38323a790f066b1b5c29fe68",
+      "fingerprint": "104f267fdce51f3084ab780040a9451cbf49af2347cc5fae2ef88fc1fedf1a70",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4361,7 +4361,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5f3b8626dec7cfd3b340966b83044e07ed59d21f236d79bca3def21124695205",
+      "fingerprint": "3dd59c3fca011ba7f7808090273c82e9847890e2ae7c8f9e63bcdce25ccea36f",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4369,7 +4369,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "86b2716789f53936c6c38d1fa3e291d1b0b78fd23b0280b9ae88ea34dc4d99a4",
+      "fingerprint": "2ad956687989c8b85d3d05a2e3e72f9db4c0795e308e8c0f890ca0125a9b1a53",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4385,7 +4385,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4ffbd2c436e8ffc3db9c37df95879a016e56fa0aa3c98238c88004b3549486c3",
+      "fingerprint": "43f46e061ba29172b1d52cc47efd639bc39c85f2318158b5682c26b7dd7b9055",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4393,7 +4393,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b838fa06fae88cd1c2cc2636772fb8077aaa789458d690f86f40acb53d609192",
+      "fingerprint": "83d06dcbea8f0ba20724588c0814a978b286ec9123751ce43978c07f8cb016c2",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4401,7 +4401,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3c737ee15899ffbdd6ac1e89cb920680397c98ceadd40399b218172b2b74372c",
+      "fingerprint": "cf5a541009fd64e3a8f0853833f8a5c0c12636d2d3e881ebe94853e1d98900cc",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4409,7 +4409,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ef61a3f51adfc3d86fdfd07988982c62055329f5402b9e92351bcce69900fb7e",
+      "fingerprint": "fa44bc35eee7b4536db5e64038bf2c28969db7f486581786e6f35d45e85504c8",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4417,7 +4417,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b71bc549f1eaf313820e894801d6dfd8dd82804ffe605d436da7f58e868b7d95",
+      "fingerprint": "2f55891d06103cbfdd78691312ef43267c1a99ac4f266d7d52944338c435db22",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4425,7 +4425,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "95036f1f5da1120bbc697ed049af27ae055d421cb2d9aa2236500c3d47df8191",
+      "fingerprint": "dcb2be48080a8d52abd8003e962aae9ef1c031e725a351e89369876c54c17b91",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4433,7 +4433,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "db5b555b0049defd30097f2fb9a003712e7e878e6edb071f3cd5dc55c3de946d",
+      "fingerprint": "f44a547137aafe9da18aff3e32b7570694573d4610ec7ed207179a9c61b8eb33",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4441,7 +4441,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "06f7cb373ec9c1030f87190e95ffda31a4465dd2bc9eea24c9d84cbecc993455",
+      "fingerprint": "583072f5171ac7d6270d106063d4ecfb1e0b2833c6c3d2b59b0c6c73e792aeb4",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4449,7 +4449,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "30032c2ccb8e0234c8687d918a19e7d5062dd4508518eb688fb982be25007728",
+      "fingerprint": "e2cfc79ffed92280f68de2d3ba0feed34bbc5051516688168179ea72726a569e",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4457,7 +4457,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e9d5efa13952eb7590d2e21f3de79e199385d6de29b7725f7d01202744903e7a",
+      "fingerprint": "f4efba64efa3d3b19f4d044d2dd6b25a23f509026d1d35efd7c2bb31210bf4fd",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4465,7 +4465,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "fe4440bc5c21d9a8ece762372fad956ebe0465a4a71e8ed42d866edca50b2593",
+      "fingerprint": "9df745177341f5835d73f8b382f796591604442975c72ca5cf27a2c6e7c3417c",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4473,7 +4473,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f9d3cac95a626ae73910411bb35b33e46b587372b185149e5e718151cb19904f",
+      "fingerprint": "5eaffd722e9702d48de3d5e89270ca69d2026a761cf610f356d7296f22eb71f8",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -4481,7 +4481,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "31877b622922b9d9c62a50b3e029445b91477405ba77016b7918b82c32102ad0",
+      "fingerprint": "e250c2934243c8618c4be6ff534c9087824668bd4ed2fd82f0dc38dd7009352e",
       "path": "code/core/web/src/createComponent.tsx",
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
@@ -8985,14 +8985,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5412f1eb6f24857e219c28e519ebf93c16bface093c387b46ed94a12662fefe3",
-      "path": "code/ui/adapt/src/Adapt.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "slot={slotRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5b3f5363480baf7f2e03b6f621d210cc09f22c27b5f72da5f2ba6dc4a773b80c",
       "path": "code/ui/adapt/src/Adapt.tsx",
       "rule": "react(refs)",
@@ -9006,14 +8998,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "staticConfigRef.current = staticConfig — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "98f7bc2e8f12f5d354f42eebac8ee493d4ec3f359987271f23944a8091f760b1",
-      "path": "code/ui/adapt/src/Adapt.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "if (!slotRef.current) { — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
       "expires": "2027-03-01"
     },
     {
@@ -9510,14 +9494,6 @@
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
       "reason": "const descriptionWarningContext = useWarningContext(DESCRIPTION_WARNING_NAME) — Dialog selects a renderer-specific implementation. Preserve focus and adaptation semantics when changing its hook structure.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1c5035920ce5bae380ca15585ae9cf2e5eb26657688b51a5b2d469438342a9cb",
-      "path": "code/ui/dialog/src/Dialog.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "onAnimationCompleteRef.current = context.onAnimationComplete — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
       "expires": "2027-03-01"
     },
     {
@@ -10857,14 +10833,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ddf95572fa60a8e90a9eecc728dda460125f29170d500495c0bd37acf3d667f8",
-      "path": "code/ui/radio-headless/src/BubbleInput.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const { checked, bubbles = true, control, isHidden, accentColor, ...inputProps } = props — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "af8930b9e1cc56c8f4e9bfdb4da89d983d56f6e81c54ffee30e61c55bdf0b39f",
       "path": "code/ui/radio-headless/src/useRadioGroup.tsx",
       "rule": "react-hooks(exhaustive-deps)",
@@ -11361,22 +11329,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0d40784caf2137f55bab4446f4d2481348597c2d9a19b01eb6c400b082c2f21c",
-      "path": "code/ui/select/src/Select.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "defaultOpen: _defaultOpen, — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "74c9ed57519c5320085bc803029f47370b29f435f2f347f1bb2cb44e3a0bb0f8",
-      "path": "code/ui/select/src/Select.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "onOpenChange: _onOpenChange, — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "bba11149df3c4da0cf0d0679874b224574ed70a62b6e407d76350325dba7a8d2",
       "path": "code/ui/select/src/Select.tsx",
       "rule": "react-hooks(exhaustive-deps)",
@@ -11398,14 +11350,6 @@
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
       "reason": "listItemsRef.current[index]?.scrollIntoView({ block: 'nearest' }) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d0b89330cb5e65e382ddef207623e0781db56cc705b4abe59692acd9b6092f23",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "}, interactionsProps) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {
@@ -11529,14 +11473,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b21d2dc165ebeec2675c0221584305492d0c864274a0c713a05b2b467b345e30",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(use-memo)",
-      "owner": "thestral-ui",
-      "reason": "}, interactionsProps) — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "54e86a253c672b3a9a9fd713f22c2b332e59af1175b25487fb6f44aa64360576",
       "path": "code/ui/select/src/SelectViewport.native.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -11577,7 +11513,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b8d9c53a7c32165b2b9ae004a0afb4c499b11a931c573918c6085b23aee97b06",
+      "fingerprint": "e6b5979480fd81b0901c3a582e3a18490e422f891f4759e860c85b0ab0781958",
       "path": "code/ui/select/src/SelectViewport.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11673,7 +11609,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "359d4c32479d4a8b95b4dec31535658dd62aea7b844894dddc755164f493e833",
+      "fingerprint": "066f6af0d9abc757fadd61c7051710b1eec8d8fef47c6b557bb24376903331ad",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11681,7 +11617,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "baf016ed5712f192304b71856612ec94697644104e67450967eabf3bf4f1ecb0",
+      "fingerprint": "1158747845b0a28213c1be5a9aac91b6696552eda44df8ecdeac884e93446c4b",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11689,7 +11625,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "667fbcb42eb2dfc474e8d5f18ff00e1daf54468a54f1be05bb6e50ec44848367",
+      "fingerprint": "2a462073f1fcde9dc70ee5b261ef9fddee035553813fcd39b50366905ee343ff",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11697,7 +11633,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2d993d007e226643edb06138d6dfbc1f4fbd7caec630aea0b5e7b3e91135940d",
+      "fingerprint": "0f46ea6fa01609781dfb67c42c816a6da30592189f53bc9b3f7d8dc596c8b1e8",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11721,7 +11657,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4ee293a3ed870df40ba67f88a44d21f00032afaea6e28aef0f92ea0b922e9caa",
+      "fingerprint": "1966fe7ced47089d7ea9d92c1d67260e59c1c457b1c45b85b1b48203fc8a5d3d",
       "path": "code/ui/sheet/src/SheetScrollView.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
@@ -11809,7 +11745,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0bdc2b1974da5872d1bcedb51e79c8fde5b6e56fce813cd4bb75f2e5f4d60908",
+      "fingerprint": "f35cd3e7cdcaf080cbe7b37a33bd742a9987246eb4a91e98669aba4760a9693e",
       "path": "code/ui/sheet/src/useGestureHandlerPan.tsx",
       "rule": "react(refs)",
       "owner": "thestral-ui",
@@ -11817,7 +11753,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6bfec62d0c18de004ab282753887ed439a76fec29699e1ba6279476d45198e54",
+      "fingerprint": "020472b1ae6da7fbb3f7774ec9975249779e2ab75f12cdbd1140f758c1cd951c",
       "path": "code/ui/sheet/src/useGestureHandlerPan.tsx",
       "rule": "react(refs)",
       "owner": "thestral-ui",
@@ -11862,14 +11798,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "isVisibleRef.current = isKeyboardVisible — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5e4172682c9637a8832f3e3e10c5c7a1257387b08157aea05099f453160d6e7f",
-      "path": "code/ui/sheet/src/useSheetOffscreenSize.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const { snapPoints, position, screenSize, frameSize, snapPointsMode } = context — Review removal against module initialization, destructured prop filtering and exported signatures.",
       "expires": "2027-03-01"
     },
     {

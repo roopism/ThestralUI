@@ -5,8 +5,7 @@ import { isThestralUIElement } from './isThestralUIElement'
 // to the platform, which has access to the mounted accessibility subtree.
 export function getPressLabel(
   node: ReactNode,
-  nativeText: unknown,
-  nativeView: unknown,
+  hosts: { Text: unknown; View: unknown } | undefined,
   inline = false
 ): string | undefined {
   if (node == null || typeof node === 'boolean') return ''
@@ -15,7 +14,7 @@ export function getPressLabel(
   if (Array.isArray(node)) {
     const pieces: string[] = []
     for (const child of node) {
-      const text = getPressLabel(child, nativeText, nativeView, inline)
+      const text = getPressLabel(child, hosts, inline)
       if (text === undefined) return
       if (text) pieces.push(text)
     }
@@ -23,13 +22,16 @@ export function getPressLabel(
   }
   if (!isValidElement<Record<string, any>>(node)) return
   const props = node.props
+  const style = Array.isArray(props.style)
+    ? Object.assign({}, ...props.style.flat(Infinity))
+    : props.style
   if (
     props['aria-hidden'] === true ||
     props['aria-hidden'] === 'true' ||
     props.accessibilityElementsHidden ||
     props.importantForAccessibility === 'no-hide-descendants' ||
     props.display === 'none' ||
-    props.style?.display === 'none'
+    style?.display === 'none'
   )
     return ''
   if (props['aria-label'] || props.accessibilityLabel)
@@ -37,15 +39,14 @@ export function getPressLabel(
   const config = isThestralUIElement(node) ? node.type.staticConfig : undefined
   if (
     (config && !config.isHOC && !config.Component) ||
-    node.type === nativeText ||
-    node.type === nativeView ||
+    node.type === hosts?.Text ||
+    node.type === hosts?.View ||
     node.type === Fragment ||
     (node.type as { $$typeof?: symbol }).$$typeof === Symbol.for('react.context')
   )
     return getPressLabel(
       props.children,
-      nativeText,
-      nativeView,
-      inline || node.type === nativeText || config?.isText
+      hosts,
+      inline || node.type === hosts?.Text || config?.isText
     )
 }

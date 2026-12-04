@@ -8,7 +8,7 @@ import {
   styled,
   useComposedRefs,
   useEvent,
-  hasReadableText,
+  getPressLabelProps,
   useMessages,
   useReducedMotion,
   View,
@@ -1285,7 +1285,7 @@ const ToastClose = createStyledHOC(ToastCloseFrame, function ToastClose(props, r
   return (
     <ToastCloseFrame
       ref={ref}
-      aria-label={hasReadableText(props.children) ? undefined : messages['toast.close']}
+      {...getPressLabelProps(props.children, messages['toast.close'])}
       onPress={handleClose}
       {...props}
     >

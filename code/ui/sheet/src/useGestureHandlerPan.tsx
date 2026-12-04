@@ -1,4 +1,5 @@
-import { isWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
+import { isWeb } from '@thestralui/constants'
+import { useGet } from '@thestralui/core'
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react'
 import { getGestureHandlerState } from './gestureState'
 import { getSheetReleasePosition } from './keyboardAvoidance'
@@ -93,10 +94,7 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
 
   const { enabled: gestureHandlerEnabled, Gesture } = getGestureHandlerState()
   const panGestureRef = useRef<any>(null)
-  const releaseConfigRef = useRef(config)
-  useIsomorphicLayoutEffect(() => {
-    releaseConfigRef.current = config
-  }, [config])
+  const getReleaseConfig = useGet(config)
 
   // use refs for values that need to persist across gesture lifecycle
   // (useMemo closure variables get reset when gesture is recreated)
@@ -181,7 +179,7 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         // freeze positions at gesture start so keyboard dismiss during drag
         // doesn't change snap targets mid-gesture
         gs.frozenPositions = [...positions]
-        gs.frozenIsKeyboardVisible = releaseConfigRef.current.isKeyboardVisible === true
+        gs.frozenIsKeyboardVisible = getReleaseConfig().isKeyboardVisible === true
         gs.startedBelowTop = !atTop
         scrollBridge.lockScrollAtTop = false
         cancelUnlock()
@@ -293,7 +291,7 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         const velocity = velocityY / 1000
         const projectedEnd = currentPos + frameSize * velocity * 0.2
 
-        const releaseConfig = releaseConfigRef.current
+        const releaseConfig = getReleaseConfig()
         const closestPoint = getSheetReleasePosition({
           positions: snapPositions,
           projectedEnd,
@@ -333,6 +331,7 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
     positions,
     scrollBridge,
     getCurrentPosition,
+    getReleaseConfig,
     resisted,
     stopSpring,
     cancelUnlock,

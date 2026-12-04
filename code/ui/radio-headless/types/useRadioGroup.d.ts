@@ -74,8 +74,6 @@ export declare const useRadioGroupItem: (params: UseRadioItemParams) => {
         'aria-required': boolean | undefined;
         disabled: boolean | undefined;
         ref: (node: any) => void;
-        type?: string | undefined;
-        value?: string | undefined;
         id: string | undefined;
         onPress: import("@thestralui/helpers").EventHandler<Readonly<Omit<Readonly<{
             bubbles: boolean | undefined;
@@ -126,6 +124,8 @@ export declare const useRadioGroupItem: (params: UseRadioItemParams) => {
                 }>>;
             }>;
         }>> | undefined;
+        type?: string | undefined;
+        value?: string | undefined;
         onKeyDown?: import("@thestralui/helpers").EventHandler<RadioEvent<"onKeyDown">> | undefined;
         onFocus?: import("@thestralui/helpers").EventHandler<RadioEvent<"onFocus">> | undefined;
     };

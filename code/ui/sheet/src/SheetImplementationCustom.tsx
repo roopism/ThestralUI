@@ -130,8 +130,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
     const openRef = React.useRef(open)
     openRef.current = open
 
-    const sheetRef = React.useRef<View>(undefined as unknown as View)
-    const ref = useComposedRefs(forwardedRef, sheetRef, providerProps.contentRef as any)
+    const ref = useComposedRefs(forwardedRef, providerProps.contentRef as any)
 
     const animationDriver = useAnimationDriver()
     const reducedMotion = useReducedMotion()
@@ -1091,7 +1090,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
       [animatedNumber, effScreenSize, frameSize, activePositions]
     )
 
-    const { overlayChildren, animatedChildren } = React.useMemo(
+    const [overlayChildren, animatedChildren] = React.useMemo(
       () => partitionSheetChildren(props.children),
       [props.children]
     )
@@ -1270,23 +1269,14 @@ function partitionSheetChildren(children: React.ReactNode) {
   const animatedChildren: React.ReactNode[] = []
 
   React.Children.forEach(children, (child) => {
-    if (!React.isValidElement(child)) {
-      animatedChildren.push(child)
-      return
-    }
-
-    if (isSheetOverlayComponent(child.type)) {
-      overlayChildren.push(child)
-      return
-    }
-
-    animatedChildren.push(child)
+    const target =
+      React.isValidElement(child) && isSheetOverlayComponent(child.type)
+        ? overlayChildren
+        : animatedChildren
+    target.push(child)
   })
 
-  return {
-    overlayChildren,
-    animatedChildren,
-  }
+  return [overlayChildren, animatedChildren] as const
 }
 
 function getYPositions(

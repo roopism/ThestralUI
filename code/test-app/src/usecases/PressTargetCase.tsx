@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import type { LayoutChangeEvent } from 'react-native'
-import { Button, Switch, Tabs, Text, YStack, isWeb } from 'thestralui'
+import { Button, Dialog, Switch, Tabs, Text, YStack, isWeb } from 'thestralui'
+
+function ReviewCaption() {
+  return <Text>Finish review</Text>
+}
 
 export function PressTargetCase() {
   const [saved, setSaved] = useState(false)
@@ -58,9 +62,18 @@ export function PressTargetCase() {
             ))}
           </Tabs.List>
         </YStack>
-        <Tabs.Content value="saved">
-          <Text testID="saved-trips">Saved trips</Text>
-        </Tabs.Content>
+        {['nearby', 'saved'].map((value) => (
+          <Tabs.Content
+            key={value}
+            value={value}
+            forceMount={isWeb}
+            display={tab === value ? 'flex' : 'none'}
+          >
+            <Text testID={`${value}-trips`}>
+              {value === 'nearby' ? 'Nearby trips' : 'Saved trips'}
+            </Text>
+          </Tabs.Content>
+        ))}
       </Tabs>
       <Text testID="visual-frames">{`${buttonFrame} ${tabFrame}`}</Text>
       {!isWeb && (
@@ -68,6 +81,9 @@ export function PressTargetCase() {
           <YStack
             width={80}
             height={64}
+            borderWidth={3}
+            borderColor="transparent"
+            style={{ direction: 'rtl' }}
             items="center"
             justify="center"
             testID="alerts-area"
@@ -81,6 +97,11 @@ export function PressTargetCase() {
             />
           </YStack>
           <Text testID="alerts-state">{alerts ? 'Enabled' : 'Disabled'}</Text>
+          <Dialog>
+            <Dialog.Close testID="review-close">
+              <ReviewCaption />
+            </Dialog.Close>
+          </Dialog>
         </>
       )}
     </YStack>
