@@ -8,6 +8,10 @@ inputs:
   workspace-focus:
     description: 'Package name to focus build on (optional)'
     required: false
+  workspace-types:
+    description: 'Build declarations along with JS for the focused workspace'
+    required: false
+    default: 'false'
 
 runs:
   using: composite
@@ -65,9 +69,19 @@ runs:
       # are linked only after install completes. build explicitly below instead.
       run: bun install --frozen-lockfile --ignore-scripts
 
-    - name: Build JS
+    - name: Build workspace packages
       shell: bash
-      run: ${{ inputs.workspace-focus && format('bunx turbo run build --filter={0}... -- --skip-types', inputs.workspace-focus) || 'bun run build:js' }}
+      env:
+        WORKSPACE_FOCUS: ${{ inputs.workspace-focus }}
+        WORKSPACE_TYPES: ${{ inputs.workspace-types }}
+      run: |
+        if [[ -z "$WORKSPACE_FOCUS" ]]; then
+          bun run build:js
+        else
+          args=(run build "--filter=${WORKSPACE_FOCUS}...")
+          if [[ "$WORKSPACE_TYPES" != true ]]; then args+=(-- --skip-types); fi
+          bunx turbo "${args[@]}"
+        fi
 
     - name: Re-link workspace bins
       env:
