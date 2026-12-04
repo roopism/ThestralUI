@@ -22,14 +22,6 @@ import {
 } from '@thestralui/select'
 import { SizableText } from '@thestralui/text'
 
-const IconGlyph = styled(SizableText, {
-  displayName: 'SelectIconGlyph',
-  color: 'color',
-  fontSize: 16,
-  lineHeight: 1,
-  userSelect: 'none',
-})
-
 export type SelectSize = ComponentSize | boolean
 
 const SelectContext = createStyledContext<{ size?: SelectSize; disabled?: boolean }>({
@@ -117,6 +109,7 @@ const SelectNative = styled(SizableText, {
 })
 
 const selectRow = {
+  context: SelectContext,
   width: '100%',
   maxWidth: '100%',
   overflow: 'hidden',
@@ -127,7 +120,6 @@ const selectRow = {
 } as const
 
 export const SelectTrigger = styled(SelectBehavior.Trigger, {
-  context: SelectContext,
   displayName: 'SelectTrigger',
   ...selectRow,
   backgroundColor:
@@ -146,11 +138,21 @@ export const SelectValue = styled(SelectBehavior.Value, {
   ...selectTextSizing,
 })
 
+const IconGlyph = styled(SizableText, {
+  displayName: 'SelectIconGlyph',
+  color: 'color',
+  fontSize: 16,
+  lineHeight: 1,
+  userSelect: 'none',
+})
+
+const downChevron = <IconGlyph>▾</IconGlyph>
+
 export const SelectIcon = styled(SelectBehavior.Icon, {
   context: SelectContext,
   displayName: 'SelectIcon',
   marginLeft: 'auto',
-  children: <IconGlyph>▾</IconGlyph>,
+  children: downChevron,
 })
 
 export const SelectGroup = styled(SelectBehavior.Group, {
@@ -169,7 +171,6 @@ export const SelectLabel = styled(SelectBehavior.Label, {
 })
 
 export const SelectItem = styled(SelectBehavior.Item, {
-  context: SelectContext,
   displayName: 'SelectItem',
   ...selectRow,
   cursor: 'default',
@@ -234,7 +235,7 @@ export const SelectScrollUpButton = styled(SelectBehavior.ScrollUpButton, {
 export const SelectScrollDownButton = styled(SelectBehavior.ScrollDownButton, {
   displayName: 'SelectScrollDownButton',
   ...scrollButtonStyle,
-  children: <IconGlyph>▾</IconGlyph>,
+  children: downChevron,
 })
 
 export const SelectSeparator = styled(SelectBehavior.Separator, {
