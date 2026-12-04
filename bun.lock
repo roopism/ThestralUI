@@ -3470,6 +3470,7 @@
         "@thestralui/form": "workspace:*",
         "@thestralui/get-font-sized": "workspace:*",
         "@thestralui/get-token": "workspace:*",
+        "@thestralui/glass": "workspace:*",
         "@thestralui/group": "workspace:*",
         "@thestralui/helpers-thestralui": "workspace:*",
         "@thestralui/image": "workspace:*",
@@ -3520,10 +3521,14 @@
         "react-native-web": "~0.21.4",
       },
       "peerDependencies": {
+        "expo-blur": "*",
+        "expo-glass-effect": "*",
         "react": ">=19",
         "react-native-safe-area-context": "*",
       },
       "optionalPeers": [
+        "expo-blur",
+        "expo-glass-effect",
         "react-native-safe-area-context",
       ],
     },

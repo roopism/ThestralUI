@@ -121,7 +121,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `innerViewRef?` | `Ref<InnerViewInstance> \| undefined` |
 | `invertStickyHeaders?` | `boolean \| undefined` |
 | `key?` | `Key \| null \| undefined` |
-| `keyboardDismissMode?` | `"none" \| "on-drag" \| "interactive" \| undefined` |
+| `keyboardDismissMode?` | `"none" \| "interactive" \| "on-drag" \| undefined` |
 | `keyboardShouldPersistTaps?` | `boolean \| "always" \| "never" \| "handled" \| undefined` |
 | `maintainVisibleContentPosition?` | `Readonly<{ minIndexForVisible: number; autoscrollToTopThreshold?: number \| undefined; }> \| undefined` |
 | `maximumZoomScale?` | `number \| undefined` |

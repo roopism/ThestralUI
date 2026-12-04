@@ -1,7 +1,6 @@
 {
   "name": "@thestralui/glass",
   "version": "4.0.0",
-  "private": true,
   "license": "UNLICENSED",
   "source": "src/index.ts",
   "files": [

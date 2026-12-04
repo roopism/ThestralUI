@@ -60,6 +60,7 @@ function hosts(
 hosts('View XStack YStack ZStack Square Circle Surface Separator ScrollView')
 hosts('KeyboardAvoidingView')
 hosts('Card Card.Header Card.Footer Card.Background CardHeader CardFooter')
+hosts('Glass Glass.Group')
 hosts('Avatar AvatarFrame AvatarFallbackFrame Group XGroup GroupFrame')
 hosts('Field FieldFrame FieldItemFrame ProgressFrame ProgressIndicatorFrame')
 hosts('SliderFrame SliderTrackFrame SliderActiveFrame SliderThumbFrame SwitchThumbFrame')

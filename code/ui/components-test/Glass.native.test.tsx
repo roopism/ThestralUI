@@ -194,6 +194,16 @@ test('a missing optional peer is detected safely by the real loader', async () =
   expect(find('GlassView')).toHaveLength(0)
   expect(find('BlurView')).toHaveLength(0)
   await act(async () => tree.unmount())
+
+  const entry = await loadGlass(
+    undefined,
+    'light',
+    'clear',
+    {},
+    () => import('@thestralui/glass')
+  )
+  expect(entry.style(entry.frame()).backgroundColor).toBeTruthy()
+  await act(async () => entry.tree.unmount())
 })
 
 test('Reduce Transparency swaps Liquid Glass for the solid surface and back', async () => {

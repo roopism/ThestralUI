@@ -18,6 +18,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   DialogFixture: () => require('../families/DialogFixture').DialogFixture,
   FieldFixture: () => require('../families/FieldFixture').FieldFixture,
   FormsFixture: () => require('../families/FormsFixture').FormsFixture,
+  GlassFixture: () => require('../families/GlassFixture').GlassFixture,
   GroupFixture: () => require('../families/GroupFixture').GroupFixture,
   HeadingsFixture: () => require('../families/HeadingsFixture').HeadingsFixture,
   ImageFixture: () => require('../families/ImageFixture').ImageFixture,

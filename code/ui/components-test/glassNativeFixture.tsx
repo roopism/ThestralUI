@@ -36,7 +36,9 @@ export async function loadGlass(
   natives?: Natives,
   theme: 'light' | 'dark' = 'light',
   glassStyle?: 'clear' | 'regular',
-  colors: Pick<GlassExtraProps, 'tint' | 'surface'> = { tint: 'ink/80', surface: 'ink' }
+  colors: Pick<GlassExtraProps, 'tint' | 'surface'> = { tint: 'ink/80', surface: 'ink' },
+  loadEntry: () => Promise<Pick<typeof import('@thestralui/glass'), 'Glass'>> = () =>
+    import('../glass/src/Glass.native')
 ) {
   vi.resetModules()
   if (natives) {
@@ -45,7 +47,7 @@ export async function loadGlass(
     vi.doUnmock('../glass/src/nativeModules')
   }
   const { ThestralUIProvider, createThestralUI } = await import('@thestralui/core')
-  const { Glass } = await import('../glass/src/Glass.native')
+  const { Glass } = await loadEntry()
   const config = createThestralUI({
     ...base,
     themes: {

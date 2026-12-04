@@ -1,3 +1,5 @@
+'use client'
+
 export { Glass } from './Glass'
 export type {
   GlassExtraProps,
