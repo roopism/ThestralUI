@@ -34,6 +34,9 @@ export declare function createSelectItemRegistry(onChange?: () => void): {
 };
 export declare function normalizeSelectSelection(mode: SelectMode, value: SelectSelection | undefined): SelectSelection;
 export declare function selectedValuesFromSelection(value: SelectSelection): string[];
+export declare function toggleSelectedValue(mode: SelectMode, values: string[], itemValue: string): SelectSelection;
+export declare function getSelectionAnchorIndex(registry: SelectItemRegistry, values: string[]): number;
+export declare function getInitialActiveIndex(registry: SelectItemRegistry, values: string[]): number;
 export declare function createSelectSelectionController({ mode: initialMode, value: initialValue, registry, }: {
     mode: SelectMode;
     value: SelectSelection;

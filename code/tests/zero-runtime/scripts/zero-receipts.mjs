@@ -5,39 +5,28 @@
 // that same check fail, the illegal static island import must be rejected by
 // the compiler, and the artifact identity must change when any of its members
 // changes.
-import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { hashZeroIdentity, isThestralUIModuleId } from '@thestralui/static'
 import { assertMultiFileRules } from './multiFileRules.mjs'
+import { runReceiptCommand } from '../../../../scripts/lib/run-receipt-command.mjs'
 import { sourceRevision } from '../../../../scripts/lib/source-revision.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const zeroDir = path.join(root, '.thestralui/zero')
 
 function build(fixture, outDir, extraArgs = [], extraEnv = {}) {
-  try {
-    const stdout = execFileSync(
-      'npx',
-      ['vite', 'build', '--outDir', outDir, ...extraArgs],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe'],
-        env: {
-          ...process.env,
-          NODE_ENV: 'production',
-          THESTRALUI_ZERO_FIXTURE: fixture,
-          ...extraEnv,
-        },
-      }
-    )
-    return { ok: true, output: stdout }
-  } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` }
-  }
+  return runReceiptCommand('npx', ['vite', 'build', '--outDir', outDir, ...extraArgs], {
+    cwd: root,
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      THESTRALUI_ZERO_FIXTURE: fixture,
+      ...extraEnv,
+    },
+  })
 }
 
 const read = (file) => JSON.parse(readFileSync(path.join(zeroDir, file), 'utf8'))
@@ -45,7 +34,7 @@ const read = (file) => JSON.parse(readFileSync(path.join(zeroDir, file), 'utf8')
 const receipts = { ...sourceRevision(path.resolve(root, '../../..')) }
 
 // 1. the zero build
-const zero = build('zero', 'dist')
+const zero = await build('zero', 'dist')
 if (!zero.ok) throw new Error(`zero build failed:\n${zero.output}`)
 const zeroGraph = read('vite-dist.graph.json')
 const zeroIdentity = read('vite-dist.bridges.json')
@@ -62,7 +51,7 @@ receipts.zero = {
 if (zeroGraph.forbidden.length) throw new Error('zero build shipped forbidden modules')
 
 // 2. the negative control: the same check must fail
-const negative = build('negative', 'dist-negative')
+const negative = await build('negative', 'dist-negative')
 const negativeGraph = read('vite-dist-negative.graph.json')
 const negativeViolations = read('vite-dist-negative.violations.json')
 receipts.negativeControl = {
@@ -89,7 +78,7 @@ if (negativeViolations.count !== 0) {
 
 // 2b. a live design-state read the compiler CAN see: it must be reported, and
 // above all it must NOT be silently erased into a runtime ReferenceError
-const live = build('live', 'dist-live')
+const live = await build('live', 'dist-live')
 receipts.liveReferenceControl = {
   buildFailed: !live.ok,
   reportedByCompiler: live.output.includes('Rule 7 zero/design-state-read'),
@@ -106,7 +95,7 @@ if (!receipts.liveReferenceControl.namedTheBinding) {
 }
 
 // 3. an illegal static import of a declared island
-const illegal = build('illegal', 'dist-illegal')
+const illegal = await build('illegal', 'dist-illegal')
 receipts.illegalStaticImport = {
   buildFailed: !illegal.ok,
   message: illegal.output.includes('zero/static-island-import'),
@@ -128,7 +117,10 @@ if (!receipts.illegalStaticImport.remediationIsTheLoader) {
 // pick one theme for it, so it emits one descriptor per enumerated branch and
 // the mount selects its id with the same condition the classes use. The `zero`
 // build above is the other half: a literal theme there yields exactly one.
-const islandBranch = build('island-branch', 'dist-island-branch', ['--minify', 'false'])
+const islandBranch = await build('island-branch', 'dist-island-branch', [
+  '--minify',
+  'false',
+])
 if (!islandBranch.ok) {
   throw new Error(`the island-branch build failed:\n${islandBranch.output}`)
 }
@@ -166,13 +158,13 @@ const original = readFileSync(islandFile, 'utf8')
 let perturbedIdentity
 try {
   writeFileSync(islandFile, original.replace('width={137}', 'width={141}'))
-  const perturbed = build('zero', 'dist')
+  const perturbed = await build('zero', 'dist')
   if (!perturbed.ok) throw new Error(`perturbed zero build failed:\n${perturbed.output}`)
   perturbedIdentity = read('vite-dist.bridges.json')
 } finally {
   writeFileSync(islandFile, original)
 }
-const restored = build('zero', 'dist')
+const restored = await build('zero', 'dist')
 if (!restored.ok) throw new Error(`restore build failed:\n${restored.output}`)
 
 const base = zeroIdentity.identityInputs
@@ -227,10 +219,10 @@ function emittedModules(outDir) {
   }
 }
 
-const probeZero = build('zero', 'dist-probe-zero', ['--minify', 'false'])
+const probeZero = await build('zero', 'dist-probe-zero', ['--minify', 'false'])
 if (!probeZero.ok) throw new Error(`probe zero build failed:\n${probeZero.output}`)
 const zeroEmitted = emittedModules('dist-probe-zero')
-const probeFull = build('full', 'dist-probe-full', ['--minify', 'false'])
+const probeFull = await build('full', 'dist-probe-full', ['--minify', 'false'])
 if (!probeFull.ok) throw new Error(`probe full build failed:\n${probeFull.output}`)
 const fullEmitted = emittedModules('dist-probe-full')
 
@@ -241,7 +233,7 @@ const fullEmitted = emittedModules('dist-probe-full')
 const isProviderOrConfigModule = (id) =>
   /(ThestralUIProvider|ThemeProvider|createThestralUI|config\/dist)/.test(id)
 
-const probeGlobal = build('global', 'dist-probe-global', ['--minify', 'false'])
+const probeGlobal = await build('global', 'dist-probe-global', ['--minify', 'false'])
 if (!probeGlobal.ok) throw new Error(`probe global build failed:\n${probeGlobal.output}`)
 
 receipts.providerAndConfigModules = {
@@ -281,7 +273,7 @@ receipts.styledScopingProbe = {
 // 6. the zero tier's own load ownership: the plugin injects the artifact's
 // stylesheet link into each HTML entry, so a zero entry graph with no HTML
 // entry strips the rules and loads nothing
-const noHtml = build('zero-no-html', 'dist-zero-no-html')
+const noHtml = await build('zero-no-html', 'dist-zero-no-html')
 receipts.zeroArtifactLoad = {
   buildFailed: !noHtml.ok,
   reportedItsOwnReason: noHtml.output.includes('has no HTML entry'),
@@ -293,7 +285,7 @@ if (!receipts.zeroArtifactLoad.reportedItsOwnReason) {
 
 // 7. THESTRALUI_DOES_SSR_CSS='mutates-themes' declares runtime theme mutation, so
 // zero mode must refuse it outright rather than strip themes that get mutated
-const zeroMutates = build('zero', 'dist-zero-mutates', [], {
+const zeroMutates = await build('zero', 'dist-zero-mutates', [], {
   THESTRALUI_DOES_SSR_CSS: 'mutates-themes',
 })
 receipts.zeroRejectsThemeMutation = {
@@ -329,12 +321,12 @@ const clientBytes = (outDir) => {
   return { raw, gzip, isView, rootRules }
 }
 
-const globalBuild = build('global', 'dist-global')
+const globalBuild = await build('global', 'dist-global')
 if (!globalBuild.ok)
   throw new Error(`compiled-global-css build failed:\n${globalBuild.output}`)
 const derivedBytes = clientBytes('dist-global')
 
-const globalHydrationBuild = build('global-hydration', 'dist-global-hydration')
+const globalHydrationBuild = await build('global-hydration', 'dist-global-hydration')
 if (!globalHydrationBuild.ok) {
   throw new Error(
     `compiled-global-css hydration build failed:\n${globalHydrationBuild.output}`
@@ -343,7 +335,7 @@ if (!globalHydrationBuild.ok) {
 
 // same source, same entry, same imported artifact: mutates-themes declares
 // runtime theme mutation, so the compiled-global claim is refused
-const ordinaryBuild = build('global', 'dist-global-mutates', [], {
+const ordinaryBuild = await build('global', 'dist-global-mutates', [], {
   THESTRALUI_DOES_SSR_CSS: 'mutates-themes',
 })
 if (!ordinaryBuild.ok)
@@ -356,7 +348,7 @@ for (const [name, fixture, phrase] of [
   ['missing', 'global-missing', 'does not exist'],
   ['stale', 'global-stale', 'is stale'],
 ]) {
-  const result = build(fixture, `dist-${fixture}`)
+  const result = await build(fixture, `dist-${fixture}`)
   artifactControls[name] = {
     buildFailed: !result.ok,
     reportedItsOwnReason: result.output.includes(phrase),
@@ -368,11 +360,11 @@ for (const [name, fixture, phrase] of [
 }
 // the missing and stale controls leave the artifact clobbered, so put the
 // tier's own output back in the state the browser assertions read
-const globalRestore = build('global', 'dist-global')
+const globalRestore = await build('global', 'dist-global')
 if (!globalRestore.ok) {
   throw new Error(`compiled-global-css restore failed:\n${globalRestore.output}`)
 }
-const mutatesRestore = build('global', 'dist-global-mutates', [], {
+const mutatesRestore = await build('global', 'dist-global-mutates', [], {
   THESTRALUI_DOES_SSR_CSS: 'mutates-themes',
 })
 if (!mutatesRestore.ok) {
@@ -439,8 +431,8 @@ const RULE_CONTROLS = [
 const perRule = {}
 for (const control of RULE_CONTROLS) {
   const entry = `rule${control.rule}`
-  const violating = ruleBuild(entry)
-  const fixed = ruleBuild(`${entry}.fixed`)
+  const violating = await ruleBuild(entry)
+  const fixed = await ruleBuild(`${entry}.fixed`)
   const fixedGraph = read(`vite-dist-${entry}.fixed.graph.json`)
   perRule[entry] = {
     violatingBuildFailed: !violating.ok,
@@ -506,8 +498,8 @@ const THEME_CONTROLS = [
 
 const perThemeControl = {}
 for (const control of THEME_CONTROLS) {
-  const violating = ruleBuild(control.entry)
-  const fixed = ruleBuild(`${control.entry}.fixed`)
+  const violating = await ruleBuild(control.entry)
+  const fixed = await ruleBuild(`${control.entry}.fixed`)
   const fixedGraph = read(`vite-dist-${control.entry}.fixed.graph.json`)
   perThemeControl[control.entry] = {
     violatingBuildFailed: !violating.ok,
@@ -540,32 +532,32 @@ for (const control of THEME_CONTROLS) {
 }
 
 // every violating site in every module, collected before failing, in one order
-const multi = ruleBuild('multi')
-const multiReport = build('rules-report', 'dist-multi-report', [], {
+const multi = await ruleBuild('multi')
+const multiReport = await build('rules-report', 'dist-multi-report', [], {
   THESTRALUI_ZERO_RULE: 'multi',
 })
 const multiEnforceJSON = read('vite-dist-multi.violations.json')
 const multiReportJSON = read('vite-dist-multi-report.violations.json')
 
 // the config-level rule 5 control: the same fixture with a non-CSS driver
-const motionDriver = build('rules-motion', 'dist-rules-motion', [], {
+const motionDriver = await build('rules-motion', 'dist-rules-motion', [], {
   THESTRALUI_ZERO_RULE: 'rule1.fixed',
 })
 
 // a bare side-effect ThestralUI import: unknown effects, so it fails rather than
 // being erased
-const sideEffect = ruleBuild('side-effect')
+const sideEffect = await ruleBuild('side-effect')
 
 // an exported app-local styled() used only in lowered JSX, and the escape
 // control: a `.ts` module the zero transform never runs on that reads the same
 // exported binding as a value
-const styledExport = ruleBuild('styled-export')
+const styledExport = await ruleBuild('styled-export')
 const styledExportGraph = read('vite-dist-styled-export.graph.json')
-const styledExportEscape = ruleBuild('styled-export-escape')
+const styledExportEscape = await ruleBuild('styled-export-escape')
 
 // the four animated-number hooks, imported from the public barrel and rewritten
 // to the leaf
-const animatedNumber = ruleBuild('animated-number')
+const animatedNumber = await ruleBuild('animated-number')
 const animatedNumberGraph = read('vite-dist-animated-number.graph.json')
 
 receipts.compilerContract = {
@@ -682,20 +674,25 @@ if (animatedNumberGraph.forbidden.length) {
 // again as ordinary compiled ThestralUI, plus the config import that makes the
 // driver reachable at all, which is also the containment half of the DCE pair:
 // the zero graphs have to omit the modules AND this build has to contain them.
-const staticTransition = ruleBuild('transition')
+const staticTransition = await ruleBuild('transition')
 const staticTransitionGraph = read('vite-dist-transition.graph.json')
 // the expanded differential oracle compares ordinary compiled ThestralUI (which
 // retains intentional bailout controls) with the compiler-disabled runtime.
-const compiledDifferential = build('rules-full', 'dist-differential-compiled', [], {
+const compiledDifferential = await build('rules-full', 'dist-differential-compiled', [], {
   THESTRALUI_ZERO_RULE: 'differential',
 })
-const runtimeDifferential = build('rules-runtime', 'dist-differential-runtime', [], {
-  THESTRALUI_ZERO_RULE: 'differential.runtime',
-})
-const animatedNumberAbsent = ruleBuild('animated-number.absent')
+const runtimeDifferential = await build(
+  'rules-runtime',
+  'dist-differential-runtime',
+  [],
+  {
+    THESTRALUI_ZERO_RULE: 'differential.runtime',
+  }
+)
+const animatedNumberAbsent = await ruleBuild('animated-number.absent')
 const animatedNumberAbsentGraph = read('vite-dist-animated-number.absent.graph.json')
-const animatedNumberFull = ruleBuild('animated-number.full', 'rules-full')
-const animatedNumberFullProbe = build(
+const animatedNumberFull = await ruleBuild('animated-number.full', 'rules-full')
+const animatedNumberFullProbe = await build(
   'rules-full',
   'dist-animated-number.full-probe',
   ['--minify', 'false'],
@@ -828,9 +825,9 @@ const runtimeHtmlModule = path.join(
 )
 const isDomPackageModule = (id) => id.startsWith(`${domPackageRoot}${path.sep}`)
 
-const domClient = build('dom-client', 'dist-dom-client', ['--minify', 'false'])
+const domClient = await build('dom-client', 'dist-dom-client', ['--minify', 'false'])
 if (!domClient.ok) throw new Error(`dom client build failed:\n${domClient.output}`)
-const domTables = build('dom-tables', 'dist-dom-tables', ['--minify', 'false'])
+const domTables = await build('dom-tables', 'dist-dom-tables', ['--minify', 'false'])
 if (!domTables.ok) throw new Error(`dom tables build failed:\n${domTables.output}`)
 const domClientModules = emittedModules('dist-dom-client').modules
 const domTablesModules = emittedModules('dist-dom-tables').modules
@@ -862,7 +859,7 @@ if (receipts.domPackageGraph.inRegularClient.length) {
 // what belongs here is the build itself: nothing else produced it, and without
 // it the browser suite has no server to preview, which reads as an infra
 // failure rather than as the premise going untested.
-const hydration = build('hydration', 'dist-hydration')
+const hydration = await build('hydration', 'dist-hydration')
 receipts.hydrationFixture = { built: hydration.ok }
 if (!hydration.ok) {
   throw new Error(`the hydration fixture did not build:\n${hydration.output}`)

@@ -8,6 +8,7 @@ import {
   createStyledContext,
   styled,
   Text,
+  useConfiguration,
   useEvent,
   useMessages,
   View,
@@ -28,7 +29,7 @@ import {
   useSelectItemParentContext,
 } from './context'
 import { SelectContent } from './SelectContent'
-import { SelectInlineImpl } from './SelectImpl'
+import { NativeSelectValue, SelectInlineImpl } from './SelectImpl'
 import { SelectItem, useSelectItemContext } from './SelectItem'
 import { SelectItemText } from './SelectItemText'
 import { SelectScrollDownButton, SelectScrollUpButton } from './SelectScrollButton'
@@ -37,7 +38,9 @@ import { SelectViewport } from './SelectViewport'
 import {
   activeChangeDetails,
   createSelectItemRegistry,
-  createSelectSelectionController,
+  toggleSelectedValue,
+  getInitialActiveIndex,
+  getSelectionAnchorIndex,
   normalizeSelectSelection,
   selectedValuesFromSelection,
   type SelectMode,
@@ -267,10 +270,16 @@ export const SelectGroup = createStyledHOC(
     const context = useSelectContext(scope)
     const itemParentContext = useSelectItemParentContext(scope)
     const StyledNativeSelect = React.useContext(SelectNativeComponentContext)
+    const reflow = useConfiguration().largeText && context.mode !== 'multiple'
 
     const content = itemParentContext.shouldRenderWebNative ? (
-      <LabelFrame display="inline-flex" className="t_press_target">
+      <LabelFrame
+        display={reflow ? 'inline-grid' : 'inline-flex'}
+        {...(reflow && { maxWidth: '100%', gridTemplateColumns: 'minmax(0, 1fr)' })}
+        className="t_press_target"
+      >
         <NativeSelect
+          {...(reflow && { gridColumn: '1', gridRow: '1', alignSelf: 'stretch' })}
           {...(StyledNativeSelect && {
             render: StyledNativeSelect,
             size: itemParentContext.size,
@@ -299,6 +308,7 @@ export const SelectGroup = createStyledHOC(
         >
           {props.children}
         </NativeSelect>
+        {reflow && <NativeSelectValue key={context.selectedValues[0]} />}
       </LabelFrame>
     ) : (
       <SelectGroupFrame
@@ -502,10 +512,10 @@ function SelectInner(
     0
   )
   const [registry] = React.useState(() => createSelectItemRegistry(rerenderRegistry))
-  const [controller] = React.useState(() =>
-    createSelectSelectionController({ mode, value, registry })
-  )
-  controller.setValue(value, mode)
+  const pendingSelection = React.useRef(selectedValues)
+  React.useInsertionEffect(() => {
+    pendingSelection.current = selectedValues
+  })
 
   React.useEffect(() => {
     if (process.env.THESTRALUI_TARGET !== 'native' || !props.id) return
@@ -534,7 +544,7 @@ function SelectInner(
   const listContentRef = React.useRef<string[]>([])
   const listRef = React.useRef<Array<HTMLElement | null>>([])
   const [valueNode, setValueNode] = React.useState<HTMLElement | null>(null)
-  const selectedIndex = Math.max(0, controller.selectionAnchorIndex())
+  const selectedIndex = Math.max(0, getSelectionAnchorIndex(registry, selectedValues))
   // Publish committed registry changes before child layout effects use the
   // navigation targets. The ref identities stay stable across registrations.
   React.useInsertionEffect(() => {
@@ -552,7 +562,6 @@ function SelectInner(
     (index: number | null, details?: SelectActiveChangeDetails) => {
       if (activeIndexRef.current === index) return
       activeIndexRef.current = index
-      controller.setActiveIndex(index)
       activeChanges.emit(index)
       if (typeof index === 'number') {
         const item = registry.getItems()[index]
@@ -601,27 +610,27 @@ function SelectInner(
   const registeredItemCount = registry.getItems().length
   React.useEffect(() => {
     if (open) {
-      const nextIndex = controller.initialActiveIndex()
+      const nextIndex = getInitialActiveIndex(registry, pendingSelection.current)
       if (nextIndex >= 0) {
         setActiveIndex(nextIndex, activeChangeDetails('list-navigation', nextIndex))
       }
     } else {
       setActiveIndex(null)
     }
-  }, [controller, open, registeredItemCount, selectedIndex, setActiveIndex])
+  }, [registry, open, registeredItemCount, selectedIndex, setActiveIndex])
 
   const selectValue = useEvent(
     (nextItemValue: string, details: SelectValueChangeDetails) => {
       const item = registry.getItem(nextItemValue)
       if (!item || item.disabled) return
-      const previousValue = controller.setValue(value, mode)
-      const nextValue = controller.toggle(nextItemValue)
+      const nextValue = toggleSelectedValue(mode, selectedValues, nextItemValue)
+      pendingSelection.current = selectedValuesFromSelection(nextValue)
       requestValueChange(nextValue, details)
       if (details.isCanceled) {
-        controller.setValue(previousValue)
+        pendingSelection.current = selectedValues
         return
       }
-      if (controller.shouldCloseOnSelect) {
+      if (mode === 'single') {
         requestOpenChange(
           false,
           createChangeEventDetails(
@@ -641,7 +650,9 @@ function SelectInner(
     ) as SelectValueChangeDetails
     requestValueChange(nextValue, details)
     if (!details.isCanceled) {
-      controller.setValue(nextValue)
+      pendingSelection.current = selectedValuesFromSelection(
+        normalizeSelectSelection(mode, nextValue)
+      )
     }
   })
 

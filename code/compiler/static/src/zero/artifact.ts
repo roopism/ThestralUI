@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { compactZeroCSS } from './compactCSS'
 
 /**
  * The cross-build CSS coordinator.
@@ -18,6 +19,7 @@ export class ZeroCSSArtifact {
   #bridges = new Map<string, string>()
   #expectedIslands: readonly string[] = []
   #cssPath: string
+  #lastProductionCSS?: { source: string; css: string }
 
   constructor(cssPath: string) {
     this.#cssPath = cssPath
@@ -118,7 +120,12 @@ export class ZeroCSSArtifact {
     for (const bridgeId of [...this.#bridges.keys()].sort()) {
       parts.push(this.#bridges.get(bridgeId)!)
     }
-    return parts.join('\n')
+    const source = parts.join('\n')
+    if (process.env.NODE_ENV !== 'production') return source
+    if (source !== this.#lastProductionCSS?.source) {
+      this.#lastProductionCSS = { source, css: compactZeroCSS(source) }
+    }
+    return this.#lastProductionCSS.css
   }
 
   hash(): string {

@@ -1,13 +1,13 @@
-import { execSync, spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { gzipSync } from 'node:zlib'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { expect, test } from '@playwright/test'
 import waitPort from 'wait-port'
 
 const host = '127.0.0.1'
 const devPort = 5008
-const hmrPort = 5011
 const prodPort = 5009
 const hydratePort = 5010
 
@@ -130,19 +130,40 @@ async function waitForContent(page, port) {
   )
 }
 
-test(`loads dev mode no error or warning logs`, async ({ page }) => {
-  const receipts = []
-  page.on('console', async (message) => {
-    const values = await Promise.all(
-      message.args().map(async (argument) => await argument.jsonValue())
-    )
-    if (values[0] === '🔹 ThestralUI style receipt' || values[0] === 'receipt') {
-      receipts.push(values[1])
+test.describe(() => {
+  const originalNodeEnv = process.env.NODE_ENV
+  let server
+
+  // Charge cold startup to the first selected development test.
+  async function startDevServer() {
+    if (server) return
+
+    process.env.NODE_ENV = 'development'
+    const { createServer } = await import('vite')
+    server = await createServer({ server: { host, port: devPort, strictPort: true } })
+    await server.listen()
+  }
+
+  test.afterAll(async () => {
+    try {
+      await server?.close()
+    } finally {
+      if (originalNodeEnv === undefined) delete process.env.NODE_ENV
+      else process.env.NODE_ENV = originalNodeEnv
     }
   })
-  const server = spawnServer('dev', devPort)
-  try {
-    await waitPort({ port: devPort, host })
+
+  test(`loads dev mode no error or warning logs`, async ({ page }) => {
+    const receipts = []
+    page.on('console', async (message) => {
+      const values = await Promise.all(
+        message.args().map(async (argument) => await argument.jsonValue())
+      )
+      if (values[0] === '🔹 ThestralUI style receipt' || values[0] === 'receipt') {
+        receipts.push(values[1])
+      }
+    })
+    await startDevServer()
     await waitForContent(page, devPort)
     await expect.poll(() => receipts.length).toBe(3)
     await expect(page.locator('#receipt-flattened')).toHaveCSS('padding', '10px')
@@ -190,9 +211,48 @@ test(`loads dev mode no error or warning logs`, async ({ page }) => {
       dropped: true,
       why: 'No web style output was produced for this prop.',
     })
-  } finally {
-    await killServer(server)
-  }
+  })
+
+  test(`updates passthrough candidates on add, remove, and re-add`, async ({ page }) => {
+    const fixturePath = path.resolve('src/HmrCandidate.jsx')
+    const tokensPath = path.resolve('src/tokens.ts')
+    const original = readFileSync(fixturePath, 'utf8')
+    const originalTokens = readFileSync(tokensPath, 'utf8')
+    try {
+      await startDevServer()
+      await page.goto(`http://${host}:${devPort}`)
+      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
+        'grid-template-columns',
+        '121px'
+      )
+
+      writeFileSync(
+        fixturePath,
+        original.replace('grid-cols-[121px]', 'grid-cols-[137px]')
+      )
+      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
+        'grid-template-columns',
+        '137px'
+      )
+
+      writeFileSync(fixturePath, original.replace(' grid-cols-[121px]', ''))
+      await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', 'none')
+
+      writeFileSync(fixturePath, original)
+      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
+        'grid-template-columns',
+        '121px'
+      )
+
+      writeFileSync(tokensPath, originalTokens.replace('  4: 44,', '  4: 48,'))
+      await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '21px')
+      writeFileSync(tokensPath, originalTokens)
+      await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '18px')
+    } finally {
+      writeFileSync(fixturePath, original)
+      writeFileSync(tokensPath, originalTokens)
+    }
+  })
 })
 
 test.fixme(
@@ -215,55 +275,26 @@ test.fixme(
   }
 )
 
-test(`updates passthrough candidates on add, remove, and re-add`, async ({ page }) => {
-  const fixturePath = path.resolve('src/HmrCandidate.jsx')
-  const tokensPath = path.resolve('src/tokens.ts')
-  const original = readFileSync(fixturePath, 'utf8')
-  const originalTokens = readFileSync(tokensPath, 'utf8')
-  const server = spawnServer('dev', hmrPort)
+async function checkProductionPreview(page, port) {
+  const { preview } = await import('vite')
+  const server = await preview({ preview: { host, port, strictPort: true } })
   try {
-    await waitPort({ port: hmrPort, host })
-    await page.goto(`http://${host}:${hmrPort}`)
-    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
-
-    writeFileSync(fixturePath, original.replace('grid-cols-[121px]', 'grid-cols-[137px]'))
-    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '137px')
-
-    writeFileSync(fixturePath, original.replace(' grid-cols-[121px]', ''))
-    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', 'none')
-
-    writeFileSync(fixturePath, original)
-    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
-
-    writeFileSync(tokensPath, originalTokens.replace('  4: 44,', '  4: 48,'))
-    await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '21px')
-    writeFileSync(tokensPath, originalTokens)
-    await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '18px')
+    await waitForContent(page, port)
   } finally {
-    writeFileSync(fixturePath, original)
-    writeFileSync(tokensPath, originalTokens)
-    await killServer(server)
+    await server.close()
   }
-})
+}
 
 test(`builds to prod same thing`, async ({ page }) => {
   // the same app built through the regular @thestralui/vite-plugin: the CSS difference
   // below is exactly what @thestralui/tailwind/vite's official Tailwind engine adds
-  execSync(
-    'bunx vite build --config vite.config.thestralui.mts --outDir dist-thestralui',
-    {
-      stdio: 'pipe',
-    }
-  )
-  execSync('bun run build:prod', { stdio: 'pipe' })
-  const server = spawnServer('preview', prodPort)
-
-  try {
-    await waitPort({ port: prodPort, host })
-    await waitForContent(page, prodPort)
-  } finally {
-    await killServer(server)
-  }
+  const { build } = await import('vite')
+  await build({
+    configFile: 'vite.config.thestralui.mts',
+    build: { outDir: 'dist-thestralui' },
+  })
+  await build()
+  await checkProductionPreview(page, prodPort)
 
   const assets = readdirSync(path.resolve('dist/assets'))
   const css = assets
@@ -317,8 +348,13 @@ test(`builds to prod same thing`, async ({ page }) => {
 test('builds SSR without virtual CSS and hydrates it with the hybrid client', async ({
   page,
 }) => {
-  execSync('bun run build:ssr', { stdio: 'pipe' })
-  execSync('bun run build:prod', { stdio: 'pipe' })
+  const { createBuilder } = await import('vite')
+  const builder = await createBuilder({
+    builder: { sharedConfigBuild: true },
+    environments: { ssr: { build: { ssr: 'src/ssr.tsx', outDir: 'dist-ssr' } } },
+  })
+  await builder.build(builder.environments.ssr)
+  await builder.build(builder.environments.client)
   const output = readdirSync(path.resolve('dist-ssr')).find((file) =>
     file.endsWith('.js')
   )
@@ -326,8 +362,17 @@ test('builds SSR without virtual CSS and hydrates it with the hybrid client', as
   const outputPath = path.resolve('dist-ssr', output)
   const serverCode = readFileSync(outputPath, 'utf8')
   expect(serverCode).not.toContain('virtual:thestralui-tailwind.css')
-  const serverModule = await import(`${outputPath}?test=${Date.now()}`)
-  const markup = serverModule.render()
+  // A production SSR process loads its own React runtime after the dev server has closed.
+  const markup = execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '--eval',
+      'process.stdout.write((await import(process.argv[1])).render())',
+      pathToFileURL(outputPath).href,
+    ],
+    { encoding: 'utf8', env: { ...process.env, NODE_ENV: 'production' } }
+  )
   expect(markup).toContain('Hello world')
 
   const clientHTMLPath = path.resolve('dist/index.html')
@@ -339,12 +384,9 @@ test('builds SSR without virtual CSS and hydrates it with the hybrid client', as
   expect(hydratedHTML).not.toBe(clientHTML)
   writeFileSync(clientHTMLPath, hydratedHTML)
 
-  const server = spawnServer('preview', hydratePort)
   try {
-    await waitPort({ port: hydratePort, host })
-    await waitForContent(page, hydratePort)
+    await checkProductionPreview(page, hydratePort)
   } finally {
     writeFileSync(clientHTMLPath, clientHTML)
-    await killServer(server)
   }
 })

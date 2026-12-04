@@ -81,6 +81,33 @@ function assignInlineStyles(node: HTMLElement, styles: Record<string, unknown>) 
   }
 }
 
+// Preserve the painted transform until the replacement's keyframes are ready.
+// Motion estimates a canceled spring from wall time, which can run ahead of
+// the browser's paint timeline while the main thread is busy.
+function holdTransform(node: HTMLElement) {
+  const previous = visualElementStore.get(node)?.getValue('transform')?.animation
+  if (
+    !previous ||
+    !node
+      .getAnimations?.()
+      .some((animation) =>
+        (animation.effect as KeyframeEffect | null)
+          ?.getKeyframes?.()
+          .some((frame) => 'transform' in frame)
+      )
+  ) {
+    return
+  }
+  // WebKit can advance the computed transform during the reversal itself.
+  const time = previous.time
+  previous.pause()
+  previous.time = time
+  const from = getComputedStyle(node).transform
+  previous.cancel()
+  node.style.transform = from
+  return from
+}
+
 /**
  * Animation options with optional default and per-property configs.
  * This extends AnimationOptions to support the default key.
@@ -572,10 +599,8 @@ export function createAnimations<A extends AnimationsConfig>(
               // keyframes to WAAPI, ensuring smooth interpolation from the
               // current visual state.
               //
-              // only stop() during exit — for non-exit cases, WAAPI
-              // naturally replaces only conflicting property animations,
-              // letting non-conflicting ones (like an in-flight enter
-              // opacity animation) continue to completion.
+              // An exit takes over the whole group. An ordinary transform
+              // reversal holds only that property so opacity can finish.
               let midFlightValues: Record<string, string> | null = null
               if (refs.current.controls) {
                 try {
@@ -629,27 +654,6 @@ export function createAnimations<A extends AnimationsConfig>(
                 doAnimate
               )
 
-              // provide explicit [from, to] keyframe for transforms during
-              // mid-flight interruption so motion starts from the right place —
-              // but ONLY when we've torn down the previous animation (popper
-              // cancel above, or exit stop()). otherwise the prior WAAPI
-              // transform animation is still running, and pinning a one-frame-
-              // stale `from` matrix makes each new flush re-start the animation
-              // from that stale base instead of continuing from the live value.
-              // for a plain transition element being interrupted repeatedly
-              // (the github.com/roopism/thestralUI logo dot swept back and forth — worse the more
-              // concurrent React work the page is doing, since each render flushes
-              // again) that reads as a constant stutter/reset instead of a smooth
-              // glide. in the un-torn-down case motion's resolver already
-              // interpolates from the live value, so leave it alone. (regressed in
-              // 9485bcef0e when this keyframe was ungated; covered by
-              // LogoDotInterrupt.animated.test.tsx)
-              //
-              // note: an earlier version also keyframed entering-presence-child
-              // interrupts, but enter no longer tears down (see the stop() comment
-              // above — WAAPI replaces conflicting props per-property), so those
-              // now rely on the same live-value interpolation. covered by
-              // PopoverClickDuringEnter / AnimatePresenceEnterExit.
               // the motion-value spring owns transform — keep it out of the
               // WAAPI animation so the two don't double-drive the property
               let waapiDiff = Object.fromEntries(
@@ -665,19 +669,34 @@ export function createAnimations<A extends AnimationsConfig>(
                 delete waapiDiff.transform
               }
 
-              if (
-                (isPopperPosition || isCurrentlyExiting) &&
-                midFlightValues?.transform &&
-                waapiDiff.transform
-              ) {
-                waapiDiff.transform = [midFlightValues.transform, waapiDiff.transform]
+              if (waapiDiff.transform) {
+                const from =
+                  isPopperPosition || isCurrentlyExiting
+                    ? midFlightValues?.transform
+                    : holdTransform(node)
+                if (from) waapiDiff.transform = [from, waapiDiff.transform]
               }
 
               if (Object.keys(waapiDiff).length > 0) {
+                // A timed layout change begins at its committed target. Resolving
+                // numeric dimensions on a busy frame must not restart its clock.
+                const options = { ...animationOptions } as TransitionAnimationOptions
+                const startTime = performance.now()
+                for (const key in waapiDiff) {
+                  if (!/^(?:min|max)?(?:height|width|inlineSize|blockSize)$/i.test(key))
+                    continue
+                  const timeline =
+                    options[key] ??
+                    options.default ??
+                    (animationOptions as ValueTransition)
+                  if (timeline.type === 'tween') {
+                    options[key] = { ...timeline, startTime }
+                  }
+                }
                 startedControls = animateMotionValue(
                   node,
                   waapiDiff,
-                  animationOptions
+                  options
                 ) as AnimationPlaybackControlsWithThen
                 refs.current.controls = startedControls
               }
@@ -1405,28 +1424,8 @@ function createMotionView(defaultTag: string) {
             if (key in webStyle) target[key] = [directStyle[key], webStyle[key]]
           }
         } else if (!isDirect && webStyle.transform !== undefined) {
-          const previous = visualElementStore.get(node)?.getValue('transform')?.animation
-          if (
-            previous &&
-            node
-              .getAnimations?.()
-              .some((animation) =>
-                (animation.effect as KeyframeEffect | null)
-                  ?.getKeyframes?.()
-                  .some((frame) => 'transform' in frame)
-              )
-          ) {
-            // Hold this frame's playhead before reading the transform. WebKit
-            // can advance the computed style while JS is handling the reversal.
-            const time = previous.time
-            previous.pause()
-            previous.time = time
-            const from = getComputedStyle(node).transform
-            previous.cancel()
-            // Keep the sample inline until Motion installs its new keyframes.
-            node.style.transform = from
-            target = { ...webStyle, transform: [from, webStyle.transform] }
-          }
+          const from = holdTransform(node)
+          if (from) target = { ...webStyle, transform: [from, webStyle.transform] }
         }
         if (isDirect) {
           assignInlineStyles(node, webStyle)

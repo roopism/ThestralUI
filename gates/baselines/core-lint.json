@@ -2897,51 +2897,19 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "40da716cd1f27561d61b1b9a6a3af1726f7d6ee44a7be85e0c5c08491c0f77fb",
+      "fingerprint": "849ae36c2bfeeabb851a04bd23eb14a954387ac1b89f372e19bf30a164145f68",
       "path": "code/core/floating/src/interactions/useInteractions.ts",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
-      "reason": "itemDeps — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
+      "reason": "outputs — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "505d8c25ff34d5143045571ac6fc4e57acaa910350a5e49ad695c729950f280f",
-      "path": "code/core/floating/src/interactions/useInteractions.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "floatingDeps — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "680be12eb48f3dbce70044f0f07e895e71a408c5238b5a14bc73bd4e181277c4",
-      "path": "code/core/floating/src/interactions/useInteractions.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "referenceDeps — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2f9a12c8016e24937adbf2a4495304126b5f86049289691acaaf7e67251d27b0",
+      "fingerprint": "524ddb92418f4644a84b93fa03a5bb42bbc3495cd1b898a05d7a601d52dfb48f",
       "path": "code/core/floating/src/interactions/useInteractions.ts",
       "rule": "react(use-memo)",
       "owner": "thestral-ui",
-      "reason": "floatingDeps — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "6c2addb5a534fa60e0203dfaff34a7a557f6a16a76797714a2aff7fec73191bf",
-      "path": "code/core/floating/src/interactions/useInteractions.ts",
-      "rule": "react(use-memo)",
-      "owner": "thestral-ui",
-      "reason": "itemDeps — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b3cf572f2c948c6d25a630300936f2c4cc845f57db57be7f3be23d2c3708f179",
-      "path": "code/core/floating/src/interactions/useInteractions.ts",
-      "rule": "react(use-memo)",
-      "owner": "thestral-ui",
-      "reason": "referenceDeps — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
+      "reason": "outputs — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
       "expires": "2027-03-01"
     },
     {
@@ -2982,70 +2950,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "latestOpenRef.current = open — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "00b9be166f93cbb9488b424f781395bb5fbda1de5ec3e3510d59ab4a383639aa",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "[open, enabled] — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1e1e2b41c78bf543a430e61777c167d7cb043d1ef77132c2170c9c27fbb36e4f",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "[open, enabled] — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7742da9ae944d3757652c9b32d7cdc4ef8771d9e2092c7dc606ca504b3b094d3",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "[open, enabled] — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "9d8885fc89e23a25fd9dedd75933c5d1726f9fc28f0d0c694c5de9695f544b28",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "[open, enabled] — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ac9a7c854255f54a7517d50323dd6df8b1b7ba8675bad7d102e77ebd9ab64172",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "() => ({ onKeyDown: onKeyDown as any }), — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c1e8cb6d2d22c51b797b3aa64a6d7be6c5430623f0081750c3ef23beabda2958",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "onKeyDown: onKeyDown as any, — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b810f406a1e574d3064b762e2abdf390c11718c3a1d3294932aa39c8ddd83b8c",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "ignoreKeysRef.current = ignoreKeys — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e748e5d99c4a0315e4b448ef28d3bdd2bfec33e8c174d28da1b126817fa26fcd",
-      "path": "code/core/floating/src/interactions/useTypeahead.ts",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "findMatchRef.current = findMatch — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
       "expires": "2027-03-01"
     },
     {
@@ -11305,59 +11209,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f59c870d2008671134581dc463f3aaa1e102a0ddef3de49ae57f053e4d62043e",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "const last = lastPointerRef.current — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b8d9dcfcc1422f881cfbbd0b873f6a3cf4a31c84b108fd87d264e3686dddf17c",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "useIsomorphicLayoutEffect(() => { — The native and web selects use different implementations. Validate both renderer paths before extracting the web hook.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3731ffb02390477b1cfbe2d4ce812b84a4c1b8597cc04bf3c5ac9bd42d8bc2e6",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(immutability)",
-      "owner": "thestral-ui",
-      "reason": "setCanScrollDown(false) — This code mutates renderer or application state. Verify its ownership and update propagation before replacing the mutation.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c49615844ff0791c73b9b4fcf83c6852c96caed657ca53730d966d40ac8c5951",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(immutability)",
-      "owner": "thestral-ui",
-      "reason": "setCanScrollUp(false) — This code mutates renderer or application state. Verify its ownership and update propagation before replacing the mutation.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "fa34a354096905613d7ed9b7edf5efc0bc1ab2e7260a55ab3354407513bb5d80",
       "path": "code/ui/select/src/SelectImpl.tsx",
       "rule": "react(immutability)",
       "owner": "thestral-ui",
       "reason": "refs.floating.current.style.maxHeight = '' — This code mutates renderer or application state. Verify its ownership and update propagation before replacing the mutation.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "54a49e135204352ea7bf5b3b03ffcb52f5a6c32ed29d4b5bcfcd7118df3f073e",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(preserve-manual-memoization)",
-      "owner": "thestral-ui",
-      "reason": "}, [refs]) — The compiler cannot preserve the current memoization. Test caller-visible identity before changing its dependencies.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dae21142fc7d7aa9703bb04f04cec329cc9b268bdb8c368634766a0b9fd7eed6",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(preserve-manual-memoization)",
-      "owner": "thestral-ui",
-      "reason": "}, [refs]) — The compiler cannot preserve the current memoization. Test caller-visible identity before changing its dependencies.",
       "expires": "2027-03-01"
     },
     {
@@ -11382,14 +11238,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "inner({ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c66575e842e592b37f26fc79154da04b465aba51297b4e0aae1e4a362cfd6009",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(set-state-in-effect)",
-      "owner": "thestral-ui",
-      "reason": "setFallback(false) — This effect synchronizes React state. Test the initial and subsequent render sequence before removing the extra update.",
       "expires": "2027-03-01"
     },
     {
@@ -11430,14 +11278,6 @@
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
       "reason": "if (context.lazyMount && context.open && context.update) { — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e6b5979480fd81b0901c3a582e3a18490e422f891f4759e860c85b0ab0781958",
-      "path": "code/ui/select/src/SelectViewport.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "context.activeIndexRef.current ?? itemContext.registry.firstEnabledIndex() — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {

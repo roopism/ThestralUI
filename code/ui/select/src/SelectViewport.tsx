@@ -3,15 +3,10 @@ import { AnimatePresence } from '@thestralui/animate-presence'
 import { useComposedRefs } from '@thestralui/compose-refs'
 import { useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { createStyledHOC, splitStyleProps, styled, View } from '@thestralui/core'
-import { needsPortalRepropagation } from '@thestralui/portal'
 import { YStack } from '@thestralui/stacks'
 import * as React from 'react'
-import { isWeb, VIEWPORT_NAME } from './constants'
-import {
-  ForwardSelectContext,
-  useSelectContext,
-  useSelectItemParentContext,
-} from './context'
+import { VIEWPORT_NAME } from './constants'
+import { useSelectContext, useSelectItemParentContext } from './context'
 import type { SelectViewportExtraProps, SelectViewportProps } from './types'
 import { getSelectListboxProps } from './selectionController'
 
@@ -23,8 +18,6 @@ export const SelectViewportFrame = styled(View, {
   displayName: VIEWPORT_NAME,
   position: 'relative',
 })
-
-const needsRepropagation = !isWeb && needsPortalRepropagation()
 
 // the viewport's styles dress the floating list (a capped height, a card
 // background, border and shadow). in a sheet the sheet is the surface, so only
@@ -47,7 +40,7 @@ export const SelectViewport = createStyledHOC(
     const listboxId = viewportProps.id || generatedId
     const { onSheetViewportIdChange } = context
     useIsomorphicLayoutEffect(() => {
-      if (!isWeb || itemContext.shouldRenderWebNative) return
+      if (itemContext.shouldRenderWebNative) return
       onSheetViewportIdChange?.(listboxId)
       return () => onSheetViewportIdChange?.(undefined)
     }, [itemContext.shouldRenderWebNative, listboxId, onSheetViewportIdChange])
@@ -63,7 +56,7 @@ export const SelectViewport = createStyledHOC(
     const lazyMounted = hasOpenedRef.current
 
     React.useEffect(() => {
-      if (!isWeb || !isAdapted || !context.open) return
+      if (!isAdapted || !context.open) return
       const frame = requestAnimationFrame(() => {
         const index =
           context.activeIndexRef.current ?? itemContext.registry.firstEnabledIndex()
@@ -75,7 +68,14 @@ export const SelectViewport = createStyledHOC(
         activeItem?.focus()
       })
       return () => cancelAnimationFrame(frame)
-    }, [context.open, isAdapted, registeredItemCount])
+    }, [
+      context.open,
+      context.activeIndexRef,
+      isAdapted,
+      itemContext.listRef,
+      itemContext.registry,
+      registeredItemCount,
+    ])
 
     const composedRefs = useComposedRefs(
       // @ts-ignore react 19 ref type mismatch
@@ -103,30 +103,19 @@ export const SelectViewport = createStyledHOC(
       return <YStack position="relative">{children}</YStack>
     }
 
-    if (isAdapted || !isWeb) {
-      const frameProps = isAdapted ? getSheetFrameProps(viewportProps) : viewportProps
-      let content = (
-        <SelectViewportFrame
-          {...frameProps}
-          id={isWeb ? listboxId : viewportProps.id}
-          {...(isWeb && (getSelectListboxProps(itemContext.mode) as any))}
-          data-select-viewport=""
-          ref={composedRefs}
-        >
-          {lazyMounted ? children : null}
-        </SelectViewportFrame>
-      )
-
-      if (needsRepropagation) {
-        content = (
-          <ForwardSelectContext itemContext={itemContext} context={context}>
-            {content}
-          </ForwardSelectContext>
-        )
-      }
-
+    if (isAdapted) {
       return (
-        <AdaptPortalContents scope={context.adaptScope}>{content}</AdaptPortalContents>
+        <AdaptPortalContents scope={context.adaptScope}>
+          <SelectViewportFrame
+            {...getSheetFrameProps(viewportProps)}
+            id={listboxId}
+            {...(getSelectListboxProps(itemContext.mode) as any)}
+            data-select-viewport=""
+            ref={composedRefs}
+          >
+            {lazyMounted ? children : null}
+          </SelectViewportFrame>
+        </AdaptPortalContents>
       )
     }
 

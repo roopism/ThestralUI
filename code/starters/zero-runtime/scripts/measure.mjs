@@ -9,7 +9,7 @@
 // the plugins emit carry the forbidden-module list, the ThestralUI module list and
 // the JavaScript gzip; the bridge receipts carry the CSS gzip and the artifact
 // identity.
-import { execFileSync } from 'node:child_process'
+import { runReceiptCommand } from '../../../../scripts/lib/run-receipt-command.mjs'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,24 +39,14 @@ if (actualNodeVersion !== requiredNodeVersion) {
   )
 }
 
-const run = (command, args, env = {}) => {
-  try {
-    return {
-      ok: true,
-      output: execFileSync(command, args, {
-        cwd: root,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'pipe'],
-        env: { ...process.env, NODE_ENV: 'production', ...env },
-        // Metro logs and then sits forever when transformer construction fails
-        timeout: 15 * 60 * 1000,
-        killSignal: 'SIGKILL',
-      }),
-    }
-  } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` }
-  }
-}
+const run = (command, args, env = {}) =>
+  runReceiptCommand(command, args, {
+    cwd: root,
+    env: { ...process.env, NODE_ENV: 'production', ...env },
+    // Metro logs and then sits forever when transformer construction fails
+    timeout: 15 * 60 * 1000,
+    killSignal: 'SIGKILL',
+  })
 
 const read = (file) => JSON.parse(readFileSync(path.join(zeroDir, file), 'utf8'))
 
@@ -111,7 +101,7 @@ const next = (islands) =>
     ...(islands ? {} : { THESTRALUI_ZERO_ISLANDS: '0' }),
   })
 
-const metro = (islands) => {
+const metro = async (islands) => {
   // metro writes the bundle with a plain writeFile and does not create the
   // directory first
   mkdirSync(path.join(root, islands ? 'dist-metro' : 'dist-metro-base'), {
@@ -119,7 +109,7 @@ const metro = (islands) => {
   })
   if (islands) {
     mkdirSync(path.join(root, 'public-metro/thestralui-islands'), { recursive: true })
-    const island = run(
+    const island = await run(
       'npx',
       [
         'metro',
@@ -199,7 +189,7 @@ for (const [name, integration] of Object.entries(INTEGRATIONS)) {
   receipts[name] = {}
   for (const islands of [false, true]) {
     const tier = islands ? 'islands' : 'base'
-    const built = integration.build(islands)
+    const built = await integration.build(islands)
     if (!built.ok) {
       receipts[name][tier] = { built: false, failure: built.output.slice(-4000) }
       continue

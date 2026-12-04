@@ -7,10 +7,24 @@ import type {
   ZeroRuntimeResolved,
   ZeroViolationSite,
 } from '@thestralui/static'
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import type { Compiler, LoaderContext, Module } from 'webpack'
+
+const nodeRequire = createRequire(
+  typeof __filename === 'string' ? __filename : import.meta.url
+)
+const { finalizeIslandScript } = nodeRequire(
+  path.join(
+    path.dirname(nodeRequire.resolve('@thestralui/static/package.json')),
+    'src/zero/islandScript.cjs'
+  )
+) as {
+  finalizeIslandScript(
+    file: string,
+    production: boolean
+  ): Promise<{ file: string; hash: string }>
+}
 
 /**
  * Webpack's half of the zero-runtime mode.
@@ -295,11 +309,9 @@ export async function buildWebpackIsland(input: {
   }
 
   const file = path.join(outputPath, `${island.id}.js`)
+  const result = await finalizeIslandScript(file, input.mode === 'production')
   controller.artifact.markIslandComplete(island.id)
-  return {
-    file,
-    hash: createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16),
-  }
+  return result
 }
 
 /**

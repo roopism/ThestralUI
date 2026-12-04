@@ -1,5 +1,6 @@
 import { AnimatePresence } from '@thestralui/animate-presence'
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react'
+import { flushSync } from 'react-dom'
 import { Paragraph, Square, View, XStack, YStack, type ViewProps } from 'thestralui'
 import { Button } from '../components/Button'
 
@@ -270,8 +271,10 @@ function ExitTrial({ probe }: { probe: ExitProbe }) {
         setTimeout(() => refresh((n) => n + 1), delay)
       )
     } else {
+      // Each timer models an independent input. Commit it before the next
+      // overdue timer runs so an interruption always reaches the driver.
       timers.current = (probe.interruption ?? []).map((delay, index) =>
-        setTimeout(() => setPresent(index % 2 === 0), delay)
+        setTimeout(() => flushSync(() => setPresent(index % 2 === 0)), delay)
       )
     }
   }

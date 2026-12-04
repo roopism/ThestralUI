@@ -317,9 +317,10 @@ export const SelectItem = createStyledHOC(
       }
     }
 
-    const accessibilityProps = isWeb
-      ? getWebOptionProps(isSelected, disabled)
-      : getSelectOptionProps(mode, isSelected, disabled, 'native')
+    const accessibilityProps =
+      process.env.THESTRALUI_TARGET === 'web' || isWeb
+        ? getWebOptionProps(isSelected, disabled)
+        : getSelectOptionProps(mode, isSelected, disabled, 'native')
 
     return (
       <SelectItemContextProvider
