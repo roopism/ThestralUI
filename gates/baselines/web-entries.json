@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "abdc5b8ff905ccb1751e6abcd790d4c8af6ccd8d5c5b68fa18defcfc850014ee",
+      "fingerprint": "a22da3d235b77faf8e9d1eb154e4d22c9fd1a1623bb97873b683987256f28e49",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141153 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141145 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "feb7bb71e23febeb51c2d684b356e2d4898475208dd6c1ad506033159e62045f",
+      "fingerprint": "e7391657ae9ac4f0b783193de7ac6fdbef9e056a13539428d293a458bd483d31",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122954 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122949 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]
