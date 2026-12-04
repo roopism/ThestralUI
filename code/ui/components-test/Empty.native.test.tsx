@@ -2,14 +2,17 @@ import { defaultConfig } from '@thestralui/config/v6'
 import { Text, ThestralUIProvider, createThestralUI } from '@thestralui/core'
 import { Empty } from '@thestralui/empty'
 import { cleanup, fireEvent, render } from '@testing-library/react-native'
-import { afterAll, afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 
 // The native test renderer needs the platform's style flattener for role queries.
 const styleSheet = require('@thestralui/fake-react-native').StyleSheet
-const originalFlatten = styleSheet.flatten
-styleSheet.flatten = require('react-native-web/dist/cjs/exports/StyleSheet').flatten
-afterAll(() => {
-  styleSheet.flatten = originalFlatten
+beforeAll(() => {
+  const original = Object.getOwnPropertyDescriptor(styleSheet, 'flatten')
+  styleSheet.flatten = require('react-native-web/dist/cjs/exports/StyleSheet').flatten
+  return () => {
+    if (original) Object.defineProperty(styleSheet, 'flatten', original)
+    else delete styleSheet.flatten
+  }
 })
 
 const themes = {
