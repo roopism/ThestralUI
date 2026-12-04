@@ -300,7 +300,7 @@ try {
         // Run Maestro with Metro for development builds
         const exitCode = await withMetro('ios', async () => {
           const { $ } = await import('bun')
-          // Flows are at ./flows/ in kitchen-sink, not .maestro/flows/
+          // Flows are at ./flows/ in test-app, not .maestro/flows/
           const flowArg = flow ? `./flows/${flow}` : './flows'
           const udidArgs = ['--udid', udid]
           const debugDir = `${options.projectRoot}/.maestro-debug`

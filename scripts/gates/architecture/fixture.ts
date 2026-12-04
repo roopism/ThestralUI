@@ -28,7 +28,7 @@ export async function assertViolation(
           'code/ui/*',
           'code/compiler/*',
           'code/packages/*',
-          'code/demos',
+          'code/test-app',
         ],
       }),
       'gates/primitive-owners.json': '[]',

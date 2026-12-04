@@ -5,6 +5,27 @@ import { rosterSuites } from './roster-suites'
 import { proveGateRejection, runFixtureGate, withGateFixture } from './self-test'
 import { recordRoster } from './test-roster.gate'
 
+test('uses the checkout ignore rules when a parent directory ignores docs', async () => {
+  await withGateFixture(
+    join(import.meta.dir, 'fixtures/source'),
+    'test-roster',
+    async (parent) => {
+      const root = join(parent, 'checkout')
+      const docs = join(root, 'docs')
+      await mkdir(docs, { recursive: true })
+      await writeFile(join(parent, '.gitignore'), 'docs/\n')
+      await writeFile(join(root, '.gitignore'), 'generated.spec.ts\n')
+      await writeFile(join(root, 'package.json'), '{}')
+      for (const name of ['catalog.spec.ts', 'generated.spec.ts']) {
+        await writeFile(join(docs, name), "import { test } from '@playwright/test'")
+      }
+      expect(rosterSuites(root).flatMap((suite) => suite.files)).toEqual([
+        'docs/catalog.spec.ts',
+      ])
+    }
+  )
+})
+
 test('collects nested Playwright files with their nearest runner config', async () => {
   await withGateFixture(
     join(import.meta.dir, 'fixtures/source'),

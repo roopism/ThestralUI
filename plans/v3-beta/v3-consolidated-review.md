@@ -2,15 +2,10 @@
 
 Date: 2026-08-27
 
-Consolidates four reviews of
-[`v3-web-style-engine-one-pass.md`](../v3-web-style-engine-one-pass.md) plus
-the owner's direction, into one document. Supersedes
-[`opus-feedback.md`](./opus-feedback.md),
-[`grok-feedback.md`](./grok-feedback.md),
-[`gemini-feedback.md`](./gemini-feedback.md), and
-[`grok-opus-review.md`](./grok-opus-review.md). Everything is checked
-against the source on `v3-beta` or a checked-in receipt. Claim labels follow the
-agent contract.
+This review records the engineering decisions behind the [final style engine
+plan](./v3-style-engine-plan.md). It checks the [one-pass
+design](../v3-web-style-engine-one-pass.md) against the source on `v3-beta`
+and the checked-in measurement receipts.
 
 ---
 
@@ -270,10 +265,8 @@ files:
 - plus the object branch and hand-rolled character loop at
   `useComponentState.ts:97-115`
 
-Gemini's concern that `Variable` instances would be misclassified is already
-handled: `directStyle.ts:2253-2258` guards `!Array.isArray(value) &&
-!isVariable(value)` before the object branch. The detection is already simple.
-It is just duplicated.
+`directStyle.ts:2253-2258` guards `!Array.isArray(value) && !isVariable(value)`
+before the object branch. The detection is already simple. It is just duplicated.
 
 On structured leaves (`shadowOffset`, `textShadowOffset`, `transform: []`): these
 are React Native's StyleSheet API, they are leaves that never enter clause
@@ -420,14 +413,13 @@ entire engine has no bisect story at all.
 Line 294 says "preserve the font-family pre-read." The stop conditions say a
 second traversal is a stop.
 
-Gemini located this in the props loop. It is not there:
 `getSplitStyles.tsx:998-1005` updates `styleState.fontFamily` **inside** the prop
 loop ("before variants run, after each variant"), so there is no second props
 traversal. The real pre-read is of the **variant result object**, because font
 size tokens depend on which family is selected, and a variant result can carry
-getters. The prior review already flagged the read-count hazard.
+getters.
 
-Gemini's fix is the right one: **keep the unresolved token identifier in the
+**Keep the unresolved token identifier in the
 output slot and resolve it during output completion**, once the family is known.
 That removes the double read, removes the getter hazard, and satisfies the stop
 condition.
@@ -495,18 +487,18 @@ test at `core-test/getSplitStyles.tokenProvenance.native.test.tsx`.
 
 ---
 
-## Gemini triage
+## Review findings
 
 | point | verdict |
 | --- | --- |
-| A, object discriminator | Mostly already implemented. `Variable` and array guards exist at `directStyle.ts:2253-2258`. The defect is three copies, not a missing guard. |
-| B, five-condition limit | **Wrong.** `clausePrecedence.ts:160-164` throws above `grammarMaxNonPlatformDepth = 5`. The limit is real and enforced, and rev 2 pins it correctly. The quoted line is from a superseded revision. |
-| C, font-family pre-read | Real contradiction, mis-located. It is a variant-result pre-read. The proposed fix is right. |
-| D, shorthand versus longhand slots | **Real and unaddressed.** See item 4 above. |
-| E, `avoidReRenders` discrete-prop hand-off | **Real, with a prior incident.** `V3_BETA_MEASUREMENT_STATE.md` records that `26ee0b751a` broke exactly this: hover/press-conditioned discrete props on the motion driver applied and stuck, root-caused to a stale 18-prop hand copy of `nonAnimatableStyleProps` in `animations-motion`. Pin is `DriverConditionedDiscrete.animated.test.tsx`. |
-| 2A, non-colon fast path | Already implemented at `directStyle.ts:2012-2027`. |
-| 3B, unified grammar tables | Plausible, unmeasured. A deletion-pool row, not a forecast. |
-| 3D, `usePresence` bundling risk | Real and unaddressed. Unconditional `usePresence` pulls the package into every app. |
+| Object discriminator | Three copies implement the same detection. `Variable` and array guards exist at `directStyle.ts:2253-2258`. |
+| Five-condition limit | `clausePrecedence.ts:160-164` throws above `grammarMaxNonPlatformDepth = 5`. Revision 2 pins the enforced limit. |
+| Font-family pre-read | The variant result is read twice. Resolve the token during output completion. |
+| Shorthand versus longhand slots | **Real and unaddressed.** See item 4 above. |
+| `avoidReRenders` discrete-prop hand-off | **Real, with a prior incident.** `V3_BETA_MEASUREMENT_STATE.md` attributes stuck hover/press-conditioned discrete props at `26ee0b751a` to a stale 18-prop copy of `nonAnimatableStyleProps` in `animations-motion`. Pin is `DriverConditionedDiscrete.animated.test.tsx`. |
+| Non-colon fast path | Already implemented at `directStyle.ts:2012-2027`. |
+| Unified grammar tables | Potential size savings remain unmeasured. |
+| `usePresence` bundling risk | Real and unaddressed. Unconditional `usePresence` pulls the package into every app. |
 
 ---
 

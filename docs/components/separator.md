@@ -30,7 +30,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| separators expose their orientation on web | [Separator.test.tsx](../../code/kitchen-sink/tests/Separator.test.tsx) |
+| separators expose their orientation on web | [Separator.test.tsx](../../code/test-app/tests/Separator.test.tsx) |
 
 ## Tokens
 
@@ -42,5 +42,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SeparatorDemo.tsx](../../code/demos/src/SeparatorDemo.tsx)
-- Test — [Separator.test.tsx](../../code/kitchen-sink/tests/Separator.test.tsx)
+- Fixture — [SeparatorFixture.tsx](../../code/test-app/src/families/SeparatorFixture.tsx)
+- Test — [Separator.test.tsx](../../code/test-app/tests/Separator.test.tsx)
