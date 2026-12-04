@@ -24,11 +24,7 @@ export function GroupFixture() {
           <ListItem title="First entry" />
         </YGroup.Item>
         <YGroup.Item>
-          <ListItem
-            title="Second entry"
-            subTitle="Item details"
-            textProps={{ opacity: 0.7 }}
-          />
+          <ListItem title="Second entry" subTitle="Item details" />
         </YGroup.Item>
       </YGroup>
     </YStack>

@@ -12,7 +12,7 @@ export const manifest = {
     'border-color-disabled',
     'border-color-hover',
     'outline-color',
-    'color',
     'placeholder-color',
+    'color',
   ],
 } satisfies SkinManifest

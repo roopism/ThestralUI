@@ -3,7 +3,8 @@ import '@testing-library/jest-dom'
 import { Avatar } from '@thestralui/avatar'
 import { getDefaultThestralUIConfig } from '@thestralui/config-default'
 import { ThestralUIProvider, createThestralUI } from '@thestralui/core'
-import { render } from '@testing-library/react'
+import { fireEvent, render, waitFor } from '@testing-library/react'
+import { useLayoutEffect, useRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
 const conf = createThestralUI(getDefaultThestralUIConfig())
@@ -56,4 +57,31 @@ it('exposes alt text and treats an unlabelled avatar as decorative', () => {
   expect(container.querySelector('img')).toHaveAttribute('alt', '')
   expect(getByRole('img', { name: 'Sam' })).toHaveAttribute('alt', 'Sam')
   expect(getByRole('img', { name: 'Lee' })).toHaveAttribute('alt', 'Lee')
+})
+
+it('hides the fallback when a cached image loads before passive effects', async () => {
+  function CachedAvatar({ src }: { src: string }) {
+    const root = useRef<HTMLDivElement>(null)
+    useLayoutEffect(() => {
+      fireEvent.load(root.current!.querySelector('img')!)
+    }, [src])
+
+    return (
+      <ThestralUIProvider config={conf} defaultTheme="light">
+        <div ref={root}>
+          <Avatar>
+            <Avatar.Image src={src} />
+            <Avatar.Fallback testID="fallback" />
+          </Avatar>
+        </div>
+      </ThestralUIProvider>
+    )
+  }
+
+  const view = render(<CachedAvatar src="/first.svg" />)
+  await waitFor(() => expect(view.queryByTestId('fallback')).toBeNull())
+  view.rerender(<CachedAvatar src="/second.svg" />)
+  await waitFor(() => expect(view.queryByTestId('fallback')).toBeNull())
+  fireEvent.error(view.container.querySelector('img')!)
+  expect(await view.findByTestId('fallback')).toBeVisible()
 })

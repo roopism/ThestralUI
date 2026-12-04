@@ -59,7 +59,7 @@ export const ToastAction = styled(ToastBehavior.Action, {
   displayName: 'ToastAction',
   borderRadius: '2',
   paddingHorizontal: '2',
-  backgroundColor: 'color-5 hover:color-6 press:color-7',
+  backgroundColor: 'background-press hover:background-hover press:background',
 })
 
 const parts = {

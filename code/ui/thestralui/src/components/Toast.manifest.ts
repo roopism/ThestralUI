@@ -6,22 +6,19 @@ export const manifest = {
   categories: ['feedback'],
   tokens: [
     'background',
+    'background-hover',
+    'background-press',
     'border-color',
     'color',
-    'color-3',
-    'color-4',
-    'color-5',
-    'color-6',
-    'color-7',
     'color-8',
+    'color-9',
     'color-10',
-    'color-11',
     'color-11',
   ],
   native: [
     'requires a Portal provider at the app root for the toast viewport to mount above content',
   ],
-  // grandfathered: the toast card/buttons use palette steps color-3..color-11
+  // grandfathered: the toast card/buttons use palette steps color-8..color-11
   // for their layered light/dark surface look.
   genericsOnly: false,
 } satisfies SkinManifest
