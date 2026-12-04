@@ -21,7 +21,12 @@ const { GlassView, GlassContainer, BlurView } = loadGlassModules()
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
 // pass the native view's own props through untouched (the style pipeline drops colorScheme)
-const liquidProps = new Set(['glassEffectStyle', 'tintColor', 'isInteractive', 'colorScheme'])
+const liquidProps = new Set([
+  'glassEffectStyle',
+  'tintColor',
+  'isInteractive',
+  'colorScheme',
+])
 const LiquidFrame =
   GlassView && styled(GlassView, { displayName: 'Glass' }, { inlineProps: liquidProps })
 const LiquidGroupFrame =
@@ -38,7 +43,11 @@ const BlurFrame =
     { displayName: 'Glass', overflow: 'hidden' },
     { inlineProps: new Set(['tint', 'intensity']) }
   )
-const GlassTint = styled(YStack, { position: 'absolute', inset: 0, pointerEvents: 'none' })
+const GlassTint = styled(YStack, {
+  position: 'absolute',
+  inset: 0,
+  pointerEvents: 'none',
+})
 
 // expo-blur material and strength per glass style, matched to the theme's scheme
 const blurMaterial = {
@@ -82,7 +91,11 @@ function subscribe(listener: () => void) {
 }
 
 const useReduceTransparency = () =>
-  useSyncExternalStore(subscribe, () => reduced, () => reduced)
+  useSyncExternalStore(
+    subscribe,
+    () => reduced,
+    () => reduced
+  )
 
 // GlassView takes a color value, so resolve the token (and any /opacity suffix) here
 function useColor(token: string | undefined) {

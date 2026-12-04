@@ -20,14 +20,21 @@ export function loadGlassModules(): GlassNativeModules {
     if (hasNative('ExpoGlassEffect')) {
       const glass = require('expo-glass-effect')
       // false below iOS 26, on Android, and when the app opts out of Liquid Glass
-      if (glass.isLiquidGlassAvailable() && glass.isGlassEffectAPIAvailable?.() !== false) {
+      if (
+        glass.isLiquidGlassAvailable() &&
+        glass.isGlassEffectAPIAvailable?.() !== false
+      ) {
         modules.GlassView = glass.GlassView
         modules.GlassContainer = glass.GlassContainer
       }
     }
-  } catch {}
+  } catch {
+    // not installed or not linked: fall back to blur
+  }
   try {
     if (hasNative('ExpoBlur')) modules.BlurView = require('expo-blur').BlurView
-  } catch {}
+  } catch {
+    // not installed or not linked: fall back to the solid surface
+  }
   return modules
 }

@@ -59,8 +59,7 @@ async function load(natives?: Natives) {
   const find = (type: string) => tree.root.findAll((node) => String(node.type) === type)
   const style = (node: TestRenderer.ReactTestInstance) =>
     Object.assign({}, ...[node.props.style].flat(Infinity).filter(Boolean))
-  const frame = () =>
-    find('View').find((node) => style(node).paddingTop !== undefined)!
+  const frame = () => find('View').find((node) => style(node).paddingTop !== undefined)!
   return { tree, find, style, frame, config }
 }
 

@@ -40,9 +40,7 @@ function declared(element: Element, property: string) {
       }
     }
   }
-  return values.concat(
-    (element as HTMLElement).style.getPropertyValue(property) || []
-  )
+  return values.concat((element as HTMLElement).style.getPropertyValue(property) || [])
 }
 
 function renderGlass() {

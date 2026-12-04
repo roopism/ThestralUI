@@ -21,7 +21,14 @@ export function GlassDemo() {
           <Glass glassStyle="clear" interactive rounded="10" px="4" py="2">
             <Paragraph>Clear</Paragraph>
           </Glass>
-          <Glass glassStyle="clear" tint="blue-600/40" interactive rounded="10" px="4" py="2">
+          <Glass
+            glassStyle="clear"
+            tint="blue-600/40"
+            interactive
+            rounded="10"
+            px="4"
+            py="2"
+          >
             <Paragraph>Tinted</Paragraph>
           </Glass>
         </XStack>

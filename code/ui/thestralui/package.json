@@ -17,7 +17,6 @@
     "src",
     "types",
     "dist",
-    "glass",
     "linear-gradient",
     "native",
     "native.cjs",
@@ -78,15 +77,6 @@
       "browser": "./dist/test.cjs",
       "require": "./dist/test.cjs",
       "default": "./dist/test.cjs"
-    },
-    "./glass": {
-      "types": "./types/glass.d.ts",
-      "react-native": "./dist/esm/glass.native.js",
-      "browser": "./dist/esm/glass.mjs",
-      "module": "./dist/esm/glass.mjs",
-      "import": "./dist/esm/glass.mjs",
-      "require": "./dist/cjs/glass.cjs",
-      "default": "./dist/esm/glass.mjs"
     },
     "./linear-gradient": {
       "types": "./types/linear-gradient.d.ts",
@@ -353,7 +343,6 @@
     "@thestralui/form": "workspace:*",
     "@thestralui/get-font-sized": "workspace:*",
     "@thestralui/get-token": "workspace:*",
-    "@thestralui/glass": "workspace:*",
     "@thestralui/group": "workspace:*",
     "@thestralui/helpers-thestralui": "workspace:*",
     "@thestralui/image": "workspace:*",

@@ -14,8 +14,6 @@ demoName: Glass
   a solid theme surface instead.
 </IntroParagraph>
 
-[Try the live example](/components/glass/).
-
 <Highlights
   features={[
     'Real Liquid Glass on iOS 26, including Expo Go',
@@ -27,8 +25,9 @@ demoName: Glass
 
 ## Installation
 
-Glass ships as its own package and as the `thestralui/glass` subpath. It is not
-part of the `thestralui` root export, so apps that do not use it pay nothing.
+Glass is an opt-in package, `@thestralui/glass`. It is not part of the
+`thestralui` umbrella, so apps that do not use it pay nothing. It is not yet
+published: until its first release, use it from the ThestralUI workspace.
 
 ```bash
 npm install @thestralui/glass
@@ -49,7 +48,8 @@ Metro config both allow these optional requires. A custom Metro config needs
 ## Usage
 
 ```tsx
-import { Glass } from 'thestralui/glass'
+import { Paragraph } from 'thestralui'
+import { Glass } from '@thestralui/glass'
 
 export function NowPlaying() {
   return (
@@ -107,44 +107,17 @@ readers who reduce transparency see the surface.
 Glass extends YStack, inheriting `View` props and the
 [ThestralUI standard props](/docs/core/style-props), plus:
 
-<PropsTable
-  data={[
-    {
-      name: 'glassStyle',
-      type: '"clear" | "regular"',
-      default: "'regular'",
-      description: 'Regular glass frosts the backdrop. Clear glass lets more of it through.',
-    },
-    {
-      name: 'tint',
-      type: 'Color',
-      description: 'Theme or color token that tints the material.',
-    },
-    {
-      name: 'interactive',
-      type: 'boolean',
-      default: 'false',
-      description: 'iOS 26 Liquid Glass responds to touch. Other platforms ignore it.',
-    },
-    {
-      name: 'surface',
-      type: 'Color',
-      default: "'background'",
-      description: 'Theme or color token drawn when no material is available or transparency is reduced.',
-    },
-  ]}
-/>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glassStyle` | `"clear" \| "regular"` | `"regular"` | Regular glass frosts the backdrop. Clear glass lets more of it through. |
+| `tint` | `Color` | | Theme or color token that tints the material. An opacity suffix such as `blue-600/40` works on every platform. |
+| `interactive` | `boolean` | `false` | iOS 26 Liquid Glass responds to touch. Other platforms ignore it. |
+| `surface` | `Color` | `"background"` | Theme or color token drawn when no material is available or transparency is reduced. |
 
 ### Glass.Group
 
-Glass.Group extends YStack, plus:
+Also exported as `GlassGroup`. It extends YStack, plus:
 
-<PropsTable
-  data={[
-    {
-      name: 'spacing',
-      type: 'Space',
-      description: 'Space token: how close Liquid Glass children get before they merge.',
-    },
-  ]}
-/>
+| Prop | Type | Description |
+| --- | --- | --- |
+| `spacing` | `Space` | Space token: how close Liquid Glass children get before they merge. |
