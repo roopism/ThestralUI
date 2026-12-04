@@ -75,7 +75,7 @@ function generatedThemesToTypescript(themes: Record<string, any>) {
   // value -> name of variable. per invocation: a process-wide map would emit
   // the previous run's colors into this run's `colors` array.
   const dedupedTokens = new Map<string, string>()
-  const dedupedThemes = new Map<string, object>()
+  const dedupedThemes = new Map<string, Record<string, string>>()
   const dedupedThemeToNames = new Map<string, string[]>()
 
   let i = 0
@@ -107,15 +107,19 @@ function generatedThemesToTypescript(themes: Record<string, any>) {
     throw new Error(`Didn't find any themes exported or returned`)
   }
 
-  const baseKeys = Object.entries(themes.light || themes[Object.keys(themes)[0]]) as [
-    string,
-    string,
-  ][]
+  const baseKeys = new Set(Object.keys(themes.light || themes[Object.keys(themes)[0]]))
+  const themeKeys = [...dedupedThemes.values()].map((theme) => Object.keys(theme))
+  const keys = [...new Set([...baseKeys, ...themeKeys.flat()])]
+  // A uniform pack needs each key index only once, in the shared key table.
+  const uniformKeys = themeKeys.every(
+    (names) =>
+      names.length === keys.length && names.every((key, index) => key === keys[index])
+  )
 
   const baseTypeString = `export type Theme = {
-${baseKeys
-  .map(([k]) => {
-    return `  ${JSON.stringify(k)}: string;\n`
+${keys
+  .map((key) => {
+    return `  ${JSON.stringify(key)}${baseKeys.has(key) ? '' : '?'}: string;\n`
   })
   .join('')}
 }`
@@ -124,9 +128,9 @@ ${baseKeys
 
   // add in the helper function to generate a theme:
   out += `
-function t(a: [number, number][], scheme?: 'light' | 'dark') {
+function t(a: ${uniformKeys ? 'number[]' : '[number, number][]'}, scheme?: 'light' | 'dark') {
   let res: Record<string,string> = {}
-  for (const [ki, vi] of a) {
+  for (const [ki, vi] of ${uniformKeys ? 'a.entries()' : 'a'}) {
     res[ks[ki] as string] = colors[vi] as string
   }
   if (scheme) Object.defineProperty(res, Symbol.for('thestralui.theme.scheme'), { value: scheme })
@@ -137,7 +141,7 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
   // add all token variables
   out += `export const colors = [\n`
   let index = 0
-  const valueToIndex = {}
+  const valueToIndex: Record<string, number> = Object.create(null)
   dedupedTokens.forEach((name, value) => {
     valueToIndex[value] = index
     index++
@@ -146,7 +150,6 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
   out += ']\n\n'
 
   // add all keys array
-  const keys = baseKeys.map(([k]) => k)
   out += `const ks = [\n`
   out += keys.map((k) => JSON.stringify(k)).join(',\n')
   out += `]\n\n`
@@ -162,7 +165,7 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
     const key = themeIdentity(theme)
     const names = dedupedThemeToNames.get(key)!
     const name = `n${nameI}`
-    const baseTheme = `const ${name} = ${objectToJsString(theme, keys, valueToIndex)}`
+    const baseTheme = `const ${name} = ${objectToJsString(theme, keys, valueToIndex, uniformKeys)}`
     out += `\n${baseTheme}`
     names.forEach((n) => {
       exported += `\n  ${JSON.stringify(n)}: ${name},`
@@ -176,15 +179,15 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
 }
 
 function objectToJsString(
-  obj: object,
+  obj: Record<string, string>,
   keys: string[],
-  valueToIndex: Record<string, number>
+  valueToIndex: Record<string, number>,
+  uniformKeys: boolean
 ) {
   let arrItems: string[] = []
   for (const key in obj) {
-    const ki = keys.indexOf(key)
     const vi = valueToIndex[obj[key]]
-    arrItems.push(`[${ki}, ${vi}]`)
+    arrItems.push(uniformKeys ? String(vi) : `[${keys.indexOf(key)}, ${vi}]`)
   }
   const scheme = Reflect.get(obj, themeSchemeKey)
   return `t([${arrItems.join(',')}]${scheme === 'light' || scheme === 'dark' ? `, ${JSON.stringify(scheme)}` : ''})`

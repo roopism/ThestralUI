@@ -1237,7 +1237,7 @@
     },
     "code/core/themes": {
       "name": "@thestralui/themes",
-      "version": "3.3.3",
+      "version": "3.4.0",
       "dependencies": {
         "@thestralui/create-theme": "workspace:*",
       },

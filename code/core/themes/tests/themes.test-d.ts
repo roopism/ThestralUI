@@ -1,10 +1,22 @@
 import { describe, expectTypeOf, test } from 'vitest'
 
-import { themes as authoredThemes } from '../src/builder'
+import { themes as authoredThemes, type PaletteTheme } from '../src/builder'
 import { themes, type ThemeNames } from '../src/generated'
+import type { Theme } from '../src'
+import type { V5Theme } from '../src/v5'
+import type { V5SubtleTheme } from '../src/v5-subtle'
 import { tokens as v5Tokens } from '../src/v5-tokens'
 
 describe('v6 theme types', () => {
+  test('accepts earlier authored themes and types generated strokes as strings', () => {
+    type Earlier<T> = Omit<T, 'border-color-disabled' | 'borderColorDisabled'>
+    expectTypeOf<Earlier<Theme>>().toMatchTypeOf<Theme>()
+    expectTypeOf<Earlier<PaletteTheme>>().toMatchTypeOf<PaletteTheme>()
+    expectTypeOf<Earlier<V5Theme>>().toMatchTypeOf<V5Theme>()
+    expectTypeOf<Earlier<V5SubtleTheme>>().toMatchTypeOf<V5SubtleTheme>()
+    expectTypeOf(themes.light['border-color-disabled']).toEqualTypeOf<string>()
+    expectTypeOf(authoredThemes.dark['border-color-disabled']).toEqualTypeOf<string>()
+  })
   test('keeps generated names and keys finite', () => {
     expectTypeOf<'light_brand_level2_level2'>().toMatchTypeOf<ThemeNames>()
     expectTypeOf(themes.light_red_level2.background).toEqualTypeOf<string>()

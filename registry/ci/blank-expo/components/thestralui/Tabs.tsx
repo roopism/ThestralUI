@@ -11,7 +11,10 @@ import { Tabs as TabsBehavior } from '@thestralui/tabs'
 
 export type TabsSize = ComponentSize | boolean
 
-const TabsContext = createStyledContext<{ size?: TabsSize }>({ size: 'md' })
+const TabsContext = createStyledContext<{ size?: TabsSize; color?: string }>({
+  size: 'md',
+  color: undefined,
+})
 
 const tabsTabSize = {
   xs: { paddingInline: '2', paddingBlock: '1', gap: '1' },
@@ -46,14 +49,15 @@ const TabsTabFrame = styled(TabsBehavior.Tab, {
       false: {
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'background hover:background-hover press:background-press',
+        backgroundColor:
+          'background hover:background-hover press:background-press disabled:background/45',
         borderRadius: 0,
         borderWidth: 0,
         cursor: 'pointer',
         flexDirection: 'row',
         flexWrap: 'nowrap',
         userSelect: 'none',
-        outlineColor: 'focus-visible:outline-color',
+        outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
         outlineStyle: 'focus-visible:solid',
         outlineWidth: 'focus-visible:2px',
         zIndex: 'focus-visible:10',
@@ -68,7 +72,8 @@ const TabsTabFrame = styled(TabsBehavior.Tab, {
     disabled: {
       true: {
         cursor: 'not-allowed',
-        opacity: 0.45,
+        borderColor: 'border-color-disabled',
+        color: 'placeholder-color',
       },
     },
   } as const,
@@ -95,11 +100,9 @@ const TabsTabText = styled(Text, {
 
 export const TabsTab = createStyledHOC(TabsTabFrame, function TabsTab(props, ref) {
   const { children, ...frameProps } = props
-  const contextSize = TabsContext.useStyledContext()?.size
-  const size = props.size ?? contextSize ?? 'md'
   return (
     <TabsTabFrame {...frameProps} ref={ref}>
-      {wrapChildrenInText(TabsTabText, { children, size })}
+      {wrapChildrenInText(TabsTabText, { children })}
     </TabsTabFrame>
   )
 })

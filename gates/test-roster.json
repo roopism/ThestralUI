@@ -1714,9 +1714,12 @@
       ],
       "code/test-app/tests/ButtonSkin.test.tsx": [
         "applies circular and explicit named sizes from the copied skin",
+        "disabled control borders have 3:1 contrast on the dark surface",
+        "disabled control borders have 3:1 contrast on the light surface",
         "disables press and focus behavior",
         "nested button is a non-interactive presentation part",
         "plumbs leading and trailing icons around wrapped text",
+        "soft bar fills its row and keeps a regular label and hairline border",
         "uses button behavior without framework aesthetics"
       ],
       "code/test-app/tests/ButtonUnstyled.test.tsx": [
@@ -3152,9 +3155,12 @@
       ],
       "code/test-app/tests/ButtonSkin.test.tsx": [
         "applies circular and explicit named sizes from the copied skin",
+        "disabled control borders have 3:1 contrast on the dark surface",
+        "disabled control borders have 3:1 contrast on the light surface",
         "disables press and focus behavior",
         "nested button is a non-interactive presentation part",
         "plumbs leading and trailing icons around wrapped text",
+        "soft bar fills its row and keeps a regular label and hairline border",
         "uses button behavior without framework aesthetics"
       ],
       "code/test-app/tests/ButtonUnstyled.test.tsx": [
@@ -4320,9 +4326,12 @@
       ],
       "code/test-app/tests/ButtonSkin.test.tsx": [
         "applies circular and explicit named sizes from the copied skin",
+        "disabled control borders have 3:1 contrast on the dark surface",
+        "disabled control borders have 3:1 contrast on the light surface",
         "disables press and focus behavior",
         "nested button is a non-interactive presentation part",
         "plumbs leading and trailing icons around wrapped text",
+        "soft bar fills its row and keeps a regular label and hairline border",
         "uses button behavior without framework aesthetics"
       ],
       "code/test-app/tests/ButtonUnstyled.test.tsx": [
@@ -5971,6 +5980,9 @@
         "E4 Metro compiler frontend > reports an unresolvable import in a file the entry reaches",
         "E4 Metro compiler frontend > reuses per-file plans across processes and recompiles only what an edit reached",
         "E4 Metro compiler frontend > warns loudly when CommonJS interop hides every component from the analyzer"
+      ],
+      "code/compiler/metro-plugin/test/islandCSS.test.ts": [
+        "island CSS follows the serialized dependencies and prelude in module order"
       ],
       "code/compiler/metro-plugin/test/metroResolver.test.ts": [
         "accepts the metro 0.87 resolver that expo sdk 58 ships",
@@ -10479,6 +10491,7 @@
       ],
       "code/core/themes/tests/themes.test-d.ts": [
         "v5 token types > keeps the generated positive and negative space keys",
+        "v6 theme types > accepts earlier authored themes and types generated strokes as strings",
         "v6 theme types > keeps generated names and keys finite"
       ],
       "code/core/to-tailwind/src/__tests__/distParity.test.ts": [
@@ -11570,6 +11583,10 @@
         "button sizes on web > can switch between an explicit and an inherited size",
         "button sizes on web > sm, md and lg render the v6 table",
         "button sizes on web > the default is md"
+      ],
+      "code/ui/components-test/button-soft.native.test.tsx": [
+        "soft Button follows the dark palette",
+        "soft Button follows the light palette"
       ],
       "code/ui/components-test/button.web.test.tsx": [
         "Button basic functionality > should be focusable",

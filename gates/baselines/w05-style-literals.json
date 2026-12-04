@@ -161,46 +161,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6de07f7099c8d85f281a84f7011ae52b9ce4269650665f9b5a2eb05496d2c402",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "36e537bf52bc018e8afeb77f96f562cac1236b28c34d48bc57914fb6164e3ac7",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7610089b4a13f20dbfb4b0090924cbf2e2d1b7fdb20f682e7f8277b1005ca48a",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "99d2867f1bd09014aa06ba4a70b9b5afc04268091807fd5aa7dddb61a4f49894",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5e7831d3ba0400793ed84c162966c52bfb54f4aaa2144f046e0749d4e52921b0",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "This inset reserves the explicit native select chevron's drawing width. Substituting a configurable token can overlap it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e7c164fc6e5b05c646999fbbb69881dfd7c1c9197430ea7e08d130c897a50619",
       "path": "code/ui/thestralui/src/components/Select.tsx",
       "rule": "raw-space",

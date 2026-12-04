@@ -8,6 +8,7 @@ import {
 } from '@thestralui/create-theme'
 
 import type { Theme, ThemeNames } from './generated'
+import type { AuthoredTheme } from './themeTypes'
 import { colorTokens as baseColorTokens, tokens, type ColorTokenName } from './tokens'
 
 export { createThemes } from '@thestralui/create-theme'
@@ -70,9 +71,12 @@ export const semanticThemeKeys = [
   'accent-color',
 ] as const
 
-export type SemanticThemeKey = (typeof semanticThemeKeys)[number]
+// The public tuple lists the roles supplied by a scale. The disabled stroke is derived.
+export type SemanticThemeKey =
+  | (typeof semanticThemeKeys)[number]
+  | 'border-color-disabled'
 export type ThemeScale<TokenName extends string = ColorTokenName> = Record<
-  Exclude<SemanticThemeKey, 'shadow-color'>,
+  Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>,
   Shade | TokenName
 > & { 'shadow-color': ShadowName }
 
@@ -354,12 +358,14 @@ export function fromShades<const PaletteName extends string, TokenName extends s
   palette: PaletteName,
   scale: ThemeScale<TokenName>
 ): Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName> {
-  return Object.fromEntries(
+  const resolved = Object.fromEntries(
     Object.entries(scale).map(([key, value]) => [
       key,
       typeof value === 'number' ? `${palette}-${value}` : value,
     ])
   ) as Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName>
+  resolved['border-color-disabled'] = resolved['border-color']
+  return resolved
 }
 
 export type PaletteRecipe = {
@@ -370,11 +376,12 @@ export type PaletteRecipe = {
   active?: boolean
 }
 
-export type PaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>
+type ResolvedPaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, string>
+export type PaletteTheme = AuthoredTheme<ResolvedPaletteTheme>
 
 // sRGB channels of a hex, rgb() or hsl() color, which is every form a palette
 // is authored in. anything else is unknown and leaves the theme untouched.
-function channels(color: string): [number, number, number] | null {
+function channels(color: string, opaqueOnly: boolean): [number, number, number] | null {
   const value = color.trim().toLowerCase()
   const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(value)
   if (hex) {
@@ -385,6 +392,7 @@ function channels(color: string): [number, number, number] | null {
             .map((digit) => digit + digit)
             .join('')
         : hex[1]
+    if (opaqueOnly && digits.length === 8 && !digits.endsWith('ff')) return null
     return [0, 2, 4].map((offset) => parseInt(digits.slice(offset, offset + 2), 16)) as [
       number,
       number,
@@ -395,9 +403,20 @@ function channels(color: string): [number, number, number] | null {
   if (!fn) return null
   const parts = fn[2].split(/[\s,/]+/).filter(Boolean)
   if (parts.length < 3) return null
+  if (opaqueOnly && parts[3]) {
+    const alpha = Number.parseFloat(parts[3]) / (parts[3].endsWith('%') ? 100 : 1)
+    if (alpha < 1) return null
+  }
   const numbers = parts.slice(0, 3).map((part) => Number.parseFloat(part))
   if (numbers.some((number) => Number.isNaN(number))) return null
-  if (fn[1].startsWith('rgb')) return numbers as [number, number, number]
+  if (fn[1].startsWith('rgb')) {
+    return numbers.map((channel, index) =>
+      Math.max(
+        0,
+        Math.min(255, parts[index].endsWith('%') ? (channel * 255) / 100 : channel)
+      )
+    ) as [number, number, number]
+  }
   const [hue, saturation, lightness] = [numbers[0], numbers[1] / 100, numbers[2] / 100]
   const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation
   const x = chroma * (1 - Math.abs(((hue / 60) % 2) - 1))
@@ -414,12 +433,12 @@ function channels(color: string): [number, number, number] | null {
   return [(r + m) * 255, (g + m) * 255, (b + m) * 255]
 }
 
-function luminance(color: string): number | null {
-  const rgb = channels(color)
+function luminance(color: string, opaqueOnly = false): number | null {
+  const rgb = channels(color, opaqueOnly)
   if (!rgb) return null
   const [r, g, b] = rgb.map((channel) => {
     const unit = channel / 255
-    return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
+    return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
@@ -452,16 +471,17 @@ const mirroredShade: Record<Shade, Shade> = {
 // 4.5:1 on its fill gives way to its mirror across the ramp (50 to 950, 200
 // to 800) when that reads better. neutral surfaces keep the scale's word, and the ramp stays absolute.
 function readable(
-  theme: PaletteTheme,
+  theme: ResolvedPaletteTheme,
   colors: Record<string, string>,
   bold: boolean
-): PaletteTheme {
-  const pairs: [keyof PaletteTheme, (keyof PaletteTheme)[]][] = [
+): ResolvedPaletteTheme {
+  const pairs: [keyof ResolvedPaletteTheme, (keyof ResolvedPaletteTheme)[]][] = [
     ['accent-background', ['accent-color']],
   ]
   if (bold)
     pairs.push(['background', ['color', 'color-hover', 'color-press', 'color-focus']])
-  const valueOf = (token: string) => luminance(colors[token] ?? token)
+  const valueOf = (token: string, opaqueOnly = false) =>
+    luminance(colors[token] ?? token, opaqueOnly)
   for (const [fill, keys] of pairs) {
     const fillLuminance = valueOf(theme[fill])
     if (fillLuminance === null) continue
@@ -480,7 +500,7 @@ function readable(
         theme[key] = mirrored
     }
   }
-  // Move the placeholder and focus ring toward the text on the same ramp,
+  // Move muted text and strokes toward the text on the same ramp,
   // stopping at the first legible shade so their emphasis stays distinct.
   const background = valueOf(theme.background)
   const type = /^(.*)-(\d+)$/.exec(theme.color)
@@ -488,6 +508,7 @@ function readable(
     for (const [key, minimum] of [
       ['placeholder-color', MIN_TEXT_CONTRAST],
       ['outline-color', MIN_OUTLINE_CONTRAST],
+      ['border-color-disabled', MIN_OUTLINE_CONTRAST],
     ] as const) {
       const named = /^(.*)-(\d+)$/.exec(theme[key])
       if (!named || named[1] !== type[1]) continue
@@ -498,7 +519,7 @@ function readable(
       let best = -1
       for (let i = from; ; i += direction) {
         const candidate = `${named[1]}-${shades[i]}`
-        const luminance = valueOf(candidate)
+        const luminance = valueOf(candidate, key === 'border-color-disabled')
         if (luminance !== null) {
           const ratio = contrast(background, luminance)
           if (ratio > best) {
@@ -508,6 +529,9 @@ function readable(
           if (ratio >= minimum) break
         }
         if (i === to) break
+      }
+      if (key === 'border-color-disabled' && best < minimum) {
+        theme[key] = contrast(background, 0) > contrast(background, 1) ? 'black' : 'white'
       }
     }
   }
@@ -604,7 +628,7 @@ export function createPaletteThemes<const Palettes extends PaletteThemesInput>(
   const themes: Record<ThemeNames, Theme> = createThemes<
     { color: Record<string, string> },
     typeof paletteTree,
-    PaletteTheme
+    ResolvedPaletteTheme
   >({ color: colorTokens }, paletteTree, { getTheme })
   return { colorTokens, themes }
 }
@@ -708,5 +732,5 @@ export const tree = {
 export const themes = createThemes<
   { color: Record<string, string> },
   typeof tree,
-  PaletteTheme
+  ResolvedPaletteTheme
 >(tokens, tree, { getTheme })

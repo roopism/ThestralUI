@@ -192,6 +192,13 @@
     "package": "thestralui",
     "from": "3.3.3",
     "to": "4.0.0",
+    "change": "Changed value contract . types ButtonFrame",
+    "note": "Derive custom frame props with GetProps<typeof ButtonFrame> so variant accepts soft as well as outlined and quiet."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
     "change": "Changed value contract . types Menu",
     "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
   },
@@ -262,6 +269,13 @@
     "package": "thestralui",
     "from": "3.3.3",
     "to": "4.0.0",
+    "change": "Changed value contract . types facets",
+    "note": "Use facets.interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
     "change": "Changed value contract . types selectParts",
     "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
   },
@@ -276,8 +290,36 @@
     "package": "thestralui",
     "from": "3.3.3",
     "to": "4.0.0",
+    "change": "Changed value contract ./button types ButtonFrame",
+    "note": "Derive custom frame props with GetProps<typeof ButtonFrame> so variant accepts soft as well as outlined and quiet."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./facets types facets",
+    "note": "Use facets.interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./facets types interactive",
+    "note": "Use interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
     "change": "Changed value contract ./native types Button",
     "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native types ButtonFrame",
+    "note": "Derive custom frame props with GetProps<typeof ButtonFrame> so variant accepts soft as well as outlined and quiet."
   },
   {
     "package": "thestralui",
@@ -353,6 +395,13 @@
     "package": "thestralui",
     "from": "3.3.3",
     "to": "4.0.0",
+    "change": "Changed value contract ./native types facets",
+    "note": "Use facets.interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
     "change": "Changed value contract ./native types selectParts",
     "note": "Derive custom parts from typeof selectParts in this release. Its Value member now forwards an optional string separator for multiple selections."
   },
@@ -362,6 +411,13 @@
     "to": "4.0.0",
     "change": "Changed value contract ./native-test types Button",
     "note": "Rebuild typed Button wrappers against the new Button export. Derive forwarded props with GetProps<typeof Button>. The styled button accepts an optional string title alongside its existing accessible-name props."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types ButtonFrame",
+    "note": "Derive custom frame props with GetProps<typeof ButtonFrame> so variant accepts soft as well as outlined and quiet."
   },
   {
     "package": "thestralui",
@@ -432,6 +488,13 @@
     "to": "4.0.0",
     "change": "Changed value contract ./native-test types SheetScrollView",
     "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./native-test types facets",
+    "note": "Use facets.interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
   },
   {
     "package": "thestralui",
@@ -577,6 +640,13 @@
     "package": "thestralui",
     "from": "3.3.3",
     "to": "4.0.0",
+    "change": "Changed value contract ./web types ButtonFrame",
+    "note": "Derive custom frame props with GetProps<typeof ButtonFrame> so variant accepts soft as well as outlined and quiet."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
     "change": "Changed value contract ./web types Menu",
     "note": "Re-infer the Menu.ScrollView component and its WebScrollView props. Its scrolling branch accepts an innerViewRef to the native ViewInstance or web HTMLDivElement."
   },
@@ -642,6 +712,13 @@
     "to": "4.0.0",
     "change": "Changed value contract ./web types SheetScrollView",
     "note": "Type SheetScrollView's inherited innerViewRef against InnerViewInstance or the platform view handle. Update custom scrollViewRef implementations to return a view or null from getInnerViewRef()."
+  },
+  {
+    "package": "thestralui",
+    "from": "3.3.3",
+    "to": "4.0.0",
+    "change": "Changed value contract ./web types facets",
+    "note": "Use facets.interactive.true for the current borderColor and outlineColor styles. Wrappers with literal style annotations must accept the disabled border token."
   },
   {
     "package": "thestralui",

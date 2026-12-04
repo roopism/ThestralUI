@@ -929,14 +929,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0319d22d6eeb7bd325a6ce73b1611641d4bf2021ce0cae2d2cec381f0d70f8ea",
-      "path": "code/core/themes/package.json",
-      "rule": "version-advance",
-      "owner": "thestral-ui",
-      "reason": "The checkout matches its pinned npm stable version. The release preview requires a distinct staged version before producing publish commands.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "4d5fef4c36a7a9e294e7cf9daaf1ac4dbcdb2f5f04136ff2547f54396a34764e",
       "path": "code/packages/timer/package.json",
       "rule": "version-advance",

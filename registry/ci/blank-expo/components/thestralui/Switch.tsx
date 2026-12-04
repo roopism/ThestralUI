@@ -41,7 +41,7 @@ export const SwitchFrame = styled(SwitchBehaviorFrame, {
   displayName: 'Switch',
   borderRadius: 1000,
   padding: THUMB_INSET,
-  outlineColor: 'focus-visible:outline-color',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:2px',
   variants: {
@@ -51,12 +51,12 @@ export const SwitchFrame = styled(SwitchBehaviorFrame, {
     // control onto the brand theme, so `background` here is the inverse fill and
     // the thumb's `color` is the matching foreground.
     active: {
-      true: { backgroundColor: 'background' },
-      false: { backgroundColor: 'color-4 hover:color-5' },
+      true: { backgroundColor: 'background disabled:background/45' },
+      false: { backgroundColor: 'color-4 hover:color-5 disabled:color-4/45' },
     },
 
     disabled: {
-      true: { cursor: 'not-allowed', opacity: 0.45 },
+      true: { cursor: 'not-allowed', borderColor: 'border-color-disabled' },
     },
   } as const,
   defaultVariants: {
@@ -66,6 +66,7 @@ export const SwitchFrame = styled(SwitchBehaviorFrame, {
 
 export const SwitchThumbFrame = styled(SwitchBehaviorThumbFrame, {
   displayName: 'SwitchThumb',
+  opacity: 'disabled:0.45',
   borderRadius: 1000,
   boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
   variants: {

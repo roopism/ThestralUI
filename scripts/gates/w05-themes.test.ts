@@ -13,6 +13,7 @@ const fields = {
   'color-focus': '$ink',
   'outline-color': '$ink',
   'border-color': '$ink',
+  'border-color-disabled': '$ink',
   'placeholder-color': '$ink',
   'accent-color': '#fff',
   'accent-background': '$ink',
@@ -105,6 +106,7 @@ test('contrast gate catches unreadable text, translucent focus, muted text and a
   mutant.themes.light.color = '#fff'
   mutant.themes.dark['outline-color'] = '#0000'
   mutant.themes.light['placeholder-color'] = '#bbb'
+  mutant.themes.light['border-color-disabled'] = '#7777'
   mutant.themes.dark_green.color = '#eee'
   await checkMutation(
     'w05-theme-contrast',
@@ -113,6 +115,7 @@ test('contrast gate catches unreadable text, translucent focus, muted text and a
       /light color\/background #fff on #fff = 1.000:1 < 4.5:1/,
       /dark outline-color\/background #0000 on #fff = 1.000:1 < 3:1/,
       /light placeholder-color\/background #bbb on #fff = 1.920:1 < 4.5:1/,
+      /light border-color-disabled\/background #7777 on #fff = .* < 3:1/,
       /dark_green color\/background #eee on #fff/,
     ]
   )

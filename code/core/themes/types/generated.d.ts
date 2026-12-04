@@ -28,6 +28,7 @@ export type Theme = {
     'shadow-color': string;
     'accent-background': string;
     'accent-color': string;
+    'border-color-disabled': string;
     'shadow-1': string;
     'shadow-2': string;
     'shadow-3': string;

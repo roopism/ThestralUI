@@ -759,6 +759,7 @@ export const bundledDefaultGrammarConfig = {
       'shadow-color',
       'accent-background',
       'accent-color',
+      'border-color-disabled',
       'shadow-1',
       'shadow-2',
       'shadow-3',

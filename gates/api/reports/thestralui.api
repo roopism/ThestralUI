@@ -448,7 +448,7 @@ Button = Button: import("@thestralui/core").Combined<import("@thestralui/core").
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, "maxFontSizeMultiplier" | "noTextWrap" | "size" | "textProps" | "theme" | ("color" | "ellipsis" | "font" | "fontFamily" | "fontSize" | "fontStyle" | "fontVariant" | "fontWeight" | "letterSpacing" | "lineHeight" | "numberOfLines" | "textAlign" | "textDecoration" | "textDecorationColor" | "textDecorationDistance" | "textDecorationLine" | "textDecorationStyle" | "textOverflow" | "textShadow" | "textShadowColor" | "textShadowOffset" | "textShadowRadius" | "textTransform" | "userSelect" | "verticalAlign" | "whiteSpace" | "wordWrap" | "writingDirection") | keyof {
     children?: React.ReactNode;
     disabled?: boolean;
@@ -490,7 +490,7 @@ Button = Button: import("@thestralui/core").Combined<import("@thestralui/core").
         circular?: boolean | undefined;
         disabled?: boolean | undefined;
         size?: ButtonSize | undefined;
-        variant?: "outlined" | "quiet" | undefined;
+        variant?: "outlined" | "quiet" | "soft" | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Icon: typeof ButtonIcon;
     Text: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, import("@thestralui/core").TextNonStyleProps, import("@thestralui/core").TextStylePropsBase, {
@@ -502,7 +502,7 @@ ButtonFrame = ButtonFrame: import("@thestralui/core").ThestralUIComponent<import
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, import("@thestralui/core").StaticConfigPublic>
 ButtonFrameProps = export type ButtonFrameProps = GetProps<typeof ButtonFrame>;
 ButtonIcon = ButtonIcon: ({ size, ...props }: ButtonBehaviorIconProps) => React.JSX.Element
@@ -5070,9 +5070,9 @@ facets = facets: {
     readonly interactive: {
         readonly true: {
             readonly backgroundColor: 'hover:background-hover press:background-press';
-            readonly borderColor: 'hover:border-color-hover press:border-color-press';
+            readonly borderColor: 'hover:border-color-hover press:border-color-press disabled:border-color-disabled';
             readonly scale: 'press:0.97';
-            readonly outlineColor: 'focus-visible:outline-color';
+            readonly outlineColor: 'focus-visible:outline-color disabled:border-color-disabled';
             readonly outlineWidth: 'focus-visible:2px';
             readonly outlineStyle: 'focus-visible:solid';
         };
@@ -9074,7 +9074,7 @@ Button = Button: import("@thestralui/core").Combined<import("@thestralui/core").
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, "maxFontSizeMultiplier" | "noTextWrap" | "size" | "textProps" | "theme" | ("color" | "ellipsis" | "font" | "fontFamily" | "fontSize" | "fontStyle" | "fontVariant" | "fontWeight" | "letterSpacing" | "lineHeight" | "numberOfLines" | "textAlign" | "textDecoration" | "textDecorationColor" | "textDecorationDistance" | "textDecorationLine" | "textDecorationStyle" | "textOverflow" | "textShadow" | "textShadowColor" | "textShadowOffset" | "textShadowRadius" | "textTransform" | "userSelect" | "verticalAlign" | "whiteSpace" | "wordWrap" | "writingDirection") | keyof {
     children?: React.ReactNode;
     disabled?: boolean;
@@ -9116,7 +9116,7 @@ Button = Button: import("@thestralui/core").Combined<import("@thestralui/core").
         circular?: boolean | undefined;
         disabled?: boolean | undefined;
         size?: ButtonSize | undefined;
-        variant?: "outlined" | "quiet" | undefined;
+        variant?: "outlined" | "quiet" | "soft" | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Icon: typeof ButtonIcon;
     Text: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, import("@thestralui/core").TextNonStyleProps, import("@thestralui/core").TextStylePropsBase, {
@@ -9127,7 +9127,7 @@ ButtonFrame = ButtonFrame: import("@thestralui/core").ThestralUIComponent<import
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, import("@thestralui/core").StaticConfigPublic>
 ButtonIcon = ButtonIcon: ({ size, ...props }: ButtonBehaviorIconProps) => React.JSX.Element
 ButtonProps = export type ButtonProps = GetProps<typeof ButtonComponent>;
@@ -9498,9 +9498,9 @@ facets = facets: {
     readonly interactive: {
         readonly true: {
             readonly backgroundColor: 'hover:background-hover press:background-press';
-            readonly borderColor: 'hover:border-color-hover press:border-color-press';
+            readonly borderColor: 'hover:border-color-hover press:border-color-press disabled:border-color-disabled';
             readonly scale: 'press:0.97';
-            readonly outlineColor: 'focus-visible:outline-color';
+            readonly outlineColor: 'focus-visible:outline-color disabled:border-color-disabled';
             readonly outlineWidth: 'focus-visible:2px';
             readonly outlineStyle: 'focus-visible:solid';
         };
@@ -9514,9 +9514,9 @@ filled = filled: {
 interactive = interactive: {
     readonly true: {
         readonly backgroundColor: 'hover:background-hover press:background-press';
-        readonly borderColor: 'hover:border-color-hover press:border-color-press';
+        readonly borderColor: 'hover:border-color-hover press:border-color-press disabled:border-color-disabled';
         readonly scale: 'press:0.97';
-        readonly outlineColor: 'focus-visible:outline-color';
+        readonly outlineColor: 'focus-visible:outline-color disabled:border-color-disabled';
         readonly outlineWidth: 'focus-visible:2px';
         readonly outlineStyle: 'focus-visible:solid';
     };
@@ -10880,9 +10880,10 @@ BurntToastOptions = export type BurntToastOptions = {
 ButtonBehaviorProps = export type ButtonBehaviorProps = TextParentStyles & ButtonConsumedProps & ButtonHTMLProps;
 ButtonFrame = ButtonFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
     disabled?: boolean | undefined;
+    variant?: "soft" | undefined;
 }, import("@thestralui/web").StaticConfigPublic>
 ButtonFrameProps = export type ButtonFrameProps = GetProps<typeof ButtonFrame>;
-ButtonIcon = ButtonIcon: ({ children, color, scaleIcon, size }: ButtonIconProps) => any
+ButtonIcon = ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon>
 ButtonIconProps = export type ButtonIconProps = {
     children: ReactNode;
     color?: string;

@@ -30,10 +30,11 @@ export const CheckboxFrame = styled(CheckboxBehavior, {
   activeTheme: 'brand',
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: 'background press:background-press',
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
+  backgroundColor: 'background press:background-press disabled:background/45',
+  borderColor:
+    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
   borderWidth: 1,
-  outlineColor: 'focus-visible:outline-color',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:2px',
   variants: {
@@ -42,7 +43,6 @@ export const CheckboxFrame = styled(CheckboxBehavior, {
     disabled: {
       true: {
         cursor: 'not-allowed',
-        opacity: 0.45,
       },
     },
   } as const,

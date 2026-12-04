@@ -60,6 +60,7 @@ export interface MetroZeroFinalizeInput {
 	controller: MetroZeroController;
 	/** The serialized bundle, hashed into the island's output receipt. */
 	bundleCode: string;
+	islandModules: string[];
 }
 /**
 * Writes the one CSS artifact for a zero build, or this island's fragment for

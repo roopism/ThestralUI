@@ -2,15 +2,17 @@ import type { SkinManifest } from './registry-manifest'
 
 export const manifest = {
   description:
-    'v2-look Button: named sizes from the inline size table, circular and variant (outlined/quiet) skins, icon + text composition on the unstyled @thestralui/ui Button behavior.',
+    'Button with named sizes, circular, outlined, quiet and soft styles, plus leading and trailing icons.',
   categories: ['form', 'buttons'],
   tokens: [
     'background',
     'background-hover',
     'background-press',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'outline-color',
     'color',
+    'placeholder-color',
   ],
 } satisfies SkinManifest

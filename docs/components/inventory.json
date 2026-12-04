@@ -200,7 +200,9 @@
       "code/test-app/src/families/ButtonFixture.tsx"
     ],
     "tests": [
+      "code/ui/components-test/button-soft.native.test.tsx",
       "code/test-app/tests/ButtonCustom.test.tsx",
+      "code/test-app/tests/ButtonSkin.test.tsx",
       "code/test-app/e2e/ThemeLevels.test.ts"
     ]
   },

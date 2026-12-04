@@ -30,10 +30,12 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   // background, so the fill, the border and the icon (icons read theme.color,
   // they do not inherit CSS color) move together. Checkbox and Switch do the same.
   activeTheme: 'brand',
-  backgroundColor: 'background hover:background-hover press:background-press',
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
+  backgroundColor:
+    'background hover:background-hover press:background-press disabled:background/45',
+  borderColor:
+    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
   borderWidth: 1,
-  outlineColor: 'focus-visible:outline-color',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineWidth: 'focus-visible:2px',
   outlineStyle: 'focus-visible:solid',
   zIndex: 'focus-visible:10',

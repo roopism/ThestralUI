@@ -8809,27 +8809,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "908fb150e4c8db9706542560e07961bcec650b9d1b1606467f07ef404b936348",
-      "path": "code/core/generate-themes/src/generate-themes.ts",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "b44f6372ee4f67e6830271c988c22c64703381c06fce600b9caad1bdcd9fe95f",
       "path": "code/core/generate-themes/src/generate-themes.ts",
       "rule": "TS7053",
       "owner": "thestral-ui",
       "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"stack\"' can't be used to index type '{}'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d6bba983a379875e691c88071b429f0c79527e85b7f579891b17020a2d5057bc",
-      "path": "code/core/generate-themes/src/generate-themes.ts",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
       "expires": "2027-03-01"
     },
     {
@@ -16697,38 +16681,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0c50c1b1f646e8c52a00050c8c545246bb4bfd5e5ffdb3272ed77377c81baf8e",
-      "path": "code/core/themes/tests/themes.test.ts",
-      "rule": "TS2769",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. No overload matches this call.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "497710f5a80c2993437ca912dde3e5c5340d6eb836494c2c4a1fa78f690737b9",
-      "path": "code/core/themes/tests/themes.test.ts",
-      "rule": "TS2769",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. No overload matches this call.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "758b605fb289bcab1c669331bf299c3e2914aa853d260430b13632cfda479e2d",
-      "path": "code/core/themes/tests/themes.test.ts",
-      "rule": "TS2769",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. No overload matches this call.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ca2eb86754883f43578fca9d27c9f948dae9e885e93614f4f158c7abcefeab21",
-      "path": "code/core/themes/tests/themes.test.ts",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing test input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Themes'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "2d6da877e6f00aa0e1cf449b2e9924ad63f53f617e7c887a2a5200f22e33c952",
       "path": "code/core/to-tailwind/src/transform.ts",
       "rule": "TS7006",
@@ -23838,54 +23790,6 @@
       "rule": "TS2554",
       "owner": "thestral-ui",
       "reason": "Existing test input requires strict migration. Expected 0 arguments, but got 1.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "73ed482a1c8bfe532944f5b7bdd8bcd51c9ebd137754c4377421966cbe43d8e1",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7005",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Variable 'measureTm' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8a17bad8f41c04733b173d5ed250be72e29cd5c9cf3a404f561f185b8a9d9536",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7005",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Variable 'last' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d74a41b333db19ebfee062d8d375f11b1c24f65ea0b194df42145fec8faa2aa4",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7005",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Variable 'last' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "979d6e48de8f22bff1b572591452feeb8015b5b079614833376e46ed7eba56bb",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'e' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "415486c90b00af83b34e1f20a193c8fe694b6fb8739cae38afd7e2dd9daaa6c7",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7034",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Variable 'last' implicitly has type 'any' in some locations where its type cannot be determined.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "edb21f9b52a5c7f2620edfec85c2d396b46b9fe945a7e9e055d38f45cfea40fe",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "TS7034",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Variable 'measureTm' implicitly has type 'any' in some locations where its type cannot be determined.",
       "expires": "2027-03-01"
     },
     {

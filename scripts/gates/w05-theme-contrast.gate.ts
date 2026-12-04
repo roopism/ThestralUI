@@ -12,6 +12,7 @@ const pairs = [
   ['color-focus', 'background', 3],
   ['outline-color', 'background', 3],
   ['border-color', 'background', 3],
+  ['border-color-disabled', 'background', 3],
 ] as const
 
 function luminance(rgb: number[]) {

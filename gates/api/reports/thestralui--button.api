@@ -4,9 +4,10 @@
 ButtonBehaviorProps = export type ButtonBehaviorProps = TextParentStyles & ButtonConsumedProps & ButtonHTMLProps;
 ButtonFrame = ButtonFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
     disabled?: boolean | undefined;
+    variant?: "soft" | undefined;
 }, import("@thestralui/web").StaticConfigPublic>
 ButtonFrameProps = export type ButtonFrameProps = GetProps<typeof ButtonFrame>;
-ButtonIcon = ButtonIcon: ({ children, color, scaleIcon, size }: ButtonIconProps) => any
+ButtonIcon = ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon>
 ButtonIconProps = export type ButtonIconProps = {
     children: ReactNode;
     color?: string;
