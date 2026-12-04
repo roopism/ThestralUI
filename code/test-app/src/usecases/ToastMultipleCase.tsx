@@ -246,6 +246,29 @@ function Notification({ closeButton }: { closeButton: boolean }) {
   )
 }
 
+function SelectionButton({
+  pressed,
+  size,
+  onPress,
+  children,
+}: {
+  pressed: boolean
+  size?: 'sm'
+  onPress: () => void
+  children: ReactNode
+}) {
+  return (
+    <Button
+      size={size}
+      aria-pressed={pressed}
+      theme={pressed ? 'inverse' : undefined}
+      onPress={onPress}
+    >
+      {children}
+    </Button>
+  )
+}
+
 export function ToastMultipleCase() {
   const [position, move] = useState<ToastPosition>('bottom-right')
   const [showClose, toggleClose] = useState(true)
@@ -274,27 +297,25 @@ export function ToastMultipleCase() {
             <Text fontWeight="600">Position</Text>
             <XStack gap="2" flexWrap="wrap">
               {corners.map((corner) => (
-                <Button
+                <SelectionButton
                   key={corner}
                   size="sm"
-                  aria-pressed={corner === position}
-                  theme={corner === position ? 'inverse' : undefined}
+                  pressed={corner === position}
                   onPress={() => move(corner)}
                 >
                   {corner}
-                </Button>
+                </SelectionButton>
               ))}
             </XStack>
             <XStack gap="2" flexWrap="wrap">
               {options.map(({ label, enabled, set }) => (
-                <Button
+                <SelectionButton
                   key={label}
-                  aria-pressed={enabled}
-                  theme={enabled ? 'inverse' : undefined}
+                  pressed={enabled}
                   onPress={() => set(!enabled)}
                 >
                   {label}: {enabled ? 'On' : 'Off'}
-                </Button>
+                </SelectionButton>
               ))}
             </XStack>
             {examples.map(({ title, controls }) => (
