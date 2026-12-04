@@ -44,6 +44,7 @@
     "@thestralui/animations-motion": "workspace:*",
     "@thestralui/animations-react-native": "workspace:*",
     "@thestralui/animations-reanimated": "workspace:*",
+    "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/constants": "workspace:*",

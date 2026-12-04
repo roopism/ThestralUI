@@ -17,6 +17,10 @@ default example function and the strings `summary`, `variants`, and
 provider. The prop tables in `docs/components/api` come from the repository's
 packed declaration generator and are checked by `bun run gates w03-families`.
 
+The catalog also reads contracts and packed prop tables from
+`docs/components/private`. An example for a private family can import its
+scoped package when the site declares that package as a workspace dependency.
+
 Run the focused build checks with `bun test docs/site/site.test.ts`. For a
 headless browser pass, install the workspace Chromium build with
 `bunx playwright install chromium` and run `bun run --cwd docs/site test:browser`.

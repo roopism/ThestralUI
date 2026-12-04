@@ -332,6 +332,9 @@
       "path": "code/ui/animate"
     },
     {
+      "path": "code/ui/aspect-ratio"
+    },
+    {
       "path": "code/ui/avatar"
     },
     {
