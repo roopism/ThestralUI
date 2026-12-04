@@ -12,7 +12,7 @@ const singleLine = {
 
 export function labelTruncation(
   { ellipsis, numberOfLines }: Pick<TextProps, 'ellipsis' | 'numberOfLines'>,
-  env: { largeText: boolean }
+  env: { largeText?: boolean }
 ) {
   if (numberOfLines == null && (ellipsis ?? !env.largeText) === true) return singleLine
 }

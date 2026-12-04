@@ -83,7 +83,7 @@ interface ToastContextValue {
   reducedMotion: boolean
   accessibleLayout: boolean
   toastHeight: number
-  icons?: ToastIcons
+  icons?: ToastIcons & { default?: React.ReactNode }
 }
 
 const ToastContext = createStyledContext<ToastContextValue>(undefined, 'Toast__')
@@ -643,15 +643,14 @@ interface ToastParts {
 }
 
 export interface ToastListProps {
-  /** Components and action styles used by the default item renderer. */
-  parts?: ToastParts
-  /**
-   * Custom render function for each toast item
-   */
-  renderItem?: (props: ToastItemRenderProps) => React.ReactNode
+  /** Render each toast, optionally using the default layout with custom parts. */
+  renderItem?: (
+    props: ToastItemRenderProps,
+    renderDefault?: (parts: ToastParts) => React.ReactNode
+  ) => React.ReactNode
 }
 
-function ToastList({ renderItem, parts = Toast }: ToastListProps) {
+function ToastList({ renderItem }: ToastListProps) {
   const ctx = useToastContext('Toast.List')
 
   // render all toasts — hidden ones have opacity 0 but stay mounted
@@ -666,20 +665,17 @@ function ToastList({ renderItem, parts = Toast }: ToastListProps) {
           ctx.removeToast(toast)
         }
 
-        const itemContextValue: ToastItemContextValue = {
-          toast,
-          handleClose,
-        }
+        const item: ToastItemRenderProps = { toast, index, handleClose }
+
+        const renderDefault = (parts: ToastParts) => (
+          <parts.Item toast={toast} index={index}>
+            <DefaultToastContent parts={parts} context={ctx} />
+          </parts.Item>
+        )
 
         return (
-          <ToastItemContext.Provider key={toast.id} value={itemContextValue}>
-            {renderItem ? (
-              renderItem({ toast, index, handleClose })
-            ) : (
-              <parts.Item toast={toast} index={index}>
-                <DefaultToastContent parts={parts} />
-              </parts.Item>
-            )}
+          <ToastItemContext.Provider key={toast.id} value={item}>
+            {renderItem ? renderItem(item, renderDefault) : renderDefault(Toast)}
           </ToastItemContext.Provider>
         )
       })}
@@ -691,8 +687,13 @@ function ToastList({ renderItem, parts = Toast }: ToastListProps) {
  * DefaultToastContent - default rendering for toast items
  * -----------------------------------------------------------------------------------------------*/
 
-function DefaultToastContent({ parts }: { parts: ToastParts }) {
-  const ctx = useToastContext('Toast.Item')
+function DefaultToastContent({
+  parts,
+  context: ctx,
+}: {
+  parts: ToastParts
+  context: ToastContextValue
+}) {
   const { toast, handleClose } = useToastItem()
 
   function contentText(Part: ToastParts['Title'], content: ToastT['title']) {
@@ -719,6 +720,8 @@ function DefaultToastContent({ parts }: { parts: ToastParts }) {
   }
 
   const direction = ctx.accessibleLayout ? 'column' : 'row'
+  const cancel = actionButton('cancel')
+  const action = actionButton('action')
   return (
     <XStack
       flexDirection={direction}
@@ -729,10 +732,10 @@ function DefaultToastContent({ parts }: { parts: ToastParts }) {
       <YStack flex={ctx.accessibleLayout ? undefined : 1} minWidth={0} gap="1">
         {contentText(parts.Title, toast.title)}
         {contentText(parts.Description, toast.description)}
-        {(toast.action || toast.cancel) && (
+        {(cancel || action) && (
           <XStack flexDirection={direction} gap="2" marginTop="2">
-            {actionButton('cancel')}
-            {actionButton('action')}
+            {cancel}
+            {action}
           </XStack>
         )}
       </YStack>
@@ -1196,14 +1199,8 @@ function ToastIcon(_props: { children?: React.ReactNode }) {
  * -----------------------------------------------------------------------------------------------*/
 
 export function useToasts() {
-  const ctx = useToastContext('useToasts')
-  return {
-    toasts: ctx.toasts,
-    expanded: ctx.expanded,
-    position: ctx.position,
-    closeButton: ctx.closeButton,
-    accessibleLayout: ctx.accessibleLayout,
-  }
+  const { toasts, expanded, position, closeButton } = useToastContext('useToasts')
+  return { toasts, expanded, position, closeButton }
 }
 
 /* -------------------------------------------------------------------------------------------------

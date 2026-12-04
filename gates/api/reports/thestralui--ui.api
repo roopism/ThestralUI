@@ -3917,10 +3917,8 @@ ToastItemRenderProps = export interface ToastItemRenderProps {
     handleClose: () => void;
 }
 ToastListProps = export interface ToastListProps {
-    /**
-     * Custom render function for each toast item
-     */
-    renderItem?: (props: ToastItemRenderProps) => React.ReactNode;
+    /** Render each toast, optionally using the default layout with custom parts. */
+    renderItem?: (props: ToastItemRenderProps, renderDefault?: (parts: ToastParts) => React.ReactNode) => React.ReactNode;
 }
 ToastPosition = export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
 ToastRootProps = export interface ToastRootProps {

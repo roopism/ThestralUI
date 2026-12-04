@@ -25,27 +25,27 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a7bdbbc463ce31580e96cfd2c9c93288cc6968e2be799b93e25e108ae2b2dc44",
+      "fingerprint": "a6f8e2ac5db66afedac51fd9ae33f3a259398470df55dd0d19fa166b70260101",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/checkbox-headless adds 1115 B over styled View in the primitives band. The headless control includes label association, focus registration and controlled state.",
+      "reason": "@thestralui/checkbox-headless adds 1114 B over styled View in the primitives band. The headless control includes label association, focus registration and controlled state.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a69855a62aa98e2b48f4785cfaffa85b99e08abfc0cb87eb120d7b015ef23149",
+      "fingerprint": "abebebe1e8e5ef4e4957b8f9db1471dbcbdb17c9587ed64054413d7f49b9b1c4",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/context-menu adds 29027 B over styled View in the heavy band. Context menu includes popup placement and the shared menu controller.",
+      "reason": "@thestralui/context-menu adds 29025 B over styled View in the heavy band. Context menu includes popup placement and the shared menu controller.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "655dd00de4fda0931d7e5db2f45593bde699208e7d4cd90619be3c9ee789b6f4",
+      "fingerprint": "b9c76f1410ee772b7551e323b6f46efef9222a1a390b7aaee1798e44c3900aa4",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/create-menu adds 27171 B over styled View in the heavy band. The menu factory includes collections, popup placement and menu focus management.",
+      "reason": "@thestralui/create-menu adds 27169 B over styled View in the heavy band. The menu factory includes collections, popup placement and menu focus management.",
       "expires": "2027-03-01"
     },
     {
@@ -57,11 +57,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "a973aaed6d9236e8613b0c99f8b12c63f679bacfff17961e8a3b4aae79fc5f6a",
+      "fingerprint": "49f65aab2f067d593297af5ac4ff04b71d18a8c79c1f727c308b8bca03b3fc19",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/field adds 5850 B over styled View in the primitives band. The field entry includes form registration and programmatic focus support.",
+      "reason": "@thestralui/field adds 5847 B over styled View in the primitives band. The field entry includes form registration and programmatic focus support.",
       "expires": "2027-03-01"
     },
     {
@@ -73,27 +73,27 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "83f0a53fc22c71727033cb159b36b1b24a003ac7094006ed1679fd65fd9ac6ac",
+      "fingerprint": "4a6820c6b13a07ca8003f5877bb956d7d43f56b42df319ab77d71d960937f5b4",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/menu adds 31776 B over styled View in the heavy band. The menu includes the shared menu factory, popover placement and scrolling.",
+      "reason": "@thestralui/menu adds 31708 B over styled View in the heavy band. The menu includes the shared menu factory, popover placement and scrolling.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7ba8d4f28d4bb12eba3eb03e1b10ee0f1065e9c55954f6781d453a7150d0da5a",
+      "fingerprint": "9485061a49332106339edf8dd76f2686ee4edfcf1c1ecbb141ef8618dfd1a3b5",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/popover adds 29695 B over styled View in the overlays band. The popover includes floating positioning, focus handling and sheet adaptation.",
+      "reason": "@thestralui/popover adds 29693 B over styled View in the overlays band. The popover includes floating positioning, focus handling and sheet adaptation.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e9547bde9ad2aeecd14764d4b4be73f6ee906cfa25f21fe7e64064834207de31",
+      "fingerprint": "c9e97f23ebbe34356ad6d0a3f39bf7b47e3481dca56b33768809eac440865a54",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/popper adds 10525 B over styled View in the overlays band. The popper includes its floating position engine.",
+      "reason": "@thestralui/popper adds 10524 B over styled View in the overlays band. The popper includes its floating position engine.",
       "expires": "2027-03-01"
     },
     {
@@ -105,11 +105,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "54337b363ec72cfc67600b8d5b1bd98c2cffbd1198c632f5e3b33f374ff0e9ab",
+      "fingerprint": "fabd410ad9cec58dd58ec9e6bcd695efb5cb89fce10b0efe3e3f5117af3a8fa1",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/select adds 28877 B over styled View in the heavy band. The select entry includes item collections, positioning and sheet adaptations.",
+      "reason": "@thestralui/select adds 28532 B over styled View in the heavy band. The select entry includes item collections, positioning and sheet adaptations.",
       "expires": "2027-03-01"
     },
     {
@@ -121,11 +121,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "72d983580db6882854ad80b444af55cb73c2ffc8afb32cec9a1d55b0312bd073",
+      "fingerprint": "de6954790777934c46daa3b2a0be9062d3985ba0ed028fcfdf01fd959eda5e9d",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/slider adds 8008 B over styled View in the inputs band. The slider includes pointer gestures and keyboard interactions across its range and thumb parts.",
+      "reason": "@thestralui/slider adds 7998 B over styled View in the inputs band. The slider includes pointer gestures and keyboard interactions across its range and thumb parts.",
       "expires": "2027-03-01"
     },
     {
@@ -137,43 +137,43 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3b38afa77200740197737e399177b6f0f4e0096779a189ae7222fe1e88061336",
+      "fingerprint": "711c4a0b650908310ca465745080389e42384b48f0b1882bb81cb7dcb37f584b",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs adds 5468 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
+      "reason": "@thestralui/tabs adds 5464 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d2486f2c60ec2538afedea3421c2389a244b64ab4eae32c90b92c7ae04ea084e",
+      "fingerprint": "81f8cb612690f17373678c4a793f7beff533cbe93b5d914aff023696cc21f7ee",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141295 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141010 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "70411bda66d901d1f7ccdaea169090b382b9df4a59900f2e4449de7954495083",
+      "fingerprint": "57648bbf97cf3989d5042ea4fb5c9df0fa0019458b399e72a0154ca8db8bca78",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/text adds 1324 B over styled View in the primitives band. The text family includes typography variants and font-size resolution.",
+      "reason": "@thestralui/text adds 1322 B over styled View in the primitives band. The text family includes typography variants and font-size resolution.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bce1a54a3589eb2c446f052339ca8317b2b3b99707ae9b68d4052a227573b0a5",
+      "fingerprint": "4f63fdbe296ba67588e797b8e2344651ebcad10dd74cb54a841eeaa317532d7a",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tooltip adds 31396 B over styled View in the overlays band. The tooltip includes the popover positioning and interaction stack.",
+      "reason": "@thestralui/tooltip adds 31395 B over styled View in the overlays band. The tooltip includes the popover positioning and interaction stack.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5a37c7d0598c5a212810634bee7f67700fa522b02fbe48b6f1f36bb52664e48d",
+      "fingerprint": "abbcf7c56135038af1b11d7a933db277c16a204f44ecab6170baf9122e8c8924",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122979 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122602 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

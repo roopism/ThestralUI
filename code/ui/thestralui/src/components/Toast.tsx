@@ -12,12 +12,7 @@ import {
   type ToastRootProps,
   type ToastT,
 } from '@thestralui/toast'
-import {
-  createRefComponent,
-  styled,
-  type ThestralUIElement,
-  withStaticProperties,
-} from '@thestralui/core'
+import { type RefComponent, styled, type ThestralUIElement } from '@thestralui/core'
 
 /* -------------------------------------------------------------------------------------------------
  * Styled parts — the default skin over the unstyled @thestralui/toast primitives.
@@ -87,22 +82,20 @@ const defaultParts = {
   },
 } as const
 
-function ToastList(props: ToastListProps) {
-  return <ToastBehavior.List parts={defaultParts} {...props} />
+const renderStyledToast: NonNullable<ToastListProps['renderItem']> = (_, renderDefault) =>
+  renderDefault?.(defaultParts)
+
+function ToastList({ renderItem = renderStyledToast }: ToastListProps) {
+  return <ToastBehavior.List renderItem={renderItem} />
 }
 
-// Attach the styled parts to a distinct root so the unstyled parts keep their identity.
-const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
-  function Toast(props, ref) {
-    return <ToastBehavior {...props} ref={ref} />
-  }
-)
+// Copy the root and its shared parts before attaching the styled parts.
+const ToastRoot: RefComponent<ThestralUIElement, ToastRootProps> &
+  Pick<typeof ToastBehavior, 'Viewport' | 'Icon'> = ToastBehavior
 
-export const Toast = withStaticProperties(ToastRoot, {
-  Viewport: ToastBehavior.Viewport,
+export const Toast = Object.assign(ToastRoot.bind(null), ToastRoot, {
   List: ToastList,
   ...parts,
-  Icon: ToastBehavior.Icon,
 })
 
 // Re-export the non-visual surface so `thestralui/toast` is a drop-in for the

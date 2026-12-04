@@ -283,7 +283,8 @@ type ToggleGroupImplExtraProps = {
   color?: string
 }
 
-type ToggleGroupImplProps = GetProps<typeof ToggleGroupFrame> & ToggleGroupImplExtraProps
+type ToggleGroupImplProps = Omit<GetProps<typeof ToggleGroupFrame>, 'orientation'> &
+  ToggleGroupImplExtraProps
 
 const ToggleGroupImpl = createStyledHOC(
   ToggleGroupFrame,

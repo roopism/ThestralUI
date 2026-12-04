@@ -1,6 +1,6 @@
 import type { TextProps } from '@thestralui/web';
 export declare function labelTruncation({ ellipsis, numberOfLines }: Pick<TextProps, 'ellipsis' | 'numberOfLines'>, env: {
-    largeText: boolean;
+    largeText?: boolean;
 }): {
     readonly textOverflow: 'ellipsis';
     readonly whiteSpace?: "nowrap" | undefined;

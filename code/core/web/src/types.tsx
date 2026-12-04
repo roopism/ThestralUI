@@ -3426,7 +3426,7 @@ export const styledDynamicSymbol = Symbol.for('thestralui.styledDynamic')
  * of its value, which is what makes per-clause invocation sound.
  */
 export type StyledDynamicEnv = {
-  largeText: boolean
+  largeText?: boolean
   fonts: ThestralUIConfig['fonts']
   tokens: TokensParsed
   theme: Themes extends { [key: string]: infer B } ? B : unknown

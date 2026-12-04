@@ -3462,6 +3462,42 @@ webOnlyStylePropsView = webOnlyStylePropsView: {
     wordWrap: true;
 }
 withStaticProperties = withStaticProperties: <A extends Function, B extends Record<string, any>>(component: A, staticProps: B) => Combined<A, B>
+[./controlTextSize types] types/controlTextSize.d.ts
+controlTextSize = controlTextSize: {
+    readonly xs: {
+        readonly fontSize: 'xs';
+        readonly lineHeight: 'xs';
+    };
+    readonly sm: {
+        readonly fontSize: 'sm';
+        readonly lineHeight: 'sm';
+    };
+    readonly md: {
+        readonly fontSize: 'sm';
+        readonly lineHeight: 'sm';
+    };
+    readonly lg: {
+        readonly fontSize: 'base';
+        readonly lineHeight: 'base';
+    };
+    readonly xl: {
+        readonly fontSize: 'lg';
+        readonly lineHeight: 'lg';
+    };
+    readonly true: {
+        readonly fontSize: 'sm';
+        readonly lineHeight: 'sm';
+    };
+}
+[./labelTruncation types] types/labelTruncation.d.ts
+labelTruncation = export declare function labelTruncation({ ellipsis, numberOfLines }: Pick<TextProps, 'ellipsis' | 'numberOfLines'>, env: {
+    largeText?: boolean;
+}): {
+    readonly textOverflow: 'ellipsis';
+    readonly whiteSpace?: "nowrap" | undefined;
+    readonly overflow?: "hidden" | undefined;
+    readonly maxWidth?: "100%" | undefined;
+} | undefined;
 [./performance types] types/performance/index.d.ts
 FrameDrop = export type FrameDrop = {
     kind: 'frame-drop';

@@ -66,7 +66,7 @@ type ToggleGroupImplExtraProps = {
     loop?: RovingFocusGroupProps['loop'];
     color?: string;
 };
-type ToggleGroupImplProps = GetProps<typeof ToggleGroupFrame> & ToggleGroupImplExtraProps;
+type ToggleGroupImplProps = Omit<GetProps<typeof ToggleGroupFrame>, 'orientation'> & ToggleGroupImplExtraProps;
 export { ToggleGroup };
 export type { ToggleGroupItemProps, ToggleGroupMultipleProps, ToggleGroupProps, ToggleGroupSingleProps, };
 //# sourceMappingURL=ToggleGroup.d.ts.map
