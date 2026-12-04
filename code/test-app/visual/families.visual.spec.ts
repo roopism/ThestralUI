@@ -74,6 +74,37 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await expect(page.getByRole('checkbox', { name: 'Reviewed' })).toBeChecked()
     await expect(page.getByRole('checkbox', { name: 'Locked' })).toBeDisabled()
   },
+  async Chip(page) {
+    const reviewed = page.getByRole('button', { name: 'Reviewed' })
+    await reviewed.click()
+    await expect(reviewed).toHaveAttribute('aria-pressed', 'true')
+    await expect(reviewed.locator('svg')).toBeVisible()
+    const topics = page.getByRole('group', { name: 'Topics' })
+    const design = topics.getByRole('button', { name: 'Design', exact: true })
+    await expect(design).toHaveAttribute('aria-pressed', 'true')
+    await design.focus()
+    await design.press('ArrowRight')
+    const research = topics.getByRole('button', { name: 'Research', exact: true })
+    await expect(research).toBeFocused()
+    await research.press('Delete')
+    await expect(research).toHaveCount(0)
+    await expect(
+      topics.getByRole('button', { name: 'Writing', exact: true })
+    ).toBeFocused()
+    await expect(
+      topics.getByRole('button', { name: 'Archived', exact: true })
+    ).toBeDisabled()
+    const priority = page.getByRole('group', { name: 'Priority' })
+    await priority.getByRole('button', { name: 'High' }).click()
+    await expect(priority.getByRole('button', { name: 'High' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+    await expect(priority.getByRole('button', { name: 'Normal' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    )
+  },
   async ContextMenu(page) {
     await page.getByText('Context target').click({ button: 'right' })
     await expect(page.getByText('Inspect record')).toBeVisible()

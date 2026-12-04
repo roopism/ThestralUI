@@ -13,6 +13,7 @@ export const families = {
   Button: 'test=ButtonFixture',
   Card: 'test=CardFixture',
   Checkbox: 'test=CheckboxFixture',
+  Chip: 'test=ChipFixture',
   ContextMenu: 'test=ContextMenuFixture',
   Dialog: 'test=DialogFixture',
   Field: 'test=FieldFixture',
