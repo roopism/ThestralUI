@@ -71,7 +71,7 @@ function ReferenceField({
         ref={callback ? capture : node}
         asChild={asChild}
       >
-        {asChild && <input aria-label={label} />}
+        {asChild && <input className="fixture-control" aria-label={label} />}
       </Field>
       <Button testID={`${name}-focus`} onPress={() => node.current?.focus()}>
         Focus field

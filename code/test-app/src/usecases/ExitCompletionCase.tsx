@@ -235,7 +235,7 @@ const probes: ExitProbe[] = [
         key={id}
         transition="quick"
       >
-        <Paragraph>Intrinsic width</Paragraph>
+        <Paragraph color="white">Intrinsic width</Paragraph>
       </View>
     ),
   },

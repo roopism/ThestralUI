@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Button, Input, YStack } from 'thestralui'
 
 export function FocusScopeNoFocusCase() {
-  const [blocked, setBlocked] = useState(true)
+  const [blocked, setBlocked] = useState(
+    () => new URLSearchParams(window.location.search).get('noFocus') === 'true'
+  )
   return (
     <YStack gap="3" padding="4">
       <Button

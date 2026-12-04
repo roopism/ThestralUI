@@ -13,7 +13,11 @@ async function getActiveElement(page: Page) {
 
 test.describe('FocusScope noFocus (zero focus mode)', () => {
   test.beforeEach(async ({ page }) => {
-    await setupPage(page, { name: 'FocusScopeNoFocusCase', type: 'useCase' })
+    await setupPage(page, {
+      name: 'FocusScopeNoFocusCase',
+      type: 'useCase',
+      searchParams: { noFocus: 'true' },
+    })
     await page.waitForLoadState('networkidle')
     await expect(page.getByTestId('inside-input')).toBeVisible({ timeout: 5000 })
   })

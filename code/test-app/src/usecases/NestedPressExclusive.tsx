@@ -42,7 +42,9 @@ export function NestedPressExclusive() {
           style={{ padding: 20, backgroundColor: '#ddd' }}
           onPress={() => hit('parent')}
         >
-          <Text testID="parent-label">React Native parent target</Text>
+          <Text testID="parent-label" color="black">
+            React Native parent target
+          </Text>
           <Button
             testID="thestralui-button-child"
             onPressIn={() => hit('childIn')}
@@ -70,11 +72,11 @@ export function NestedPressExclusive() {
         </Button>
         <Button
           testID="outer-thestralui-button"
-          aria-label="Library parent target"
+          aria-labelledby="nested-press-label"
           size="lg"
           onPress={() => setNested((prior) => ({ ...prior, outer: prior.outer + 1 }))}
         >
-          <YStack items="center">
+          <YStack id="nested-press-label" items="center">
             <Text>Library parent target</Text>
             <Button
               testID="inner-thestralui-button"

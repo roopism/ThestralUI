@@ -22,7 +22,12 @@ const Cell = styled(View, {
     width: `calc(${100 / columnCount}% - ${(gutter * (columnCount - 1)) / columnCount}px)`,
   }
 })
-const Readout = styled(Text, { context: layout, fontFamily: 'monospace', fontSize: 12 })
+const Readout = styled(Text, {
+  context: layout,
+  color: 'black',
+  fontFamily: 'monospace',
+  fontSize: 12,
+})
 function Measurement({ name }: { name: string }) {
   const { gap } = layout.useStyledContext()
   const token = ['2', '4', '8'].includes(gap)

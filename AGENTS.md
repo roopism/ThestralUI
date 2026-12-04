@@ -106,7 +106,7 @@ bun run detox:run:android
 bun run test:native:maestro
 ```
 
-The full web run exercises the default and WebKit suites and the CSS, Reanimated and Motion projects. Case modules live in `code/test-app/src/usecases`.
+The full web run exercises behavior in Chromium, Firefox and WebKit, the WebKit scroll-restoration suite, and the CSS, Reanimated and Motion projects. Case modules live in `code/test-app/src/usecases`.
 
 ### Test Structure
 

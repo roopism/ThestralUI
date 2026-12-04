@@ -28,6 +28,7 @@ export function PopoverHoverableRapidCase() {
               onMouseEnter={() => choose(id)}
             >
               <XStack
+                className="fixture-control"
                 render="button"
                 id={'rapid-trigger-' + id}
                 px="4"

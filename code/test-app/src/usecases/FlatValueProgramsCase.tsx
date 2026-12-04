@@ -6,7 +6,11 @@ export function FlatValueProgramsCase() {
       <Square testID="flat-background" size={48} backgroundColor="red hover:blue" />
       <View testID="flat-padding" p="4 max-sm:6" />
       <Theme name="dark">
-        <Text testID="flat-theme" color="red dark:blue">
+        <Text
+          testID="flat-theme"
+          color="red dark:blue"
+          backgroundColor="black dark:white"
+        >
           Theme clause
         </Text>
       </Theme>

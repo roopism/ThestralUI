@@ -103,7 +103,11 @@ function Sample({ kind }: { kind: Kind }) {
       {isWeb && (
         <form id={formId} data-testid={formId} onSubmit={onSubmit}>
           {kind === 'adapt' && select}
-          <button type="submit" data-testid={`${prefix}-submit`}>
+          <button
+            className="fixture-control"
+            type="submit"
+            data-testid={`${prefix}-submit`}
+          >
             Submit
           </button>
         </form>

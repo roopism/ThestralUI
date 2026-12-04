@@ -33,7 +33,9 @@ const Section = styled(Card, {
   backgroundColor: 'background',
   boxShadow: '0 2px 4px shadow-color',
   variants: {
-    emphasis: { true: { backgroundColor: 'blue-100', borderColor: 'blue-300' } },
+    emphasis: {
+      true: { backgroundColor: 'blue-100 dark:blue-950', borderColor: 'blue-300' },
+    },
     density: {
       tight: { padding: '2' },
       normal: { padding: '4' },
@@ -97,7 +99,9 @@ function Schedule() {
             </Paragraph>
           </YStack>
           <Flag state={load.state}>
-            <SizableText size="1">{load.state}</SizableText>
+            <SizableText size="1" color="gray-900">
+              {load.state}
+            </SizableText>
           </Flag>
         </XStack>
       ))}
@@ -167,7 +171,9 @@ export function StressPage() {
               </YStack>
             ))}
             <XStack gap="2" alignItems="center">
-              <Switch aria-label="Notify supervisor" size="3" />
+              <Switch aria-label="Notify supervisor" size="lg">
+                <Switch.Thumb />
+              </Switch>
               <Paragraph>Notify supervisor</Paragraph>
             </XStack>
             <Button>Save details</Button>

@@ -29,6 +29,7 @@ function Trigger({
   const { onPress, ...button } = tabProps
   return (
     <button
+      className="fixture-control"
       type="button"
       {...button}
       data-testid={`${mode}-tab-${name}`}

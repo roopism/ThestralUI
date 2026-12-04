@@ -7,7 +7,12 @@ export function TextNestedInheritance() {
   return (
     <YStack gap="2">
       <H1>Text inheritance</H1>
-      <Text testID="parent-number-of-lines" numberOfLines={1} width={160} color="red">
+      <Text
+        testID="parent-number-of-lines"
+        numberOfLines={1}
+        width={160}
+        color="red-800 dark:red-300"
+      >
         A long line with an embedded
         <Text testID="nested-in-number-of-lines" fontWeight="bold">
           run that exceeds the width

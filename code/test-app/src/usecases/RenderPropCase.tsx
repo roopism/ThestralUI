@@ -81,13 +81,17 @@ export function RenderPropCase() {
           </Item>
         ))}
       </List>
-      <Action testID="styled-button" data-testid="styled-button">
+      <Action
+        testID="styled-button"
+        className="fixture-control"
+        data-testid="styled-button"
+      >
         <Text testID="styled-button-text">Action</Text>
       </Action>
       <LinkOverride data-testid="runtime-anchor" render="a" href="/test-link">
         <Text>Link override</Text>
       </LinkOverride>
-      <Override data-testid="runtime-button" render="button">
+      <Override className="fixture-control" data-testid="runtime-button" render="button">
         <Text>Button override</Text>
       </Override>
       {(['aside', 'section'] as const).map((tag) => (
@@ -109,6 +113,7 @@ export function RenderPropCase() {
         <Text>Linked sample</Text>
       </View>
       <View
+        className="fixture-control"
         data-testid="jsx-element-button"
         backgroundColor="green-500"
         padding="3"
@@ -118,6 +123,7 @@ export function RenderPropCase() {
       </View>
       <View
         testID="function-render"
+        className="fixture-control"
         data-testid="function-render"
         backgroundColor="red-500"
         padding="2"
@@ -133,12 +139,13 @@ export function RenderPropCase() {
       </View>
       <View
         testID="function-render-with-state"
+        className="fixture-control"
         data-testid="function-render-with-state"
         padding="3"
         backgroundColor={
           isWeb
-            ? 'purple-500 hover:purple-700 press:purple-900'
-            : 'purple-500 press:purple-900'
+            ? 'purple-700 hover:purple-800 press:purple-900'
+            : 'purple-700 press:purple-900'
         }
         render={(props, state) =>
           isWeb ? (
@@ -156,7 +163,9 @@ export function RenderPropCase() {
           )
         }
       >
-        <Text testID="function-render-state-text">Pointer state</Text>
+        <Text testID="function-render-state-text" color="white">
+          Pointer state
+        </Text>
       </View>
     </View>
   )

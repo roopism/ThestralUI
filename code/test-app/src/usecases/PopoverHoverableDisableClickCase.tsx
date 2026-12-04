@@ -46,6 +46,7 @@ export function PopoverHoverableDisableClickCase() {
       >
         <Popover.Trigger asChild disablePressTrigger onPressIn={dismissOnPress}>
           <XStack
+            className="fixture-control"
             render="button"
             id="disableclick-trigger"
             px="4"
@@ -63,6 +64,7 @@ export function PopoverHoverableDisableClickCase() {
       <Popover hoverable={{ delay: 0 }} placement="bottom" offset={8}>
         <Popover.Trigger asChild>
           <XStack
+            className="fixture-control"
             render="button"
             id="withclick-trigger"
             px="4"

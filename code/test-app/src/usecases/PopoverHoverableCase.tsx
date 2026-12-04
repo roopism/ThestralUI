@@ -41,6 +41,7 @@ function PointerPopup({
 }
 const anchor = {
   render: 'button',
+  className: 'fixture-control',
   px: '4',
   py: '2',
   bg: 'color-3',

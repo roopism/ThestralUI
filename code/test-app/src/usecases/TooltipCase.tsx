@@ -12,7 +12,7 @@ export function TooltipCase() {
         </Tooltip.Content>
       </Tooltip>
       <TooltipSimple label="Simple hover hint">
-        <Button>Second control</Button>
+        <Button>Simple hover hint</Button>
       </TooltipSimple>
       <Tooltip placement="bottom">
         <Tooltip.Trigger asChild>

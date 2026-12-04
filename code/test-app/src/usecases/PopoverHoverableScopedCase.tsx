@@ -50,6 +50,7 @@ export function PopoverHoverableScopedCase() {
             >
               <XStack
                 id={'nav-trigger-' + id}
+                className="fixture-control"
                 render="button"
                 px="4"
                 py="2"

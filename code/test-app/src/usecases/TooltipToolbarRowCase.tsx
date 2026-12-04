@@ -32,7 +32,7 @@ export function TooltipToolbarRowCase() {
                 height={26}
                 p={0}
                 testID={`icon-${slot}`}
-                aria-label={name}
+                aria-label={`${slot} ${name}`}
                 bg="color-4 hover:color-6"
                 onMouseEnter={() => setIndex(slot)}
                 onMouseLeave={() =>

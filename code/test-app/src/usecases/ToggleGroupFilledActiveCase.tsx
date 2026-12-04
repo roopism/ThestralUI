@@ -34,7 +34,7 @@ export function ToggleGroupFilledActiveCase() {
             primary={!filled}
             activeStyle={selected}
           >
-            <Text>{id}</Text>
+            <Text color={value === key ? 'white' : filled ? 'black' : 'color'}>{id}</Text>
           </Item>
         )
       })}

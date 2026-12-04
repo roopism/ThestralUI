@@ -4,7 +4,7 @@ import { TEST_IDS } from '../constants/test-ids'
 function NameAtBoundary({ id }: { id: string }) {
   const name = useThemeName()
   return (
-    <Text id={id} color="color">
+    <Text id={id} color="color" backgroundColor="background">
       {name}
     </Text>
   )

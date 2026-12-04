@@ -34,7 +34,7 @@ export function TooltipStaticClobberCase() {
                 <YStack
                   data-testid={`clobber-icon-${index}`}
                   role="button"
-                  aria-label={caption}
+                  aria-label={`${index} ${caption}`}
                   width={30}
                   height={30}
                   items="center"

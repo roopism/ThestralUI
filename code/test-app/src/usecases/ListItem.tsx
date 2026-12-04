@@ -44,7 +44,7 @@ export function ThemedListItem() {
         icon={Star}
         size="sm"
       />
-      <ListItem.Apply color="red-600">
+      <ListItem.Apply color="red-600 dark:red-300">
         <ListItem
           id="themed-list-item-apply-color"
           title="With Apply color"
@@ -59,7 +59,7 @@ export function ThemedListItem() {
           icon={Star}
         />
       </ListItem.Apply>
-      <ListItem id="themed-list-item-child-icon" size="xl" color="red-600">
+      <ListItem id="themed-list-item-child-icon" size="xl" color="red-600 dark:red-300">
         <ListItem.Icon>
           <Star />
         </ListItem.Icon>

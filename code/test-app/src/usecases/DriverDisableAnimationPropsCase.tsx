@@ -34,7 +34,7 @@ export function DriverDisableAnimationPropsCase() {
         aria-label="Change preview opacity"
         onPress={toggle}
       />
-      <View render="button" testID="trigger" onPress={toggle}>
+      <View className="fixture-control" render="button" testID="trigger" onPress={toggle}>
         {dimmed ? 'Restore opacity' : 'Dim preview'}
       </View>
     </YStack>

@@ -545,14 +545,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9ccaf3109ebb3cb3787d0d1d8bacf4aa1803a98021cb23a8219538f3434b2749",
-      "path": "code/test-app/src/components/TimedRender.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "c54c140f76680a50d69b483cc1f9a7e14a3e029a19fb2b8f1bf54157a012f6e4",
       "path": "code/test-app/src/usecases/Benchmark.tsx",
       "rule": "S-11",
