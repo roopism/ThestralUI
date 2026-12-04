@@ -25,21 +25,25 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: gates-template-${{ github.workflow }}-${{ github.ref }}-${{ inputs.script }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   gates:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           fetch-depth: ${{ (inputs.script == 'gates:w08' || inputs.script == 'gates') && '0' || '1' }}
       - uses: ./.github/actions/install
-      - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08'
-        run: bunx --no-install playwright install --with-deps --only-shell chromium
+      - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08' || (inputs.script == 'gates:w14' && runner.environment == 'self-hosted')
+        run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} --only-shell chromium
       - if: inputs.script == 'gates:w07'
-        run: bunx --no-install playwright install --with-deps --only-shell chromium
-      - if: inputs.script == 'gates'
-        run: bunx --no-install playwright install --with-deps chromium firefox webkit
+        run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} --only-shell chromium
+      - if: inputs.script == 'gates' || (inputs.script == 'gates:w10:web' && runner.environment == 'self-hosted')
+        run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} chromium firefox webkit
       - run: bun run "$GATE_SCRIPT"
         env:
           GATE_SCRIPT: ${{ inputs.script }}

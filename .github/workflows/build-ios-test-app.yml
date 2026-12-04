@@ -40,10 +40,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-ios-test-app-${{ github.workflow }}-${{ github.ref }}-${{ inputs.configuration }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-ios:
     name: Build
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON && vars.XCODE_27_RUNS_ON || '"xcode-27"') }}
     timeout-minutes: 60
     outputs:
       xcode-version: ${{ steps.select-xcode.outputs.version }}
@@ -65,7 +69,9 @@ jobs:
         id: select-xcode
         # one's generated swiftui and nitro bindings compile with the sdk 27 toolchain.
         run: |
-          sudo xcode-select -s "/Applications/Xcode_${{ env.ios_xcode_version }}.app"
+          developer_dir="/Applications/Xcode_${{ env.ios_xcode_version }}.app/Contents/Developer"
+          DEVELOPER_DIR="$developer_dir" xcodebuild -version
+          echo "DEVELOPER_DIR=$developer_dir" >> "$GITHUB_ENV"
           echo "version=${{ env.ios_xcode_version }}" >> "$GITHUB_OUTPUT"
 
       - name: Get Built App Path

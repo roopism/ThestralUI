@@ -33,7 +33,7 @@ env:
 jobs:
   build-one-native-bundles:
     name: Build One Production Native Bundles
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -84,7 +84,7 @@ jobs:
 
   validate-ios-detox-shards:
     name: Validate iOS Detox Shards
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-latest"') }}
     outputs:
       shards: ${{ steps.plan-shards.outputs.shards }}
     steps:
@@ -113,7 +113,7 @@ jobs:
       - build-ios
       - validate-ios-detox-shards
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON && vars.XCODE_27_RUNS_ON || '"xcode-27"') }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -134,7 +134,10 @@ jobs:
           fetch-depth: 1
 
       - name: Set Xcode version
-        run: sudo xcode-select -s "/Applications/Xcode_${{ needs.build-ios.outputs.xcode-version }}.app"
+        run: |
+          developer_dir="/Applications/Xcode_${{ needs.build-ios.outputs.xcode-version }}.app/Contents/Developer"
+          DEVELOPER_DIR="$developer_dir" xcodebuild -version
+          echo "DEVELOPER_DIR=$developer_dir" >> "$GITHUB_ENV"
 
       - name: Restore Built App from Cache
         id: restore-ios-cache
@@ -154,17 +157,14 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           # start simulator boot in background while deps install
-          xcrun simctl shutdown all 2>/dev/null || true
-          sleep 1
-
           # create the requested hardware on the build's simulator runtime.
           DEVICE_NAME="${{ matrix.ios_device.name }}"
           DEVICE_TYPE="com.apple.CoreSimulator.SimDeviceType.${DEVICE_NAME// /-}"
           DEVICE_ID=$(xcrun simctl create "$DEVICE_NAME CI" "$DEVICE_TYPE" com.apple.CoreSimulator.SimRuntime.iOS-27-0)
 
+          echo "SIM_DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
           echo "Booting simulator: $DEVICE_NAME ($DEVICE_ID)"
           xcrun simctl boot "$DEVICE_ID"
-          echo "SIM_DEVICE_ID=$DEVICE_ID" >> $GITHUB_ENV
           echo "DETOX_DEVICE=$DEVICE_NAME" >> "$GITHUB_ENV"
           echo "DETOX_DEVICE_UDID=$DEVICE_ID" >> "$GITHUB_ENV"
 
@@ -182,11 +182,10 @@ jobs:
 
           # install by fully-qualified name so homebrew auto-trusts only this
           # formula (homebrew 6 refuses untrusted third-party taps otherwise)
-          brew install wix/brew/applesimutils &
-          applesimutils_pid=$!
-
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && ! command -v applesimutils >/dev/null; then
+            brew install wix/brew/applesimutils
+          fi
           wait "$detox_pid"
-          wait "$applesimutils_pid"
 
           brew_bin="$(brew --prefix)/bin"
           echo "$brew_bin" >> "$GITHUB_PATH"
@@ -308,6 +307,10 @@ jobs:
           path: ${{ env.test_container_app_path }}/e2e/artifacts/
           retention-days: 7
 
+      - name: Remove the test simulator
+        if: always() && env.SIM_DEVICE_ID != ''
+        run: xcrun simctl delete "$SIM_DEVICE_ID"
+
   # ─────────────────────────────────────────────────────────────────────────────
   # Android Build & Test
   # ─────────────────────────────────────────────────────────────────────────────
@@ -318,7 +321,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/v') || github.ref == 'refs/heads/rn82' ||
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 45
     outputs:
       android-cache-key: ${{ steps.final-cache-key.outputs.cache_key }}
@@ -326,6 +329,7 @@ jobs:
       fingerprint: ${{ steps.calculate-fingerprint.outputs.fingerprint || steps.get-fingerprint-from-cache.outputs.fingerprint }}
     steps:
       - name: Free Disk Space
+        if: runner.environment == 'github-hosted'
         run: |
           # Android builds with debug symbols need significant disk space
           # Remove unused tools to free ~10GB+
@@ -484,7 +488,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/v') || github.ref == 'refs/heads/rn82' ||
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON && vars.ANDROID_KVM_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 90
     defaults:
       run:
@@ -498,6 +502,7 @@ jobs:
           fetch-depth: 1
 
       - name: Enable KVM
+        if: runner.environment == 'github-hosted'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -517,6 +522,7 @@ jobs:
           exit 1
 
       - name: Free Disk Space
+        if: runner.environment == 'github-hosted'
         run: |
           sudo rm -rf /usr/share/dotnet
           sudo rm -rf /usr/local/lib/android/sdk/ndk
@@ -566,8 +572,10 @@ jobs:
           working-directory: code/test-app
           script: |
             # Free up memory before tests
-            sudo swapoff -a || true
-            sudo swapon -a || true
+            if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
+              sudo swapoff -a || true
+              sudo swapon -a || true
+            fi
 
             # Verify emulator is ready
             adb devices

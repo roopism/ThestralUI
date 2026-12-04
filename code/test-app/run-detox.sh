@@ -30,6 +30,7 @@ PLATFORM="${1:-ios}"  # ios or android
 # dedicated detox metro port - non-default to avoid colliding with other dev servers.
 # Android side: see android/app/src/main/res/values/integers.xml (react_native_dev_server_port)
 DEFAULT_DETOX_METRO_PORT=9034
+metro_log="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/metro-detox.log"
 export DETOX_METRO_PORT="${DETOX_METRO_PORT:-$DEFAULT_DETOX_METRO_PORT}"
 
 detect_android_sdk() {
@@ -299,7 +300,7 @@ if [ "$SKIP_METRO" != "1" ]; then
     echo "Metro already running on port $DETOX_METRO_PORT"
   else
     echo "Starting Metro on port $DETOX_METRO_PORT..."
-    EXPO_NO_TELEMETRY=true npx expo start --dev-client --offline --port "$DETOX_METRO_PORT" > /tmp/metro-detox.log 2>&1 &
+    EXPO_NO_TELEMETRY=true npx expo start --dev-client --offline --port "$DETOX_METRO_PORT" > "$metro_log" 2>&1 &
     METRO_PID=$!
     STARTED_METRO=true
 
@@ -316,8 +317,8 @@ if [ "$SKIP_METRO" != "1" ]; then
 
     if ! is_metro_running; then
       echo " FAILED"
-      echo "Metro failed to start. Check /tmp/metro-detox.log:"
-      tail -20 /tmp/metro-detox.log
+      echo "Metro failed to start. Check $metro_log:"
+      tail -20 "$metro_log"
       exit 1
     fi
   fi
