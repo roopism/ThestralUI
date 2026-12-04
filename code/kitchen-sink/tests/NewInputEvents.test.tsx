@@ -34,9 +34,18 @@ test('onSubmitEditing fires on Enter', async ({ page }) => {
   await expect(submitCount).toContainText('Submits: 0')
 
   await input.focus()
+  await page.evaluate(() =>
+    document.addEventListener(
+      'keydown',
+      (e) => (document.body.dataset.enterConsumed = String(e.defaultPrevented)),
+      { once: true }
+    )
+  )
   await input.press('Enter')
 
   await expect(submitCount).toContainText('Submits: 1')
+  // the submit consumes Enter so it cannot also activate whatever takes focus next
+  await expect(page.locator('body')).toHaveAttribute('data-enter-consumed', 'true')
 })
 
 test('typing and submitting works together', async ({ page }) => {

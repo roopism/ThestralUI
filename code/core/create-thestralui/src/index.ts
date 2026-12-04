@@ -35,7 +35,7 @@ const program = new Commander.Command('create-thestralui')
     projectPath = name
   })
   .option(`--info`, 'Just shows the setup guide for the starter.')
-  .option('-t, --template <template>', 'Use the Remix starter.')
+  .option('-t, --template <template>', 'Choose a starter (remix or expo-next).')
   .option('--skip-install', 'Create the project without installing dependencies.')
   .allowUnknownOption()
   .usage(
