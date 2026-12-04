@@ -13,8 +13,8 @@ test('the menubar wraps at AX5 and keeps the focused trigger through text size c
   const { getByRole, unmount } = render(
     <ThestralUIProvider config={config} defaultTheme="light">
       <Menu.TriggerGroup>
-        <button>Account settings</button>
-        <button>Notification preferences</button>
+        <button type="button">Account settings</button>
+        <button type="button">Notification preferences</button>
       </Menu.TriggerGroup>
     </ThestralUIProvider>
   )

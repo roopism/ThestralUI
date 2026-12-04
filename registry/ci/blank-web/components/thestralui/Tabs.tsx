@@ -82,6 +82,8 @@ const TabsTabText = styled(Text, {
   context: TabsContext,
   fontFamily: 'body',
   color: 'color',
+  flexShrink: 1,
+  overflowWrap: 'anywhere',
   variants: {
     size: {
       ...tabsTextSize,

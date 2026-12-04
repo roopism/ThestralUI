@@ -17,7 +17,6 @@ export declare const ToggleGroupItem: import("@thestralui/core").ThestralUICompo
 }, import("@thestralui/core").StackStyleBase, {
     active?: boolean | undefined;
     defaultActiveStyle?: boolean | undefined;
-    fit?: "lg" | "md" | "sm" | "xl" | "xs" | boolean | undefined;
     size?: "lg" | "md" | "sm" | "xl" | "xs" | boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const ToggleGroup: import("@thestralui/core").Combined<import("@thestralui/core").RefComponent<ThestralUIElement, (import("@thestralui/toggle-group").ToggleGroupProps & {
@@ -40,7 +39,6 @@ export declare const ToggleGroup: import("@thestralui/core").Combined<import("@t
     }, import("@thestralui/core").StackStyleBase, {
         active?: boolean | undefined;
         defaultActiveStyle?: boolean | undefined;
-        fit?: "lg" | "md" | "sm" | "xl" | "xs" | boolean | undefined;
         size?: "lg" | "md" | "sm" | "xl" | "xs" | boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
 }>;

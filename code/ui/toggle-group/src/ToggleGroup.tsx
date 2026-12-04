@@ -344,6 +344,7 @@ const ToggleGroupImpl = createStyledHOC(
         role="group"
         ref={forwardedRef}
         data-disabled={disabled ? '' : undefined}
+        data-ax-reflow={wrap || undefined}
         {...(wrap && { flexWrap: 'wrap' })}
         {...toggleGroupProps}
       />

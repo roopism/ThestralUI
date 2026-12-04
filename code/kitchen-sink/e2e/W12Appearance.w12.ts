@@ -19,10 +19,11 @@ it(journey, async () => {
   await waitFor(element(by.id('w12-layout')))
     .toHaveText('Complete description')
     .withTimeout(10000)
+  const scale = Number(await label('w12-scale'))
   assertAppearance(
     journey,
     await label('w12-appearance'),
-    Number(await label('w12-scale')),
+    scale,
     await label('w12-layout')
   )
   await detoxExpect(element(by.id('w12-description'))).toBeVisible()
@@ -47,6 +48,7 @@ it(journey, async () => {
     return attrs.frame
   }
   const enlarged = journey !== 'workspace-light'
+  if (enlarged && device.getPlatform() === 'ios') expect(scale).toBeCloseTo(3.571, 3)
   const titleID = enlarged ? 'w12-trip-wrapped' : 'w12-trip-title'
   await waitFor(element(by.id(titleID)))
     .toExist()

@@ -57,12 +57,16 @@ const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
 function useSelectLabelLayout({
   scope,
   ellipsis,
-}: Pick<GetProps<typeof SelectBehavior.Value>, 'scope' | 'ellipsis'>) {
+  numberOfLines,
+}: Pick<GetProps<typeof SelectBehavior.Value>, 'scope' | 'ellipsis' | 'numberOfLines'>) {
   const { accessibleLayout } = useSelectItemParentContext(scope)
   const compact = ellipsis ?? !accessibleLayout
   return {
     numberOfLines: compact === true ? 1 : undefined,
-    whiteSpace: accessibleLayout && !compact ? ('web:break-spaces' as const) : undefined,
+    whiteSpace:
+      accessibleLayout && !compact && !numberOfLines
+        ? ('web:break-spaces' as const)
+        : undefined,
   }
 }
 

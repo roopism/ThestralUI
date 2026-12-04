@@ -153,6 +153,7 @@ const MenuTriggerGroup = createStyledHOC(
         <View
           flexDirection="row"
           flexWrap={wrap ? 'wrap' : 'nowrap'}
+          data-ax-reflow={(isWeb && wrap) || undefined}
           role="menubar"
           {...props}
           {...(isWeb && { dir })}

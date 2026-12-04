@@ -88,6 +88,9 @@ for (const mode of ['fontSize', 'zoom'] as const) {
         isBelow(header.getByText('Review the trip plan with your team'), review)
       )
       .toBe(true)
+    for (const button of [edit, review, draft, send]) {
+      await expectTextFits(button.locator('span'), button)
+    }
     await review.click()
     await expect(page.getByTestId('result')).toHaveText('Reviewed')
     const composed = page.getByTestId('composed')

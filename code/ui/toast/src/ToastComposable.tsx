@@ -772,7 +772,6 @@ function ToastList({ renderItem }: ToastListProps) {
 
 function DefaultToastContent({ toast }: { toast: ToastT }) {
   const ctx = useToastContext('Toast.Item')
-  const whiteSpace = ctx.accessibleLayout ? 'web:break-spaces' : undefined
   const { handleClose } = useToastItemContext()
   const toastType = toast.type ?? 'default'
   const dismissible = toast.dismissible !== false
@@ -790,10 +789,8 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
       <ToastIcon />
 
       <YStack flex={ctx.accessibleLayout ? undefined : 1} minWidth={0} gap="1">
-        {title && <ToastTitle whiteSpace={whiteSpace}>{title}</ToastTitle>}
-        {description && (
-          <ToastDescription whiteSpace={whiteSpace}>{description}</ToastDescription>
-        )}
+        {title && <ToastTitle>{title}</ToastTitle>}
+        {description && <ToastDescription>{description}</ToastDescription>}
 
         {(toast.action || toast.cancel) && (
           <XStack
@@ -808,7 +805,7 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   handleClose()
                 }}
               >
-                <SizableText size="2" flexShrink={1} whiteSpace={whiteSpace}>
+                <SizableText size="2" flexShrink={1}>
                   {toast.cancel.label}
                 </SizableText>
               </ToastActionFrame>
@@ -822,7 +819,7 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   }
                 }}
               >
-                <SizableText size="2" flexShrink={1} whiteSpace={whiteSpace}>
+                <SizableText size="2" flexShrink={1}>
                   {toast.action.label}
                 </SizableText>
               </ToastActionFrame>
@@ -1086,14 +1083,15 @@ const ToastItemInner = createStyledHOC(
     })
 
     // Only the front card has its natural height while the stack is collapsed.
+    const { expanded, setToastHeight } = ctx
     const handleLayout = React.useCallback(
       (event: any) => {
         if (removed) return
-        if ((!measureExpanded || !ctx.expanded) && index !== 0) return
+        if ((!measureExpanded || !expanded) && index !== 0) return
         const { height } = event.nativeEvent.layout
-        ctx.setToastHeight(toast.id, height)
+        setToastHeight(toast.id, height)
       },
-      [toast.id, ctx.setToastHeight, index, ctx.expanded, measureExpanded, removed]
+      [toast.id, setToastHeight, index, expanded, measureExpanded, removed]
     )
 
     // remove height on unmount
@@ -1217,6 +1215,7 @@ const ToastItemInner = createStyledHOC(
         >
           <ToastItemFrame
             ref={ref}
+            data-ax-reflow={(isWeb && ctx.accessibleLayout) || undefined}
             role={toastType === 'error' ? 'alert' : 'status'}
             {...(isWeb
               ? { 'aria-live': liveRegion }

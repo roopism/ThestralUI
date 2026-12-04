@@ -1,3 +1,5 @@
+'use client'
+
 // Styled Select = the unstyled @thestralui/ui Select behavior primitive + the
 // default v2-look skin, layered here in `thestralui`. Single skin definition; the
 // shadcn registry item is generated from this file. Default chevron/check icons
@@ -10,6 +12,7 @@
 import {
   type ComponentSize,
   createStyledContext,
+  createStyledHOC,
   type GetProps,
   styled,
   withStaticProperties,
@@ -17,6 +20,7 @@ import {
 import {
   Select as SelectBehavior,
   SelectNativeComponentContext,
+  useSelectItemParentContext,
   type SelectProps as SelectBehaviorProps,
   type SelectScopedProps,
 } from '@thestralui/select'
@@ -49,6 +53,22 @@ const Check = ({ size = 14 }: { size?: number }) => (
 export type SelectSize = ComponentSize | boolean
 
 const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
+
+function useSelectLabelLayout({
+  scope,
+  ellipsis,
+  numberOfLines,
+}: Pick<GetProps<typeof SelectBehavior.Value>, 'scope' | 'ellipsis' | 'numberOfLines'>) {
+  const { accessibleLayout } = useSelectItemParentContext(scope)
+  const compact = ellipsis ?? !accessibleLayout
+  return {
+    numberOfLines: compact === true ? 1 : undefined,
+    whiteSpace:
+      accessibleLayout && !compact && !numberOfLines
+        ? ('web:break-spaces' as const)
+        : undefined,
+  }
+}
 
 const selectFrameSize = {
   xs: { paddingInline: '2', paddingBlock: '1', borderRadius: 'sm', gap: '1' },
@@ -95,7 +115,7 @@ const selectNativeSize = {
     paddingBlock: '1',
     borderRadius: 'sm',
     gap: '1',
-    height: 26,
+    minHeight: 26,
     paddingRight: 28,
     backgroundPosition: nativeChevronPosition(8),
   },
@@ -105,7 +125,7 @@ const selectNativeSize = {
     paddingBlock: '1.5',
     borderRadius: 'md',
     gap: '1.5',
-    height: 34,
+    minHeight: 34,
     paddingRight: 32,
     backgroundPosition: nativeChevronPosition(12),
   },
@@ -115,7 +135,7 @@ const selectNativeSize = {
     paddingBlock: '2',
     borderRadius: 'md',
     gap: '2',
-    height: 38,
+    minHeight: 38,
     paddingRight: 36,
     backgroundPosition: nativeChevronPosition(16),
   },
@@ -125,7 +145,7 @@ const selectNativeSize = {
     paddingBlock: '2',
     borderRadius: 'md',
     gap: '2',
-    height: 42,
+    minHeight: 42,
     paddingRight: 44,
     backgroundPosition: nativeChevronPosition(24),
   },
@@ -135,7 +155,7 @@ const selectNativeSize = {
     paddingBlock: '2.5',
     borderRadius: 'lg',
     gap: '2.5',
-    height: 50,
+    minHeight: 50,
     paddingRight: 52,
     backgroundPosition: nativeChevronPosition(32),
   },
@@ -185,11 +205,10 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
   defaultVariants: { size: 'md' },
 })
 
-export const SelectValue = styled(SelectBehavior.Value, {
+const SelectValueFrame = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
   color: 'color',
-  ellipsis: true,
   variants: {
     size: {
       ...selectTextSize,
@@ -197,6 +216,11 @@ export const SelectValue = styled(SelectBehavior.Value, {
     },
   } as const,
   defaultVariants: { size: 'md' },
+})
+
+export const SelectValue = createStyledHOC(SelectValueFrame, (props, ref) => {
+  const layout = useSelectLabelLayout(props)
+  return <SelectValueFrame {...layout} {...props} ref={ref} />
 })
 
 export const SelectIcon = styled(SelectBehavior.Icon, {
@@ -251,12 +275,11 @@ export const SelectItem = styled(SelectBehavior.Item, {
   defaultVariants: { size: 'md' },
 })
 
-export const SelectItemText = styled(SelectBehavior.ItemText, {
+const SelectItemTextFrame = styled(SelectBehavior.ItemText, {
   context: SelectContext,
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
-  ellipsis: true,
   variants: {
     size: {
       ...selectTextSize,
@@ -264,6 +287,11 @@ export const SelectItemText = styled(SelectBehavior.ItemText, {
     },
   } as const,
   defaultVariants: { size: 'md' },
+})
+
+export const SelectItemText = createStyledHOC(SelectItemTextFrame, (props, ref) => {
+  const layout = useSelectLabelLayout(props)
+  return <SelectItemTextFrame {...layout} {...props} ref={ref} />
 })
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {

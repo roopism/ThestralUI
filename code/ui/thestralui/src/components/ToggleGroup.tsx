@@ -1,3 +1,5 @@
+'use client'
+
 // Styled ToggleGroup = the unstyled @thestralui/ui ToggleGroup behavior + the
 // default v2-look skin on its Item (theme palette, border, hover/press/focus
 // color styling, the default active appearance) and the size table: a square
@@ -44,7 +46,15 @@ const ToggleGroupItemFrame = styled(UiToggleGroup.Item, {
       ...toggleGroupItemSize,
       true: toggleGroupItemSize.md,
     },
-    fit: styled.dynamic<keyof typeof toggleGroupItemSize | boolean>((value) => {
+  } as const,
+  defaultVariants: {
+    size: 'md',
+  },
+})
+
+const ToggleGroupItemLayout = styled(ToggleGroupItemFrame, {
+  variants: {
+    minimumSize: styled.dynamic<keyof typeof toggleGroupItemSize | boolean>((value) => {
       if (!value) return
       const preset = toggleGroupItemSize[value === true ? 'md' : value]
       return {
@@ -55,18 +65,15 @@ const ToggleGroupItemFrame = styled(UiToggleGroup.Item, {
       }
     }),
   } as const,
-  defaultVariants: {
-    size: 'md',
-  },
 })
 
 export const ToggleGroupItem = createStyledHOC(ToggleGroupItemFrame, (props, ref) => {
   const enlarged = useAccessibleLayout()
   const { size = 'md', ...itemProps } = props
   return (
-    <ToggleGroupItemFrame
+    <ToggleGroupItemLayout
       size={enlarged ? false : size}
-      fit={enlarged ? size : false}
+      minimumSize={enlarged ? size : false}
       {...itemProps}
       ref={ref}
     />

@@ -135,6 +135,7 @@ export const TabsList = createStyledHOC(
           <TabsListFrame
             {...headlessListProps}
             orientation={context.orientation}
+            data-ax-reflow={context.wrap || undefined}
             {...(context.wrap && { flexWrap: 'wrap' })}
             ref={forwardedRef}
             {...listProps}

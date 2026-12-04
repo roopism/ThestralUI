@@ -4,7 +4,11 @@ import { resolve } from 'node:path'
 
 export async function mountCase(
   page: Page,
-  name: 'RtlKeyboardCase' | 'ReflowCase' | 'TrailingActionsCase',
+  name:
+    | 'RtlKeyboardCase'
+    | 'ReflowCase'
+    | 'TrailingActionsCase'
+    | 'NativeSelectReflowCase',
   lang: 'en' | 'ar' | 'ja' | 'de' = 'en'
 ) {
   const { outputFiles } = await build({

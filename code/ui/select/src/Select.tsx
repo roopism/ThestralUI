@@ -8,6 +8,7 @@ import {
   createStyledContext,
   styled,
   Text,
+  useEvent,
   useMessages,
   View,
 } from '@thestralui/core'
@@ -272,6 +273,11 @@ export const SelectGroup = createStyledHOC(
               render: StyledNativeSelect,
               size: itemParentContext.size,
               style: { appearance: 'none' },
+            })}
+            {...(itemParentContext.accessibleLayout && {
+              maxWidth: '100%',
+              whiteSpace: 'break-spaces',
+              overflowWrap: 'anywhere',
             })}
             {...groupProps}
             // @ts-ignore it's ok since render="select"
@@ -584,7 +590,7 @@ function SelectInner(
       native === 'web' ||
       (Array.isArray(native) && native.includes('web')))
 
-  const setActiveIndex = React.useCallback(
+  const setActiveIndex = useEvent(
     (index: number | null, details?: SelectActiveChangeDetails) => {
       if (activeIndexRef.current === index) return
       activeIndexRef.current = index
@@ -596,8 +602,7 @@ function SelectInner(
           onActiveChange?.(item.value, details)
         }
       }
-    },
-    [controller, emitActiveIndex, onActiveChange, registry]
+    }
   )
 
   const activeDetails = React.useCallback(
@@ -651,6 +656,7 @@ function SelectInner(
     return () => clearTimeout(typeaheadRef.current.timeout)
   }, [])
 
+  const registeredItemCount = registry.getItems().length
   React.useEffect(() => {
     if (open) {
       const nextIndex = controller.initialActiveIndex()
@@ -660,7 +666,14 @@ function SelectInner(
     } else {
       setActiveIndex(null)
     }
-  }, [open, selectedIndex, registry.getItems().length])
+  }, [
+    activeDetails,
+    controller,
+    open,
+    registeredItemCount,
+    selectedIndex,
+    setActiveIndex,
+  ])
 
   const selectValue = React.useCallback(
     (nextItemValue: string, details: SelectValueChangeDetails) => {

@@ -153,6 +153,7 @@ export const SelectViewport = createStyledHOC(
               key="select-viewport"
               data-select-viewport=""
               data-state="open"
+              maxWidth="100%"
               {...viewportProps}
               {...context.floatingPosition}
               outlineWidth={0}

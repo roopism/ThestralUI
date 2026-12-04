@@ -1,6 +1,7 @@
 import {
   inner,
   offset,
+  shift,
   size,
   useClick,
   useFloatingRaw as useFloatingDom,
@@ -35,7 +36,8 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
   const selectItemParentContext = useSelectItemParentContext(scope)
   const { setActiveIndex, selectedIndex, activeIndexRef } = selectContext
 
-  const { requestOpenChange, registry, lastPointerRef } = selectItemParentContext
+  const { requestOpenChange, registry, lastPointerRef, activeIndexSubscribe } =
+    selectItemParentContext
 
   const touch = useIsTouchDevice()
 
@@ -100,7 +102,7 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
       size({
         apply({ rects, elements }) {
           // the list overhangs the trigger by 4px a side (with the -4 cross offset)
-          elements.floating.style.minWidth = `${rects.reference.width + 8}px`
+          elements.floating.style.minWidth = `min(100%, ${rects.reference.width + 8}px)`
         },
       }),
       inner({
@@ -122,6 +124,7 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
         referenceOverflowThreshold: 20,
       }),
       offset({ crossAxis: -4 }),
+      shift(),
     ],
   } as any)
 
@@ -344,11 +347,13 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
 
     scrollActiveIntoView(activeIndexRef.current)
 
-    return selectItemParentContext.activeIndexSubscribe(scrollActiveIntoView)
+    return activeIndexSubscribe(scrollActiveIntoView)
   }, [
     open,
     controlledScrolling,
-    selectItemParentContext.activeIndexSubscribe,
+    activeIndexRef,
+    activeIndexSubscribe,
+    listItemsRef,
     updateScrollArrows,
   ])
 

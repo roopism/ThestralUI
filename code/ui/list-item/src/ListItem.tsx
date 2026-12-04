@@ -8,6 +8,7 @@ import {
   createStyledContext,
   createStyledHOC,
   getConfig,
+  isWeb,
   resolveSizing,
   splitStyleProps,
   styled,
@@ -38,9 +39,7 @@ export const ListItemContext = createStyledContext<{
 const ListItemRow = styled(View, {
   context: ListItemContext,
   displayName: 'ListItemFrame',
-  // role is the cross-platform one; render only lands on web
   role: 'listitem',
-  render: 'li',
   alignItems: 'center',
   justifyContent: 'space-between',
   flexWrap: 'nowrap',
@@ -62,6 +61,8 @@ export const ListItemFrame = createStyledHOC(ListItemRow, (props, ref) => {
   const stacked = useAccessibleLayout()
   return (
     <ListItemRow
+      render="li"
+      data-ax-reflow={(isWeb && stacked) || undefined}
       {...(stacked && { flexDirection: 'column', alignItems: 'stretch' })}
       {...props}
       ref={ref}
@@ -83,7 +84,6 @@ export const ListItemText = createStyledHOC(ListItemTextFrame, (props, ref) => {
   const compact = props.ellipsis ?? !stacked
   return (
     <ListItemTextFrame
-      whiteSpace={stacked && !compact ? 'web:break-spaces' : undefined}
       numberOfLines={compact === true ? 1 : undefined}
       {...props}
       ref={ref}

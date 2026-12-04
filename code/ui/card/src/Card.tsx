@@ -1,7 +1,7 @@
 import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { YStack } from '@thestralui/stacks'
 import type { GetProps } from '@thestralui/web'
-import { createStyledHOC, styled, withStaticProperties } from '@thestralui/web'
+import { createStyledHOC, isWeb, styled, withStaticProperties } from '@thestralui/web'
 
 // Unstyled Card frame: structural layout only. Radius, padding, and the theme
 // background live in the thestralui skin (code/ui/thestralui/src/components/Card.tsx).
@@ -10,14 +10,24 @@ export const CardFrame = styled(YStack, {
   position: 'relative',
 })
 
-export const CardHeader = styled(YStack, {
+const CardHeaderFrame = styled(YStack, {
   displayName: 'CardHeader',
   zIndex: 10,
   backgroundColor: 'transparent',
   marginBottom: 'auto',
 })
 
-const CardFooterFrame = styled(CardHeader, {
+export const CardHeader = isWeb
+  ? createStyledHOC(CardHeaderFrame, (props, ref) => (
+      <CardHeaderFrame
+        data-ax-reflow={useAccessibleLayout() || undefined}
+        {...props}
+        ref={ref}
+      />
+    ))
+  : CardHeaderFrame
+
+const CardFooterFrame = styled(CardHeaderFrame, {
   displayName: 'CardFooter',
   zIndex: 5,
   flexDirection: 'row',
@@ -28,7 +38,12 @@ const CardFooterFrame = styled(CardHeader, {
 export const CardFooter = createStyledHOC(CardFooterFrame, (props, ref) => {
   const stacked = useAccessibleLayout()
   return (
-    <CardFooterFrame {...(stacked && { flexDirection: 'column' })} {...props} ref={ref} />
+    <CardFooterFrame
+      data-ax-reflow={(isWeb && stacked) || undefined}
+      {...(stacked && { flexDirection: 'column' })}
+      {...props}
+      ref={ref}
+    />
   )
 })
 
