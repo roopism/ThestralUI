@@ -1,3 +1,4 @@
+import { publishedPackageName } from '../release-npm-registry'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -12,6 +13,7 @@ import {
   graph,
   packageParts,
   readLock,
+  resolveKey,
   sha512,
   type Fields,
 } from './production-dependencies'
@@ -44,7 +46,7 @@ export async function prepareLockedCanary(
     if (createHash('sha256').update(archive).digest('hex') !== artifact.sha256)
       throw Error('Packed archive digest mismatch: ' + name)
     const pkg = readPackedManifest(artifact.tarball)
-    if (pkg.name !== name || pkg.version !== artifact.version)
+    if (pkg.name !== publishedPackageName(name) || pkg.version !== artifact.version)
       throw Error('Packed archive identity mismatch: ' + name)
     const ws = lock.packages[name]?.[0]?.split('@workspace:')[1]
     if (!ws || lock.workspaces[ws]?.name !== name)
@@ -59,8 +61,20 @@ export async function prepareLockedCanary(
     inventory.set(name, { version: artifact.version, integrity, license: pkg.license })
   }
   for (const key of graph(graphLock, [...packed.keys()], manifest).keys()) {
-    if (Object.hasOwn(packages, key)) continue
     const entry = lock.packages[key]
+    const issuer = entry[2] ?? graphLock.workspaces[entry[0].split('@workspace:')[1]!]
+    // Keep the reviewed root peers reachable when Bun hoists the isolated install.
+    for (const peer of Object.keys(issuer.peerDependencies ?? {})) {
+      const pinned = lock.packages[peer]
+      if (pinned?.length !== 4 || resolveKey(lock, key, peer) !== peer) continue
+      if (DEPENDENCY_FIELDS.some((field) => manifest[field]?.[peer])) continue
+      const id = pinned[0]
+      const split = id.lastIndexOf('@')
+      manifest.devDependencies ??= {}
+      manifest.devDependencies[peer] =
+        id.slice(0, split) === peer ? id.slice(split + 1) : 'npm:' + id
+    }
+    if (Object.hasOwn(packages, key)) continue
     const alias = packageParts(key).at(-1)!
     const id = entry[0]
     const name = id.slice(0, id.lastIndexOf('@'))

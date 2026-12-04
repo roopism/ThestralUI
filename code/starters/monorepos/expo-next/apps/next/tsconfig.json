@@ -5,6 +5,7 @@
     "esModuleInterop": true,
     "incremental": true,
     "isolatedModules": true,
+    "paths": { "@starter/design": ["../../packages/design/FieldNotes.tsx"] },
     "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],
     "plugins": [{ "name": "next" }],

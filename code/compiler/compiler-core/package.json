@@ -25,9 +25,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "thestralui-build --skip-native --watch",

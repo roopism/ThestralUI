@@ -46,9 +46,7 @@
       "default": "./dist/esm/vite.mjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "audit:coverage": "bun scripts/audit-coverage.ts",
     "build": "thestralui-build --exclude __tests__",

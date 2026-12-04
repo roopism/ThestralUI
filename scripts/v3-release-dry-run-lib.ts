@@ -1,3 +1,4 @@
+import { publishedPackageName, releaseRegistry } from './release-npm-registry'
 import { builtinModules } from 'node:module'
 import { createHash } from 'node:crypto'
 import { realpathSync } from 'node:fs'
@@ -150,7 +151,10 @@ export function packageRoot(specifier: string): string {
 }
 
 export function isThestralUIPackage(name: string): boolean {
-  return name === 'thestralui' || name.startsWith('@thestralui/')
+  return (
+    name.startsWith('@thestralui/') ||
+    ['thestralui', 'thestralui-loader', 'create-thestralui', 'bento-get'].includes(name)
+  )
 }
 
 export async function readJson<T = JsonObject>(file: string): Promise<T> {
@@ -355,11 +359,13 @@ export function createTemporaryPackManifest(
 ): PackageManifest {
   const output = structuredClone(manifest)
   if (output.private === true) throw new Error(`${output.name ?? 'package'} is private`)
-  // npm trusted publishing (OIDC provenance) requires repository metadata that
-  // matches the GitHub repo, so stamp it on every published manifest.
+  if (!output.name) throw new Error('Release package is missing a name')
+  output.name = publishedPackageName(output.name)
+  // Preserve the package.json named export without allowing it to redirect the upload.
+  if (Object.hasOwn(output, 'publishConfig')) output.publishConfig = {}
   output.repository = {
     type: 'git',
-    url: 'git+https://github.com/roopism/thestralUI',
+    url: 'git+https://github.com/thestralui/ThestralUI.git',
     directory: packageDirectory,
   }
   if (typeof output.bin === 'string') {
@@ -389,6 +395,9 @@ export function createTemporaryPackManifest(
         throw new Error(
           `${output.name} ${field}.${name} contains local path ${dependencies[name]}`
         )
+      }
+      if (!name.startsWith('@') && workspaceVersions.has(name)) {
+        dependencies[name] = `npm:${publishedPackageName(name)}@${dependencies[name]}`
       }
     }
   }
@@ -758,8 +767,7 @@ export function publishCommand(
   artifact: Pick<PackedArtifact, 'name' | 'tarball'>,
   tag: string
 ): string {
-  const access = artifact.name.startsWith('@') ? ' --access public' : ''
-  return `npm publish ${shellQuote(artifact.tarball)}${access} --tag ${shellQuote(tag)}`
+  return `npm publish ${shellQuote(artifact.tarball)} --registry ${shellQuote(releaseRegistry())} --access restricted --tag ${shellQuote(tag)}`
 }
 
 export function publishCommandsForRequested(

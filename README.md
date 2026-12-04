@@ -42,7 +42,7 @@ It does this with an optimizing compiler that outputs platform-specific optimiza
 
 The entirety of ThestralUI works at compile time and runtime, and can be set up gradually, with initial usage as simple as importing it and using the base views and styled function.
 
-We recommend checking out the starters with `npm create thestralui@latest`, they range from a simple learning example to a production-ready monorepo.
+To install the private packages or generate a Remix starter, see [Installing ThestralUI in an app](./docs/reference/intro/installation.mdx) and the [starter CLI guide](./code/core/create-thestralui/readme.md).
 
 The compiler optimizes most and ultimately flattens a majority of styled components. In the [~500px² responsive browser section](https://github.com/roopism/thestralUI) of the ThestralUI website, 49 of the 55 or so [inline styled components](https://github.com/roopism/thestralUI) are flattened to a `div`. The homepage gains nearly 15% on Lighthouse with the compiler on.
 

@@ -123,9 +123,7 @@
       "default": "./dist/esm/reactNativeTypes.mjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "afterBuild": "node bundle-native.mjs",

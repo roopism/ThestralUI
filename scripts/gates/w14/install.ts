@@ -1,3 +1,4 @@
+import { publishedPackageName } from '../../release-npm-registry'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -139,7 +140,7 @@ export async function installConsumer(
     const packageJson = entries.get('package/package.json')
     assert(packageJson, `Missing packed manifest for ${name}`)
     const candidate = (await packageJson.json()) as Archive
-    assert.equal(candidate.name, name)
+    assert.equal(candidate.name, publishedPackageName(name))
     assert(candidate.version, `Missing version for ${name}`)
     candidate.resolved = 'file:' + relative(cwd, file)
     candidate.integrity = 'sha512-' + createHash('sha512').update(bytes).digest('base64')
@@ -154,6 +155,7 @@ export async function installConsumer(
     manifest.dependencies![name] = candidate.resolved
     // npm ci compares the archive's dependency graph with the committed third-party lock.
     const entry: Lock['packages'][string] = {
+      ...(candidate.name !== name && { name: candidate.name }),
       version: candidate.version,
       resolved: candidate.resolved,
       integrity: candidate.integrity,

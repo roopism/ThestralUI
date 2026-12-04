@@ -4,7 +4,7 @@ This Bun workspace ships a field-notes app for iOS, Android, Expo web, and serve
 
 ## Run locally
 
-Use Node 24.22.3 and Bun 1.4.4. Configure Bun to use a registry that serves `thestralui`, the `@thestralui/*` packages, and the public dependencies. Run these commands from the generated project.
+Use Node 24.22.3 and Bun 1.4.4. The generated `.npmrc` directs the `@thestralui` scope to GitHub Packages and reads `NODE_AUTH_TOKEN`. Set it to a GitHub personal access token (classic) with `read:packages`. Public dependencies use the default registry. `packages/design` installs `@thestralui/thestralui` under the import name `thestralui`. Run these commands from the generated project.
 
 ```sh
 bun install
@@ -43,6 +43,6 @@ For Android, use `bun run --cwd apps/expo android --variant release` followed by
 
 ## CI
 
-Commit the `bun.lock` produced by the first install. Set the repository variable `NPM_REGISTRY_URL` to your registry URL and the Actions secret `NPM_TOKEN` to a read-only package token if authentication is required. The workflow uses a frozen install, runs the release checks, and drives the Android release APK with Maestro on a headless emulator.
+Commit the `.npmrc` and the `bun.lock` produced by the first install. Grant this repository read access to the `@thestralui` packages under **Manage Actions access**. The install step passes the read-only repository token as `NODE_AUTH_TOKEN`. The workflow uses a frozen install, runs the release checks, and drives the Android release APK with Maestro on a headless emulator.
 
 The Expo SDK and native modules are pinned together. The included patches provide the RN asset resolver entry point and the Expo Modules Core fix for Fabric view props. Recheck them when upgrading the native stack.

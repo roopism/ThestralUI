@@ -76,7 +76,5 @@
     "directory": "code/core/native-registry"
   },
   "license": "UNLICENSED",
-  "publishConfig": {
-    "access": "public"
-  }
+  "publishConfig": {}
 }

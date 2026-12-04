@@ -21,9 +21,7 @@
       "types": "./src/index.d.ts"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "generate": "node --experimental-strip-types scripts/generate.ts",
     "test:web": "vitest --typecheck --run && tsc -p tsconfig.entry-test.json && tsc -p tsconfig.legacy-test.json"

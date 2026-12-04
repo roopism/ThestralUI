@@ -1,3 +1,4 @@
+/// <reference types="bun" />
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -41,6 +42,13 @@ try {
     manifest.overrides[name] = 'file:' + archive
   }
   writeFileSync(manifestFile, JSON.stringify(manifest))
+  // Bun overrides skip npm: aliases, so point the scoped umbrella alias at its archive.
+  const designFile = join(project, 'packages/design/package.json')
+  const design = readManifest(designFile)
+  assert.match(design.dependencies.thestralui, /^npm:@thestralui\/thestralui@/)
+  design.dependencies.thestralui = manifest.overrides.thestralui
+  writeFileSync(designFile, JSON.stringify(design))
+  assert.match(readFileSync(join(project, '.npmrc'), 'utf8'), /\$\{NODE_AUTH_TOKEN\}/)
   const options = {
     cwd: project,
     env: {

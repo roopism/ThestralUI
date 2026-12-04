@@ -4,7 +4,5 @@
   "license": "UNLICENSED",
   "sideEffects": true,
   "main": "index.js",
-  "publishConfig": {
-    "access": "public"
-  }
+  "publishConfig": {}
 }

@@ -77,7 +77,7 @@ test('independent clean builds reject run-specific bytes and record the build in
     expect(record.packages).toHaveLength(2)
     const list = execFileSync(
       'tar',
-      ['-tzf', join(root, 'archives/test-widget-1.0.0.tgz')],
+      ['-tzf', join(root, 'archives/thestralui-test-widget-1.0.0.tgz')],
       { encoding: 'utf8' }
     )
     expect(list).not.toContain('stale.js')
@@ -164,7 +164,7 @@ test('rejects missing manifest targets and workspaces exposing only metadata', (
       'missing.d.ts',
       'missing.native.js',
       'bin/cli.js',
-      '[packed-entry] test-empty',
+      '[packed-entry] @thestralui/test-empty',
     ])
       expect(bad.output).toContain(target)
     expect(bad.output).toContain('main -> ./legacy')
