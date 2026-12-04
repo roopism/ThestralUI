@@ -1,5 +1,6 @@
 import {
   createStyledHOC,
+  getToken,
   isWeb,
   styled,
   useConfiguration,
@@ -7,6 +8,7 @@ import {
   View,
   type GetProps,
   type SizeTokens,
+  type Token,
 } from '@thestralui/core'
 import { useDirection } from '@thestralui/use-direction'
 import { useEffect, useState } from 'react'
@@ -156,12 +158,20 @@ export const Skeleton = createStyledHOC(
       )
     }
 
+    const circle = shape === 'circle'
+    const radius = circle
+      ? (getToken('full' as Token, 'radius') ??
+        (typeof dimension === 'string'
+          ? getToken(dimension as Token, 'size')
+          : undefined) ??
+        dimension)
+      : '2'
     return (
       <Surface
         ref={ref}
-        width={shape === 'circle' ? dimension : '100%'}
+        width={circle ? dimension : '100%'}
         height={dimension}
-        borderRadius={shape === 'circle' ? 100_000 : '2'}
+        borderRadius={radius}
         direction={direction}
         {...props}
         {...accessibility}
