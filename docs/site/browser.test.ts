@@ -182,3 +182,23 @@ test('the Badge reference and catalog demonstrate count overflow', async ({ page
     )
   }
 })
+
+test('breadcrumbs reference opens its overflow and links to the catalog example', async ({
+  page,
+}) => {
+  await page.goto('/docs/components/breadcrumbs/')
+  const trail = page.getByRole('navigation', { name: 'Component location' })
+  await expect(trail.locator('[aria-current="page"]')).toHaveText('Breadcrumbs')
+  const more = trail.getByRole('button', { name: 'Show more pages' })
+  await more.click()
+  await expect(more).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('menuitem', { name: 'Documentation' })).toHaveAttribute(
+    'href',
+    '/docs/'
+  )
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: 'View the example source' }).click()
+  await expect(page).toHaveURL(/\/components\/breadcrumbs\/#usage$/)
+  await expect(page.locator('#example-source')).toContainText('@thestralui/breadcrumbs')
+  await expect(trail).toBeVisible()
+})

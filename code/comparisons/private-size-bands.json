@@ -12,5 +12,9 @@
   "@thestralui/skeleton": {
     "band": "simple",
     "marginalGzip": 1221
+  },
+  "@thestralui/breadcrumbs": {
+    "band": "inputs",
+    "marginalGzip": 2570
   }
 }

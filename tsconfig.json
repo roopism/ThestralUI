@@ -71,10 +71,10 @@
       "path": "code/compiler/next-plugin"
     },
     {
-      "path": "code/compiler/static-tests"
+      "path": "code/compiler/static"
     },
     {
-      "path": "code/compiler/static"
+      "path": "code/compiler/static-tests"
     },
     {
       "path": "code/compiler/vite-plugin"
@@ -101,13 +101,13 @@
       "path": "code/core/compose-refs"
     },
     {
+      "path": "code/core/config"
+    },
+    {
       "path": "code/core/config-base"
     },
     {
       "path": "code/core/config-default"
-    },
-    {
-      "path": "code/core/config"
     },
     {
       "path": "code/core/constants"
@@ -129,6 +129,9 @@
     },
     {
       "path": "code/core/floating"
+    },
+    {
+      "path": "code/core/font"
     },
     {
       "path": "code/core/font-cherry-bomb"
@@ -161,9 +164,6 @@
       "path": "code/core/font-size"
     },
     {
-      "path": "code/core/font"
-    },
-    {
       "path": "code/core/generate-themes"
     },
     {
@@ -171,6 +171,9 @@
     },
     {
       "path": "code/core/get-token"
+    },
+    {
+      "path": "code/core/helpers"
     },
     {
       "path": "code/core/helpers-icon"
@@ -182,9 +185,6 @@
       "path": "code/core/helpers-thestralui"
     },
     {
-      "path": "code/core/helpers"
-    },
-    {
       "path": "code/core/normalize-css-color"
     },
     {
@@ -192,6 +192,9 @@
     },
     {
       "path": "code/core/react-native-pan-responder"
+    },
+    {
+      "path": "code/core/react-native-types"
     },
     {
       "path": "code/core/react-native-use-pressable"
@@ -203,16 +206,7 @@
       "path": "code/core/react-native-web-internals"
     },
     {
-      "path": "code/core/react-native-types"
-    },
-    {
       "path": "code/core/shorthands"
-    },
-    {
-      "path": "code/core/style-grammar"
-    },
-    {
-      "path": "code/core/tailwind"
     },
     {
       "path": "code/core/simple-hash"
@@ -221,13 +215,19 @@
       "path": "code/core/start-transition"
     },
     {
+      "path": "code/core/style-grammar"
+    },
+    {
+      "path": "code/core/tailwind"
+    },
+    {
       "path": "code/core/test-design-system"
     },
     {
-      "path": "code/core/theme-base"
+      "path": "code/core/theme"
     },
     {
-      "path": "code/core/theme"
+      "path": "code/core/theme-base"
     },
     {
       "path": "code/core/themes"
@@ -287,10 +287,13 @@
       "path": "code/packages/code-to-html"
     },
     {
-      "path": "code/packages/logo"
+      "path": "code/packages/element"
     },
     {
       "path": "code/packages/local-icons"
+    },
+    {
+      "path": "code/packages/logo"
     },
     {
       "path": "code/packages/next-theme"
@@ -308,9 +311,6 @@
       "path": "code/packages/timer"
     },
     {
-      "path": "code/packages/element"
-    },
-    {
       "path": "code/packages/use-store"
     },
     {
@@ -326,10 +326,10 @@
       "path": "code/ui/alert-dialog"
     },
     {
-      "path": "code/ui/animate-presence"
+      "path": "code/ui/animate"
     },
     {
-      "path": "code/ui/animate"
+      "path": "code/ui/animate-presence"
     },
     {
       "path": "code/ui/aspect-ratio"
@@ -341,16 +341,19 @@
       "path": "code/ui/badge"
     },
     {
+      "path": "code/ui/breadcrumbs"
+    },
+    {
       "path": "code/ui/button"
     },
     {
       "path": "code/ui/card"
     },
     {
-      "path": "code/ui/checkbox-headless"
+      "path": "code/ui/checkbox"
     },
     {
-      "path": "code/ui/checkbox"
+      "path": "code/ui/checkbox-headless"
     },
     {
       "path": "code/ui/collapsible"
@@ -363,7 +366,6 @@
     },
     {
       "path": "code/ui/dismissable"
-
     },
     {
       "path": "code/ui/fast-list"
@@ -447,19 +449,19 @@
       "path": "code/ui/stacks"
     },
     {
-      "path": "code/ui/switch-headless"
+      "path": "code/ui/switch"
     },
     {
-      "path": "code/ui/switch"
+      "path": "code/ui/switch-headless"
     },
     {
       "path": "code/ui/tabs"
     },
     {
-      "path": "code/ui/thestralui"
+      "path": "code/ui/text"
     },
     {
-      "path": "code/ui/text"
+      "path": "code/ui/thestralui"
     },
     {
       "path": "code/ui/toast"

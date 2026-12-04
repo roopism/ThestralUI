@@ -1924,8 +1924,6 @@
       },
     },
     "code/test-app": {
-      "name": "@thestralui/test-app",
-      "version": "3.3.3",
       "dependencies": {
         "@expo/ui": "~58.0.20",
         "@legendapp/list": "3.9.2",
@@ -1936,6 +1934,7 @@
         "@thestralui/animations-reanimated": "workspace:*",
         "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/badge": "workspace:*",
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/context-menu": "workspace:*",
@@ -2020,6 +2019,8 @@
         "webpack-cli": "^6.0.1",
         "webpack-dev-server": "^5.2.5",
       },
+      "name": "@thestralui/test-app",
+      "version": "3.3.3",
     },
     "code/test-app-go": {
       "name": "@thestralui/test-app-go",
@@ -2403,6 +2404,23 @@
         "react": ">=19",
       },
     },
+    "code/ui/breadcrumbs": {
+      "name": "@thestralui/breadcrumbs",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/text": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/button": {
       "name": "@thestralui/button",
       "version": "3.4.0",
@@ -2534,6 +2552,7 @@
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -3767,12 +3786,11 @@
       },
     },
     "docs/site": {
-      "name": "@thestralui/docs-site",
-      "version": "4.0.0",
       "dependencies": {
         "@legendapp/list": "3.9.2",
         "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/badge": "workspace:*",
+        "@thestralui/breadcrumbs": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
         "@thestralui/skeleton": "workspace:*",
@@ -3795,6 +3813,8 @@
         "typescript-api": "npm:typescript@6.0.2",
         "yaml": "2.8.3",
       },
+      "name": "@thestralui/docs-site",
+      "version": "4.0.0",
     },
     "registry/ci/blank-expo": {
       "name": "@thestralui/registry-blank-expo",
@@ -5011,6 +5031,9 @@
     "@thestralui/babel-plugin-fully-specified": ["@thestralui/babel-plugin-fully-specified@workspace:code/packages/babel-plugin-fully-specified"],
 
     "@thestralui/badge": ["@thestralui/badge@workspace:code/ui/badge"],
+
+    "@thestralui/breadcrumbs": ["@thestralui/breadcrumbs@workspace:code/ui/breadcrumbs"],
+
 
     "@thestralui/build": ["@thestralui/build@workspace:code/packages/build"],
 
