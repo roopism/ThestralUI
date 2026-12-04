@@ -565,12 +565,12 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
   // style flush, and JS drivers publish their committed styles in a microtask.
   useIsomorphicLayoutEffect(() => {
     if (!pinned) return
-    const unpin = () => setPinnedHeight(null)
     if (isWeb) {
       void (outerRef.current as HTMLElement | null)?.offsetHeight
-      return queueMicrotask(unpin)
+      queueMicrotask(() => setPinnedHeight(null))
+      return
     }
-    const frame = requestAnimationFrame(unpin)
+    const frame = requestAnimationFrame(() => setPinnedHeight(null))
     return () => cancelAnimationFrame(frame)
   }, [pinned])
 
