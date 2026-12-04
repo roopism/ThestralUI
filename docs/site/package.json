@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@legendapp/list": "3.9.2",
+    "@thestralui/alert": "workspace:*",
     "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
     "@thestralui/breadcrumbs": "workspace:*",

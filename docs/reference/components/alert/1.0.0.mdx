@@ -1,0 +1,75 @@
+---
+title: Alert
+description: Announce an inline update, warning or error on web, iOS and Android
+name: alert
+component: Alert
+package: alert
+demoName: Alert
+---
+
+<IntroParagraph>
+  Use Alert to show a message beside the content it concerns. Readers can keep
+  working, take an action or dismiss the message.
+</IntroParagraph>
+
+<div id="live-example">
+  <noscript>Enable JavaScript to try the sync warning.</noscript>
+</div>
+<script type="module" src="/assets/examples/alert.js" />
+
+[View the sync warning example source](/components/alert/#usage).
+
+## Usage
+
+Import Alert directly from the private workspace package.
+
+```tsx
+import { Alert } from '@thestralui/alert'
+
+export function SavedDraft() {
+  return (
+    <Alert
+      variant="success"
+      title="Draft saved"
+      description="You can return to this draft from your library."
+    />
+  )
+}
+```
+
+## Variants and announcements
+
+| Variant | Default role | Example |
+| --- | --- | --- |
+| `info` | `status` | A draft is syncing. |
+| `success` | `status` | The server saved the draft. |
+| `warning` | `alert` | A session is about to expire. |
+| `danger` | `alert` | An upload failed and needs attention. |
+
+A status update is polite. An alert requests an immediate announcement. Set
+`role="status"` on a low-priority warning when it can wait for the reader to
+finish listening. Describe the outcome in text so it is clear without the
+variant color or icon.
+
+## Appearance and layout
+
+The banner pairs each variant’s background and text tokens in light, dark and
+nested themes. When defining your own colors, keep the text at a contrast ratio
+of at least 4.5:1 against the banner. Use `size="sm"` to fit a short update
+into a compact row or `size="lg"` for a prominent message.
+The icon sits at the start, the action follows the message, and the dismiss
+button sits at the end in either reading direction.
+
+## Props
+
+| Prop | Type | Behavior |
+| --- | --- | --- |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | Chooses the visual treatment and default announcement priority. Defaults to `info`. |
+| `size` | `'sm' \| 'md' \| 'lg'` | Sets the banner size. Defaults to `md`. |
+| `title` | `string` | Short summary of the update. |
+| `description` | `string` | Details or recovery instructions. |
+| `icon` | `ReactElement` | Decorative leading icon. Put its meaning in the message text. |
+| `action` | `ReactElement` | A control with its own press handler and accessible name, such as a “Retry sync” button. |
+| `onDismiss` | `() => void` | Adds a dismiss button. Pressing it hides the banner and calls the handler. |
+| `dismissLabel` | `string` | Accessible name for the dismiss button. Defaults to `Dismiss`. Supply a translation for your locale. |
+| `role` | `'alert' \| 'status'` | Overrides the variant’s announcement priority. |
