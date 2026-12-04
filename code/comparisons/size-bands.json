@@ -20,6 +20,7 @@
   "@thestralui/focus-scope": "overlays",
   "@thestralui/focusable": "primitives",
   "@thestralui/form": "simple",
+  "@thestralui/glass": "simple",
   "@thestralui/group": "simple",
   "@thestralui/image": "simple",
   "@thestralui/input": "inputs",

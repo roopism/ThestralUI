@@ -12,29 +12,27 @@ export type GlassNativeModules = {
 // (no native build, older Expo Go) from rendering an unimplemented view.
 const hasNative = (name: string) => !!(globalThis as any).expo?.modules?.[name]
 
-// Both optional peers load inside try: Expo's and React Native's Metro configs set
-// allowOptionalDependencies, so a missing package becomes a throw caught here.
+// Metro recognizes an optional require when its nearest block is the try body.
 export function loadGlassModules(): GlassNativeModules {
   const modules: GlassNativeModules = {}
   try {
-    if (hasNative('ExpoGlassEffect')) {
-      const glass = require('expo-glass-effect')
-      // false below iOS 26, on Android, and when the app opts out of Liquid Glass
-      if (
-        glass.isLiquidGlassAvailable() &&
-        glass.isGlassEffectAPIAvailable?.() !== false
-      ) {
-        modules.GlassView = glass.GlassView
-        modules.GlassContainer = glass.GlassContainer
-      }
+    const glass = hasNative('ExpoGlassEffect') && require('expo-glass-effect')
+    if (
+      glass &&
+      glass.isLiquidGlassAvailable() &&
+      glass.isGlassEffectAPIAvailable?.() !== false
+    ) {
+      modules.GlassView = glass.GlassView
+      modules.GlassContainer = glass.GlassContainer
     }
   } catch {
-    // not installed or not linked: fall back to blur
+    // An unavailable Liquid Glass module falls back to blur.
   }
   try {
-    if (hasNative('ExpoBlur')) modules.BlurView = require('expo-blur').BlurView
+    const blur = hasNative('ExpoBlur') && require('expo-blur')
+    if (blur) modules.BlurView = blur.BlurView
   } catch {
-    // not installed or not linked: fall back to the solid surface
+    // An unavailable blur module falls back to the solid surface.
   }
   return modules
 }

@@ -16,6 +16,7 @@ export * from '@thestralui/dialog';
 export * from '@thestralui/font-size';
 export * from '@thestralui/field';
 export * from '@thestralui/form';
+export * from '@thestralui/glass';
 export * from '@thestralui/group';
 export * from '@thestralui/react-native-media-driver';
 export * from '@thestralui/helpers-thestralui';

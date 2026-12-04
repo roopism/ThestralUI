@@ -4,15 +4,15 @@ import {
   isAndroid,
   styled,
   useThemeName,
+  View,
   withStaticProperties,
 } from '@thestralui/core'
-import type { Token } from '@thestralui/core'
+import type { GetProps, Token } from '@thestralui/core'
 import { YStack } from '@thestralui/stacks'
 import { useSyncExternalStore } from 'react'
 import {
   AccessibilityInfo,
   StyleSheet,
-  View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
@@ -32,7 +32,8 @@ function LiquidSurface({
   colorScheme,
   children,
   ...props
-}: ViewProps & {
+}: Omit<GetProps<typeof View>, 'style'> & {
+  style?: ViewProps['style']
   glassEffectStyle: GlassProps['glassStyle']
   isInteractive: boolean
   colorScheme: 'dark' | 'light'
