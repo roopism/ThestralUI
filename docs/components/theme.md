@@ -28,9 +28,9 @@ Public FontLanguage bindings for thestralui.
 
 | State | Scenario |
 | --- | --- |
-| config variables resolve through themes, nested patch wins nearest | [ThemeUpdate.test.tsx](../../code/kitchen-sink/tests/ThemeUpdate.test.tsx) |
-| the default face resolves its own family and metrics | [FontLanguageSwap.test.tsx](../../code/kitchen-sink/tests/FontLanguageSwap.test.tsx) |
-| should show initial red theme | [ThemeChangeBasic.test.ts](../../code/kitchen-sink/e2e/ThemeChangeBasic.test.ts) |
+| config variables resolve through themes, nested patch wins nearest | [ThemeUpdate.test.tsx](../../code/test-app/tests/ThemeUpdate.test.tsx) |
+| the default face resolves its own family and metrics | [FontLanguageSwap.test.tsx](../../code/test-app/tests/FontLanguageSwap.test.tsx) |
+| should show initial red theme | [ThemeChangeBasic.test.ts](../../code/test-app/e2e/ThemeChangeBasic.test.ts) |
 
 ## Tokens
 
@@ -42,7 +42,7 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [AddThemeDemo.tsx](../../code/demos/src/AddThemeDemo.tsx)
-- Test — [ThemeUpdate.test.tsx](../../code/kitchen-sink/tests/ThemeUpdate.test.tsx)
-- Test — [FontLanguageSwap.test.tsx](../../code/kitchen-sink/tests/FontLanguageSwap.test.tsx)
-- Test — [ThemeChangeBasic.test.ts](../../code/kitchen-sink/e2e/ThemeChangeBasic.test.ts)
+- Fixture — [ThemeFixture.tsx](../../code/test-app/src/families/ThemeFixture.tsx)
+- Test — [ThemeUpdate.test.tsx](../../code/test-app/tests/ThemeUpdate.test.tsx)
+- Test — [FontLanguageSwap.test.tsx](../../code/test-app/tests/FontLanguageSwap.test.tsx)
+- Test — [ThemeChangeBasic.test.ts](../../code/test-app/e2e/ThemeChangeBasic.test.ts)

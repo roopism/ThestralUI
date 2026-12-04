@@ -3,7 +3,7 @@
 //   RENDER_BENCH=1 THESTRALUI_TARGET=web npx vitest --run \
 //     --config ../../packages/vite-plugin-internal/src/vite.config.ts \
 //     renderLoopBench.web.test.tsx
-// numbers are recorded in plans/v3-handoff-log.md; this never runs in the gate.
+// this benchmark runs on demand.
 
 import { beforeAll, expect, test } from 'vitest'
 

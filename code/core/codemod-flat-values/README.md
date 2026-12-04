@@ -35,7 +35,7 @@ are also reported because their units cannot be recovered from the expression.
 
 Inside this repository the same two runs over the pinned corpus are
 `bun run dry-run` and `bun run write` from `code/core/codemod-flat-values`. That
-corpus is `code/kitchen-sink/src/usecases` plus the canonical `Button.tsx` skin,
+corpus is `code/test-app/src/usecases` plus the canonical `Button.tsx` skin,
 and its acceptance test asserts the migrated corpus has no V1 conversion sites.
 Focused fixtures still parse every emitted program back through
 `@thestralui/style-grammar`.

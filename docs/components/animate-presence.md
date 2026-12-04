@@ -28,7 +28,7 @@ Public AnimatePresence bindings for thestralui.
 
 | State | Scenario |
 | --- | --- |
-| scenario 01: enter animation should animate opacity from 0 to 1 | [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx) |
+| scenario 01: enter animation should animate opacity from 0 to 1 | [AnimatePresenceEnterExit.animated.test.tsx](../../code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx) |
 
 ## Tokens
 
@@ -40,4 +40,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx)
+- Test — [AnimatePresenceEnterExit.animated.test.tsx](../../code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx)

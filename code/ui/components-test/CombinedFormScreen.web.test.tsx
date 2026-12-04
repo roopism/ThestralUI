@@ -4,7 +4,7 @@ import { PortalProvider } from '@thestralui/portal'
 import { toast } from '@thestralui/toast'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { CombinedFormScreen } from '../../kitchen-sink/src/usecases/CombinedFormScreen'
+import { CombinedFormScreen } from '../../test-app/src/usecases/CombinedFormScreen'
 
 const config = createThestralUI(getDefaultThestralUIConfig('web'))
 

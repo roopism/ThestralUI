@@ -30,7 +30,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| styled anchor passes non-styled attributes through | [StyledAnchor.test.tsx](../../code/kitchen-sink/tests/StyledAnchor.test.tsx) |
+| styled anchor passes non-styled attributes through | [StyledAnchor.test.tsx](../../code/test-app/tests/StyledAnchor.test.tsx) |
 
 ## Tokens
 
@@ -42,4 +42,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [StyledAnchor.test.tsx](../../code/kitchen-sink/tests/StyledAnchor.test.tsx)
+- Test — [StyledAnchor.test.tsx](../../code/test-app/tests/StyledAnchor.test.tsx)

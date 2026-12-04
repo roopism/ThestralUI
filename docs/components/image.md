@@ -30,7 +30,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| Image: borderRadius token resolves to same value as View | [ImageTokenStyle.test.tsx](../../code/kitchen-sink/tests/ImageTokenStyle.test.tsx) |
+| Image: borderRadius token resolves to same value as View | [ImageTokenStyle.test.tsx](../../code/test-app/tests/ImageTokenStyle.test.tsx) |
 
 ## Tokens
 
@@ -42,5 +42,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ImageDemo.tsx](../../code/demos/src/ImageDemo.tsx)
-- Test — [ImageTokenStyle.test.tsx](../../code/kitchen-sink/tests/ImageTokenStyle.test.tsx)
+- Fixture — [ImageFixture.tsx](../../code/test-app/src/families/ImageFixture.tsx)
+- Test — [ImageTokenStyle.test.tsx](../../code/test-app/tests/ImageTokenStyle.test.tsx)

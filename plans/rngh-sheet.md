@@ -535,35 +535,12 @@ if (!isFullOpen && !isSwipingDown) {
 
 The `manualActivation` pattern I tried doesn't work - the `onTouchesMove` callbacks aren't firing on the content area. Need to switch to the state-based approach used by both reference implementations.
 
-## Current Debug Session
+## Verify sheet gestures in the integration app
 
-Testing with debug logs in:
+The Detox regression exercises scroll and pan coordination in the sheet. Run it on an iOS simulator from the repository root.
 
-- `SheetScrollView.tsx` - logs `[SheetScrollView] onScroll called, y: <number>`
-- `useGestureHandlerPan.tsx` - logs gesture activation decisions
-- `App.native.tsx` / `HomeScreen` - logs RNGH status
-
-**To verify:**
-
-1. Home screen should show "RNGH: ✓ enabled"
-2. Open sheet, swipe up → should see onScroll logs in Metro console
-3. ScrollView Y should update from 0
-
-## Debug Commands
-
-```bash
-# Start Metro for kitchen-sink
-cd code/kitchen-sink && yarn start --port 8081
-
-# Run iOS app
-npx expo run:ios
-
-# Check RNGH status in app
-# Look for "RNGH: ✓ enabled" on home screen
-
-# Run Detox tests (when written)
-yarn detox build -c ios.sim.debug
-yarn detox test -c ios.sim.debug tests/SheetScrollableDrag.detox.test.ts
+```sh
+bun run --cwd code/test-app detox:run:ios SheetScrollableDrag
 ```
 
 ---

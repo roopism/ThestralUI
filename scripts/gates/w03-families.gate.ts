@@ -109,12 +109,12 @@ async function inspect(writeApi = false) {
       [...paths.cases, ...paths.stories]
     )
     const aliases = new Map<ts.Symbol, Set<string>>()
-    for (const m of modules.filter((m) => m.subpath === '.'))
+    for (const m of modules)
       for (const symbol of m.exports) {
         const s =
           symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
         const keys = aliases.get(s) ?? new Set<string>()
-        keys.add(m.pkg.name + ':' + symbol.name)
+        keys.add(m.pkg.name + m.subpath.slice(1) + ':' + symbol.name)
         aliases.set(s, keys)
       }
     const tokenNames = new Set<string>()
@@ -152,16 +152,13 @@ async function inspect(writeApi = false) {
         if (binding?.component) components.push(binding)
       }
       if (!components.length) continue
-      const demo = f.doc
-        ? (/^demoName:\s*([^\n]+)/m.exec(has(f.doc))?.[1]?.trim() ?? '')
-        : ''
       const related = (path: string, b: Binding) => {
         if (
           ![...(aliases.get(b.symbol) ?? [])].some((key) => evidence.get(path)?.has(key))
         )
           return false
         if (!titles.has(path)) titles.set(path, scenarioTitles(path))
-        return coversFamily(path, f.id, b.key, demo, titles.get(path)!)
+        return coversFamily(path, f.id, b.key, titles.get(path)!)
       }
       for (const [kind, files, pattern] of [
         ['story', f.stories, storyPattern],
@@ -250,8 +247,7 @@ async function inspect(writeApi = false) {
         platforms.includes('native') &&
         !f.tests.some(
           (t) =>
-            t.startsWith('code/kitchen-sink/e2e/') &&
-            components.some((b) => related(t, b))
+            t.startsWith('code/test-app/e2e/') && components.some((b) => related(t, b))
         )
       )
         report(path, 'T-53-native-scenario', f.id)

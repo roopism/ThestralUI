@@ -220,7 +220,7 @@ test('P-21/P-22 rejects recalibration with padded limits, substituted probe, old
     bad.limits.press.p95FrameMs -= 1
     bad.probes = {
       ...bad.probes,
-      'code/kitchen-sink/perf/FrameActivity.kt': 'd'.repeat(40),
+      'code/test-app/perf/FrameActivity.kt': 'd'.repeat(40),
     }
     expect(() => protectReference({ ...b, probes: bad.probes }, b)).toThrow(/fresh raw/)
     expect(() => replay(dir, bad.probes)).toThrow(/Probe blob/)
@@ -374,7 +374,7 @@ test('W00 CLI fails after a pinned fixture edit in a temporary plain source tree
         encoding: 'utf8',
       })
     expect(run().status).toBe(0)
-    writeFileSync(join(dir, 'code/kitchen-sink/perf/FrameFixture.tsx'), 'changed')
+    writeFileSync(join(dir, 'code/test-app/perf/FrameFixture.tsx'), 'changed')
     const failed = run()
     expect(failed.status).toBe(1)
     expect(failed.stderr).toContain('Probe blob mismatch')

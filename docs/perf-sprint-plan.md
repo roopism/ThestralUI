@@ -11,9 +11,9 @@ All 9 tracks succeeded. None blocked.
 | id | status | what changed | data.ts updated? |
 |---|---|---|---|
 | `tw_opacity_modifier` | shipped | `getSplitStyles.tsx` tw-mode parser handles `bg-blue-500/50` opacity suffixes; strips trailing `/N`, validates base, re-attaches so existing `getTokenForKey` opacity-modifier path applies it (color-mix on web, rgba on native) | yes (partial → full) |
-| `safe-as-value` | shipped | Added `safe` as first-class inset/padding/margin value via `resolveSafeArea.ts` + `.native.ts` + wiring in `propMapper.ts`. Web emits `env(safe-area-inset-*)`; native reads `@thestralui/native/setup-safe-area`. Multi-edge props expand per-side. 5 unit tests + `SafeAreaValue` kitchen-sink usecase | yes (none → full) |
+| `safe-as-value` | shipped | Added `safe` as first-class inset/padding/margin value via `resolveSafeArea.ts` + `.native.ts` + wiring in `propMapper.ts`. Web emits `env(safe-area-inset-*)`; native reads `@thestralui/native/setup-safe-area`. Multi-edge props expand per-side. 5 unit tests + `SafeAreaValue` test app usecase | yes (none → full) |
 | `media-keys-motion` | shipped | `$motionReduce` / `$motionSafe` media keys built in. Web via existing matchMedia pipeline; native `NativeMediaQueryList` subscribes to `AccessibilityInfo.isReduceMotionEnabled` + `reduceMotionChanged`. Registered in `@thestralui/config` with `mediaQueryDefaultActive` for mobile-first SSR | yes (none → full) |
-| `object-fit-image-forwarding` | shipped | `createImage.tsx` writes `objectFit`/`objectPosition` into style on native (RN 0.76+ reads `style.objectFit` natively). `expandStyle` already auto-maps `objectFit→resizeMode` for any styled component on native, so `data.ts` was understating coverage. `ImageObjectFit` kitchen-sink usecase added | yes (web-only → full / partial) |
+| `object-fit-image-forwarding` | shipped | `createImage.tsx` writes `objectFit`/`objectPosition` into style on native (RN 0.76+ reads `style.objectFit` natively). `expandStyle` already auto-maps `objectFit→resizeMode` for any styled component on native, so `data.ts` was understating coverage. `ImageObjectFit` test app usecase added | yes (web-only → full / partial) |
 | `text-overflow-ellipsis-native` | shipped | `$textOverflow="ellipsis"` maps to `numberOfLines={1}` + `ellipsizeMode="tail"` on Text on native. Excluded from `webPropsToSkip.native.ts`; mapping in `getSplitStyles` next to `userSelect→selectable`. `??=` lets explicit user props win | yes (web-only → partial) |
 | `visibility-hidden-native` | shipped | `expandStyle.ts` native branch: `hidden` → `[['opacity',0],['pointerEvents','none']]`, other values stripped. `visibility: true` added to `nonAnimatableViewProps`. `VisibilityCase` smoke test asserts no presses reach hidden box | yes (web-only → partial) |
 | `caret-color-cross-platform` | shipped | `@thestralui/input` `Input.native.tsx` intercepts `$caretColor` and forwards to RN TextInput `cursorColor` (Android) + `selectionColor` (iOS+Android). Same fix to v1 Input. Caller-provided `cursorColor`/`selectionColor` still wins | yes (web-only → partial) |
@@ -103,7 +103,7 @@ The single highest-leverage compiler change: lift the `$group-*` / `$theme-*` in
 | **Heavy page (150)** | **149 ms (13.6x)** | **35-55 ms** | group-hover is the dominant deopt today. `backgroundColor={color}` and `hoverStyle` already extract. 3-4x improvement |
 | Animated spring | 35.5 ms | 30-35 ms | `animation=` must remain deopted; tiny win possible. Genuine animation-runtime overhead, out of scope |
 
-**Risk + migration:** Real `$group-` usage in source (not types/dist) is concentrated in bench + kitchen-sink + core runtime. UI library packages don't actively use `$group-` in src — only generated `.d.ts`. Consumer apps using `$group-` see identical visual behaviour; just emitted at build time. Single risk = `untilMeasured` interaction (covered by deopt above).
+**Risk + migration:** Real `$group-` usage in source (not types/dist) is concentrated in bench + test app + core runtime. UI library packages don't actively use `$group-` in src — only generated `.d.ts`. Consumer apps using `$group-` see identical visual behaviour; just emitted at build time. Single risk = `untilMeasured` interaction (covered by deopt above).
 
 ### Implementation order
 
@@ -156,7 +156,7 @@ Lean variant is `ssrSafe` by construction (no className-strategy switch, no anim
 
 ### Go/no-go criteria
 
-- **Go**: lean variant reduces simple-mount + rich-mount runtime cost by ≥40% in the bench, with zero hydration mismatch warnings in dev, with all existing kitchen-sink tests still passing.
+- **Go**: lean variant reduces simple-mount + rich-mount runtime cost by ≥40% in the bench, with zero hydration mismatch warnings in dev, with all existing library integration tests still passing.
 - **No-go**: any hook-count instability per instance (React errors), any SSR mismatch on a ThestralUI Provider config, or <20% measured win (in which case the static-skip analysis is too narrow).
 
 ## Bench publish plan
@@ -187,7 +187,7 @@ Ranked by (expected benchmark impact) / (engineering cost). Numbers in parens ar
 ## Open questions / risks
 
 - **Dynamic `group={someProp}` semantics.** v1 keeps the runtime path. If consumers expect a static name and `someProp` resolves to a literal at build time, we miss extraction. Worth a one-pass propagation in babel before deciding to deopt.
-- **Container-name collisions across files.** `container-name: row` in one file leaks into others with `group="row"`. Spec is fine because that's the existing runtime behaviour — but worth a kitchen-sink test asserting cross-file group naming.
+- **Container-name collisions across files.** `container-name: row` in one file leaks into others with `group="row"`. Spec is fine because that's the existing runtime behaviour — but worth a test-app integration test asserting cross-file group naming.
 - **`untilMeasured` interaction.** The deopt is identified, but the test isn't written yet — add as part of Track 1.
 - **Lean-variant SSR.** Lean is `ssrSafe` by construction but a ThestralUI Provider that switches themes mid-tree must NOT be inside a lean subtree. Need a build-time guard at `styled()` time: if any ancestor styled definition declares `theme: ...`, force `lean: false` for descendants. Otherwise hydration is silent breakage.
 - **Native compiler tests.** No native compiler test fixture exists today equivalent to `babel.web.test.tsx`. Native work needs that scaffolding first or it's all-runtime-validated.

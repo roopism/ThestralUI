@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { apkIdentity } from './identity'
 
-export const appId = 'com.thestralui.thestraluikitchensink'
+export const appId = 'com.thestralui.thestraluitestapp'
 export const abi = process.arch === 'arm64' ? 'arm64-v8a' : 'x86_64'
 const source = resolve(import.meta.dir, '../..')
 function packageHash(dir: string) {
@@ -35,16 +35,26 @@ function packageHash(dir: string) {
 }
 
 // The two disposable release builds use the same measured screen and native event probe.
-export function buildKitchen(root: string, apk: string) {
-  const kitchen = join(root, 'code/kitchen-sink'),
-    android = join(kitchen, 'android')
+export function buildTestApp(root: string, apk: string) {
+  // The parent and candidate can use different workspace names for the same probe.
+  const apps = readdirSync(join(root, 'code')).filter((name) =>
+    existsSync(join(root, 'code', name, 'perf/low-end-budget.json'))
+  )
+  assert.equal(apps.length, 1, 'Expected one native timing app')
+  const testApp = join(root, 'code', apps[0]!),
+    android = join(testApp, 'android')
+  const manifestPath = join(testApp, 'app.json')
+  const app = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  app.expo.android.package = appId
+  writeFileSync(manifestPath, JSON.stringify(app))
+
   const env = { ...process.env, CI: '1', NODE_ENV: 'production', EXPO_NO_TELEMETRY: '1' }
   const run = (cmd: string, args: string[], cwd: string) =>
     execFileSync(cmd, args, { cwd, env, stdio: 'inherit' })
-  const perf = join(kitchen, 'perf')
+  const perf = join(testApp, 'perf')
   mkdirSync(perf, { recursive: true })
   for (const file of ['FrameActivity.kt', 'FrameFixture.tsx', 'entry.js']) {
-    const src = join(source, 'code/kitchen-sink/perf', file)
+    const src = join(source, 'code/test-app/perf', file)
     if (src !== join(perf, file)) cpSync(src, join(perf, file))
   }
   run(
@@ -57,7 +67,7 @@ export function buildKitchen(root: string, apk: string) {
       '--skip-dependency-update',
       'react,react-native',
     ],
-    kitchen
+    testApp
   )
   const main = join(android, 'app/src/main')
   cpSync(
@@ -74,8 +84,8 @@ export function buildKitchen(root: string, apk: string) {
       '<activity android:name=".FrameActivity" android:exported="true" android:theme="@style/AppTheme" /></application>'
     )
   )
-  // Expo resolves its production entry from kitchen-sink's package manifest.
-  writeFileSync(join(kitchen, 'index.js'), "require('./perf/entry')\n")
+  // Expo resolves its production entry from test-app's package manifest.
+  writeFileSync(join(testApp, 'index.js'), "require('./perf/entry')\n")
   const mirror = join(source, 'scripts/native-lanes/android-macos.gradle')
   const mac =
     process.platform === 'darwin' && existsSync(mirror) ? ['--init-script', mirror] : []
@@ -136,7 +146,7 @@ export function buildRevision(ref: string, apk: string) {
     ]) {
       execFileSync('bun', args, { cwd: root, stdio: 'inherit' })
     }
-    return { commit, ...buildKitchen(root, apk) }
+    return { commit, ...buildTestApp(root, apk) }
   } finally {
     rmSync(temp, { recursive: true, force: true })
   }

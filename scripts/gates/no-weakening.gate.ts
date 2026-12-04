@@ -8,7 +8,7 @@ import type { Gate } from './run'
 
 const source = /\.[cm]?[jt]sx?$/
 const protectedPath =
-  /^code\/(?:comparisons\/|kitchen-sink(?:-go)?\/flows\/)|\/\.maestro\/|^(?:scripts|gates|\.github|\.githooks|\.husky)\/|(?:^|\/)(?:__tests__|tests?|e2e|rules|baselines?|screenshots|__snapshots__)\/|\.(?:spec|test(?:-d)?)\.|(?:baseline|budget|ceiling|threshold|roster|\.detoxrc|(?:playwright|jest|vitest).*config|release-evidence)|(?:^|\/)(?:\.node-version|\.ox(?:lint|fmt)rc\.jsonc?|tsconfig\.json|package\.json|bun\.lock)$/i
+  /^code\/(?:comparisons\/|test-app(?:-go)?\/flows\/)|\/\.maestro\/|^(?:scripts|gates|\.github|\.githooks|\.husky)\/|(?:^|\/)(?:__tests__|tests?|e2e|rules|baselines?|screenshots|__snapshots__)\/|\.(?:spec|test(?:-d)?)\.|(?:baseline|budget|ceiling|threshold|roster|\.detoxrc|(?:playwright|jest|vitest).*config|release-evidence)|(?:^|\/)(?:\.node-version|\.ox(?:lint|fmt)rc\.jsonc?|tsconfig\.json|package\.json|bun\.lock)$/i
 const suppression =
   /(?:eslint|oxlint)-disable|@ts-(?:expect-error|ignore|nocheck)|(?:istanbul|v8|c8|coverage)\s+ignore|prettier-ignore|oxfmt-ignore/
 const exceptionFile = /^gates\/baselines\/(.+)\.json$/

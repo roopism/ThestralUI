@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  test_container_app_path: code/kitchen-sink
+  test_container_app_path: code/test-app
   # Increment this to force a fresh Android build (invalidates Redis KV cache)
   android_cache_version: v5
 
@@ -102,7 +102,7 @@ jobs:
   build-ios:
     name: Build iOS App
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    uses: ./.github/workflows/build-ios-kitchensink-app.yml
+    uses: ./.github/workflows/build-ios-test-app.yml
     with:
       configuration: Debug
     secrets: inherit
@@ -172,7 +172,7 @@ jobs:
         if: env.SKIP_IOS_TESTS != 'true'
         uses: ./.github/actions/install
         with:
-          workspace-focus: '@thestralui/kitchen-sink'
+          workspace-focus: '@thestralui/test-app'
 
       - name: Install tooling
         if: env.SKIP_IOS_TESTS != 'true'
@@ -238,7 +238,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           APP_PATH="${{ needs.build-ios.outputs.built-app-path }}"
-          BUNDLE_ID="com.thestralui.thestraluikitchensink"
+          BUNDLE_ID="com.thestralui.thestraluitestapp"
 
           for attempt in 1 2 3; do
             echo "Install attempt $attempt/3..."
@@ -275,7 +275,7 @@ jobs:
       - name: Run iOS Detox Tests
         if: env.SKIP_IOS_TESTS != 'true'
         env:
-          DETOX_IOS_APP_PATH: build/Build/Products/Debug-iphonesimulator/thestraluikitchensink.app
+          DETOX_IOS_APP_PATH: build/Build/Products/Debug-iphonesimulator/thestraluitestapp.app
           W07_DETOX_REPORT: ${{ runner.temp }}/detox-ios.json
         run: |
           bun ../../scripts/gates/test-reports.gate.ts capture "$W07_DETOX_REPORT"
@@ -322,7 +322,7 @@ jobs:
     timeout-minutes: 45
     outputs:
       android-cache-key: ${{ steps.final-cache-key.outputs.cache_key }}
-      android-path: code/kitchen-sink/android
+      android-path: code/test-app/android
       fingerprint: ${{ steps.calculate-fingerprint.outputs.fingerprint || steps.get-fingerprint-from-cache.outputs.fingerprint }}
     steps:
       - name: Free Disk Space
@@ -346,7 +346,7 @@ jobs:
         id: calculate-pre-fingerprint
         env:
           # Include cache version to allow manual cache busting
-          PRE_FINGERPRINT_HASH: ${{ hashFiles('bun.lock', 'code/kitchen-sink/app.json', 'code/kitchen-sink/plugins/**', 'code/kitchen-sink/android-init.gradle', 'code/kitchen-sink/fingerprint.config.js', 'packages/vxrn/expo-plugin.cjs') }}-${{ env.android_cache_version }}
+          PRE_FINGERPRINT_HASH: ${{ hashFiles('bun.lock', 'code/test-app/app.json', 'code/test-app/plugins/**', 'code/test-app/android-init.gradle', 'code/test-app/fingerprint.config.js', 'packages/vxrn/expo-plugin.cjs') }}-${{ env.android_cache_version }}
         run: |
           echo "Pre-fingerprint hash: $PRE_FINGERPRINT_HASH"
           echo "pre_fingerprint_hash=$PRE_FINGERPRINT_HASH" >> $GITHUB_OUTPUT
@@ -357,10 +357,10 @@ jobs:
           KV_STORE_REDIS_REST_URL: ${{ secrets.KV_STORE_REDIS_REST_URL }}
           KV_STORE_REDIS_REST_TOKEN: ${{ secrets.KV_STORE_REDIS_REST_TOKEN }}
         run: |
-          FINGERPRINT_FROM_CACHE=$(curl -s "$KV_STORE_REDIS_REST_URL/get/android-thestraluikitchensink-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN" | jq -r '.result')
+          FINGERPRINT_FROM_CACHE=$(curl -s "$KV_STORE_REDIS_REST_URL/get/android-thestraluitestapp-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN" | jq -r '.result')
 
           if [ "$FINGERPRINT_FROM_CACHE" != "null" ]; then
-            curl -s -X POST "$KV_STORE_REDIS_REST_URL/EXPIRE/android-thestraluikitchensink-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}/2592000" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN"
+            curl -s -X POST "$KV_STORE_REDIS_REST_URL/EXPIRE/android-thestraluitestapp-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}/2592000" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN"
             echo "Fingerprint from cache: $FINGERPRINT_FROM_CACHE"
             echo "fingerprint=$FINGERPRINT_FROM_CACHE" >> $GITHUB_OUTPUT
           else
@@ -373,7 +373,7 @@ jobs:
         if: ${{ steps.get-fingerprint-from-cache.outputs.fingerprint != 'null' }}
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: code/kitchen-sink/android
+          path: code/test-app/android
           key: android-detox-${{ env.android_cache_version }}-${{ steps.get-fingerprint-from-cache.outputs.fingerprint }}
           lookup-only: true
 
@@ -381,7 +381,7 @@ jobs:
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
         uses: ./.github/actions/install
         with:
-          workspace-focus: '@thestralui/kitchen-sink'
+          workspace-focus: '@thestralui/test-app'
 
       - name: Setup Java
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
@@ -401,19 +401,19 @@ jobs:
 
       - name: Prebuild Android
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         run: |
           bunx expo prebuild --platform android --clean
 
       - name: Setup Detox Test Infrastructure
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         run: bash scripts/prepare-detox-android.sh
 
       - name: Calculate Fingerprint
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
         id: calculate-fingerprint
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         run: |
           FINGERPRINT=$(bunx @expo/fingerprint fingerprint:generate --platform android | jq -r '.hash')
           if [ -z "$FINGERPRINT" ]; then
@@ -429,14 +429,14 @@ jobs:
           KV_STORE_REDIS_REST_URL: ${{ secrets.KV_STORE_REDIS_REST_URL }}
           KV_STORE_REDIS_REST_TOKEN: ${{ secrets.KV_STORE_REDIS_REST_TOKEN }}
         run: |
-          curl -s -X POST "$KV_STORE_REDIS_REST_URL/SETEX/android-thestraluikitchensink-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}/2592000/${{ steps.calculate-fingerprint.outputs.fingerprint }}" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN"
+          curl -s -X POST "$KV_STORE_REDIS_REST_URL/SETEX/android-thestraluitestapp-fingerprint-from-pre-hash-${{ steps.calculate-pre-fingerprint.outputs.pre_fingerprint_hash }}/2592000/${{ steps.calculate-fingerprint.outputs.fingerprint }}" -H "Authorization: Bearer $KV_STORE_REDIS_REST_TOKEN"
 
       - name: Check If Build Already Exists (with new fingerprint)
         if: ${{ !steps.android-cache-check.outputs.cache-hit }}
         id: android-cache-check-new
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: code/kitchen-sink/android
+          path: code/test-app/android
           key: android-detox-${{ env.android_cache_version }}-${{ steps.calculate-fingerprint.outputs.fingerprint }}
           lookup-only: true
 
@@ -453,7 +453,7 @@ jobs:
 
       - name: Build Android App (Debug + Test APKs)
         if: ${{ !steps.android-cache-check.outputs.cache-hit && !steps.android-cache-check-new.outputs.cache-hit }}
-        working-directory: code/kitchen-sink
+        working-directory: code/test-app
         env:
           # Limit Gradle memory to avoid OOM on free runners
           GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m -XX:+HeapDumpOnOutOfMemoryError'
@@ -465,7 +465,7 @@ jobs:
         if: ${{ !steps.android-cache-check.outputs.cache-hit && !steps.android-cache-check-new.outputs.cache-hit }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: code/kitchen-sink/android
+          path: code/test-app/android
           key: android-detox-${{ env.android_cache_version }}-${{ steps.calculate-fingerprint.outputs.fingerprint }}
 
       - name: Set Final Cache Key
@@ -527,7 +527,7 @@ jobs:
       - name: Install Dependencies
         uses: ./.github/actions/install
         with:
-          workspace-focus: '@thestralui/kitchen-sink'
+          workspace-focus: '@thestralui/test-app'
 
       - name: Setup Java
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
@@ -554,9 +554,8 @@ jobs:
           arch: x86_64
           profile: pixel_4
           avd-name: test
-          # 4G ram + 1G heap (was 2G/512M) - the kitchen-sink JS bundle eagerly imports
-          # all 192 test cases, so first launch under software graphics needs more headroom
-          # to let the main looper idle within AndroidX's 45s startActivitySync timeout.
+          # Allow the main looper to idle within AndroidX's 45s startActivitySync
+          # timeout when the emulator first launches the harness under software graphics.
           ram-size: 4096M
           heap-size: 1024M
           disk-size: 4G
@@ -564,7 +563,7 @@ jobs:
           emulator-boot-timeout: 600
           disable-animations: true
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          working-directory: code/kitchen-sink
+          working-directory: code/test-app
           script: |
             # Free up memory before tests
             sudo swapoff -a || true

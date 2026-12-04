@@ -62,18 +62,19 @@ test('S-12 rejects cross-workspace relative imports', async () => {
   )
 })
 
-test('S-13 rejects fixture, demo and story imports from production', async () => {
+test('S-13 rejects fixture, test app and story imports from production', async () => {
   await assertViolation(
     'S-13',
     {
       ...clean,
+      'code/test-app/package.json': '{"name":"@thestralui/test-app"}',
       [foundation + '/src/example.test.ts']: "import './__fixtures__/item'",
     },
     {
       [source]:
-        "export * from './__fixtures__/item'; import '@thestralui/demos'; import './button.stories'",
+        "export * from './__fixtures__/item'; import '@thestralui/test-app'; import './button.stories'",
     },
-    /__fixtures__[\s\S]*@thestralui\/demos[\s\S]*button\.stories/
+    /__fixtures__[\s\S]*@thestralui\/test-app[\s\S]*button\.stories/
   )
 })
 
