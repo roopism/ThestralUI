@@ -32,7 +32,7 @@ import { SHEET_OVERLAY_MARKER } from './constants'
 import { getGestureHandlerState } from './gestureState'
 import { SheetDragSurface } from './SheetDragSurface'
 import { getStableViewportHeight } from './stableViewportHeight'
-import { GestureSheetProvider } from './GestureSheetContext'
+import { SheetPanGestureRefContext } from './GestureSheetContext'
 import { resisted } from './helpers'
 import {
   getKeyboardAdjustedSheetY,
@@ -254,13 +254,25 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
     // animation; while open use the live frameSize.
     const effectiveFrameSize = open ? frameSize : stableFrameSize.current || frameSize
 
-    const positions = React.useMemo(
-      () =>
-        snapPoints.map((point) =>
-          getYPositions(snapPointsMode, point, effScreenSize, effectiveFrameSize)
-        ),
-      [effScreenSize, effectiveFrameSize, snapPoints, snapPointsMode]
-    )
+    const [positions, snapPointWarnings] = React.useMemo(() => {
+      const warnings: (() => void)[] = []
+      const positions = snapPoints.map((point) => {
+        const result = resolveSnapPoint(
+          snapPointsMode,
+          point,
+          effScreenSize,
+          effectiveFrameSize
+        )
+        if (typeof result === 'number') return result
+        warnings.push(result)
+        return 0
+      })
+      return [positions, warnings] as const
+    }, [effScreenSize, effectiveFrameSize, snapPoints, snapPointsMode])
+
+    React.useEffect(() => {
+      for (const warn of snapPointWarnings) warn()
+    }, [snapPointWarnings])
 
     const [isDragging, setIsDragging_] = React.useState(false)
 
@@ -672,7 +684,6 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
 
     const disableDrag = props.disableDrag ?? controller?.disableDrag
     const themeName = useThemeName()
-    const [blockPan, setBlockPan] = React.useState(false)
 
     // the drag surface turns this into a PanResponder. it is built here because
     // the handlers close over the sheet's live drag state and the scroll bridge.
@@ -1104,13 +1115,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
             keyboardStableFrameHeight={keyboardStableFrameHeight}
             setHasScrollView={setHasScrollView}
           >
-            <GestureSheetProvider
-              isDragging={isDragging}
-              blockPan={blockPan}
-              setBlockPan={setBlockPan}
-              panGesture={panGesture}
-              panGestureRef={panGestureRef}
-            >
+            <SheetPanGestureRefContext.Provider value={panGestureRef}>
               <SheetAnimatedPositionContext.Provider value={animatedPositionValue}>
                 <SheetOverlayLayerContext.Provider value>
                   <AnimatePresence custom={{ open }}>
@@ -1164,7 +1169,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
                   </SheetDragSurface>
                 </AnimatedView>
               </SheetAnimatedPositionContext.Provider>
-            </GestureSheetProvider>
+            </SheetPanGestureRefContext.Provider>
           </SheetProvider>
         </ParentSheetContext.Provider>
       </LayoutMeasurementController>
@@ -1279,7 +1284,7 @@ function partitionSheetChildren(children: React.ReactNode) {
   return [overlayChildren, animatedChildren] as const
 }
 
-function getYPositions(
+function resolveSnapPoint(
   mode: SnapPointsMode,
   point: string | number,
   screenSize?: number,
@@ -1297,36 +1302,53 @@ function getYPositions(
     return point === 0 ? screenSize : screenSize - Math.min(screenSize, frameSize)
   }
 
-  const invalid = (message: string) => {
-    console.warn(
-      formatDiagnostic(
-        'THESTRALUI_SHEET_SNAP_POINT',
-        'Sheet',
-        message,
-        mixed
-          ? 'Use "fit", a pixel number, or a percentage such as "50%"'
-          : 'Use a numeric percentage such as 50',
-        'snapPoint',
-        point
+  if (mixed) {
+    if (typeof point === 'string' && point.endsWith('%')) {
+      const position = getPercentPosition(point.slice(0, -1), screenSize)
+      if (position === null)
+        return () =>
+          console.warn(
+            formatDiagnostic(
+              'THESTRALUI_SHEET_SNAP_POINT',
+              'Sheet',
+              'snapPoints contains an invalid percentage string',
+              'Use "fit", a pixel number, or a percentage such as "50%"',
+              'snapPoint',
+              point
+            )
+          )
+      return position
+    }
+    return () =>
+      console.warn(
+        formatDiagnostic(
+          'THESTRALUI_SHEET_SNAP_POINT',
+          'Sheet',
+          'snapPoints contains an unsupported mixed-mode value',
+          'Use "fit", a pixel number, or a percentage such as "50%"',
+          'snapPoint',
+          point
+        )
       )
-    )
-    return 0
   }
 
-  let percent = point
-  if (mixed) {
-    if (typeof point !== 'string' || !point.endsWith('%')) {
-      return invalid('snapPoints contains an unsupported mixed-mode value')
-    }
-    percent = point.slice(0, -1)
-  }
-  const pct = Math.min(100, Math.max(0, Number(percent))) / 100
-  if (Number.isNaN(pct)) {
-    return invalid(
-      mixed
-        ? 'snapPoints contains an invalid percentage string'
-        : 'snapPoints contains a value that cannot be converted to a percentage'
-    )
-  }
-  return Math.round(screenSize - pct * screenSize)
+  const position = getPercentPosition(point, screenSize)
+  if (position === null)
+    return () =>
+      console.warn(
+        formatDiagnostic(
+          'THESTRALUI_SHEET_SNAP_POINT',
+          'Sheet',
+          'snapPoints contains a value that cannot be converted to a percentage',
+          'Use a numeric percentage such as 50',
+          'snapPoint',
+          point
+        )
+      )
+  return position
+}
+
+function getPercentPosition(point: string | number, screenSize: number) {
+  const percent = Math.min(100, Math.max(0, Number(point))) / 100
+  return Number.isNaN(percent) ? null : Math.round(screenSize - percent * screenSize)
 }

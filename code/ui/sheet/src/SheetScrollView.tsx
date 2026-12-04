@@ -10,7 +10,7 @@ import type { ScrollViewRef } from '@thestralui/scroll-view'
 import { ScrollView } from '@thestralui/scroll-view'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import React, { useEffect, useRef, useState } from 'react'
-import { useGestureSheetContext } from './GestureSheetContext'
+import { SheetPanGestureRefContext } from './GestureSheetContext'
 import { getGestureHandlerState, isGestureHandlerEnabled } from './gestureState'
 import { useSheetContext } from './SheetContext'
 import type { SheetScopedProps } from './types'
@@ -54,7 +54,7 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
     const context = useSheetContext(scope)
     if (context.onlyShowContainer)
       throw new Error('Custom Sheet scrolling requires a custom Sheet')
-    const gestureContext = useGestureSheetContext()
+    const panGestureRef = React.useContext(SheetPanGestureRefContext)
     const { scrollBridge, setHasScrollView, hasFit, screenSize } = context
     const keyboardOccludedHeight = Math.max(0, context.keyboardOccludedHeight || 0)
     // OR a LIVE DOM check: context.isKeyboardVisible (React state) lags the
@@ -109,7 +109,6 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
       keyboardFrozenOverride,
     ]
 
-    const panGestureRef = gestureContext?.panGestureRef
     const { enabled, ScrollView: RNGHScrollView } = getGestureHandlerState()
     const nativeScroll = enabled && RNGHScrollView && panGestureRef
     const Component = nativeScroll ? (RNGHScrollView as typeof ScrollView) : ScrollView
