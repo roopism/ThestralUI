@@ -1,105 +1,70 @@
-import { useState } from 'react'
-import { ToggleGroup, XGroup, YStack, Text } from 'thestralui'
-import { Button } from '../components/Button'
 import { AlignLeft, AlignCenter, AlignRight } from '@thestralui/local-icons'
+import { useState } from 'react'
+import { Button, Text, ToggleGroup, XGroup, YStack } from 'thestralui'
 
-/**
- * Tests two patterns of combining ToggleGroup + XGroup:
- *
- * Pattern A: XGroup.Item wraps ToggleGroup.Item
- * - XGroup provides border radius management
- * - ToggleGroup.Item handles toggle logic
- * - Radius styles should flow from XGroup.Item to ToggleGroup.Item
- *
- * Pattern B: ToggleGroup.Item asChild wraps XGroup.Item
- * - ToggleGroup.Item uses asChild to delegate rendering to XGroup.Item
- * - XGroup.Item wraps Button which renders the visual element
- * - Press events must flow from ToggleGroup.Item through XGroup.Item to Button
- */
-export function ToggleGroupXGroupCase() {
-  const [patternAValue, setPatternAValue] = useState<string>('')
-  const [patternBValue, setPatternBValue] = useState<string>('')
+const alignmentOptions = [
+  { value: 'left', label: 'Left', icon: AlignLeft },
+  { value: 'center', label: 'Center', icon: AlignCenter },
+  { value: 'right', label: 'Right', icon: AlignRight },
+]
+
+function AlignmentPicker({ pattern }: { pattern: 'a' | 'b' }) {
+  const [alignment, select] = useState('')
+  const prefix = `pattern-${pattern}`
+  const title =
+    pattern === 'a'
+      ? 'Pattern A: XGroup.Item wraps ToggleGroup.Item'
+      : 'Pattern B: ToggleGroup.Item asChild wraps XGroup.Item'
 
   return (
-    <YStack gap="8" p="4">
-      {/* Pattern A: XGroup.Item > ToggleGroup.Item */}
-      <YStack gap="2">
-        <Text>Pattern A: XGroup.Item wraps ToggleGroup.Item</Text>
-        <Text fontSize="2" color="color-10">
-          value: {patternAValue || 'none'}
-        </Text>
-        <ToggleGroup
-          type="single"
-          value={patternAValue}
-          onValueChange={setPatternAValue}
-          testID="pattern-a-toggle-group"
-        >
-          <XGroup rounded="10" testID="pattern-a-xgroup">
-            <XGroup.Item>
-              <ToggleGroup.Item
-                value="left"
-                aria-label="Left"
-                testID="pattern-a-left"
-                borderRadius="10"
-              >
-                <AlignLeft size={16} />
-              </ToggleGroup.Item>
-            </XGroup.Item>
-            <XGroup.Item>
-              <ToggleGroup.Item
-                value="center"
-                aria-label="Center"
-                testID="pattern-a-center"
-                borderRadius="10"
-              >
-                <AlignCenter size={16} />
-              </ToggleGroup.Item>
-            </XGroup.Item>
-            <XGroup.Item>
-              <ToggleGroup.Item
-                value="right"
-                aria-label="Right"
-                testID="pattern-a-right"
-                borderRadius="10"
-              >
-                <AlignRight size={16} />
-              </ToggleGroup.Item>
-            </XGroup.Item>
-          </XGroup>
-        </ToggleGroup>
-      </YStack>
+    <YStack gap="2">
+      <Text>{title}</Text>
+      <Text fontSize="2" color="color-10">
+        value: {alignment || 'none'}
+      </Text>
+      <ToggleGroup
+        aria-label={title}
+        testID={`${prefix}-toggle-group`}
+        type="single"
+        value={alignment}
+        onValueChange={select}
+      >
+        <XGroup testID={`${prefix}-xgroup`} rounded="10">
+          {alignmentOptions.map(({ value, label, icon: Icon }) => {
+            const id = `${prefix}-${value}`
+            if (pattern === 'b') {
+              return (
+                <ToggleGroup.Item key={value} asChild value={value} aria-label={label}>
+                  <XGroup.Item>
+                    <Button testID={id} aria-label={label} icon={Icon} />
+                  </XGroup.Item>
+                </ToggleGroup.Item>
+              )
+            }
+            return (
+              <XGroup.Item key={value}>
+                <ToggleGroup.Item
+                  value={value}
+                  testID={id}
+                  aria-label={label}
+                  borderRadius="10"
+                >
+                  <Icon size={16} />
+                </ToggleGroup.Item>
+              </XGroup.Item>
+            )
+          })}
+        </XGroup>
+      </ToggleGroup>
+    </YStack>
+  )
+}
 
-      {/* Pattern B: ToggleGroup.Item asChild > XGroup.Item > Button */}
-      <YStack gap="2">
-        <Text>Pattern B: ToggleGroup.Item asChild wraps XGroup.Item</Text>
-        <Text fontSize="2" color="color-10">
-          value: {patternBValue || 'none'}
-        </Text>
-        <ToggleGroup
-          type="single"
-          value={patternBValue}
-          onValueChange={setPatternBValue}
-          testID="pattern-b-toggle-group"
-        >
-          <XGroup rounded="10" testID="pattern-b-xgroup">
-            <ToggleGroup.Item value="left" aria-label="Left" asChild>
-              <XGroup.Item>
-                <Button testID="pattern-b-left" icon={AlignLeft} />
-              </XGroup.Item>
-            </ToggleGroup.Item>
-            <ToggleGroup.Item value="center" aria-label="Center" asChild>
-              <XGroup.Item>
-                <Button testID="pattern-b-center" icon={AlignCenter} />
-              </XGroup.Item>
-            </ToggleGroup.Item>
-            <ToggleGroup.Item value="right" aria-label="Right" asChild>
-              <XGroup.Item>
-                <Button testID="pattern-b-right" icon={AlignRight} />
-              </XGroup.Item>
-            </ToggleGroup.Item>
-          </XGroup>
-        </ToggleGroup>
-      </YStack>
+export function ToggleGroupXGroupCase() {
+  return (
+    <YStack gap="8" padding="4">
+      <AlignmentPicker pattern="a" />
+      <AlignmentPicker pattern="b" />
     </YStack>
   )
 }

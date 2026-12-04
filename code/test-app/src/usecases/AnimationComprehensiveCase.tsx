@@ -157,7 +157,11 @@ const probes: Probe[] = [
     id: '12',
     label: 'Tint text',
     render: (level, target) => (
-      <Text testID={target} transition="quick" color={level ? 'red-600' : 'blue-600'}>
+      <Text
+        testID={target}
+        transition="quick"
+        color={level ? 'red-700 dark:red-300' : 'blue-700 dark:blue-300'}
+      >
         Sample text
       </Text>
     ),

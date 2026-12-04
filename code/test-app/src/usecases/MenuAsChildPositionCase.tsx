@@ -1,21 +1,20 @@
-import { Button, Menu, YStack } from 'thestralui'
+import { Button, Menu, XStack } from 'thestralui'
 
 export function MenuAsChildPositionCase() {
+  const trigger = <Button testID="menu-trigger-button">Actions</Button>
   return (
-    <YStack p="4" gap="4">
+    <XStack alignItems="center" gap="3">
+      <Button testID="reference-button">Reference</Button>
       <Menu placement="bottom-start">
-        <Menu.Trigger asChild>
-          <Button testID="menu-trigger-button">Choose a location</Button>
-        </Menu.Trigger>
+        <Menu.Trigger asChild>{trigger}</Menu.Trigger>
         <Menu.Portal>
-          <Menu.Content>
-            <Menu.Item textValue="Archive">
-              <Menu.ItemTitle>Archive</Menu.ItemTitle>
+          <Menu.Content aria-label="Record actions">
+            <Menu.Item textValue="Inspect">
+              <Menu.ItemTitle>Inspect</Menu.ItemTitle>
             </Menu.Item>
           </Menu.Content>
         </Menu.Portal>
       </Menu>
-      <Button testID="reference-button">Compare position</Button>
-    </YStack>
+    </XStack>
   )
 }

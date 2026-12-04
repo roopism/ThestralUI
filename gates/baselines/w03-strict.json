@@ -17729,30 +17729,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5ff46bef50002150185c70f3ae09cd09c56182a2dd44c4915ee6c74678b6a01a",
-      "path": "code/test-app/src/components/TimedRender.tsx",
-      "rule": "TS7006",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Parameter 'props' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3591feb96a03991d1cabb06debd633302680667886681ca21204b4d023bb1757",
-      "path": "code/test-app/src/usecases/Benchmark.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'name' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4825edc8c548344bdb303e74b5b9556f9d6b8686a351b1f0e2c7e82dadcd2e3f",
-      "path": "code/test-app/src/usecases/Benchmark.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'children' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5c44150cab336f6e06d701add0c9d041a8c99b4d45f9325c1cf398e7db136601",
       "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",

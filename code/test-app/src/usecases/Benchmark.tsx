@@ -1,83 +1,46 @@
-import React from 'react'
-import { Button, StyleSheet, View } from 'react-native'
-import { View as ThestralUIView, Text, styled } from 'thestralui'
+import { useState } from 'react'
+import { StyleSheet, View as NativeView } from 'react-native'
+import { Button, Text, View, XStack, YStack, styled } from 'thestralui'
 import { TimedRender } from '../components/TimedRender'
 
-export const Benchmark = () => {
-  return (
-    <>
-      <ThestralUIView
-        // debug="verbose"
-        style={[{ backgroundColor: 'red', width: 100, height: 100 }]}
-      />
-      <BenchStyled />
-    </>
-  )
-}
-
-const BenchStyled = () => {
-  return (
-    <>
-      <BenchRN />
-      <BenchLibrary />
-    </>
-  )
-}
-
-const StyledView = styled(ThestralUIView, {
-  backgroundColor: 'red',
+const cell = {
+  width: 20,
   paddingTop: 5,
   paddingBottom: 5,
-  width: 20,
-})
+  backgroundColor: 'red',
+} as const
+const nativeStyles = StyleSheet.create({ cell })
+const StyledCell = styled(View, cell)
+const samples = Array.from({ length: 1000 }, (_, index) => index)
 
-const BenchmarkFrame = ({ name, children }) => {
-  const [x, setX] = React.useState(0)
-
+function MountSample({ native }: { native: boolean }) {
+  const [run, setRun] = useState(0)
   return (
-    <>
-      <>
-        <Text style={{ marginTop: 20 }}>{name}</Text>
-        <Text>run: {x}</Text>
-        <Button title="Go" onPress={() => setX(Math.random())} />
-      </>
-
-      <TimedRender key={x}>{children}</TimedRender>
-    </>
+    <YStack>
+      <Text>{native ? 'rn' : 'thestralui'}</Text>
+      <Text>run: {run}</Text>
+      <Button onPress={() => setRun(run + 1)}>Go</Button>
+      <TimedRender key={run}>
+        <XStack>
+          {samples.map((id) =>
+            native ? (
+              <NativeView key={id} style={nativeStyles.cell} />
+            ) : (
+              <StyledCell key={id} />
+            )
+          )}
+        </XStack>
+      </TimedRender>
+    </YStack>
   )
 }
 
-const iterArr = new Array(1000).fill(0)
-
-const BenchLibrary = () => {
+export function Benchmark() {
   return (
-    <BenchmarkFrame name="thestralui">
-      <View style={{ flexDirection: 'row' }}>
-        {iterArr.map((_, i) => (
-          <StyledView key={i} />
-        ))}
-      </View>
-    </BenchmarkFrame>
-  )
-}
-
-const styles = StyleSheet.create({
-  style: {
-    backgroundColor: 'red',
-    paddingTop: 5,
-    paddingBottom: 5,
-    width: 20,
-  },
-})
-
-const BenchRN = () => {
-  return (
-    <BenchmarkFrame name="rn">
-      <View style={{ flexDirection: 'row' }}>
-        {iterArr.map((_, i) => (
-          <View style={styles.style} key={i} />
-        ))}
-      </View>
-    </BenchmarkFrame>
+    <YStack>
+      <View width={100} height={100} backgroundColor="red" />
+      <MountSample native />
+      <MountSample native={false} />
+    </YStack>
   )
 }

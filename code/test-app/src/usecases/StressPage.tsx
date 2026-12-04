@@ -1,6 +1,7 @@
 import { timer } from '@thestralui/timer'
 import { useEffect, useState } from 'react'
 import {
+  Button,
   Card,
   H1,
   H2,
@@ -16,7 +17,6 @@ import {
   YStack,
   styled,
 } from 'thestralui'
-import { Button } from '../components/Button'
 
 const profile =
   typeof window !== 'undefined' &&
@@ -30,10 +30,10 @@ const Section = styled(Card, {
   borderRadius: '4',
   borderWidth: 1,
   borderColor: 'border-color',
-  bg: 'background',
+  backgroundColor: 'background',
   boxShadow: '0 2px 4px shadow-color',
   variants: {
-    emphasis: { true: { bg: 'blue-100', borderColor: 'blue-300' } },
+    emphasis: { true: { backgroundColor: 'blue-100', borderColor: 'blue-300' } },
     density: {
       tight: { padding: '2' },
       normal: { padding: '4' },
@@ -47,15 +47,15 @@ const Flag = styled(View, {
   borderRadius: '10',
   variants: {
     state: {
-      ready: { bg: 'green-200' },
-      review: { bg: 'orange-200' },
-      held: { bg: 'red-200' },
+      ready: { backgroundColor: 'green-200' },
+      review: { backgroundColor: 'orange-200' },
+      held: { backgroundColor: 'red-200' },
     },
   } as const,
 })
 const Indicator = styled(YStack, {
   flex: 1,
-  bg: 'background-hover',
+  backgroundColor: 'background-hover',
   borderRadius: '3',
   gap: '1',
   padding: '3',
@@ -85,9 +85,9 @@ function Schedule() {
           alignItems="center"
           borderBottomWidth={1}
           borderBottomColor="border-color"
-          bg="hover:background-hover"
+          backgroundColor="hover:background-hover"
         >
-          <View width={40} height={40} bg="blue-200" borderRadius="10" />
+          <View width={40} height={40} backgroundColor="blue-200" borderRadius="10" />
           <YStack flex={1} gap="1">
             <SizableText fontWeight="600" size="4">
               {load.name}
@@ -182,7 +182,7 @@ export function StressPage() {
                       width={80}
                       height={60}
                       padding="2"
-                      bg="background"
+                      backgroundColor="background"
                       borderRadius="3"
                     >
                       <SizableText size="1" color="color">

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FlatList } from 'react-native'
-import { Button, Input, Text, Theme, View } from 'thestralui'
-import { Provider } from '../../../../code/test-app/src/provider'
+import { Button, Input, Text, Theme, ThestralUIProvider, View } from 'thestralui'
+import config from '../../../../code/test-app/src/thestralui.config'
 import { MotionLinkedBenchmarkCase } from '../../../../code/test-app/src/usecases/MotionLinkedBenchmarkCase'
 import { StressPage } from '../../../../code/test-app/src/usecases/StressPage'
 
@@ -56,13 +56,13 @@ function Catalog() {
 function Bench() {
   const [open, setOpen] = useState(false)
   return (
-    <Provider>
+    <ThestralUIProvider config={config} defaultTheme="light">
       <Button id="mount" onPress={() => setOpen(!open)}>
         Toggle StressPage
       </Button>
       {open && <Catalog />}
       <MotionLinkedBenchmarkCase />
-    </Provider>
+    </ThestralUIProvider>
   )
 }
 

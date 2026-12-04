@@ -1,18 +1,20 @@
-import React from 'react'
-import { Text, View } from 'react-native'
+import { useCallback, useState, type PropsWithChildren } from 'react'
+import { Text, YStack, type ThestralUIElement } from 'thestralui'
 
-export function TimedRender(props) {
-  const [start] = React.useState(performance.now())
-  const [end, setEnd] = React.useState(0)
-
-  React.useLayoutEffect(() => {
-    setEnd(performance.now() - start)
-  }, [start])
+export function TimedRender({ children }: PropsWithChildren) {
+  const [start] = useState(() => performance.now())
+  const [elapsed, setElapsed] = useState<number>()
+  const onMount = useCallback(
+    (node: ThestralUIElement | null) => {
+      if (node) setElapsed(performance.now() - start)
+    },
+    [start]
+  )
 
   return (
-    <View style={{ maxWidth: '100%' }}>
-      {!!end && <Text>Took {end}ms</Text>}
-      <View style={{ flexDirection: 'column' }}>{props.children}</View>
-    </View>
+    <YStack ref={onMount} maxWidth="100%">
+      {elapsed !== undefined && <Text>Took {elapsed}ms</Text>}
+      {children}
+    </YStack>
   )
 }

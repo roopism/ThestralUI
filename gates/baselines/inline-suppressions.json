@@ -1585,7 +1585,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9898d76a3e56b587089df1144c16f7b5d1a864eeef72b51cebe78ccfa6b40543",
+      "fingerprint": "c6e56b4ba005521f07f1aa622cc663218d11c3d45090ac11de2b642f42486f9e",
       "path": "code/test-app/src/usecases/CompilerTernaryActive.native.tsx",
       "rule": "@ts-nocheck",
       "owner": "thestral-ui",
@@ -1593,27 +1593,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d1ec0d6803709153602f8e81c2b4d76598813d8906cc25cb244e09040628e5ef",
+      "fingerprint": "3615061fea8fa2b7db47872e604d9512eeb3f8c90fba62fbdebaae3db62190e5",
       "path": "code/test-app/src/usecases/NativeRegistryCorrectnessCase.native.tsx",
       "rule": "@ts-nocheck",
       "owner": "thestral-ui",
       "reason": "The native compiler fixture records generated output. Revalidate its generated types before removing the file-wide directive.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "819550c7dc0178ddcd4ce233f4ec867a4839f11b008992b8a0fc03db03a6f1c4",
-      "path": "code/test-app/src/usecases/StyledVariantTextColor.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<Tag forceNoFlat testID=\"default\">`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "aaf9c2f97704b2dd6f7ce8705819b48c3db734d0f7eb32ebb11e21fdad942d89",
-      "path": "code/test-app/src/usecases/StyledVariantTextColor.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<Tag forceNoFlat testID=\"active\" active>`. Verify the accepted type and its callers before removing it.",
       "expires": "2027-03-01"
     },
     {

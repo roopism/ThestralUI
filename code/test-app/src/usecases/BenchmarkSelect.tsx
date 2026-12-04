@@ -1,33 +1,25 @@
-import React from 'react'
-
-import { StyleSheet, View } from 'react-native'
-import { Button, ListItem, Text, XStack, YStack } from 'thestralui'
-
+import { useState } from 'react'
+import { Button, ListItem, YStack } from 'thestralui'
 import { TimedRender } from '../components/TimedRender'
 
-export const BenchmarkSelect = () => {
-  const [x, setX] = React.useState(0)
+const records = Array.from({ length: 100 }, (_, index) => index + 1)
 
+export function BenchmarkSelect() {
+  const [run, setRun] = useState(0)
   return (
-    <>
-      <Button onPress={() => setX(Math.random())}>Go</Button>
-      <YStack overflow="hidden">
-        <XStack>
-          <BenchSelect key={x} />
-        </XStack>
-      </YStack>
-    </>
-  )
-}
-
-const BenchSelect = () => {
-  return (
-    <TimedRender>
-      <YStack width="100%">
-        {new Array(100).fill(0).map((_, i) => (
-          <ListItem key={i} title="Test" subTitle="test2"></ListItem>
-        ))}
-      </YStack>
-    </TimedRender>
+    <YStack>
+      <Button onPress={() => setRun(run + 1)}>Go</Button>
+      <TimedRender key={run}>
+        <YStack role="list">
+          {records.map((record) => (
+            <ListItem
+              key={record}
+              title={`Row ${record}`}
+              subTitle="Mount timing sample"
+            />
+          ))}
+        </YStack>
+      </TimedRender>
+    </YStack>
   )
 }

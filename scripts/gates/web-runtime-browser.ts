@@ -89,7 +89,7 @@ async function interactionCycles(page: Page, count: number) {
         await change(
           () => element('mount').click(),
           () =>
-            !!document.querySelector('[placeholder="Enter email"]') &&
+            !!document.querySelector('input#Station') &&
             element('matches').textContent === '5000',
           'Mount StressPage'
         )

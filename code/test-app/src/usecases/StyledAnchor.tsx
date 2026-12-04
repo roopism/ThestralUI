@@ -8,7 +8,7 @@ export function StyledAnchor() {
   return (
     <YStack gap="2">
       <WithTarget href={destination} testID="test-anchor2" rel="noopener noreferrer">
-        Configured target
+        hi
       </WithTarget>
       <StyleOnly
         href={destination}
@@ -16,7 +16,7 @@ export function StyledAnchor() {
         testID="test-anchor"
         rel="noopener noreferrer"
       >
-        Explicit target
+        hi
       </StyleOnly>
     </YStack>
   )

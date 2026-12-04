@@ -26,7 +26,11 @@ export function NativePortalTest() {
         disablePreventBodyScroll
         zIndex={200000}
       >
-        <Select.Trigger aria-label="Choose a fruit" testID="native-portal-select-trigger" maxWidth={220}>
+        <Select.Trigger
+          aria-label="Choose a fruit"
+          testID="native-portal-select-trigger"
+          maxWidth={220}
+        >
           <Select.Value placeholder="Fruit" />
           <Select.Icon />
         </Select.Trigger>

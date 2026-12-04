@@ -17,54 +17,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bbcf3111c805e3d03a4fdb0598b11f6002e5124433f619d8e5f61a7e2b4eb84f",
-      "path": "code/test-app/src/usecases/Benchmark.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "Benchmark test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "76a67cbbe16eccb22f9292de2176145c9f967827da504ab62a095a6227e91680",
-      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4475ac9ab1bdb066f736d6424bae150e044cebbcaf7ae76cbc6574fb95530048",
-      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4fb56ef90a90dd84a9901c1ce94cc74f15de54b6f41ce087dc031ef752107539",
-      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase test-app fixture uses Checkbox without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "779fa95ec82dca67db638c27cd1cc536128d6acf68797bb4bfb4f7fc2783bf22",
-      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase test-app fixture uses RadioGroup.Item without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e8ab14d1535d1476d3a826f8c8b8977ba0f90d9a7414fbeeb24175dce513dd9d",
-      "path": "code/test-app/src/usecases/ControlSizesCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "ControlSizesCase test-app fixture uses Switch without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e46566bf36c16ff94630dc56153efc58b30f5fa5655e38a2a2fcfd1b4670469b",
       "path": "code/test-app/src/usecases/RenderPropCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
@@ -86,30 +38,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "SelectAndroidOnPress test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a21c8e1ad31167e48e21dec0d2c010f0d3e4f99d655d58b4f54c6d0ca67275c2",
-      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fce095d3ccfda49c3b2956451c36b0edd75ee872326cd0f5e8a6ba2f41f69225",
-      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "977837f5436d06f9039ee745f92bf3452ba97c024e2cfe9aeecee4e9836e9570",
-      "path": "code/test-app/src/usecases/ToggleGroupXGroupCase.tsx",
-      "rule": "jsx-a11y/control-has-associated-label",
-      "owner": "thestral-ui",
-      "reason": "ToggleGroupXGroupCase test-app fixture retains this existing control-has-associated-label finding for review with its surrounding content. A control must be associated with a text label.",
       "expires": "2027-03-01"
     },
     {

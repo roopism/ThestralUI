@@ -1,30 +1,21 @@
 import {
+  AlertTriangle,
   CircleCheck,
   CircleX,
-  AlertTriangle,
   Info,
   LoaderCircle,
 } from '@thestralui/local-icons'
-import { H4, XStack, YStack, Text, Separator, SizableText } from 'thestralui'
-import { Button } from '../components/Button'
 import {
-  toast,
   Toast,
+  toast,
   useToastItem,
   type ToastPosition,
   type ToastT,
 } from '@thestralui/toast'
-import * as React from 'react'
+import { useState, type ReactNode } from 'react'
+import { Button, H4, Separator, Text, XStack, YStack } from 'thestralui'
 
-const toastIcons = {
-  success: <CircleCheck size={18} color="green-600" />,
-  error: <CircleX size={18} color="red-600" />,
-  warning: <AlertTriangle size={18} color="yellow-600" />,
-  info: <Info size={18} color="blue-600" />,
-  loading: <LoaderCircle size={18} color="color-11" />,
-}
-
-const positions: ToastPosition[] = [
+const corners: ToastPosition[] = [
   'top-left',
   'top-center',
   'top-right',
@@ -33,334 +24,273 @@ const positions: ToastPosition[] = [
   'bottom-right',
 ]
 
-export function ToastMultipleCase() {
-  const [position, setPosition] = React.useState<ToastPosition>('bottom-right')
-  const [closeButton, setCloseButton] = React.useState(true)
-  const [expand, setExpand] = React.useState(false)
-  const [useNative, setUseNative] = React.useState(false)
-
-  return (
-    <Toast
-      position={position}
-      closeButton={closeButton}
-      expand={expand}
-      native={useNative}
-      visibleToasts={4}
-      gap={12}
-      icons={toastIcons}
-    >
-      {/* New API: Toast.Viewport contains Toast.List which handles iteration */}
-      <Toast.Viewport>
-        <Toast.List
-          renderItem={({ toast, index }) => (
-            <Toast.Item toast={toast} index={index} testID={`toast-item-${index}`}>
-              <CustomToastContent toast={toast} />
-            </Toast.Item>
-          )}
-        />
-      </Toast.Viewport>
-
-      <YStack flex={1} gap="4" padding="4">
-        <H4>Toast List - Composable v2 API</H4>
-
-        {/* Position selector */}
-        <YStack gap="2">
-          <Text fontWeight="600">Position</Text>
-          <XStack flexWrap="wrap" gap="2">
-            {positions.map((pos) => (
-              <Button
-                key={pos}
-                size="sm"
-                backgroundColor={position === pos ? 'color-8' : undefined}
-                onPress={() => setPosition(pos)}
-              >
-                {pos}
-              </Button>
-            ))}
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* Options */}
-        <XStack gap="4" flexWrap="wrap">
-          <Button
-            backgroundColor={closeButton ? 'color-8' : undefined}
-            onPress={() => setCloseButton(!closeButton)}
-          >
-            Close Button: {closeButton ? 'On' : 'Off'}
-          </Button>
-          <Button
-            backgroundColor={expand ? 'color-8' : undefined}
-            onPress={() => setExpand(!expand)}
-          >
-            Always Expand: {expand ? 'On' : 'Off'}
-          </Button>
-          <Button
-            backgroundColor={useNative ? 'color-8' : undefined}
-            onPress={() => setUseNative(!useNative)}
-          >
-            Native Toast: {useNative ? 'On' : 'Off'}
-          </Button>
-        </XStack>
-
-        <Separator />
-
-        {/* Toast types */}
-        <YStack gap="2">
-          <Text fontWeight="600">Toast Types</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() => toast('This is a default toast')}
-              testID="toast-default"
-            >
-              Default
-            </Button>
-            <Button
-              theme="green"
-              onPress={() => toast.success('Operation completed successfully!')}
-              testID="toast-success"
-            >
-              Success
-            </Button>
-            <Button
-              theme="red"
-              onPress={() => toast.error('Something went wrong')}
-              testID="toast-error"
-            >
-              Error
-            </Button>
-            <Button
-              theme="yellow"
-              onPress={() => toast.warning('Please review before continuing')}
-              testID="toast-warning"
-            >
-              Warning
-            </Button>
-            <Button
-              theme="blue"
-              onPress={() => toast.info('Here is some information')}
-              testID="toast-info"
-            >
-              Info
-            </Button>
-            <Button
-              onPress={() => toast.loading('Loading data...')}
-              testID="toast-loading"
-            >
-              Loading
-            </Button>
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* With description */}
-        <YStack gap="2">
-          <Text fontWeight="600">With Description</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() =>
-                toast.success('File uploaded', {
-                  description: 'Your file has been uploaded to the cloud.',
-                })
-              }
-              testID="toast-with-desc"
-            >
-              With Description
-            </Button>
-            <Button
-              onPress={() =>
-                toast.error('Upload failed', {
-                  description: 'Please check your internet connection and try again.',
-                  duration: 10000,
-                })
-              }
-            >
-              Long Duration (10s)
-            </Button>
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* Promise toast */}
-        <YStack gap="2">
-          <Text fontWeight="600">Promise Toast</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() => {
-                toast.promise(new Promise((resolve) => setTimeout(resolve, 2000)), {
-                  loading: 'Saving changes...',
-                  success: 'Changes saved successfully!',
-                  error: 'Failed to save changes',
-                })
-              }}
-              testID="toast-promise-success"
-            >
-              Promise (Success)
-            </Button>
-            <Button
-              onPress={() => {
-                toast.promise(
-                  new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error('Network error')), 2000)
-                  ),
-                  {
-                    loading: 'Connecting to server...',
-                    success: 'Connected!',
-                    error: (err) => `Failed: ${err.message}`,
-                  }
-                )
-              }}
-              testID="toast-promise-error"
-            >
-              Promise (Error)
-            </Button>
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* Actions */}
-        <YStack gap="2">
-          <Text fontWeight="600">With Actions</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() =>
-                toast('New message received', {
-                  action: {
-                    label: 'View',
-                    onClick: () => console.log('View clicked'),
-                  },
-                })
-              }
-              testID="toast-action"
-            >
-              With Action
-            </Button>
-            <Button
-              onPress={() =>
-                toast('Are you sure?', {
-                  action: {
-                    label: 'Confirm',
-                    onClick: () => console.log('Confirmed'),
-                  },
-                  cancel: {
-                    label: 'Cancel',
-                    onClick: () => console.log('Cancelled'),
-                  },
-                })
-              }
-            >
-              With Action + Cancel
-            </Button>
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* Multiple toasts */}
-        <YStack gap="2">
-          <Text fontWeight="600">Multiple Toasts</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() => {
-                toast.success('First toast')
-                setTimeout(() => toast.info('Second toast'), 200)
-                setTimeout(() => toast.warning('Third toast'), 400)
-                setTimeout(() => toast.error('Fourth toast'), 600)
-              }}
-              testID="toast-multiple"
-            >
-              Show 4 Toasts
-            </Button>
-            <Button onPress={() => toast.dismiss()} testID="toast-dismiss-all">
-              Dismiss All
-            </Button>
-          </XStack>
-        </YStack>
-
-        <Separator />
-
-        {/* Control */}
-        <YStack gap="2">
-          <Text fontWeight="600">Manual Control</Text>
-          <XStack flexWrap="wrap" gap="2">
-            <Button
-              onPress={() => {
-                const id = toast.loading('Processing...')
-                setTimeout(() => {
-                  toast.success('Done!', { id })
-                }, 2000)
-              }}
-              testID="toast-update"
-            >
-              Update Toast
-            </Button>
-          </XStack>
-        </YStack>
-      </YStack>
-    </Toast>
-  )
+const icons = {
+  info: <Info color="blue-600" size={18} />,
+  warning: <AlertTriangle color="yellow-600" size={18} />,
+  error: <CircleX color="red-600" size={18} />,
+  success: <CircleCheck color="green-600" size={18} />,
+  loading: <LoaderCircle color="color-11" size={18} />,
 }
 
-/**
- * Custom toast content component demonstrating the new API.
- * Uses useToastItem() hook to get handleClose - no need to pass it down.
- * Toast.Close auto-wires to handleClose from context.
- */
-function CustomToastContent({ toast: t }: { toast: ToastT }) {
-  const { handleClose } = useToastItem()
-  const toastType = t.type ?? 'default'
+function submit(rejectRequest: boolean) {
+  const request = new Promise<void>((resolve, reject) => {
+    setTimeout(() => {
+      if (rejectRequest) reject(new Error('Network error'))
+      else resolve()
+    }, 2000)
+  })
+  toast.promise(request, {
+    loading: rejectRequest ? 'Connecting to server...' : 'Saving changes...',
+    success: rejectRequest ? 'Connected!' : 'Changes saved successfully!',
+    error: (reason: Error) =>
+      rejectRequest ? `Failed: ${reason.message}` : 'Failed to save changes',
+  })
+}
 
-  const title = typeof t.title === 'function' ? t.title() : t.title
-  const description =
-    typeof t.description === 'function' ? t.description() : t.description
+function stackNotifications() {
+  toast.success('First toast')
+  setTimeout(() => toast.info('Second toast'), 200)
+  setTimeout(() => toast.warning('Third toast'), 400)
+  setTimeout(() => toast.error('Fourth toast'), 600)
+}
 
+function updateNotification() {
+  const id = toast.loading('Processing...')
+  setTimeout(() => toast.success('Done!', { id }), 2000)
+}
+
+function upload(succeeded: boolean) {
+  if (succeeded) {
+    toast.success('File uploaded', {
+      description: 'Your file has been uploaded to the cloud.',
+    })
+  } else {
+    toast.error('Upload failed', {
+      duration: 10000,
+      description: 'Please check your internet connection and try again.',
+    })
+  }
+}
+
+function showAction(confirm: boolean) {
+  if (confirm) {
+    toast('Are you sure?', {
+      action: { label: 'Confirm', onClick: () => console.log('Confirmed') },
+      cancel: { label: 'Cancel', onClick: () => console.log('Cancelled') },
+    })
+  } else {
+    toast('New message received', {
+      action: { label: 'View', onClick: () => console.log('View clicked') },
+    })
+  }
+}
+
+const examples = [
+  {
+    title: 'Toast Types',
+    controls: (
+      <>
+        <Button testID="toast-default" onPress={() => toast('This is a default toast')}>
+          Default
+        </Button>
+        <Button
+          testID="toast-success"
+          theme="green"
+          onPress={() => toast.success('Operation completed successfully!')}
+        >
+          Success
+        </Button>
+        <Button
+          testID="toast-error"
+          theme="red"
+          onPress={() => toast.error('Something went wrong')}
+        >
+          Error
+        </Button>
+        <Button
+          testID="toast-warning"
+          theme="yellow"
+          onPress={() => toast.warning('Please review before continuing')}
+        >
+          Warning
+        </Button>
+        <Button
+          testID="toast-info"
+          theme="blue"
+          onPress={() => toast.info('Here is some information')}
+        >
+          Info
+        </Button>
+        <Button testID="toast-loading" onPress={() => toast.loading('Loading data...')}>
+          Loading
+        </Button>
+      </>
+    ),
+  },
+  {
+    title: 'With Description',
+    controls: (
+      <>
+        <Button testID="toast-with-desc" onPress={() => upload(true)}>
+          With Description
+        </Button>
+        <Button onPress={() => upload(false)}>Long Duration (10s)</Button>
+      </>
+    ),
+  },
+  {
+    title: 'Promise Toast',
+    controls: (
+      <>
+        <Button testID="toast-promise-success" onPress={() => submit(false)}>
+          Promise (Success)
+        </Button>
+        <Button testID="toast-promise-error" onPress={() => submit(true)}>
+          Promise (Error)
+        </Button>
+      </>
+    ),
+  },
+  {
+    title: 'With Actions',
+    controls: (
+      <>
+        <Button testID="toast-action" onPress={() => showAction(false)}>
+          With Action
+        </Button>
+        <Button onPress={() => showAction(true)}>With Action + Cancel</Button>
+      </>
+    ),
+  },
+  {
+    title: 'Multiple Toasts',
+    controls: (
+      <>
+        <Button testID="toast-multiple" onPress={stackNotifications}>
+          Show 4 Toasts
+        </Button>
+        <Button testID="toast-dismiss-all" onPress={() => toast.dismiss()}>
+          Dismiss All
+        </Button>
+      </>
+    ),
+  },
+  {
+    title: 'Manual Control',
+    controls: (
+      <Button testID="toast-update" onPress={updateNotification}>
+        Update Toast
+      </Button>
+    ),
+  },
+]
+
+function content(value: ToastT['title']): ReactNode {
+  return typeof value === 'function' ? value() : value
+}
+
+function Notification({ closeButton }: { closeButton: boolean }) {
+  const { toast: item, handleClose } = useToastItem()
   return (
     <XStack gap="3" alignItems="flex-start">
-      {/* Toast.Icon auto-reads toast type from context */}
       <Toast.Icon />
-
       <YStack flex={1} gap="1">
-        {title && <Toast.Title>{title}</Toast.Title>}
-        {description && <Toast.Description>{description}</Toast.Description>}
-
-        {/* actions */}
-        {(t.action || t.cancel) && (
-          <XStack gap="2" marginTop="2">
-            {t.action && (
-              <Toast.Action
-                backgroundColor="color-11 hover:color-10 press:color-9"
-                onPress={(e: any) => {
-                  t.action?.onClick?.(e)
-                  if (!e.defaultPrevented) handleClose()
-                }}
-              >
-                <SizableText size="1" fontWeight="600" color="background">
-                  {t.action.label}
-                </SizableText>
-              </Toast.Action>
-            )}
-            {t.cancel && (
-              <Toast.Action
-                backgroundColor="transparent"
-                onPress={(e: any) => {
-                  t.cancel?.onClick?.(e)
-                  handleClose()
-                }}
-              >
-                <SizableText size="1" color="color-11">
-                  {t.cancel.label}
-                </SizableText>
-              </Toast.Action>
+        <Toast.Title>{content(item.title)}</Toast.Title>
+        {item.description && (
+          <Toast.Description>{content(item.description)}</Toast.Description>
+        )}
+        {(item.action || item.cancel) && (
+          <XStack gap="2">
+            {[item.action, item.cancel].map(
+              (action) =>
+                action && (
+                  <Toast.Action
+                    key={action.label}
+                    onPress={(event) => {
+                      action.onClick?.(event as unknown as React.MouseEvent)
+                      if (action === item.cancel || !event.defaultPrevented) handleClose()
+                    }}
+                  >
+                    <Text>{action.label}</Text>
+                  </Toast.Action>
+                )
             )}
           </XStack>
         )}
       </YStack>
-
-      <Toast.Close testID="toast-close" position="absolute" top={-8} left={-8} />
+      {closeButton && <Toast.Close testID="toast-close" />}
     </XStack>
+  )
+}
+
+export function ToastMultipleCase() {
+  const [position, move] = useState<ToastPosition>('bottom-right')
+  const [showClose, toggleClose] = useState(true)
+  const [expanded, toggleExpand] = useState(false)
+  const [native, toggleNative] = useState(false)
+  const options = [
+    { label: 'Close Button', enabled: showClose, set: toggleClose },
+    { label: 'Always Expand', enabled: expanded, set: toggleExpand },
+    { label: 'Native Toast', enabled: native, set: toggleNative },
+  ]
+
+  return (
+    <Toast
+      position={position}
+      icons={icons}
+      visibleToasts={4}
+      gap={12}
+      native={native}
+      expand={expanded}
+      closeButton={showClose}
+    >
+      <YStack gap="4" padding="4">
+        <H4>Toast List - Composable v2 API</H4>
+        <Text fontWeight="600">Position</Text>
+        <XStack gap="2" flexWrap="wrap">
+          {corners.map((corner) => (
+            <Button
+              key={corner}
+              size="sm"
+              aria-pressed={corner === position}
+              backgroundColor={corner === position ? 'color-8' : undefined}
+              onPress={() => move(corner)}
+            >
+              {corner}
+            </Button>
+          ))}
+        </XStack>
+        <XStack gap="2" flexWrap="wrap">
+          {options.map(({ label, enabled, set }) => (
+            <Button
+              key={label}
+              aria-pressed={enabled}
+              backgroundColor={enabled ? 'color-8' : undefined}
+              onPress={() => set(!enabled)}
+            >
+              {label}: {enabled ? 'On' : 'Off'}
+            </Button>
+          ))}
+        </XStack>
+        {examples.map(({ title, controls }) => (
+          <YStack key={title} gap="2">
+            <Separator />
+            <Text fontWeight="600">{title}</Text>
+            <XStack gap="2" flexWrap="wrap">
+              {controls}
+            </XStack>
+          </YStack>
+        ))}
+      </YStack>
+      <Toast.Viewport>
+        <Toast.List
+          renderItem={({ toast: item, index }) => (
+            <Toast.Item index={index} toast={item} testID={`toast-item-${index}`}>
+              <Notification closeButton={showClose} />
+            </Toast.Item>
+          )}
+        />
+      </Toast.Viewport>
+    </Toast>
   )
 }

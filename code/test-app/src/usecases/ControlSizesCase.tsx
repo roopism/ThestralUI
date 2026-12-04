@@ -64,6 +64,9 @@ function SizeSamples({ size }: { size?: Size }) {
             Tab
           </Tabs.Tab>
         </Tabs.List>
+        <Tabs.Content value="a">
+          <Paragraph>Tab panel</Paragraph>
+        </Tabs.Content>
       </Tabs>
       <Checkbox size={size} testID={id('checkbox')} aria-label={`Checkbox ${name}`} />
       <RadioGroup value="a">
