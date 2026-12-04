@@ -1,7 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
-  outputDir: './test-results',
   testDir: '.',
   outputDir: './test-results',
   testMatch: '*.spec.ts',

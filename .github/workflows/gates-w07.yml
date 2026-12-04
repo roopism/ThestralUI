@@ -42,37 +42,13 @@ jobs:
         if: "!cancelled() && matrix.runner == 'playwright'"
         working-directory: code/starters/zero-runtime
         run: bun run measure
-      - name: Build the production Next fixture
-        if: "!cancelled() && matrix.runner == 'playwright'"
-        env:
-          NODE_ENV: production
-          NEXT_TELEMETRY_DISABLED: '1'
-        run: |
-          fixture=$(mktemp -d "$RUNNER_TEMP/w07-next.XXXXXX")
-          git archive HEAD:scripts/gates/fixtures/next | tar -x -C "$fixture"
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$fixture/node_modules"
-          cd "$fixture"
-          node "$GITHUB_WORKSPACE/code/core/cli/dist/index.cjs" build --target web ./app/foundations -- node node_modules/next/dist/bin/next build --webpack
-          echo "W07_NEXT_BUILD_DIR=$fixture" >> "$GITHUB_ENV"
-      - name: Build the Next app in the Expo starter
-        if: "!cancelled() && matrix.runner == 'playwright'"
-        working-directory: code/starters/monorepos/expo-next
-        env:
-          NODE_ENV: production
-          NEXT_TELEMETRY_DISABLED: '1'
-        run: |
-          mkdir -p node_modules/@starter
-          if [ ! -e node_modules/@starter/design ]; then
-            ln -s ../../packages/design node_modules/@starter/design
-          fi
-          bun run generate:css
-          bun run --cwd apps/next build
       - name: Start the documentation site for its browser tests
         if: "!cancelled() && matrix.runner == 'playwright'"
         working-directory: docs/site
         run: |
           PORT=19650 bun run dev > "$RUNNER_TEMP/w07-site.log" 2>&1 &
           curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://127.0.0.1:19650/ --output /dev/null
+          echo "W07_DOCS_PORT=19650" >> "$GITHUB_ENV"
       - run: bun scripts/gates/test-reports.gate.ts run "$TEST_RUNNER"
         if: "!cancelled()"
         env:

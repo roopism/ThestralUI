@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, use, useEffect, useState } from 'react'
 import { ThestralUIProvider, Text, View } from '@thestralui/core'
 
 import config from './thestralui.config'
@@ -15,23 +15,11 @@ import config from './thestralui.config'
 
 const SHELL_BACKGROUND = 'rgb(10, 20, 30) hover:rgb(40, 50, 60)'
 
-let pending: Promise<void> | null = null
-let ready = false
-
-/** suspends once, long enough for a browser to paint the shell without it */
-function useSlowChunk() {
-  if (ready) return
-  pending ??= new Promise<void>((resolve) => {
-    setTimeout(() => {
-      ready = true
-      resolve()
-    }, 600)
-  })
-  throw pending
-}
-
-function LateChunk() {
-  useSlowChunk()
+function LateChunk({ ready }: { ready: Promise<void> }) {
+  use(ready)
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true'
+  }, [])
   return (
     <>
       <View
@@ -47,11 +35,25 @@ function LateChunk() {
   )
 }
 
-export const StreamingRoot = () => (
-  <ThestralUIProvider config={config} defaultTheme="light">
-    <View data-testid="shell" width={40} height={40} backgroundColor={SHELL_BACKGROUND} />
-    <Suspense fallback={<View data-testid="fallback" width={40} height={40} />}>
-      <LateChunk />
-    </Suspense>
-  </ThestralUIProvider>
-)
+export const StreamingRoot = ({ waitForChunk }: { waitForChunk?: Promise<void> }) => {
+  const [ready] = useState(
+    () =>
+      waitForChunk ??
+      new Promise<void>((resolve) => {
+        setTimeout(resolve, 600)
+      })
+  )
+  return (
+    <ThestralUIProvider config={config} defaultTheme="light">
+      <View
+        data-testid="shell"
+        width={40}
+        height={40}
+        backgroundColor={SHELL_BACKGROUND}
+      />
+      <Suspense fallback={<View data-testid="fallback" width={40} height={40} />}>
+        <LateChunk ready={ready} />
+      </Suspense>
+    </ThestralUIProvider>
+  )
+}

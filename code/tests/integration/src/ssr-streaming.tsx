@@ -11,7 +11,9 @@ import { StreamingRoot } from './StreamingRoot'
  * document and prove nothing about streaming, which is why the test asserts the
  * late content is *absent* while the shell is already painted.
  */
-export function renderStream(onShellReady: () => void) {
-  const stream = renderToPipeableStream(<StreamingRoot />, { onShellReady })
+export function renderStream(onShellReady: () => void, waitForChunk?: Promise<void>) {
+  const stream = renderToPipeableStream(<StreamingRoot waitForChunk={waitForChunk} />, {
+    onShellReady,
+  })
   return stream
 }

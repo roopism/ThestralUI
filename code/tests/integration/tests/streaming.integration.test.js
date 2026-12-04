@@ -34,7 +34,7 @@ test.beforeAll(async () => {
     [path.resolve('tests/streaming-server.mjs'), String(port), entry],
     {
       cwd: process.cwd(),
-      stdio: 'pipe',
+      stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
       detached: true,
     }
   )
@@ -58,25 +58,30 @@ const background = (locator) =>
 test('the shell paints and resolves before the late content exists', async ({ page }) => {
   // commit, not load: waiting for load would wait out the whole stream and
   // there would be no gap left to observe
-  await page.goto(`http://localhost:${port}/`, { waitUntil: 'commit' })
+  await page.goto(`http://localhost:${port}/?hold=shell`, { waitUntil: 'commit' })
 
   const shell = page.getByTestId('shell')
-  await shell.waitFor({ state: 'attached' })
+  await shell.waitFor({ state: 'visible' })
 
   // the shell's program arrived with the shell and already resolves
   expect(await background(shell)).toBe('rgb(10, 20, 30)')
 
   // and the suspended half has genuinely not arrived yet
   expect(await page.getByTestId('late-shared').count()).toBe(0)
+
+  // Finish this response before Playwright closes the page and cancels the render.
+  server.send('shell')
+  await page.waitForLoadState('load')
 })
 
 test('the late content resolves and leaves the shell untouched', async ({ page }) => {
-  await page.goto(`http://localhost:${port}/`, { waitUntil: 'commit' })
+  await page.goto(`http://localhost:${port}/?hold=late`, { waitUntil: 'commit' })
 
   const shell = page.getByTestId('shell')
-  await shell.waitFor({ state: 'attached' })
+  await shell.waitFor({ state: 'visible' })
   const before = await background(shell)
 
+  server.send('late')
   const late = page.getByTestId('late-shared')
   await late.waitFor({ state: 'attached', timeout: 15000 })
 
@@ -98,9 +103,11 @@ test('hydration keeps what the stream resolved', async ({ page }) => {
   })
 
   await page.goto(`http://localhost:${port}/`, { waitUntil: 'load' })
-  await page.waitForFunction(() => document.documentElement.dataset.hydrated === 'true', {
-    timeout: 15000,
-  })
+  await page.waitForFunction(
+    () => document.documentElement.dataset.hydrated === 'true',
+    undefined,
+    { timeout: 15000 }
+  )
 
   expect(await background(page.getByTestId('shell'))).toBe('rgb(10, 20, 30)')
   expect(await background(page.getByTestId('late-shared'))).toBe('rgb(10, 20, 30)')
