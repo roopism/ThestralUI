@@ -1,4 +1,4 @@
-// vanilla Expo monorepo metro config (mirrors kitchen-sink-go) — resolves @thestralui/* from the
+// vanilla Expo monorepo metro config (mirrors test-app-go) — resolves @thestralui/* from the
 // workspace source, NO withThestralUI (we test the pure runtime className→style path on native).
 const { getDefaultConfig } = require('expo/metro-config')
 const path = require('path')

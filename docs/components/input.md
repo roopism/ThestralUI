@@ -30,9 +30,9 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| Input and TextArea refs resolve to their DOM elements and can focus them | [InputRef.test.tsx](../../code/kitchen-sink/tests/InputRef.test.tsx) |
-| styled input + focus clause | [StyledInputFocusStyle.test.tsx](../../code/kitchen-sink/tests/StyledInputFocusStyle.test.tsx) |
-| candidate slot exposes target context, accessibility label, and native input/press focus path | [AdaptLiveSlotSpike.test.ts](../../code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts) |
+| Input and TextArea refs resolve to their DOM elements and can focus them | [InputRef.test.tsx](../../code/test-app/tests/InputRef.test.tsx) |
+| styled input + focus clause | [StyledInputFocusStyle.test.tsx](../../code/test-app/tests/StyledInputFocusStyle.test.tsx) |
+| candidate slot exposes target context, accessibility label, and native input/press focus path | [AdaptLiveSlotSpike.test.ts](../../code/test-app/e2e/AdaptLiveSlotSpike.test.ts) |
 
 ## Tokens
 
@@ -44,7 +44,7 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [InputsDemo.tsx](../../code/demos/src/InputsDemo.tsx)
-- Test — [InputRef.test.tsx](../../code/kitchen-sink/tests/InputRef.test.tsx)
-- Test — [StyledInputFocusStyle.test.tsx](../../code/kitchen-sink/tests/StyledInputFocusStyle.test.tsx)
-- Test — [AdaptLiveSlotSpike.test.ts](../../code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts)
+- Fixture — [InputsFixture.tsx](../../code/test-app/src/families/InputsFixture.tsx)
+- Test — [InputRef.test.tsx](../../code/test-app/tests/InputRef.test.tsx)
+- Test — [StyledInputFocusStyle.test.tsx](../../code/test-app/tests/StyledInputFocusStyle.test.tsx)
+- Test — [AdaptLiveSlotSpike.test.ts](../../code/test-app/e2e/AdaptLiveSlotSpike.test.ts)

@@ -23,7 +23,7 @@ export async function buildSite(output = join(site, 'dist')) {
             in: 'example:' + id,
             out: 'examples/' + id,
           })),
-          { in: 'skeleton-demo.ts', out: 'reference/skeleton' },
+          { in: 'skeleton-demo.tsx', out: 'reference/skeleton' },
         ],
         outdir: assets,
         chunkNames: 'shared/[name]-[hash]',

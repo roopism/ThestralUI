@@ -49,4 +49,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [FieldDemo.tsx](../../code/demos/src/FieldDemo.tsx)
+- Fixture — [FieldFixture.tsx](../../code/test-app/src/families/FieldFixture.tsx)

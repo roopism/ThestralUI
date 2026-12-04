@@ -194,7 +194,7 @@ jobs:
             turbo-${{ runner.os }}-
 
       - name: Run unit tests
-        run: bun turbo run test:web --filter='!@thestralui/kitchen-sink' --concurrency=1
+        run: bun turbo run test:web --filter='!@thestralui/test-app' --concurrency=1
 
       - name: Run native unit tests
         run: bun turbo run test:native --filter=@thestralui/static-tests --filter=@thestralui/core-test --filter=@thestralui/components-test --concurrency=1
@@ -222,7 +222,7 @@ jobs:
       - name: Install turbo
         run: npm install -g turbo@2
 
-      - name: Check if kitchen-sink dependency tree changed
+      - name: Check if test-app dependency tree changed
         id: turbo-check
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -233,20 +233,20 @@ jobs:
 
             if [ "$BASE_REF" = "v3-beta" ] || [[ "$BASE_REF" == v3-* ]] || [[ "$HEAD_REF" == v3-* ]]; then
               echo "relevant=true" >> $GITHUB_OUTPUT
-              echo "::notice::Kitchen-sink integration forced for v3 PR ($HEAD_REF -> $BASE_REF)"
+              echo "::notice::Test-app integration forced for v3 PR ($HEAD_REF -> $BASE_REF)"
               exit 0
             fi
           elif [ "$GITHUB_REF_NAME" = "v3-beta" ]; then
             echo "relevant=true" >> $GITHUB_OUTPUT
-            echo "::notice::Kitchen-sink integration forced for v3-beta push"
+            echo "::notice::Test-app integration forced for v3-beta push"
             exit 0
           else
             BASE="HEAD~1"
           fi
 
-          # get all package directories in kitchen-sink's transitive dependency tree
+          # get all package directories in test-app's transitive dependency tree
           # turbo ls resolves the real workspace dependency graph — no manual list needed
-          DEP_DIRS=$(turbo ls --filter='@thestralui/kitchen-sink...' 2>/dev/null | awk 'NR>1 && NF>0 {print $2}' | grep '/')
+          DEP_DIRS=$(turbo ls --filter='@thestralui/test-app...' 2>/dev/null | awk 'NR>1 && NF>0 {print $2}' | grep '/')
 
           if [ -z "$DEP_DIRS" ]; then
             echo "relevant=true" >> $GITHUB_OUTPUT
@@ -266,7 +266,7 @@ jobs:
             echo "::notice::Integration tests needed. Changed dependency files: $(echo "$MATCHED" | tr '\n' ', ')"
           else
             echo "relevant=false" >> $GITHUB_OUTPUT
-            echo "::notice::Integration tests skipped — no changes in kitchen-sink dependency tree"
+            echo "::notice::Integration tests skipped — no changes in test-app dependency tree"
           fi
 
   integration-tests:
@@ -325,9 +325,9 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-
 
-      - name: Run kitchen-sink web + render-count tests (shard ${{ matrix.shard }})
+      - name: Run test-app web + render-count tests (shard ${{ matrix.shard }})
         run: |
-          cd code/kitchen-sink && NODE_ENV=test npx playwright test \
+          cd code/test-app && NODE_ENV=test npx playwright test \
             --shard=${{ matrix.shard }} \
             --grep='${{ matrix.project_pattern }}' \
             --project=default \
@@ -341,7 +341,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: input-ref-failure-${{ strategy.job-index }}
-          path: code/kitchen-sink/test-results/InputRef-*
+          path: code/test-app/test-results/InputRef-*
           if-no-files-found: ignore
           retention-days: 3
 
@@ -411,9 +411,9 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-
 
-      - name: Run kitchen-sink webkit projects
+      - name: Run test-app webkit projects
         run: |
-          cd code/kitchen-sink && NODE_ENV=test npx playwright test \
+          cd code/test-app && NODE_ENV=test npx playwright test \
             --project=webkit \
             --project=webkit-programs \
             --project=webkit-select-native \

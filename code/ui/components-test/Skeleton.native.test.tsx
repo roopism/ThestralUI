@@ -112,10 +112,10 @@ test('circles and rectangles resolve their dimensions and nested theme colors', 
       )
     )
     const colors = new Set([circle.backgroundColor])
-    for (const subTheme of [undefined, 'preview']) {
-      await act(async () => tree.update(contents('dark', subTheme)))
-      colors.add(style(surfaces(tree)[0]).backgroundColor)
-    }
+    await act(async () => tree.update(contents('dark')))
+    colors.add(style(surfaces(tree)[0]).backgroundColor)
+    await act(async () => tree.update(contents('dark', 'preview')))
+    colors.add(style(surfaces(tree)[0]).backgroundColor)
     expect(colors).not.toContain(undefined)
     expect(colors.size).toBe(3)
   } finally {

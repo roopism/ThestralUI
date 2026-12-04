@@ -44,5 +44,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [AvatarDemo.tsx](../../code/demos/src/AvatarDemo.tsx)
+- Fixture — [AvatarFixture.tsx](../../code/test-app/src/families/AvatarFixture.tsx)
 - Test — [Avatar.web.test.tsx](../../code/ui/components-test/Avatar.web.test.tsx)

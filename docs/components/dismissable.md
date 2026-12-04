@@ -28,7 +28,7 @@ Public Dismissable bindings for @thestralui/dismissable.
 
 | State | Scenario |
 | --- | --- |
-| dismissable body pointer-events survive prop toggles | [DismissableLayerToggle.test.tsx](../../code/kitchen-sink/tests/DismissableLayerToggle.test.tsx) |
+| dismissable body pointer-events survive prop toggles | [DismissableLayerToggle.test.tsx](../../code/test-app/tests/DismissableLayerToggle.test.tsx) |
 
 ## Tokens
 
@@ -40,4 +40,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [DismissableLayerToggle.test.tsx](../../code/kitchen-sink/tests/DismissableLayerToggle.test.tsx)
+- Test — [DismissableLayerToggle.test.tsx](../../code/test-app/tests/DismissableLayerToggle.test.tsx)

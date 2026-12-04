@@ -40,7 +40,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 | State | Scenario |
 | --- | --- |
 | animates in even when the driver drops completion callbacks | [SheetFirstOpen.native.test.tsx](../../code/ui/components-test/SheetFirstOpen.native.test.tsx) |
-| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts) |
+| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts) |
 
 ## Tokens
 
@@ -52,6 +52,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SheetDemo.tsx](../../code/demos/src/SheetDemo.tsx)
+- Fixture — [SheetFixture.tsx](../../code/test-app/src/families/SheetFixture.tsx)
 - Test — [SheetFirstOpen.native.test.tsx](../../code/ui/components-test/SheetFirstOpen.native.test.tsx)
-- Test — [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts)
+- Test — [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts)

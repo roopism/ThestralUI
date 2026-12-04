@@ -160,10 +160,6 @@ workspaces.forEach((workspace) => {
     console.log(`Running codemod in ${workspace.name} at ${srcPath}`)
     const files = glob.sync(`${srcPath}/**/*.{ts,tsx}`)
     files.forEach((file) => {
-      if (file.includes('code/bento')) {
-        console.log(`Skipping file in code/bento: ${file}`)
-        return
-      }
       console.log(`Processing file: ${file}`)
       const source = fs.readFileSync(file, 'utf-8')
       if (source.includes("import * as React from 'react'")) {

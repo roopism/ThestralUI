@@ -21,7 +21,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: w09-visual-diffs
-          path: code/kitchen-sink/test-results/w09-visual
+          path: code/test-app/test-results/w09-visual
           retention-days: 7
 
   v3-ssr-hydration:

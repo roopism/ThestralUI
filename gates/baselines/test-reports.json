@@ -97,192 +97,192 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "227890911d374615f5a67cc176cd33fcd53c68aad5d0acd13874a78220847989",
-      "path": "code/kitchen-sink/tests/PopoverAnimatePosition.animated.test.tsx",
+      "fingerprint": "ef3c62012ab2b7630bf6c9b0f6d862889d56f801ff2865556bad24f76cd60d3b",
+      "path": "code/test-app/tests/PopoverAnimatePosition.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
-      "reason": "The reopen positioning case is disabled pending alignment of the kitchen-sink setup with the working site.",
+      "reason": "The reopen positioning case is disabled pending alignment of the test-app setup with the working site.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "766bbcca6f58d634544017b0f9d4f23ecff981cf4ff9418a37326c0d8b23b398",
-      "path": "code/kitchen-sink/tests/PopoverAnimatePosition.animated.test.tsx",
+      "fingerprint": "c07579744ed144558b5fde73f447e3795bc4c954babe25074c6ffb78a531240b",
+      "path": "code/test-app/tests/PopoverAnimatePosition.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
-      "reason": "The reopen positioning case is disabled pending alignment of the kitchen-sink setup with the working site.",
+      "reason": "The reopen positioning case is disabled pending alignment of the test-app setup with the working site.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "860dbf2e08ed5d30341ce59d6541916b2a344744beb8bb5301b5b013d14344c4",
-      "path": "code/kitchen-sink/tests/PopoverAnimatePosition.animated.test.tsx",
+      "fingerprint": "e4a646fd0026c35bddc2c0ebd9068465de459ca97bcc18f685c3eba255cb314a",
+      "path": "code/test-app/tests/PopoverAnimatePosition.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
-      "reason": "The reopen positioning case is disabled pending alignment of the kitchen-sink setup with the working site.",
+      "reason": "The reopen positioning case is disabled pending alignment of the test-app setup with the working site.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "18b9160a88d40b81ca26e4d18e4b79cbcce954e516ea219324462bf56fe9f07d",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "0bbe3b7313024935c8656120b9706bf7e25b35b343d5451b7be51022bc91ce89",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "30c7f1508e2ce0236bc78eca73a2b4068a095f0274c8f25e56f1b8fcc96717ad",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "4616a4e4dc35a8cc60a9ebee41d6951ed7f05c7e53d3b4c5096417891169cdba",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "39aeadd5854c08c6fafff3b1202ad2c63370dea89c420ebf7ee48dab5d8c6b04",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "b4b49948fbd7f21d7ba0178caba01e18ea6c03098e5b5f2a2856931e9d0e575d",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5683474f36d37a421a7f32818722ed2bd40a1ab54f8211fa9ea67a3f8286adca",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "1766f8edffefc36f3112e344feac0218020e4c3697fb89fe8d53fa13651b44e9",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "906ecea9cd5f1b071745edf1478866baacc1d46eacf6eeed218fe42be5250bfc",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "04f9ae3effdf91ec6101a9c6f5f7cf225ed2c80a0c926d687a15f8832d06968d",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "d097ad20537df91a8de697ea527c66670802b50e858193b358f3b2a94bd72a0a",
-      "path": "code/kitchen-sink/tests/PopoverHoverableStress.test.tsx",
+      "fingerprint": "bb917063ac0af574d712fbf04263af25ed8e371b82eb81393d3667a02f00e002",
+      "path": "code/test-app/tests/PopoverHoverableStress.test.tsx",
       "rule": "skip-playwright-default",
       "owner": "thestral-ui",
       "reason": "The hover sweep suite declares a CI skip because its pointer trajectories depend on tight runner timing.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "55220d466a881bdd98f6a4166e4d841e39406787a274c4e137fca633f434edec",
-      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "fingerprint": "616457f09814cc6d3221227f33a6b8087bd998b3a3e1a3b6ed6a980202fa97b1",
+      "path": "code/test-app/tests/SheetAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
       "reason": "The sheet transitionConfig-without-animation case is disabled because the CSS-driver path is unreliable.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b523f3066212bb325c9c9334a446b9df999ebc20c367dbe08b478c55cea33630",
-      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "fingerprint": "32a4d364ff14cd78f33305043fbb4d8189d94d8d06025db02715ec2305d6e777",
+      "path": "code/test-app/tests/SheetAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
       "reason": "The sheet transitionConfig-without-animation case is disabled because the CSS-driver path is unreliable.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e25fcd3a9fbebb8805a3df3fbbdb8f11f62c88936121198d658580ca0dab8a37",
-      "path": "code/kitchen-sink/tests/SheetAnimation.animated.test.tsx",
+      "fingerprint": "56ef15de2b5330940e0427ad895f5754b9f0e0765bdc39ecb6d7cc827c6de27a",
+      "path": "code/test-app/tests/SheetAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
       "reason": "The sheet transitionConfig-without-animation case is disabled because the CSS-driver path is unreliable.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5b7aa08bd8f5f2dadf180ef1314e0c8063b98e68412a4729dc9a0580b109afb3",
-      "path": "code/kitchen-sink/tests/SheetDrag.animated.test.tsx",
+      "fingerprint": "f614baddb5fc52b51a59fcf7434ce0c3dcf959fc443efef4c96aa807f7445abd",
+      "path": "code/test-app/tests/SheetDrag.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
       "reason": "Playwright mouse events do not consistently trigger PanResponder for the second sheet drag.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "872411eff5ea547fe02b8118f2d7061cd77450a35c8b2f151edbe3bc65b171cf",
-      "path": "code/kitchen-sink/tests/SheetDrag.animated.test.tsx",
+      "fingerprint": "70971da602bcb6cafdc1d2d15713419562dbc9522aadcd5ca9a031ea2686f864",
+      "path": "code/test-app/tests/SheetDrag.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
       "reason": "Playwright mouse events do not consistently trigger PanResponder for the second sheet drag.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bbeede1d75960c36ef904d8680c192d744eb1316a18f0d3a974cc0c11ef458e0",
-      "path": "code/kitchen-sink/tests/SheetDrag.animated.test.tsx",
+      "fingerprint": "e34500608dadf3d026a9ec5836d3ed61cc73e4c2b47bf3378b0f8c1a469bd5f9",
+      "path": "code/test-app/tests/SheetDrag.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
       "reason": "Playwright mouse events do not consistently trigger PanResponder for the second sheet drag.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "01f8990f0fa7a8847f47294e5aae9ffeed5fa92f8d4fa4c095e1cb6ac0dce153",
-      "path": "code/kitchen-sink/tests/SheetSnapPointsFit.animated.test.tsx",
+      "fingerprint": "0eb8cfa17571dd886f78ddcf50d5eab31cb7bb72988e72621d2794230fb2d944",
+      "path": "code/test-app/tests/SheetSnapPointsFit.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
       "reason": "The adapted dialog case is disabled because the 500px breakpoint is unreliable in CI.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2d87ae956b396d951364f098a14bd43fb0e4dfbe6ceb0ea54636e1a64a0281b1",
-      "path": "code/kitchen-sink/tests/SheetSnapPointsFit.animated.test.tsx",
+      "fingerprint": "7bdf818a1aaa5d5e4f77fc7684f061e4a30ebef3ea419abb6634052308bf9bff",
+      "path": "code/test-app/tests/SheetSnapPointsFit.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
       "reason": "The adapted dialog case is disabled because the 500px breakpoint is unreliable in CI.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3dd35eee6f53b9c6bd8e46f1b38037b62319a7d84afd678872b4e0f8d82b094e",
-      "path": "code/kitchen-sink/tests/SheetSnapPointsFit.animated.test.tsx",
+      "fingerprint": "e2dad52ef65ac2b96b3bf40d251f9d2ba982d15e839ff0cbb30da448744b071f",
+      "path": "code/test-app/tests/SheetSnapPointsFit.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
       "reason": "The adapted dialog case is disabled because the 500px breakpoint is unreliable in CI.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1b8acb9b70c4a5fd7b090cdeafb983e694628ca0e11e54f5a2198d8faf41134e",
-      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "fingerprint": "598782f2af04c447e04ad1dc11e590b4f4bc2358b70c4b2b1b1c40a0e71575e1",
+      "path": "code/test-app/tests/TooltipAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
       "reason": "The tooltip arrow size case is disabled pending the arrow sizing fix.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "31193be844ff6e9dd246a94ec351ab9303f2510cc69f4a554ebac884a8e8bf74",
-      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "fingerprint": "2ef2bb7a7582392b129e54707182ca560017c16889f52e509ab9578675989135",
+      "path": "code/test-app/tests/TooltipAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
       "reason": "The tooltip arrow size case is disabled pending the arrow sizing fix.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cd5061790cfad9165f50771b483fb97c14865e4b190963f9e7ba44eeb5007aa7",
-      "path": "code/kitchen-sink/tests/TooltipAnimation.animated.test.tsx",
+      "fingerprint": "98193bf792a4fe0825703c4e1b64a4e5285b67f3ca52c5fa1d36ce83ba1d0c65",
+      "path": "code/test-app/tests/TooltipAnimation.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
       "reason": "The tooltip arrow size case is disabled pending the arrow sizing fix.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "8015e8507807757f5699637a0d98464a0d953bfcfb83db87bce09e39ac9a2a8c",
-      "path": "code/kitchen-sink/tests/TransitionEnterExit.animated.test.tsx",
+      "fingerprint": "358ba0bcc6055efc02dc2cde2bf7c5658827995e29f8157666e8179c2584c184",
+      "path": "code/test-app/tests/TransitionEnterExit.animated.test.tsx",
       "rule": "skip-playwright-animated-reanimated",
       "owner": "thestral-ui",
       "reason": "The enter/exit transition group is currently declared as a Playwright fixme case.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "b239e5fb96c1252dbff4feff16c578a273d1f7148d5b1f1a20bedabb6e9a4e67",
-      "path": "code/kitchen-sink/tests/TransitionEnterExit.animated.test.tsx",
+      "fingerprint": "a68b9666f61cf0b73872040d13d3b245eb11750bf1473b692ca8d1420a8ce494",
+      "path": "code/test-app/tests/TransitionEnterExit.animated.test.tsx",
       "rule": "skip-playwright-animated-motion",
       "owner": "thestral-ui",
       "reason": "The enter/exit transition group is currently declared as a Playwright fixme case.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c2cc436f511ce76b39237fa0debe0c7f9d6df4a3d380f1310d103eb4122acc1e",
-      "path": "code/kitchen-sink/tests/TransitionEnterExit.animated.test.tsx",
+      "fingerprint": "9c2bc49faf636d64858ae6f906f100546b023012714ea172813bd601ab5a550a",
+      "path": "code/test-app/tests/TransitionEnterExit.animated.test.tsx",
       "rule": "skip-playwright-animated-css",
       "owner": "thestral-ui",
       "reason": "The enter/exit transition group is currently declared as a Playwright fixme case.",

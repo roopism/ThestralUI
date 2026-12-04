@@ -212,7 +212,7 @@ function render(ui: ReactModule.ReactNode) {
 }
 
 // native html.img drops objectFit before expandStyle can map it to resizeMode.
-// tracked in plans/v3-handoff-log.md:1823.
+// covered by this regression test.
 test.fails('native runtime tag matches compiled output', async () => {
   const compiled = await executeCompiled(`
     import { html } from '@thestralui/core'

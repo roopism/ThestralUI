@@ -28,7 +28,7 @@ Reserve the shape of pending content and identify the loading region to assistiv
 | a multiline placeholder exposes one named, busy loading indicator | [Web accessibility test](../../../code/ui/components-test/Skeleton.web.test.tsx) |
 | native text placeholders form a single accessible, busy progress indicator | [Native accessibility test](../../../code/ui/components-test/Skeleton.native.test.tsx) |
 | native Reduce Motion removes the shimmer and preserves the loading surface | [Native motion test](../../../code/ui/components-test/Skeleton.native.test.tsx) |
-| text lines sweep across the surface and follow live motion preferences | [Browser motion test](../../../code/kitchen-sink/tests/Skeleton.animated.test.tsx) |
+| text lines sweep across the surface and follow live motion preferences | [Browser motion test](../../../code/test-app/tests/Skeleton.animated.test.tsx) |
 
 ## Tokens
 
@@ -41,7 +41,7 @@ The active theme provides the surface and highlight colors. Size tokens control 
 
 ## Evidence
 
-- [Article summary demo](../../../code/demos/src/SkeletonDemo.tsx)
+- [Article summary demo](../../site/skeleton-demo.tsx)
 - [Web tests](../../../code/ui/components-test/Skeleton.web.test.tsx)
 - [Native tests](../../../code/ui/components-test/Skeleton.native.test.tsx)
-- [Animated browser test](../../../code/kitchen-sink/tests/Skeleton.animated.test.tsx)
+- [Animated browser test](../../../code/test-app/tests/Skeleton.animated.test.tsx)

@@ -1,78 +1,6 @@
 {
   "entries": [
     {
-      "fingerprint": "f36c041e2b280c02fe42a098502a6fd2ecdedb1974e277909e1b67545697d9b1",
-      "path": "code/bento/src/elements/datepickers/common/dateParts.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `d.onPress = d.onClick`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "da1aacb042cdca6fe4d3e0133da0ab16add451360198d0533f642428dc678aa0",
-      "path": "code/bento/src/elements/dialogs/SlidingPopover.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `x: e.nativeEvent.layout.pageX,`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "97501d5a44f51294dc00a47317ee1d78f7733ca1ba4378937b0d30b9d10ccb4d",
-      "path": "code/bento/src/elements/dialogs/SlidingPopover.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `y: e.nativeEvent.layout.pageY,`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "bfa5f20a7bacfff619cc8cf1d2ce5fbd479d6b76b26172f1fe67c3e24e5aa7ed",
-      "path": "code/bento/src/elements/list/components/MasonryList.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<>`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7a1eba59006c0a93f89695d3e8553b32667ba7b531a2938a29cfd65e48e866ae",
-      "path": "code/bento/src/elements/list/components/MasonryList.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<ListEmptyComponent />`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fe34c5fa1301de89585923e7cee1c83623256d4e5de3c49da4322892e885d5f1",
-      "path": "code/bento/src/elements/pickers/ImagePicker.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<View`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "baaf9bd3e4b98159544f4660cb23a10f04ad29db624fb0f19125cd5ba71c44a7",
-      "path": "code/bento/src/elements/pickers/ImagePicker.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<View id={id} render=\"input\" width={0} height={0} {...getInputProps()} />`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3c1b63f00ec3d4f010a39d16d7165ba689bf03136a53b6f48315ec7251d94fdd",
-      "path": "code/bento/src/elements/pickers/hooks/useFilePicker.native.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `mediaTypes,`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c2bfd27ccf071d092be7fb04955ddccea1575f2bb08aa63813baca6333faf101",
-      "path": "code/bento/src/elements/pickers/hooks/useFilePicker.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `mediaTypes,`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "8fb11ee523030788659a7f8957158606fde5cb1923d7daa8c4d7b2a94895566d",
       "path": "code/compiler/loader/src/loader.ts",
       "rule": "@ts-ignore",
@@ -1657,179 +1585,19 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "44be49f8fd3fe5ede1f6e67327eada8daba92c5a5d75badb95229bc790e3fcf4",
-      "path": "code/demos/src/AnimationsPresenceDemo.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `import photo1 from '@thestralui/demos/photo/photo1'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7c190d36589f57ff1d509be7a612911b8fa4e52e7309d228a3c65db94ab9f5b4",
-      "path": "code/demos/src/AnimationsPresenceDemo.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `import photo2 from '@thestralui/demos/photo/photo2'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8b60dce265dfa89a7ece43aa47508afe721b9ffb547f67f49171f739965c3a7f",
-      "path": "code/demos/src/AnimationsPresenceDemo.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `import photo3 from '@thestralui/demos/photo/photo3'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0dc13840ffa2bb3f67056c02f4e78a09a08bf0f841aef4b135ad5e53c92acee0",
-      "path": "code/kitchen-sink/src/features/home/TestBuildAButton.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `const { size } = React.useContext(ButtonContext)`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a94acf56fafede952a6b4b10cfbfcb0e70cb46b89575a42b3b3a8969e9b1f9c9",
-      "path": "code/kitchen-sink/src/usecases/CompilerTernaryActive.native.tsx",
+      "fingerprint": "c6e56b4ba005521f07f1aa622cc663218d11c3d45090ac11de2b642f42486f9e",
+      "path": "code/test-app/src/usecases/CompilerTernaryActive.native.tsx",
       "rule": "@ts-nocheck",
       "owner": "thestral-ui",
       "reason": "The native compiler fixture records generated output. Revalidate its generated types before removing the file-wide directive.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e9e78a5627403e7883717c3417688482d3b8e4ed719e67916496f653eb7bfa0f",
-      "path": "code/kitchen-sink/src/usecases/NativeRegistryCorrectnessCase.native.tsx",
+      "fingerprint": "3615061fea8fa2b7db47872e604d9512eeb3f8c90fba62fbdebaae3db62190e5",
+      "path": "code/test-app/src/usecases/NativeRegistryCorrectnessCase.native.tsx",
       "rule": "@ts-nocheck",
       "owner": "thestral-ui",
       "reason": "The native compiler fixture records generated output. Revalidate its generated types before removing the file-wide directive.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0e7158e741847a250fb64137273ac4207015c66eb677aae6b2ba71adf28203ee",
-      "path": "code/kitchen-sink/src/usecases/PublicAnimatedNumberCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `transition=\"slow\"`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cb5f29535a0538dd33151fdc99d090258ed38569cbb303314c041db6d44308f9",
-      "path": "code/kitchen-sink/src/usecases/PublicAnimatedNumberCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `disableClassName`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b3cfca1213a9e1d4ca68e24f4d79be6ea1dfcc5700e0b68afc00a6e98cae050b",
-      "path": "code/kitchen-sink/src/usecases/RawAnimatedValueCase.tsx",
-      "rule": "@ts-expect-error",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `const opacityValue = opacity.__getValue?.() ?? 'no __getValue'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1becc5ad6911f9410d9e0e3a78edb7f918f1b8046a8cbc9bc0b7278d23db77a7",
-      "path": "code/kitchen-sink/src/usecases/RawAnimatedValueCase.tsx",
-      "rule": "@ts-expect-error",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `const translateYValue = translateY.__getValue?.() ?? 'no __getValue'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "275bed1165c180d0fb7c951d7e15f24b7f1af87a5542d40c860f48832c5b013f",
-      "path": "code/kitchen-sink/src/usecases/RawAnimatedValueCase.tsx",
-      "rule": "@ts-expect-error",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `const scaleValue = scale.__getValue?.() ?? 'no __getValue'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0b6f6a69d11846ca479cecbf85d29be68937b0aff4887b0f90058dec4346ce24",
-      "path": "code/kitchen-sink/src/usecases/SheetDragFadeCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `transition=\"quick\"`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "287d332e36b440cc712d078a495f3d9166ab0696368238a5fc60460514a624d6",
-      "path": "code/kitchen-sink/src/usecases/SheetDragFadeCase.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `disableClassName`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "da44829977f48f20835f5c367173ed142199f5c1c22ad7ca266a0acec0bc1efe",
-      "path": "code/kitchen-sink/src/usecases/StyleValidation.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `backgroundImage=\"linear-gradient(135deg, rgb(99,102,241), rgb(236,72,153))\"`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2dce4adf2a5e5f3898fcae4bfdd79b72717a087cfeb62b895056acfbfaf40874",
-      "path": "code/kitchen-sink/src/usecases/StyleValidation.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `boxShadow=\"0 4px 12px rgba(0,0,0,0.25)\"`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "92a60be4f9d2ba45d619af71b7406ecf189e2fe028c04a35c974e43ee7185e3a",
-      "path": "code/kitchen-sink/src/usecases/StyleValidation.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `boxShadow: '0 1px 3px rgba(0,0,0,0.12)',`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8ad5e001c7fad3f308b62b73366abd2446e3647114f8ca34868e0a15e7a20439",
-      "path": "code/kitchen-sink/src/usecases/StyledContextColor.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `color: 'green press:red',`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2ee60285e0b4047de83192fa4b214e8f6155670504a0adaf90ec98a1756944af",
-      "path": "code/kitchen-sink/src/usecases/StyledStyleableInputVariant.tsx",
-      "rule": "@ts-expect-error",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `return <TextInput2 id=\"input\" gameplay />`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "217c182eb74e71638ba997ed9f2e15b692a50e3bdf9f1fb913a43670ffd6ea4d",
-      "path": "code/kitchen-sink/src/usecases/StyledVariantTextColor.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<Tag forceNoFlat testID=\"default\">`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8b3753b2bbc50908aa2333f6bc2e095eeb8aea2b5fa8d5bcb6e3999eba5a50f1",
-      "path": "code/kitchen-sink/src/usecases/StyledVariantTextColor.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `<Tag forceNoFlat testID=\"active\" active>`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "a59a2082bb877057d988e4d6085a66c8b984d71551b8765b15ddc31cb534a2dd",
-      "path": "code/kitchen-sink/vite.config.ts",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `import { defineConfig } from 'vite'`. Verify the accepted type and its callers before removing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2e6bcbbe7e2f5a0325365051b1b584c25bc3ba00c590eceb3530eb81da413b96",
-      "path": "code/packages/bento-get/src/cli-components/SearchBar.tsx",
-      "rule": "@ts-ignore",
-      "owner": "thestral-ui",
-      "reason": "The existing type directive applies to `marginRight={'auto'}`. Verify the accepted type and its callers before removing it.",
       "expires": "2027-03-01"
     },
     {

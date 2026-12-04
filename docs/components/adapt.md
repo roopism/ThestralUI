@@ -34,7 +34,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 | State | Scenario |
 | --- | --- |
 | merges adapt target capabilities through context | [Adapt.native.test.tsx](../../code/ui/components-test/Adapt.native.test.tsx) |
-| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts) |
+| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts) |
 
 ## Tokens
 
@@ -47,4 +47,4 @@ Token values come from the consumer’s ThestralUI configuration.
 ## Evidence
 
 - Test — [Adapt.native.test.tsx](../../code/ui/components-test/Adapt.native.test.tsx)
-- Test — [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts)
+- Test — [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts)

@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 const repoRoot = process.cwd()
-const e2eDir = join(repoRoot, 'code/kitchen-sink/e2e')
+const e2eDir = join(repoRoot, 'code/test-app/e2e')
 const shouldWriteGitHubOutput = process.argv.includes('--github-output')
 
 // 4 seed shards balanced by test execution time. The old ~7min/shard ts-jest
