@@ -3,6 +3,7 @@ import { isWeb } from '@thestralui/constants'
 import { createStyledHOC, styled, View } from '@thestralui/core'
 import { Group, useGroupItem } from '@thestralui/group'
 import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { RovingFocusGroup, type RovingFocusGroupProps } from '@thestralui/roving-focus'
 import { useTab, useTabContent, useTabs, useTabsList } from '@thestralui/tabs-headless'
 import type { GetProps, StylePiece, ThestralUIElement } from '@thestralui/web'
@@ -134,6 +135,7 @@ export const TabsList = createStyledHOC(
           <TabsListFrame
             {...headlessListProps}
             orientation={context.orientation}
+            {...(context.wrap && { flexWrap: 'wrap' })}
             ref={forwardedRef}
             {...listProps}
           >
@@ -272,6 +274,7 @@ export const TabsTab = createStyledHOC(
           theme={isSelected ? (activeTheme ?? null) : null}
           {...groupItemProps}
           {...triggerProps}
+          {...(context.wrap && { flexBasis: triggerProps.flexBasis ?? 'auto', maxWidth: triggerProps.maxWidth ?? '100%' })}
           // after triggerProps so active styles beat base styles from styled() skins
           style={[triggerProps.style, isSelected && activeStyle]}
           ref={composeRefs(forwardedRef, triggerRef)}
@@ -344,6 +347,7 @@ const TabsComponent = createStyledHOC(
       activationMode = 'automatic',
       ...tabsProps
     } = props
+    const wrap = useAccessibleLayout() && orientation === 'horizontal'
     const {
       value,
       setValue,
@@ -369,6 +373,7 @@ const TabsComponent = createStyledHOC(
         value={value}
         onChange={setValue}
         orientation={orientation}
+        wrap={wrap}
         dir={direction}
         activationMode={activationMode}
         registerTrigger={registerTrigger}

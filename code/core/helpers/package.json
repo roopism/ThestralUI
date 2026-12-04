@@ -15,6 +15,15 @@
   "types": "./types/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
+    "./useAccessibleLayout": {
+      "types": "./types/useAccessibleLayout.d.ts",
+      "react-native": "./dist/esm/useAccessibleLayout.native.js",
+      "browser": "./dist/esm/useAccessibleLayout.mjs",
+      "module": "./dist/esm/useAccessibleLayout.mjs",
+      "import": "./dist/esm/useAccessibleLayout.mjs",
+      "require": "./dist/cjs/useAccessibleLayout.cjs",
+      "default": "./dist/esm/useAccessibleLayout.mjs"
+    },
     "./tokenCategories": {
       "types": "./types/tokenCategories.d.ts",
       "react-native": "./dist/esm/tokenCategories.mjs",
@@ -48,7 +57,8 @@
   },
   "devDependencies": {
     "@thestralui/build": "workspace:*",
-    "react": "19.3.0"
+    "react": "19.3.0",
+    "react-native": "0.88.0"
   },
   "peerDependencies": {
     "react": ">=19"

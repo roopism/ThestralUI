@@ -14,6 +14,7 @@ import {
   styled,
   withStaticProperties,
 } from '@thestralui/core'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import {
   Select as SelectBehavior,
   SelectNativeComponentContext,
@@ -48,7 +49,12 @@ const Check = ({ size = 14 }: { size?: number }) => (
 
 export type SelectSize = ComponentSize | boolean
 
-const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
+const SelectContext = createStyledContext<{ size?: SelectSize; truncateLabel: boolean }>({
+  size: 'md',
+  truncateLabel: true,
+})
+
+const truncateLabel = { true: { ellipsis: true } } as const
 
 const selectFrameSize = {
   xs: { paddingInline: '2', paddingBlock: '1', borderRadius: 'sm', gap: '1' },
@@ -95,7 +101,7 @@ const selectNativeSize = {
     paddingBlock: '1',
     borderRadius: 'sm',
     gap: '1',
-    height: 26,
+    minHeight: 26,
     paddingRight: 28,
     backgroundPosition: nativeChevronPosition(8),
   },
@@ -105,7 +111,7 @@ const selectNativeSize = {
     paddingBlock: '1.5',
     borderRadius: 'md',
     gap: '1.5',
-    height: 34,
+    minHeight: 34,
     paddingRight: 32,
     backgroundPosition: nativeChevronPosition(12),
   },
@@ -115,7 +121,7 @@ const selectNativeSize = {
     paddingBlock: '2',
     borderRadius: 'md',
     gap: '2',
-    height: 38,
+    minHeight: 38,
     paddingRight: 36,
     backgroundPosition: nativeChevronPosition(16),
   },
@@ -125,7 +131,7 @@ const selectNativeSize = {
     paddingBlock: '2',
     borderRadius: 'md',
     gap: '2',
-    height: 42,
+    minHeight: 42,
     paddingRight: 44,
     backgroundPosition: nativeChevronPosition(24),
   },
@@ -135,7 +141,7 @@ const selectNativeSize = {
     paddingBlock: '2.5',
     borderRadius: 'lg',
     gap: '2.5',
-    height: 50,
+    minHeight: 50,
     paddingRight: 52,
     backgroundPosition: nativeChevronPosition(32),
   },
@@ -189,8 +195,8 @@ export const SelectValue = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
   color: 'color',
-  ellipsis: true,
   variants: {
+    truncateLabel,
     size: {
       ...selectTextSize,
       true: selectTextSize.md,
@@ -256,8 +262,8 @@ export const SelectItemText = styled(SelectBehavior.ItemText, {
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
-  ellipsis: true,
   variants: {
+    truncateLabel,
     size: {
       ...selectTextSize,
       true: selectTextSize.md,
@@ -327,9 +333,10 @@ export function SelectRoot<
   Value extends string = string,
   Multiple extends boolean | undefined = false,
 >({ size = true, ...props }: SelectRootProps<Value, Multiple>) {
+  const accessibleLayout = useAccessibleLayout()
   return (
     <SelectNativeComponentContext.Provider value={SelectNative}>
-      <SelectContext.Provider size={size}>
+      <SelectContext.Provider size={size} truncateLabel={!accessibleLayout}>
         <SelectBehavior.Root<Value, Multiple> size={size} {...props} />
       </SelectContext.Provider>
     </SelectNativeComponentContext.Provider>

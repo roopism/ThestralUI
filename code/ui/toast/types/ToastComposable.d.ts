@@ -154,6 +154,7 @@ export declare function useToasts(): {
     expanded: boolean;
     position: ToastPosition;
     closeButton: boolean;
+    accessibleLayout: boolean;
 };
 export declare function useToastItem(): ToastItemContextValue;
 export declare const Toast: import("@thestralui/helpers").Combined<import("@thestralui/core").RefComponent<ThestralUIElement, ToastRootProps>, {

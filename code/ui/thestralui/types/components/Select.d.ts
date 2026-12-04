@@ -5,6 +5,7 @@ export declare const SelectTrigger: import("@thestralui/core").ThestralUICompone
     scope?: import("@thestralui/select").SelectScopes;
 }, import("@thestralui/core").StackStyleBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectValue: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "placeholder" | "scope" | "separator"> & {
     placeholder?: React.ReactNode;
@@ -13,9 +14,11 @@ export declare const SelectValue: import("@thestralui/core").ThestralUIComponent
     scope?: import("@thestralui/select").SelectScopes;
 }, import("@thestralui/core").TextStylePropsBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectIcon: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectGroup: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
     scope?: import("@thestralui/select").SelectScopes;
@@ -24,16 +27,19 @@ export declare const SelectLabel: import("@thestralui/core").ThestralUIComponent
     scope?: import("@thestralui/select").SelectScopes;
 }, import("@thestralui/core").TextStylePropsBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectItem: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope" | keyof import("@thestralui/select").SelectItemExtraProps> & import("@thestralui/select").SelectItemExtraProps & {
     scope?: import("@thestralui/select").SelectScopes;
 }, import("@thestralui/core").StackStyleBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectItemText: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "scope"> & {
     scope?: import("@thestralui/select").SelectScopes;
 }, import("@thestralui/core").TextStylePropsBase, {
     size?: SelectSize | undefined;
+    truncateLabel?: boolean | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const SelectItemIndicator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
     scope?: string;
@@ -69,6 +75,7 @@ export declare const selectParts: {
     }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, import("@thestralui/core").StaticConfigPublic>;
     Icon: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Indicator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
@@ -77,6 +84,7 @@ export declare const selectParts: {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     ItemIndicator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: string;
@@ -85,11 +93,13 @@ export declare const selectParts: {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Label: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     ScrollDownButton: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
@@ -102,6 +112,7 @@ export declare const selectParts: {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Value: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "placeholder" | "scope" | "separator"> & {
         placeholder?: React.ReactNode;
@@ -110,6 +121,7 @@ export declare const selectParts: {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Viewport: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableScroll" | "scope" | "size"> & {
         size?: string | boolean;
@@ -129,6 +141,7 @@ export declare const Select: import("@thestralui/core").Combined<typeof SelectRo
     }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, import("@thestralui/core").StaticConfigPublic>;
     Icon: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").RNThestralUIViewNonStyleProps, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Indicator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
@@ -137,6 +150,7 @@ export declare const Select: import("@thestralui/core").Combined<typeof SelectRo
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     ItemIndicator: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: string;
@@ -145,11 +159,13 @@ export declare const Select: import("@thestralui/core").Combined<typeof SelectRo
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Label: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     ScrollDownButton: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & {
         scope?: import("@thestralui/select").SelectScopes;
@@ -162,6 +178,7 @@ export declare const Select: import("@thestralui/core").Combined<typeof SelectRo
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").StackStyleBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Value: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, Omit<import("@thestralui/core").RNThestralUITextNonStyleProps, "placeholder" | "scope" | "separator"> & {
         placeholder?: React.ReactNode;
@@ -170,6 +187,7 @@ export declare const Select: import("@thestralui/core").Combined<typeof SelectRo
         scope?: import("@thestralui/select").SelectScopes;
     }, import("@thestralui/core").TextStylePropsBase, {
         size?: SelectSize | undefined;
+        truncateLabel?: boolean | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Viewport: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableScroll" | "scope" | "size"> & {
         size?: string | boolean;

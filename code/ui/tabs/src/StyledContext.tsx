@@ -6,6 +6,7 @@ export type TabsContextValue = {
   value?: string
   onChange: (value: string) => void
   orientation?: TabsProps['orientation']
+  wrap: boolean
   dir?: TabsProps['dir']
   activationMode?: TabsProps['activationMode']
   registerTrigger: () => void

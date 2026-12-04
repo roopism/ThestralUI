@@ -1,6 +1,7 @@
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { YStack } from '@thestralui/stacks'
 import type { GetProps } from '@thestralui/web'
-import { styled, withStaticProperties } from '@thestralui/web'
+import { createStyledHOC, styled, withStaticProperties } from '@thestralui/web'
 
 // Unstyled Card frame: structural layout only. Radius, padding, and the theme
 // background live in the thestralui skin (code/ui/thestralui/src/components/Card.tsx).
@@ -16,12 +17,19 @@ export const CardHeader = styled(YStack, {
   marginBottom: 'auto',
 })
 
-export const CardFooter = styled(CardHeader, {
+const CardFooterFrame = styled(CardHeader, {
   displayName: 'CardFooter',
   zIndex: 5,
   flexDirection: 'row',
   marginTop: 'auto',
   marginBottom: 0,
+})
+
+export const CardFooter = createStyledHOC(CardFooterFrame, (props, ref) => {
+  const stacked = useAccessibleLayout()
+  return (
+    <CardFooterFrame {...(stacked && { flexDirection: 'column' })} {...props} ref={ref} />
+  )
 })
 
 export const CardBackground = styled(YStack, {

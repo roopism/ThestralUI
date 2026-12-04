@@ -1,3 +1,4 @@
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { getThemedIconSize, useGetThemedIcon } from '@thestralui/helpers-thestralui'
 import { YStack } from '@thestralui/stacks'
 import type { TextParentStyles } from '@thestralui/text'
@@ -5,6 +6,7 @@ import { SizableText, textParentProps, wrapChildrenInText } from '@thestralui/te
 import type { ColorTokens, ComponentSize, GetProps } from '@thestralui/web'
 import {
   createStyledContext,
+  createStyledHOC,
   getConfig,
   resolveSizing,
   splitStyleProps,
@@ -33,7 +35,7 @@ export const ListItemContext = createStyledContext<{
 
 // structural layout and the disabled pointer-event block. Sizing (padding,
 // font) lives in a skin — see thestralui's components/ListItem.tsx
-export const ListItemFrame = styled(View, {
+const ListItemRow = styled(View, {
   context: ListItemContext,
   displayName: 'ListItemFrame',
   // role is the cross-platform one; render only lands on web
@@ -56,14 +58,29 @@ export const ListItemFrame = styled(View, {
   } as const,
 })
 
-export const ListItemText = styled(SizableText, {
+export const ListItemFrame = createStyledHOC(ListItemRow, (props, ref) => {
+  const stacked = useAccessibleLayout()
+  return (
+    <ListItemRow
+      {...(stacked && { flexDirection: 'column', alignItems: 'stretch' })}
+      {...props}
+      ref={ref}
+    />
+  )
+})
+
+const ListItemTextFrame = styled(SizableText, {
   context: ListItemContext,
   displayName: 'ListItemText',
   size: true,
   flexGrow: 1,
   flexShrink: 1,
-  ellipsis: true,
   cursor: 'inherit',
+})
+
+export const ListItemText = createStyledHOC(ListItemTextFrame, (props, ref) => {
+  const stacked = useAccessibleLayout()
+  return <ListItemTextFrame ellipsis={!stacked} {...props} ref={ref} />
 })
 
 export const ListItemSubtitle = styled(ListItemText, {
@@ -180,7 +197,7 @@ export function useListItem<Props extends ListItemBehaviorProps>(
         <>
           {icon ? getThemedIcon(icon) : null}
           {title || subTitle ? (
-            <YStack flex={1}>
+            <YStack flexGrow={1} flexShrink={1} minWidth={0}>
               {typeof title === 'string' ? (
                 <ListItemTitle {...textStyleProps} {...textProps}>
                   {title}

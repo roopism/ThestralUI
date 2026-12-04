@@ -36,6 +36,9 @@
       "path": "../../core/get-token"
     },
     {
+      "path": "../../core/helpers"
+    },
+    {
       "path": "../../core/helpers-thestralui"
     },
     {

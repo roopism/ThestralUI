@@ -83,7 +83,7 @@ export const ToastAction = styled(ToastBehavior.Action, {
  * -----------------------------------------------------------------------------------------------*/
 
 function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
-  const { closeButton } = useToasts()
+  const { closeButton, accessibleLayout } = useToasts()
   const { handleClose } = useToastItem()
   const dismissible = t.dismissible !== false
 
@@ -92,15 +92,19 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
     typeof t.description === 'function' ? t.description() : t.description
 
   return (
-    <XStack alignItems="flex-start" gap="3">
+    <XStack
+      flexDirection={accessibleLayout ? 'column' : 'row'}
+      alignItems={accessibleLayout ? 'stretch' : 'flex-start'}
+      gap="3"
+    >
       <ToastBehavior.Icon />
 
-      <YStack flex={1} gap="1">
+      <YStack flex={accessibleLayout ? undefined : 1} minWidth={0} gap="1">
         {title ? <ToastTitle>{title}</ToastTitle> : null}
         {description ? <ToastDescription>{description}</ToastDescription> : null}
 
         {t.action || t.cancel ? (
-          <XStack gap="2" marginTop="2">
+          <XStack flexDirection={accessibleLayout ? 'column' : 'row'} gap="2" marginTop="2">
             {t.cancel ? (
               <ToastAction
                 backgroundColor="transparent"
@@ -133,7 +137,7 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
         ) : null}
       </YStack>
 
-      {closeButton && dismissible ? <ToastClose /> : null}
+      {closeButton && dismissible ? <ToastClose alignSelf="flex-start" /> : null}
     </XStack>
   )
 }

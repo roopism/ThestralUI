@@ -62,6 +62,9 @@ const VALUE_NAME = 'SelectValue'
 
 export const SelectValueFrame = styled(Text, {
   displayName: VALUE_NAME,
+  minWidth: 0,
+  flexShrink: 1,
+  overflowWrap: 'anywhere',
 })
 
 export type SelectValueExtraProps = SelectScopedProps<{

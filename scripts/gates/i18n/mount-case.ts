@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 
 export async function mountCase(
   page: Page,
-  name: 'RtlKeyboardCase' | 'ReflowCase',
+  name: 'RtlKeyboardCase' | 'ReflowCase' | 'TrailingActionsCase',
   lang: 'en' | 'ar' | 'ja' | 'de' = 'en'
 ) {
   const { outputFiles } = await build({

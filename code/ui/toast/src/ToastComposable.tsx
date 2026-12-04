@@ -13,6 +13,7 @@ import {
   View,
 } from '@thestralui/core'
 import { withStaticProperties } from '@thestralui/helpers'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { Portal } from '@thestralui/portal'
 import { XStack, YStack } from '@thestralui/stacks'
 import { SizableText } from '@thestralui/text'
@@ -80,6 +81,7 @@ interface ToastContextValue {
   swipeThreshold: number
   closeButton: boolean
   reducedMotion: boolean
+  accessibleLayout: boolean
   toastHeight: number
   native: boolean
   burntOptions?: Omit<BurntToastOptions, 'title' | 'message' | 'duration'>
@@ -265,6 +267,7 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
       icons,
     } = props
 
+    const accessibleLayout = useAccessibleLayout()
     const systemReducedMotion = useReducedMotion()
     const reducedMotion = reducedMotionProp ?? systemReducedMotion
     const [toasts, setToasts] = React.useState<ToastT[]>([])
@@ -294,7 +297,7 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
     // sub-pixel onLayout jitter during font loading or CSS transitions
     const setToastHeight = React.useCallback(
       (toastId: string | number, height: number) => {
-        if (heightsLockedRef.current) return
+        if (heightsLockedRef.current && !accessibleLayout) return
         const rounded = Math.round(height)
         setHeights((prev) => {
           const existing = prev[toastId]
@@ -302,7 +305,7 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
           return { ...prev, [toastId]: rounded }
         })
       },
-      []
+      [accessibleLayout]
     )
 
     const removeToastHeight = React.useCallback((toastId: string | number) => {
@@ -429,6 +432,7 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
       toastHeight,
       closeButton,
       reducedMotion,
+      accessibleLayout,
       native,
       burntOptions,
       notificationOptions,
@@ -772,15 +776,19 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
     typeof toast.description === 'function' ? toast.description() : toast.description
 
   return (
-    <XStack alignItems="flex-start" gap="3">
+    <XStack
+      flexDirection={ctx.accessibleLayout ? 'column' : 'row'}
+      alignItems={ctx.accessibleLayout ? 'stretch' : 'flex-start'}
+      gap="3"
+    >
       <ToastIcon />
 
-      <YStack flex={1} gap="1">
+      <YStack flex={ctx.accessibleLayout ? undefined : 1} minWidth={0} gap="1">
         {title && <ToastTitle>{title}</ToastTitle>}
         {description && <ToastDescription>{description}</ToastDescription>}
 
         {(toast.action || toast.cancel) && (
-          <XStack gap="2" marginTop="2">
+          <XStack flexDirection={ctx.accessibleLayout ? 'column' : 'row'} gap="2" marginTop="2">
             {toast.cancel && (
               <ToastActionFrame
                 onPress={(e: any) => {
@@ -807,7 +815,7 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
         )}
       </YStack>
 
-      {ctx.closeButton && dismissible && <ToastClose />}
+      {ctx.closeButton && dismissible && <ToastClose alignSelf="flex-start" />}
     </XStack>
   )
 }
@@ -920,9 +928,9 @@ const ToastItemInner = createStyledHOC(
     const [yPosition] = ctx.position.split('-') as ['top' | 'bottom', string]
     const isTop = yPosition === 'top'
 
-    // web: dynamic heights (CSS transitions run off main thread, no FPS concern)
-    // native: fixed height (avoids React state re-render cascade on JS thread)
-    const expandedOffset = isWeb
+    // Expanded accessibility text needs the measured height on either platform.
+    const measureExpanded = isWeb || ctx.accessibleLayout
+    const expandedOffset = measureExpanded
       ? (() => {
           let totalHeight = 0
           let activeCount = 0
@@ -1061,17 +1069,15 @@ const ToastItemInner = createStyledHOC(
       },
     })
 
-    // measure height. web measures every toast for the expanded offsets; native
-    // expands at the fixed toastHeight pitch, so it only measures the front toast,
-    // which the collapsed stack sizes the cards behind it to
+    // Only the front card has its natural height while the stack is collapsed.
     const handleLayout = React.useCallback(
       (event: any) => {
         if (removed) return
-        if ((!isWeb || !ctx.expanded) && index !== 0) return
+        if ((!measureExpanded || !ctx.expanded) && index !== 0) return
         const { height } = event.nativeEvent.layout
         ctx.setToastHeight(toast.id, height)
       },
-      [toast.id, ctx.setToastHeight, index, ctx.expanded, removed]
+      [toast.id, ctx.setToastHeight, index, ctx.expanded, measureExpanded, removed]
     )
 
     // remove height on unmount
@@ -1130,7 +1136,7 @@ const ToastItemInner = createStyledHOC(
     const collapsedHeight =
       !isFront && frontToastHeight > 0 ? frontToastHeight : undefined
     const computedHeight = ctx.expanded
-      ? isWeb
+      ? isWeb && !ctx.accessibleLayout
         ? ctx.heights[toast.id] || undefined
         : undefined
       : collapsedHeight
@@ -1352,6 +1358,7 @@ export function useToasts() {
     expanded: ctx.expanded,
     position: ctx.position,
     closeButton: ctx.closeButton,
+    accessibleLayout: ctx.accessibleLayout,
   }
 }
 

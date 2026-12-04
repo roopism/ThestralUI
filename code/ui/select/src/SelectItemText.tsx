@@ -20,6 +20,9 @@ export const ITEM_TEXT_NAME = 'SelectItemText'
 
 export const SelectItemTextFrame = styled(Text, {
   displayName: ITEM_TEXT_NAME,
+  minWidth: 0,
+  flexShrink: 1,
+  overflowWrap: 'anywhere',
 })
 
 type SelectItemTextExtraProps = SelectScopedProps<{}>
