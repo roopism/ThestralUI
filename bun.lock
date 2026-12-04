@@ -2703,6 +2703,29 @@
         "react": ">=19",
       },
     },
+    "code/ui/glass": {
+      "name": "@thestralui/glass",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/stacks": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "expo-blur": "*",
+        "expo-glass-effect": "*",
+        "react": ">=19",
+        "react-native-web": "*",
+      },
+      "optionalPeers": [
+        "expo-blur",
+        "expo-glass-effect",
+      ],
+    },
     "code/ui/group": {
       "name": "@thestralui/group",
       "version": "3.3.3",
@@ -4974,6 +4997,8 @@
     "@thestralui/get-font-sized": ["@thestralui/get-font-sized@workspace:code/core/get-font-sized"],
 
     "@thestralui/get-token": ["@thestralui/get-token@workspace:code/core/get-token"],
+
+    "@thestralui/glass": ["@thestralui/glass@workspace:code/ui/glass"],
 
     "@thestralui/group": ["@thestralui/group@workspace:code/ui/group"],
 

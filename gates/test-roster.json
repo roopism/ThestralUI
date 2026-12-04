@@ -10859,6 +10859,18 @@
       "code/ui/components-test/FullscreenProps.web.test.tsx": [
         "fullscreen prop removal > does not register fullscreen as a stack or scroll-view variant"
       ],
+      "code/ui/components-test/Glass.native.test.tsx": [
+        "Liquid Glass renders the native GlassView with token-resolved props",
+        "Reduce Transparency swaps Liquid Glass for the solid surface and back",
+        "a missing optional peer is detected safely by the real loader",
+        "with neither module it renders the solid theme surface",
+        "without Liquid Glass it falls back to expo-blur with a token tint layer"
+      ],
+      "code/ui/components-test/Glass.web.test.tsx": [
+        "browsers without backdrop-filter get the solid surface",
+        "prefers-reduced-transparency renders the solid surface and follows changes",
+        "web Glass blurs the backdrop and tints it with the surface token"
+      ],
       "code/ui/components-test/HostPassthrough.native.test.tsx": [
         "'Button' points to its native host and detaches",
         "'Checkbox' points to its native host and detaches",

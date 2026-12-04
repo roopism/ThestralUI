@@ -1,0 +1,122 @@
+---
+title: Glass
+description: The platform's translucent material, with token tint and solid fallbacks
+name: glass
+component: Glass
+package: glass
+---
+
+<IntroParagraph>
+  Glass draws the platform's own translucent material behind its children: Liquid
+  Glass on iOS 26, a system blur on older iOS and Android, and a backdrop blur on
+  the web. Where none is available, or the reader reduces transparency, it draws
+  a solid theme surface instead.
+</IntroParagraph>
+
+<Highlights
+  features={[
+    'Real Liquid Glass on iOS 26, including Expo Go',
+    'Blur and solid fallbacks that never crash when a module is missing',
+    'Follows Reduce Transparency on iOS and prefers-reduced-transparency on the web',
+    'Tint, surface, radius and spacing come from ThestralUI tokens',
+  ]}
+/>
+
+## Installation
+
+Glass is an opt-in package, `@thestralui/glass`. It is not part of the
+`thestralui` umbrella, so apps that do not use it pay nothing. It is not yet
+published: until its first release, use it from the ThestralUI workspace.
+
+```bash
+npm install @thestralui/glass
+```
+
+The native materials come from two optional Expo modules. Install either, both
+or neither:
+
+```bash
+npx expo install expo-glass-effect expo-blur
+```
+
+Glass detects them at runtime. An app without Expo, or without these modules,
+renders the next fallback instead of failing. Expo and the default React Native
+Metro config both allow these optional requires. A custom Metro config needs
+`transformer.allowOptionalDependencies` set to `true`.
+
+## Usage
+
+```tsx
+import { Paragraph } from 'thestralui'
+import { Glass } from '@thestralui/glass'
+
+export function NowPlaying() {
+  return (
+    <Glass rounded="6" p="4" gap="1">
+      <Paragraph>Harbor Lights</Paragraph>
+    </Glass>
+  )
+}
+```
+
+Glass is a YStack, so it takes every ThestralUI style prop. Set the shape with
+radius tokens and the padding with space tokens. Do not set `backgroundColor`:
+Glass owns its background and uses `tint` and `surface` instead.
+
+Wrap glass that sits close together in `Glass.Group`. On iOS 26 nearby glass
+then blends and merges like system controls. Elsewhere the group is a plain
+YStack.
+
+```tsx
+<Glass.Group spacing="3">
+  <XStack gap="2">
+    <Glass glassStyle="clear" interactive rounded="10" px="4" py="2">
+      <Paragraph>Previous</Paragraph>
+    </Glass>
+    <Glass glassStyle="clear" interactive rounded="10" px="4" py="2">
+      <Paragraph>Next</Paragraph>
+    </Glass>
+  </XStack>
+</Glass.Group>
+```
+
+## Fallbacks
+
+Glass picks the first material the platform can draw.
+
+| Platform | Condition | Renders |
+| --- | --- | --- |
+| iOS 26 and later | `expo-glass-effect` installed and Liquid Glass available | Liquid Glass (`GlassView`). `Glass.Group` becomes `GlassContainer`. |
+| iOS before 26, Android | `expo-blur` installed | `BlurView` with a light or dark system material that follows the theme, plus a `tint` layer when set. Android draws a translucent material unless the app configures an Expo blur target. |
+| Native | Neither module installed, or not an Expo app | The solid `surface` token. |
+| Web | The browser supports `backdrop-filter` | A backdrop blur over `surface` at reduced opacity, or over `tint` when set. |
+| Web | No `backdrop-filter` support | The solid `surface` token. |
+| Any | Reduce Transparency (iOS) or `prefers-reduced-transparency: reduce` (web) | The solid `surface` token. Glass updates when the setting changes. |
+
+## Accessibility
+
+Glass adds no role and no accessible element. Its children supply names and
+behavior. Check contrast against the solid `surface` as well as the glass, since
+readers who reduce transparency see the surface.
+
+## API reference
+
+### Glass
+
+Glass extends YStack, inheriting `View` props and the
+[ThestralUI standard props](/docs/core/style-props), plus:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glassStyle` | `"clear" \| "regular"` | `"regular"` | Regular glass frosts the backdrop. Clear glass lets more of it through. |
+| `tint` | `Color` | | Theme or color token that tints the material. An opacity suffix such as `blue-600/40` works on every platform. |
+| `interactive` | `boolean` | `false` | iOS 26 Liquid Glass responds to touch. Other platforms ignore it. |
+| `surface` | `Color` | `"background"` | Theme or color token drawn when no material is available or transparency is reduced. |
+
+### Glass.Group
+
+Also exported as `GlassGroup`. It extends YStack, plus:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `spacing` | `Space` | Space token: how close Liquid Glass children get before they merge. |
