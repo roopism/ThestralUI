@@ -31,6 +31,16 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await expect(link).toBeFocused()
     await expect(page.getByRole('link', { name: 'hi' })).toHaveCount(2)
   },
+  async AspectRatio(page) {
+    const image = page.getByRole('img', { name: 'Two color bands in a landscape frame' })
+    await expect(image).toBeVisible()
+    const frame = await page.getByTestId('aspect-ratio-frame').boundingBox()
+    const square = await page.getByTestId('aspect-ratio-square').boundingBox()
+    expect(frame!.width / frame!.height).toBeCloseTo(16 / 9)
+    expect(await image.boundingBox()).toEqual(frame)
+    expect(square!.width).toBeGreaterThan(0)
+    expect(square!.height).toEqual(square!.width)
+  },
   async Avatar(page) {
     await expect(page.getByRole('img', { name: 'First profile' })).toBeVisible()
     await expect(page.getByRole('img', { name: 'Second profile' })).toBeVisible()

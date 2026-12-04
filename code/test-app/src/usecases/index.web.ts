@@ -10,6 +10,7 @@ import type { ComponentType } from 'react'
 const loaders: Record<string, () => ComponentType<any>> = {
   AccordionFixture: () => require('../families/AccordionFixture').AccordionFixture,
   AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
+  AspectRatioFixture: () => require('../families/AspectRatioFixture').AspectRatioFixture,
   AvatarFixture: () => require('../families/AvatarFixture').AvatarFixture,
   BadgeFixture: () => require('../families/BadgeFixture').BadgeFixture,
   ButtonFixture: () => require('../families/ButtonFixture').ButtonFixture,

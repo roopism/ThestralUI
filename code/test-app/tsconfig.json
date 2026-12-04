@@ -36,6 +36,9 @@
       "path": "../packages/local-icons"
     },
     {
+      "path": "../ui/aspect-ratio"
+    },
+    {
       "path": "../ui/badge"
     },
     {

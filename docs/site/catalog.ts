@@ -2,9 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript-api'
 import { marked } from 'marked'
+import manifest from './package.json'
 
 const docs = join(import.meta.dir, '..', 'components')
 const exampleDir = join(import.meta.dir, 'examples')
+const dependencies: Record<string, string> = manifest.dependencies
 const metadata = ['summary', 'variants', 'accessibility'] as const
 
 export function checkExamples(expected: string[], actual: string[]) {
@@ -17,7 +19,7 @@ export function checkExamples(expected: string[], actual: string[]) {
   }
 }
 
-function readExample(id: string, familyPackage?: string) {
+function readExample(id: string, standalonePackage?: string) {
   const path = join(exampleDir, id + '.tsx')
   const source = readFileSync(path, 'utf8')
   const file = ts.createSourceFile(
@@ -46,7 +48,7 @@ function readExample(id: string, familyPackage?: string) {
       if (
         !ts.isStringLiteral(specifier) ||
         (!/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text) &&
-          specifier.text !== familyPackage)
+          specifier.text !== standalonePackage)
       ) {
         throw Error(`${path}: unsupported example import ${specifier.getText(file)}`)
       }
@@ -85,23 +87,29 @@ export function declarationTable(id: string, directory = docs) {
 }
 
 export function readCatalog() {
-  const privateDirectory = join(docs, 'private')
-  const specs = [docs, privateDirectory]
-    .flatMap((directory) =>
-      readdirSync(directory)
-        .filter((name) => name.endsWith('.md'))
-        .map((name) => ({ id: name.slice(0, -3), directory }))
-    )
-    .sort((a, b) => a.id.localeCompare(b.id))
-  if (!specs.length) throw Error('Missing component contracts')
+  const contracts = [docs, join(docs, 'private')].flatMap((directory) =>
+    readdirSync(directory)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => ({ id: name.slice(0, -3), directory }))
+  )
+  if (!contracts.some(({ directory }) => directory === docs))
+    throw Error('Missing component contracts')
+  const ids = contracts.map(({ id }) => id)
+  if (new Set(ids).size !== ids.length) throw Error('Duplicate component contract')
   checkExamples(
-    specs.map(({ id }) => id),
+    ids,
     readdirSync(exampleDir)
       .filter((name) => name.endsWith('.tsx'))
       .map((name) => name.slice(0, -4))
   )
-  return specs.map(({ id, directory }) => ({
-    ...readExample(id, directory === privateDirectory ? `@thestralui/${id}` : undefined),
-    props: declarationTable(id, directory),
-  }))
+  return contracts
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(({ id, directory }) => {
+      const ownPackage = `@thestralui/${id}`
+      const standalone = directory !== docs && dependencies[ownPackage] === 'workspace:*'
+      return {
+        ...readExample(id, standalone ? ownPackage : undefined),
+        props: declarationTable(id, directory),
+      }
+    })
 }

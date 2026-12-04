@@ -9,6 +9,7 @@ export const families = {
   Accordion: 'test=AccordionFixture',
   AlertDialog: 'test=AlertDialogFixture',
   Anchor: 'test=StyledAnchor',
+  AspectRatio: 'test=AspectRatioFixture',
   Avatar: 'test=AvatarFixture',
   Badge: 'test=BadgeFixture',
   Button: 'test=ButtonFixture',

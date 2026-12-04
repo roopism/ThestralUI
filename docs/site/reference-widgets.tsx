@@ -118,6 +118,14 @@ Tabs.Tab = contents
 Tabs.Content = contents
 
 export const referenceWidgets = {
+  LiveExample: ({ name }: { name: string }) => (
+    <div className="demo-panel">
+      <div id="live-example">
+        <noscript>Enable JavaScript to run this example.</noscript>
+      </div>
+      <script type="module" src={`/assets/examples/${name}.js`} />
+    </div>
+  ),
   IntroParagraph: ({ children }: ChildProps) => (
     <div className="intro-paragraph">{children}</div>
   ),
