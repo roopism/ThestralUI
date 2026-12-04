@@ -42,6 +42,9 @@
       "path": "../ui/badge"
     },
     {
+      "path": "../ui/skeleton"
+    },
+    {
       "path": "../ui/toast"
     }
   ]

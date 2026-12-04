@@ -8,5 +8,9 @@
     "marginalGzip": 692,
     "entryGzip": 34943,
     "entryBrotli": 35864
+  },
+  "@thestralui/skeleton": {
+    "band": "simple",
+    "marginalGzip": 1221
   }
 }

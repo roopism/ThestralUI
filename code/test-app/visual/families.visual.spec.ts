@@ -228,6 +228,15 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await input.fill('Sheet content')
     await expect(input).toBeInViewport()
   },
+  async Skeleton(page) {
+    const photo = page.getByRole('progressbar', { name: 'Loading author photo' })
+    const lines = page.getByRole('progressbar', { name: 'Loading article summary' })
+    const image = page.getByRole('progressbar', { name: 'Loading article image' })
+    await expect(photo).toBeVisible()
+    await expect(lines).toHaveAttribute('aria-busy', 'true')
+    await expect(lines.locator(':scope > *')).toHaveCount(3)
+    await expect(image).toBeVisible()
+  },
   async Slider(page) {
     const thumb = page.getByRole('slider').last()
     await thumb.press('End')

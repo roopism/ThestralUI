@@ -1957,6 +1957,7 @@
         "@thestralui/react-native-svg": "workspace:*",
         "@thestralui/scroll-view": "workspace:*",
         "@thestralui/sheet": "workspace:*",
+        "@thestralui/skeleton": "workspace:*",
         "@thestralui/tabs-headless": "workspace:*",
         "@thestralui/tailwind": "workspace:*",
         "@thestralui/theme": "workspace:*",
@@ -3291,6 +3292,21 @@
         "react-native-safe-area-context",
       ],
     },
+    "code/ui/skeleton": {
+      "name": "@thestralui/skeleton",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/slider": {
       "name": "@thestralui/slider",
       "version": "3.3.3",
@@ -3759,6 +3775,7 @@
         "@thestralui/badge": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
+        "@thestralui/skeleton": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "thestralui": "workspace:*",
@@ -5248,6 +5265,8 @@
     "@thestralui/shorthands": ["@thestralui/shorthands@workspace:code/core/shorthands"],
 
     "@thestralui/simple-hash": ["@thestralui/simple-hash@workspace:code/core/simple-hash"],
+
+    "@thestralui/skeleton": ["@thestralui/skeleton@workspace:code/ui/skeleton"],
 
     "@thestralui/slider": ["@thestralui/slider@workspace:code/ui/slider"],
 
