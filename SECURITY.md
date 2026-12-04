@@ -12,14 +12,11 @@ release before reporting.
 
 **Please do not open a public issue for security problems.**
 
-Report privately using **GitHub's private vulnerability reporting**:
+Use the [private vulnerability reporting form for ThestralUI](https://github.com/thestralui/ThestralUI/security/advisories/new).
+Include the affected versions, a description, and a proof of concept if you have one.
 
-1. Go to the repo's **Security** tab → **Report a vulnerability**
-   (https://github.com/roopism/thestralUI)
-2. Describe the issue, affected versions, and a proof-of-concept if you have one.
-
-If you can't use GitHub advisories, email **security@github.com/roopism/thestralUI** (or
-natewienert@gmail.com) with the details.
+If the form is unavailable, ask a project maintainer for a private reporting channel.
+Keep vulnerability details private until you have that channel.
 
 We aim to acknowledge reports within 3 business days and to ship a fix or
 mitigation for confirmed high/critical issues as quickly as we reasonably can.
