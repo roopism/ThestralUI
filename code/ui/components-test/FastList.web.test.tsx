@@ -53,41 +53,49 @@ test('a downward pull from the start refreshes once and respects the controlled 
   expect(onRefresh).toHaveBeenCalledTimes(1)
 })
 
-test.each(['rtl', 'ltr'] as const)('the trailing separator follows a changed %s row count', async (dir) => {
-  // Supply viewport dimensions to the real recycler in jsdom.
-  const width = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(180)
-  const height = vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(60)
-  const separator = ({ leadingItem }: { leadingItem: string }) => (
-    <span role="separator" aria-label={leadingItem} />
-  )
-  function list(data: string[]) {
-    return (
-      <ThestralUIProvider config={config}>
-        <FastList
-          horizontal
-          dir={dir}
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={keyExtractor}
-          getFixedItemSize={() => 60}
-          ItemSeparatorComponent={separator}
-        />
-      </ThestralUIProvider>
+test.each(['rtl', 'ltr'] as const)(
+  'the trailing separator follows a changed %s row count',
+  async (dir) => {
+    // Supply viewport dimensions to the real recycler in jsdom.
+    const bounds = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(0, 0, 180, 60))
+    const separator = ({ leadingItem }: { leadingItem: string }) => (
+      <span role="separator" aria-label={leadingItem} />
     )
+    function list(data: string[], direction = dir) {
+      return (
+        <ThestralUIProvider config={config} defaultTheme="light">
+          <FastList
+            horizontal
+            dir={direction}
+            data={data}
+            renderItem={renderItem}
+            keyExtractor={keyExtractor}
+            getFixedItemSize={() => 60}
+            ItemSeparatorComponent={separator}
+          />
+        </ThestralUIProvider>
+      )
+    }
+    try {
+      const view = render(list(rows))
+      await view.findByRole('button', { name: 'C' })
+      const separators = () =>
+        view.getAllByRole('separator').map((el) => el.getAttribute('aria-label'))
+      expect(separators()).toEqual(['A', 'B'])
+      view.rerender(list([...rows, 'D']))
+      await view.findByRole('button', { name: 'D' })
+      expect(separators()).toEqual(['A', 'B', 'C'])
+      view.rerender(list(rows.slice(0, 2)))
+      expect(separators()).toEqual(['A'])
+      const otherDirection = dir === 'rtl' ? 'ltr' : 'rtl'
+      view.rerender(list(rows, otherDirection))
+      const row = await view.findByRole('button', { name: 'A' })
+      expect(row.closest('[dir]')?.getAttribute('dir')).toBe(otherDirection)
+      view.unmount()
+    } finally {
+      bounds.mockRestore()
+    }
   }
-  try {
-    const view = render(list(rows))
-    await view.findByRole('button', { name: 'C' })
-    const separators = () => view.getAllByRole('separator').map((el) => el.getAttribute('aria-label'))
-    expect(separators()).toEqual(['A', 'B'])
-    view.rerender(list([...rows, 'D']))
-    await view.findByRole('button', { name: 'D' })
-    expect(separators()).toEqual(['A', 'B', 'C'])
-    view.rerender(list(rows.slice(0, 2)))
-    expect(separators()).toEqual(['A'])
-    view.unmount()
-  } finally {
-    width.mockRestore()
-    height.mockRestore()
-  }
-})
+)

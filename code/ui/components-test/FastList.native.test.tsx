@@ -1,5 +1,10 @@
 import { getDefaultThestralUIConfig } from '@thestralui/config-default'
-import { createThestralUI, ThestralUIProvider } from '@thestralui/core'
+import {
+  createThestralUI,
+  installThestralUIConfig,
+  ThestralUIProvider,
+} from '@thestralui/core'
+import { DirectionProvider } from '@thestralui/use-direction'
 import { createElement } from 'react'
 import TestRenderer, { act } from 'react-test-renderer'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -60,9 +65,13 @@ const data = ['first', 'second', 'third']
 const rows = { data, renderItem: ({ item }: { item: string }) => item }
 let tree: TestRenderer.ReactTestRenderer | undefined
 
-async function render(element: React.ReactElement, theme = 'light') {
+async function render(
+  element: React.ReactElement,
+  theme = 'light',
+  activeConfig: React.ComponentProps<typeof ThestralUIProvider>['config'] = config
+) {
   const contents = (
-    <ThestralUIProvider config={config} defaultTheme={theme}>
+    <ThestralUIProvider config={activeConfig} defaultTheme={theme}>
       {element}
     </ThestralUIProvider>
   )
@@ -84,19 +93,22 @@ afterEach(async () => {
   tree = undefined
 })
 
+function separatorStyle() {
+  const node = tree!.root.find(
+    (node) =>
+      String(node.type) === 'View' &&
+      node.props.accessible === false &&
+      [node.props.style].flat(Infinity).some((style) => style?.backgroundColor)
+  )
+  return Object.assign({}, ...[node.props.style].flat(Infinity))
+}
+
 test('resolves sizing, separators and indicators through the active theme', async () => {
   const list = await render(<FastList {...rows} />)
   expect(list.recycleItems).toBe(true)
   expect(list.estimatedItemSize).toBe(61)
   expect(list.ItemSeparatorComponent).toEqual(expect.any(Function))
   expect(list.indicatorStyle).toBe('black')
-  const separatorStyle = () => {
-    const node = tree!.root.find((node) =>
-      String(node.type) === 'View' && node.props.accessible === false &&
-      [node.props.style].flat(Infinity).some((style) => style?.backgroundColor)
-    )
-    return Object.assign({}, ...[node.props.style].flat(Infinity))
-  }
   expect(separatorStyle()).toMatchObject({
     height: 1,
     backgroundColor: '#1a2b3c',
@@ -107,6 +119,21 @@ test('resolves sizing, separators and indicators through the active theme', asyn
     width: 1,
     backgroundColor: '#aabbcc',
   })
+})
+
+test('uses the configured border width token on each axis', async () => {
+  const wide = createThestralUI({
+    ...base,
+    tokens: { ...base.tokens, borderWidth: { 1: 3 } },
+  })
+  try {
+    await render(<FastList {...rows} />, 'light', wide)
+    expect(separatorStyle().height).toBe(3)
+    await render(<FastList {...rows} horizontal />, 'light', wide)
+    expect(separatorStyle().width).toBe(3)
+  } finally {
+    installThestralUIConfig(config)
+  }
 })
 
 test('forwards caller sizing, separator, indicator and refresh choices', async () => {
@@ -143,6 +170,18 @@ test('uses the native RTL direction while preserving data order and accepts a lo
   const local = await render(<FastList {...rows} horizontal dir="ltr" />)
   expect(local.rtl).toBe(false)
   expect(local.data).toBe(data)
+  const inherited = await render(
+    <DirectionProvider dir="ltr">
+      <FastList {...rows} horizontal />
+    </DirectionProvider>
+  )
+  expect(inherited.rtl).toBe(false)
+  const override = await render(
+    <DirectionProvider dir="ltr">
+      <FastList {...rows} horizontal dir="rtl" />
+    </DirectionProvider>
+  )
+  expect(override.rtl).toBe(true)
 })
 
 test('keeps every horizontal item mounted while the screen reader is active', async () => {

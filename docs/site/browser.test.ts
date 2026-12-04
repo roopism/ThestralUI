@@ -37,6 +37,7 @@ test('FastList recycles rows as the live reference scrolls', async ({ page }) =>
   const preview = page.locator('#live-example')
   const first = preview.getByText('Checkpoint 1', { exact: true })
   const last = preview.getByText('Checkpoint 64', { exact: true })
+  await preview.getByRole('list', { name: 'Route checkpoints' }).scrollIntoViewIfNeeded()
   await expect(first).toBeVisible()
   await expect(last).toHaveCount(0)
   await first.hover()
@@ -76,8 +77,9 @@ test('horizontal RTL exposes every checkpoint while scrolling left', async ({ pa
     await expect(checkpoint(number)).toHaveAttribute('aria-posinset', String(number))
     await expect(checkpoint(number)).toHaveAttribute('aria-setsize', '64')
     const snapshot = await route.ariaSnapshot()
-    const positions = Array.from(snapshot.matchAll(/- listitem "Checkpoint (\d+)"/g), (m) =>
-      Number(m[1])
+    const positions = Array.from(
+      snapshot.matchAll(/- listitem "Checkpoint (\d+)"/g),
+      (m) => Number(m[1])
     )
     expect(positions).toContain(number)
     expect(positions).toEqual([...new Set(positions)].sort((a, b) => a - b))

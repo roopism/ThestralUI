@@ -31,4 +31,8 @@ test('compare mount and scroll frame drops across 1,000 rows', async ({ page }) 
         `${median(samples[kind].droppedFrames)} missed JS frames (median of 3)`
     )
   }
+  await test.info().attach('list-measurements', {
+    body: JSON.stringify(samples),
+    contentType: 'application/json',
+  })
 })

@@ -1,5 +1,7 @@
 import { getDefaultThestralUIConfig } from '@thestralui/config-default'
 import { createThestralUI, ThestralUIProvider } from '@thestralui/core'
+import { DirectionProvider } from '@thestralui/use-direction'
+import { useId } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import TestRenderer, { act } from 'react-test-renderer'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -18,9 +20,13 @@ vi.mock('react-native', async (load) => {
   return {
     ...rn,
     unstable_batchedUpdates: (update: () => void) => update(),
+    RefreshControl: 'RefreshControl',
     Platform: { ...rn.Platform, OS: 'ios' },
     I18nManager: { ...rn.I18nManager, isRTL: true },
-    Dimensions: { ...rn.Dimensions, get: () => ({ ...viewport, scale: 2, fontScale: 1 }) },
+    Dimensions: {
+      ...rn.Dimensions,
+      get: () => ({ ...viewport, scale: 2, fontScale: 1 }),
+    },
     Animated: {
       ...rn.Animated,
       View: rn.View,
@@ -57,29 +63,42 @@ function Separator({ leadingItem }: { leadingItem: string }) {
   return <View accessible={false} testID={`separator-${leadingItem}`} />
 }
 
-function contents(data: string[]) {
+function Row({ item }: { item: string }) {
+  const instance = useId()
+  return (
+    <View accessible={false} style={{ width: itemWidth }}>
+      <Text accessible accessibilityLabel={item} testID={instance}>
+        {item}
+      </Text>
+      <Pressable
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={`Open ${item}`}
+        onPress={() => press(item)}
+      />
+    </View>
+  )
+}
+
+function contents(
+  data: string[],
+  layout: { horizontal?: boolean; dir?: 'ltr' | 'rtl' } = {
+    horizontal: true,
+    dir: 'rtl',
+  },
+  size = viewport
+) {
   return (
     <ThestralUIProvider config={config} defaultTheme="light">
       <FastList
         data={data}
-        horizontal
-        dir="rtl"
-        style={viewport}
+        {...layout}
+        style={size}
         estimatedItemSize={itemWidth}
         getFixedItemSize={() => itemWidth}
         keyExtractor={(item) => item}
         ItemSeparatorComponent={Separator}
-        renderItem={({ item }) => (
-          <View accessible={false} style={{ width: itemWidth }}>
-            <Text accessible accessibilityLabel={item}>{item}</Text>
-            <Pressable
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel={`Open ${item}`}
-              onPress={() => press(item)}
-            />
-          </View>
-        )}
+        renderItem={({ item }) => <Row item={item} />}
       />
     </ThestralUIProvider>
   )
@@ -97,7 +116,8 @@ function accessibleHosts() {
       props.importantForAccessibility === 'no-hide-descendants' ||
       style.opacity === 0 ||
       style.display === 'none'
-    ) return
+    )
+      return
     if (props.accessible === true) {
       hosts.push(node)
       return
@@ -110,11 +130,17 @@ function accessibleHosts() {
   return hosts
 }
 
-function cellPositions() {
-  return tree.root.findAll((node) => String(node.type) === 'View')
-    .map((node) => Object.assign({}, ...[node.props.style].flat(Infinity)))
-    .filter((style) => style.position === 'absolute' && typeof style.left === 'number')
-    .map((style) => style.left)
+function cellPositions(axis: 'left' | 'top' = 'left') {
+  return tree.root
+    .findAll((node) => String(node.type) === 'Text')
+    .map((label) => {
+      for (let node = label.parent; node; node = node.parent) {
+        if (String(node.type) !== 'View') continue
+        const style = Object.assign({}, ...[node.props.style].flat(Infinity))
+        if (style.position === 'absolute') return style[axis]
+      }
+      throw new Error(`Missing cell for ${label.props.accessibilityLabel}`)
+    })
 }
 
 function labels() {
@@ -125,8 +151,8 @@ function scrollView() {
   return tree.root.find((node) => String(node.type) === 'ScrollView')
 }
 
-function layout() {
-  scrollView().props.onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, ...viewport } } })
+function layout(size = viewport) {
+  scrollView().props.onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, ...size } } })
 }
 
 async function setReader(enabled: boolean) {
@@ -152,6 +178,11 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   const firstWindow = labels()
   expect(firstWindow).toContain(items[0])
   expect(firstWindow).not.toContain(items.at(-1))
+  const rowInstances = () =>
+    accessibleHosts()
+      .filter((node) => node.type === 'Text')
+      .map((node) => node.props.testID)
+  const mounted = new Set(rowInstances())
   const contentWidth = items.length * itemWidth
   await act(async () => {
     scrollView().props.onScroll({
@@ -164,6 +195,7 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   })
   expect(labels()).toContain(items[24])
   expect(labels()).not.toContain(items[0])
+  expect(rowInstances().some((id) => mounted.has(id))).toBe(true)
 
   const expected = (data: string[]) => data.flatMap((item) => [item, `Open ${item}`])
   await setReader(true)
@@ -184,8 +216,8 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   const extended = [...reordered, 'New stop']
   await act(async () => tree.update(contents(extended)))
   expect(labels()).toEqual(expected(extended))
-  const separators = tree.root.findAll((node) =>
-    String(node.type) === 'View' && node.props.testID?.startsWith('separator-')
+  const separators = tree.root.findAll(
+    (node) => String(node.type) === 'View' && node.props.testID?.startsWith('separator-')
   )
   expect(separators.map((node) => node.props.testID)).toEqual(
     reordered.map((item) => `separator-${item}`)
@@ -193,4 +225,62 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   await setReader(false)
   await act(async () => layout())
   expect(labels().length).toBeLessThan(reordered.length * 2)
+})
+
+test('installs a controlled refresh control on the native scroll view', async () => {
+  const refresh = vi.fn()
+  const contents = (refreshing: boolean) => (
+    <ThestralUIProvider config={config} defaultTheme="light">
+      <FastList
+        data={items}
+        renderItem={({ item }) => <Text>{item}</Text>}
+        onRefresh={refresh}
+        refreshing={refreshing}
+      />
+    </ThestralUIProvider>
+  )
+  await act(async () => {
+    tree = TestRenderer.create(contents(false))
+  })
+  const control = scrollView().props.refreshControl
+  expect(control.type).toBe('RefreshControl')
+  expect(control.props.refreshing).toBe(false)
+  control.props.onRefresh()
+  expect(refresh).toHaveBeenCalledOnce()
+  await act(async () => tree.update(contents(true)))
+  expect(scrollView().props.refreshControl.props.refreshing).toBe(true)
+})
+
+test('updates mounted rows when the direction or scroll axis changes', async () => {
+  const data = items.slice(0, 3)
+  const square = { width: viewport.width, height: viewport.width }
+  const expected = data.map((_, index) => index * itemWidth)
+  const list = (horizontal: boolean, dir: 'ltr' | 'rtl') => (
+    <DirectionProvider dir={dir}>
+      {contents(data, { horizontal }, square)}
+    </DirectionProvider>
+  )
+  async function update(horizontal: boolean, dir: 'ltr' | 'rtl') {
+    await act(async () => tree.update(list(horizontal, dir)))
+    await act(async () => layout(square))
+  }
+  await act(async () => {
+    tree = TestRenderer.create(list(true, 'ltr'))
+  })
+  await act(async () => layout(square))
+  expect(cellPositions()).toEqual(expected)
+  await update(true, 'rtl')
+  expect(cellPositions()).toEqual([...expected].reverse())
+  expect(
+    tree.root.findAll(
+      (node) => String(node.type) === 'View' && node.props.style?.direction === 'rtl'
+    )
+  ).toHaveLength(data.length)
+  await update(false, 'rtl')
+  expect(cellPositions('top')).toEqual(expected)
+  expect(scrollView().props.style).toMatchObject({ direction: 'rtl' })
+  const first = accessibleHosts()[0].props.testID
+  await update(false, 'ltr')
+  expect(scrollView().props.style).toMatchObject({ direction: 'ltr' })
+  expect(accessibleHosts()[0].props.testID).toBe(first)
 })

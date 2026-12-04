@@ -14,7 +14,6 @@ function Route() {
       </Button>
       <YStack role="list" aria-label="Route checkpoints">
         <FastList
-          key={horizontal ? 'rtl' : 'vertical'}
           horizontal={horizontal}
           dir={horizontal ? 'rtl' : 'ltr'}
           style={{ height: horizontal ? 64 : 200, width: '100%' }}

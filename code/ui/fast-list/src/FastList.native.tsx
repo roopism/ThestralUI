@@ -15,10 +15,15 @@ function TrailingSeparator<Item>({
 }
 
 export function FastList<Item>(props: FastListProps<Item>) {
-  const { dir, renderItem, keyExtractor, ItemSeparatorComponent: Separator, ...list } =
-    useListDefaults(props)
-  const direction = useDirection(dir)
-  const rtl = dir ? dir === 'rtl' : direction === 'rtl' || I18nManager.isRTL
+  const {
+    dir,
+    renderItem,
+    keyExtractor,
+    ItemSeparatorComponent: Separator,
+    ...list
+  } = useListDefaults(props)
+  const direction = useDirection(dir, I18nManager.isRTL ? 'rtl' : 'ltr')
+  const rtl = direction === 'rtl'
   const [reader, setReader] = useState(false)
   useEffect(() => {
     if (!list.horizontal) return
@@ -39,31 +44,34 @@ export function FastList<Item>(props: FastListProps<Item>) {
     }
   }, [list.horizontal])
   const keepAll = list.horizontal && reader
+  const wrapRows = list.horizontal && (rtl || reader)
   const renderRow = useCallback(
     (info: Parameters<typeof renderItem>[0]) => (
       <View
         key={keepAll ? keyExtractor?.(info.item, info.index) : undefined}
         accessible={false}
-        style={{ direction: rtl ? 'rtl' : 'ltr', flexDirection: 'row' }}
+        style={{ direction, flexDirection: 'row' }}
       >
         {renderItem(info)}
         {Separator && <TrailingSeparator component={Separator} item={info.item} />}
       </View>
     ),
-    [renderItem, keepAll, keyExtractor, rtl, Separator]
+    [renderItem, keepAll, keyExtractor, direction, Separator]
   )
   return (
     <LegendList
       {...list}
       // Cells already have physical x positions. Prevent the native scroll
       // view from mirroring them a second time on an RTL device.
-      style={list.horizontal ? { ...list.style, direction: 'ltr' } : list.style}
-      // Start with ordered slots when a reader joins a scrolled list. Slot keys
-      // track positions so data edits preserve the native traversal order.
-      key={keepAll ? 'reading' : 'scrolling'}
+      style={{ ...list.style, direction: list.horizontal ? 'ltr' : direction }}
+      // New axes need fresh cell positions. A reader joining a scrolled
+      // horizontal list also needs slots allocated in reading order.
+      key={
+        list.horizontal ? `${direction}-${keepAll ? 'reading' : 'scrolling'}` : 'vertical'
+      }
       keyExtractor={keepAll ? positionKey : keyExtractor}
-      renderItem={list.horizontal && (rtl || keepAll) ? renderRow : renderItem}
-      ItemSeparatorComponent={list.horizontal && (rtl || keepAll) ? undefined : Separator}
+      renderItem={wrapRows ? renderRow : renderItem}
+      ItemSeparatorComponent={wrapRows ? undefined : Separator}
       rtl={rtl}
       recycleItems={!keepAll}
       alwaysRender={keepAll ? { top: list.data.length } : undefined}

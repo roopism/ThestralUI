@@ -43,6 +43,7 @@ export function FastList<Item>(props: FastListProps<Item>) {
   return (
     <LegendList
       {...list}
+      key={list.horizontal ? direction : 'vertical'}
       renderItem={list.horizontal ? renderHorizontalItem : renderItem}
       ItemSeparatorComponent={list.horizontal ? undefined : Separator}
       recycleItems
@@ -51,7 +52,7 @@ export function FastList<Item>(props: FastListProps<Item>) {
       aria-label={accessibilityLabel}
       aria-busy={refreshing}
       style={{
-        flex: 1,
+        flex: '1 1 auto',
         colorScheme:
           indicatorStyle === 'white'
             ? 'dark'
