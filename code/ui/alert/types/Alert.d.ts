@@ -1,5 +1,6 @@
 import { View, type GetProps } from '@thestralui/core';
 import { type ReactElement } from 'react';
+import { english } from './messages/en.js';
 export type AlertSize = 'sm' | 'md' | 'lg';
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
 export type AlertProps = Omit<GetProps<typeof View>, 'children' | 'role' | 'size' | 'title'> & {
@@ -14,7 +15,9 @@ export type AlertProps = Omit<GetProps<typeof View>, 'children' | 'role' | 'size
     role?: 'alert' | 'status';
     /** Show the dismiss button and receive its activation. */
     onDismiss?: () => void;
+    /** Localized name and visible mark for the dismiss action. */
+    messages?: Partial<typeof english>;
     dismissLabel?: string;
 };
-export declare function Alert({ variant, size, role, title, description, icon, action, onDismiss, dismissLabel, theme, accessibilityLabel, 'aria-label': label, ...frameProps }: AlertProps): import("react").JSX.Element | null;
+export declare function Alert({ variant, size, role, title, description, icon, action, onDismiss, messages, dismissLabel, theme, accessibilityLabel, 'aria-label': label, ...frameProps }: AlertProps): import("react").JSX.Element | null;
 //# sourceMappingURL=Alert.d.ts.map

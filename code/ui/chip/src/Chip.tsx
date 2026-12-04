@@ -14,6 +14,7 @@ import {
 import { RovingFocusGroup } from '@thestralui/roving-focus'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import * as React from 'react'
+import { english } from './messages/en'
 import { TagGroupContext } from './TagGroup'
 
 export type ChipProps = Omit<GetProps<typeof View>, 'size' | 'dir'> & {
@@ -23,6 +24,8 @@ export type ChipProps = Omit<GetProps<typeof View>, 'size' | 'dir'> & {
   defaultSelected?: boolean
   onSelectedChange?: (selected: boolean) => void
   onRemove?: () => void
+  /** Localized name formatter and visible mark for the remove action. */
+  messages?: Partial<typeof english>
   removeLabel?: string
   icon?: React.ReactNode
   size?: ComponentSize
@@ -76,6 +79,7 @@ export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
       defaultSelected = false,
       onSelectedChange,
       onRemove,
+      messages,
       removeLabel,
       icon,
       size,
@@ -131,7 +135,8 @@ export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
     const label =
       primaryName ??
       (typeof children === 'string' || typeof children === 'number' ? children : value)
-    const removeName = removeLabel ?? (label == null ? 'Remove tag' : `Remove ${label}`)
+    const removeName =
+      removeLabel ?? (messages?.removeLabel ?? english.removeLabel)(label)
     const buttonProps = {
       disabled,
       'aria-disabled': disabled,
@@ -229,8 +234,13 @@ export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
             borderRadius={radius}
             onPress={remove}
           >
-            <Label fontSize={sizing?.fontSize} lineHeight={sizing?.lineHeight}>
-              ×
+            <Label
+              aria-hidden
+              accessible={false}
+              fontSize={sizing?.fontSize}
+              lineHeight={sizing?.lineHeight}
+            >
+              {messages?.removeMark ?? english.removeMark}
             </Label>
           </Action>
         )}
