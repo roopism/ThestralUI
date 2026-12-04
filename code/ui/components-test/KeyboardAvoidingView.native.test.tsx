@@ -1,7 +1,7 @@
 import { defaultConfig } from '@thestralui/config/v6'
 import { createThestralUI, ThestralUIProvider, View } from '@thestralui/core'
-import { KeyboardAvoidingView } from '@thestralui/keyboard-avoiding-view'
 import { getSafeArea } from '@thestralui/native'
+import { KeyboardAvoidingView as SheetKeyboardAvoidingView } from '@thestralui/sheet/keyboard-avoiding-view'
 import { useKeyboardVisible } from '@thestralui/use-keyboard-visible'
 import {
   act,
@@ -11,6 +11,7 @@ import {
   renderHook,
 } from '@testing-library/react-native'
 import { Keyboard, type KeyboardEventName } from 'react-native'
+import { KeyboardAvoidingView } from 'thestralui'
 import { afterEach, expect, test, vi } from 'vitest'
 
 const platform = vi.hoisted(() => ({ os: 'ios', edgeToEdge: true }))
@@ -95,6 +96,7 @@ function renderForm(
   width = frame.width,
   pendingMeasurements?: (() => void)[]
 ) {
+  expect(SheetKeyboardAvoidingView).toBe(KeyboardAvoidingView)
   let height = initialHeight
   const handle = {
     measureInWindow(report: (x: number, y: number, width: number, h: number) => void) {

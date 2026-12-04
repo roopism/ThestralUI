@@ -18,8 +18,8 @@ Exact entry-specific breaking changes and consumer instructions are in
 
 ## Component contracts in 4.0.0
 
-The new `KeyboardAvoidingView` and its props type are available from both
-`thestralui` and `@thestralui/keyboard-avoiding-view`. Place a trailing action
+The new `KeyboardAvoidingView` and its props type are available from
+`thestralui` and `@thestralui/sheet/keyboard-avoiding-view`. Place a trailing action
 below a flexing scroll view to keep it reachable while typing.
 [Form example](../../docs/reference/components/keyboard-avoiding-view/4.0.0.mdx)
 

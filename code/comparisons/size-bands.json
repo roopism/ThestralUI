@@ -23,7 +23,6 @@
   "@thestralui/group": "simple",
   "@thestralui/image": "simple",
   "@thestralui/input": "inputs",
-  "@thestralui/keyboard-avoiding-view": "primitives",
   "@thestralui/label": "primitives",
   "@thestralui/linear-gradient": "simple",
   "@thestralui/list-item": "simple",

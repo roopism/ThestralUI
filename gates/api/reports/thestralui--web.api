@@ -4867,6 +4867,8 @@ setupHooks = setupHooks: (hooks: Record<string, any>) => void
 styleToCSS = styleToCSS: (style: Record<string, any>) => void
 transformsToString = transformsToString: (transforms: object[]) => string
 useThemeWithState = useThemeWithState: (props: any, isRoot?: boolean, forThemeView?: boolean) => [any, any]
+[./keyboard-frame types] types/keyboard-frame.d.ts
+useKeyboardFrame = export declare function useKeyboardFrame(_beforeAnimation?: boolean): KeyboardMetrics | undefined;
 [./reset.css types] reset.css.d.ts
 [./static-resolve types] types/static-resolve.d.ts
 StaticConfig = export type StaticConfig = StaticConfigBase & {

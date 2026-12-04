@@ -1,5 +1,0 @@
-# @thestralui/keyboard-avoiding-view
-
-[. types] types/index.d.ts
-KeyboardAvoidingView = KeyboardAvoidingView: ThestralUIComponent<TamaDefer, ThestralUIElement, ContainerProps, StackStyleBase, {}, StaticConfigPublic>
-KeyboardAvoidingViewProps = export type KeyboardAvoidingViewProps = GetProps<typeof KeyboardAvoidingView>;

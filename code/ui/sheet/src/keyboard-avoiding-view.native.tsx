@@ -2,7 +2,7 @@ import { useComposedRefs } from '@thestralui/compose-refs'
 import { styled, View, type GetProps, type ThestralUIElement } from '@thestralui/core'
 import { getSafeArea } from '@thestralui/native'
 import { YStack } from '@thestralui/stacks'
-import { useKeyboardFrame } from '@thestralui/use-keyboard-visible'
+import { useKeyboardFrame } from '@thestralui/web/keyboard-frame'
 import {
   forwardRef,
   useCallback,

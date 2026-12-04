@@ -5903,109 +5903,6 @@
       "brotli": 40,
       "probe": "string"
     },
-    "@thestralui/keyboard-avoiding-view": {
-      "gzip": 34516,
-      "brotli": 35354
-    },
-    "@thestralui/keyboard-avoiding-view#KeyboardAvoidingView": {
-      "gzip": 34441,
-      "brotli": 35306,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json": {
-      "gzip": 660,
-      "brotli": 661
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#default": {
-      "gzip": 466,
-      "brotli": 447,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#dependencies": {
-      "gzip": 131,
-      "brotli": 118,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#devDependencies": {
-      "gzip": 111,
-      "brotli": 88,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#exports": {
-      "gzip": 164,
-      "brotli": 147,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#files": {
-      "gzip": 71,
-      "brotli": 52,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#license": {
-      "gzip": 61,
-      "brotli": 45,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#main": {
-      "gzip": 59,
-      "brotli": 43,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#module": {
-      "gzip": 59,
-      "brotli": 43,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#module:jsx": {
-      "gzip": 59,
-      "brotli": 43,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#name": {
-      "gzip": 85,
-      "brotli": 62,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#peerDependencies": {
-      "gzip": 63,
-      "brotli": 47,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#publishConfig": {
-      "gzip": 66,
-      "brotli": 49,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#scripts": {
-      "gzip": 107,
-      "brotli": 95,
-      "probe": "object"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#sideEffects": {
-      "gzip": 51,
-      "brotli": 35,
-      "probe": "boolean"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#source": {
-      "gzip": 63,
-      "brotli": 45,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#type": {
-      "gzip": 57,
-      "brotli": 41,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#types": {
-      "gzip": 69,
-      "brotli": 50,
-      "probe": "string"
-    },
-    "@thestralui/keyboard-avoiding-view/package.json#version": {
-      "gzip": 56,
-      "brotli": 40,
-      "probe": "string"
-    },
     "@thestralui/label": {
       "gzip": 33917,
       "brotli": 34873
@@ -8399,6 +8296,15 @@
       "gzip": 810,
       "brotli": 802,
       "probe": "function"
+    },
+    "@thestralui/sheet/keyboard-avoiding-view": {
+      "gzip": 34516,
+      "brotli": 35354
+    },
+    "@thestralui/sheet/keyboard-avoiding-view#KeyboardAvoidingView": {
+      "gzip": 34441,
+      "brotli": 35306,
+      "probe": "object"
     },
     "@thestralui/sheet/package.json": {
       "gzip": 879,

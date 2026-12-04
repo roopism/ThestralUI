@@ -334,6 +334,7 @@
     "@thestralui/dialog": "workspace:*",
     "@thestralui/dismissable": "workspace:*",
     "@thestralui/element": "workspace:*",
+    "@thestralui/fake-react-native": "workspace:*",
     "@thestralui/field": "workspace:*",
     "@thestralui/floating": "workspace:*",
     "@thestralui/focus-scope": "workspace:*",
@@ -341,11 +342,11 @@
     "@thestralui/font-size": "workspace:*",
     "@thestralui/form": "workspace:*",
     "@thestralui/get-font-sized": "workspace:*",
+    "@thestralui/get-token": "workspace:*",
     "@thestralui/group": "workspace:*",
     "@thestralui/helpers-thestralui": "workspace:*",
     "@thestralui/image": "workspace:*",
     "@thestralui/input": "workspace:*",
-    "@thestralui/keyboard-avoiding-view": "workspace:*",
     "@thestralui/label": "workspace:*",
     "@thestralui/linear-gradient": "workspace:*",
     "@thestralui/list-item": "workspace:*",
@@ -387,7 +388,6 @@
   },
   "devDependencies": {
     "@thestralui/build": "workspace:*",
-    "@thestralui/fake-react-native": "workspace:*",
     "react": "19.3.0",
     "react-native": "0.88.0",
     "react-native-web": "~0.21.4"

@@ -7,6 +7,9 @@
   "references": [
     {
       "path": "../react-native-types"
+    },
+    {
+      "path": "../web"
     }
   ],
   "exclude": [

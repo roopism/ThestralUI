@@ -356,3 +356,6 @@ useSheetController = useSheetController: (scope?: string) => {
     isShowingNonSheet: boolean | undefined;
     disableDrag: boolean | undefined;
 }
+[./keyboard-avoiding-view types] types/keyboard-avoiding-view.d.ts
+KeyboardAvoidingView = KeyboardAvoidingView: ThestralUIComponent<TamaDefer, ThestralUIElement, ContainerProps, StackStyleBase, {}, StaticConfigPublic>
+KeyboardAvoidingViewProps = export type KeyboardAvoidingViewProps = GetProps<typeof KeyboardAvoidingView>;

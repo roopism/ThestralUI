@@ -91,6 +91,15 @@
       "import": "./dist/esm/inject-styles.mjs",
       "require": "./dist/cjs/inject-styles.cjs",
       "default": "./dist/cjs/inject-styles.cjs"
+    },
+    "./keyboard-frame": {
+      "types": "./types/keyboard-frame.d.ts",
+      "react-native": "./dist/esm/keyboard-frame.native.js",
+      "browser": "./dist/esm/keyboard-frame.mjs",
+      "module": "./dist/esm/keyboard-frame.mjs",
+      "import": "./dist/esm/keyboard-frame.mjs",
+      "require": "./dist/cjs/keyboard-frame.cjs",
+      "default": "./dist/esm/keyboard-frame.mjs"
     }
   },
   "publishConfig": {},
