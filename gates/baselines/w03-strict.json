@@ -21889,14 +21889,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "cc2c88b1018e8c744c4f659e7eeaf237d9451c2c79675e5acd3c8aec4f4ba9d6",
-      "path": "code/tests/next-site/tsconfig.json",
-      "rule": "TS5108",
-      "owner": "thestral-ui",
-      "reason": "Legacy project configuration requires strict migration. Option 'moduleResolution=node10' has been removed. Please remove it from your configuration.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "10a43e6bd30787f2b6d45e1e7e2a41c08c45b59e028c2334410208c55e710714",
       "path": "code/tests/next-webpack/packages/app/features/home/screen.tsx",
       "rule": "TS2322",
