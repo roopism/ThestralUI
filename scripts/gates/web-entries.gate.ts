@@ -3,13 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Violation } from '../lib/exceptions'
 import type { Gate } from './run'
-import {
-  bandLimits,
-  isSheetManifestRekey,
-  readBaseBudget,
-  sheetKeyboardViewEntry,
-  sheetManifestEntry,
-} from './web-budget-base'
+import { bandLimits, readBaseBudget } from './web-budget-base'
 
 const entryFile = 'code/comparisons/entry-size-baseline.json'
 const bandFile = 'code/comparisons/size-bands.json'
@@ -44,9 +38,6 @@ export function checkEntries(
     throw Error(
       `Packed size reference needs Node ${reference.node} and zlib ${reference.zlib}`
     )
-  const addsKeyboardView =
-    !base?.entries[sheetKeyboardViewEntry] &&
-    Object.hasOwn(reference.entries, sheetKeyboardViewEntry)
   for (const [key, bytes] of Object.entries(measured.entries)) {
     const first = reference.entries[key]
     if (!first) {
@@ -60,10 +51,8 @@ export function checkEntries(
       first.brotli <= 0
     )
       throw Error('Invalid packed size reference for ' + key)
-    const previous = base?.entries[key]
-    const rekey = isSheetManifestRekey(key, previous?.gzip, first.gzip, addsKeyboardView)
     if (
-      (!previous || rekey) &&
+      !base?.entries[key] &&
       (first.gzip !== bytes.gzip || first.brotli !== bytes.brotli)
     )
       issue(
@@ -71,13 +60,17 @@ export function checkEntries(
         key,
         `First ${key} row must equal measured gzip ${bytes.gzip} and Brotli ${bytes.brotli}`
       )
-    if (bytes.probe !== first.probe || (previous && bytes.probe !== previous.probe))
+    if (
+      bytes.probe !== first.probe ||
+      (base?.entries[key] && bytes.probe !== base.entries[key].probe)
+    )
       issue('packed-export-probe', key, `${key} was ${first.probe}, now ${bytes.probe}`)
-    const references = new Set([first.gzip])
-    if (previous) references.add(rekey ? first.gzip : previous.gzip)
-    for (const ref of references) {
-      const ceiling =
-        key === sheetManifestEntry ? ref : ref + Math.max(48, Math.ceil(ref / 10))
+    for (const ref of new Set(
+      [first.gzip, base?.entries[key]?.gzip].filter(
+        (gzip): gzip is number => gzip !== undefined
+      )
+    )) {
+      const ceiling = ref + Math.max(48, Math.ceil(ref / 10))
       if (bytes.gzip > ceiling)
         issue(
           'packed-entry-ceiling',

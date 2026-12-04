@@ -1,11 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { Gate } from './run'
-import {
-  bandLimits,
-  isSheetManifestRekey,
-  readBaseBudget,
-  sheetKeyboardViewEntry,
-} from './web-budget-base'
+import { bandLimits, readBaseBudget } from './web-budget-base'
 
 type Limits = Map<string, number | null>
 type Manifest = (value: Record<string, unknown>) => Limits
@@ -24,7 +19,6 @@ function limit(value: unknown): number {
 
 const starter = 'code/starters/zero-runtime/size-baseline.json'
 const runtime = 'code/comparisons/web-runtime-baseline.json'
-const packedEntries = 'code/comparisons/entry-size-baseline.json'
 const manifests: Record<string, Manifest> = {
   'code/comparisons/styled-view-size-baseline.json': (data) =>
     new Map(['gzip', 'ceiling'].map((key) => [key, limit(data[key])])),
@@ -44,7 +38,7 @@ const manifests: Record<string, Manifest> = {
     }
     return rows
   },
-  [packedEntries]: (data) =>
+  'code/comparisons/entry-size-baseline.json': (data) =>
     new Map(
       Object.entries(object(data.entries)).map(([label, row]) => [
         label,
@@ -85,17 +79,12 @@ export default {
       const previous = readBaseBudget(path)
       if (previous === undefined) continue
       const base = extract(object(previous))
-      const addsKeyboardView =
-        path === packedEntries &&
-        !base.has(sheetKeyboardViewEntry) &&
-        candidate.has(sheetKeyboardViewEntry)
       for (const [key, before] of base) {
         const after = candidate.get(key)
         if (after === undefined) failures.push(`${path} ${key}: removed budget`)
-        else if (before !== null && (after === null || after > before)) {
-          if (!isSheetManifestRekey(key, before, after, addsKeyboardView))
-            failures.push(`${path} ${key}: ${after ?? 'pending'} exceeds base ${before}`)
-        } else if (path === starter && before === null && after !== null)
+        else if (before !== null && (after === null || after > before))
+          failures.push(`${path} ${key}: ${after ?? 'pending'} exceeds base ${before}`)
+        else if (path === starter && before === null && after !== null)
           failures.push(
             `${path} ${key}: new starter metric requires exact first measurement`
           )

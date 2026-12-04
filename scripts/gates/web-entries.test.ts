@@ -36,35 +36,6 @@ test('S-43, P-30 and T-67 enforce exact coverage, initial measurements, export p
   )
 })
 
-test('the Sheet manifest gets its exact keyboard export measurement and keeps its gzip ceiling', () => {
-  const manifest = '@thestralui/sheet/package.json#default'
-  const view = '@thestralui/sheet/keyboard-avoiding-view'
-  const rows = (gzip: number, brotli: number, hasView = true) => ({
-    node: 'pinned',
-    zlib: 'pinned',
-    entries: {
-      [manifest]: { gzip, brotli },
-      ...(hasView && { [view]: { gzip: 100, brotli: 80 } }),
-    },
-  })
-  const check = (
-    base: ReturnType<typeof rows>,
-    recorded: typeof base,
-    actual = recorded
-  ) => checkEntries({ ...actual, marginal: {}, violations: [] }, recorded, {}, base)
-  const before = rows(660, 645, false)
-  const landed = rows(728, 715)
-  const failure = /@thestralui\/sheet\/package\.json#default/
-  expect(check(before, landed).violations).toEqual([])
-  expect(() => check(before, landed, rows(727, 715))).toThrow(failure)
-  expect(() => check(before, landed, rows(728, 714))).toThrow(failure)
-  expect(() => check(before, landed, rows(729, 715))).toThrow(failure)
-  expect(check(landed, landed).violations).toEqual([])
-  expect(() => check(landed, landed, rows(729, 715))).toThrow(failure)
-  const tighter = rows(600, 580)
-  expect(() => check(tighter, tighter, rows(601, 580))).toThrow(failure)
-})
-
 test('S-44, S-45 and P-31 fail the gate on a retained native module and over-band packed JS plus CSS', async () => {
   const root = await mkdtemp(join(tmpdir(), 'thestralui-packed-fixture-'))
   try {

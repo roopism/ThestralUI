@@ -11,7 +11,6 @@ const entries = 'code/comparisons/entry-size-baseline.json'
 const bands = 'code/comparisons/size-bands.json'
 const app = 'code/comparisons/default-app-size-baseline.json'
 const runtime = 'code/comparisons/web-runtime-baseline.json'
-const gate = 'web-budget-policy'
 const samples = {
   [styled]: { gzip: 31820, ceiling: 31970 },
   [starter]: { thresholds: { jsGzip: 0 }, baseline: { vite: { base: { jsGzip: 42 } } } },
@@ -24,25 +23,6 @@ const samples = {
   [bands]: { '@thestralui/button': 'simple' },
   [app]: { libraryGzip: 500, coldGzip: 950 },
   [runtime]: { budgets: { mountP95: { baseline: 20, allowance: 5 } } },
-}
-
-async function preparePolicyFixture(temp: string) {
-  const base = join(temp, 'base')
-  const candidate = join(temp, 'candidate')
-  for (const [path, value] of Object.entries(samples)) {
-    await mkdir(dirname(join(base, path)), { recursive: true })
-    await writeFile(join(base, path), JSON.stringify(value))
-  }
-  await cp(base, candidate, { recursive: true })
-  await mkdir(join(candidate, 'scripts/gates'), { recursive: true })
-  await symlink(
-    join(import.meta.dir, gate + '.gate.ts'),
-    join(candidate, 'scripts/gates', gate + '.gate.ts')
-  )
-  const env: NodeJS.ProcessEnv = { ...process.env, W08_BASE_DIR: base }
-  delete env.W08_BASE_REF
-  delete env.GITHUB_ACTIONS
-  return { base, candidate, run: () => runFixtureGate(candidate, [gate], env) }
 }
 
 async function updateStyledFixture(gzip: number, ceiling: number) {
@@ -97,7 +77,23 @@ test('P-34 preserves an already tight ceiling when recording an improvement', as
 test('P-34 rejects raised or removed budgets, even when the candidate fits its new limit', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'w08-budget-policy-'))
   try {
-    const { candidate, run } = await preparePolicyFixture(temp)
+    const base = join(temp, 'base')
+    const candidate = join(temp, 'candidate')
+    for (const [path, value] of Object.entries(samples)) {
+      await mkdir(dirname(join(base, path)), { recursive: true })
+      await writeFile(join(base, path), JSON.stringify(value))
+    }
+    await cp(base, candidate, { recursive: true })
+    const gate = 'web-budget-policy'
+    await mkdir(join(candidate, 'scripts/gates'), { recursive: true })
+    await symlink(
+      join(import.meta.dir, gate + '.gate.ts'),
+      join(candidate, 'scripts/gates', gate + '.gate.ts')
+    )
+    const env: NodeJS.ProcessEnv = { ...process.env, W08_BASE_DIR: base }
+    delete env.W08_BASE_REF
+    delete env.GITHUB_ACTIONS
+    const run = () => runFixtureGate(candidate, [gate], env)
     await writeFile(
       join(candidate, styled),
       JSON.stringify({ gzip: 31819, ceiling: 31969 })
@@ -132,46 +128,6 @@ test('P-34 rejects raised or removed budgets, even when the candidate fits its n
       /mountP95\/allowance: 6.*5/,
     ])
       expect(result.output).toMatch(failure)
-  } finally {
-    await rm(temp, { recursive: true, force: true })
-  }
-})
-
-test('P-34 permits the Sheet manifest increase only when its keyboard export first appears', async () => {
-  const temp = await mkdtemp(join(tmpdir(), 'w08-sheet-manifest-'))
-  const manifest = '@thestralui/sheet/package.json#default'
-  const view = '@thestralui/sheet/keyboard-avoiding-view'
-  try {
-    const { base, candidate, run } = await preparePolicyFixture(temp)
-    const save = (dir: string, gzip: number, hasView: boolean) =>
-      writeFile(
-        join(dir, entries),
-        JSON.stringify({
-          entries: {
-            [manifest]: { gzip, brotli: gzip === 660 ? 645 : 715 },
-            ...(hasView && { [view]: { gzip: 100, brotli: 80 } }),
-          },
-        })
-      )
-    await save(base, 660, false)
-    await save(candidate, 728, true)
-    const approved = run()
-    expect(approved.status, approved.output).toBe(0)
-
-    for (const [before, hadView, after, hasView] of [
-      [660, false, 727, true],
-      [660, false, 729, true],
-      [660, false, 728, false],
-      [660, true, 728, true],
-      [659, false, 728, true],
-      [727, true, 728, true],
-    ] as const) {
-      await save(base, before, hadView)
-      await save(candidate, after, hasView)
-      const rejected = run()
-      expect(rejected.status, rejected.output).toBe(1)
-      expect(rejected.output).toContain(manifest)
-    }
   } finally {
     await rm(temp, { recursive: true, force: true })
   }
