@@ -1,0 +1,8 @@
+{
+  "@thestralui/aspect-ratio": {
+    "band": "primitives",
+    "marginalGzip": 692,
+    "entryGzip": 34943,
+    "entryBrotli": 35864
+  }
+}

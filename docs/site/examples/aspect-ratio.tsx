@@ -13,6 +13,7 @@ export default function Example() {
   return (
     <YStack w={240} maxW="100%" gap="3">
       <AspectRatio
+        id="format-preview"
         ratio={wide ? 16 / 9 : 1}
         backgroundColor="background-hover"
         rounded="4"
@@ -21,7 +22,7 @@ export default function Example() {
           <Text role="status">{wide ? '16:9' : '1:1'}</Text>
         </YStack>
       </AspectRatio>
-      <Button size="sm" onPress={() => setWide(!wide)}>
+      <Button size="sm" aria-controls="format-preview" onPress={() => setWide(!wide)}>
         {wide ? 'Switch to square' : 'Switch to landscape'}
       </Button>
     </YStack>

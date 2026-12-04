@@ -38,9 +38,16 @@ test('the AspectRatio reference changes the live frame from landscape to square'
   await page.goto('/docs/components/aspect-ratio/')
   const preview = page.locator('#live-example')
   const label = preview.getByRole('status')
+  const ratio = () =>
+    preview.locator('#format-preview').evaluate((frame) => {
+      const { width, height } = frame.getBoundingClientRect()
+      return width / height
+    })
   await expect(label).toHaveText('16:9')
+  await expect.poll(ratio).toBeCloseTo(16 / 9, 2)
   await preview.getByRole('button', { name: 'Switch to square' }).click()
   await expect(label).toHaveText('1:1')
+  await expect.poll(ratio).toBeCloseTo(1, 2)
   await page.getByRole('link', { name: 'View the example source and prop types' }).click()
   await expect(page.locator('#example-source')).toContainText('@thestralui/aspect-ratio')
   await expect(page.locator('#live-example').getByRole('status')).toHaveText('16:9')

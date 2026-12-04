@@ -1929,6 +1929,7 @@
         "@thestralui/animations-motion": "workspace:*",
         "@thestralui/animations-react-native": "workspace:*",
         "@thestralui/animations-reanimated": "workspace:*",
+        "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/context-menu": "workspace:*",
@@ -2332,6 +2333,21 @@
         "@thestralui/use-force-update": "workspace:*",
         "@thestralui/use-presence": "workspace:*",
         "@thestralui/web": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
+    "code/ui/aspect-ratio": {
+      "name": "@thestralui/aspect-ratio",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/constants": "workspace:*",
+        "@thestralui/core": "workspace:*",
       },
       "devDependencies": {
         "@thestralui/build": "workspace:*",
@@ -3655,6 +3671,7 @@
       "name": "@thestralui/docs-site",
       "version": "4.0.0",
       "dependencies": {
+        "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/config": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
@@ -4871,6 +4888,8 @@
     "@thestralui/animations-react-native": ["@thestralui/animations-react-native@workspace:code/core/animations-react-native"],
 
     "@thestralui/animations-reanimated": ["@thestralui/animations-reanimated@workspace:code/core/animations-reanimated"],
+
+    "@thestralui/aspect-ratio": ["@thestralui/aspect-ratio@workspace:code/ui/aspect-ratio"],
 
     "@thestralui/assert": ["@thestralui/assert@workspace:code/core/assert"],
 

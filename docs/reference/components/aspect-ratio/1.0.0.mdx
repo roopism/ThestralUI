@@ -27,12 +27,12 @@ import { Image } from '@thestralui/image'
 
 export function TrailPhoto({ uri }: { uri: string }) {
   return (
-    <AspectRatio ratio={16 / 9} width="100%">
+    <AspectRatio ratio={16 / 9}>
       <Image
         src={uri}
         alt="Trail leading up to the ridge"
-        width="100%"
-        height="100%"
+        w="100%"
+        h="100%"
         objectFit="cover"
       />
     </AspectRatio>
@@ -42,8 +42,9 @@ export function TrailPhoto({ uri }: { uri: string }) {
 
 ## Sizing and themes
 
-Use `size` for a width from your configured size tokens, or pass `width` for a
-specific measurement. Leave height automatic so the frame can follow the ratio.
+Use `size` for a width from your configured size tokens, or set a specific
+width with `w` in the v6 configuration. Leave height automatic so the frame
+can follow the ratio.
 iOS and Android use native aspect-ratio layout. On the web, browsers that lack
 CSS aspect-ratio support reserve the same space using percentage padding.
 
@@ -71,7 +72,7 @@ layout props.
       name: 'ratio',
       type: 'number',
       default: 1,
-      description: 'Width divided by height. Use a positive, finite value.',
+      description: 'Width divided by height. A missing, nonpositive, or non-finite value produces a square.',
     },
     {
       name: 'size',

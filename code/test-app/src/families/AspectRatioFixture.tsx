@@ -15,7 +15,12 @@ export function AspectRatioFixture() {
           objectFit="cover"
         />
       </AspectRatio>
-      <AspectRatio testID="aspect-ratio-square" size="8" backgroundColor="backgroundHover">
+      <AspectRatio
+        testID="aspect-ratio-square"
+        size="8"
+        borderWidth={1}
+        borderColor="color"
+      >
         <YStack flex={1} items="center" justify="center">
           <Text>1:1</Text>
         </YStack>

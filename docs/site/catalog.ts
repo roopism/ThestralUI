@@ -92,7 +92,8 @@ export function readCatalog() {
       .filter((name) => name.endsWith('.md'))
       .map((name) => ({ id: name.slice(0, -3), directory }))
   )
-  if (!contracts.length) throw Error('Missing component contracts')
+  if (!contracts.some(({ directory }) => directory === docs))
+    throw Error('Missing component contracts')
   const ids = contracts.map(({ id }) => id)
   if (new Set(ids).size !== ids.length) throw Error('Duplicate component contract')
   checkExamples(
