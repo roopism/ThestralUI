@@ -1,9 +1,26 @@
+import { insertStyleRules } from '../helpers/insertStyleRule'
 import { accessibilityTextScale } from './accessibilityTextScale'
+import type {
+  initialLargeText as nativeSnapshot,
+  observeLargeText as nativeSubscribe,
+} from './observeLargeText.native'
 
-export const initialLargeText = () => false
+// The resolver selects a different source on native. Keep the platform stores
+// interchangeable for the initial snapshot, first notification and cleanup.
+export const initialLargeText: typeof nativeSnapshot = () => false
 
-export function observeLargeText(publish: (large: boolean) => void) {
+export const observeLargeText: typeof nativeSubscribe = (publish) => {
   const root = document.documentElement
+  // Keep the default below authored text styles and nested Text inheritance.
+  insertStyleRules({
+    _axWrap: [
+      'whiteSpace',
+      'break-spaces',
+      '_axWrap',
+      undefined,
+      ['@scope ([data-ax-reflow]) { :where(.is_Text) { white-space: break-spaces; } }'],
+    ],
+  })
   const update = () => {
     const style = getComputedStyle(root)
     const zoom = (parseFloat(style.zoom) || 1) / (style.zoom?.endsWith('%') ? 100 : 1)

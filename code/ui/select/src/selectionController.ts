@@ -265,16 +265,8 @@ export function normalizeSelectSelection(
   return [...new Set(values)]
 }
 
-export function selectedValuesFromSelection(
-  mode: SelectMode,
-  value: SelectSelection | undefined
-): string[] {
-  const normalized = normalizeSelectSelection(mode, value)
-  return mode === 'multiple'
-    ? (normalized as string[])
-    : normalized
-      ? [normalized as string]
-      : []
+export function selectedValuesFromSelection(value: SelectSelection): string[] {
+  return Array.isArray(value) ? value : value ? [value] : []
 }
 
 export function createSelectSelectionController({
@@ -290,7 +282,7 @@ export function createSelectSelectionController({
   let value = normalizeSelectSelection(mode, initialValue)
   let activeIndex: number | null = null
 
-  const selectedValues = () => selectedValuesFromSelection(mode, value)
+  const selectedValues = () => selectedValuesFromSelection(value)
 
   const setValue = (nextValue: SelectSelection) => {
     value = normalizeSelectSelection(mode, nextValue)
@@ -338,8 +330,9 @@ export function createSelectSelectionController({
 
   const initialActiveIndex = () => {
     const anchorIndex = selectionAnchorIndex()
-    const anchor = anchorIndex < 0 ? undefined : registry.getItems()[anchorIndex]
-    return anchor && !anchor.disabled ? anchorIndex : registry.firstEnabledIndex()
+    return registry.getItems()[anchorIndex]?.disabled
+      ? registry.firstEnabledIndex()
+      : anchorIndex
   }
 
   const activeItem = () =>
@@ -406,7 +399,7 @@ export function getSelectOptionProps(
       },
     }
   }
-  return { ...getWebOptionProps(selected, disabled) }
+  return getWebOptionProps(selected, disabled)
 }
 
 export function getWebOptionProps(selected: boolean, disabled: boolean) {

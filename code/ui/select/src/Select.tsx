@@ -38,6 +38,7 @@ import {
   createSelectItemRegistry,
   createSelectSelectionController,
   normalizeSelectSelection,
+  selectedValuesFromSelection,
   type SelectMode,
   type SelectSelection,
 } from './selectionController'
@@ -493,14 +494,11 @@ function SelectInner(
     transition: true,
   })
 
-  const value = React.useMemo(
-    () => normalizeSelectSelection(mode, valueState),
+  const selectedValues = React.useMemo(
+    () => selectedValuesFromSelection(normalizeSelectSelection(mode, valueState)),
     [mode, valueState]
   )
-  const selectedValues = React.useMemo(
-    () => (Array.isArray(value) ? value : value ? [value] : []),
-    [value]
-  )
+  const value = multiple ? selectedValues : (selectedValues[0] ?? '')
 
   const [registryVersion, rerenderRegistry] = React.useReducer(
     (version) => version + 1,
@@ -582,18 +580,16 @@ function SelectInner(
   const typeaheadRef = React.useRef({ text: '', timeout: null as any })
   const search = React.useCallback(
     (text: string, event?: unknown) => {
-      clearTimeout(typeaheadRef.current.timeout)
-      typeaheadRef.current.text += text
-      let nextIndex = registry.findTypeaheadIndex(
-        typeaheadRef.current.text,
-        activeIndexRef.current
-      )
-      if (nextIndex < 0 && typeaheadRef.current.text.length > 1) {
-        typeaheadRef.current.text = text
+      const typeahead = typeaheadRef.current
+      clearTimeout(typeahead.timeout)
+      typeahead.text += text
+      let nextIndex = registry.findTypeaheadIndex(typeahead.text, activeIndexRef.current)
+      if (nextIndex < 0 && typeahead.text.length > 1) {
+        typeahead.text = text
         nextIndex = registry.findTypeaheadIndex(text, activeIndexRef.current)
       }
-      typeaheadRef.current.timeout = setTimeout(() => {
-        typeaheadRef.current.text = ''
+      typeahead.timeout = setTimeout(() => {
+        typeahead.text = ''
       }, 750)
       if (nextIndex >= 0) {
         setActiveIndex(nextIndex, activeChangeDetails('keyboard', nextIndex, event))
@@ -623,8 +619,7 @@ function SelectInner(
       const item = registry.getItem(nextItemValue)
       if (!item || item.disabled) return
       controller.setMode(mode)
-      controller.setValue(value)
-      const previousValue = controller.value
+      const previousValue = controller.setValue(value)
       const nextValue = controller.toggle(nextItemValue)
       requestValueChange(nextValue, details)
       if (details.isCanceled) {

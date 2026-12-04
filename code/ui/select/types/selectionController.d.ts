@@ -33,7 +33,7 @@ export declare function createSelectItemRegistry(onChange?: () => void): {
     getTypeaheadLabels: () => string[];
 };
 export declare function normalizeSelectSelection(mode: SelectMode, value: SelectSelection | undefined): SelectSelection;
-export declare function selectedValuesFromSelection(mode: SelectMode, value: SelectSelection | undefined): string[];
+export declare function selectedValuesFromSelection(value: SelectSelection): string[];
 export declare function createSelectSelectionController({ mode: initialMode, value: initialValue, registry, }: {
     mode: SelectMode;
     value: SelectSelection;
@@ -80,8 +80,6 @@ export declare function getSelectOptionProps(mode: SelectMode, selected: boolean
         disabled: boolean;
     };
 } | {
-    accessibilityRole?: undefined;
-    accessibilityState?: undefined;
     role: 'option';
     'aria-selected': boolean;
     'aria-disabled': true | undefined;
