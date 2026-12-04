@@ -3590,10 +3590,14 @@
         "react-native-web": "~0.21.4",
       },
       "peerDependencies": {
+        "expo-blur": "*",
+        "expo-glass-effect": "*",
         "react": ">=19",
         "react-native-safe-area-context": "*",
       },
       "optionalPeers": [
+        "expo-blur",
+        "expo-glass-effect",
         "react-native-safe-area-context",
       ],
     },

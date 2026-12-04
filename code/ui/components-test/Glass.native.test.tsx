@@ -1,3 +1,6 @@
+import { getDefaultThestralUIConfig } from '@thestralui/config-default'
+import * as publicCore from '@thestralui/core'
+import { Glass as PublicGlass } from '@thestralui/glass'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import TestRenderer, { act } from 'react-test-renderer'
 
@@ -34,9 +37,15 @@ async function load(natives?: Natives) {
   } else {
     vi.doUnmock('../glass/src/nativeModules')
   }
-  const { getDefaultThestralUIConfig } = await import('@thestralui/config-default')
-  const { ThestralUIProvider, createThestralUI } = await import('@thestralui/core')
+  const core = await import('@thestralui/core')
   const { Glass } = await import('../glass/src/Glass.native')
+  return renderGlass(Glass, core)
+}
+
+async function renderGlass(
+  Glass: typeof PublicGlass,
+  { ThestralUIProvider, createThestralUI }: typeof publicCore
+) {
   const config = createThestralUI(getDefaultThestralUIConfig())
   let tree!: TestRenderer.ReactTestRenderer
   await act(async () => {
@@ -131,6 +140,10 @@ test('a missing optional peer is detected safely by the real loader', async () =
   expect(find('GlassView')).toHaveLength(0)
   expect(find('BlurView')).toHaveLength(0)
   await act(async () => tree.unmount())
+
+  const entry = await renderGlass(PublicGlass, publicCore)
+  expect(entry.style(entry.frame()).backgroundColor).toBeTruthy()
+  await act(async () => entry.tree.unmount())
 })
 
 test('Reduce Transparency swaps Liquid Glass for the solid surface and back', async () => {

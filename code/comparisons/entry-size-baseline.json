@@ -20681,7 +20681,7 @@
       "probe": "object"
     },
     "thestralui/package.json#dependencies": {
-      "gzip": 495,
+      "gzip": 548,
       "brotli": 500,
       "probe": "object"
     },
