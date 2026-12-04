@@ -167,7 +167,6 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
   displayName: 'SelectTrigger',
   width: '100%',
   maxWidth: '100%',
-  overflow: 'hidden',
   flexWrap: 'nowrap',
   backgroundColor: 'background hover:background-hover press:background-press',
   borderColor: 'border-color hover:border-color-hover',

@@ -32,7 +32,11 @@ import type { DismissableProps } from '@thestralui/dismissable'
 import { Dismissable } from '@thestralui/dismissable'
 import type { FocusScopeProps } from '@thestralui/focus-scope'
 import { FocusScope, FocusScopeController } from '@thestralui/focus-scope'
-import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
+import {
+  composeEventHandlers,
+  hasReadableText,
+  withStaticProperties,
+} from '@thestralui/helpers'
 import {
   needsPortalRepropagation,
   Portal,
@@ -945,15 +949,6 @@ const DialogClose = createStyledHOC(
     )
   }
 )
-
-function hasReadableText(node: React.ReactNode): boolean {
-  if (typeof node === 'string' || typeof node === 'number')
-    return /[\p{L}\p{N}]/u.test(String(node))
-  if (Array.isArray(node)) return node.some(hasReadableText)
-  if (React.isValidElement(node))
-    return hasReadableText((node.props as { children?: React.ReactNode }).children)
-  return false
-}
 
 /* -----------------------------------------------------------------------------------------------*/
 

@@ -30,7 +30,7 @@ export const BubbleInput = (props: BubbleInputProps) => {
     }
   }, [prevChecked, checked, bubbles])
 
-  return (
+  const input = (
     <input
       type="radio"
       defaultChecked={checked}
@@ -55,5 +55,10 @@ export const BubbleInput = (props: BubbleInputProps) => {
         ...props.style,
       }}
     />
+  )
+  return isHidden ? (
+    input
+  ) : (
+    <label className="t_press_target t_input_target">{input}</label>
   )
 }

@@ -1,0 +1,16 @@
+import type { Insets, LayoutEvent, ThestralUIComponentStateRef } from '../types';
+type PressProps = {
+    hitSlop?: number | Insets | null;
+    onLayout?: (event: LayoutEvent) => void;
+};
+export declare function applyNativePressTarget(props: PressProps, style: {
+    width?: unknown;
+    height?: unknown;
+} | null | undefined, state: ThestralUIComponentStateRef & {
+    pressInsets?: {
+        x: number;
+        y: number;
+    };
+}): void;
+export {};
+//# sourceMappingURL=pressTarget.d.ts.map

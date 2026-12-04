@@ -5,12 +5,17 @@ import {
   createRefComponent,
   createStyledHOC,
   styled,
+  useMessages,
   View,
   type GetProps,
   type ThestralUIElement,
   type ViewProps,
 } from '@thestralui/core'
-import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
+import {
+  composeEventHandlers,
+  hasReadableText,
+  withStaticProperties,
+} from '@thestralui/helpers'
 import { resolveViewZIndex } from '@thestralui/portal'
 import { RemoveScroll } from '@thestralui/remove-scroll'
 import { XStack, YStack } from '@thestralui/stacks'
@@ -112,6 +117,7 @@ export const SheetHandle = createStyledHOC(
   (propsIn: SheetScopedProps<{}>, forwardedRef) => {
     const { scope, ...props }: SheetViewProps = propsIn
     const context = useSheetContext(scope)
+    const messages = useMessages()
     const composedRef = useComposedRefs<ThestralUIElement>(
       context.handleRef,
       forwardedRef
@@ -134,6 +140,10 @@ export const SheetHandle = createStyledHOC(
     return (
       <SheetHandleFrame
         ref={composedRef}
+        role={isWeb ? undefined : 'button'}
+        aria-label={
+          hasReadableText(props.children) ? undefined : messages['sheet.handle']
+        }
         onPressIn={() => {
           wasDraggingRef.current = false
         }}

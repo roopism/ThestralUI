@@ -1,0 +1,74 @@
+import { useState } from 'react'
+import type { LayoutChangeEvent } from 'react-native'
+import { Button, Switch, Tabs, Text, YStack, isWeb } from 'thestralui'
+
+export function PressTargetCase() {
+  const [saved, setSaved] = useState(false)
+  const [count, setCount] = useState(0)
+  const [tab, setTab] = useState('nearby')
+  const [alerts, setAlerts] = useState(false)
+  const [buttonFrame, setButtonFrame] = useState('')
+  const [tabFrame, setTabFrame] = useState('')
+  const buttonLayout = isWeb
+    ? undefined
+    : {
+        onLayout: ({ nativeEvent: { layout } }: LayoutChangeEvent) =>
+          setButtonFrame(`${layout.width}x${layout.height}`),
+      }
+
+  return (
+    <YStack padding="6" gap="3" items="flex-start">
+      <Button testID="trip-button" onPress={() => setSaved(!saved)}>
+        <Text>{saved ? 'Saved trip' : 'Save trip'}</Text>
+      </Button>
+      <YStack width={64} height={64} items="center" justify="center" testID="count-area">
+        <Button
+          testID="count-button"
+          aria-label="Add trip"
+          width={16}
+          height={16}
+          minWidth={0}
+          minHeight={0}
+          padding={0}
+          {...buttonLayout}
+          onPress={() => setCount((value) => value + 1)}
+        >
+          <Text fontSize={8}>+</Text>
+        </Button>
+      </YStack>
+      <Text testID="trip-count">{count}</Text>
+      <Tabs value={tab} onValueChange={setTab}>
+        <YStack width={144} height={64} items="center" justify="center" testID="tab-area">
+          <Tabs.List>
+            {['nearby', 'saved'].map((value) => (
+              <Tabs.Tab
+                key={value}
+                value={value}
+                testID={`trip-tab-${value}`}
+                width={64}
+                height={40}
+                minHeight={0}
+                padding={0}
+                onLayout={({ nativeEvent: { layout } }) =>
+                  setTabFrame(`${layout.width}x${layout.height}`)
+                }
+              >
+                <Text>{value}</Text>
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </YStack>
+        <Tabs.Content value="saved">
+          <Text testID="saved-trips">Saved trips</Text>
+        </Tabs.Content>
+      </Tabs>
+      <Text testID="visual-frames">{`${buttonFrame} ${tabFrame}`}</Text>
+      {!isWeb && (
+        <>
+          <Switch native testID="alerts-switch" aria-label="Trip alerts" checked={alerts} onCheckedChange={setAlerts} />
+          <Text testID="alerts-state">{alerts ? 'Enabled' : 'Disabled'}</Text>
+        </>
+      )}
+    </YStack>
+  )
+}

@@ -13,6 +13,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   TabsFixture: () => require('../families/TabsFixture').TabsFixture,
   ToastFixture: () => require('../families/ToastFixture').ToastFixture,
   NativeTouchTargetsCase: () => require('./ControlSizesCase').NativeTouchTargetsCase,
+  PressTargetCase: () => require('./PressTargetCase').PressTargetCase,
   CombinedFormScreen: () => require('./CombinedFormScreen').CombinedFormScreen,
   W12Button: () => require('./W12Scenarios').W12Button,
   W12Checkbox: () => require('./W12Scenarios').W12Checkbox,

@@ -20,7 +20,9 @@ import { didGetVariableValue, setDidGetVariableValue } from './createVariable'
 import { defaultComponentStateMounted } from './defaultComponentState'
 import { getWebEvents, useEvents, wrapWithGestureDetector } from './eventHandling'
 import { componentDisplayName } from './helpers/componentDisplayName'
+import { getPressLabel } from './helpers/getPressLabel'
 import { getSplitStyles } from './helpers/getSplitStyles'
+import { applyNativePressTarget } from './helpers/pressTarget'
 import { isThestralUIElement } from './helpers/isThestralUIElement'
 import { NativeTextBinding } from './helpers/NativeTextBinding'
 import { getConfigRevisionState } from './helpers/grammarConfig'
@@ -1737,17 +1739,14 @@ export function createComponent<
 
     const hasDynamicGroupChildren = Boolean(groupName && state.hasDynGroupChildren)
 
+    const pressAction = onPress || onLongPress || (isWeb && onClick)
+    const hasRealPressEvents = Boolean(pressAction || onPressOut || onPressIn)
     const attachPress = Boolean(
       hasDynamicGroupChildren ||
       runtimePressStyle ||
-      onPress ||
-      onPressOut ||
-      onPressIn ||
+      hasRealPressEvents ||
       onMouseDown ||
-      onMouseUp ||
-      onLongPress ||
-      // only web routes onClick through the press path (see onPress below)
-      (process.env.THESTRALUI_TARGET === 'web' && onClick)
+      onMouseUp
     )
 
     const runtimeHoverStyle = !disabled && conditionalStates?.has('hover')
@@ -1791,6 +1790,57 @@ export function createComponent<
         shouldAttach,
         needsHoverState,
       })
+    }
+
+    const pressTarget =
+      !isHOC &&
+      !isPassthrough &&
+      (hasRealPressEvents ||
+        /^(button|checkbox|combobox|link|radio|switch|tab)$/.test(
+          viewProps.role ?? viewProps.accessibilityRole
+        ))
+
+    if (pressTarget) {
+      if (process.env.THESTRALUI_TARGET === 'native') {
+        applyNativePressTarget(viewProps, splitStyles?.style, stateRef.current)
+        viewProps.accessible ??= true
+        if (
+          viewProps.accessible &&
+          !viewProps['aria-labelledby'] &&
+          !viewProps.accessibilityLabelledBy
+        ) {
+          const name =
+            viewProps['aria-label'] ??
+            viewProps.accessibilityLabel ??
+            getPressLabel(children)?.trim()
+          if (name) viewProps.accessibilityLabel = name
+        }
+      } else {
+        viewProps.className = `${viewProps.className || ''} t_press_target`
+        if (
+          !asChild &&
+          !viewProps.role &&
+          (elementType === 'div' || elementType === 'span') &&
+          pressAction &&
+          (children != null || viewProps['aria-label'])
+        ) {
+          viewProps.role = 'button'
+          viewProps.tabIndex ??= disabled ? -1 : 0
+          if (!disabled)
+            viewProps.onKeyDown = composeEventHandlers(
+              viewProps.onKeyDown,
+              (event: React.KeyboardEvent<HTMLElement>) => {
+                if (
+                  event.target === event.currentTarget &&
+                  (event.key === 'Enter' || event.key === ' ')
+                ) {
+                  event.preventDefault()
+                  event.currentTarget.click()
+                }
+              }
+            )
+        }
+      }
     }
 
     const events: ThestralUIComponentEvents | null = shouldAttach
@@ -1953,7 +2003,6 @@ export function createComponent<
     // Skip gesture setup for HOC components - they may return null which crashes GestureDetector
     // hasRealPressEvents distinguishes user-provided handlers from events.onPress
     // synthesized for press clauses alone — only the former should claim the responder.
-    let hasRealPressEvents = false
     let pressGesture: ReturnType<typeof useEvents> = null
     if (process.env.THESTRALUI_TARGET === 'native') {
       const propsWithHref = props as typeof props & { href?: unknown }
@@ -1970,7 +2019,6 @@ export function createComponent<
           ? `${displayName}:${pressDebugDetail}`
           : displayName
         : pressDebugDetail || null
-      hasRealPressEvents = !!(onPress || onPressIn || onPressOut || onLongPress)
       pressGesture = useEvents(
         events,
         viewProps,

@@ -263,35 +263,37 @@ export const SelectGroup = createStyledHOC(
     const content = (() => {
       if (itemParentContext.shouldRenderWebNative) {
         return (
-          <NativeSelect
-            {...(StyledNativeSelect && {
-              render: StyledNativeSelect,
-              size: itemParentContext.size,
-              style: { appearance: 'none' },
-            })}
-            {...groupProps}
-            // @ts-ignore it's ok since render="select"
-            value={context.value}
-            multiple={context.mode === 'multiple'}
-            name={itemParentContext.name}
-            form={itemParentContext.form}
-            id={itemParentContext.id}
-            onChange={
-              ((event: React.ChangeEvent<HTMLSelectElement>) => {
-                const value =
-                  context.mode === 'multiple'
-                    ? Array.from(
-                        event.currentTarget.selectedOptions,
-                        (option) => option.value
-                      )
-                    : event.currentTarget.value
-                itemParentContext.changeNativeValue(value, event.nativeEvent)
-              }) as any
-            }
-            ref={forwardedRef}
-          >
-            {props.children}
-          </NativeSelect>
+          <label className="t_press_target t_input_target">
+            <NativeSelect
+              {...(StyledNativeSelect && {
+                render: StyledNativeSelect,
+                size: itemParentContext.size,
+                style: { appearance: 'none' },
+              })}
+              {...groupProps}
+              // @ts-ignore it's ok since render="select"
+              value={context.value}
+              multiple={context.mode === 'multiple'}
+              name={itemParentContext.name}
+              form={itemParentContext.form}
+              id={itemParentContext.id}
+              onChange={
+                ((event: React.ChangeEvent<HTMLSelectElement>) => {
+                  const value =
+                    context.mode === 'multiple'
+                      ? Array.from(
+                          event.currentTarget.selectedOptions,
+                          (option) => option.value
+                        )
+                      : event.currentTarget.value
+                  itemParentContext.changeNativeValue(value, event.nativeEvent)
+                }) as any
+              }
+              ref={forwardedRef}
+            >
+              {props.children}
+            </NativeSelect>
+          </label>
         )
       }
       return (
@@ -479,6 +481,7 @@ function SelectInner(
     zIndex,
   } = props
 
+  const nativeId = React.useId()
   const isAdapted = useAdaptIsActive(adaptScope)
   const [sheetViewportId, setSheetViewportId] = React.useState<string>()
   const SelectImpl = isAdapted ? SelectSheetImpl : SelectInlineImpl
@@ -710,7 +713,7 @@ function SelectInner(
       activeIndexSubscribe={activeIndexSubscribe}
       activeIndexRef={activeIndexRef}
       requestOpenChange={requestOpenChange}
-      id={id}
+      id={id ?? (shouldRenderWebNative ? nativeId : undefined)}
       name={name}
       form={form}
       selectValue={selectValue}

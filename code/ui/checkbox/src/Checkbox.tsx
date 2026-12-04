@@ -138,27 +138,30 @@ const CheckboxComponent = createStyledHOC(
     if (shouldRenderNativePlatform(native) === 'web') {
       const { labelledBy, 'aria-labelledby': ariaLabelledBy, ...inputProps } = props
       return (
-        <View
-          {...inputProps}
-          ref={(node) => {
-            checkboxRef(node)
-            if (isWeb && node instanceof HTMLInputElement)
-              node.indeterminate = isIndeterminate(checked)
-          }}
-          render={
-            <input
-              type="checkbox"
-              aria-labelledby={
-                labelledBy ?? ariaLabelledBy ?? checkboxProps['aria-labelledby']
-              }
-              checked={checked === true}
-              onChange={(event) => {
-                setChecked(event.currentTarget.checked)
-                if (isIndeterminate(checkedProp)) event.currentTarget.indeterminate = true
-              }}
-            />
-          }
-        />
+        <label className="t_press_target t_input_target">
+          <View
+            {...inputProps}
+            ref={(node) => {
+              checkboxRef(node)
+              if (isWeb && node instanceof HTMLInputElement)
+                node.indeterminate = isIndeterminate(checked)
+            }}
+            render={
+              <input
+                type="checkbox"
+                aria-labelledby={
+                  labelledBy ?? ariaLabelledBy ?? checkboxProps['aria-labelledby']
+                }
+                checked={checked === true}
+                onChange={(event) => {
+                  setChecked(event.currentTarget.checked)
+                  if (isIndeterminate(checkedProp))
+                    event.currentTarget.indeterminate = true
+                }}
+              />
+            }
+          />
+        </label>
       )
     }
 

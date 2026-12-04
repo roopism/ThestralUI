@@ -120,7 +120,17 @@ export function createSwitch(createProps: {
         id: props.id,
         disabled: props.disabled,
         native,
-        nativeProps,
+        nativeProps:
+          process.env.THESTRALUI_TARGET === 'native' && native
+            ? {
+                testID: props.testID,
+                accessibilityLabel: props['aria-label'] ?? props.accessibilityLabel,
+                accessibilityLabelledBy:
+                  props['aria-labelledby'] ?? props.accessibilityLabelledBy,
+                hitSlop: props.hitSlop ?? undefined,
+                ...nativeProps,
+              }
+            : nativeProps,
         checked,
         setChecked,
       })

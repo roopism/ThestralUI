@@ -1,4 +1,4 @@
-import { shouldRenderNativePlatform } from '@thestralui/core'
+import { shouldRenderNativePlatform, View } from '@thestralui/core'
 import { registerFocusable } from '@thestralui/focusable'
 import * as React from 'react'
 import { Switch as NativeSwitch } from 'react-native'
@@ -24,7 +24,17 @@ export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | 
 
   const renderNative = shouldRenderNativePlatform(native)
   if (renderNative === 'android' || renderNative === 'ios') {
-    return <NativeSwitch value={checked} onValueChange={setChecked} {...nativeProps} />
+    const { hitSlop, onLayout, ...switchProps } = nativeProps ?? {}
+    return (
+      <View asChild="except-style" role="switch" hitSlop={hitSlop} onLayout={onLayout}>
+        <NativeSwitch
+          disabled={disabled}
+          value={checked}
+          onValueChange={setChecked}
+          {...switchProps}
+        />
+      </View>
+    )
   }
 
   return null

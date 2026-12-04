@@ -12,7 +12,7 @@ import {
   useReducedMotion,
   View,
 } from '@thestralui/core'
-import { withStaticProperties } from '@thestralui/helpers'
+import { hasReadableText, withStaticProperties } from '@thestralui/helpers'
 import { Portal } from '@thestralui/portal'
 import { XStack, YStack } from '@thestralui/stacks'
 import { SizableText } from '@thestralui/text'
@@ -1284,7 +1284,7 @@ const ToastClose = createStyledHOC(ToastCloseFrame, function ToastClose(props, r
   return (
     <ToastCloseFrame
       ref={ref}
-      aria-label={messages['toast.close']}
+      aria-label={hasReadableText(props.children) ? undefined : messages['toast.close']}
       onPress={handleClose}
       {...props}
     >
