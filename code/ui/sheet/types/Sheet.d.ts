@@ -36,9 +36,7 @@ export declare const SheetBackground: import("@thestralui/core").ThestralUICompo
     scope?: import("./types.js").SheetScopes;
 }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
 export declare const SheetRoot: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
-export declare const SheetControlled: import("@thestralui/helpers").Combined<FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
-    ref?: Ref<RNView>;
-}>, {
+declare const sheetParts: {
     Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
         scope?: import("./types.js").SheetScopes;
     }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
@@ -75,7 +73,10 @@ export declare const SheetControlled: import("@thestralui/helpers").Combined<Fun
         acceptsClassName: true;
         neverFlatten: true;
     }>;
-}>;
+};
+export declare const SheetControlled: FunctionComponent<Omit<SheetProps, 'open' | 'onOpenChange'> & {
+    ref?: Ref<RNView>;
+}> & typeof sheetParts;
 export declare const Sheet: import("@thestralui/helpers").Combined<import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>, {
     Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
         scope?: import("./types.js").SheetScopes;
@@ -114,9 +115,9 @@ export declare const Sheet: import("@thestralui/helpers").Combined<import("@thes
         neverFlatten: true;
     }>;
     Root: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
-    Controlled: import("@thestralui/helpers").Combined<FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
+    Controlled: FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
         ref?: Ref<RNView>;
-    }>, {
+    }> & {
         Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
             scope?: import("./types.js").SheetScopes;
         }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
@@ -153,7 +154,7 @@ export declare const Sheet: import("@thestralui/helpers").Combined<import("@thes
             acceptsClassName: true;
             neverFlatten: true;
         }>;
-    }>;
+    };
     useAnimatedPosition: typeof useAnimatedPosition;
 }>;
 //# sourceMappingURL=Sheet.d.ts.map
