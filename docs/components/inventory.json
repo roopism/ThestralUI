@@ -1090,6 +1090,21 @@
     ]
   },
   {
+    "id": "keyboard-avoiding-view",
+    "owner": "thestral-ui",
+    "exports": [
+      "thestralui:KeyboardAvoidingView"
+    ],
+    "doc": "docs/reference/components/keyboard-avoiding-view/4.0.0.mdx",
+    "stories": [
+      "code/test-app/src/families/KeyboardAvoidingViewFixture.tsx"
+    ],
+    "tests": [
+      "code/test-app/tests/KeyboardAvoidingView.test.tsx",
+      "code/ui/components-test/KeyboardAvoidingView.native.test.tsx"
+    ]
+  },
+  {
     "id": "label",
     "owner": "thestral-ui",
     "exports": [

@@ -32,6 +32,15 @@
       "import": "./dist/esm/controller.mjs",
       "require": "./dist/cjs/controller.cjs",
       "default": "./dist/esm/controller.mjs"
+    },
+    "./keyboard-avoiding-view": {
+      "types": "./types/keyboard-avoiding-view.d.ts",
+      "react-native": "./dist/esm/keyboard-avoiding-view.native.js",
+      "browser": "./dist/esm/keyboard-avoiding-view.mjs",
+      "module": "./dist/esm/keyboard-avoiding-view.mjs",
+      "import": "./dist/esm/keyboard-avoiding-view.mjs",
+      "require": "./dist/cjs/keyboard-avoiding-view.cjs",
+      "default": "./dist/esm/keyboard-avoiding-view.mjs"
     }
   },
   "publishConfig": {},

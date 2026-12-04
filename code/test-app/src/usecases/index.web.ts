@@ -22,6 +22,8 @@ const loaders: Record<string, () => ComponentType<any>> = {
   HeadingsFixture: () => require('../families/HeadingsFixture').HeadingsFixture,
   ImageFixture: () => require('../families/ImageFixture').ImageFixture,
   InputsFixture: () => require('../families/InputsFixture').InputsFixture,
+  KeyboardAvoidingViewFixture: () =>
+    require('../families/KeyboardAvoidingViewFixture').KeyboardAvoidingViewFixture,
   LabelFixture: () => require('../families/LabelFixture').LabelFixture,
   LinearGradientFixture: () =>
     require('../families/LinearGradientFixture').LinearGradientFixture,
@@ -45,6 +47,8 @@ const loaders: Record<string, () => ComponentType<any>> = {
   ToastFixture: () => require('../families/ToastFixture').ToastFixture,
   ToggleGroupFixture: () => require('../families/ToggleGroupFixture').ToggleGroupFixture,
   TooltipFixture: () => require('../families/TooltipFixture').TooltipFixture,
+  KeyboardAvoidingViewCase: () =>
+    require('./KeyboardAvoidingViewCase').KeyboardAvoidingViewCase,
   KeyboardContractsCase: () => require('./KeyboardContractsCase').KeyboardContractsCase,
   FieldModesCase: () => require('./KeyboardContractsCase').FieldModesCase,
   BrowserInteractionsCase: () =>

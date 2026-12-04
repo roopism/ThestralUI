@@ -1,22 +1,11 @@
-import React from 'react'
-import { Keyboard } from 'react-native'
+import { useKeyboardFrame as useFrame } from '@thestralui/web/keyboard-frame'
+import type { KeyboardMetrics } from 'react-native'
+
+/** The keyboard's end frame in window coordinates, including frame changes while open. */
+export function useKeyboardFrame(): KeyboardMetrics | undefined {
+  return useFrame()
+}
 
 export const useKeyboardVisible = (): boolean => {
-  const [isKeyboardVisible, setKeyboardVisible] = React.useState(false)
-
-  React.useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      setKeyboardVisible(true)
-    })
-    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
-      setKeyboardVisible(false)
-    })
-
-    return () => {
-      keyboardDidHideListener.remove()
-      keyboardDidShowListener.remove()
-    }
-  }, [])
-
-  return isKeyboardVisible
+  return !!useFrame(false)
 }

@@ -1130,6 +1130,13 @@
       "reject": "Symbol()"
     }
   },
+  "@thestralui/sheet/keyboard-avoiding-view": {
+    "KeyboardAvoidingView": {
+      "prop": "paddingBottom",
+      "accept": "\"$4\"",
+      "reject": "Symbol()"
+    }
+  },
   "@thestralui/slider": {
     "Range": {
       "prop": "orientation",
@@ -1793,6 +1800,11 @@
     "Input": {
       "prop": "position",
       "accept": "\"unset\"",
+      "reject": "Symbol()"
+    },
+    "KeyboardAvoidingView": {
+      "prop": "paddingBottom",
+      "accept": "\"$4\"",
       "reject": "Symbol()"
     },
     "Label": {

@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 30_000,
   use: { baseURL: 'http://127.0.0.1:5200' },
   webServer: {
-    command: 'bun run build:app && npx vite preview --host 127.0.0.1',
+    command: 'bun run build:app && bun run vite preview --host 127.0.0.1',
     port: 5200,
     reuseExistingServer: false,
     timeout: 180_000,

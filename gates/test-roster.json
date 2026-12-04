@@ -1746,6 +1746,7 @@
         "HeadingsFixture renders without errors",
         "ImageFixture renders without errors",
         "InputsFixture renders without errors",
+        "KeyboardAvoidingViewFixture renders without errors",
         "LabelFixture renders without errors",
         "LinearGradientFixture renders without errors",
         "ListItemFixture renders without errors",
@@ -1983,6 +1984,9 @@
         "text shorthand applies textAlign on Input",
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
+      ],
+      "code/test-app/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
       ],
       "code/test-app/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
@@ -3037,6 +3041,7 @@
         "horizontal RTL exposes every checkpoint while scrolling left",
         "image renders its live example",
         "input renders its live example",
+        "keyboard-avoiding-view renders its live example",
         "label renders its live example",
         "linear-gradient renders its live example",
         "list-item renders its live example",
@@ -3179,6 +3184,7 @@
         "HeadingsFixture renders without errors",
         "ImageFixture renders without errors",
         "InputsFixture renders without errors",
+        "KeyboardAvoidingViewFixture renders without errors",
         "LabelFixture renders without errors",
         "LinearGradientFixture renders without errors",
         "ListItemFixture renders without errors",
@@ -3416,6 +3422,9 @@
         "text shorthand applies textAlign on Input",
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
+      ],
+      "code/test-app/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
       ],
       "code/test-app/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
@@ -4343,6 +4352,7 @@
         "HeadingsFixture renders without errors",
         "ImageFixture renders without errors",
         "InputsFixture renders without errors",
+        "KeyboardAvoidingViewFixture renders without errors",
         "LabelFixture renders without errors",
         "LinearGradientFixture renders without errors",
         "ListItemFixture renders without errors",
@@ -4580,6 +4590,9 @@
         "text shorthand applies textAlign on Input",
         "text shorthand applies textAlign on TextArea",
         "textAlign longhand still applies on Input"
+      ],
+      "code/test-app/tests/KeyboardAvoidingView.test.tsx": [
+        "a smaller visual viewport leaves the web form layout unchanged"
       ],
       "code/test-app/tests/ListItem.test.tsx": [
         "ListItem re-provides size and color context to child icons",
@@ -11020,6 +11033,7 @@
         "'Heading' forwards to 'span[role=\"heading\"]' and detaches on unmount",
         "'Image' forwards to 'img' and detaches on unmount",
         "'Input' forwards to 'input' and detaches on unmount",
+        "'KeyboardAvoidingView' forwards to 'div' and detaches on unmount",
         "'Label' forwards to 'label' and detaches on unmount",
         "'LabelFrame' forwards to 'label' and detaches on unmount",
         "'LinearGradient' forwards to 'div' and detaches on unmount",
@@ -11178,6 +11192,15 @@
         "Input web type prop > should render with type=\"search\"",
         "Input web type prop > should render with type=\"tel\"",
         "Input web type prop > should render with type=\"url\""
+      ],
+      "code/ui/components-test/KeyboardAvoidingView.native.test.tsx": [
+        "Android accounts for the status bar when the window is not edge to edge",
+        "Android measures partial overlap and clears it when adjustResize shrinks the host",
+        "a delayed measurement cannot restore the inset after dismissal",
+        "a form mounted over an open keyboard measures its own overlap without a safe-area provider",
+        "iOS combines token padding with the larger of safe area and keyboard overlap",
+        "useKeyboardVisible follows completed show and hide events",
+        "useKeyboardVisible recognizes an already open keyboard on mount"
       ],
       "code/ui/components-test/ListItem.native.test.tsx": [
         "ListItem native composition > passes root text styles and shorthands to wrapped text",

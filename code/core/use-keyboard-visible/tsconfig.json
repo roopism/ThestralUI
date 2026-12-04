@@ -4,7 +4,14 @@
     "composite": true,
     "isolatedDeclarations": true
   },
-  "references": [],
+  "references": [
+    {
+      "path": "../react-native-types"
+    },
+    {
+      "path": "../web"
+    }
+  ],
   "exclude": [
     "types",
     "dist",

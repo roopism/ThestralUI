@@ -2050,6 +2050,8 @@ InputReturnKeyType = export type InputReturnKeyType = 'done' | 'go' | 'next' | '
 InputSize = export type InputSize = ComponentSize | boolean;
 InputTextContentType = export type InputTextContentType = 'none' | 'URL' | 'addressCity' | 'addressCityAndState' | 'addressState' | 'countryName' | 'creditCardNumber' | 'creditCardExpiration' | 'creditCardExpirationMonth' | 'creditCardExpirationYear' | 'creditCardSecurityCode' | 'creditCardType' | 'creditCardName' | 'creditCardGivenName' | 'creditCardMiddleName' | 'creditCardFamilyName' | 'emailAddress' | 'familyName' | 'fullStreetAddress' | 'givenName' | 'jobTitle' | 'location' | 'middleName' | 'name' | 'namePrefix' | 'nameSuffix' | 'nickname' | 'organizationName' | 'postalCode' | 'streetAddressLine1' | 'streetAddressLine2' | 'sublocality' | 'telephoneNumber' | 'username' | 'password' | 'newPassword' | 'oneTimeCode' | 'birthdate' | 'birthdateDay' | 'birthdateMonth' | 'birthdateYear' | 'cellularEID' | 'cellularIMEI' | 'dateTime' | 'flightNumber' | 'shipmentTrackingNumber';
 InteractionType = export type InteractionType = 'select' | 'focus' | 'hover';
+KeyboardAvoidingView = KeyboardAvoidingView: ThestralUIComponent<TamaDefer, ThestralUIElement, ContainerProps, StackStyleBase, {}, StaticConfigPublic>
+KeyboardAvoidingViewProps = export type KeyboardAvoidingViewProps = GetProps<typeof KeyboardAvoidingView>;
 KeyboardControllerSheetOptions = export interface KeyboardControllerSheetOptions {
     /**
      * Whether keyboard handling is enabled.
