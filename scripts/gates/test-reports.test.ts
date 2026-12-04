@@ -187,7 +187,7 @@ test('Jest produces matching first-attempt JSON and native JUnit identities', as
     const file = 'native.test.js'
     const report = join(fixture, 'detox.json')
     const config = join(fixture, 'jest.config.cjs')
-    const kitchenConfig = join(root, 'code/kitchen-sink/e2e/jest.config.js')
+    const kitchenConfig = join(root, 'code/test-app/e2e/jest.config.js')
     await symlink(join(root, 'node_modules'), join(fixture, 'node_modules'))
     await writeFile(
       config,

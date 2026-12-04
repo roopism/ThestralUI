@@ -50,5 +50,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ListItemDemo.tsx](../../code/demos/src/ListItemDemo.tsx)
+- Fixture — [ListItemFixture.tsx](../../code/test-app/src/families/ListItemFixture.tsx)
 - Test — [ListItem.native.test.tsx](../../code/ui/components-test/ListItem.native.test.tsx)

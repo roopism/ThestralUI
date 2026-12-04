@@ -46,4 +46,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [CardDemo.tsx](../../code/demos/src/CardDemo.tsx)
+- Fixture — [CardFixture.tsx](../../code/test-app/src/families/CardFixture.tsx)

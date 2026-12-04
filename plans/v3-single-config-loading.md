@@ -142,8 +142,7 @@ the V3 intent asks for and can follow independently.
 
 ## Addendum (2026-07-31): the authored error that never fires
 
-Found by CODEX-1 during the Adapt fix, folded in here because it is the read-
-side half of this design. `getSetting` defines both the detailed development
+The Adapt fix also exposed a read-side issue. `getSetting` defines both the detailed development
 error and the compact production `Error 001` for the config-is-null case, but
 only throws under `NODE_ENV === 'development'`; every other mode falls through
 to `config!.settings` and leaks `Cannot read properties of null`.

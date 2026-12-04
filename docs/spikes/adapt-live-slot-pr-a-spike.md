@@ -8,9 +8,9 @@ implementation lands after this gate passes.
 
 Proof paths:
 
-- Harness: `code/kitchen-sink/src/usecases/AdaptLiveSlotSpikeCase.tsx`
-- Web proof: `code/kitchen-sink/tests/AdaptLiveSlotSpike.test.tsx`
-- iOS CI proof: `code/kitchen-sink/e2e/AdaptLiveSlotSpike.test.ts`
+- Harness: `code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx`
+- Web proof: `code/test-app/tests/AdaptLiveSlotSpike.test.tsx`
+- iOS CI proof: `code/test-app/e2e/AdaptLiveSlotSpike.test.ts`
 
 What is under test:
 

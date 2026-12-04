@@ -225,12 +225,3 @@ The grid findings for the native runtime:
    - Wire native Yoga grid properties directly where supported, falling back gracefully to Flexbox emulation.
 
 ---
-
-## 6. Review Brief & Handoff to Claude Opus
-
-We hand this specification to the Claude Opus reviewer agent with the following specific review instructions:
-
-1. **Validate Zero-Specificity CSS Resets**:
-   - Confirm that `:where(...)` reset rules in `createDesignSystem.ts` cleanly override browser user-agent stylesheets without leaking into third-party non-ThestralUI elements.
-2. **Review Package Boundary Mechanics**:
-   - Verify that `@thestralui/web` can export `html.*` and the style engine without creating circular dependencies when `@thestralui/core` re-exports it.

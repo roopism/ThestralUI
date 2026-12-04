@@ -3,7 +3,7 @@ import type { NativeTransitionTarget } from '@thestralui/style-grammar/runtime'
 
 // the native transition capability matrix is version-gated with NO default:
 // an unknown React Native minor is a diagnostic upstream, never a guessed
-// literal (CODEX-1's recorded wiring precondition). detection reads the
+// literal. detection reads the
 // platform's own constants; null means "could not detect".
 export function detectNativeTransitionTarget(): NativeTransitionTarget | null {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') return null

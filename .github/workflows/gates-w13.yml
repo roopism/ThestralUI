@@ -41,7 +41,7 @@ jobs:
           W13_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
       - id: policy
         run: |
-          echo "pending=$(jq '.reference == "PENDING-HOST-MEASUREMENT"' code/kitchen-sink/perf/low-end-budget.json)" >> "$GITHUB_OUTPUT"
+          echo "pending=$(jq '.reference == "PENDING-HOST-MEASUREMENT"' code/test-app/perf/low-end-budget.json)" >> "$GITHUB_OUTPUT"
   gates:
     needs: policy
     if: needs.policy.outputs.pending == 'true' && !inputs.for_aggregate

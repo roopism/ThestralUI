@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-# Run Maestro tests locally for kitchen-sink and kitchen-sink-go
-# Usage: ./scripts/test-native-local.sh [kitchen-sink|kitchen-sink-go|all]
+# Run Maestro tests locally for test-app and test-app-go
+# Usage: ./scripts/test-native-local.sh [test-app|test-app-go|all]
 # Default: all
 
 export PATH="$PATH:$HOME/.maestro/bin"
@@ -75,43 +75,43 @@ find_and_install_app() {
     return 0
 }
 
-run_kitchen_sink() {
+run_test_app() {
     echo ""
-    echo "=== Kitchen Sink ==="
-    if find_and_install_app "thestraluikitchensink" "code/kitchen-sink"; then
-        cd code/kitchen-sink
+    echo "=== Test App ==="
+    if find_and_install_app "thestraluitestapp" "code/test-app"; then
+        cd code/test-app
         maestro test flows/ --exclude-tags=util
         cd ../..
-        echo "Kitchen Sink tests passed!"
+        echo "Test App tests passed!"
     else
         return 1
     fi
 }
 
-run_kitchen_sink_go() {
+run_test_app_go() {
     echo ""
-    echo "=== Kitchen Sink Go ==="
-    if find_and_install_app "kitchensinkgo" "code/kitchen-sink-go"; then
-        cd code/kitchen-sink-go
+    echo "=== Test App Go ==="
+    if xcrun simctl get_app_container "$BOOTED_SIM" host.exp.Exponent > /dev/null; then
+        cd code/test-app-go
         maestro test flows/ --exclude-tags=util
         cd ../..
-        echo "Kitchen Sink Go tests passed!"
+        echo "Test App Go tests passed!"
     else
         return 1
     fi
 }
 
 case "$TARGET" in
-    kitchen-sink)
-        run_kitchen_sink
+    test-app)
+        run_test_app
         ;;
-    kitchen-sink-go|go)
-        run_kitchen_sink_go
+    test-app-go|go)
+        run_test_app_go
         ;;
     all)
         FAILED=0
-        run_kitchen_sink || FAILED=1
-        run_kitchen_sink_go || FAILED=1
+        run_test_app || FAILED=1
+        run_test_app_go || FAILED=1
         if [ $FAILED -ne 0 ]; then
             echo ""
             echo "Some tests failed!"
@@ -119,7 +119,7 @@ case "$TARGET" in
         fi
         ;;
     *)
-        echo "Usage: $0 [kitchen-sink|kitchen-sink-go|all]"
+        echo "Usage: $0 [test-app|test-app-go|all]"
         exit 1
         ;;
 esac

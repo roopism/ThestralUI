@@ -11,7 +11,8 @@ const config = join(import.meta.dir, 'a11y.oxlintrc.json')
 const oxlint = join(import.meta.dir, '../../node_modules/.bin/oxlint')
 const targets = [
   'code/{core,ui,compiler,packages}/*/src/**/*.{tsx,jsx,js}',
-  'code/{demos,bento,kitchen-sink,kitchen-sink-shared}/src/**/*.{tsx,jsx,js}',
+  'code/test-app/src/**/*.{tsx,jsx,js}',
+  'code/test-app-go/**/*.{tsx,jsx,js}',
   'docs/reference/**/*.mdx',
 ]
 

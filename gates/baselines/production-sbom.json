@@ -515,54 +515,6 @@
     {
       "path": "bun.lock",
       "rule": "component-license",
-      "fingerprint": "1af2150cf5969c31f33d1fb4bcc20fef5406819ad2456921dfcf425b35f22ebb",
-      "owner": "thestral-ui",
-      "reason": "type-fest@1.4.0 (MIT OR CC0-1.0) requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
-      "fingerprint": "7108e3f8110c1c8c5c393e18f5605ec7a0b1e31a4971be775042808aade0914d",
-      "owner": "thestral-ui",
-      "reason": "copy-paste@1.5.3 (missing license) requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
-      "fingerprint": "8769b9fed587bf6b64eca460ca9537bdb2195858ac4740dd136c727added0904",
-      "owner": "thestral-ui",
-      "reason": "type-fest@4.41.0 (MIT OR CC0-1.0) requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
-      "fingerprint": "2d35a60b50c688c25b61f216cc43a21de014ba00f4c0e93a2b6ce9d088415fc4",
-      "owner": "thestral-ui",
-      "reason": "spdx-license-ids@3.0.24 CC0-1.0 requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
-      "fingerprint": "651390291fee53f05ee7129de7440ccfcd4add4868a380c5a9e64848d78106c8",
-      "owner": "thestral-ui",
-      "reason": "spdx-exceptions@2.5.0 CC-BY-3.0 requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
-      "fingerprint": "093e81133e0293a3324ee864849fe1ad4b4990ddd4117088f7efd886d35d2dae",
-      "owner": "thestral-ui",
-      "reason": "type-fest@3.13.1 (MIT OR CC0-1.0) requires a dependency licence review before the whitelabel release.",
-      "expires": "2027-03-01"
-    },
-    {
-      "path": "bun.lock",
-      "rule": "component-license",
       "fingerprint": "3b404e95d20e8bf265b7287c75faa191a7d2b773cec3e41174eae04d6e181dc7",
       "owner": "thestral-ui",
       "reason": "lightningcss@1.32.0 MPL-2.0 requires a dependency licence review before the whitelabel release.",
