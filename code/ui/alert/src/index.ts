@@ -1,1 +1,5 @@
-export { Alert, type AlertProps, type AlertSize, type AlertVariant } from './Alert'
+import { createAlert } from './Alert'
+import { useAnnouncement } from './useAnnouncement'
+
+export type { AlertProps, AlertSize, AlertVariant } from './Alert'
+export const Alert = createAlert(useAnnouncement)
