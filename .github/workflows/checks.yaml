@@ -223,7 +223,9 @@ jobs:
       # on root config changes — vercel/turborepo#11144, #10869). fix landed in 2.8.21
       # canaries (PR #12424). once stable, simplify this to: turbo ls --affected
       - name: Install turbo
-        run: npm install -g turbo@2
+        run: |
+          npm install --prefix "$RUNNER_TEMP/turbo" turbo@2
+          echo "$RUNNER_TEMP/turbo/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Check if test-app dependency tree changed
         id: turbo-check
