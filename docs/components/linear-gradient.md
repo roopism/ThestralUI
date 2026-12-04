@@ -43,4 +43,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [LinearGradientDemo.tsx](../../code/demos/src/LinearGradientDemo.tsx)
+- Fixture — [LinearGradientFixture.tsx](../../code/test-app/src/families/LinearGradientFixture.tsx)

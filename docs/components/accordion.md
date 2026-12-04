@@ -36,7 +36,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 | State | Scenario |
 | --- | --- |
 | accordion items only reference content that is mounted | [CollapsibleAria.web.test.tsx](../../code/ui/components-test/CollapsibleAria.web.test.tsx) |
-| default-open item shows content, closed sibling sits below it (no overlap) | [Accordion.test.ts](../../code/kitchen-sink/e2e/Accordion.test.ts) |
+| default-open item shows content, closed sibling sits below it (no overlap) | [Accordion.test.ts](../../code/test-app/e2e/Accordion.test.ts) |
 
 ## Tokens
 
@@ -48,6 +48,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [AccordionDemo.tsx](../../code/demos/src/AccordionDemo.tsx)
+- Fixture — [AccordionFixture.tsx](../../code/test-app/src/families/AccordionFixture.tsx)
 - Test — [CollapsibleAria.web.test.tsx](../../code/ui/components-test/CollapsibleAria.web.test.tsx)
-- Test — [Accordion.test.ts](../../code/kitchen-sink/e2e/Accordion.test.ts)
+- Test — [Accordion.test.ts](../../code/test-app/e2e/Accordion.test.ts)

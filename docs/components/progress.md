@@ -31,7 +31,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| indicator never flashes to full while loading | [Progress.animated.test.tsx](../../code/kitchen-sink/tests/Progress.animated.test.tsx) |
+| indicator never flashes to full while loading | [Progress.animated.test.tsx](../../code/test-app/tests/Progress.animated.test.tsx) |
 
 ## Tokens
 
@@ -43,5 +43,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ProgressDemo.tsx](../../code/demos/src/ProgressDemo.tsx)
-- Test — [Progress.animated.test.tsx](../../code/kitchen-sink/tests/Progress.animated.test.tsx)
+- Fixture — [ProgressFirstPaint.tsx](../../code/test-app/src/usecases/ProgressFirstPaint.tsx)
+- Test — [Progress.animated.test.tsx](../../code/test-app/tests/Progress.animated.test.tsx)

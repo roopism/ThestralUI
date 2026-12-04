@@ -46,6 +46,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [RadioGroupCustomDemo.tsx](../../code/demos/src/RadioGroupCustomDemo.tsx)
-- Demo — [RadioGroupDemo.tsx](../../code/demos/src/RadioGroupDemo.tsx)
+- Fixture — [RadioGroupFixture.tsx](../../code/test-app/src/families/RadioGroupFixture.tsx)
 - Test — [RadioGroup.web.test.tsx](../../code/ui/components-test/RadioGroup.web.test.tsx)

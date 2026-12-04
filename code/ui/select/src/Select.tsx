@@ -508,8 +508,7 @@ function SelectInner(
   const [controller] = React.useState(() =>
     createSelectSelectionController({ mode, value, registry })
   )
-  controller.setMode(mode)
-  controller.setValue(value)
+  controller.setValue(value, mode)
 
   React.useEffect(() => {
     if (process.env.THESTRALUI_TARGET !== 'native' || !props.id) return
@@ -618,8 +617,7 @@ function SelectInner(
     (nextItemValue: string, details: SelectValueChangeDetails) => {
       const item = registry.getItem(nextItemValue)
       if (!item || item.disabled) return
-      controller.setMode(mode)
-      const previousValue = controller.setValue(value)
+      const previousValue = controller.setValue(value, mode)
       const nextValue = controller.toggle(nextItemValue)
       requestValueChange(nextValue, details)
       if (details.isCanceled) {

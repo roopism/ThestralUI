@@ -59,7 +59,7 @@ export declare function createSelectSelectionController({ mode: initialMode, val
     readonly activeItem: SelectRegisteredItem | undefined;
     readonly shouldCloseOnSelect: boolean;
     setMode: (nextMode: SelectMode) => SelectSelection;
-    setValue: (nextValue: SelectSelection) => SelectSelection;
+    setValue: (nextValue: SelectSelection, nextMode?: SelectMode) => SelectSelection;
     isSelected: (itemValue: string) => boolean;
     toggle: (itemValue: string) => SelectSelection;
     selectionAnchor: () => SelectRegisteredItem | undefined;

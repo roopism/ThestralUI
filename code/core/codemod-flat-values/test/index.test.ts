@@ -29,7 +29,7 @@ const repoRoot = resolve(packageDir, '../../..')
 const entry = 'code/core/codemod-flat-values/src/index.ts'
 // the corpus the migrated repo is held to: every v1 site here is a real regression
 const defaultCorpus = [
-  'code/kitchen-sink/src/usecases',
+  'code/test-app/src/usecases',
   'code/ui/thestralui/src/components/Button.tsx',
 ]
 const temporaryDirectories: string[] = []
@@ -2310,7 +2310,7 @@ export const Fixture = () => (
   })
 })
 
-describe('the kitchen-sink corpus', () => {
+describe('the test-app corpus', () => {
   test('the migrated default corpus has no v1 conversion sites', () => {
     const result = runOn(defaultCorpus)
     expect(result.summary.sites).toBe(0)

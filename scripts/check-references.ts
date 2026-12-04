@@ -252,11 +252,9 @@ async function analyzePackage(pkg: Package): Promise<MissingDepReport | null> {
 }
 
 async function getReactNativeVersion(): Promise<string> {
-  const kitchenSinkPath = join(process.cwd(), 'code/kitchen-sink/package.json')
-  const kitchenSinkJson = JSON.parse(
-    await readFile(kitchenSinkPath, { encoding: 'utf-8' })
-  )
-  return kitchenSinkJson.dependencies['react-native'] || '^0.79.2'
+  const testAppPath = join(process.cwd(), 'code/test-app/package.json')
+  const testAppJson = JSON.parse(await readFile(testAppPath, { encoding: 'utf-8' }))
+  return testAppJson.dependencies['react-native'] || '^0.79.2'
 }
 
 async function fixThestralUIDependencies(
@@ -429,12 +427,8 @@ async function main() {
   console.info('Analyzing package dependencies...\n')
   // console.info('[DEBUG] Finding all packages...')
 
-  const allPackages = await findAllPackages()
-  // console.info('[DEBUG] Found all packages, filtering...')
-  const packages = allPackages.filter((pkg) => pkg.name !== '@thestralui/bento')
-  console.info(
-    `Found ${packages.length} packages to analyze (excluding @thestralui/bento)`
-  )
+  const packages = await findAllPackages()
+  console.info(`Found ${packages.length} packages to analyze`)
   // console.info('[DEBUG] Starting scanAllImports...')
 
   const reports = await pMap(

@@ -4,4 +4,4 @@
 .turbo
 out
 .env*.local
-bento-output
+public/thestralui.generated.css

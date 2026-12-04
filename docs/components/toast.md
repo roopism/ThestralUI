@@ -38,7 +38,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| swipe right dismisses toast | [Toast.test.tsx](../../code/kitchen-sink/tests/Toast.test.tsx) |
+| swipe right dismisses toast | [Toast.test.tsx](../../code/test-app/tests/Toast.test.tsx) |
 
 ## Tokens
 
@@ -50,5 +50,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ToastDemo.tsx](../../code/demos/src/ToastDemo.tsx)
-- Test — [Toast.test.tsx](../../code/kitchen-sink/tests/Toast.test.tsx)
+- Fixture — [ToastFixture.tsx](../../code/test-app/src/families/ToastFixture.tsx)
+- Test — [Toast.test.tsx](../../code/test-app/tests/Toast.test.tsx)

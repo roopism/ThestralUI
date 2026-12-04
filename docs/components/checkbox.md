@@ -34,7 +34,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 | State | Scenario |
 | --- | --- |
 | toggles a directly styled checkbox on native | [Checkbox.native.test.tsx](../../code/ui/components-test/Checkbox.native.test.tsx) |
-| theme passes through createStyledHOC | [StyledCheckboxTheme.test.tsx](../../code/kitchen-sink/tests/StyledCheckboxTheme.test.tsx) |
+| theme passes through createStyledHOC | [StyledCheckboxTheme.test.tsx](../../code/test-app/tests/StyledCheckboxTheme.test.tsx) |
 
 ## Tokens
 
@@ -46,6 +46,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [CheckboxDemo.tsx](../../code/demos/src/CheckboxDemo.tsx)
+- Fixture — [CheckboxFixture.tsx](../../code/test-app/src/families/CheckboxFixture.tsx)
 - Test — [Checkbox.native.test.tsx](../../code/ui/components-test/Checkbox.native.test.tsx)
-- Test — [StyledCheckboxTheme.test.tsx](../../code/kitchen-sink/tests/StyledCheckboxTheme.test.tsx)
+- Test — [StyledCheckboxTheme.test.tsx](../../code/test-app/tests/StyledCheckboxTheme.test.tsx)

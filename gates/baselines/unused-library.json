@@ -217,6 +217,14 @@
       "expires": "2027-03-01"
     },
     {
+      "fingerprint": "5a1e94e9c00eebcf0310f9afb7e1200cd604f70c16aad9d30c2df3293ba858c9",
+      "path": "code/core/config/animations-css.cjs",
+      "rule": "unused-file",
+      "owner": "thestral-ui",
+      "reason": "Verify build entrypoints and installed-package consumers of animations-css.cjs before retiring this unreferenced file.",
+      "expires": "2027-03-01"
+    },
+    {
       "fingerprint": "6da9832dae1882289f884f17d22a8eeebd88af8dc844ed42377182c4426d1ffc",
       "path": "code/core/config/animations-css.d.ts",
       "rule": "unused-file",

@@ -261,8 +261,7 @@ export function normalizeSelectSelection(
   if (mode === 'single') {
     return typeof value === 'string' ? value : ''
   }
-  const values = Array.isArray(value) ? value : []
-  return [...new Set(values)]
+  return Array.isArray(value) ? [...new Set(value)] : []
 }
 
 export function selectedValuesFromSelection(value: SelectSelection): string[] {
@@ -284,16 +283,14 @@ export function createSelectSelectionController({
 
   const selectedValues = () => selectedValuesFromSelection(value)
 
-  const setValue = (nextValue: SelectSelection) => {
+  const setValue = (nextValue: SelectSelection, nextMode = mode) => {
+    mode = nextMode
     value = normalizeSelectSelection(mode, nextValue)
     return value
   }
 
   const setMode = (nextMode: SelectMode) => {
-    if (mode !== nextMode) {
-      mode = nextMode
-      setValue(value)
-    }
+    if (mode !== nextMode) setValue(value, nextMode)
     return value
   }
 
@@ -313,20 +310,17 @@ export function createSelectSelectionController({
     return value
   }
 
-  const selectionAnchor = () => {
+  const selectionAnchorIndex = () => {
     const values = selectedValues()
     for (let index = values.length - 1; index >= 0; index--) {
-      const item = registry.getItem(values[index])
-      if (item) return item
+      const itemIndex = registry.getIndex(values[index])
+      if (itemIndex >= 0) return itemIndex
     }
-    const firstEnabledIndex = registry.firstEnabledIndex()
-    return firstEnabledIndex < 0 ? undefined : registry.getItems()[firstEnabledIndex]
+    return registry.firstEnabledIndex()
   }
 
-  const selectionAnchorIndex = () => {
-    const anchor = selectionAnchor()
-    return anchor ? registry.getIndex(anchor.value) : -1
-  }
+  const selectionAnchor = (): SelectRegisteredItem | undefined =>
+    registry.getItems()[selectionAnchorIndex()]
 
   const initialActiveIndex = () => {
     const anchorIndex = selectionAnchorIndex()

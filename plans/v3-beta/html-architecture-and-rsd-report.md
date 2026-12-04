@@ -11,7 +11,7 @@ This report delivers the analysis and architecture proposals requested regarding
 2. **Web-Aligned `html.*` Contract**: Eliminating `elevation` (since Android New Architecture supports `boxShadow`), deprecating React Native proprietary keys (`writingDirection`, `textAlignVertical`, `includeFontPadding`), and establishing a clean separation where `View`/`Text` remain React Native-aligned while `html.*` is 100% web-aligned.
 3. **Incremental `--to-html` Migration**: A dedicated, file-by-file codemod enabling developers to convert `View`/`Text` components to `html.div`/`html.span` at their own pace.
 4. **Package Architecture**: Separating the 50+ UI primitives into a standalone `@thestralui/components` package, establishing `@thestralui/web` as the first-class styling foundation, and keeping the monolithic `thestralui` package strictly for backwards compatibility.
-5. **CSS Grid on Native Runtime**: Key takeaways from the Claude Opus CSS Grid research.
+5. **CSS Grid on Native Runtime**: Key takeaways from the native CSS Grid investigation.
 
 ---
 
@@ -160,9 +160,9 @@ Currently, the monorepo has:
 
 ---
 
-## 6. CSS Grid on Native Runtime (Key Findings from Opus Research)
+## 6. CSS Grid on Native Runtime (Research findings)
 
-The Claude Opus worker (`m14461`) completed an exhaustive investigation of CSS Grid on React Native and Yoga. Key takeaways:
+The React Native and Yoga investigation found the following constraints.
 
 1. **Upstream Status**:
    - Yoga CSS Grid Part 1 (types only) was merged in March 2026.

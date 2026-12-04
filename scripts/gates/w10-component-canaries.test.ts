@@ -34,7 +34,7 @@ test.each([
         'scripts/lib',
         'code/core',
         'code/packages',
-        'code/demos',
+        'code/test-app',
         'code/ui/dialog',
         'code/ui/spinner',
       ]) {

@@ -52,4 +52,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [AlertDialogDemo.tsx](../../code/demos/src/AlertDialogDemo.tsx)
+- Fixture — [AlertDialogFixture.tsx](../../code/test-app/src/families/AlertDialogFixture.tsx)
