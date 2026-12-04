@@ -1702,6 +1702,10 @@
       "code/kitchen-sink/tests/AdaptNestedBoundary.test.tsx": [
         "Adapt nested boundary > a nested Popover Adapt does not adapt the Dialog around it"
       ],
+      "code/kitchen-sink/tests/AspectRatio.test.tsx": [
+        "AspectRatio resizes the image in RTL using CSS",
+        "AspectRatio resizes the image in RTL using padding fallback"
+      ],
       "code/kitchen-sink/tests/ButtonCircular.test.tsx": [
         "copied skin default circular button is square"
       ],
@@ -1779,6 +1783,7 @@
         "AnimationsHoverDemo renders without errors",
         "AnimationsPresenceDemo renders without errors",
         "AnimationsTimingDemo renders without errors",
+        "AspectRatioDemo renders without errors",
         "AvatarDemo renders without errors",
         "BoxShadowTokenDemo renders without errors",
         "BuildAButtonDemo renders without errors",
@@ -3087,6 +3092,7 @@
         "switch renders its live example",
         "tabs renders its live example",
         "text renders its live example",
+        "the AspectRatio reference changes the live frame from landscape to square",
         "theme renders its live example",
         "thestralui-provider renders its live example",
         "toast renders its live example",
@@ -3155,6 +3161,10 @@
       ],
       "code/kitchen-sink/tests/AdaptNestedBoundary.test.tsx": [
         "Adapt nested boundary > a nested Popover Adapt does not adapt the Dialog around it"
+      ],
+      "code/kitchen-sink/tests/AspectRatio.test.tsx": [
+        "AspectRatio resizes the image in RTL using CSS",
+        "AspectRatio resizes the image in RTL using padding fallback"
       ],
       "code/kitchen-sink/tests/ButtonCircular.test.tsx": [
         "copied skin default circular button is square"
@@ -3233,6 +3243,7 @@
         "AnimationsHoverDemo renders without errors",
         "AnimationsPresenceDemo renders without errors",
         "AnimationsTimingDemo renders without errors",
+        "AspectRatioDemo renders without errors",
         "AvatarDemo renders without errors",
         "BoxShadowTokenDemo renders without errors",
         "BuildAButtonDemo renders without errors",
@@ -4343,6 +4354,10 @@
       "code/kitchen-sink/tests/AdaptNestedBoundary.test.tsx": [
         "Adapt nested boundary > a nested Popover Adapt does not adapt the Dialog around it"
       ],
+      "code/kitchen-sink/tests/AspectRatio.test.tsx": [
+        "AspectRatio resizes the image in RTL using CSS",
+        "AspectRatio resizes the image in RTL using padding fallback"
+      ],
       "code/kitchen-sink/tests/ButtonCircular.test.tsx": [
         "copied skin default circular button is square"
       ],
@@ -4420,6 +4435,7 @@
         "AnimationsHoverDemo renders without errors",
         "AnimationsPresenceDemo renders without errors",
         "AnimationsTimingDemo renders without errors",
+        "AspectRatioDemo renders without errors",
         "AvatarDemo renders without errors",
         "BoxShadowTokenDemo renders without errors",
         "BuildAButtonDemo renders without errors",
@@ -11012,6 +11028,14 @@
         "an opacity animation over an unchanged font size keeps the native driver",
         "the leading follows a font size the transition names alone"
       ],
+      "code/ui/components-test/AspectRatio.native.test.tsx": [
+        "passes the ratio, token width and accessibility props to the native view",
+        "resolves the surface in a dark theme and its nested theme",
+        "uses square geometry for missing and invalid ratios"
+      ],
+      "code/ui/components-test/AspectRatio.web.test.tsx": [
+        "keeps child semantics and forwards an explicit role, label and ref to the frame"
+      ],
       "code/ui/components-test/Avatar.web.test.tsx": [
         "Avatar.Image sizing > fills the frame for a numeric size (not the size-token value)",
         "Avatar.Image sizing > fills the frame for a token size",
@@ -11069,6 +11093,7 @@
         "AnimationsHoverDemo renders from the shipped catalog",
         "AnimationsPresenceDemo renders from the shipped catalog",
         "AnimationsTimingDemo renders from the shipped catalog",
+        "AspectRatioDemo renders from the shipped catalog",
         "AvatarDemo renders from the shipped catalog",
         "BoxShadowTokenDemo renders from the shipped catalog",
         "BuildAButtonDemo renders from the shipped catalog",

@@ -49,6 +49,7 @@
   },
   "dependencies": {
     "@thestralui/animate-presence": "workspace:*",
+    "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/avatar": "workspace:*",
     "@thestralui/button": "workspace:*",
     "@thestralui/checkbox": "workspace:*",

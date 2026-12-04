@@ -22,6 +22,9 @@
       "path": "../packages/thestralui-dev-config"
     },
     {
+      "path": "../ui/aspect-ratio"
+    },
+    {
       "path": "../ui/avatar"
     },
     {

@@ -2,9 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript-api'
 import { marked } from 'marked'
+import manifest from './package.json'
 
 const docs = join(import.meta.dir, '..', 'components')
 const exampleDir = join(import.meta.dir, 'examples')
+const dependencies: Record<string, string> = manifest.dependencies
 const metadata = ['summary', 'variants', 'accessibility'] as const
 
 export function checkExamples(expected: string[], actual: string[]) {
@@ -17,7 +19,7 @@ export function checkExamples(expected: string[], actual: string[]) {
   }
 }
 
-function readExample(id: string) {
+function readExample(id: string, standalonePackage?: string) {
   const path = join(exampleDir, id + '.tsx')
   const source = readFileSync(path, 'utf8')
   const file = ts.createSourceFile(
@@ -45,7 +47,8 @@ function readExample(id: string) {
       const specifier = statement.moduleSpecifier
       if (
         !ts.isStringLiteral(specifier) ||
-        !/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text)
+        (!/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text) &&
+          specifier.text !== standalonePackage)
       ) {
         throw Error(`${path}: examples must use public ThestralUI components`)
       }
@@ -72,25 +75,40 @@ function readExample(id: string) {
   return { id, links, ...notes, usage: usage.join('').trim() }
 }
 
-export function declarationTable(id: string) {
-  const markdown = readFileSync(join(docs, 'api', id + '.generated.md'), 'utf8')
+export function declarationTable(id: string, directory = docs) {
+  const markdown = readFileSync(join(directory, 'api', id + '.generated.md'), 'utf8')
   const body = markdown
     .replace(/^#[^\n]*\n/, '')
-    .replace(/\((base-(?:view|text))\.generated\.md\)/g, '(/props/$1/)')
+    .replace(
+      /\((?:\.\.\/\.\.\/api\/)?(base-(?:view|text))\.generated\.md\)/g,
+      '(/props/$1/)'
+    )
   return marked.parse(body, { async: false })
 }
 
 export function readCatalog() {
-  const specs = readdirSync(docs)
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => name.slice(0, -3))
-    .sort()
-  if (!specs.length) throw Error('Missing component contracts')
+  const contracts = [docs, join(docs, 'private')].flatMap((directory) =>
+    readdirSync(directory)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => ({ id: name.slice(0, -3), directory }))
+  )
+  if (!contracts.length) throw Error('Missing component contracts')
+  const ids = contracts.map(({ id }) => id)
+  if (new Set(ids).size !== ids.length) throw Error('Duplicate component contract')
   checkExamples(
-    specs,
+    ids,
     readdirSync(exampleDir)
       .filter((name) => name.endsWith('.tsx'))
       .map((name) => name.slice(0, -4))
   )
-  return specs.map((id) => ({ ...readExample(id), props: declarationTable(id) }))
+  return contracts
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(({ id, directory }) => {
+      const ownPackage = `@thestralui/${id}`
+      const standalone = directory !== docs && dependencies[ownPackage] === 'workspace:*'
+      return {
+        ...readExample(id, standalone ? ownPackage : undefined),
+        props: declarationTable(id, directory),
+      }
+    })
 }

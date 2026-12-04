@@ -1,0 +1,83 @@
+---
+title: AspectRatio
+description: Keep images and other content in proportion as their width changes.
+name: aspect-ratio
+component: AspectRatio
+package: aspect-ratio
+demoName: AspectRatio
+---
+
+Give a frame a width and AspectRatio calculates its height. For example, a
+landscape frame with a ratio of `16 / 9` and a width of 320 is 180 units tall.
+The default is a square.
+
+<LiveExample name="aspect-ratio" />
+
+[View the example source and prop types](/components/aspect-ratio/).
+
+## Usage with Image
+
+In a ThestralUI workspace, import `AspectRatio` from the private
+`@thestralui/aspect-ratio` package. Give the image the width and height of the
+frame. Use `objectFit="cover"` to crop its edges or `objectFit="contain"` to keep
+the whole image visible.
+
+```tsx
+import { AspectRatio } from '@thestralui/aspect-ratio'
+import { Image } from '@thestralui/image'
+
+export function TrailPhoto({ uri }: { uri: string }) {
+  return (
+    <AspectRatio ratio={16 / 9} width="100%">
+      <Image
+        src={uri}
+        alt="Trail leading up to the ridge"
+        width="100%"
+        height="100%"
+        objectFit="cover"
+      />
+    </AspectRatio>
+  )
+}
+```
+
+## Sizing and themes
+
+Use `size` for a width from your configured size tokens, or pass `width` for a
+specific measurement. Leave height automatic so the frame can follow the ratio.
+iOS and Android use native aspect-ratio layout. On the web, browsers that lack
+CSS aspect-ratio support reserve the same space using percentage padding.
+
+The frame uses the active theme’s `background` color. Set `backgroundColor` to
+another theme token, such as `background-hover`, to change the surface across
+light, dark, and nested themes. The ratio stays the same in RTL layouts.
+
+## Accessibility
+
+The layout frame has no default role. Give an informative image its own `alt`
+text so a screen reader can describe it. For a group with its own meaning,
+pass `role` and `aria-label` on the web or use native accessibility props such as
+`accessible` and `accessibilityLabel`.
+
+## API reference
+
+### AspectRatio
+
+AspectRatio accepts [View style props](/docs/core/style-props) and the following
+layout props.
+
+<PropsTable
+  data={[
+    {
+      name: 'ratio',
+      type: 'number',
+      default: 1,
+      description: 'Width divided by height. Use a positive, finite value.',
+    },
+    {
+      name: 'size',
+      type: 'SizeTokens | number',
+      description: 'Sets the frame width using a size token or a number. The default width is 100%.',
+    },
+  ]}
+/>
