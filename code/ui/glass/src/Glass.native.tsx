@@ -9,7 +9,13 @@ import {
 import type { Token } from '@thestralui/core'
 import { YStack } from '@thestralui/stacks'
 import { useSyncExternalStore } from 'react'
-import { AccessibilityInfo } from 'react-native'
+import {
+  AccessibilityInfo,
+  StyleSheet,
+  View,
+  type ViewProps,
+  type ViewStyle,
+} from 'react-native'
 import { defaultTint } from './material'
 import { loadGlassModules } from './nativeModules'
 import type { GlassGroupProps, GlassProps } from './types'
@@ -18,12 +24,50 @@ const { GlassView, GlassContainer, BlurView } = loadGlassModules()
 
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
+
+function LiquidSurface({
+  style,
+  glassEffectStyle,
+  isInteractive,
+  colorScheme,
+  children,
+  ...props
+}: ViewProps & {
+  glassEffectStyle: GlassProps['glassStyle']
+  isInteractive: boolean
+  colorScheme: 'dark' | 'light'
+}) {
+  // UIKit draws the refracted rim using its own corner geometry. Mirror only
+  // the resolved shape; layout, padding and events belong to the outer view.
+  const resolved = StyleSheet.flatten(style)
+  const shape: Record<string, unknown> = {}
+  for (const key in resolved) {
+    if (key.startsWith('border') && (key.endsWith('Radius') || key === 'borderCurve')) {
+      shape[key] = resolved[key as keyof ViewStyle]
+    }
+  }
+  return (
+    <View {...props} style={style}>
+      {GlassView && (
+        <GlassView
+          style={[StyleSheet.absoluteFill, shape]}
+          glassEffectStyle={glassEffectStyle}
+          isInteractive={isInteractive}
+          colorScheme={colorScheme}
+        />
+      )}
+      <NeutralBackdrop />
+      {children}
+    </View>
+  )
+}
+
 // pass the native view's own props through untouched (the style pipeline drops colorScheme)
 const liquidProps = new Set(['glassEffectStyle', 'isInteractive', 'colorScheme'])
 const LiquidFrame =
   GlassView &&
   styled(
-    GlassView,
+    (globalThis as any).nativeFabricUIManager ? LiquidSurface : GlassView,
     { displayName: 'Glass', overflow: 'hidden' },
     { inlineProps: liquidProps }
   )
@@ -45,6 +89,12 @@ const GlassTint = styled(YStack, {
   position: 'absolute',
   inset: 0,
   pointerEvents: 'none',
+})
+// Fabric blends against the rendered effect when these are siblings. UIKit
+// isolates its content view, so a blend plane inside the effect would be opaque.
+const NeutralBackdrop = styled(GlassTint, {
+  backgroundColor: '#fff',
+  mixBlendMode: 'saturation',
 })
 
 // On iOS intensity controls the blur effect. Android's light chrome draws white
@@ -141,7 +191,6 @@ export const Glass = withStaticProperties(
             isInteractive={interactive}
             colorScheme={scheme}
           >
-            {/* UIKit adapts its effect tint to the backdrop. Paint the authored alpha above it. */}
             <GlassTint backgroundColor={fill} />
             {children}
           </LiquidFrame>
