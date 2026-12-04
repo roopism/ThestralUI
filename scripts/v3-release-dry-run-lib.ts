@@ -153,7 +153,7 @@ export function packageRoot(specifier: string): string {
 export function isThestralUIPackage(name: string): boolean {
   return (
     name.startsWith('@thestralui/') ||
-    ['thestralui', 'thestralui-loader', 'create-thestralui', 'bento-get'].includes(name)
+    ['thestralui', 'thestralui-loader', 'create-thestralui'].includes(name)
   )
 }
 

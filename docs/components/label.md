@@ -43,4 +43,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [LabelDemo.tsx](../../code/demos/src/LabelDemo.tsx)
+- Fixture — [LabelFixture.tsx](../../code/test-app/src/families/LabelFixture.tsx)

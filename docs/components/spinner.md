@@ -30,7 +30,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| custom color tokens are applied to spinners | [SpinnerCustomColors.test.tsx](../../code/kitchen-sink/tests/SpinnerCustomColors.test.tsx) |
+| custom color tokens are applied to spinners | [SpinnerCustomColors.test.tsx](../../code/test-app/tests/SpinnerCustomColors.test.tsx) |
 
 ## Tokens
 
@@ -42,5 +42,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SpinnerDemo.tsx](../../code/demos/src/SpinnerDemo.tsx)
-- Test — [SpinnerCustomColors.test.tsx](../../code/kitchen-sink/tests/SpinnerCustomColors.test.tsx)
+- Fixture — [SpinnerFixture.tsx](../../code/test-app/src/families/SpinnerFixture.tsx)
+- Test — [SpinnerCustomColors.test.tsx](../../code/test-app/tests/SpinnerCustomColors.test.tsx)

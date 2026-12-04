@@ -51,7 +51,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| should render the menu radio group case | [MenuRadioGroup.test.ts](../../code/kitchen-sink/e2e/MenuRadioGroup.test.ts) |
+| should render the menu radio group case | [MenuRadioGroup.test.ts](../../code/test-app/e2e/MenuRadioGroup.test.ts) |
 
 ## Tokens
 
@@ -63,4 +63,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [MenuRadioGroup.test.ts](../../code/kitchen-sink/e2e/MenuRadioGroup.test.ts)
+- Test — [MenuRadioGroup.test.ts](../../code/test-app/e2e/MenuRadioGroup.test.ts)

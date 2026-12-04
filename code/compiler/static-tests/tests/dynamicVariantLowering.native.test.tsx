@@ -5,7 +5,7 @@ import { extractForNative } from './lib/extract'
 
 process.env.THESTRALUI_TARGET = 'native'
 
-// kitchen-sink ThemeMutation: `<Square size={100} />` rendered nothing on
+// test-app ThemeMutation: `<Square size={100} />` rendered nothing on
 // device. Square's `styled()` literal was visible in the graph, and the config
 // the host derived from it lost the dynamic `size` variant, so the prop was
 // left on a bare view
