@@ -31,7 +31,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| single mode: clicking toggle item should toggle active state | [ToggleGroup.test.tsx](../../code/kitchen-sink/tests/ToggleGroup.test.tsx) |
+| single mode: clicking toggle item should toggle active state | [ToggleGroup.test.tsx](../../code/test-app/tests/ToggleGroup.test.tsx) |
 
 ## Tokens
 
@@ -43,5 +43,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ToggleGroupDemo.tsx](../../code/demos/src/ToggleGroupDemo.tsx)
-- Test — [ToggleGroup.test.tsx](../../code/kitchen-sink/tests/ToggleGroup.test.tsx)
+- Fixture — [ToggleGroupFixture.tsx](../../code/test-app/src/families/ToggleGroupFixture.tsx)
+- Test — [ToggleGroup.test.tsx](../../code/test-app/tests/ToggleGroup.test.tsx)

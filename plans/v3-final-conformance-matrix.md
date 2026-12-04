@@ -188,7 +188,7 @@ gate spent its life reporting 110 tests while the package ran 144.
 The preparation command was the same web graph CI runs:
 
 ```sh
-bun turbo run test:web --filter='!@thestralui/kitchen-sink' --dry=json
+bun turbo run test:web --filter='!@thestralui/test-app' --dry=json
 ```
 
 At the prepared tree it contains 23 executable web tasks. The native command:
@@ -232,12 +232,12 @@ These are knowingly unmeasured by the local isolated run:
 2. **`code/tests/integration` Playwright.** Its tests start dev or preview
    servers and require installed browsers. Turbo CI runs it as
    `integration#test:web`; the local script does not.
-3. **Kitchen-sink Playwright.** The `integration-tests` CI job installs
+3. **Test app Playwright.** The `integration-tests` CI job installs
    browsers and runs three shards against a server. V3 pull requests force
    this job even when the dependency-tree detector would skip it.
 4. **V3 SSR hydration Playwright.** CI runs the five selected sandbox files
    for V3 pull requests.
-5. **Bundle delta.** CI builds the kitchen sink at both the pull request head
+5. **Bundle delta.** CI builds the test app at both the pull request head
    and base SHA, then compares raw and gzip JS/CSS totals. The comparator warns
    on a gzip increase but does not fail, so the reviewer must explain and
    approve any increase. There is no fixed byte baseline.
@@ -261,7 +261,7 @@ Audit worktree:
 Unexpected post-build tracked files:
 Local matrix result:
 CI Checks run:
-Kitchen-sink Playwright run:
+Test app Playwright run:
 SSR hydration run:
 Bundle delta run and raw/gzip change:
 Known unmeasured areas:

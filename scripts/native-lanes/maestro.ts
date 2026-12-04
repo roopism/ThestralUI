@@ -16,8 +16,8 @@ export async function verifyMaestroArchive(archive: string) {
 }
 export function flowFiles() {
   return [
-    'code/kitchen-sink/flows',
-    'code/kitchen-sink/.maestro/flows',
+    'code/test-app/flows',
+    'code/test-app/.maestro/flows',
     'scripts/native-lanes/consumer/flows',
   ].flatMap((dir) =>
     [...new Bun.Glob('*.yaml').scanSync(dir)].sort().map((file) => join(dir, file))

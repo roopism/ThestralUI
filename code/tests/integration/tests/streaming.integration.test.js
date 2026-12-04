@@ -7,7 +7,7 @@ import waitPort from 'wait-port'
  * Program blocks over a real streamed response, in a real browser.
  *
  * The other two halves of this proof live elsewhere and neither covers this
- * one: a node test checks the stream's chunks are whole, and a kitchen-sink
+ * one: a node test checks the stream's chunks are whole, and a test-app
  * test checks a late code-split block resolves correctly once it lands. Nothing
  * drove an actually-chunked HTTP response into a browser and watched what it
  * resolved at each stage, which is what this does.

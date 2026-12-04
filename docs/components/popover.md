@@ -40,8 +40,8 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| simple popover opens and closes | [Popover.animated.test.tsx](../../code/kitchen-sink/tests/Popover.animated.test.tsx) |
-| should open and close Popover | [NativePortal.test.ts](../../code/kitchen-sink/e2e/NativePortal.test.ts) |
+| simple popover opens and closes | [Popover.animated.test.tsx](../../code/test-app/tests/Popover.animated.test.tsx) |
+| should open and close Popover | [NativePortal.test.ts](../../code/test-app/e2e/NativePortal.test.ts) |
 
 ## Tokens
 
@@ -53,6 +53,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [PopoverDemo.tsx](../../code/demos/src/PopoverDemo.tsx)
-- Test — [Popover.animated.test.tsx](../../code/kitchen-sink/tests/Popover.animated.test.tsx)
-- Test — [NativePortal.test.ts](../../code/kitchen-sink/e2e/NativePortal.test.ts)
+- Fixture — [PopoverFixture.tsx](../../code/test-app/src/families/PopoverFixture.tsx)
+- Test — [Popover.animated.test.tsx](../../code/test-app/tests/Popover.animated.test.tsx)
+- Test — [NativePortal.test.ts](../../code/test-app/e2e/NativePortal.test.ts)

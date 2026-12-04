@@ -14,12 +14,12 @@ import {
 import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
-import profiles from '../../code/kitchen-sink/e2e/android-profiles.json'
+import profiles from '../../code/test-app/e2e/android-profiles.json'
 
 const {
   withEmbeddedCompilerFixturesSync,
-} = require('../../code/kitchen-sink/e2e/compiler-fixtures')
-const kitchen = resolve(import.meta.dir, '../../code/kitchen-sink')
+} = require('../../code/test-app/e2e/compiler-fixtures')
+const testApp = resolve(import.meta.dir, '../../code/test-app')
 export const androidHostBuildArgs =
   process.platform === 'darwin'
     ? [
@@ -28,7 +28,7 @@ export const androidHostBuildArgs =
         join(import.meta.dir, 'android-macos.gradle'),
       ]
     : []
-const appId = 'com.thestralui.thestraluikitchensink'
+const appId = 'com.thestralui.thestraluitestapp'
 type Profile = (typeof profiles)[number]
 
 export function assertAndroidProfiles(rows: Profile[]) {
@@ -179,7 +179,7 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
     RCT_METRO_PORT: '8099',
     EXPO_NO_TELEMETRY: '1',
   }
-  const run = (tool: string, args: string[], cwd = kitchen) =>
+  const run = (tool: string, args: string[], cwd = testApp) =>
     execFileSync(tool, args, { cwd, env, stdio: 'inherit' })
   const read = (tool: string, args: string[]) =>
     execFileSync(tool, args, { env, encoding: 'utf8', timeout: 30_000 }).trim()
@@ -194,7 +194,7 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
     accel,
     kvmApi: process.platform === 'linux' ? probeKvm() : undefined,
   })
-  const apkRoot = join(kitchen, 'android/app/build')
+  const apkRoot = join(testApp, 'android/app/build')
   const apk = join(apkRoot, 'outputs/apk/release/app-release.apk')
   const testApk = join(
     apkRoot,
@@ -228,7 +228,7 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
           '--no-daemon',
           '--max-workers=2',
         ],
-        join(kitchen, 'android')
+        join(testApp, 'android')
       )
     })
   }
@@ -395,7 +395,7 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
             ...args,
           ],
           {
-            cwd: kitchen,
+            cwd: testApp,
             env: {
               ...bootEnv,
               ANDROID_SERIAL: serial,
@@ -475,7 +475,7 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
         run(
           'bun',
           ['scripts/native-lanes/packed.ts', 'android', serial!, resolve(packed!)],
-          join(kitchen, '../..')
+          join(testApp, '../..')
         )
       )
       if (failures.length)

@@ -35,7 +35,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| slider values participate in form submission | [SliderForm.test.tsx](../../code/kitchen-sink/tests/SliderForm.test.tsx) |
+| slider values participate in form submission | [SliderForm.test.tsx](../../code/test-app/tests/SliderForm.test.tsx) |
 
 ## Tokens
 
@@ -47,5 +47,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SliderDemo.tsx](../../code/demos/src/SliderDemo.tsx)
-- Test — [SliderForm.test.tsx](../../code/kitchen-sink/tests/SliderForm.test.tsx)
+- Fixture — [SliderFixture.tsx](../../code/test-app/src/families/SliderFixture.tsx)
+- Test — [SliderForm.test.tsx](../../code/test-app/tests/SliderForm.test.tsx)

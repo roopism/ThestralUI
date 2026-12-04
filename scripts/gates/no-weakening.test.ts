@@ -13,7 +13,7 @@ const workflow = '.github/workflows/checks.yml'
 const job =
   'jobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bun run check\n'
 const cases: [string, string, string | null, RegExp][] = [
-  ['code/kitchen-sink/tests/Screenshot.png', 'original', 'substitute', /binary-baseline/],
+  ['code/test-app/tests/Screenshot.png', 'original', 'substitute', /binary-baseline/],
   [
     'scripts/gates/check.gate.ts',
     'if (!valid) throw Error("invalid")',
@@ -34,13 +34,13 @@ const cases: [string, string, string | null, RegExp][] = [
   ],
   [file, source, source + '\ntest.only("focus", () => {})', /skipped-focused-test/],
   [
-    'code/kitchen-sink/e2e/X.test.kt',
+    'code/test-app/e2e/X.test.kt',
     'assertEquals(a, 1)',
     'assertEquals(a, 2)',
     /assertion/,
   ],
   [
-    'code/kitchen-sink/e2e/X.test.java',
+    'code/test-app/e2e/X.test.java',
     'assertEquals(\n  42,\n  actual);',
     'assertEquals(\n  0,\n  actual);',
     /assertion/,
@@ -113,13 +113,13 @@ const cases: [string, string, string | null, RegExp][] = [
   ['scripts/check.sh', 'bun test\n', 'echo ok\n', /shell-command/],
   ['scripts/check.sh', 'wait "$pid"', 'wait "$pid" || return 0', /shell-command/],
   [
-    'code/kitchen-sink-go/flows/Theme.yaml',
+    'code/test-app-go/flows/Theme.yaml',
     'appId: app\n---\n- launchApp',
     null,
     /protected-file/,
   ],
   [
-    'code/kitchen-sink-go/flows/Theme.yaml',
+    'code/test-app-go/flows/Theme.yaml',
     'appId: app\n---\n- assertVisible: Test',
     'appId: app\n---\n- assertVisible: Wrong',
     /assertion/,

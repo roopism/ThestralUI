@@ -1,48 +1,48 @@
 {
   "entries": [
     {
-      "fingerprint": "487c3b6f7e8721bac1ebcef254e8cd08a1b64e6b366c83ae3a9091e17bd2e48c",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "344b6cdb7b9ded9cdfc121c0df9b3f96933dcd124b37df92d24f30e01708f454",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The press p95FrameMs reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "07f1d80de6e215fe07204f27685432bce674914e45b9dacad790f4ebea0c91df",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "5a94ff55df780a718603efea72a062f4859a73bc313b789a775679434b196a01",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The press deadlineMissFraction reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9cb4e12650045f127eeb1e2591567add581fa1fe7e251d3752959149a6ef73db",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "ec63d468debfacc70fa5bb6e001725b6bfc4c43112cd24e7d2436fa632831743",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The press p95InputToCommitMs reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "609fc78dcb31d5903e009c4cfdf1df1e6fbe4ed8cd1994d81e184fa809e531dc",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "a53aef5bf8685ac91b5f3d6c13611e1c936db072cfd08f5033eddd17dab1df91",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The scroll p95FrameMs reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c3b564b09a3c6386aed06cd5226aa1a50eeff477d2fff8b8c564d84cdb0b97d5",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "377a011585cff9babc0713158d2e0b010e8e493e88a8818e349b3c234503cfd2",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The scroll deadlineMissFraction reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ea13d7e0cd53f9def5674ff6ad847b289aa4ad5fd689391008ff8653002b1685",
-      "path": "code/kitchen-sink/perf/low-end-budget.json",
+      "fingerprint": "5789415d645c7cfd05240d2394b7619a0c311d45fdd2b98dd290613771a5d192",
+      "path": "code/test-app/perf/low-end-budget.json",
       "rule": "pending-host-measurement",
       "owner": "thestral-ui",
       "reason": "The scroll p95InputToCommitMs reference requires three admitted parent trials on the low-end Android host. The sandbox cannot start that emulator.",

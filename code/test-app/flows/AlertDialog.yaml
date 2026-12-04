@@ -1,0 +1,17 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      RCT_jsLocation: localhost:9034
+      directUseCase: AlertDialogFixture
+- assertVisible: 'Show Alert'
+# Test: tap button, dialog appears
+- tapOn: 'Show Alert'
+- assertVisible: 'Cancel'
+- assertVisible: 'Accept'
+# Test: dialog closes on cancel
+- tapOn: 'Cancel'
+- assertNotVisible: 'Cancel'
+- assertVisible: 'Show Alert'

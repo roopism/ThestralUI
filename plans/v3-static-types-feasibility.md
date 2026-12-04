@@ -8,12 +8,7 @@ Answer in one line: **yes for single-value strings, no for class lists**, and
 the reason is not type performance, it is that TypeScript string completions
 replace the whole string literal.
 
-Reproduce everything below from `/private/tmp/claude-501/-Users-n8--worktrees-thestralui-v3-flat/110548ab-b716-49f3-b69d-3914cebfcace/scratchpad/static-types/`
-(session scratch, so copy it out if you need it to survive; the generators are
-self-contained and only read this worktree). Generators `vocab.gen.ts`,
-`fixture.gen.ts`, `scaling.gen.ts`, `flat.gen.ts`, `validator.gen.ts`,
-`realistic.gen.ts`, `matrix.gen.ts`, `bgcost.gen.ts`; harnesses `measure.sh`,
-`tsserver-probe.mjs`, `ls-probe.mjs`, `typeshape.mjs`, `settle.mjs`.
+The measurements used generated inputs based on the default configuration.
 
 ## The vocabulary, measured against the real default config
 

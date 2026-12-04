@@ -30,7 +30,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| scenario 02: circle badge enter animation | [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx) |
+| scenario 02: circle badge enter animation | [AnimatePresenceEnterExit.animated.test.tsx](../../code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx) |
 
 ## Tokens
 
@@ -42,5 +42,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [ShapesDemo.tsx](../../code/demos/src/ShapesDemo.tsx)
-- Test — [AnimatePresenceEnterExit.animated.test.tsx](../../code/kitchen-sink/tests/AnimatePresenceEnterExit.animated.test.tsx)
+- Fixture — [ShapesFixture.tsx](../../code/test-app/src/families/ShapesFixture.tsx)
+- Test — [AnimatePresenceEnterExit.animated.test.tsx](../../code/test-app/tests/AnimatePresenceEnterExit.animated.test.tsx)
