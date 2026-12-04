@@ -1,9 +1,8 @@
 import '@thestralui/core/reset.css'
-import './thestralui.config'
+import config from './thestralui.config'
 
 import React, { useState } from 'react'
-import { Separator, Theme, XStack, YStack } from 'thestralui'
-import { Provider } from './provider'
+import { Separator, Theme, ThestralUIProvider, XStack, YStack } from 'thestralui'
 import { useCases } from './usecases/index.web'
 
 // Some compiler regression fixtures emit the classic JSX runtime.
@@ -28,8 +27,12 @@ export default function App() {
   )
 
   return (
-    <Provider defaultTheme={theme}>
-      <style>{'#root { height: 100vh; width: 100%; }'}</style>
+    <ThestralUIProvider config={config} defaultTheme={theme}>
+      <style>
+        {
+          '#root { height: 100vh; width: 100%; } .theme-switch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }'
+        }
+      </style>
       {screenshot && (
         <style>{'html, body, #root { background-color: transparent !important; }'}</style>
       )}
@@ -66,6 +69,7 @@ export default function App() {
       </Theme>
       {!screenshot && (
         <button
+          className="theme-switch"
           type="button"
           aria-label={`Switch to ${nextTheme} theme`}
           onClick={() => setTheme(nextTheme)}
@@ -81,6 +85,6 @@ export default function App() {
           🌗
         </button>
       )}
-    </Provider>
+    </ThestralUIProvider>
   )
 }

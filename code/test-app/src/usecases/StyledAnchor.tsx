@@ -1,27 +1,23 @@
-import { Anchor, styled } from 'thestralui'
+import { Anchor, YStack, styled } from 'thestralui'
 
-const StyledAnchor1 = styled(Anchor, {
-  color: 'red',
-})
-
-const StyledAnchor2 = styled(Anchor, {
-  target: '_blank',
-})
+const destination = 'https://github.com/roopism/thestralUI'
+const StyleOnly = styled(Anchor, { color: 'red' })
+const WithTarget = styled(Anchor, { target: '_blank' })
 
 export function StyledAnchor() {
   return (
-    <>
-      <StyledAnchor1
-        testID="test-anchor"
-        href="https://github.com/roopism/thestralUI"
+    <YStack gap="2">
+      <WithTarget href={destination} testID="test-anchor2" rel="noopener noreferrer">
+        Configured target
+      </WithTarget>
+      <StyleOnly
+        href={destination}
         target="_blank"
+        testID="test-anchor"
+        rel="noopener noreferrer"
       >
-        hi
-      </StyledAnchor1>
-
-      <StyledAnchor2 testID="test-anchor2" href="https://github.com/roopism/thestralUI">
-        hi
-      </StyledAnchor2>
-    </>
+        Explicit target
+      </StyleOnly>
+    </YStack>
   )
 }

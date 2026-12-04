@@ -1,153 +1,95 @@
 import { useEffect, useState } from 'react'
-import {
-  Button,
-  Paragraph,
-  Sheet,
-  styled,
-  Dialog as ThestralUIDialog,
-  XStack,
-  YStack,
-} from 'thestralui'
+import { Button, Dialog, Paragraph, Sheet, YStack, styled } from 'thestralui'
 
-const CONTENT_RADIUS = 16
-
-/**
- * Repro for the "content removes before animation on close" bug.
- *
- * Mirrors the three-punch-convo-app Dialog wrapper as closely as possible:
- * - Sheet.Container with bg="backgroundSurface" and *no* inner overlay/blur layer
- *   painted on top of the contents.
- * - Adapt.Contents nested inside Sheet.ScrollView in Sheet.Container.
- *
- * Note: 3PC uses `Adapt platform="touch"`, but `isTouchable` is false on
- * desktop chromium (no `ontouchstart`), so we use `when="max-md"` here so the
- * adapted path activates on a narrow viewport. The bug is not specific to
- * touch detection — it's about Dialog.open vs Sheet.open lifecycle.
- *
- * Hypothesis: when the Dialog is closed, Adapt.Contents (driven by Dialog.open)
- * tears down its subtree before the Sheet has finished its slide-out animation,
- * so the body of the sheet visibly vanishes mid-slide.
- */
-function ThreePunchDialog({
-  children,
-  open,
-  onOpenChange,
-}: {
-  children: React.ReactNode
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-}) {
-  return (
-    <ThestralUIDialog modal open={open} onOpenChange={onOpenChange}>
-      <ThestralUIDialog.Adapt when="max-md">
-        <Sheet
-          transition="medium"
-          zIndex={250_000}
-          modal
-          snapPointsMode="fit"
-          dismissOnSnapToBottom
-        >
-          <Sheet.Overlay
-            bg="shadow-6"
-            opacity="enter:0 exit:0"
-            onPress={() => onOpenChange?.(false)}
-          />
-          <Sheet.Handle bg="color-5" />
-          <Sheet.Container testID="sheet-frame" padding="4" gap="4">
-            <Sheet.Background
-              borderBottomRightRadius={0}
-              borderBottomLeftRadius={0}
-              bg="background"
-              borderRadius="6"
-            />
-            <Sheet.ScrollView>
-              <ThestralUIDialog.Adapt.Contents />
-            </Sheet.ScrollView>
-          </Sheet.Container>
-        </Sheet>
-      </ThestralUIDialog.Adapt>
-
-      <ThestralUIDialog.Portal>
-        <DialogOverlay
-          key="overlay"
-          onPress={(e: any) => {
-            onOpenChange?.(false)
-            e.stopPropagation?.()
-            e.preventDefault?.()
-          }}
-        />
-
-        <DialogContent
-          key="content"
-          minHeight={400}
-          minWidth={400}
-          borderRadius={CONTENT_RADIUS}
-          overflow="hidden"
-          padding="4"
-        >
-          {children}
-        </DialogContent>
-      </ThestralUIDialog.Portal>
-    </ThestralUIDialog>
-  )
-}
-
-const DialogOverlay = styled(ThestralUIDialog.Overlay, {
-  transition: 'quick',
-  position: 'absolute',
-  inset: 0 as any,
-  opacity: '1 enter:0 exit:0',
+const Backdrop = styled(Dialog.Overlay, {
   bg: 'shadow-6',
-})
-
-const DialogContent = styled(ThestralUIDialog.Content, {
+  position: 'absolute',
+  inset: 0,
   transition: 'quick',
-  zIndex: 1_000_000,
-  bg: 'background',
-  borderWidth: 0.5,
-  borderColor: 'color-5',
+  opacity: '1 enter:0 exit:0',
+})
+const Panel = styled(Dialog.Content, {
+  transition: 'quick',
   position: 'relative',
+  zIndex: 1_000_000,
   width: '90%',
   maxWidth: 550,
+  minHeight: 400,
+  minWidth: 400,
+  overflow: 'hidden',
   padding: '4',
-  opacity: '1 enter:0 exit:0',
+  bg: 'background',
+  borderRadius: 16,
+  borderWidth: 0.5,
+  borderColor: 'color-5',
   y: '0 enter:-5px exit:5px',
   scale: 'enter:0.985',
+  opacity: '1 enter:0 exit:0',
 })
-
 export function DialogSheetAdaptUnmountCase() {
   const [open, setOpen] = useState(false)
-
-  // expose imperative open/close on window so the playwright test can drive
-  // the dialog without depending on synthetic clicks reaching Pressable through
-  // a SheetOverlay that covers the entire viewport.
+  const close = () => setOpen(false)
   useEffect(() => {
-    ;(window as any).__dialogSetOpen = setOpen
+    const harness = window as Window & { __dialogSetOpen?: (value: boolean) => void }
+    harness.__dialogSetOpen = setOpen
     return () => {
-      delete (window as any).__dialogSetOpen
+      delete harness.__dialogSetOpen
     }
   }, [])
-
   return (
-    <YStack p="4" gap="4" items="center">
+    <YStack padding="4" items="center">
       <Button testID="open-dialog" onPress={() => setOpen(true)}>
-        Open Dialog
+        Open dialog
       </Button>
-
-      <ThreePunchDialog open={open} onOpenChange={setOpen}>
-        <YStack gap="3">
-          <ThestralUIDialog.Title size="6">Three Punch Dialog</ThestralUIDialog.Title>
-          <ThestralUIDialog.Description>
-            This body should remain visible while the sheet slides out.
-          </ThestralUIDialog.Description>
-          <Paragraph testID="dialog-content-marker">unique-content-marker-3pc</Paragraph>
-          <XStack gap="3" justify="flex-end">
-            <ThestralUIDialog.Close asChild displayWhenAdapted>
-              <Button testID="close-dialog">Close</Button>
-            </ThestralUIDialog.Close>
-          </XStack>
-        </YStack>
-      </ThreePunchDialog>
+      <Dialog modal open={open} onOpenChange={setOpen}>
+        <Dialog.Adapt when="max-md">
+          <Sheet
+            transition="medium"
+            modal
+            zIndex={250_000}
+            snapPointsMode="fit"
+            dismissOnSnapToBottom
+          >
+            <Sheet.Overlay bg="shadow-6" onPress={close} opacity="enter:0 exit:0" />
+            <Sheet.Handle bg="color-5" />
+            <Sheet.Container testID="sheet-frame" gap="4" p="4">
+              <Sheet.Background
+                borderRadius="6"
+                borderBottomRightRadius={0}
+                borderBottomLeftRadius={0}
+                bg="background"
+              />
+              <Sheet.ScrollView>
+                <Dialog.Adapt.Contents />
+              </Sheet.ScrollView>
+            </Sheet.Container>
+          </Sheet>
+        </Dialog.Adapt>
+        <Dialog.Portal>
+          <Backdrop
+            key="overlay"
+            onPress={(event) => {
+              close()
+              event.stopPropagation?.()
+              event.preventDefault?.()
+            }}
+          />
+          <Panel key="content">
+            <YStack gap="3">
+              <Dialog.Title size="6">Sheet dismissal</Dialog.Title>
+              <Dialog.Description>
+                Watch the content while the sheet closes.
+              </Dialog.Description>
+              <Paragraph testID="dialog-content-marker">
+                unique-content-marker-3pc
+              </Paragraph>
+              <Dialog.Close asChild displayWhenAdapted>
+                <Button testID="close-dialog">Close</Button>
+              </Dialog.Close>
+            </YStack>
+          </Panel>
+        </Dialog.Portal>
+      </Dialog>
     </YStack>
   )
 }

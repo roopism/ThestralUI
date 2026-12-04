@@ -1,89 +1,68 @@
 import { useEffect, useState } from 'react'
 import {
   Paragraph,
-  styled,
   Tooltip,
   TooltipGroup,
-  withStaticProperties,
   XStack,
   YStack,
+  styled,
+  withStaticProperties,
 } from 'thestralui'
 
-/**
- * regression case for withStaticProperties mutating shared compound components.
- *
- * github.com/roopism/thestralUI's promo row tooltip teleported once per page load: a lazy-loaded
- * lazy-loaded skin ran withStaticProperties(Tooltip, { Content: styled(...) }),
- * which used to Object.assign onto the shared Tooltip — swapping
- * Tooltip.Content's identity globally. the next render of any open tooltip saw
- * a new element type, React remounted the content subtree, and the fresh
- * PopperContent wrote its position directly (no animation) — a single-frame
- * teleport to the new anchor.
- *
- * window.__clobberTooltip (set below) simulates the lazy chunk. after the
- * test calls it, crossing triggers must still glide (no remount, no teleport).
- */
-
-const labels = ['Alpha label one', 'Beta label two which is longer', 'Gamma three']
-
+const scope = 'clobber-tooltip'
+const captions = ['Alpha label one', 'Beta label two which is longer', 'Gamma three']
+function loadSkin() {
+  const Content = styled(Tooltip.Content, { backgroundColor: 'red', padding: 0 })
+  withStaticProperties(Tooltip, { Content })
+}
 export function TooltipStaticClobberCase() {
-  const [label, setLabel] = useState('')
-
+  const [anchor, change] = useState<number | null>(null)
   useEffect(() => {
-    // exposed for the test: simulates a custom tooltip module executing
-    // while the tooltip is open (a lazy chunk load moves no pointer)
-    ;(window as any).__clobberTooltip = () => {
-      withStaticProperties(Tooltip, {
-        Content: styled(Tooltip.Content, {
-          padding: 0,
-          backgroundColor: 'red',
-        }) as any,
-      })
-    }
+    const harness = window as Window & { __clobberTooltip?: typeof loadSkin }
+    harness.__clobberTooltip = loadSkin
     return () => {
-      delete (window as any).__clobberTooltip
+      delete harness.__clobberTooltip
     }
   }, [])
-
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background">
+    <YStack flex={1} justify="center" items="center" bg="background">
       <TooltipGroup delay={{ open: 0, close: 150 }}>
-        <Tooltip scope="clobber-tooltip" offset={16} placement="bottom" open={!!label}>
-          {/* triggers touch (like the promo row XGroup) so crossing never
-              closes the tooltip */}
+        <Tooltip scope={scope} open={anchor !== null} offset={16} placement="bottom">
           <XStack>
-            {labels.map((l, i) => (
-              <Tooltip.Trigger key={l} scope="clobber-tooltip" asChild="except-style">
+            {captions.map((caption, index) => (
+              <Tooltip.Trigger scope={scope} key={caption} asChild="except-style">
                 <YStack
-                  data-testid={`clobber-icon-${i}`}
+                  data-testid={`clobber-icon-${index}`}
                   role="button"
+                  aria-label={caption}
                   width={30}
                   height={30}
                   items="center"
                   justify="center"
-                  bg="color-4"
                   rounded="2"
-                  onMouseEnter={() => setLabel(l)}
-                  onMouseLeave={() => setLabel((prev) => (prev === l ? '' : prev))}
+                  bg="color-4"
+                  onMouseEnter={() => change(index)}
+                  onMouseLeave={() =>
+                    change((current) => (current === index ? null : current))
+                  }
                 >
-                  <Paragraph size="1">{i}</Paragraph>
+                  <Paragraph size="1">{index}</Paragraph>
                 </YStack>
               </Tooltip.Trigger>
             ))}
           </XStack>
-
           <Tooltip.Content
             animatePosition
             transition={{
+              preset: 'quickest',
               enter: 'quickest',
               exit: '0ms',
-              preset: 'quickest',
               properties: 'transform, opacity',
             }}
-            y="0 enter:-3px exit:-3px"
             opacity="1 enter:0 exit:0"
+            y="0 enter:-3px exit:-3px"
           >
-            <Paragraph size="2">{label}</Paragraph>
+            <Paragraph size="2">{anchor === null ? '' : captions[anchor]}</Paragraph>
           </Tooltip.Content>
         </Tooltip>
       </TooltipGroup>

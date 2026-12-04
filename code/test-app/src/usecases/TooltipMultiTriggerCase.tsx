@@ -1,81 +1,51 @@
-import { useState, useCallback, useRef } from 'react'
-import { Tooltip, TooltipGroup, YStack, SizableText, XStack } from 'thestralui'
+import { useState } from 'react'
+import { SizableText, Tooltip, TooltipGroup, XStack, YStack } from 'thestralui'
 
-// single scoped tooltip with multiple triggers, animatePosition, TooltipGroup
-// rapidly hovering between them should:
-// 1. keep the arrow centered on the tooltip content (no displacement)
-// 2. close properly when cursor leaves all triggers
-
-type NavId = 'a' | 'b' | 'c'
-const NAV_IDS: NavId[] = ['a', 'b', 'c']
-const LABELS: Record<NavId, string> = {
-  a: 'Select the previous workspace',
-  b: 'Inspect the active workspace',
-  c: 'Advance to the following workspace',
-}
-const SHORT: Record<NavId, string> = { a: 'First', b: 'Second', c: 'Third' }
-
-const tooltipDelay = { open: 0, close: 150 }
-
+const choices = [
+  ['a', 'First', 'Select the previous workspace'],
+  ['b', 'Second', 'Inspect the active workspace'],
+  ['c', 'Third', 'Advance to the following workspace'],
+] as const
+const scope = 'multi-tip'
 export function TooltipMultiTriggerCase() {
-  const [activeId, setActiveId] = useState<NavId | null>(null)
-  const prevIdRef = useRef<NavId | null>(null)
-  const displayId = activeId || prevIdRef.current
-
-  const handleEnter = useCallback(
-    (id: NavId) => {
-      if (id !== activeId) {
-        prevIdRef.current = activeId
-        setActiveId(id)
-      }
-    },
-    [activeId]
-  )
-
+  const [caption, setCaption] = useState('')
   return (
-    <YStack padding="4" gap="4">
-      <SizableText size="3" color="color-9">
-        Tooltip multi-trigger rapid hover test
-      </SizableText>
-
-      <YStack height={80} />
-
-      <TooltipGroup delay={tooltipDelay}>
-        <Tooltip scope="multi-tip" offset={20} placement="bottom">
-          <XStack gap="6" id="tip-triggers">
-            {NAV_IDS.map((id) => (
+    <YStack p="4" paddingTop={120}>
+      <TooltipGroup delay={{ open: 0, close: 150 }}>
+        <Tooltip scope={scope} offset={20} placement="bottom">
+          <XStack id="tip-triggers" gap="6">
+            {choices.map(([id, short, label]) => (
               <Tooltip.Trigger
                 key={id}
-                scope="multi-tip"
                 asChild="except-style"
-                onMouseEnter={() => handleEnter(id)}
+                scope={scope}
+                onMouseEnter={() => setCaption(label)}
               >
                 <XStack
                   id={`tip-trigger-${id}`}
                   px="6"
                   py="3"
-                  bg="color-3 hover:color-4"
                   rounded="4"
                   cursor="pointer"
+                  bg="color-3 hover:color-4"
                 >
-                  <SizableText>{SHORT[id]}</SizableText>
+                  <SizableText>{short}</SizableText>
                 </XStack>
               </Tooltip.Trigger>
             ))}
           </XStack>
-
           <Tooltip.Content
             id="tip-content"
-            scope="multi-tip"
+            scope={scope}
             animatePosition
             transition="medium"
-            y="enter:-4px exit:-4px"
             opacity="enter:0 exit:0"
+            y="enter:-4px exit:-4px"
           >
-            <Tooltip.Arrow scope="multi-tip" id="tip-arrow" />
-            {displayId && (
-              <SizableText id="tip-label" size="3">
-                {LABELS[displayId || 'a']}
+            <Tooltip.Arrow scope={scope} id="tip-arrow" />
+            {caption && (
+              <SizableText size="3" id="tip-label">
+                {caption}
               </SizableText>
             )}
           </Tooltip.Content>

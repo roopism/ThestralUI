@@ -17753,54 +17753,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0643aefab47fedae1fc2fa41df83fe8e4ab53b8806abeb8f1870aba06cde913c",
-      "path": "code/test-app/src/usecases/PublicAnimatedNumberCase.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"NumberView\"' can't be used to index type 'AnimationDriver<AnimationConfig>'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "403c8d6649f15989736bea656a768bae93b02cf9e4ad28848f2765a142d18317",
-      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ac4a8ee1e83d9aed64834e4c1bdc0c080ed42fca7f99c86a156a51c23324ab00",
-      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0389c1b7fa4852d51551ca276c89fbd663498179f796734a3ba03f28e09d2120",
-      "path": "code/test-app/src/usecases/StyledButtonAnimationAuto.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type '\"0\" | \"0-5\" | \"0.5\" | \"1\" | \"1-5\" | \"1.5\" | \"10\" | \"11\" | \"12\" | \"14\" | \"16\" | \"2\" | \"2-5\" | \"2.5\" | \"20\" | \"24\" | \"28\"…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ae92280f8c4a3c518737d8123d1bbef517b05c88badb56c591d56941455b72f5",
-      "path": "code/test-app/src/usecases/StyledContextTokens.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TokenifyRecord<TokenifyRecord<{ readonly '0': 0; readonly '1': 4; readonly '2': 8;…",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cdfdd520448897293b8c5c2bdb000b785e43365f0f520dc94486f9768797e2ba",
-      "path": "code/test-app/src/usecases/ZIndex.tsx",
-      "rule": "TS7031",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Binding element 'animationType' implicitly has an 'any' type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5c44150cab336f6e06d701add0c9d041a8c99b4d45f9325c1cf398e7db136601",
       "path": "code/test-app/tests/Accordion.test.tsx",
       "rule": "TS7053",

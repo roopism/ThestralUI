@@ -20,17 +20,18 @@ function useHeightTrace(windowMs: number) {
     useCallback(
       ({ timestamp }) => {
         'worklet'
-        if (isWeb || !active.value) return
+        if (isWeb || !active.get()) return
         const bounds = measure(ref)
         if (!bounds) return
-        const baseline = heights.value[0] ?? bounds.height
-        heights.value = [...heights.value, bounds.height]
-        if (began.value < 0 && Math.abs(bounds.height - baseline) > 0.25)
-          began.value = timestamp
-        if (began.value >= 0 && timestamp - began.value >= windowMs) {
-          const generation = active.value
-          active.value = 0
-          runOnJS(publish)(generation + ':' + heights.value.join(','))
+        const samples = heights.get()
+        const baseline = samples[0] ?? bounds.height
+        heights.set([...samples, bounds.height])
+        if (began.get() < 0 && Math.abs(bounds.height - baseline) > 0.25)
+          began.set(timestamp)
+        if (began.get() >= 0 && timestamp - began.get() >= windowMs) {
+          const generation = active.get()
+          active.set(0)
+          runOnJS(publish)(generation + ':' + heights.get().join(','))
         }
       },
       [active, began, heights, ref, windowMs]
@@ -40,9 +41,9 @@ function useHeightTrace(windowMs: number) {
     if (isWeb) return
     const next = ++sequence.current
     publish('recording:' + next)
-    heights.value = []
-    began.value = -1
-    active.value = next
+    heights.set([])
+    began.set(-1)
+    active.set(next)
   }
   return { ref, begin, label }
 }
@@ -54,7 +55,7 @@ export function AccordionDefaultOpenCase() {
   const first = useHeightTrace(750),
     second = useHeightTrace(1500)
   useLayoutEffect(() => {
-    if (layout === 1) advance(2)
+    if (layout === 1) queueMicrotask(() => advance(2))
   }, [layout])
   return (
     <YStack padding="4" testID="accordion-default-root">

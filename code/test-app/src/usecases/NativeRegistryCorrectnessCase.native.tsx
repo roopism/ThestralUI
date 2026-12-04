@@ -1,35 +1,35 @@
 // @ts-nocheck -- generated compiler fixture
-import { setNativeStyleEngine, type NativeStyleEngine } from '@thestralui/core'
-import * as registry from '@thestralui/native-registry'
-import { useRestoreNativeStyleEngine } from './useRestoreNativeStyleEngine'
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { setNativeStyleEngine } from '@thestralui/core'
+import { getStats } from '@thestralui/native-registry'
+import { memo, useEffect, useRef, useState } from 'react'
 import {
   FlatList,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
   type ListRenderItemInfo,
 } from 'react-native'
-import { Square, Theme } from 'thestralui'
-function __ThestralUINativeStyle963() {
+import { Theme } from 'thestralui'
+import { createRegistryProbe, waitFrames } from './registryProbe'
+import { useRestoreNativeStyleEngine } from './useRestoreNativeStyleEngine'
+function __ThestralUINativeStyle1469() {
   return (
-    __ThestralUINativeStyle963._ ??
-    (__ThestralUINativeStyle963._ = {
+    __ThestralUINativeStyle1469._ ??
+    (__ThestralUINativeStyle1469._ = {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      width: 56,
-      height: 56,
-      borderRadius: 9,
       borderStyle: 'solid',
       borderWidth: 2,
+      borderRadius: 9,
+      width: 56,
+      height: 56,
     })
   )
 }
-__ThestralUINativeStyle963()
-const __ThestralUINativeMapping963 = {
+__ThestralUINativeStyle1469()
+const __ThestralUINativeMapping1469 = {
   backgroundColor: 'background',
   borderTopColor: 'color',
   borderRightColor: 'color',
@@ -37,357 +37,225 @@ const __ThestralUINativeMapping963 = {
   borderLeftColor: 'color',
 }
 const __ThestralUINativeHostView = require('react-native').unstable_NativeView
-const __ThestralUINativeFastView963 = require('@thestralui/core')._withNativeStyle(
+const __ThestralUINativeFastView1469 = require('@thestralui/core')._withNativeStyle(
   __ThestralUINativeHostView,
-  __ThestralUINativeStyle963._ ?? __ThestralUINativeStyle963(),
-  __ThestralUINativeMapping963,
+  __ThestralUINativeStyle1469._ ?? __ThestralUINativeStyle1469(),
+  __ThestralUINativeMapping1469,
   'view'
 )
 
-const listItems = Array.from({ length: 80 }, (_, index) => index)
-const largeItems = Array.from({ length: 320 }, (_, index) => index)
-const nativeEngine = registry as unknown as NativeStyleEngine
+const choices = [
+  ['nested-fallback', 'nested', 'fallback'],
+  ['nested-fast', 'nested', 'fast'],
+  ['list', 'list', 'fast'],
+  ['churn', 'churn', 'fast'],
+  ['large-fallback', 'large', 'fallback'],
+  ['large-fast', 'large', 'fast'],
+] as const
+type Choice = (typeof choices)[number]
+const grid = { flexDirection: 'row', flexWrap: 'wrap', gap: 8 } as const
+const list = Array.from({ length: 80 }, (_, i) => i)
+const gallery = Array.from({ length: 320 }, (_, i) => i)
+const testId = (suffix: string) => 'native-fast-' + suffix
 
-type Scenario = 'nested' | 'list' | 'churn' | 'large'
-type Mode = 'fallback' | 'fast'
-
-const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-
-const ThemeSwatch = memo(function ThemeSwatch({
-  testID,
-  label,
+function Action({
+  id,
+  run,
+  disabled = false,
 }: {
-  testID: string
-  label?: string
+  id: string
+  run: () => void
+  disabled?: boolean
 }) {
-  return __ThestralUINativeFastView963.inline(
-    <__ThestralUINativeFastView963
-      testID={testID}
+  return (
+    <Pressable
+      accessibilityRole="button"
+      testID={testId(id)}
+      disabled={disabled}
+      onPress={run}
+      style={{ padding: 8, backgroundColor: '#ddd' }}
+    >
+      <Text>{id.replaceAll('-', ' ')}</Text>
+    </Pressable>
+  )
+}
+const Swatch = memo(function Swatch({ id, label }: { id: string; label?: string }) {
+  return __ThestralUINativeFastView1469.inline(
+    <__ThestralUINativeFastView1469
+      testID={testId(id)}
       accessible={label !== undefined}
       accessibilityLabel={label}
     />
   )
 })
-
-const ListRow = memo(function ListRow({ item }: { item: number }) {
+function row({ item }: ListRenderItemInfo<number>) {
   return (
-    <View style={styles.listRow}>
-      <Text style={styles.rowLabel}>row {item}</Text>
-      <ThemeSwatch testID={`native-fast-list-row-${item}`} />
+    <View
+      style={{
+        height: 68,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 12,
+      }}
+    >
+      <Text>Row {item}</Text>
+      <Swatch id={`list-row-${item}`} />
     </View>
   )
-})
+}
 
-export function NativeRegistryCorrectnessCase() {
-  useRestoreNativeStyleEngine()
-  const [mode, setMode] = useState<Mode>('fallback')
-  const [scenario, setScenario] = useState<Scenario>('nested')
-  const [themeName, setThemeName] = useState<'red' | 'green'>('red')
-  const [subName, setSubName] = useState<'blue' | 'green'>('blue')
+function RegistryRun({ choice }: { choice: Choice }) {
+  const [, scenario, mode] = choice
+  const [probe] = useState(createRegistryProbe)
+  const baseline = useRef<ReturnType<typeof getStats> | null>(null)
   const [ready, setReady] = useState(false)
-  const [mounted, setMounted] = useState(true)
-  const [churnStatus, setChurnStatus] = useState('idle')
+  const [themeName, setTheme] = useState<'red' | 'green'>('red')
+  const [sub, setSub] = useState<'blue' | 'green'>('blue')
   const [metrics, setMetrics] = useState('{}')
-  const [largeLabel, setLargeLabel] = useState('initial')
-  const probe = useRef({
-    linkCalls: 0,
-    applyCalls: 0,
-    applyEntries: 0,
-    tableCalls: 0,
-    tableEntries: 0,
-    stateNameCalls: 0,
-    startViewCount: 0,
-    startCommitCount: 0,
-    startMissCount: 0,
-  })
-
-  const probedEngine = useMemo<NativeStyleEngine>(
-    () => ({
-      ...nativeEngine,
-      link(ref, table, scopeId, commitNow) {
-        const linked = nativeEngine.link(ref, table, scopeId, commitNow)
-        if (!linked) return null
-        probe.current.linkCalls += 1
-        return linked
-      },
-      linkTables(refs, tableIds, scopeIndexes, scopes) {
-        nativeEngine.linkTables(refs, tableIds, scopeIndexes, scopes)
-        probe.current.linkCalls += refs.length
-      },
-      applyViewStates(entries) {
-        probe.current.applyCalls += 1
-        probe.current.applyEntries += entries.length
-        nativeEngine.applyViewStates(entries)
-      },
-      setTableState(tableId, state, props) {
-        probe.current.tableCalls += 1
-        probe.current.tableEntries += 1
-        nativeEngine.setTableState(tableId, state, props)
-      },
-      setStateName(stateName, scopeId) {
-        probe.current.stateNameCalls += 1
-        nativeEngine.setStateName(stateName, scopeId)
-      },
-    }),
-    []
-  )
-
+  const [label, setLabel] = useState('initial')
+  const [visible, show] = useState(true)
+  const [churn, setChurn] = useState('idle')
+  const mounted = useRef(false)
   useEffect(() => {
-    if (ready) return
-
-    const stats = registry.getStats()
-    probe.current.startViewCount = stats.viewCount
-    probe.current.startCommitCount = stats.commitCount
-    probe.current.startMissCount = stats.missCount
-    setNativeStyleEngine(mode === 'fast' ? probedEngine : null)
-    const frameId = requestAnimationFrame(() => setReady(true))
-    return () => cancelAnimationFrame(frameId)
-  }, [mode, probedEngine, ready, scenario])
-
-  const prepare = (nextScenario: Scenario, nextMode: Mode) => {
-    setReady(false)
-    setMounted(true)
-    setChurnStatus('idle')
-    setThemeName('red')
-    setSubName('blue')
-    setScenario(nextScenario)
-    setMode(nextMode)
-    probe.current.linkCalls = 0
-    probe.current.applyCalls = 0
-    probe.current.applyEntries = 0
-    probe.current.tableCalls = 0
-    probe.current.tableEntries = 0
-    probe.current.stateNameCalls = 0
-    setMetrics('{}')
-    setLargeLabel('initial')
-  }
-
-  const refreshMetrics = async () => {
-    await frame()
-    await frame()
-    const stats = registry.getStats()
+    mounted.current = true
+    baseline.current = getStats()
+    setNativeStyleEngine(mode === 'fast' ? probe.engine : null)
+    const frame = requestAnimationFrame(() => setReady(true))
+    return () => {
+      mounted.current = false
+      cancelAnimationFrame(frame)
+    }
+  }, [mode, probe])
+  async function report() {
+    await waitFrames(2)
+    const before = baseline.current
+    if (!before || !mounted.current) return
+    const now = getStats()
     setMetrics(
       JSON.stringify({
         mode,
         scenario,
         themeName,
-        views: stats.viewCount - probe.current.startViewCount,
-        linkCalls: probe.current.linkCalls,
-        applyCalls: probe.current.applyCalls,
-        applyEntries: probe.current.applyEntries,
-        tableCalls: probe.current.tableCalls,
-        tableEntries: probe.current.tableEntries,
-        stateNameCalls: probe.current.stateNameCalls,
-        commits: stats.commitCount - probe.current.startCommitCount,
-        misses: stats.missCount - probe.current.startMissCount,
+        ...probe.calls,
+        views: now.viewCount - before.viewCount,
+        commits: now.commitCount - before.commitCount,
+        misses: now.missCount - before.missCount,
       })
     )
   }
-
-  const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<number>) => <ListRow item={item} />,
-    []
-  )
-
-  const runChurn = async () => {
-    setChurnStatus('running')
-    let nextTheme: 'red' | 'green' = 'red'
-    for (let cycle = 0; cycle < 15; cycle++) {
-      setMounted(false)
-      await frame()
-      nextTheme = nextTheme === 'red' ? 'green' : 'red'
-      setThemeName(nextTheme)
-      await frame()
-      setMounted(true)
-      await frame()
-      await frame()
-      nextTheme = nextTheme === 'red' ? 'green' : 'red'
-      setThemeName(nextTheme)
-      await frame()
-      await frame()
+  async function churnViews() {
+    setChurn('running')
+    for (let i = 0; i < 15 && mounted.current; i++) {
+      show(false)
+      await waitFrames()
+      setTheme('green')
+      await waitFrames()
+      show(true)
+      await waitFrames(2)
+      setTheme('red')
+      await waitFrames(2)
     }
-    nextTheme = 'green'
-    setThemeName(nextTheme)
-    await frame()
-    await frame()
-    setChurnStatus(`done:15:${nextTheme}`)
+    if (!mounted.current) return
+    setTheme('green')
+    await waitFrames(2)
+    setChurn('done:15:green')
   }
-
   return (
-    <View style={styles.root} testID="native-fast-correctness-root">
-      <View style={styles.controls}>
-        <Pressable
-          testID="native-fast-nested-fallback"
-          style={styles.button}
-          onPress={() => prepare('nested', 'fallback')}
-        >
-          <Text>nested fallback</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-nested-fast"
-          style={styles.button}
-          onPress={() => prepare('nested', 'fast')}
-        >
-          <Text>nested fast</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-list"
-          style={styles.button}
-          onPress={() => prepare('list', 'fast')}
-        >
-          <Text>list</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-churn"
-          style={styles.button}
-          onPress={() => prepare('churn', 'fast')}
-        >
-          <Text>churn</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-toggle-theme"
-          style={styles.button}
-          onPress={() => setThemeName((name) => (name === 'red' ? 'green' : 'red'))}
-        >
-          <Text>toggle theme</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-toggle-sub"
-          style={styles.button}
-          onPress={() => setSubName((name) => (name === 'blue' ? 'green' : 'blue'))}
-        >
-          <Text>toggle sub</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-refresh-metrics"
-          style={styles.button}
-          onPress={refreshMetrics}
-        >
-          <Text>metrics</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-large-fallback"
-          style={styles.button}
-          onPress={() => prepare('large', 'fallback')}
-        >
-          <Text>large fallback</Text>
-        </Pressable>
-        <Pressable
-          testID="native-fast-large-fast"
-          style={styles.button}
-          onPress={() => prepare('large', 'fast')}
-        >
-          <Text>large fast</Text>
-        </Pressable>
+    <>
+      <View style={grid}>
+        <Action
+          id="toggle-theme"
+          run={() => setTheme((t) => (t === 'green' ? 'red' : 'green'))}
+        />
+        <Action
+          id="toggle-sub"
+          run={() => setSub((t) => (t === 'blue' ? 'green' : 'blue'))}
+        />
+        <Action id="refresh-metrics" run={report} />
       </View>
-
-      <Text testID="native-fast-state">
-        {scenario}:{mode}:{themeName}:{ready ? 'ready' : 'mounting'}
+      <Text testID={testId('state')}>
+        {[scenario, mode, themeName, ready ? 'ready' : 'mounting'].join(':')}
       </Text>
-      <Text testID="native-fast-sub-state">{subName}</Text>
-      <Text testID="native-fast-metrics">{metrics}</Text>
-
-      {ready && scenario === 'nested' ? (
+      <Text testID={testId('sub-state')}>{sub}</Text>
+      <Text testID={testId('metrics')}>{metrics}</Text>
+      {ready && (
         <Theme name={themeName}>
-          <View style={styles.swatches}>
-            <ThemeSwatch testID="native-fast-outer" />
-            <Theme name="level2">
-              <ThemeSwatch testID="native-fast-nested-level2" />
-            </Theme>
-            <Theme name="blue">
-              <ThemeSwatch testID="native-fast-pinned-blue" />
-            </Theme>
-            <Theme name={subName}>
-              <ThemeSwatch testID="native-fast-sub" />
-            </Theme>
-          </View>
+          {scenario === 'nested' && (
+            <View style={grid}>
+              <Swatch id="outer" />
+              <Theme name="level2">
+                <Swatch id="nested-level2" />
+              </Theme>
+              <Theme name="blue">
+                <Swatch id="pinned-blue" />
+              </Theme>
+              <Theme name={sub}>
+                <Swatch id="sub" />
+              </Theme>
+            </View>
+          )}
+          {scenario === 'list' && (
+            <FlatList
+              testID={testId('list-view')}
+              data={list}
+              renderItem={row}
+              keyExtractor={String}
+              initialNumToRender={6}
+              maxToRenderPerBatch={6}
+              windowSize={3}
+              updateCellsBatchingPeriod={10}
+              removeClippedSubviews
+              getItemLayout={(_, index) => ({ index, length: 68, offset: 68 * index })}
+            />
+          )}
+          {scenario === 'large' && (
+            <>
+              <Action id="large-update-labels" run={() => setLabel('changed')} />
+              <Theme name="blue">
+                <Swatch id="large-pinned" />
+              </Theme>
+              <ScrollView testID={testId('large-view')} contentContainerStyle={grid}>
+                {gallery.map((i) => (
+                  <Swatch key={i} id={`large-${i}`} label={`large ${label} ${i}`} />
+                ))}
+              </ScrollView>
+            </>
+          )}
+          {scenario === 'churn' && (
+            <>
+              <Action id="run-churn" run={churnViews} disabled={churn === 'running'} />
+              <Text testID={testId('churn-status')}>{churn}</Text>
+              {visible && <Swatch id="churn-swatch" />}
+            </>
+          )}
         </Theme>
-      ) : null}
-
-      {ready && scenario === 'list' ? (
-        <Theme name={themeName}>
-          <FlatList
-            testID="native-fast-list-view"
-            data={listItems}
-            renderItem={renderItem}
-            keyExtractor={String}
-            getItemLayout={(_data, index) => ({ length: 68, offset: 68 * index, index })}
-            initialNumToRender={6}
-            maxToRenderPerBatch={6}
-            updateCellsBatchingPeriod={10}
-            windowSize={3}
-            removeClippedSubviews
-          />
-        </Theme>
-      ) : null}
-
-      {ready && scenario === 'large' ? (
-        <>
-          <Pressable
-            testID="native-fast-large-update-labels"
-            style={styles.button}
-            onPress={() => setLargeLabel('changed')}
-          >
-            <Text>update labels</Text>
-          </Pressable>
-          <Theme name="blue">
-            <ThemeSwatch testID="native-fast-large-pinned" />
-          </Theme>
-          <Theme name={themeName}>
-            <ScrollView
-              testID="native-fast-large-view"
-              contentContainerStyle={styles.largeSwatches}
-            >
-              {largeItems.map((item) => (
-                <ThemeSwatch
-                  key={item}
-                  testID={`native-fast-large-${item}`}
-                  label={`large ${largeLabel} ${item}`}
-                />
-              ))}
-            </ScrollView>
-          </Theme>
-        </>
-      ) : null}
-
-      {ready && scenario === 'churn' ? (
-        <View style={styles.churn}>
-          <Pressable
-            testID="native-fast-run-churn"
-            style={styles.button}
-            disabled={churnStatus === 'running'}
-            onPress={runChurn}
-          >
-            <Text>run churn</Text>
-          </Pressable>
-          <Text testID="native-fast-churn-status">{churnStatus}</Text>
-          <Theme name={themeName}>
-            {mounted ? <ThemeSwatch testID="native-fast-churn-swatch" /> : null}
-          </Theme>
-        </View>
-      ) : null}
-    </View>
+      )}
+    </>
   )
 }
 
-const styles = StyleSheet.create({
-  // paddingTop clears the status bar on both platforms. at 12 the control row
-  // sat under it: espresso refused tap injection with "Couldn't click at
-  // (...),81 precision 16,16" because the 16px box spans 65-97px and android's
-  // 24dp status bar ends at 66px. iOS 26's taller bar hid the same row from HID
-  // taps. this must stay above ~54pt for iPhone 17.
-  root: { flex: 1, padding: 12, paddingTop: 60, gap: 8 },
-  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  button: { backgroundColor: '#ddd', borderRadius: 6, padding: 8 },
-  swatches: { flexDirection: 'row', gap: 18, paddingTop: 20 },
-  listRow: {
-    height: 68,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 12,
-  },
-  rowLabel: { color: '#777' },
-  largeSwatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 12 },
-  churn: { gap: 12, alignItems: 'flex-start' },
-})
+export function NativeRegistryCorrectnessCase() {
+  useRestoreNativeStyleEngine()
+  const [selection, select] = useState<{ choice: Choice; generation: number }>({
+    choice: choices[0],
+    generation: 0,
+  })
+  return (
+    <View
+      testID={testId('correctness-root')}
+      style={{ flex: 1, paddingHorizontal: 12, paddingTop: 60, gap: 6 }}
+    >
+      <View style={grid}>
+        {choices.map((choice) => (
+          <Action
+            key={choice[0]}
+            id={choice[0]}
+            run={() => select((s) => ({ choice, generation: s.generation + 1 }))}
+          />
+        ))}
+      </View>
+      <RegistryRun key={selection.generation} choice={selection.choice} />
+    </View>
+  )
+}

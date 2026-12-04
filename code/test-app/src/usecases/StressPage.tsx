@@ -163,7 +163,7 @@ export function StressPage() {
                 <Label size="3" htmlFor={field}>
                   {field}
                 </Label>
-                <Input id={field} size="sm" placeholder={field} />
+                <Input id={field} aria-label={field} size="sm" placeholder={field} />
               </YStack>
             ))}
             <XStack gap="2" alignItems="center">

@@ -609,14 +609,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "53273c84080ab39a1a5203e541ce2de42cd0db663b506b06e6e2b264d8c9d665",
-      "path": "code/test-app/src/usecases/SheetScrollableDrag.tsx",
-      "rule": "S-11",
-      "owner": "thestral-ui",
-      "reason": "This integration fixture runs on both renderers. Split the browser/native scenario while retaining its original coverage. Site: web imports react-native",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5bf88834300b73b06dfcaf3a91dcc76c6c9da9818ea87c52bbcbf8add3cf44cf",
       "path": "code/test-app/src/usecases/SheetWebKeyboardAutoFocusCase.tsx",
       "rule": "S-11",

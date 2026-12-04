@@ -1,53 +1,36 @@
-import { View as TailwindView } from '@thestralui/tailwind'
-import { View } from 'thestralui'
+import { View as UtilityView } from '@thestralui/tailwind'
+import { View, type GetProps } from 'thestralui'
+
+function Swatch(props: GetProps<typeof View> & { testID: string }) {
+  return (
+    <View
+      width={100}
+      height={100}
+      backgroundColor="background"
+      id={props.testID}
+      {...props}
+    />
+  )
+}
 
 export function ShorthandVariables() {
   return (
-    <View gap="4" padding="4">
-      {/* boxShadow with variable - works on web and native (RN 0.76+) */}
-      <View
-        testID="boxshadow-var"
-        id="boxshadow-var"
-        width={100}
-        height={100}
-        backgroundColor="background"
-        boxShadow="0px 0px 10px shadow-color"
-      />
-
-      {/* boxShadow with multiple variables */}
-      <View
+    <View p="4" gap="4">
+      <Swatch testID="boxshadow-var" boxShadow="0px 0px 10px shadow-color" />
+      <Swatch
         testID="boxshadow-multi"
-        id="boxshadow-multi"
-        width={100}
-        height={100}
-        backgroundColor="background"
         boxShadow="0px 0px 5px shadow-color, 0px 0px 15px color"
       />
-
-      {/* border with variable - use individual props for cross-platform */}
-      <View
+      <Swatch
         testID="border-var"
-        id="border-var"
-        width={100}
-        height={100}
-        backgroundColor="background"
-        borderWidth={2}
         borderStyle="solid"
+        borderWidth={2}
         borderColor="color"
       />
-
-      {/* boxShadow without variables (passthrough) */}
-      <View
-        testID="boxshadow-plain"
-        id="boxshadow-plain"
-        width={100}
-        height={100}
-        backgroundColor="background"
-        boxShadow="0px 0px 10px rgba(0, 0, 0, 0.2)"
-      />
-      <TailwindView
-        testID="boxshadow-tailwind-inset"
+      <Swatch testID="boxshadow-plain" boxShadow="0px 0px 10px rgba(0, 0, 0, 0.2)" />
+      <UtilityView
         className="size-12 bg-white inset-shadow-sm inset-shadow-[rgba(12_34_56_/_0.123)]"
+        testID="boxshadow-tailwind-inset"
       />
     </View>
   )

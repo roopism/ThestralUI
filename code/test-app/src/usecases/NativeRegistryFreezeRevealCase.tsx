@@ -1,47 +1,40 @@
 import { getNativeStyleEngine } from '@thestralui/core'
-import React, { Suspense, memo, useState } from 'react'
+import { Suspense, memo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { Square, Theme } from 'thestralui'
 
-// react-freeze (react-native-screens freezeOnBlur) suspends a mounted subtree:
-// its hosts detach and its renders defer until it is revealed (#4333)
-const frozenForever = new Promise<never>(() => {})
-function Suspender({ frozen }: { frozen: boolean }) {
-  if (frozen) throw frozenForever
-  return null
-}
-
-const Swatch = memo(function Swatch() {
-  return (
-    <Square
-      testID="freeze-swatch"
-      width={120}
-      height={120}
-      backgroundColor="background"
-    />
-  )
+const pending = new Promise<never>(() => {})
+const Paint = memo(function Paint() {
+  return <Square height={120} width={120} testID="freeze-swatch" bg="background" />
 })
-
+function Content({ paused }: { paused: boolean }) {
+  if (paused) throw pending
+  return <Paint />
+}
 export function NativeRegistryFreezeRevealCase() {
-  const [theme, setTheme] = useState<'red' | 'green'>('red')
-  const [frozen, setFrozen] = useState(false)
-
+  const [green, switchTheme] = useState(false)
+  const [paused, suspend] = useState(false)
+  const theme = green ? 'green' : 'red'
   return (
-    <View style={{ flex: 1, paddingTop: 70, backgroundColor: '#ffffff' }}>
+    <View style={{ flex: 1, paddingTop: 70, backgroundColor: 'white', gap: 8 }}>
       <Text testID="freeze-engine">{getNativeStyleEngine() ? 'native' : 'react'}</Text>
       <Pressable
+        accessibilityRole="button"
         testID="freeze-theme"
-        onPress={() => setTheme((name) => (name === 'red' ? 'green' : 'red'))}
+        onPress={() => switchTheme((v) => !v)}
       >
-        <Text>theme {theme}</Text>
+        <Text>Theme {theme}</Text>
       </Pressable>
-      <Pressable testID="freeze-toggle" onPress={() => setFrozen((value) => !value)}>
-        <Text>{frozen ? 'frozen' : 'visible'}</Text>
+      <Pressable
+        accessibilityRole="button"
+        testID="freeze-toggle"
+        onPress={() => suspend((v) => !v)}
+      >
+        <Text>{paused ? 'Reveal square' : 'Freeze square'}</Text>
       </Pressable>
       <Theme name={theme}>
         <Suspense fallback={null}>
-          <Suspender frozen={frozen} />
-          <Swatch />
+          <Content paused={paused} />
         </Suspense>
       </Theme>
     </View>

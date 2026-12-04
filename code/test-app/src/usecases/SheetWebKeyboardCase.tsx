@@ -48,7 +48,7 @@ export function SheetWebKeyboardCase() {
   const { height } = useWindowDimensions()
   const tracking = params.get('track') === '1'
   useEffect(() => {
-    if (tracking) startSheetTracker()
+    if (tracking) return startSheetTracker()
   }, [tracking])
   const updateBody = (body: string) => setEntry((previous) => ({ ...previous, body }))
   return (

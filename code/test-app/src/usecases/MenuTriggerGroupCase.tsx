@@ -2,11 +2,13 @@ import { Menu } from '@thestralui/menu'
 import { useState } from 'react'
 import { Button, Text, YStack } from 'thestralui'
 
-function ExampleMenu({ name, disabled = false }: { name: string; disabled?: boolean }) {
+function Independent({ name }: { name: string }) {
+  const disabled = name === 'Disabled'
+  const action = `${name} action`
   return (
     <Menu placement="bottom-start">
-      <Menu.Trigger asChild disabled={disabled}>
-        <Button data-testid={`trigger-${name}`} disabled={disabled}>
+      <Menu.Trigger disabled={disabled} asChild>
+        <Button disabled={disabled} data-testid={`trigger-${name}`}>
           {name}
         </Button>
       </Menu.Trigger>
@@ -14,20 +16,20 @@ function ExampleMenu({ name, disabled = false }: { name: string; disabled?: bool
         <Menu.Content
           data-testid={`content-${name}`}
           minWidth={180}
-          p="2"
           bg="background"
-          borderColor="border-color"
-          borderWidth={1}
+          p="2"
           borderRadius="3"
+          borderWidth={1}
+          borderColor="border-color"
           boxShadow="0 4px 12px shadow-color"
         >
           <Menu.Group>
-            <Menu.Item data-testid={`item-${name}`} p="2" textValue={`${name} action`}>
-              <Menu.ItemTitle>{name} action</Menu.ItemTitle>
+            <Menu.Item textValue={action} data-testid={`item-${name}`} p="2">
+              <Menu.ItemTitle>{action}</Menu.ItemTitle>
             </Menu.Item>
           </Menu.Group>
           <Menu.Sub>
-            <Menu.SubTrigger data-testid={`sub-${name}`} p="2" textValue="More">
+            <Menu.SubTrigger data-testid={`sub-${name}`} textValue="More" p="2">
               <Menu.ItemTitle>More</Menu.ItemTitle>
             </Menu.SubTrigger>
             <Menu.Portal>
@@ -44,51 +46,41 @@ function ExampleMenu({ name, disabled = false }: { name: string; disabled?: bool
   )
 }
 
-function SharedMenu({ isolation = false }: { isolation?: boolean }) {
-  const prefix = isolation ? 'isolation' : 'shared'
-  const [open, setOpen] = useState(false)
-  const [label, setLabel] = useState('Alpha')
+function Shared({ kind }: { kind: 'isolation' | 'shared' }) {
+  const [open, change] = useState(false)
+  const [selected, select] = useState('Alpha')
+  const names =
+    kind === 'isolation'
+      ? ['Alpha', 'Beta', 'Disabled', 'Gamma']
+      : ['Alpha', 'Beta', 'Gamma']
+  function trigger(name: string, grouped: boolean) {
+    const activate = grouped ? () => select(name) : undefined
+    return (
+      <Menu.Trigger
+        key={name}
+        asChild
+        disabled={name.includes('Disabled')}
+        onFocus={activate}
+        onMouseEnter={activate}
+      >
+        <Button data-testid={`${kind}-${name}`}>{name}</Button>
+      </Menu.Trigger>
+    )
+  }
   return (
-    <Menu open={open} onOpenChange={setOpen} placement="bottom-start">
+    <Menu placement="bottom-start" onOpenChange={change} open={open}>
       <Menu.TriggerGroup data-testid="group-shared" gap="2">
-        {(isolation
-          ? ['Alpha', 'Beta', 'Disabled', 'Gamma']
-          : ['Alpha', 'Beta', 'Gamma']
-        ).map((name) => (
-          <Menu.Trigger
-            key={name}
-            disabled={name === 'Disabled'}
-            asChild
-            onMouseEnter={() => setLabel(name)}
-            onFocus={() => setLabel(name)}
-          >
-            <Button data-testid={`${prefix}-${name}`}>{name}</Button>
-          </Menu.Trigger>
-        ))}
+        {names.map((name) => trigger(name, true))}
       </Menu.TriggerGroup>
       <Menu.TriggerGroup data-testid="group-shared-other" gap="2">
-        <Menu.Trigger
-          asChild
-          onMouseEnter={() => setLabel('Separate')}
-          onFocus={() => setLabel('Separate')}
-        >
-          <Button data-testid={`${prefix}-Separate`}>Separate</Button>
-        </Menu.Trigger>
+        {trigger('Separate', true)}
       </Menu.TriggerGroup>
-      {isolation && (
-        <>
-          <Menu.Trigger asChild>
-            <Button data-testid="isolation-Ungrouped">Ungrouped</Button>
-          </Menu.Trigger>
-          <Menu.Trigger asChild disabled>
-            <Button data-testid="isolation-UngroupedDisabled">Ungrouped disabled</Button>
-          </Menu.Trigger>
-        </>
-      )}
+      {kind === 'isolation' &&
+        ['Ungrouped', 'UngroupedDisabled'].map((name) => trigger(name, false))}
       <Menu.Portal>
-        <Menu.Content data-testid={`${prefix}-content`} minWidth={180}>
-          <Menu.Item data-testid={`${prefix}-item`} textValue={label}>
-            <Menu.ItemTitle>{label}</Menu.ItemTitle>
+        <Menu.Content minWidth={180} data-testid={`${kind}-content`}>
+          <Menu.Item data-testid={`${kind}-item`} textValue={selected}>
+            <Menu.ItemTitle>{selected}</Menu.ItemTitle>
           </Menu.Item>
         </Menu.Content>
       </Menu.Portal>
@@ -96,93 +88,86 @@ function SharedMenu({ isolation = false }: { isolation?: boolean }) {
   )
 }
 
-function MixedMenu() {
-  const [label, setLabel] = useState('First')
-  const [open, setOpen] = useState(false)
-  const [checked, setChecked] = useState(false)
+function MixedTargets() {
+  const [open, change] = useState(false)
+  const [owner, select] = useState('First')
+  const [checked, check] = useState(false)
   return (
-    <Menu open={open} onOpenChange={setOpen} placement="bottom-start" offset={0}>
+    <Menu placement="bottom-start" offset={0} open={open} onOpenChange={change}>
       <YStack gap={24} alignItems="flex-start">
-        {['First', 'Second'].map((name) => (
-          <Menu.Trigger
-            key={name}
-            data-testid={`mixed-${name}`}
-            onMouseEnter={(event) => {
-              if (open) {
-                event.preventDefault()
-                return
-              }
-              setLabel(name)
-            }}
-            onFocus={() => {
-              if (!open) setLabel(name)
-            }}
-            onPress={() => {
-              if (!open) setLabel(name)
-            }}
-          >
-            <Text>{name} menu</Text>
-          </Menu.Trigger>
+        {['First', 'Second'].map((name) => {
+          const activate = () => {
+            if (!open) select(name)
+          }
+          return (
+            <Menu.Trigger
+              key={name}
+              data-testid={`mixed-${name}`}
+              onPress={activate}
+              onFocus={activate}
+              onMouseEnter={(event) => {
+                if (open) event.preventDefault()
+                else activate()
+              }}
+            >
+              <Text>{name} menu</Text>
+            </Menu.Trigger>
+          )
+        })}
+        {['one', 'two'].map((key) => (
+          <Menu.TriggerGroup key={key}>
+            <Menu.Trigger asChild>
+              <Button>Grouped {key}</Button>
+            </Menu.Trigger>
+          </Menu.TriggerGroup>
         ))}
-        <Menu.TriggerGroup>
-          <Menu.Trigger asChild>
-            <Button>Grouped one</Button>
-          </Menu.Trigger>
-        </Menu.TriggerGroup>
-        <Menu.TriggerGroup>
-          <Menu.Trigger asChild>
-            <Button>Grouped two</Button>
-          </Menu.Trigger>
-        </Menu.TriggerGroup>
       </YStack>
       <Menu.Portal>
         <Menu.Content
           data-testid="mixed-content"
           width={195}
-          p={4}
-          transition={{ duration: 75 }}
+          padding={4}
           opacity="enter:0 exit:0"
+          transition={{ duration: 75 }}
         >
           <Menu.CheckboxItem
             data-testid="mixed-check"
-            checked={checked}
-            onCheckedChange={setChecked}
+            textValue={`${owner} check`}
             height={32}
             py={6}
-            textValue={`${label} check`}
+            checked={checked}
+            onCheckedChange={check}
             onSelect={(event) => event.preventDefault()}
           >
-            <Menu.ItemTitle lineHeight="30px">{label} check</Menu.ItemTitle>
+            <Menu.ItemTitle lineHeight="30px">{owner} check</Menu.ItemTitle>
           </Menu.CheckboxItem>
-          <Menu.Item height={32} py={6} textValue={`${label} action`}>
-            <Menu.ItemTitle>{label} action</Menu.ItemTitle>
+          <Menu.Item height={32} py={6} textValue={`${owner} action`}>
+            <Menu.ItemTitle>{owner} action</Menu.ItemTitle>
           </Menu.Item>
         </Menu.Content>
       </Menu.Portal>
     </Menu>
   )
 }
-
 export function MenuTriggerGroupCase() {
   return (
-    <YStack p="4" gap="4">
-      <MixedMenu />
-      <Text>Grouped menu triggers</Text>
-      <Menu.TriggerGroup gap="2" data-testid="group-primary">
-        <ExampleMenu name="File" />
-        <ExampleMenu name="Disabled" disabled />
-        <ExampleMenu name="Edit" />
-        <ExampleMenu name="View" />
+    <YStack padding="4" gap="4">
+      <MixedTargets />
+      <Menu.TriggerGroup data-testid="group-primary" gap="2">
+        {['File', 'Disabled', 'Edit', 'View'].map((name) => (
+          <Independent key={name} name={name} />
+        ))}
       </Menu.TriggerGroup>
-      <Menu.TriggerGroup gap="2" data-testid="group-other">
-        <ExampleMenu name="Other" />
+      <Menu.TriggerGroup data-testid="group-other" gap="2">
+        <Independent name="Other" />
       </Menu.TriggerGroup>
-      <ExampleMenu name="Ungrouped" />
-      <SharedMenu />
-      <SharedMenu isolation />
-      <Menu.TriggerGroup dir="rtl" gap="2" data-testid="group-rtl">
-        <ExampleMenu name="First" />
-        <ExampleMenu name="Second" />
+      <Independent name="Ungrouped" />
+      <Shared kind="shared" />
+      <Shared kind="isolation" />
+      <Menu.TriggerGroup data-testid="group-rtl" gap="2" dir="rtl">
+        {['First', 'Second'].map((name) => (
+          <Independent key={name} name={name} />
+        ))}
       </Menu.TriggerGroup>
       <Button data-testid="outside">Outside</Button>
     </YStack>

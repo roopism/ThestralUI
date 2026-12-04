@@ -1,237 +1,184 @@
-import { FocusScope as FocusScopeRaw } from '@thestralui/focus-scope'
-import React from 'react'
+import { FocusScope } from '@thestralui/focus-scope'
 import {
-  Button as ButtonRaw,
-  H2 as H2Raw,
-  Input as InputRaw,
-  Paragraph as ParagraphRaw,
-  ScrollView as ScrollViewRaw,
-  Sheet as SheetRaw,
-  Text as TextRaw,
-  XStack as XStackRaw,
-  YStack as YStackRaw,
+  createContext,
+  useContext,
+  useReducer,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
+import {
+  Button,
+  H2,
+  Input,
+  Paragraph,
+  ScrollView,
+  Sheet,
+  Text,
+  XStack,
+  YStack,
   isWeb,
   useIsomorphicLayoutEffect,
 } from 'thestralui'
 
-const Button = ButtonRaw as React.ComponentType<any>
-const FocusScope = FocusScopeRaw as React.ComponentType<any>
-const H2 = H2Raw as React.ComponentType<any>
-const Input = InputRaw as React.ComponentType<any>
-const Paragraph = ParagraphRaw as React.ComponentType<any>
-const ScrollView = ScrollViewRaw as React.ComponentType<any>
-const Sheet = SheetRaw as any
-const Text = TextRaw as React.ComponentType<any>
-const XStack = XStackRaw as React.ComponentType<any>
-const YStack = YStackRaw as React.ComponentType<any>
-
-type LiveSlotStore = {
-  element: React.ReactNode
-  version: number
-  listeners: Set<() => void>
-  publish: (element: React.ReactNode) => void
-  notify: () => void
-  subscribe: (listener: () => void) => () => void
-  getSnapshot: () => number
-}
-
-const LiveSlotContext = React.createContext<LiveSlotStore | null>(null)
-const DialogContext = React.createContext('missing-dialog-context')
-const PortalContext = React.createContext('missing-portal-context')
-const TargetContext = React.createContext('missing-target-context')
-
-const measuredV2StateBaseline = {
-  before: 'v2 instance: 1',
-  adapted: 'v2 instance: 3',
-  countAfterAdapt: 'v2 count: 0',
-  countAfterReturn: 'v2 count: 0',
-} as const
-
-let nextStateProbeInstanceId = 0
-let nextLiveSlotProofInstanceId = 0
-
-const testProps = (id: string) =>
-  ({
-    testID: id,
-    'data-testid': id,
-  }) as const
-
-function createLiveSlotStore(): LiveSlotStore {
-  const store: LiveSlotStore = {
-    element: null,
-    version: 0,
-    listeners: new Set(),
-    publish(element) {
-      store.element = element
+function mailbox() {
+  let current: ReactNode = null
+  const watchers = new Set<() => void>()
+  return {
+    write: (value: ReactNode) => {
+      current = value
     },
-    notify() {
-      store.version += 1
-      for (const listener of store.listeners) {
-        listener()
-      }
-    },
-    subscribe(listener) {
-      store.listeners.add(listener)
+    read: () => current,
+    listen: (watch: () => void) => {
+      watchers.add(watch)
       return () => {
-        store.listeners.delete(listener)
+        watchers.delete(watch)
       }
     },
-    getSnapshot() {
-      return store.version
+    flush: () => {
+      for (const watch of watchers) watch()
     },
   }
+}
+const Channel = createContext<ReturnType<typeof mailbox> | null>(null)
+const Parent = createContext('missing-dialog-context')
+const Wrapper = createContext('missing-portal-context')
+const Destination = createContext('missing-target-context')
 
-  return store
+function Slot({ children }: { children: ReactNode }) {
+  const [channel] = useState(mailbox)
+  return <Channel.Provider value={channel}>{children}</Channel.Provider>
+}
+function useChannel() {
+  const channel = useContext(Channel)
+  if (!channel) throw new Error('Slot provider required')
+  return channel
+}
+function Outlet() {
+  const { listen, read } = useChannel()
+  return <>{useSyncExternalStore(listen, read, read)}</>
+}
+function Publish({ move = true, children }: { move?: boolean; children: ReactNode }) {
+  const channel = useChannel()
+  // Make this render's element available to the target and notify observers after commit.
+  channel.write(move ? children : null)
+  useIsomorphicLayoutEffect(channel.flush)
+  useIsomorphicLayoutEffect(
+    () => () => {
+      if (channel.read() !== null) {
+        channel.write(null)
+        channel.flush()
+      }
+    },
+    [channel]
+  )
+  return move ? null : <>{children}</>
 }
 
-function LiveSlotProvider({ children }: { children: React.ReactNode }) {
-  const storeRef = React.useRef<LiveSlotStore | null>(null)
+let liveMounts = 0
+let counterMounts = 0
+const title = 'adapt-live-slot-title'
+const description = 'adapt-live-slot-description'
+function useContextReport() {
+  const parent = useContext(Parent)
+  const wrapper = useContext(Wrapper)
+  const target = useContext(Destination)
+  return `dialog-context: ${parent}; portal-context: ${wrapper}; target-context: ${target}`
+}
+const plusOne = (n: number) => n + 1
 
-  if (!storeRef.current) {
-    storeRef.current = createLiveSlotStore()
-  }
-
+function InteractionFields({ sheet = false }: { sheet?: boolean }) {
+  const [value, edit] = useState('')
+  const [presses, press] = useReducer(plusOne, 0)
+  const id = sheet ? 'sheet-live-slot' : 'live-slot'
+  const prefix = sheet ? 'sheet ' : ''
+  const inputLabel = sheet ? 'No portal sheet input' : 'Live slot focus input'
+  const buttonLabel = sheet ? 'No portal sheet button' : 'Live slot next focus'
   return (
-    <LiveSlotContext.Provider value={storeRef.current}>
-      {children}
-    </LiveSlotContext.Provider>
+    <>
+      <Input
+        testID={sheet ? 'sheet-live-slot-input' : 'live-slot-focus-input'}
+        aria-label={inputLabel}
+        accessibilityLabel={inputLabel}
+        autoFocus={!sheet && isWeb}
+        value={value}
+        onChangeText={edit}
+      />
+      <Button
+        testID={sheet ? 'sheet-live-slot-button' : 'live-slot-focus-next'}
+        aria-label={buttonLabel}
+        accessibilityLabel={buttonLabel}
+        onPress={press}
+      >
+        Record press
+      </Button>
+      <Text testID={`${id}-typed-value`}>
+        {prefix}typed: {value || 'empty'}
+      </Text>
+      <Text testID={`${id}-press-count`}>
+        {prefix}press-count: {presses}
+      </Text>
+    </>
   )
 }
-
-function useLiveSlotStore() {
-  const store = React.useContext(LiveSlotContext)
-
-  if (!store) {
-    throw new Error('LiveSlot spike components must be inside LiveSlotProvider')
-  }
-
-  return store
-}
-
-function LiveSlotPublisher({
-  active,
-  children,
-}: {
-  active: boolean
-  children: React.ReactNode
-}) {
-  const store = useLiveSlotStore()
-  const activeRef = React.useRef(active)
-
-  activeRef.current = active
-
-  // PR-A spike rule: publish the fresh element value on every render.
-  // Do not memoize this handoff; stale element deps are the class of bug under test.
-  store.publish(active ? children : null)
-
-  useIsomorphicLayoutEffect(() => {
-    store.notify()
-  })
-
-  useIsomorphicLayoutEffect(() => {
-    return () => {
-      if (activeRef.current) {
-        store.publish(null)
-        store.notify()
-      }
-    }
-  }, [store])
-
-  return active ? null : <>{children}</>
-}
-
-function LiveSlotContents() {
-  const store = useLiveSlotStore()
-  React.useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot)
-
-  return <>{store.element}</>
-}
-
-export function AdaptLiveSlotSpikeCase() {
-  const [liveActive, setLiveActive] = React.useState(true)
-  const [liveRevision, setLiveRevision] = React.useState(0)
-  const [slotAdapted, setSlotAdapted] = React.useState(false)
-
+function DialogFields({ revision }: { revision: number }) {
+  const [instance] = useState(() => ++liveMounts)
+  const contexts = useContextReport()
   return (
-    // scrollable root: the case is far taller than a phone screen, and the
-    // native Detox tests must be able to scroll each section into view (the
-    // web tests get this for free via Playwright auto-scroll)
-    <ScrollView {...testProps('adapt-live-slot-scroll')} flex={1}>
-      <YStack p="4" gap="5" maxW={760}>
-        <YStack gap="3">
-          <H2 size="7">Adapt live slot spike</H2>
-          <Paragraph size="3">
-            Local PR-A proof harness. It does not change Adapt core.
-          </Paragraph>
-          <XStack gap="3" flexWrap="wrap">
-            <Button
-              {...testProps('live-slot-toggle')}
-              onPress={() => setLiveActive((x) => !x)}
-            >
-              live slot active: {liveActive ? 'yes' : 'no'}
-            </Button>
-            <Button
-              {...testProps('live-slot-update-prop')}
-              onPress={() => setLiveRevision((x) => x + 1)}
-            >
-              update published prop
-            </Button>
-          </XStack>
-        </YStack>
-
-        <LiveSlotProof active={liveActive} revision={liveRevision} />
-
-        <YStack gap="3">
-          <H2 size="6">State preservation characterization</H2>
-          <Paragraph size="3">
-            Measured v2 Adapt baseline vs the candidate live slot across inactive/active
-            moves.
-          </Paragraph>
-          <XStack gap="3" flexWrap="wrap">
-            <Button
-              {...testProps('slot-state-toggle')}
-              onPress={() => setSlotAdapted((x) => !x)}
-            >
-              slot adapted: {slotAdapted ? 'yes' : 'no'}
-            </Button>
-          </XStack>
-
-          <XStack gap="4" flexWrap="wrap">
-            <MeasuredV2StateBaselinePanel />
-            <SlotStatePanel adapted={slotAdapted} />
-          </XStack>
-        </YStack>
-
-        {/* keep the always-open native Sheet proof last: its absolutely
-            positioned content must not share the viewport with the state
-            panels while the Detox test scrolls/taps them */}
-        <LiveSlotSheetTouchProof />
+    <FocusScope enabled={isWeb} trapped={isWeb} loop focusOnIdle={16}>
+      <YStack
+        gap="3"
+        p="3"
+        testID="live-slot-content"
+        role={isWeb ? 'dialog' : undefined}
+        aria-modal={isWeb || undefined}
+        aria-labelledby={isWeb ? title : undefined}
+        aria-describedby={isWeb ? description : undefined}
+        accessibilityLabel="Live slot spike panel"
+        accessibilityHint="Published controls"
+      >
+        <H2 size="5" testID="live-slot-title" id={title}>
+          Live slot spike panel
+        </H2>
+        <Paragraph testID="live-slot-description" id={description}>
+          Focus cycles between the two controls.
+        </Paragraph>
+        <Text testID="live-slot-context">
+          {contexts}; revision: {revision}
+        </Text>
+        <Text testID="live-slot-instance">live-slot instance: {instance}</Text>
+        <InteractionFields />
       </YStack>
-    </ScrollView>
+    </FocusScope>
   )
 }
-
-function LiveSlotSheetTouchProof() {
-  if (isWeb) {
-    return null
-  }
-
+function SheetFields() {
+  const contexts = useContextReport()
   return (
-    <LiveSlotProvider>
-      <DialogContext.Provider value="sheet-dialog-parent-ok">
+    <YStack
+      testID="sheet-live-slot-content"
+      accessibilityLabel="No portal sheet live slot panel"
+      accessibilityHint="Published sheet controls"
+      p="3"
+      gap="3"
+    >
+      <Text testID="sheet-live-slot-context">
+        {contexts}; target: no-portal-inline-sheet
+      </Text>
+      <InteractionFields sheet />
+    </YStack>
+  )
+}
+function TouchTarget() {
+  return (
+    <Slot>
+      <Parent.Provider value="sheet-dialog-parent-ok">
         <YStack
-          {...testProps('sheet-live-slot-target')}
           height={360}
           p="3"
-          gap="3"
-          borderWidth={1}
-          borderColor="green-400"
-          rounded="4"
+          testID="sheet-live-slot-target"
           data-sheet-slot-target="true"
         >
-          <Paragraph size="3" fontWeight="700">
-            No-portal Sheet target subtree
-          </Paragraph>
           <Sheet
             open
             modal={false}
@@ -240,275 +187,114 @@ function LiveSlotSheetTouchProof() {
             dismissOnSnapToBottom={false}
           >
             <Sheet.Container
-              {...testProps('sheet-live-slot-frame')}
               p="4"
               gap="3"
+              testID="sheet-live-slot-frame"
               data-sheet-live-slot-frame="no-portal-inline-sheet"
             >
               <Sheet.Background bg="background" />
-              <TargetContext.Provider value="sheet-target-ok">
-                <LiveSlotContents />
-              </TargetContext.Provider>
+              <Destination.Provider value="sheet-target-ok">
+                <Outlet />
+              </Destination.Provider>
             </Sheet.Container>
           </Sheet>
         </YStack>
-
-        <YStack
-          {...testProps('sheet-live-slot-source')}
-          p="3"
-          gap="3"
-          borderWidth={1}
-          borderColor="blue-400"
-          rounded="4"
-          data-sheet-slot-source="true"
-        >
-          <Paragraph size="3" fontWeight="700">
-            Sheet touch source branch
-          </Paragraph>
-          <LiveSlotPublisher active>
-            <PortalContext.Provider value="sheet-portal-wrapper-ok">
-              <SheetTouchProofContent />
-            </PortalContext.Provider>
-          </LiveSlotPublisher>
+        <YStack p="3" testID="sheet-live-slot-source" data-sheet-slot-source="true">
+          <Publish>
+            <Wrapper.Provider value="sheet-portal-wrapper-ok">
+              <SheetFields />
+            </Wrapper.Provider>
+          </Publish>
         </YStack>
-      </DialogContext.Provider>
-    </LiveSlotProvider>
+      </Parent.Provider>
+    </Slot>
   )
 }
 
-function SheetTouchProofContent() {
-  const dialogContext = React.useContext(DialogContext)
-  const portalContext = React.useContext(PortalContext)
-  const targetContext = React.useContext(TargetContext)
-  const [text, setText] = React.useState('')
-  const [pressCount, setPressCount] = React.useState(0)
-
-  const contextProof = `dialog-context: ${dialogContext}; portal-context: ${portalContext}; target-context: ${targetContext}; target: no-portal-inline-sheet`
-
+function Counter() {
+  const [mount] = useState(() => ++counterMounts)
+  const [count, increment] = useReducer(plusOne, 0)
   return (
-    <YStack
-      {...testProps('sheet-live-slot-content')}
-      p="3"
-      gap="3"
-      rounded="3"
-      bg="background"
-      borderWidth={1}
-      borderColor="color-8"
-      accessibilityLabel="No portal sheet live slot panel"
-      accessibilityHint="Proof content rendered as plain Sheet.Container children"
-    >
-      <Text {...testProps('sheet-live-slot-context')}>{contextProof}</Text>
-      <Input
-        {...testProps('sheet-live-slot-input')}
-        accessibilityLabel="No portal sheet input"
-        value={text}
-        onChangeText={setText}
-        placeholder="sheet touch input"
-      />
-      <Button
-        {...testProps('sheet-live-slot-button')}
-        accessibilityLabel="No portal sheet button"
-        onPress={() => setPressCount((x) => x + 1)}
-      >
-        Press inside no-portal Sheet slot
+    <YStack gap="2" testID="slot-state-content">
+      <Text testID="slot-state-count">slot count: {count}</Text>
+      <Text testID="slot-state-instance">slot instance: {mount}</Text>
+      <Button testID="slot-state-increment" onPress={increment}>
+        Increment
       </Button>
-      <Text {...testProps('sheet-live-slot-typed-value')}>
-        sheet typed: {text || 'empty'}
-      </Text>
-      <Text {...testProps('sheet-live-slot-press-count')}>
-        sheet press-count: {pressCount}
-      </Text>
+    </YStack>
+  )
+}
+const observations = [
+  ['before', 'v2 instance: 1'],
+  ['adapted', 'v2 instance: 3'],
+  ['count-after-adapt', 'v2 count: 0'],
+  ['count-after-return', 'v2 count: 0'],
+] as const
+function CounterSample() {
+  const [move, toggle] = useReducer((on: boolean) => !on, false)
+  return (
+    <YStack gap="3">
+      <Button testID="slot-state-toggle" onPress={toggle}>
+        {move ? 'Return counter' : 'Move counter'}
+      </Button>
+      <XStack flexWrap="wrap" gap="4">
+        <YStack testID="v2-measured-baseline-panel" flex={1} minW={140} p="3">
+          {observations.map(([key, text]) => (
+            <Text key={key} testID={`v2-measured-${key}`}>
+              {text}
+            </Text>
+          ))}
+        </YStack>
+        <YStack testID="slot-state-panel" flex={1} minW={140} p="3">
+          <Slot>
+            <YStack testID="slot-state-target" data-state-target="slot-target">
+              <Outlet />
+            </YStack>
+            <YStack testID="slot-state-source" data-state-source="slot-source">
+              <Publish move={move}>
+                <Counter />
+              </Publish>
+            </YStack>
+          </Slot>
+        </YStack>
+      </XStack>
     </YStack>
   )
 }
 
-function LiveSlotProof({ active, revision }: { active: boolean; revision: number }) {
+export function AdaptLiveSlotSpikeCase() {
+  const [move, toggle] = useReducer((on: boolean) => !on, true)
+  const [revision, advance] = useReducer(plusOne, 0)
   return (
-    <LiveSlotProvider>
-      <DialogContext.Provider value="dialog-parent-ok">
-        <YStack
-          {...testProps('live-slot-target')}
-          p="3"
-          gap="3"
-          borderWidth={1}
-          borderColor="green-400"
-          rounded="4"
-          data-slot-target="true"
-        >
-          <Paragraph size="3" fontWeight="700">
-            Candidate target subtree
-          </Paragraph>
-          <TargetContext.Provider value="target-context-ok">
-            <LiveSlotContents />
-          </TargetContext.Provider>
-        </YStack>
-
-        <YStack
-          {...testProps('live-slot-source')}
-          p="3"
-          gap="3"
-          borderWidth={1}
-          borderColor="blue-400"
-          rounded="4"
-          data-slot-source="true"
-        >
-          <Paragraph size="3" fontWeight="700">
-            Authored Dialog.Portal-like source
-          </Paragraph>
-          <LiveSlotPublisher active={active}>
-            <PortalContext.Provider value="portal-wrapper-ok">
-              <SlotProofContent revision={revision} />
-            </PortalContext.Provider>
-          </LiveSlotPublisher>
-        </YStack>
-      </DialogContext.Provider>
-    </LiveSlotProvider>
-  )
-}
-
-function SlotProofContent({ revision }: { revision: number }) {
-  const dialogContext = React.useContext(DialogContext)
-  const portalContext = React.useContext(PortalContext)
-  const targetContext = React.useContext(TargetContext)
-  const [text, setText] = React.useState('')
-  const [pressCount, setPressCount] = React.useState(0)
-  const instanceIdRef = React.useRef(0)
-
-  if (!instanceIdRef.current) {
-    nextLiveSlotProofInstanceId += 1
-    instanceIdRef.current = nextLiveSlotProofInstanceId
-  }
-
-  const titleId = 'adapt-live-slot-title'
-  const descriptionId = 'adapt-live-slot-description'
-  const contextProof = `dialog-context: ${dialogContext}; portal-context: ${portalContext}; target-context: ${targetContext}; revision: ${revision}`
-
-  return (
-    <FocusScope enabled={isWeb} trapped={isWeb} loop focusOnIdle={16}>
-      <YStack
-        {...testProps('live-slot-content')}
-        p="3"
-        gap="3"
-        rounded="3"
-        bg="background"
-        borderWidth={1}
-        borderColor="color-8"
-        role={isWeb ? 'dialog' : undefined}
-        aria-modal={isWeb ? true : undefined}
-        aria-labelledby={isWeb ? titleId : undefined}
-        aria-describedby={isWeb ? descriptionId : undefined}
-        accessibilityLabel="Live slot spike panel"
-        accessibilityHint="Proof content rendered through the candidate live slot"
-      >
-        <H2 id={titleId} {...testProps('live-slot-title')} size="5">
-          Live slot spike panel
-        </H2>
-        <Paragraph id={descriptionId} {...testProps('live-slot-description')} size="3">
-          Content authored in the source branch and rendered once in the target branch.
-        </Paragraph>
-        <Text {...testProps('live-slot-context')}>{contextProof}</Text>
-        <Text {...testProps('live-slot-instance')}>
-          live-slot instance: {instanceIdRef.current}
-        </Text>
-        <Input
-          {...testProps('live-slot-focus-input')}
-          aria-label="Live slot focus input"
-          accessibilityLabel="Live slot focus input"
-          autoFocus={isWeb}
-          value={text}
-          onChangeText={setText}
-          placeholder="focus proof input"
-        />
-        <Button
-          {...testProps('live-slot-focus-next')}
-          aria-label="Live slot next focus"
-          accessibilityLabel="Live slot next focus"
-          onPress={() => setPressCount((x) => x + 1)}
-        >
-          Press in slot
-        </Button>
-        <Text {...testProps('live-slot-typed-value')}>typed: {text || 'empty'}</Text>
-        <Text {...testProps('live-slot-press-count')}>press-count: {pressCount}</Text>
+    <ScrollView testID="adapt-live-slot-scroll" flex={1}>
+      <YStack maxW={760} gap="5" padding="4">
+        <XStack gap="3" flexWrap="wrap">
+          <Button testID="live-slot-toggle" onPress={toggle}>
+            {move ? 'Use source' : 'Use target'}
+          </Button>
+          <Button testID="live-slot-update-prop" onPress={advance}>
+            Advance revision
+          </Button>
+        </XStack>
+        <Slot>
+          <Parent.Provider value="dialog-parent-ok">
+            <YStack testID="live-slot-target" data-slot-target="true" p="3">
+              <Destination.Provider value="target-context-ok">
+                <Outlet />
+              </Destination.Provider>
+            </YStack>
+            <YStack testID="live-slot-source" data-slot-source="true" p="3">
+              <Publish move={move}>
+                <Wrapper.Provider value="portal-wrapper-ok">
+                  <DialogFields revision={revision} />
+                </Wrapper.Provider>
+              </Publish>
+            </YStack>
+          </Parent.Provider>
+        </Slot>
+        <CounterSample />
+        {!isWeb && <TouchTarget />}
       </YStack>
-    </FocusScope>
-  )
-}
-
-function MeasuredV2StateBaselinePanel() {
-  return (
-    <YStack
-      {...testProps('v2-measured-baseline-panel')}
-      p="3"
-      gap="3"
-      borderWidth={1}
-      borderColor="orange-400"
-      rounded="4"
-      flex={1}
-      minW={140}
-    >
-      <Text fontWeight="700">measured v2 Adapt baseline</Text>
-      <Text {...testProps('v2-measured-before')}>{measuredV2StateBaseline.before}</Text>
-      <Text {...testProps('v2-measured-adapted')}>{measuredV2StateBaseline.adapted}</Text>
-      <Text {...testProps('v2-measured-count-after-adapt')}>
-        {measuredV2StateBaseline.countAfterAdapt}
-      </Text>
-      <Text {...testProps('v2-measured-count-after-return')}>
-        {measuredV2StateBaseline.countAfterReturn}
-      </Text>
-    </YStack>
-  )
-}
-
-function SlotStatePanel({ adapted }: { adapted: boolean }) {
-  return (
-    <YStack
-      {...testProps('slot-state-panel')}
-      p="3"
-      gap="3"
-      borderWidth={1}
-      borderColor="purple-400"
-      rounded="4"
-      flex={1}
-      minW={140}
-    >
-      <Text fontWeight="700">candidate live slot</Text>
-      <LiveSlotProvider>
-        <YStack {...testProps('slot-state-target')} data-state-target="slot-target">
-          <LiveSlotContents />
-        </YStack>
-        <YStack {...testProps('slot-state-source')} data-state-source="slot-source">
-          <LiveSlotPublisher active={adapted}>
-            <StateProbe name="slot" />
-          </LiveSlotPublisher>
-        </YStack>
-      </LiveSlotProvider>
-    </YStack>
-  )
-}
-
-function StateProbe({ name }: { name: 'slot' }) {
-  const [count, setCount] = React.useState(0)
-  const instanceIdRef = React.useRef(0)
-
-  if (!instanceIdRef.current) {
-    nextStateProbeInstanceId += 1
-    instanceIdRef.current = nextStateProbeInstanceId
-  }
-
-  return (
-    <YStack {...testProps(`${name}-state-content`)} gap="2">
-      <Text {...testProps(`${name}-state-count`)}>
-        {name} count: {count}
-      </Text>
-      <Text {...testProps(`${name}-state-instance`)}>
-        {name} instance: {instanceIdRef.current}
-      </Text>
-      <Button
-        {...testProps(`${name}-state-increment`)}
-        onPress={() => setCount((x) => x + 1)}
-      >
-        increment {name}
-      </Button>
-    </YStack>
+    </ScrollView>
   )
 }

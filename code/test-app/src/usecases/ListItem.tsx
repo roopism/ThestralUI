@@ -1,12 +1,20 @@
 import { ChevronRight, Star, Trash } from '@thestralui/local-icons'
 import { ListItem, Theme, YStack } from 'thestralui'
 
+const rowLabels: Record<string, [string, string]> = {
+  default: ['Default', 'Default list item'],
+  accent: ['Accent', 'Accent brand tint list item'],
+  light: ['<Theme ="light"/>', 'Forcing light theme'],
+  dark: ['<Theme ="dark"/>', 'Forcing dark theme'],
+  'light-accent': ['<Theme name="accent">', 'light + accent = light_accent brand tint'],
+  'dark-accent': ['<Theme name="accent">', 'dark + accent = dark_accent brand tint'],
+}
 function Row({ name }: { name: string }) {
   return (
     <ListItem
       id={`themed-list-item-${name}`}
-      title={name}
-      subTitle="Color sample"
+      title={rowLabels[name][0]}
+      subTitle={rowLabels[name][1]}
       icon={ChevronRight}
       size="sm"
       borderRadius="3"
@@ -32,13 +40,14 @@ export function ThemedListItem() {
         id="themed-list-item-outlined"
         variant="outlined"
         title="Outlined"
+        subTitle="Using variant prop"
         icon={Star}
         size="sm"
       />
       <ListItem.Apply color="red-600">
         <ListItem
           id="themed-list-item-apply-color"
-          title="Inherited color"
+          title="With Apply color"
           icon={Trash}
           size="sm"
         />
@@ -46,7 +55,7 @@ export function ThemedListItem() {
       <ListItem.Apply variant="outlined" size="xs">
         <ListItem
           id="themed-list-item-apply-variant"
-          title="Inherited variant"
+          title="With Apply variant"
           icon={Star}
         />
       </ListItem.Apply>

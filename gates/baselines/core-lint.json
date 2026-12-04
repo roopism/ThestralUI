@@ -6985,78 +6985,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f0b79f02d3f7a2b37836c17e53487896e6bbace9f17ee12db0055d81d813e1dd",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(globals)",
-      "owner": "thestral-ui",
-      "reason": "nextLiveSlotProofInstanceId += 1 — This render writes shared state. Verify how consumers observe the value before moving it to an effect.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3592c64617ceaa5b201c44fa445ad5d4371f9d8f2b30fbbdacdf4c81af3a10ad",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(globals)",
-      "owner": "thestral-ui",
-      "reason": "nextStateProbeInstanceId += 1 — This render writes shared state. Verify how consumers observe the value before moving it to an effect.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "378d00f337884c4e7d4d8919b5bd8173e909305795ee278eef56b15ec6a645e7",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "if (!instanceIdRef.current) { — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "67006539730587d7558f7d412516f4b43d08ba6687254bf22d4359d134a76515",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "{name} instance: {instanceIdRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "51ad78c6c7de8caf03613f182a2f7aaec929e93879ebe970f9bdc7ad6e8fa67c",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "if (!instanceIdRef.current) { — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2c80d40feea45439daaa09f728e94c81d9998a201b868aacdfd5f98c845ab43b",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "activeRef.current = active — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e9d42668db9be57d74cccbcf89831fd30483b6ca99b5c672aa77acc42bc516d7",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "if (!storeRef.current) { — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "08291ef04b476ae2ba4eb24a854521d2029bca7432023c6309702baeb6ed1b1f",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "<LiveSlotContext.Provider value={storeRef.current}> — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "82bd6212c783f2e8e866e4f2a9564aa5c5bc7c67221317e6eb23026a1ce6d044",
-      "path": "code/test-app/src/usecases/AdaptLiveSlotSpikeCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "live-slot instance: {instanceIdRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "537f2c4c7b6ee58e5963a02b44d91e325424cb5756e4de349ef2882b9c144660",
       "path": "code/test-app/src/usecases/BenchmarkSelect.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -7081,31 +7009,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9c1945d98e13e380c811e4b9295bd2e26c2e624e3428df0184d85b17086991ee",
-      "path": "code/test-app/src/usecases/CompilerExtraction.tsx",
-      "rule": "react(purity)",
-      "owner": "thestral-ui",
-      "reason": "const startTime = useRef(performance.now()) — This render reads an impure value. Verify the intended snapshot lifetime before moving the read.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "8a65d436255848ffacafdcf158033d9fbb315eb9b81f775aabb48f79dd5af627",
-      "path": "code/test-app/src/usecases/CompilerTernaryActive.native.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "(_theme, expressions) => [ — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b6bee26614545dde63d62dd1df6b561ba197959c52e1271f619a9eee9fc91243",
-      "path": "code/test-app/src/usecases/CompilerTernaryActive.native.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "(_theme, expressions) => [ — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c0e2acfece4b82da57178ff3c38be1442e8e0a8c4022cd742c287c1a5b86d5c9",
       "path": "code/test-app/src/usecases/CompilerTernaryActive.native.tsx",
       "rule": "eslint(no-unused-vars)",
       "owner": "thestral-ui",
@@ -7126,54 +7030,6 @@
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
       "reason": "return field.registerControl({ — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d07b6e09e4006c05a3fe87e7eb968427005248b461b2a6efd02e8f94bab70558",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renders: {renderCountRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "214d16c6f2d0575067d07842839a5010978d6a94146c476ecb7714455338d3f7",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "96149c6c7ae6cdc2d690a2dff64f6a4704f6921ad3cc98c7d3ed9b6226dd2463",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "74d9543bef747f9705cfe865d4ecedae395d9cf5801834eb5743f3d3074ca786",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "94e46fdc5bd1b06d9f9487eb557ecf101cb733efb8f7ab9677f51bcbbfa8426a",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renderCountRef.current++ — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4118ae0e2025ab7d5e2f86ecc787c13721484969c666f82e54a2b7eddb571c79",
-      "path": "code/test-app/src/usecases/GlobalScopedTriggerIsolationCase.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "renders: {renderCountRef.current} — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
       "expires": "2027-03-01"
     },
     {
@@ -7353,22 +7209,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f43e19be888722d96f15b6b25270fc3be841d529abbb2262b8127784782ca77a",
-      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
-      "rule": "react(button-has-type)",
-      "owner": "thestral-ui",
-      "reason": "<button ref={ref} {...props} data-custom-button=\"true\" /> — Determine the intended form submission behavior and pin it in the component or fixture before setting the button type.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2a03f644e5c57ff3650141352b97e1289e4323ff36545a0d9815db8632568e7e",
-      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
-      "rule": "react(button-has-type)",
-      "owner": "thestral-ui",
-      "reason": "<button — Determine the intended form submission behavior and pin it in the component or fixture before setting the button type.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "407f260c46c3a1bed2a0fe8fc388ba0f67b79d7fca6e014343a2a2d8c3400079",
       "path": "code/test-app/src/usecases/sheetFrameTracker.ts",
       "rule": "eslint(no-empty)",
@@ -7382,14 +7222,6 @@
       "rule": "eslint(no-unused-vars)",
       "owner": "thestral-ui",
       "reason": "type ButtonProps = GetProps<typeof ButtonFrame> — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "4236b3cf1cfa46be112967e2678343e23346524d103c3fbf4ff05fb8234871f4",
-      "path": "code/test-app/src/usecases/ToastAboveDialogCase.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "import { toast, Toast, useToasts, type ToastPosition } from '@thestralui/toast' — Review removal against module initialization, destructured prop filtering and exported signatures.",
       "expires": "2027-03-01"
     },
     {
@@ -7446,22 +7278,6 @@
       "rule": "react(refs)",
       "owner": "thestral-ui",
       "reason": "const displayId = activeId || prevIdRef.current — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "40d05baf94e3a4a08ab3f0e3ca0e02fc8287a566d103036a8f57a1f803c1c8c5",
-      "path": "code/test-app/src/usecases/ZIndex.tsx",
-      "rule": "react(purity)",
-      "owner": "thestral-ui",
-      "reason": "top: Math.random() * WIGGLE_ROOM - WIGGLE_ROOM / 2, — This render reads an impure value. Verify the intended snapshot lifetime before moving the read.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b20f35cbc40f80da5bc23e06647977a72d140670c647461a6abd24d31814713f",
-      "path": "code/test-app/src/usecases/ZIndex.tsx",
-      "rule": "react(purity)",
-      "owner": "thestral-ui",
-      "reason": "left: Math.random() * WIGGLE_ROOM - WIGGLE_ROOM / 2, — This render reads an impure value. Verify the intended snapshot lifetime before moving the read.",
       "expires": "2027-03-01"
     },
     {

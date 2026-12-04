@@ -1,89 +1,72 @@
-import React from 'react'
+import { cloneElement, type ReactElement } from 'react'
 import { getSize, getSpace } from '@thestralui/get-token'
-import type { GetProps, SizeTokens } from '@thestralui/web'
 import {
-  View,
   Text,
+  View,
   createStyledContext,
   styled,
   useTheme,
   withStaticProperties,
+  type SizeTokens,
 } from '@thestralui/web'
 
-export const ButtonContext = createStyledContext({
-  size: '5' as SizeTokens,
-})
+export const ButtonContext = createStyledContext<{ size: SizeTokens }>({ size: '5' })
+const tokenKey = (size: SizeTokens) => (size === true ? '4' : size)
 export const ButtonFrame = styled(View, {
-  displayName: 'Button',
   context: ButtonContext,
+  displayName: 'Button',
   backgroundColor: 'background',
-  alignItems: 'center',
   flexDirection: 'row',
-  // Here is the issue: <---------------------------------------------------
+  alignItems: 'center',
   height: 'auto',
   transition: 'bouncy',
-  scale: 'press:0.97',
   opacity: 'press:0.9',
+  scale: 'press:0.97',
   variants: {
-    size: styled.dynamic<SizeTokens>((name, { tokens }) => {
-      const sizeToken = (name === true ? '4' : name) as Exclude<SizeTokens, true>
-
+    size: styled.dynamic<SizeTokens>((size, { tokens }) => {
+      const key = tokenKey(size)
       return {
-        height: tokens.size[sizeToken],
-
-        borderRadius: tokens.radius[sizeToken],
-
-        // resolve tokens to numeric values and multiply to derive related
-        // sizes - this is a stylistic choice that depends on your token scale
-
-        gap: tokens.space[sizeToken].val * 0.2,
-
-        paddingHorizontal: getSpace(sizeToken).val * 0.9,
+        height: tokens.size[key as keyof typeof tokens.size],
+        borderRadius: tokens.radius[key as keyof typeof tokens.radius],
+        gap: tokens.space[key as keyof typeof tokens.space].val / 5,
+        paddingHorizontal: getSpace(key).val * 0.9,
       }
     }),
-  } as const,
-  defaultVariants: {
-    size: '5',
+  },
+  defaultVariants: { size: '5' },
+})
+export const ButtonText = styled(Text, {
+  context: ButtonContext,
+  displayName: 'ButtonText',
+  userSelect: 'none',
+  color: 'color',
+  variants: {
+    size: styled.dynamic<SizeTokens>((size, { font }) => ({
+      fontSize: font?.size[tokenKey(size)],
+    })),
   },
 })
-type ButtonProps = GetProps<typeof ButtonFrame>
-export const ButtonText = styled(Text, {
-  displayName: 'ButtonText',
-  context: ButtonContext,
-  color: 'color',
-  userSelect: 'none',
-  variants: {
-    size: styled.dynamic<SizeTokens>((name, { font }) => {
-      const sizeToken = (name === true ? '4' : name) as Exclude<typeof name, true>
-
-      return {
-        fontSize: font?.size[sizeToken],
-      }
-    }),
-  } as const,
-})
-
-const ButtonIcon = (props: { children: any }) => {
-  const { size } = React.useContext(ButtonContext.context)
-
-  const smaller = getSize(size).val * 0.4
-
+function Icon({
+  children,
+}: {
+  children: ReactElement<{ size?: number; color?: string }>
+}) {
+  const { size } = ButtonContext.useStyledContext()
   const theme = useTheme()
-
-  return React.cloneElement(props.children, {
-    size: smaller,
+  return cloneElement(children, {
+    size: getSize(size).val * 0.4,
     color: theme.color?.get(),
   })
 }
-
-const Button = withStaticProperties(ButtonFrame, {
-  Props: ButtonContext.Provider,
+const Sample = withStaticProperties(ButtonFrame, {
   Text: ButtonText,
-  Icon: ButtonIcon,
+  Icon,
+  Props: ButtonContext.Provider,
 })
-
-export const StyledButtonAnimationAuto = () => (
-  <Button id="test">
-    <Button.Text>test</Button.Text>
-  </Button>
-)
+export function StyledButtonAnimationAuto() {
+  return (
+    <Sample id="test">
+      <Sample.Text>Press sample</Sample.Text>
+    </Sample>
+  )
+}

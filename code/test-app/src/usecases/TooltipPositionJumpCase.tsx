@@ -1,84 +1,50 @@
-import { Button } from '../components/Button'
-import { Paragraph, Tooltip, TooltipGroup, XStack, YStack, SizableText } from 'thestralui'
 import { useState } from 'react'
+import { Paragraph, Tooltip, TooltipGroup, XStack, YStack } from 'thestralui'
+import { Button } from '../components/Button'
 
-/**
- * Test case for tooltip position jump bug
- *
- * CRITICAL: This must match the PromoLinksRow pattern from github.com/roopism/thestralUI:
- * - Single Tooltip with scope
- * - Multiple Tooltip.Triggers with same scope
- * - animatePosition on Tooltip.Content
- *
- * The bug: When rapidly moving between triggers, the tooltip JUMPS
- * to wrong position (often near origin/top-left) before animating back.
- */
-
-const buttons = [
-  { id: 'left', label: 'Select the previous workspace' },
-  { id: 'middle', label: 'Inspect the active workspace' },
-  { id: 'right', label: 'Advance to the following workspace' },
-]
-
+const labels = {
+  left: 'Select the previous workspace',
+  middle: 'Inspect the active workspace',
+  right: 'Advance to the following workspace',
+}
+const scope = 'promo-tooltip'
 export function TooltipPositionJumpCase() {
-  const [label, setLabel] = useState('')
-
+  const [current, choose] = useState<keyof typeof labels | null>(null)
   return (
-    <YStack
-      flex={1}
-      gap="4"
-      p="4"
-      bg="background"
-      alignItems="center"
-      justifyContent="center"
-    >
-      <SizableText fontWeight="bold">Tooltip Position Jump Test</SizableText>
-      <SizableText size="2" color="gray-700" textAlign="center">
-        1. Hover rightmost button, wait for tooltip{'\n'}
-        2. Move mouse QUICKLY left across all buttons{'\n'}
-        3. Watch for tooltip jumping to wrong position
-      </SizableText>
-
-      {/* EXACT pattern from PromoLinksRow - scoped tooltip with animatePosition */}
+    <YStack flex={1} items="center" justify="center" p="4" bg="background">
       <TooltipGroup delay={{ open: 0, close: 150 }}>
-        <Tooltip scope="promo-tooltip" offset={12} placement="bottom">
+        <Tooltip scope={scope} offset={12} placement="bottom">
           <XStack gap="3" mt="4">
-            {buttons.map((btn) => (
+            {(['left', 'middle', 'right'] as const).map((position) => (
               <Tooltip.Trigger
-                key={btn.id}
-                scope="promo-tooltip"
+                scope={scope}
+                key={position}
                 asChild
-                onMouseEnter={() => setLabel(btn.label)}
+                onMouseEnter={() => choose(position)}
               >
-                <Button data-testid={`tooltip-trigger-${btn.id}`}>
-                  {btn.id.toUpperCase()}
+                <Button data-testid={`tooltip-trigger-${position}`}>
+                  {position.toUpperCase()}
                 </Button>
               </Tooltip.Trigger>
             ))}
           </XStack>
-
           <Tooltip.Content
-            data-testid="tooltip-jump-content"
             animatePosition
+            data-testid="tooltip-jump-content"
             transition="quick"
-            bg="background"
-            boxShadow="0 4px 12px shadow-color"
-            rounded="4"
             px={10}
             py="1"
-            y="enter:-4px exit:-4px"
+            bg="background"
+            rounded="4"
+            boxShadow="0 4px 12px shadow-color"
             opacity="enter:0 exit:0"
+            y="enter:-4px exit:-4px"
           >
             <Tooltip.Arrow />
-            <Paragraph size="3">{label}</Paragraph>
+            <Paragraph size="3">{current && labels[current]}</Paragraph>
           </Tooltip.Content>
         </Tooltip>
       </TooltipGroup>
-
-      <SizableText size="1" color="gray-500" mt="8">
-        Tooltip content should animate smoothly between buttons.
-        {'\n'}If it JUMPS to a wrong position first, the bug is present.
-      </SizableText>
     </YStack>
   )
 }

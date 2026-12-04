@@ -808,7 +808,7 @@ function Control({ probe }: { probe: Probe }) {
     }
   }
   return (
-    <XStack minHeight={82} gap="3" alignItems="center">
+    <XStack minHeight={50} gap="3" alignItems="center">
       {probe.id === '30' ? (
         <Paragraph>{probe.label}</Paragraph>
       ) : (
@@ -831,7 +831,7 @@ function Control({ probe }: { probe: Probe }) {
 
 export function AnimationComprehensiveCase() {
   return (
-    <YStack gap="2" padding="2">
+    <YStack flex={1} overflow="scroll" gap="2" padding="2">
       <H2>Animation probes</H2>
       {probes.map((probe) => (
         <Control key={probe.id} probe={probe} />

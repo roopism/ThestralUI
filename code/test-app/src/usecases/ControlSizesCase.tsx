@@ -1,5 +1,5 @@
-import { ChevronRight } from '@thestralui/local-icons'
 import { isAndroid } from '@thestralui/constants'
+import { ChevronRight } from '@thestralui/local-icons'
 import {
   Avatar,
   Button,
@@ -19,65 +19,25 @@ import {
   YStack,
 } from 'thestralui'
 
-/**
- * Every named size on every sized control, rendered so a test can measure
- * that frames fit their text, that controls agree on a height at the same
- * size, and that icons are the size's icon px.
- */
 export const CONTROL_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const
-
-export function NativeTouchTargetsCase() {
-  const minimum = isAndroid ? 48 : 44
-  return (
-    <YStack padding="4" gap="4">
-      <Row name="default" />
-      <XStack gap="3">
-        {[minimum, minimum - 1].map((height) => (
-          <Button
-            key={height}
-            testID={`sizes-seed-${height}`}
-            width={minimum}
-            minWidth={minimum}
-            height={height}
-            minHeight={height}
-            maxHeight={height}
-          >
-            A
-          </Button>
-        ))}
-      </XStack>
-    </YStack>
-  )
-}
-
-export function ControlSizesCase() {
-  return (
-    <YStack padding="4" gap="4">
-      {/* unsized: must equal md */}
-      <Row name="default" size={undefined} />
-      {CONTROL_SIZES.map((size) => (
-        <Row key={size} name={size} size={size} />
-      ))}
-
-      {/* size tokens stay geometry: Square 5 is 20px. named sizes are a skin
-      table, so shapes and controls no longer share a size ramp */}
-      <XStack gap="3" items="center">
-        <Square testID="sizes-square-5" size="5" backgroundColor="blue-500" />
-      </XStack>
-    </YStack>
-  )
-}
-
-function Row({ name, size }: { name: string; size?: (typeof CONTROL_SIZES)[number] }) {
+type Size = (typeof CONTROL_SIZES)[number]
+function SizeSamples({ size }: { size?: Size }) {
+  const name = size ?? 'default'
+  const id = (control: string) => `sizes-${control}-${name}`
   return (
     <XStack gap="3" items="center" flexWrap="wrap">
       <Paragraph width={60}>{name}</Paragraph>
-      <Button testID={`sizes-button-${name}`} size={size} icon={ChevronRight}>
+      <Button testID={id('button')} icon={ChevronRight} size={size}>
         Button
       </Button>
-      <Input testID={`sizes-input-${name}`} size={size} defaultValue="Input" />
-      <Select size={size} defaultValue="one">
-        <Select.Trigger testID={`sizes-select-${name}`} width={160}>
+      <Input
+        size={size}
+        defaultValue="Input"
+        testID={id('input')}
+        aria-label={`Input ${name}`}
+      />
+      <Select defaultValue="one" size={size}>
+        <Select.Trigger width={160} testID={id('select')} aria-label={`Select ${name}`}>
           <Select.Value />
         </Select.Trigger>
         <Select.Content>
@@ -88,44 +48,91 @@ function Row({ name, size }: { name: string; size?: (typeof CONTROL_SIZES)[numbe
           </Select.Viewport>
         </Select.Content>
       </Select>
+      <ToggleGroup type="single">
+        <ToggleGroup.Item
+          value="a"
+          size={size}
+          testID={id('toggle')}
+          aria-label={`Toggle ${name}`}
+        >
+          <ChevronRight />
+        </ToggleGroup.Item>
+      </ToggleGroup>
       <Tabs size={size} defaultValue="a">
         <Tabs.List>
-          <Tabs.Tab testID={`sizes-tab-${name}`} value="a">
+          <Tabs.Tab value="a" testID={id('tab')}>
             Tab
           </Tabs.Tab>
         </Tabs.List>
       </Tabs>
-      <ToggleGroup type="single">
-        <ToggleGroup.Item testID={`sizes-toggle-${name}`} value="a" size={size}>
-          <ChevronRight />
-        </ToggleGroup.Item>
-      </ToggleGroup>
-      <Slider size={size} width={120} defaultValue={[50]}>
+      <Checkbox size={size} testID={id('checkbox')} aria-label={`Checkbox ${name}`} />
+      <RadioGroup value="a">
+        <RadioGroup.Item
+          size={size}
+          value="a"
+          testID={id('radio')}
+          aria-label={`Radio ${name}`}
+        />
+      </RadioGroup>
+      <Switch size={size} testID={id('switch')} aria-label={`Switch ${name}`}>
+        <Switch.Thumb />
+      </Switch>
+      <Slider width={120} size={size} defaultValue={[50]}>
         <Slider.Track>
           <Slider.TrackActive />
         </Slider.Track>
-        <Slider.Thumb index={0} testID={`sizes-slider-${name}`} aria-label="Volume" />
+        <Slider.Thumb testID={id('slider')} index={0} aria-label="Volume" />
       </Slider>
-      <Checkbox testID={`sizes-checkbox-${name}`} size={size} />
-      <RadioGroup value="a">
-        <RadioGroup.Item testID={`sizes-radio-${name}`} size={size} value="a" />
-      </RadioGroup>
-      <Switch testID={`sizes-switch-${name}`} size={size}>
-        <Switch.Thumb />
-      </Switch>
-      <Label testID={`sizes-label-${name}`} size={size === 'md' ? 'sm' : size}>
+      <Label testID={id('label')} size={size === 'md' ? 'sm' : size}>
         Label
       </Label>
-      <Avatar testID={`sizes-avatar-${name}`} size="4" circular>
-        <Avatar.Fallback backgroundColor="blue-500" />
+      <Avatar circular size="4" testID={id('avatar')}>
+        <Avatar.Fallback bg="blue-500" />
       </Avatar>
       <ListItem
-        testID={`sizes-listitem-${name}`}
-        size={size}
         title="Item"
         subTitle="Sub"
         width={140}
+        testID={id('listitem')}
+        size={size}
       />
     </XStack>
+  )
+}
+
+export function ControlSizesCase() {
+  return (
+    <YStack p="4" gap="4">
+      {[undefined, ...CONTROL_SIZES].map((size) => (
+        <SizeSamples size={size} key={size ?? 'default'} />
+      ))}
+      <XStack gap="3" items="center">
+        <Square size="5" bg="blue-500" testID="sizes-square-5" />
+      </XStack>
+    </YStack>
+  )
+}
+
+export function NativeTouchTargetsCase() {
+  const threshold = isAndroid ? 48 : 44
+  return (
+    <YStack p="4" gap="4">
+      <SizeSamples />
+      <XStack gap="3">
+        {[threshold, threshold - 1].map((height) => (
+          <Button
+            key={height}
+            testID={`sizes-seed-${height}`}
+            width={threshold}
+            minWidth={threshold}
+            height={height}
+            minHeight={height}
+            maxHeight={height}
+          >
+            A
+          </Button>
+        ))}
+      </XStack>
+    </YStack>
   )
 }

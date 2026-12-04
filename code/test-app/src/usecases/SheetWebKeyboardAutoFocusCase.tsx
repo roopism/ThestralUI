@@ -30,7 +30,7 @@ export function SheetWebKeyboardAutoFocusCase() {
   const tracking = params.get('track') === '1'
   const viewport = useWindowDimensions()
   useEffect(() => {
-    if (tracking) startSheetTracker()
+    if (tracking) return startSheetTracker()
   }, [tracking])
   useEffect(() => {
     if (visible) (focusBody ? bodyInput.current : titleInput.current)?.focus()

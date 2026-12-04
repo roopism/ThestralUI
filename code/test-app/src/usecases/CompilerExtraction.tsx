@@ -1,492 +1,328 @@
-/**
- * Tests compiler extraction with various scenarios:
- * - Simple extraction (static values)
- * - Advanced extraction (color tokens)
- * - Light/dark mode switching
- * - Sub-theme changes
- * - Performance benchmark (warmup + shuffled median sampling)
- *
- * Add a "// debug" comment for extraction debug output during build.
- * If extraction is working, the build output will show optimized styles.
- */
-
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { Text, Theme, XStack, YStack, useThemeName } from 'thestralui'
 import { Button } from '../components/Button'
 
-// simple extracted component - static values only
-function SimpleBox() {
+const hues = ['red', 'blue', 'green'] as const
+function Samples({ hue }: { hue: (typeof hues)[number] }) {
   return (
-    <YStack
-      testID="compiler-simple-box"
-      width={44}
-      height={44}
-      padding="4"
-      borderRadius={8}
-      backgroundColor="background"
-    />
-  )
-}
-
-// non-optimized version for comparison
-function SimpleBoxNoOpt() {
-  return (
-    <YStack
-      disableOptimization
-      testID="compiler-simple-box-noopt"
-      width={44}
-      height={44}
-      padding="4"
-      borderRadius={8}
-      backgroundColor="background"
-    />
-  )
-}
-
-// advanced extracted component - uses colorN tokens
-function AdvancedBox() {
-  return (
-    <YStack
-      testID="compiler-advanced-box"
-      width={44}
-      height={44}
-      padding="4"
-      borderRadius={8}
-      backgroundColor="color-4"
-      borderColor="color-8"
-      borderWidth={2}
-    >
-      <Text testID="compiler-advanced-text" color="color-11" fontSize="3">
-        Token
-      </Text>
-    </YStack>
-  )
-}
-
-// non-optimized version for comparison
-function AdvancedBoxNoOpt() {
-  return (
-    <YStack
-      disableOptimization
-      testID="compiler-advanced-box-noopt"
-      width={44}
-      height={44}
-      padding="4"
-      borderRadius={8}
-      backgroundColor="color-4"
-      borderColor="color-8"
-      borderWidth={2}
-    >
-      <Text
-        disableOptimization
-        testID="compiler-advanced-text-noopt"
-        color="color-11"
-        fontSize="3"
-      >
-        Token
-      </Text>
-    </YStack>
-  )
-}
-
-// sub-themed component
-function SubThemedBox({ themeName }: { themeName: string }) {
-  return (
-    <Theme name={themeName as any}>
-      <YStack
-        testID="compiler-subtheme-box"
-        width={44}
-        height={44}
-        padding="4"
-        borderRadius={8}
-        backgroundColor="color-4"
-      >
-        <Text testID="compiler-subtheme-text" color="color-11" fontSize="2">
-          {themeName}
-        </Text>
-      </YStack>
-    </Theme>
-  )
-}
-
-// non-optimized version for comparison
-function SubThemedBoxNoOpt({ themeName }: { themeName: string }) {
-  return (
-    <Theme name={themeName as any}>
-      <YStack
-        disableOptimization
-        testID="compiler-subtheme-box-noopt"
-        width={44}
-        height={44}
-        padding="4"
-        borderRadius={8}
-        backgroundColor="color-4"
-      >
-        <Text
+    <>
+      <XStack gap="2">
+        <YStack
+          testID="compiler-simple-box"
+          height={44}
+          width={44}
+          borderRadius={8}
+          padding="4"
+          backgroundColor="background"
+        />
+        <YStack
           disableOptimization
-          testID="compiler-subtheme-text-noopt"
-          color="color-11"
-          fontSize="2"
+          testID="compiler-simple-box-noopt"
+          height={44}
+          width={44}
+          borderRadius={8}
+          padding="4"
+          backgroundColor="background"
+        />
+      </XStack>
+      <XStack gap="2">
+        <YStack
+          testID="compiler-advanced-box"
+          height={44}
+          width={44}
+          borderRadius={8}
+          padding="4"
+          borderColor="color-8"
+          borderWidth={2}
+          backgroundColor="color-4"
         >
-          {themeName}
-        </Text>
-      </YStack>
-    </Theme>
+          <Text color="color-11" fontSize="3" testID="compiler-advanced-text">
+            A
+          </Text>
+        </YStack>
+        <YStack
+          disableOptimization
+          testID="compiler-advanced-box-noopt"
+          height={44}
+          width={44}
+          borderRadius={8}
+          padding="4"
+          borderColor="color-8"
+          borderWidth={2}
+          backgroundColor="color-4"
+        >
+          <Text
+            disableOptimization
+            color="color-11"
+            fontSize="3"
+            testID="compiler-advanced-text-noopt"
+          >
+            A
+          </Text>
+        </YStack>
+      </XStack>
+      <Text testID="compiler-subtheme-label">Sub-theme {hue}</Text>
+      <XStack gap="2">
+        <Theme name={hue}>
+          <YStack
+            testID="compiler-subtheme-box"
+            height={44}
+            width={44}
+            borderRadius={8}
+            padding="4"
+            backgroundColor="color-4"
+          >
+            <Text testID="compiler-subtheme-text" fontSize="2" color="color-11">
+              {hue}
+            </Text>
+          </YStack>
+        </Theme>
+        <Theme name={hue}>
+          <YStack
+            disableOptimization
+            testID="compiler-subtheme-box-noopt"
+            height={44}
+            width={44}
+            borderRadius={8}
+            padding="4"
+            backgroundColor="color-4"
+          >
+            <Text
+              disableOptimization
+              testID="compiler-subtheme-text-noopt"
+              fontSize="2"
+              color="color-11"
+            >
+              {hue}
+            </Text>
+          </YStack>
+        </Theme>
+      </XStack>
+    </>
   )
 }
 
-// displays current theme info
-function ThemeInfo() {
-  const themeName = useThemeName()
-  return (
-    <Text testID="compiler-theme-name" fontSize="4">
-      Theme: {themeName}
-    </Text>
-  )
-}
-
-type BenchMode = 'opt' | 'noopt'
-type BenchScenario = 'simple' | 'nested'
-
-const simpleBenchItems = Array.from({ length: 200 }, (_, index) => index)
-const nestedBenchItems = Array.from({ length: 60 }, (_, index) => index)
-
-function OptimizedSimpleBenchItem() {
+function Tile() {
   return (
     <YStack
-      width={16}
-      height={16}
-      backgroundColor="color-4"
-      borderColor="color-8"
       borderWidth={1}
       borderRadius={2}
+      height={16}
+      width={16}
+      backgroundColor="color-4"
+      borderColor="color-8"
     />
   )
 }
-
-function UnoptimizedSimpleBenchItem() {
+function RuntimeTile() {
   return (
     <YStack
       disableOptimization
-      width={16}
-      height={16}
-      backgroundColor="color-4"
-      borderColor="color-8"
       borderWidth={1}
       borderRadius={2}
+      height={16}
+      width={16}
+      backgroundColor="color-4"
+      borderColor="color-8"
     />
   )
 }
-
-function OptimizedNestedBenchItem({ index }: { index: number }) {
+function Row({ index }: { index: number }) {
   return (
-    <XStack gap={2} alignItems="center">
+    <XStack alignItems="center" gap={2}>
       <YStack
-        width={16}
-        height={16}
-        backgroundColor="color-4"
-        borderColor="color-8"
         borderWidth={1}
         borderRadius={2}
+        height={16}
+        width={16}
+        backgroundColor="color-4"
+        borderColor="color-8"
       />
-      <Text color="color-11" fontSize="2">
+      <Text fontSize="2" color="color-11">
         Row {index}
       </Text>
     </XStack>
   )
 }
-
-function UnoptimizedNestedBenchItem({ index }: { index: number }) {
+function RuntimeRow({ index }: { index: number }) {
   return (
-    <XStack disableOptimization gap={2} alignItems="center">
+    <XStack disableOptimization alignItems="center" gap={2}>
       <YStack
         disableOptimization
-        width={16}
-        height={16}
-        backgroundColor="color-4"
-        borderColor="color-8"
         borderWidth={1}
         borderRadius={2}
+        height={16}
+        width={16}
+        backgroundColor="color-4"
+        borderColor="color-8"
       />
-      <Text disableOptimization color="color-11" fontSize="2">
+      <Text disableOptimization fontSize="2" color="color-11">
         Row {index}
       </Text>
     </XStack>
   )
 }
 
-function BenchViews({
-  mode,
-  scenario,
-  onMeasure,
-}: {
-  mode: BenchMode
-  scenario: BenchScenario
-  onMeasure: (ms: number) => void
-}) {
-  const startTime = useRef(performance.now())
-  const measured = useRef(false)
+const scenarios = ['simple', 'nested'] as const
+const modes = ['opt', 'noopt'] as const
+type Scenario = (typeof scenarios)[number]
+type Mode = (typeof modes)[number]
+type Run = { scenario: Scenario; mode: Mode }
+type Sample = Run & { elapsed: number }
+const tileIndices = Array.from({ length: 200 }, (_, i) => i)
+const rowIndices = Array.from({ length: 60 }, (_, i) => i)
 
+function TimedMount({ scenario, mode, finish }: Run & { finish: (ms: number) => void }) {
+  const [start] = useState(() => performance.now())
+  const recorded = useRef(false)
   useLayoutEffect(() => {
-    if (!measured.current) {
-      measured.current = true
-      onMeasure(performance.now() - startTime.current)
-    }
-  }, [onMeasure])
-
-  if (scenario === 'simple') {
-    if (mode === 'opt') {
-      return (
-        <YStack testID="bench-views" flexDirection="row" flexWrap="wrap" gap={2}>
-          {simpleBenchItems.map((index) => (
-            <OptimizedSimpleBenchItem key={index} />
-          ))}
-        </YStack>
-      )
-    }
-    return (
-      <YStack testID="bench-views" flexDirection="row" flexWrap="wrap" gap={2}>
-        {simpleBenchItems.map((index) => (
-          <UnoptimizedSimpleBenchItem key={index} />
-        ))}
-      </YStack>
-    )
-  }
-
-  if (mode === 'opt') {
+    if (recorded.current) return
+    recorded.current = true
+    finish(performance.now() - start)
+  }, [finish, start])
+  if (scenario === 'nested') {
+    const Item = mode === 'opt' ? Row : RuntimeRow
     return (
       <YStack testID="bench-views" gap={2}>
-        {nestedBenchItems.map((index) => (
-          <OptimizedNestedBenchItem key={index} index={index} />
+        {rowIndices.map((index) => (
+          <Item index={index} key={index} />
         ))}
       </YStack>
     )
   }
-
+  const Item = mode === 'opt' ? Tile : RuntimeTile
   return (
-    <YStack testID="bench-views" gap={2}>
-      {nestedBenchItems.map((index) => (
-        <UnoptimizedNestedBenchItem key={index} index={index} />
+    <YStack testID="bench-views" flexWrap="wrap" flexDirection="row" gap={2}>
+      {tileIndices.map((index) => (
+        <Item key={index} />
       ))}
     </YStack>
   )
 }
 
-type BenchSamples = Record<BenchScenario, Record<BenchMode, number[]>>
-
-function emptyBenchSamples(): BenchSamples {
-  return {
-    simple: { opt: [], noopt: [] },
-    nested: { opt: [], noopt: [] },
-  }
+function summarize(history: Sample[], scenario: Scenario, mode: Mode) {
+  const times = history
+    .filter((run) => run.scenario === scenario && run.mode === mode)
+    .map((run) => run.elapsed)
+    .sort((a, b) => a - b)
+  const count = times.length
+  const median = count ? (times[(count - 1) >> 1]! + times[count >> 1]!) / 2 : null
+  return { count, median }
 }
-
-function median(values: readonly number[]): number | null {
-  if (values.length === 0) return null
-  const sorted = [...values].sort((left, right) => left - right)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 0
-    ? (sorted[middle - 1]! + sorted[middle]!) / 2
-    : sorted[middle]!
-}
-
-function PerfBenchmark() {
-  const [active, setActive] = useState<{
-    mode: BenchMode
-    scenario: BenchScenario
-  } | null>(null)
-  const [samples, setSamples] = useState<BenchSamples>(emptyBenchSamples)
-  const [runKey, setRunKey] = useState(0)
-
-  const run = (scenario: BenchScenario, mode: BenchMode) => {
-    setActive({ scenario, mode })
-    setRunKey((k) => k + 1)
+function Results({ history, scenario }: { history: Sample[]; scenario: Scenario }) {
+  const stats = {
+    opt: summarize(history, scenario, 'opt'),
+    noopt: summarize(history, scenario, 'noopt'),
   }
-  const reset = () => {
-    setActive(null)
-    setSamples(emptyBenchSamples())
-  }
-
-  const handleMeasure = (ms: number) => {
-    if (!active) return
-    const { mode, scenario } = active
-    setSamples((current) => ({
-      ...current,
-      [scenario]: {
-        ...current[scenario],
-        [mode]: [...current[scenario][mode], ms],
-      },
-    }))
-    setActive(null)
-  }
-
+  const pairs = Math.min(stats.opt.count, stats.noopt.count)
+  const { opt, noopt } = stats
+  const gain =
+    opt.median !== null && noopt.median !== null
+      ? (100 * (noopt.median - opt.median)) / noopt.median
+      : null
   return (
-    <YStack gap="2" padding="2" backgroundColor="background" borderRadius={8}>
-      <Text fontSize="3" fontWeight="bold">
-        Perf Benchmark (warmup + median of 7)
-      </Text>
-
-      <XStack gap="2" flexWrap="wrap">
-        {(['simple', 'nested'] as const).flatMap((scenario) =>
-          (['opt', 'noopt'] as const).map((mode) => (
-            <Button
-              key={`${scenario}-${mode}`}
-              size="sm"
-              testID={`bench-run-${scenario}-${mode}`}
-              onPress={() => run(scenario, mode)}
-              disabled={active !== null}
+    <YStack gap="1">
+      {modes.map((mode) => {
+        const { count, median } = stats[mode]
+        const id = `bench-${scenario}-${mode}`
+        return (
+          <YStack key={mode}>
+            <Text
+              testID={`${id}-result`}
+              accessibilityLabel={`${scenario}:${mode}:${median?.toFixed(4) ?? 'pending'}`}
             >
-              {scenario} {mode} ({samples[scenario][mode].length})
-            </Button>
-          ))
-        )}
-        <Button size="sm" testID="bench-reset" onPress={reset}>
-          Reset
-        </Button>
-      </XStack>
-
-      {active && (
-        <BenchViews
-          key={runKey}
-          mode={active.mode}
-          scenario={active.scenario}
-          onMeasure={handleMeasure}
-        />
+              {scenario} {mode} median {median?.toFixed(2) ?? 'pending'} ms
+            </Text>
+            <Text testID={`${id}-count`} accessibilityLabel={`count:${count}`}>
+              {count} samples
+            </Text>
+          </YStack>
+        )
+      })}
+      <Text testID={`bench-${scenario}-count`} accessibilityLabel={`count:${pairs}`}>
+        {pairs} pairs
+      </Text>
+      {gain !== null && (
+        <Text
+          testID={`bench-${scenario}-pct`}
+          accessibilityLabel={`${scenario}:pct:${gain.toFixed(2)}`}
+          color={gain > 0 ? 'green-600' : 'red-600'}
+        >
+          Median improvement {gain.toFixed(1)}%
+        </Text>
       )}
-
-      <YStack gap="1">
-        {(['simple', 'nested'] as const).map((scenario) => {
-          const optMedian = median(samples[scenario].opt)
-          const noOptMedian = median(samples[scenario].noopt)
-          const pctDiff =
-            optMedian !== null && noOptMedian !== null
-              ? ((noOptMedian - optMedian) / noOptMedian) * 100
-              : null
-          return (
-            <YStack key={scenario} gap="1">
-              {(['opt', 'noopt'] as const).map((mode) => {
-                const value = mode === 'opt' ? optMedian : noOptMedian
-                return (
-                  <YStack key={mode} gap="1">
-                    <Text
-                      testID={`bench-${scenario}-${mode}-result`}
-                      accessibilityLabel={`${scenario}:${mode}:${value?.toFixed(4) ?? 'pending'}`}
-                      fontSize="2"
-                    >
-                      {scenario} {mode} median:{' '}
-                      {value !== null ? `${value.toFixed(2)}ms` : '-'} (
-                      {samples[scenario][mode].length} samples)
-                    </Text>
-                    <Text
-                      testID={`bench-${scenario}-${mode}-count`}
-                      accessibilityLabel={`count:${samples[scenario][mode].length}`}
-                      fontSize="2"
-                    >
-                      {scenario} {mode} samples: {samples[scenario][mode].length}
-                    </Text>
-                  </YStack>
-                )
-              })}
-              <Text
-                testID={`bench-${scenario}-count`}
-                accessibilityLabel={`count:${Math.min(samples[scenario].opt.length, samples[scenario].noopt.length)}`}
-                fontSize="2"
-              >
-                {scenario} paired samples:{' '}
-                {Math.min(samples[scenario].opt.length, samples[scenario].noopt.length)}
-              </Text>
-              {pctDiff !== null && (
-                <Text
-                  testID={`bench-${scenario}-pct`}
-                  accessibilityLabel={`${scenario}:pct:${pctDiff.toFixed(2)}`}
-                  fontSize="2"
-                  fontWeight="bold"
-                  color={`${pctDiff > 0 ? 'green-600' : 'red-600'}`}
-                >
-                  {scenario}:{' '}
-                  {pctDiff > 0
-                    ? `Opt ${pctDiff.toFixed(1)}% faster`
-                    : `NoOpt ${Math.abs(pctDiff).toFixed(1)}% faster`}
-                </Text>
-              )}
-            </YStack>
-          )
-        })}
-      </YStack>
     </YStack>
   )
 }
-
-export function CompilerExtraction() {
-  const [isDark, setIsDark] = useState(false)
-  const [subTheme, setSubTheme] = useState<'red' | 'blue' | 'green'>('red')
-  const [showBenchmark, setShowBenchmark] = useState(false)
-
-  const toggleTheme = () => setIsDark((d) => !d)
-  const cycleSubTheme = () => {
-    setSubTheme((t) => {
-      if (t === 'red') return 'blue'
-      if (t === 'blue') return 'green'
-      return 'red'
-    })
+function Benchmark() {
+  const [run, start] = useState<Run | null>(null)
+  const [history, record] = useState<Sample[]>([])
+  function finish(elapsed: number) {
+    if (!run) return
+    record((previous) => [...previous, { ...run, elapsed }])
+    start(null)
   }
-
   return (
-    <Theme name={isDark ? 'dark' : 'light'}>
-      <YStack
-        testID="compiler-extraction-root"
-        flex={1}
-        padding="4"
-        gap="4"
-        backgroundColor="background"
-      >
-        <ThemeInfo />
-
-        <Text testID="compiler-mode-label" fontSize="3">
-          Mode: {isDark ? 'dark' : 'light'}
-        </Text>
-
+    <YStack gap="2">
+      <XStack gap="2" flexWrap="wrap">
+        {scenarios.flatMap((scenario) =>
+          modes.map((mode) => (
+            <Button
+              testID={`bench-run-${scenario}-${mode}`}
+              size="sm"
+              key={scenario + mode}
+              disabled={run !== null}
+              onPress={() => start({ scenario, mode })}
+            >
+              {scenario} {mode}
+            </Button>
+          ))
+        )}
+        <Button
+          testID="bench-reset"
+          size="sm"
+          onPress={() => {
+            start(null)
+            record([])
+          }}
+        >
+          Reset samples
+        </Button>
+      </XStack>
+      {run && <TimedMount {...run} finish={finish} />}
+      {scenarios.map((scenario) => (
+        <Results key={scenario} scenario={scenario} history={history} />
+      ))}
+    </YStack>
+  )
+}
+function ActiveTheme() {
+  const theme = useThemeName()
+  return <Text testID="compiler-theme-name">Theme: {theme}</Text>
+}
+export function CompilerExtraction() {
+  const [dark, toggle] = useReducer((on: boolean) => !on, false)
+  const [index, cycle] = useReducer((i: number) => (i + 1) % hues.length, 0)
+  const [measure, toggleBenchmark] = useReducer((on: boolean) => !on, false)
+  const mode = dark ? 'dark' : 'light'
+  return (
+    <Theme name={mode}>
+      <YStack flex={1} testID="compiler-extraction-root" p="4" gap="3" bg="background">
+        <ActiveTheme />
+        <Text testID="compiler-mode-label">Mode: {mode}</Text>
         <XStack gap="2" flexWrap="wrap">
-          <Button size="sm" testID="compiler-toggle-mode" onPress={toggleTheme}>
-            Toggle Mode
+          <Button size="sm" testID="compiler-toggle-mode" onPress={toggle}>
+            Change mode
           </Button>
-          <Button size="sm" testID="compiler-cycle-subtheme" onPress={cycleSubTheme}>
-            Cycle Theme
+          <Button size="sm" testID="compiler-cycle-subtheme" onPress={cycle}>
+            Next color
           </Button>
-          <Button
-            size="sm"
-            testID="compiler-toggle-bench"
-            onPress={() => setShowBenchmark((s) => !s)}
-          >
-            {showBenchmark ? 'Hide' : 'Show'} Bench
+          <Button size="sm" testID="compiler-toggle-bench" onPress={toggleBenchmark}>
+            {measure ? 'Hide samples' : 'Measure mounts'}
           </Button>
         </XStack>
-
-        <Text fontSize="3" marginTop="2">
-          Simple (opt | no-opt):
-        </Text>
-        <XStack gap="2">
-          <SimpleBox />
-          <SimpleBoxNoOpt />
-        </XStack>
-
-        <Text fontSize="3" marginTop="2">
-          Advanced colorN (opt | no-opt):
-        </Text>
-        <XStack gap="2">
-          <AdvancedBox />
-          <AdvancedBoxNoOpt />
-        </XStack>
-
-        <Text testID="compiler-subtheme-label" fontSize="3" marginTop="2">
-          Sub-theme {subTheme} (opt | no-opt):
-        </Text>
-        <XStack gap="2">
-          <SubThemedBox themeName={subTheme} />
-          <SubThemedBoxNoOpt themeName={subTheme} />
-        </XStack>
-
-        {showBenchmark && <PerfBenchmark />}
+        <Samples hue={hues[index]!} />
+        {measure && <Benchmark />}
       </YStack>
     </Theme>
   )

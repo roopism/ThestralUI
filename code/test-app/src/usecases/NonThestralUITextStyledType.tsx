@@ -1,22 +1,13 @@
-import { GetBaseStyles, GetVariantProps, styled } from '@thestralui/web'
+import { styled } from '@thestralui/web'
+import { Text } from 'react-native'
 
-const SomeNonThestralUITextComponent = (props: {}) => {
-  return null
+function Caption({ children }: { children?: string }) {
+  return <Text>{children}</Text>
 }
 
+// A custom host without style props must gain text styles in both the defaults and variants.
 export const SomeTextComponent = styled(
-  SomeNonThestralUITextComponent,
-  {
-    color: 'background',
-    variants: {
-      foo: {
-        true: {
-          // making sure this has color
-          color: 'background',
-        },
-      },
-    } as const,
-  },
-
+  Caption,
+  { color: 'background', variants: { foo: { true: { color: 'background' } } } as const },
   { isText: true }
 )

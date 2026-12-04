@@ -7,6 +7,7 @@ import {
   Text,
   Theme,
   useIsomorphicLayoutEffect,
+  type ThemeName,
   YStack,
 } from 'thestralui'
 import { TEST_IDS } from '../constants/test-ids'
@@ -40,7 +41,7 @@ export function ThemeMutation() {
   return (
     <YStack gap="3" padding="4">
       <Text testID={TEST_IDS.themeMutationColorText}>{`Expected color: ${color}`}</Text>
-      <Theme name="mutation-test">
+      <Theme name={'mutation-test' as ThemeName}>
         <Square size={100} testID={TEST_IDS.themeMutationSquare} bg="background" />
       </Theme>
       <Button testID={TEST_IDS.themeMutationButton} onPress={advance}>

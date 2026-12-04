@@ -1,170 +1,88 @@
 // @ts-nocheck -- generated compiler fixture
-/**
- * Tests the native compiler's conservative bailout for ternaries that mix theme
- * tokens with non-token values. Static compiler coverage owns the lowering
- * decision; Detox verifies that the bailout matches the explicit runtime path.
- */
-
-import { useState } from 'react'
+import { useReducer } from 'react'
 import { Text, YStack } from 'thestralui'
 import { Button } from '../components/Button'
-
-function ActiveText({ isActive, label }: { isActive: boolean; label: string }) {
+function __ThestralUINativeStyle254() {
   return (
-    <YStack
-      testID="opt-color-box"
-      backgroundColor={`${isActive ? 'color-11' : 'color-10'}`}
-      height={60}
-      justifyContent="center"
-      alignItems="center"
-    >
-      <Text
-        testID="active-text"
-        fontSize="3"
-        fontWeight={isActive ? '700' : '400'}
-        color={`${isActive ? 'color-11' : 'color-10'}`}
-      >
-        {label}
-      </Text>
-    </YStack>
-  )
-}
-
-function ActiveTextNoOpt({ isActive, label }: { isActive: boolean; label: string }) {
-  return (
-    <YStack
-      disableOptimization
-      testID="noopt-color-box"
-      backgroundColor={`${isActive ? 'color-11' : 'color-10'}`}
-      height={60}
-      justifyContent="center"
-      alignItems="center"
-    >
-      <Text
-        disableOptimization
-        testID="active-text-noopt"
-        fontSize="3"
-        fontWeight={isActive ? '700' : '400'}
-        color={`${isActive ? 'color-11' : 'color-10'}`}
-      >
-        {label}
-      </Text>
-    </YStack>
-  )
-}
-
-export function CompilerTernaryActive() {
-  const [isActive, setIsActive] = useState(false)
-
-  return (
-    <__ThestralUIStableView1532 testID="compiler-ternary-active-root">
-      <__ThestralUIStableText1678 testID="active-state-label">
-        Active: {isActive ? 'YES' : 'NO'}
-      </__ThestralUIStableText1678>
-
-      <Button size="3" testID="toggle-active" onPress={() => setIsActive((a) => !a)}>
-        Toggle Active
-      </Button>
-
-      <__ThestralUINativeView
-        style={__ThestralUINativeStyle1914._ ?? __ThestralUINativeStyle1914()}
-      >
-        <__ThestralUIStableText1939>Compiler path:</__ThestralUIStableText1939>
-        <ActiveText isActive={isActive} label="Hello World" />
-      </__ThestralUINativeView>
-
-      <__ThestralUINativeView
-        style={__ThestralUINativeStyle2066._ ?? __ThestralUINativeStyle2066()}
-      >
-        <__ThestralUIStableText2091>Explicit runtime:</__ThestralUIStableText2091>
-        <ActiveTextNoOpt isActive={isActive} label="Hello World" />
-      </__ThestralUINativeView>
-    </__ThestralUIStableView1532>
-  )
-}
-
-function __ThestralUINativeStyle1532() {
-  return (
-    __ThestralUINativeStyle1532._ ??
-    (__ThestralUINativeStyle1532._ = {
+    __ThestralUINativeStyle254._ ??
+    (__ThestralUINativeStyle254._ = {
       flexDirection: 'column',
+      gap: 12,
+      padding: 16,
       flex: 1,
-      paddingTop: 16,
-      paddingRight: 16,
-      paddingBottom: 16,
-      paddingLeft: 16,
-      gap: 16,
     })
   )
 }
-__ThestralUINativeStyle1532()
+__ThestralUINativeStyle254()
 const __ThestralUINativeView = require('react-native').View
-const __ThestralUIStableView1532 = require('@thestralui/core')._withStableStyle(
+const __ThestralUIStableView254 = require('@thestralui/core')._withStableStyle(
   __ThestralUINativeView,
   (_theme, expressions) => [
-    __ThestralUINativeStyle1532._ ?? __ThestralUINativeStyle1532(),
+    __ThestralUINativeStyle254._ ?? __ThestralUINativeStyle254(),
     { backgroundColor: _theme['background']?.get() },
   ],
   true,
   false
 )
-function __ThestralUINativeStyle1678() {
-  return (
-    __ThestralUINativeStyle1678._ ?? (__ThestralUINativeStyle1678._ = { fontSize: 14 })
-  )
+function __ThestralUINativeStyle346() {
+  return __ThestralUINativeStyle346._ ?? (__ThestralUINativeStyle346._ = {})
 }
-__ThestralUINativeStyle1678()
+__ThestralUINativeStyle346()
 const __ThestralUINativeText = require('react-native').Text
-const __ThestralUIStableText1678 = require('@thestralui/core')._withStableStyle(
+const __ThestralUIStableText346 = require('@thestralui/core')._withStableStyle(
   __ThestralUINativeText,
   (_theme, expressions) => [
-    __ThestralUINativeStyle1678._ ?? __ThestralUINativeStyle1678(),
+    __ThestralUINativeStyle346._ ?? __ThestralUINativeStyle346(),
     { color: _theme['color']?.get() },
   ],
   true,
   false
 )
-function __ThestralUINativeStyle1914() {
+
+export function CompilerTernaryActive() {
+  const [active, toggle] = useReducer((value: boolean) => !value, false)
   return (
-    __ThestralUINativeStyle1914._ ??
-    (__ThestralUINativeStyle1914._ = { flexDirection: 'column', gap: 8 })
+    <__ThestralUIStableView254 testID="compiler-ternary-active-root">
+      <__ThestralUIStableText346 testID="active-state-label">
+        Active: {active ? 'YES' : 'NO'}
+      </__ThestralUIStableText346>
+      <Button testID="toggle-active" size="sm" onPress={toggle}>
+        Change state
+      </Button>
+      <YStack
+        testID="opt-color-box"
+        height={60}
+        items="center"
+        justify="center"
+        backgroundColor={`${active ? 'color-11' : 'color-10'}`}
+      >
+        <Text
+          testID="active-text"
+          fontSize="3"
+          color={`${active ? 'color-11' : 'color-10'}`}
+          fontWeight={active ? '700' : '400'}
+        >
+          State sample
+        </Text>
+      </YStack>
+      <YStack
+        disableOptimization
+        testID="noopt-color-box"
+        height={60}
+        items="center"
+        justify="center"
+        backgroundColor={`${active ? 'color-11' : 'color-10'}`}
+      >
+        <Text
+          disableOptimization
+          testID="active-text-noopt"
+          fontSize="3"
+          color={`${active ? 'color-11' : 'color-10'}`}
+          fontWeight={active ? '700' : '400'}
+        >
+          State sample
+        </Text>
+      </YStack>
+    </__ThestralUIStableView254>
   )
 }
-__ThestralUINativeStyle1914()
-function __ThestralUINativeStyle1939() {
-  return (
-    __ThestralUINativeStyle1939._ ?? (__ThestralUINativeStyle1939._ = { fontSize: 13 })
-  )
-}
-__ThestralUINativeStyle1939()
-const __ThestralUIStableText1939 = require('@thestralui/core')._withStableStyle(
-  __ThestralUINativeText,
-  (_theme, expressions) => [
-    __ThestralUINativeStyle1939._ ?? __ThestralUINativeStyle1939(),
-    { color: _theme['color']?.get() },
-  ],
-  true,
-  false
-)
-function __ThestralUINativeStyle2066() {
-  return (
-    __ThestralUINativeStyle2066._ ??
-    (__ThestralUINativeStyle2066._ = { flexDirection: 'column', gap: 8 })
-  )
-}
-__ThestralUINativeStyle2066()
-function __ThestralUINativeStyle2091() {
-  return (
-    __ThestralUINativeStyle2091._ ?? (__ThestralUINativeStyle2091._ = { fontSize: 13 })
-  )
-}
-__ThestralUINativeStyle2091()
-const __ThestralUIStableText2091 = require('@thestralui/core')._withStableStyle(
-  __ThestralUINativeText,
-  (_theme, expressions) => [
-    __ThestralUINativeStyle2091._ ?? __ThestralUINativeStyle2091(),
-    { color: _theme['color']?.get() },
-  ],
-  true,
-  false
-)

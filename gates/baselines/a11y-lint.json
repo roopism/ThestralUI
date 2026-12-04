@@ -65,70 +65,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e9841bd7af1e21b12ad023b439650a80bc6d1cd1c6e9c36e21d2f128a8b2e0d7",
-      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ae2f666386e7349cef7fb2d94f24846f7625763e3a936c8abaa27d411dd27a56",
-      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ef22dd600713d844d128a0f32ef0739a278a8c837ab49abfc11cb2afe04e4260",
-      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "67fe8d67252ae5c28e6a7accb83ef73dd5aadd913b5b5dad1ebcc364833d91ce",
-      "path": "code/test-app/src/usecases/DismissLayerStackingCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DismissLayerStackingCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "72778068fcb647427a9deb7eed38f940ea8d59d77cc9d10932bfff33605b4b0a",
-      "path": "code/test-app/src/usecases/DOMNodeAPIs.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "DOMNodeAPIs test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "cc9bc4c1c538d2c4e377e6f9b1add3309ecd2e3ef5ca8d2191af049b35294214",
-      "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "PopupConformanceCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "41ba0413ed6fe39cd8f1dad7ed56c378ead672944d6ae9d331a16716784b16cf",
-      "path": "code/test-app/src/usecases/PopupConformanceCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "PopupConformanceCase test-app fixture uses Input without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2773e63d84cf24f0517d7dbea17b17a90b8f112b0f287322f8ad85e4efe77a0d",
-      "path": "code/test-app/src/usecases/RenderPropCase.tsx",
-      "rule": "jsx-a11y/anchor-is-valid",
-      "owner": "thestral-ui",
-      "reason": "RenderPropCase test-app fixture retains this existing anchor-is-valid finding for review with its surrounding content. Missing `href` attribute for the `a` element.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e46566bf36c16ff94630dc56153efc58b30f5fa5655e38a2a2fcfd1b4670469b",
       "path": "code/test-app/src/usecases/RenderPropCase.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
@@ -150,46 +86,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "SelectAndroidOnPress test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "431f183ab974eec932c8cee8e2341b6281328a7d867a00e24418ee12739a1146",
-      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "82da9bf69e9bd4999b9bb5ebf13f775da0ce9a0ec5e0d58ae7fab60c53fce02c",
-      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectMultipleCase test-app fixture uses Select.Group without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "93e07b683bed140be0a185501e82bbb59d130c07af1c722857017e85b7f1b404",
-      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e02ba54202e1a22e4d57b2b5bc6072ad2cd7b4d3139292e9dd89ca0161892fcd",
-      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "3d8d4aa751f1381be04e86d8ed79b9896634ff090e6a1c070e5bad3eafdf43dc",
-      "path": "code/test-app/src/usecases/SelectMultipleCase.tsx",
-      "rule": "local/form-control-has-label",
-      "owner": "thestral-ui",
-      "reason": "SelectMultipleCase test-app fixture uses Select.Trigger without a statically verified name. Review the rendered control and associate its intended label.",
       "expires": "2027-03-01"
     },
     {

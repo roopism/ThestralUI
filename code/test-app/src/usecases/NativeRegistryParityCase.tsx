@@ -1,396 +1,227 @@
-// correctness parity for the native fast path runtime mode
-// (plans/native-fast-path.md). unlike the bench case (which proves speed),
-// this proves the engine commits the SAME styles a real re-render would, in
-// the situations that can break it:
-//   - many prop kinds (colors, radius, opacity, shadow, spacing, sm: media)
-//   - nested sub-themes: a pinned inner theme must receive NO updates when
-//     the outer theme toggles; followers must all update
-//   - warm-path integrity: re-toggling an already-pushed theme sends bare
-//     {id, state} entries (no style computation), with zero engine misses
-//   - render invalidation: a real re-render resets the warm cache, so the
-//     next toggle is cold again (pushed props can never outlive the render
-//     that produced them)
-//   - engine table introspection via getViewState (activeState + both theme
-//     tables present + no sticky nativeProps)
-//   - media flips (rotate the sim): sm: activates in landscape (minWidth
-//     640), adds paddingBottom; rotating back must push paddingBottom: null
-//     (reset-to-default), never leave it stuck
-// run with ?test=NativeRegistryParityCase / -directUseCase, tap "run parity",
-// read [parity] lines or the on-screen PASS/FAIL list. rotation checks are
-// reported live in the media section as you rotate.
-import React, { Profiler, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  getConfig,
+  setNativeStyleEngine,
+  setNativeStyleEngineFlushListener,
+  type NativeViewStateUpdate,
+} from '@thestralui/core'
+import {
+  getStats,
+  getViewState,
+  isAvailable,
+  processStyleColors,
+} from '@thestralui/native-registry'
+import { Profiler, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Dimensions,
   DynamicColorIOS,
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native'
-import { Theme, View as ThestralUIView, styled } from 'thestralui'
-import {
-  getConfig,
-  setNativeStyleEngine,
-  setNativeStyleEngineFlushListener,
-  type NativeStyleEngine,
-  type NativeViewStateUpdate,
-} from '@thestralui/core'
-import * as registry from '@thestralui/native-registry'
+import { Theme, View as Box, styled } from 'thestralui'
+import { nativeEngine, waitFrames } from './registryProbe'
 import { useRestoreNativeStyleEngine } from './useRestoreNativeStyleEngine'
-import { getStats, getViewState, isAvailable } from '@thestralui/native-registry'
 
-const FOLLOWERS = 6
-
-const PSquare = styled(ThestralUIView, {
+const colors = ['red', 'green'] as const
+type Color = (typeof colors)[number]
+const count = 6
+const Swatch = styled(Box, {
   width: 56,
   height: 56,
-  margin: '2',
-  padding: '2',
-  borderRadius: '4',
-  opacity: 0.9,
   backgroundColor: 'background',
   borderColor: 'color',
-  shadowColor: 'shadow-color',
+  borderRadius: '4',
+  opacity: 0.9,
   shadowOpacity: 0.5,
+  shadowColor: 'shadow-color',
   shadowRadius: 4,
-  // v3 flat candidates. sm (minWidth 640) is landscape-only on iPhone:
-  // paddingBottom exists ONLY there, so rotating back exercises the
-  // dropped-key null push
+  margin: '2',
+  padding: '2',
   borderWidth: '2 sm:6',
   paddingBottom: 'sm:30',
-  // sm-ONLY key with no base value: rotating back must push minHeight: null
-  // (padding/border above always exist via base values, so they can never
-  // exercise the dropped-key reset)
   minHeight: 'sm:70',
 })
-
-type Check = { name: string; pass: boolean; detail?: string }
-
-// memoized like real apps (and the bench case): the Theme provider re-renders
-// on toggle but square elements keep identity, so square re-renders can only
-// come from thestralui's theme listeners — the exact path the fast path
-// intercepts. renderBump changing produces new elements = a real re-render.
-function ParityGrid({
-  outer,
-  renderBump,
-  onSq0Render,
-}: {
-  outer: 'red' | 'green'
-  renderBump: number
-  onSq0Render: () => void
-}) {
-  const squares = useMemo(
+type Check = { name: string; pass: boolean; detail: string }
+function expectedGreen() {
+  const { light_green, dark_green } = getConfig().themes
+  const light = light_green?.background?.val
+  if (light == null) return undefined
+  const backgroundColor =
+    Platform.OS === 'ios'
+      ? DynamicColorIOS({ light, dark: dark_green?.background?.val ?? light })
+      : light
+  return processStyleColors({ backgroundColor }).backgroundColor
+}
+function flipDimensions() {
+  const rotate = (kind: 'window' | 'screen') => {
+    const size = Dimensions.get(kind)
+    return { ...size, height: size.width, width: size.height }
+  }
+  const sizes = { screen: rotate('screen'), window: rotate('window') }
+  console.info(`[mediaflip] ${sizes.window.width}x${sizes.window.height}`)
+  ;(Dimensions as typeof Dimensions & { set: (next: typeof sizes) => void }).set(sizes)
+}
+export function NativeRegistryParityCase() {
+  useRestoreNativeStyleEngine()
+  const [color, paint] = useState<Color>('red')
+  const [margin, resize] = useState(8)
+  const [installed, setInstalled] = useState(false)
+  const [running, setRunning] = useState(false)
+  const [checks, showChecks] = useState<Check[]>([])
+  const [media, showMedia] = useState('Rotate to record responsive style updates')
+  const queue = useRef<NativeViewStateUpdate[]>([])
+  const renders = useRef(0)
+  const countRender = useCallback(() => {
+    renders.current++
+  }, [])
+  const grid = useMemo(
     () => (
-      <View style={styles.grid}>
-        {Array.from({ length: FOLLOWERS }, (_, i) =>
-          i === 0 ? (
-            <Profiler key={i} id="sq0" onRender={onSq0Render}>
-              <PSquare margin={renderBump % 2 ? 9 : 8} />
-            </Profiler>
-          ) : (
-            <PSquare key={i} margin={renderBump % 2 ? 9 : 8} />
-          )
-        )}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        <Profiler id="first-follower" onRender={countRender}>
+          <Swatch margin={margin} />
+        </Profiler>
+        {Array.from({ length: count - 1 }, (_, i) => (
+          <Swatch key={i} margin={margin} />
+        ))}
         <Theme name="blue">
-          {/* pinned: outer toggles must never touch this view */}
-          <PSquare testID="pinned" margin={renderBump % 2 ? 9 : 8} />
+          <Swatch margin={margin} testID="pinned" />
         </Theme>
       </View>
     ),
-    [renderBump, onSq0Render]
+    [margin, countRender]
   )
-  return <Theme name={outer}>{squares}</Theme>
-}
-
-export function NativeRegistryParityCase() {
-  useRestoreNativeStyleEngine()
-  const [outer, setOuter] = useState<'red' | 'green'>('red')
-  // bumping forces a real re-render of every square (margin changes)
-  const [renderBump, setRenderBump] = useState(0)
-  const [checks, setChecks] = useState<Check[]>([])
-  const [running, setRunning] = useState(false)
-  // linking happens in each square's ref callback at mount, so the engine
-  // must be set BEFORE the grid mounts: gate the grid on it (same pattern as
-  // the showdown case)
-  const [engineReady, setEngineReady] = useState(false)
-  const [mediaLog, setMediaLog] = useState('rotate the sim to test media')
-  const flushesRef = useRef<NativeViewStateUpdate[][]>([])
-  const sq0Renders = useRef(0)
-  const onSq0Render = useRef(() => {
-    sq0Renders.current += 1
-  }).current
-
-  // engine on for the case's lifetime; flushes recorded for assertions.
-  // media-driven flushes (rotation) are reported live outside runParity.
   useEffect(() => {
-    setNativeStyleEngine(registry as unknown as NativeStyleEngine)
-    setEngineReady(true)
+    setNativeStyleEngine(nativeEngine)
+    const frame = requestAnimationFrame(() => setInstalled(true))
     setNativeStyleEngineFlushListener((entries) => {
-      flushesRef.current.push(entries)
-      const cold = entries.filter((e) => e.props)
-      const nulled = cold.filter(
-        (e) => e.props && Object.values(e.props).some((v) => v === null)
+      queue.current.push(...entries)
+      const cold = entries.flatMap((entry) => (entry.props ? [entry.props] : []))
+      const resets = cold.flatMap((props) =>
+        Object.keys(props).filter((key) => props[key] === null)
       )
-      const withPB = cold.filter((e) => e.props && e.props.paddingBottom != null)
-      const dist = (key: string) => {
-        const counts: Record<string, number> = {}
-        for (const e of cold) {
-          const v = e.props ? e.props[key] : undefined
-          counts[String(v)] = (counts[String(v)] || 0) + 1
-        }
-        return JSON.stringify(counts)
-      }
-      console.info(
-        `[mediaflush] entries=${entries.length} cold=${cold.length} withPB=${withPB.length} nulled=${nulled.length} pb=${dist('paddingBottom')} minH=${dist('minHeight')}`
-      )
-      setMediaLog(
-        `last flush: ${entries.length} entries, ${cold.length} cold, ` +
-          `${withPB.length} with paddingBottom, ${nulled.length} with null resets` +
-          (nulled[0]?.props
-            ? ` (${Object.entries(nulled[0].props)
-                .filter(([, v]) => v === null)
-                .map(([k]) => k)
-                .join(',')})`
-            : '')
-      )
+      const detail = `${entries.length} entries, ${cold.length} cold, ${cold.filter((p) => p.paddingBottom != null).length} with paddingBottom, ${resets.length} null properties (${[...new Set(resets)].join(',')})`
+      showMedia(detail)
+      console.info('[mediaflush] ' + detail)
     })
     return () => {
+      cancelAnimationFrame(frame)
       setNativeStyleEngineFlushListener(null)
     }
   }, [])
-
-  const settle = async () => {
-    // theme listener -> microtask flush -> commit; two frames covers it
-    await new Promise<void>((r) => requestAnimationFrame(() => r()))
-    await new Promise<void>((r) => requestAnimationFrame(() => r()))
-  }
-
-  const runParity = async () => {
+  async function run() {
     setRunning(true)
-    const results: Check[] = []
-    const themes = getConfig().themes
-
-    // resolved through the same color pipeline the engine pushes through
-    const expectedBg = (sub: 'red' | 'green') => {
-      const raw = themes[`light_${sub}`]?.background?.val
-      return raw == null
-        ? undefined
-        : (registry.processStyleColors({
-            backgroundColor:
-              Platform.OS === 'ios'
-                ? DynamicColorIOS({
-                    light: raw,
-                    dark: themes[`dark_${sub}`]?.background?.val ?? raw,
-                  })
-                : raw,
-          }).backgroundColor as unknown)
+    const result: Check[] = []
+    const check = (name: string, pass: boolean, detail: unknown) =>
+      result.push({ name, pass, detail: JSON.stringify(detail) ?? '' })
+    async function change(next: Color) {
+      queue.current = []
+      paint(next)
+      await waitFrames(2)
+      return queue.current.slice()
     }
-
-    await settle()
-    const statsBefore = getStats()
-    results.push({
-      name: 'views linked',
-      pass: statsBefore.viewCount >= FOLLOWERS + 1,
-      detail: `viewCount ${statsBefore.viewCount}`,
-    })
-
-    // 1: cold toggle red -> green. all followers push props, pinned view
-    // receives nothing, square renders stay at zero
-    flushesRef.current = []
-    sq0Renders.current = 0
-    setOuter('green')
-    await settle()
-    let flushed = flushesRef.current.flat()
-    let cold = flushed.filter((e) => e.props)
-    results.push({
-      name: 'cold toggle pushes all followers',
-      pass: flushed.length === FOLLOWERS && cold.length === FOLLOWERS,
-      detail: `${flushed.length} entries, ${cold.length} cold (want ${FOLLOWERS})`,
-    })
-    results.push({
-      name: 'pinned inner theme untouched',
-      pass: flushed.every((e) => e.state === 'light_green'),
-      detail: [...new Set(flushed.map((e) => e.state))].join(','),
-    })
-    const wantBg = expectedBg('green')
-    const gotBg = cold[0]?.props?.backgroundColor
-    results.push({
-      name: 'pushed bg matches theme value',
-      pass: wantBg !== undefined && JSON.stringify(gotBg) === JSON.stringify(wantBg),
-      detail: `got ${JSON.stringify(gotBg)} want ${JSON.stringify(wantBg)}`,
-    })
-    const propKeys = cold[0]?.props ? Object.keys(cold[0].props) : []
-    // border props expand per-side in computed styles
-    const expectKeys = [
-      'backgroundColor',
-      'borderTopColor',
-      'shadowColor',
-      'shadowOpacity',
-      'opacity',
-      'borderTopWidth',
-      'borderTopLeftRadius',
-    ]
-    const missing = expectKeys.filter((k) => !propKeys.includes(k))
-    // padding may stay shorthand or expand per-side depending on style mode
-    if (!propKeys.some((k) => k.startsWith('padding'))) missing.push('padding*')
-    results.push({
-      name: 'pushed style covers all prop kinds',
-      pass: missing.length === 0,
-      detail: `missing: ${missing.join(',') || 'none'}`,
-    })
-    results.push({
-      name: 'zero square re-renders on toggle',
-      pass: sq0Renders.current === 0,
-      detail: `sq0 renders ${sq0Renders.current}`,
-    })
-
-    // 2: returning to the mount state is still cold (the mounting render's
-    // state is never pushed); re-toggling an already-pushed state rides the
-    // warm cache: bare entries, no misses
-    flushesRef.current = []
-    setOuter('red')
-    await settle()
-    flushed = flushesRef.current.flat()
-    const firstReturnCold =
-      flushed.length === FOLLOWERS && flushed.every((e) => !!e.props)
-    flushesRef.current = []
-    const missesBefore = getStats().missCount
-    setOuter('green')
-    await settle()
-    flushed = flushesRef.current.flat()
-    results.push({
-      name: 'warm toggle sends bare entries',
-      pass:
-        firstReturnCold &&
-        flushed.length === FOLLOWERS &&
-        flushed.every((e) => e.props === undefined),
-      detail: `${flushed.length} entries, ${flushed.filter((e) => e.props).length} carried props${firstReturnCold ? '' : ' (first-return not cold)'}`,
-    })
-    results.push({
-      name: 'zero engine misses',
-      pass: getStats().missCount === missesBefore,
-      detail: `misses +${getStats().missCount - missesBefore}`,
-    })
-
-    // 3: engine tables via introspection
-    const sampleId = flushed[0]?.id
-    const snap = sampleId != null ? getViewState(sampleId) : null
-    results.push({
-      name: 'getViewState: active + both tables + no sticky props',
-      pass:
-        !!snap &&
-        snap.activeState === 'light_green' &&
-        !!snap.states?.light_red &&
-        !!snap.states?.light_green &&
-        snap.nativeProps === null,
-      detail: snap
-        ? `active ${snap.activeState}, tables ${Object.keys(snap.states || {}).join(',')}`
-        : 'no snapshot',
-    })
-
-    // 4: a real re-render invalidates the warm cache -> next toggle is cold
-    setRenderBump((b) => b + 1)
-    await settle()
-    flushesRef.current = []
-    setOuter('red')
-    await settle()
-    flushed = flushesRef.current.flat()
-    results.push({
-      name: 're-render resets warm cache (cold again)',
-      pass: flushed.length === FOLLOWERS && flushed.every((e) => !!e.props),
-      detail: `${flushed.length} entries, ${flushed.filter((e) => e.props).length} cold`,
-    })
-
-    console.info(
-      `[parity] ${JSON.stringify({ pass: results.every((r) => r.pass), results })}`
+    await waitFrames(2)
+    check('views linked', getStats().viewCount >= count + 1, getStats().viewCount)
+    renders.current = 0
+    const green = await change('green')
+    const props = green[0]?.props
+    const cold = (entries: NativeViewStateUpdate[]) =>
+      entries.length === count && entries.every((e) => !!e.props)
+    check('cold toggle pushes all followers', cold(green), green.length)
+    check(
+      'pinned inner theme untouched',
+      green.every((e) => e.state === 'light_green'),
+      green.map((e) => e.state)
     )
-    setChecks(results)
+    const desired = expectedGreen()
+    check(
+      'pushed bg matches theme value',
+      desired !== undefined &&
+        JSON.stringify(desired) === JSON.stringify(props?.backgroundColor),
+      { desired, actual: props?.backgroundColor }
+    )
+    const keys = Object.keys(props ?? {})
+    check(
+      'pushed style covers all prop kinds',
+      [
+        'backgroundColor',
+        'borderTopColor',
+        'shadowColor',
+        'shadowOpacity',
+        'opacity',
+        'borderTopWidth',
+        'borderTopLeftRadius',
+      ].every((key) => keys.includes(key)) &&
+        keys.some((key) => key.startsWith('padding')),
+      keys
+    )
+    check('zero square re-renders on toggle', renders.current === 0, renders.current)
+    const red = await change('red')
+    const misses = getStats().missCount
+    const warm = await change('green')
+    check(
+      'warm toggle sends bare entries',
+      cold(red) && warm.length === count && warm.every((e) => e.props === undefined),
+      warm.length
+    )
+    check(
+      'zero engine misses',
+      getStats().missCount === misses,
+      getStats().missCount - misses
+    )
+    const snapshot = warm[0] ? getViewState(warm[0].id) : null
+    check(
+      'getViewState: active + both tables + no sticky props',
+      snapshot?.activeState === 'light_green' &&
+        !!snapshot.states?.light_red &&
+        !!snapshot.states?.light_green &&
+        snapshot.nativeProps === null,
+      snapshot?.activeState
+    )
+    resize((m) => (m === 8 ? 9 : 8))
+    await waitFrames(2)
+    const invalidated = await change('red')
+    check(
+      're-render resets warm cache (cold again)',
+      cold(invalidated),
+      invalidated.length
+    )
+    console.info(
+      '[parity] ' + JSON.stringify({ pass: result.every((c) => c.pass), results: result })
+    )
+    showChecks(result)
     setRunning(false)
   }
-
-  const available = isAvailable()
-
+  const state = checks.length ? (checks.every((c) => c.pass) ? 'PASS' : 'FAIL') : 'IDLE'
   return (
-    <ScrollView style={styles.root} testID="parityRoot">
-      <Text style={styles.info}>
-        native: {String(available)} {running ? 'RUNNING' : ''}
-      </Text>
+    <ScrollView style={{ flex: 1, padding: 16, paddingTop: 70 }} testID="parityRoot">
+      <Text>Native registry {isAvailable() ? 'available' : 'unavailable'}</Text>
       <Pressable
+        accessibilityRole="button"
         testID="runParity"
-        style={styles.button}
-        disabled={running || !available}
-        onPress={runParity}
+        disabled={!installed || !isAvailable() || running}
+        onPress={run}
       >
-        <Text>run parity</Text>
+        <Text>{running ? 'Checking colors' : 'Run parity'}</Text>
       </Pressable>
-
-      <Pressable
-        testID="flipMedia"
-        style={styles.button}
-        onPress={() => {
-          // fires the same Dimensions change event a rotation does, which is
-          // all the media driver listens to — lets us exercise $sm without
-          // GUI-rotating the simulator
-          const win = Dimensions.get('window')
-          const screen = Dimensions.get('screen')
-          const swap = (d: typeof win) => ({ ...d, width: d.height, height: d.width })
-          console.info(
-            `[mediaflip] ${win.width}x${win.height} -> ${win.height}x${win.width}`
-          )
-          ;(Dimensions as any).set({ window: swap(win), screen: swap(screen) })
-        }}
-      >
-        <Text>flip media (w: {Dimensions.get('window').width})</Text>
+      <Pressable accessibilityRole="button" testID="flipMedia" onPress={flipDimensions}>
+        <Text>Swap viewport dimensions</Text>
       </Pressable>
-
-      <Text
-        style={styles.info}
-        testID="parityResult"
-        accessibilityLabel={
-          checks.length
-            ? checks.every((c) => c.pass)
-              ? 'PARITY PASS'
-              : 'PARITY FAIL'
-            : 'PARITY IDLE'
-        }
-      >
-        {checks.length
-          ? checks.every((c) => c.pass)
-            ? 'ALL PASS'
-            : 'FAILURES PRESENT'
-          : 'not run yet'}
+      <Text testID="parityResult" accessibilityLabel={'PARITY ' + state}>
+        {state === 'PASS'
+          ? 'ALL PASS'
+          : state === 'FAIL'
+            ? 'FAILURES PRESENT'
+            : 'not run yet'}
       </Text>
       {checks.map((c) => (
-        <Text
-          key={c.name}
-          style={[styles.info, { color: c.pass ? '#008236' : '#c10007' }]}
-        >
-          {c.pass ? 'PASS' : 'FAIL'} {c.name} — {c.detail}
+        <Text key={c.name}>
+          {c.pass ? 'PASS' : 'FAIL'} {c.name} {c.detail}
         </Text>
       ))}
-
-      <Text style={styles.info} testID="mediaLog">
-        {mediaLog}
-      </Text>
-
-      {engineReady ? (
-        <ParityGrid outer={outer} renderBump={renderBump} onSq0Render={onSq0Render} />
-      ) : null}
+      <Text testID="mediaLog">{media}</Text>
+      {installed && <Theme name={color}>{grid}</Theme>}
     </ScrollView>
   )
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1, padding: 16, paddingTop: 70 },
-  info: { color: '#888', fontSize: 12, marginVertical: 2 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  button: {
-    backgroundColor: '#ddd',
-    padding: 10,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
-    marginVertical: 8,
-  },
-})
