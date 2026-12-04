@@ -34,7 +34,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| styled Switch demo renders and toggles without errors | [SwitchStyled.test.tsx](../../code/kitchen-sink/tests/SwitchStyled.test.tsx) |
+| styled Switch renders and toggles without errors | [SwitchStyled.test.tsx](../../code/test-app/tests/SwitchStyled.test.tsx) |
 
 ## Tokens
 
@@ -46,5 +46,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SwitchDemo.tsx](../../code/demos/src/SwitchDemo.tsx)
-- Test — [SwitchStyled.test.tsx](../../code/kitchen-sink/tests/SwitchStyled.test.tsx)
+- Fixture — [SwitchFixture.tsx](../../code/test-app/src/families/SwitchFixture.tsx)
+- Test — [SwitchStyled.test.tsx](../../code/test-app/tests/SwitchStyled.test.tsx)

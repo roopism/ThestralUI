@@ -4,17 +4,9 @@ Status: ready for implementation
 
 Date: 2026-08-27
 
-Merges [`v3-web-style-engine-one-pass.md`](../v3-web-style-engine-one-pass.md)
-with the four reviews in this directory and the owner decisions taken on them.
-Those documents stay in place as provenance:
-
-- [`v3-web-style-engine-one-pass.md`](../v3-web-style-engine-one-pass.md), the
-  design this plan is built on;
-- [`opus-feedback.md`](./opus-feedback.md),
-  [`grok-feedback.md`](./grok-feedback.md),
-  [`gemini-feedback.md`](./gemini-feedback.md), the independent reviews;
-- [`grok-opus-review.md`](./grok-opus-review.md) and
-  [`v3-consolidated-review.md`](./v3-consolidated-review.md), the merges.
+This plan applies the decisions recorded in the [consolidated technical
+review](./v3-consolidated-review.md) to the [one-pass style engine
+design](../v3-web-style-engine-one-pass.md).
 
 Earlier measurement receipts and the behavior inventory remain evidence. Claim
 labels in this document follow the agent contract.

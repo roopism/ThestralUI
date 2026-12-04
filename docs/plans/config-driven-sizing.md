@@ -173,7 +173,7 @@ re-derive them, copy them, so the pixels are identical by construction.
   `af577cefd4 "chore(size): re-record the zero-runtime css baseline"`. If it moves, the
   derivation disagrees with the frozen table and that is a real bug, not a baseline to
   re-record.
-- `code/kitchen-sink/tests/ControlSizes.test.tsx` passes unchanged.
+- `code/test-app/tests/ControlSizes.test.tsx` passes unchanged.
 - a Playwright screenshot of `?test=ControlSizes` before and after, diffed.
 
 Report back at this point if any pixel moved, with which one and by how much.
@@ -250,7 +250,7 @@ Repo prose style: no em-dashes, no "not x, y" constructions, no hype. Comments l
   In this shared checkout both see other agents' uncommitted files; fix only the ones this
   change touched and name the rest in the report.
 - `bun run typecheck`
-- kitchen-sink `bun run test:web`
+- test-app `bun run test:web`
 - the zero-runtime CSS baseline unchanged (or every diff explained)
 - committed on a branch with each step its own coherent one-line conventional commit
   (`feat(core):`, `refactor(ui):`, `docs:`). Do **not** merge to main; `~/thestralui` needs the

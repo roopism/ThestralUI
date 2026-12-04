@@ -30,7 +30,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| tab never lands focus anywhere while noFocus is active | [FocusScopeNoFocus.test.tsx](../../code/kitchen-sink/tests/FocusScopeNoFocus.test.tsx) |
+| tab never lands focus anywhere while noFocus is active | [FocusScopeNoFocus.test.tsx](../../code/test-app/tests/FocusScopeNoFocus.test.tsx) |
 
 ## Tokens
 
@@ -42,4 +42,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [FocusScopeNoFocus.test.tsx](../../code/kitchen-sink/tests/FocusScopeNoFocus.test.tsx)
+- Test — [FocusScopeNoFocus.test.tsx](../../code/test-app/tests/FocusScopeNoFocus.test.tsx)

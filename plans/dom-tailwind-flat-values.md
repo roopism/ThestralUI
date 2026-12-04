@@ -1908,11 +1908,11 @@ family split (url + color in one value) currently requires authoring
    objects into the same IR for the A/B comparison (done, then deleted with
    the legacy parsers per `plans/v3-rip-token-sigil.md`).
 5. Make the compiler emit plain elements, skipping the runtime component
-   path, when every contribution is static. Track the bailout rate on
-   kitchen-sink as a standing metric; the group-workload benchmark gap is the
-   target evidence. The FastList benchmark brought the corpus to 289 use cases
-   on 2026-12-04. The compiler found 2,852 candidates, lowered 2,254,
-   flattened 2,249, and retained 598 (21.0%). All five candidates in the
+   path, when every contribution is static. Track the bailout rate in the
+   test app as a standing metric. The group-workload benchmark gap is the
+   target evidence. The FastList benchmark brought the corpus to 286 use cases
+   on 2026-12-04. The compiler found 1,995 candidates, lowered 1,351,
+   flattened 1,345, and retained 644 (32.3%). All five candidates in the
    new benchmark flattened.
 6. Add compiler diagnostics, canonical formatting, the ESLint rule, and
    language-service completions backed by the same engine.

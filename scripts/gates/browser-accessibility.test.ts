@@ -9,7 +9,7 @@ import { fingerprint } from '../lib/exceptions'
 test('a new browser finding fails the W00 CLI with its engine and target', async () => {
   const repo = resolve(import.meta.dir, '../..')
   const root = await mkdtemp(join(tmpdir(), 'w10-gate-self-test-'))
-  const app = join(root, 'code/kitchen-sink')
+  const app = join(root, 'code/test-app')
   const gates = join(root, 'scripts/gates')
   const gate = 'browser-accessibility'
   try {
@@ -28,7 +28,7 @@ test('a new browser finding fails the W00 CLI with its engine and target', async
       join(app, 'playwright.config.ts'),
       "export default {projects:[{name:'chromium'}]}"
     )
-    const reporter = join(repo, 'code/kitchen-sink/tests/w10/findings.ts')
+    const reporter = join(repo, 'code/test-app/tests/w10/findings.ts')
     await writeFile(
       join(app, 'fixture.spec.ts'),
       `
@@ -73,7 +73,7 @@ test('a new browser finding fails the W00 CLI with its engine and target', async
 test('a reviewed baseline admits only its own findings; a new finding still fails', async () => {
   const repo = resolve(import.meta.dir, '../..')
   const root = await mkdtemp(join(tmpdir(), 'w10-gate-baseline-test-'))
-  const app = join(root, 'code/kitchen-sink')
+  const app = join(root, 'code/test-app')
   const gates = join(root, 'scripts/gates')
   const gate = 'browser-accessibility'
   try {
@@ -93,7 +93,7 @@ test('a reviewed baseline admits only its own findings; a new finding still fail
       join(app, 'playwright.config.ts'),
       "export default {projects:[{name:'chromium'}]}"
     )
-    const reporter = join(repo, 'code/kitchen-sink/tests/w10/findings.ts')
+    const reporter = join(repo, 'code/test-app/tests/w10/findings.ts')
     await writeFile(
       join(app, 'fixture.spec.ts'),
       `

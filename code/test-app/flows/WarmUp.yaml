@@ -1,0 +1,26 @@
+appId: com.thestralui.thestraluitestapp
+tags:
+  - util
+---
+# cold start with clearState to prime Hermes bytecode cache
+# subsequent test launches skip clearState so bytecode cache persists = fast restarts
+- launchApp:
+    clearState: true
+    arguments:
+      RCT_jsLocation: localhost:9034
+
+- tapOn:
+    text: 'Not Now'
+    optional: true
+
+- tapOn:
+    text: http://.*
+    optional: true
+
+- extendedWaitUntil:
+    visible: 'Test App'
+    timeout: 60000
+
+- tapOn:
+    text: 'Home'
+    optional: true

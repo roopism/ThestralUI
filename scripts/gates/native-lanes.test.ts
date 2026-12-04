@@ -16,7 +16,7 @@ import { verifyMaestroArchive } from '../native-lanes/maestro'
 import { proveGateRejection, runCanaryProbe, runFixtureGate } from './self-test'
 import { assertBundleArchives } from '../native-lanes/packed'
 import { sha256File } from '../v3-release-dry-run-lib'
-import { checkRipple, keyboardShown } from '../../code/kitchen-sink/e2e/w12/interaction'
+import { checkRipple, keyboardShown } from '../../code/test-app/e2e/w12/interaction'
 
 test('Maestro rejects a changed selector, malformed flow and wrong app', async () => {
   const fixture = (id: string) =>
@@ -40,7 +40,7 @@ test('Maestro rejects a changed selector, malformed flow and wrong app', async (
 })
 
 test('profile protection fails when its owner is removed or overridden', () => {
-  const file = 'code/kitchen-sink/e2e/android-profiles.json'
+  const file = 'code/test-app/e2e/android-profiles.json'
   const owned = '/' + file + ' @thestralui/maintainers'
   requireProfileOwner(owned, file)
   for (const policy of ['', owned + '\n/' + file + ' @someone', owned + '\n* @someone']) {
@@ -114,7 +114,7 @@ test('missing device, journey, or substituted profile evidence fails the matrix'
       success: true,
       testResults: [
         {
-          name: '/kitchen/e2e/' + name,
+          name: '/testApp/e2e/' + name,
           assertionResults: ids.map((title) => ({ title, status: 'passed' })),
         },
       ],
@@ -165,18 +165,14 @@ test('the W00 runner rejects a stale Maestro selector in a temporary source tree
     await writeFile(
       join(fixture, '.github/CODEOWNERS'),
       [
-        '/code/kitchen-sink/e2e/android-profiles.json',
+        '/code/test-app/e2e/android-profiles.json',
         '/scripts/native-lanes/ios.ts',
         '/scripts/native-lanes/android.ts',
       ]
         .map((file) => file + ' @thestralui/maintainers')
         .join('\n') + '\n'
     )
-    for (const path of [
-      'code/kitchen-sink',
-      'code/demos',
-      'scripts/gates/native-lanes.gate.ts',
-    ]) {
+    for (const path of ['code/test-app', 'scripts/gates/native-lanes.gate.ts']) {
       await symlink(join(process.cwd(), path), join(fixture, path))
     }
     const consumer = 'scripts/native-lanes/consumer'
