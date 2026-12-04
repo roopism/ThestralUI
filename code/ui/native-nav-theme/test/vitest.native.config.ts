@@ -1,4 +1,4 @@
-import config from '../../../packages/vite-plugin-internal/src/vite.config.ts'
+import config from '../../../packages/vite-plugin-internal/src/vite.config'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({

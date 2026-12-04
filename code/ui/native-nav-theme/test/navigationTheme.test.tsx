@@ -31,6 +31,12 @@ const config = createThestralUI({
   settings: { fastSchemeChange: true },
 })
 
+type TestConfig = typeof config
+
+declare module '@thestralui/web' {
+  interface ThestralUICustomConfig extends TestConfig {}
+}
+
 test('maps wrapped and literal semantic tokens to navigation colors', () => {
   const theme = createNativeNavigationTheme(
     {

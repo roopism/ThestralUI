@@ -76,6 +76,7 @@ export function rosterSuites(root = process.cwd()): Suite[] {
         [
           'code/core/core-test',
           'code/ui/components-test',
+          'code/ui/native-nav-theme',
           'code/compiler/static-tests',
           'code/core/monorepo-test',
           'code/ui/text-test',

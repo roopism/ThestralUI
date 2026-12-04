@@ -11829,6 +11829,12 @@
         "TextArea types > TextArea accepts style props",
         "TextArea types > TextArea has rows prop"
       ],
+      "code/ui/native-nav-theme/test/navigationTheme.test.tsx": [
+        "a mounted navigator follows scheme changes and nested palettes",
+        "applies the card, scene, title and control colors to each navigator",
+        "maps wrapped and literal semantic tokens to navigation colors",
+        "resolves the legacy palette and supplies colors for sparse themes"
+      ],
       "code/ui/progress/src/progressTypes.test-d.ts": [
         "Progress size prop > carries the named rungs",
         "Progress size prop > is never any",
