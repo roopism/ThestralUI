@@ -1254,9 +1254,6 @@ export const getSplitStyles: StyleSplitter = (
     process.env.THESTRALUI_TARGET === 'native' ? (undefined as any) : {}
   const classNames: ClassNamesObject = {}
 
-  let hasMedia: boolean | Set<string> = false
-  let pseudoGroups: Set<string> | undefined
-  let mediaGroups: Set<string> | undefined
   // the frontend normalization partitions unclaimed styled-base
   // classes into passthroughClassName (baseStyle holds styles only). they are
   // the base's raw-interop className at the earliest forward position:
@@ -1362,9 +1359,6 @@ export const getSplitStyles: StyleSplitter = (
   const styledContextKeys = styleStaticConfig.styledContextKeys
 
   const styleFrontend = staticConfig.styleFrontend
-  let frontendGroup: boolean | string | undefined
-  let frontendContainer: boolean | string | undefined
-  let frontendContainerType: string | undefined
   const processedProps = props
   // only variant names determine HOC forwarding; their style values resolve
   // in the renderer, so this needs no normalized style snapshot.
@@ -1374,14 +1368,6 @@ export const getSplitStyles: StyleSplitter = (
   const defaultProps = asChild ? styleStaticConfig.defaultProps : undefined
   const asChildExceptStyleLike =
     asChild === 'except-style' || asChild === 'except-style-web'
-  let containerValue: boolean | string | undefined
-  let containerName: string | undefined
-  let containerType: string | undefined
-  if (process.env.THESTRALUI_TARGET === 'web') {
-    containerName = processedProps.containerName
-    containerType = processedProps.containerType
-  }
-
   const stylePassFlags =
     (noSkip ? passNoSkipFlag : 0) |
     (disableExpandShorthands ? passDisableShorthandsFlag : 0) |
@@ -1415,17 +1401,12 @@ export const getSplitStyles: StyleSplitter = (
     elementType,
     className,
     shouldDoClasses,
-    containerValue,
-    containerName,
-    containerType,
-    frontendGroup,
-    frontendContainer,
-    frontendContainerType,
+    undefined,
+    process.env.THESTRALUI_TARGET === 'web' ? processedProps.containerName : undefined,
+    process.env.THESTRALUI_TARGET === 'web' ? processedProps.containerType : undefined,
   ]
   ;(styleState as DirectState).flatPass = pass
 
-  let conditionalStates: Set<string> | null = null
-  let usesSafeArea = false
   // base styles precede call-site props so the last authored contribution wins
   const baseStyle = styleStaticConfig.baseStyle
   const baseVariantProps = styleStaticConfig.baseVariantProps
@@ -1518,12 +1499,12 @@ export const getSplitStyles: StyleSplitter = (
 
   className = pass[passClassName]
   shouldDoClasses = pass[passShouldDoClasses]
-  containerValue = pass[passContainerValue]
-  containerName = pass[passContainerName]
-  containerType = pass[passContainerType]
-  frontendGroup = pass[passFrontendGroup]
-  frontendContainer = pass[passFrontendContainer]
-  frontendContainerType = pass[passFrontendContainerType]
+  const containerValue: boolean | string | undefined = pass[passContainerValue]
+  let containerName: string | undefined = pass[passContainerName]
+  let containerType: string | undefined = pass[passContainerType]
+  const frontendGroup: boolean | string | undefined = pass[passFrontendGroup]
+  const frontendContainer: boolean | string | undefined = pass[passFrontendContainer]
+  const frontendContainerType: string | undefined = pass[passFrontendContainerType]
 
   if (process.env.THESTRALUI_TARGET === 'web' && containerValue) {
     containerName ??= typeof containerValue === 'string' ? containerValue : undefined
@@ -1540,11 +1521,9 @@ export const getSplitStyles: StyleSplitter = (
     time`split-styles-propsend`
   }
 
-  conditionalStates = styleState.flatStateKeys || null
-  usesSafeArea = !!styleState.flatUsesSafeArea
-  hasMedia = styleState.flatMediaKeys?.size ? styleState.flatMediaKeys : false
-  pseudoGroups = styleState.flatGroupKeys?.size ? styleState.flatGroupKeys : undefined
-  mediaGroups = styleState.flatGroupMedia?.size ? styleState.flatGroupMedia : undefined
+  const conditionalStates = styleState.flatStateKeys
+  const usesSafeArea = styleState.flatUsesSafeArea
+  const hasMedia = styleState.flatMediaKeys?.size ? styleState.flatMediaKeys : false
 
   // a platform driver with native pseudo states rides the emitter path: the
   // whole frame completes inline instead of as classes. The frame is neutral,
@@ -1570,8 +1549,12 @@ export const getSplitStyles: StyleSplitter = (
     }
   }
   completeResolvedStyles(styleState)
-  if (styleState.flatGroupKeys?.size) pseudoGroups = styleState.flatGroupKeys
-  if (styleState.flatGroupMedia?.size) mediaGroups = styleState.flatGroupMedia
+  const pseudoGroups = styleState.flatGroupKeys?.size
+    ? styleState.flatGroupKeys
+    : undefined
+  const mediaGroups = styleState.flatGroupMedia?.size
+    ? styleState.flatGroupMedia
+    : undefined
   if (styleProps.isStatic) {
     // A live font scale cannot be folded into a build-time style.
     if (styleState.readRuntimeTextScale) return null
