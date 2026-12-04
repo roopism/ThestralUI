@@ -2,6 +2,10 @@ name: Quality gates
 on: [push, pull_request, merge_group]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   device-measurements:
     uses: ./.github/workflows/gates-w10.yml
@@ -13,14 +17,14 @@ jobs:
       for_aggregate: true
   gates:
     needs: [device-measurements, native-timing]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           fetch-depth: 0
       - uses: ./.github/actions/install
-      - run: bunx --no-install playwright install --with-deps chromium firefox webkit
+      - run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} chromium firefox webkit
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           pattern: w10-targets-${{ github.run_attempt }}-*

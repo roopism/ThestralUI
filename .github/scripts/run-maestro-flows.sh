@@ -18,7 +18,7 @@
 #   SKIP_FLOWS     space-separated basenames to skip; these are util
 #                  sub-flows / warm-ups, not standalone tests
 #                                                            (default: "OpenApp.yaml WarmUp.yaml")
-#   METRO_PID_FILE if the pid in this file is dead, abort    (default: /tmp/metro-pid)
+#   METRO_PID_FILE if the pid in this file is dead, abort    (default: metro-pid in the temporary directory)
 #   FLOW_TIMEOUT   hard timeout (seconds) per flow attempt; a wedged xcuitest
 #                  driver makes `maestro test` hang with no exit, so without it
 #                  the loop never advances and the job sits idle until the
@@ -39,7 +39,8 @@ FLOWS_DIR="${FLOWS_DIR:-./flows}"
 BUNDLE_ID="${BUNDLE_ID:-com.thestralui.thestraluitestapp}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-3}"
 SKIP_FLOWS="${SKIP_FLOWS-OpenApp.yaml WarmUp.yaml}"
-METRO_PID_FILE="${METRO_PID_FILE:-/tmp/metro-pid}"
+metro_temp="${RUNNER_TEMP:-/tmp}"
+METRO_PID_FILE="${METRO_PID_FILE:-$metro_temp/metro-pid}"
 FLOW_TIMEOUT="${FLOW_TIMEOUT:-360}"
 MAESTRO_DEVICE_ID="${MAESTRO_DEVICE_ID:-}"
 MAESTRO_APP_PATH="${MAESTRO_APP_PATH:-}"
@@ -92,7 +93,7 @@ recover_sim() {
   sleep 2
   if ! metro_alive; then
     echo "::error::Metro died during test run — aborting (every retry would fail)"
-    tail -50 /tmp/metro.log 2>/dev/null || true
+    tail -50 "$metro_temp/metro.log" 2>/dev/null || true
     exit 1
   fi
 }

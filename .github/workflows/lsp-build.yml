@@ -67,7 +67,7 @@ concurrency:
 jobs:
   build:
     name: ${{ matrix.pkg }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (startsWith(matrix.os, 'macos-') && vars.MACOS_RUNS_ON || startsWith(matrix.os, 'ubuntu-') && vars.LINUX_RUNS_ON || startsWith(matrix.os, 'windows-') && vars.LINUX_RUNS_ON && vars.WINDOWS_RUNS_ON) || toJSON(matrix.os)) }}
     timeout-minutes: 45
     env:
       CARGO_ZIGBUILD_VERSION: 0.23.0
@@ -125,7 +125,9 @@ jobs:
         if: matrix.zig
         shell: bash
         run: |
-          pip install "ziglang==$ZIGLANG_VERSION"
+          python3 -m venv "$RUNNER_TEMP/lsp-zig"
+          "$RUNNER_TEMP/lsp-zig/bin/pip" install "ziglang==$ZIGLANG_VERSION"
+          echo "$RUNNER_TEMP/lsp-zig/bin" >> "$GITHUB_PATH"
           if ! command -v cargo-zigbuild > /dev/null; then
             cargo install cargo-zigbuild --version "$CARGO_ZIGBUILD_VERSION" --locked
           fi
@@ -243,7 +245,7 @@ jobs:
     name: Publish to GitHub Packages
     if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-latest"') }}
     permissions:
       contents: read
       packages: write

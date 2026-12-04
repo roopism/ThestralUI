@@ -3,6 +3,10 @@ on: [push, pull_request, merge_group]
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   gates:
     uses: ./.github/workflows/gates-template.yml
@@ -11,13 +15,13 @@ jobs:
 
   web:
     needs: gates
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/install
-      - run: bunx playwright install --with-deps chromium firefox webkit
+      - run: bunx playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} chromium firefox webkit
       - run: bun run gates:w12
         env:
           W12_LANE: web
@@ -37,7 +41,7 @@ jobs:
           - profile: low-end
             runner: ubuntu-24.04
             image: system-images;android-36;default;x86_64
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (matrix.profile == 'ios' && vars.MACOS_RUNS_ON && vars.XCODE_26_3_RUNS_ON || matrix.profile != 'ios' && vars.LINUX_RUNS_ON && vars.ANDROID_KVM_RUNS_ON) || toJSON(matrix.runner)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -53,8 +57,10 @@ jobs:
           echo 'DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer' >> "$GITHUB_ENV"
           gem install --user-install cocoapods --version 1.16.2 --no-document
           echo "$(ruby -r rubygems -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
-          brew tap wix/brew
-          brew install applesimutils
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && ! command -v applesimutils >/dev/null; then
+            brew install wix/brew/applesimutils
+          fi
+          command -v applesimutils
       - if: matrix.profile == 'ios'
         run: bunx detox build-framework-cache
         working-directory: code/test-app
@@ -66,7 +72,10 @@ jobs:
           W12_IMAGE: ${{ matrix.image }}
         run: |
           sdkmanager "emulator" "platform-tools" "$W12_IMAGE"
-          sudo chmod 666 /dev/kvm
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
+            sudo chmod 666 /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
       - name: Verify the offline Maestro canaries before boot
         run: |
           curl -fsSL https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.4.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
@@ -93,7 +102,7 @@ jobs:
 
   parity:
     needs: [web, native]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
