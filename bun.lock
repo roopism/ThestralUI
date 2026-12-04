@@ -2921,6 +2921,21 @@
         "react": ">=19",
       },
     },
+    "code/ui/kbd": {
+      "name": "@thestralui/kbd",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/visually-hidden": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/label": {
       "name": "@thestralui/label",
       "version": "3.3.3",
@@ -3787,6 +3802,7 @@
       "version": "4.0.0",
       "dependencies": {
         "@thestralui/config": "workspace:*",
+        "@thestralui/kbd": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "thestralui": "workspace:*",
@@ -5225,6 +5241,8 @@
     "@thestralui/input": ["@thestralui/input@workspace:code/ui/input"],
 
     "@thestralui/is-equal-shallow": ["@thestralui/is-equal-shallow@workspace:code/packages/is-equal-shallow"],
+
+    "@thestralui/kbd": ["@thestralui/kbd@workspace:code/ui/kbd"],
 
     "@thestralui/kitchen-sink": ["@thestralui/kitchen-sink@workspace:code/kitchen-sink"],
 

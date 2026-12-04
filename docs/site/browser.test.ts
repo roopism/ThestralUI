@@ -32,6 +32,15 @@ for (const contract of contracts) {
   })
 }
 
+test('kbd reference renders a shortcut and a literal key', async ({ page }) => {
+  await page.goto('/docs/components/kbd/')
+  const keys = page.locator('#live-example kbd')
+  await expect(keys).toHaveCount(2)
+  await expect(keys.first().locator('[aria-hidden="true"]')).toHaveText(/^(⌘K|Ctrl\+K)$/)
+  await expect.poll(() => keys.first().ariaSnapshot()).toMatch(/(Command|Control) \+ K/)
+  await expect(keys.last()).toHaveText('Escape')
+})
+
 test('desktop navigation filters and opens component pages', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Main' }).getByText('Components').click()

@@ -3058,6 +3058,7 @@
         "group renders its live example",
         "image renders its live example",
         "input renders its live example",
+        "kbd reference renders a shortcut and a literal key",
         "label renders its live example",
         "linear-gradient renders its live example",
         "list-item renders its live example",
@@ -11404,6 +11405,18 @@
         "Input web type prop > should render with type=\"search\"",
         "Input web type prop > should render with type=\"tel\"",
         "Input web type prop > should render with type=\"url\""
+      ],
+      "code/ui/components-test/Kbd.android.test.tsx": [
+        "Android uses Control for the primary modifier on the native text host"
+      ],
+      "code/ui/components-test/Kbd.native.test.tsx": [
+        "iOS displays Command and forwards accessibility props to the native text",
+        "native text resolves scheme, sub-theme and size tokens"
+      ],
+      "code/ui/components-test/Kbd.web.test.tsx": [
+        "an Apple shortcut keeps its key order in RTL and exposes spoken modifier names",
+        "detects the browser keyboard and honors an explicit spoken label",
+        "literal keys use inline keyboard semantics and stay outside the tab order"
       ],
       "code/ui/components-test/ListItem.native.test.tsx": [
         "ListItem native composition > passes root text styles and shorthands to wrapped text",

@@ -8,7 +8,7 @@
     "*.tsx",
     "../../kitchen-sink/src/usecases/CombinedFormScreen.tsx"
   ],
-  "references": [{ "path": "../../demos" }],
+  "references": [{ "path": "../../demos" }, { "path": "../kbd" }],
   "exclude": [
     "types",
     "dist"
