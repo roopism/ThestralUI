@@ -2,9 +2,12 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { mountCase } from './mount-case'
 
 async function setScale(page: Page, property: 'fontSize' | 'zoom', enlarged: boolean) {
-  await page.locator('html').evaluate((el, { property, enlarged }) => {
-    el.style[property] = enlarged ? (property === 'zoom' ? '3.12' : '312%') : ''
-  }, { property, enlarged })
+  await page.locator('html').evaluate(
+    (el, { property, enlarged }) => {
+      el.style[property] = enlarged ? (property === 'zoom' ? '3.571' : '357.1%') : ''
+    },
+    { property, enlarged }
+  )
 }
 
 async function isBelow(first: Locator, next: Locator) {
@@ -18,16 +21,22 @@ async function expectTextFits(label: Locator, frame: Locator, multiline = false)
   const bounds = (await frame.boundingBox())!
   const visibleLabel = (await label.boundingBox())!
   expect(bounds.x).toBeGreaterThanOrEqual(-1)
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(await frame.evaluate(() => innerWidth + 1))
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(
+    await frame.evaluate(() => innerWidth + 1)
+  )
   const lines = await label.evaluate((el) => {
     const range = document.createRange()
     range.selectNodeContents(el)
     return Array.from(range.getClientRects(), (r) => ({
-      x: r.x, y: r.y, width: r.width, height: r.height,
+      x: r.x,
+      y: r.y,
+      width: r.width,
+      height: r.height,
     }))
   })
   expect(lines.length).toBeGreaterThan(0)
-  if (multiline) expect(new Set(lines.map((r) => Math.round(r.y))).size).toBeGreaterThan(1)
+  if (multiline)
+    expect(new Set(lines.map((r) => Math.round(r.y))).size).toBeGreaterThan(1)
   for (const line of lines) {
     expect(line.x).toBeGreaterThanOrEqual(Math.max(visibleLabel.x, bounds.x) - 1)
     expect(line.x + line.width).toBeLessThanOrEqual(
@@ -42,16 +51,22 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await mountCase(page, 'TrailingActionsCase')
   // Exercise a rem-based app theme, including labels created internally by the skin.
-  await page.addStyleTag({ content: 'span { font-size: 1rem !important; line-height: 1.25 !important }' })
+  await page.addStyleTag({
+    content: 'span { font-size: 1rem !important; line-height: 1.25 !important }',
+  })
 })
 
 for (const mode of ['fontSize', 'zoom'] as const) {
-  test(`list and card actions reflow on live AX5 ${mode} and return to a row`, async ({ page }) => {
+  test(`list and card actions reflow on live AX5 ${mode} and return to a row`, async ({
+    page,
+  }) => {
     const trip = page.getByTestId('trip')
     const title = trip.getByText('Review the trip plan with your team')
     const subtitle = trip.getByText('See every place on the map')
     const edit = trip.getByRole('button', { name: 'Edit' })
     const footer = page.getByTestId('footer')
+    const header = page.getByTestId('header')
+    const review = header.getByRole('button', { name: 'Review' })
     const draft = footer.getByRole('button', { name: 'Keep draft' })
     const send = footer.getByRole('button', { name: 'Send plan' })
     await expect(trip).toBeVisible()
@@ -63,8 +78,24 @@ for (const mode of ['fontSize', 'zoom'] as const) {
     await expect.poll(() => isBelow(draft, send)).toBe(true)
     await expectTextFits(title, trip, true)
     await expectTextFits(subtitle, trip)
+    await expectTextFits(
+      header.getByText('Review the trip plan with your team'),
+      header,
+      true
+    )
+    await expect
+      .poll(() =>
+        isBelow(header.getByText('Review the trip plan with your team'), review)
+      )
+      .toBe(true)
+    await review.click()
+    await expect(page.getByTestId('result')).toHaveText('Reviewed')
     const composed = page.getByTestId('composed')
-    await expectTextFits(composed.getByText('Read the trip plan with the group'), composed, true)
+    await expectTextFits(
+      composed.getByText('Read the trip plan with the group'),
+      composed,
+      true
+    )
     await edit.click()
     await expect(page.getByTestId('result')).toHaveText('Edited')
     await send.click()
@@ -75,7 +106,9 @@ for (const mode of ['fontSize', 'zoom'] as const) {
   })
 }
 
-test('horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5', async ({ page }) => {
+test('horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5', async ({
+  page,
+}) => {
   const tabs = page.getByRole('tablist')
   const first = tabs.getByRole('tab', { name: 'Trip plan' })
   const saved = tabs.getByRole('tab', { name: 'Saved' })
@@ -111,26 +144,69 @@ test('horizontal tabs and a custom select retain their labels, selection and key
   }
 })
 
-test('both actions on a live toast fit at AX5 and respond after scale changes', async ({ page }) => {
-  const show = page.getByRole('button', { name: 'Show toast' })
-  const keep = page.getByRole('button', { name: 'Keep my draft' })
-  const share = page.getByRole('button', { name: 'Send the trip plan' })
-  await show.click()
-  await expect(keep).toBeVisible()
-  await expect(share).toBeVisible()
-  await expect.poll(() => isBelow(keep, share)).toBe(false)
-  await setScale(page, 'fontSize', true)
-  await expect.poll(() => isBelow(keep, share)).toBe(true)
-  for (const button of [keep, share]) {
-    await expectTextFits(button.locator('span'), button)
+test('the menubar wraps triggers at AX5 and keeps its arrow key order', async ({
+  page,
+}) => {
+  const group = page.getByRole('menubar')
+  const edit = group.getByText('Edit plan')
+  const map = group.getByText('View map')
+  const trigger = group.locator('[tabindex]').first()
+  await trigger.focus()
+  for (const enlarged of [false, true, false]) {
+    await setScale(page, 'fontSize', enlarged)
+    await expect.poll(() => isBelow(edit, map)).toBe(enlarged)
+    await expect(trigger).toBeFocused()
   }
-  await keep.click()
-  await expect(page.getByTestId('result')).toHaveText('Kept')
-  await expect(keep).toBeHidden()
-  await show.click()
-  await expect.poll(() => isBelow(keep, share)).toBe(true)
-  await setScale(page, 'fontSize', false)
-  await expect.poll(() => isBelow(keep, share)).toBe(false)
-  await share.click()
-  await expect(page.getByTestId('result')).toHaveText('Shared')
+  await page.keyboard.press('ArrowRight')
+  await expect(group.locator('[tabindex]').last()).toBeFocused()
 })
+
+test('horizontal toggles fit their AX5 labels and retain selection when text size changes', async ({
+  page,
+}) => {
+  const group = page.getByTestId('toggles')
+  const bus = group.getByRole('button', { name: 'Bus routes' })
+  const bike = group.getByRole('button', { name: 'Bike paths' })
+  await setScale(page, 'fontSize', true)
+  await expect.poll(() => isBelow(bus, bike)).toBe(true)
+  for (const item of [bus, bike]) await expectTextFits(item.locator('span'), item)
+  await bike.click()
+  await expect(bike).toHaveAttribute('aria-pressed', 'true')
+  await setScale(page, 'fontSize', false)
+  await expect.poll(() => isBelow(bus, bike)).toBe(false)
+  await expect(bike).toHaveAttribute('aria-pressed', 'true')
+})
+
+for (const placement of ['default', 'center']) {
+  test(`toast actions fit at AX5 and respond after scale changes in the ${placement} viewport`, async ({
+    page,
+  }) => {
+    if (placement === 'center')
+      await page.getByRole('button', { name: 'Center notifications' }).click()
+    const show = page.getByRole('button', { name: 'Show toast' })
+    const keep = page.getByRole('button', { name: 'Keep my draft' })
+    const share = page.getByRole('button', { name: 'Send the trip plan' })
+    await show.click()
+    await expect(keep).toBeVisible()
+    await expect(share).toBeVisible()
+    await expect.poll(() => isBelow(keep, share)).toBe(false)
+    await setScale(page, 'fontSize', true)
+    await expect.poll(() => isBelow(keep, share)).toBe(true)
+    await expectTextFits(
+      page.getByText('Trip saved'),
+      page.getByRole('status').filter({ has: keep })
+    )
+    for (const button of [keep, share]) {
+      await expectTextFits(button.locator('span'), button)
+    }
+    await keep.click()
+    await expect(page.getByTestId('result')).toHaveText('Kept')
+    await expect(keep).toBeHidden()
+    await show.click()
+    await expect.poll(() => isBelow(keep, share)).toBe(true)
+    await setScale(page, 'fontSize', false)
+    await expect.poll(() => isBelow(keep, share)).toBe(false)
+    await share.click()
+    await expect(page.getByTestId('result')).toHaveText('Shared')
+  })
+}

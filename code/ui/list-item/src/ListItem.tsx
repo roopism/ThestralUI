@@ -80,7 +80,14 @@ const ListItemTextFrame = styled(SizableText, {
 
 export const ListItemText = createStyledHOC(ListItemTextFrame, (props, ref) => {
   const stacked = useAccessibleLayout()
-  return <ListItemTextFrame ellipsis={!stacked} {...props} ref={ref} />
+  const compact = props.ellipsis ?? !stacked
+  return (
+    <ListItemTextFrame
+      numberOfLines={compact === true ? 1 : undefined}
+      {...props}
+      ref={ref}
+    />
+  )
 })
 
 export const ListItemSubtitle = styled(ListItemText, {

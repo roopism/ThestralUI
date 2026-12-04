@@ -1,3 +1,5 @@
+'use client'
+
 // Styled Select = the unstyled @thestralui/ui Select behavior primitive + the
 // default v2-look skin, layered here in `thestralui`. Single skin definition; the
 // shadcn registry item is generated from this file. Default chevron/check icons
@@ -10,6 +12,7 @@
 import {
   type ComponentSize,
   createStyledContext,
+  createStyledHOC,
   type GetProps,
   styled,
   withStaticProperties,
@@ -22,6 +25,7 @@ import {
   type SelectScopedProps,
 } from '@thestralui/select'
 import { SizableText } from '@thestralui/text'
+import { createContext, useContext } from 'react'
 
 const IconGlyph = styled(SizableText, {
   displayName: 'SelectIconGlyph',
@@ -49,12 +53,13 @@ const Check = ({ size = 14 }: { size?: number }) => (
 
 export type SelectSize = ComponentSize | boolean
 
-const SelectContext = createStyledContext<{ size?: SelectSize; truncateLabel: boolean }>({
-  size: 'md',
-  truncateLabel: true,
-})
+const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
+const SelectCompactLabelContext = createContext(true)
 
-const truncateLabel = { true: { ellipsis: true } } as const
+function useSelectLabelLines(ellipsis: GetProps<typeof SelectBehavior.Value>['ellipsis']) {
+  const compact = useContext(SelectCompactLabelContext)
+  return (ellipsis ?? compact) === true ? 1 : undefined
+}
 
 const selectFrameSize = {
   xs: { paddingInline: '2', paddingBlock: '1', borderRadius: 'sm', gap: '1' },
@@ -191,18 +196,22 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
   defaultVariants: { size: 'md' },
 })
 
-export const SelectValue = styled(SelectBehavior.Value, {
+const SelectValueFrame = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
   color: 'color',
   variants: {
-    truncateLabel,
     size: {
       ...selectTextSize,
       true: selectTextSize.md,
     },
   } as const,
   defaultVariants: { size: 'md' },
+})
+
+export const SelectValue = createStyledHOC(SelectValueFrame, (props, ref) => {
+  const lines = useSelectLabelLines(props.ellipsis)
+  return <SelectValueFrame numberOfLines={lines} {...props} ref={ref} />
 })
 
 export const SelectIcon = styled(SelectBehavior.Icon, {
@@ -257,19 +266,23 @@ export const SelectItem = styled(SelectBehavior.Item, {
   defaultVariants: { size: 'md' },
 })
 
-export const SelectItemText = styled(SelectBehavior.ItemText, {
+const SelectItemTextFrame = styled(SelectBehavior.ItemText, {
   context: SelectContext,
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
   variants: {
-    truncateLabel,
     size: {
       ...selectTextSize,
       true: selectTextSize.md,
     },
   } as const,
   defaultVariants: { size: 'md' },
+})
+
+export const SelectItemText = createStyledHOC(SelectItemTextFrame, (props, ref) => {
+  const lines = useSelectLabelLines(props.ellipsis)
+  return <SelectItemTextFrame numberOfLines={lines} {...props} ref={ref} />
 })
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {
@@ -336,8 +349,10 @@ export function SelectRoot<
   const accessibleLayout = useAccessibleLayout()
   return (
     <SelectNativeComponentContext.Provider value={SelectNative}>
-      <SelectContext.Provider size={size} truncateLabel={!accessibleLayout}>
-        <SelectBehavior.Root<Value, Multiple> size={size} {...props} />
+      <SelectContext.Provider size={size}>
+        <SelectCompactLabelContext.Provider value={!accessibleLayout}>
+          <SelectBehavior.Root<Value, Multiple> size={size} {...props} />
+        </SelectCompactLabelContext.Provider>
       </SelectContext.Provider>
     </SelectNativeComponentContext.Provider>
   )

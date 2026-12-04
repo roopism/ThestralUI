@@ -69,7 +69,6 @@ export const ToastActionFrame = styled(XStack, {
   cursor: 'pointer',
   minHeight: 24,
   maxWidth: '100%',
-  flexDirection: 'column',
 })
 
 /* -------------------------------------------------------------------------------------------------

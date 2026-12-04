@@ -273,8 +273,8 @@ export const TabsTab = createStyledHOC(
           {...tabA11yProps}
           theme={isSelected ? (activeTheme ?? null) : null}
           {...groupItemProps}
+          {...(context.wrap && { flexBasis: 'auto', maxWidth: '100%' })}
           {...triggerProps}
-          {...(context.wrap && { flexBasis: triggerProps.flexBasis ?? 'auto', maxWidth: triggerProps.maxWidth ?? '100%' })}
           // after triggerProps so active styles beat base styles from styled() skins
           style={[triggerProps.style, isSelected && activeStyle]}
           ref={composeRefs(forwardedRef, triggerRef)}

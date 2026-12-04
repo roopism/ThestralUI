@@ -1,12 +1,27 @@
 import { defaultConfig } from '@thestralui/config/v6'
 import { createThestralUI, ThestralUIProvider } from '@thestralui/core'
+import { pressEvent } from '@thestralui/fake-react-native/pressEvent'
+import { Menu } from '@thestralui/menu'
+import { Toast as UnstyledToast } from '@thestralui/toast'
 import { createContext, useContext, type ReactElement } from 'react'
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer'
-import { Adapt, Button, Card, ListItem, Select, Tabs, Toast, toast } from 'thestralui'
+import {
+  Adapt,
+  Button,
+  Card,
+  ListItem,
+  Select,
+  Tabs,
+  Text,
+  Toast,
+  ToggleGroup,
+  toast,
+} from 'thestralui'
 import { afterEach, expect, test, vi } from 'vitest'
 
-// React Native's iOS multiplier for UIContentSizeCategoryAccessibilityExtraExtraExtraLarge.
+// iOS multipliers from React Native's RCTFontSizeMultiplier.
 const ax5 = 3.571
+const axScales = [1.786, 2.143, 2.643, 3.143, ax5]
 const fontScale = createContext(1)
 vi.mock('react-native', async (load) => {
   const rn = await load<typeof import('react-native')>()
@@ -49,7 +64,9 @@ function host(id: string) {
 }
 
 function label(text: string) {
-  return tree.root.find((node) => node.type === 'Text' && node.props.children === text)
+  return tree.root.find(
+    (node) => (node.type as string) === 'Text' && node.props.children === text
+  )
 }
 
 function parentHost(node: ReactTestInstance) {
@@ -175,59 +192,145 @@ test('horizontal tabs wrap at AX5 while vertical tabs and caller dimensions stay
   }
 })
 
-test('expanded toast offsets follow measured AX5 content and both action labels can grow', async () => {
+test('menu triggers wrap at AX1 through AX5 and respect explicit layout', async () => {
   const setScale = await mount(
-    <Toast
-      toasterId="reflow"
-      expand
-      reducedMotion
-      closeButton
-      duration={Infinity}
-      gap={8}
-      toastHeight={56}
-      position="top-center"
-    >
-      <Toast.Viewport portalToRoot={false}>
-        <Toast.List />
-      </Toast.Viewport>
-    </Toast>
+    <>
+      <Menu.TriggerGroup testID="menu">
+        <Button>Account settings</Button>
+        <Button>Notification preferences</Button>
+      </Menu.TriggerGroup>
+      <Menu.TriggerGroup testID="compact-menu" flexWrap="nowrap" />
+    </>
   )
-  await act(async () => {
-    toast('Last in stack', { toasterId: 'reflow' })
-    toast('Middle of stack', { toasterId: 'reflow' })
-    toast('Front of stack', {
-      toasterId: 'reflow',
-      action: { label: 'Send the trip plan' },
-      cancel: { label: 'Keep my draft' },
-    })
-  })
-  const card = (title: string) => {
-    let node = label(title)
-    while (node.props.role !== 'status') node = parentHost(node)
-    return node
+  for (const scale of [1, 1.353, ...axScales, 1]) {
+    await setScale(scale)
+    const menu = host('menu')
+    expect(style(menu).flexWrap).toBe(axScales.includes(scale) ? 'wrap' : 'nowrap')
+    expect(style(host('compact-menu')).flexWrap).toBe('nowrap')
+    expect(menu.props.role).toBe('menubar')
   }
-  const offset = (title: string) => {
-    let node = parentHost(card(title))
-    while (style(node).position !== 'absolute') node = parentHost(node)
-    return style(node).transform.find(
-      (entry: { translateY?: number }) => entry.translateY !== undefined
-    ).translateY
-  }
+})
+
+test('a row of labeled toggles wraps at AX5 and keeps its selection when text size returns to standard', async () => {
+  const onValueChange = vi.fn()
+  const setScale = await mount(
+    <>
+      <ToggleGroup
+        testID="row"
+        type="multiple"
+        flexDirection="row"
+        onValueChange={onValueChange}
+      >
+        <ToggleGroup.Item testID="bus" value="bus" size="sm">
+          <Text>Bus routes through the old port</Text>
+        </ToggleGroup.Item>
+        <ToggleGroup.Item testID="bike" value="bike" width={90} height={64}>
+          <Text>Bike paths</Text>
+        </ToggleGroup.Item>
+      </ToggleGroup>
+      <ToggleGroup
+        testID="vertical-toggles"
+        type="multiple"
+        orientation="vertical"
+        flexDirection="column"
+      />
+    </>
+  )
   for (const scale of [1, ax5, 1]) {
     await setScale(scale)
     const enlarged = scale === ax5
-    const action = parentHost(label('Send the trip plan'))
-    const cancel = parentHost(label('Keep my draft'))
-    expect(parentHost(action)).toBe(parentHost(cancel))
-    expect(style(parentHost(action)).flexDirection).toBe(enlarged ? 'column' : 'row')
+    expect(style(host('row')).flexWrap === 'wrap').toBe(enlarged)
+    expect(style(host('vertical-toggles')).flexWrap).not.toBe('wrap')
+    expect(style(host('bike'))).toMatchObject({ width: 90, height: 64 })
+    const button = host('bus')
     if (enlarged) {
-      for (const button of [action, cancel]) expect(style(button).height).toBeUndefined()
+      expect(typeof style(button).width).not.toBe('number')
+      expect(typeof style(button).height).not.toBe('number')
+      await act(async () => button.props.onClick(pressEvent()))
+      expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['bus'])
+    } else {
+      expect(style(button)).toMatchObject({ width: 34, height: 34 })
     }
-    await act(async () => {
-      card('Front of stack').props.onLayout({ nativeEvent: { layout: { height: 190 } } })
-      card('Middle of stack').props.onLayout({ nativeEvent: { layout: { height: 230 } } })
-    })
-    expect(offset('Middle of stack')).toBe(enlarged ? 198 : 64)
-    expect(offset('Last in stack')).toBe(enlarged ? 436 : 128)
   }
+  expect(host('bus').props['aria-pressed']).toBe(true)
 })
+
+test.each([
+  ['styled', Toast],
+  ['unstyled', UnstyledToast],
+] as const)(
+  '%s toast offsets follow measured AX5 content and action labels can grow',
+  async (_name, Notification) => {
+    const setScale = await mount(
+      <Notification
+        toasterId="reflow"
+        expand
+        reducedMotion
+        closeButton
+        duration={Infinity}
+        gap={8}
+        toastHeight={56}
+        position="top-center"
+      >
+        <Notification.Viewport portalToRoot={false}>
+          <Notification.List />
+        </Notification.Viewport>
+      </Notification>
+    )
+    await act(async () => {
+      toast('Last in stack', { toasterId: 'reflow' })
+      toast('Middle of stack', { toasterId: 'reflow' })
+      toast('Front of stack', {
+        toasterId: 'reflow',
+        action: { label: 'Send the trip plan' },
+        cancel: { label: 'Keep my draft' },
+      })
+    })
+    const card = (title: string) => {
+      let node = label(title)
+      while (node.props.role !== 'status') node = parentHost(node)
+      return node
+    }
+    const offset = (title: string) => {
+      let node = parentHost(card(title))
+      while (style(node).position !== 'absolute') node = parentHost(node)
+      return style(node).transform.find(
+        (entry: { translateY?: number }) => entry.translateY !== undefined
+      ).translateY
+    }
+    for (const scale of [1, ax5, 1]) {
+      await setScale(scale)
+      const enlarged = scale === ax5
+      const action = parentHost(label('Send the trip plan'))
+      const cancel = parentHost(label('Keep my draft'))
+      const body = parentHost(parentHost(label('Front of stack')))
+      const close = body.find(
+        (node) =>
+          typeof node.type === 'string' &&
+          node.props['aria-label'] === 'Close toast' &&
+          typeof node.props.onClick === 'function'
+      )
+      expect(style(body).flexDirection).toBe(enlarged ? 'column' : 'row')
+      expect(parentHost(close)).toBe(body)
+      expect(parentHost(action)).toBe(parentHost(cancel))
+      expect(style(parentHost(action)).flexDirection).toBe(enlarged ? 'column' : 'row')
+      if (enlarged) {
+        for (const button of [action, cancel])
+          expect(style(button).height).toBeUndefined()
+        expect(style(label('Send the trip plan')).flexShrink).toBe(1)
+        expect(style(label('Keep my draft')).flexShrink).toBe(1)
+        expect(style(close).height).toBeUndefined()
+      }
+      await act(async () => {
+        card('Front of stack').props.onLayout({
+          nativeEvent: { layout: { height: 190 } },
+        })
+        card('Middle of stack').props.onLayout({
+          nativeEvent: { layout: { height: 230 } },
+        })
+      })
+      expect(offset('Middle of stack')).toBe(enlarged ? 198 : 64)
+      expect(offset('Last in stack')).toBe(enlarged ? 436 : 128)
+    }
+  }
+)

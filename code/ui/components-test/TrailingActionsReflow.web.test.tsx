@@ -14,11 +14,14 @@ const config = createThestralUI(defaultConfig)
 afterEach(() => vi.unstubAllGlobals())
 
 test('mounted controls switch layout at AX5, retain their actions and restore the default layout', async () => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  })
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  )
   Element.prototype.scrollIntoView ??= () => {}
   const root = document.documentElement
   const originalFontSize = root.style.fontSize
@@ -29,6 +32,8 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
   )
   const trip = view.getByTestId('trip')
   const tabs = view.getByRole('tablist')
+  const toggles = view.getByTestId('toggles')
+  const bike = within(toggles).getByRole('button', { name: 'Bike paths' })
   const trigger = view.getByRole('combobox')
   const result = view.getByTestId('result')
   const showToast = view.getByRole('button', { name: 'Show toast' })
@@ -45,6 +50,7 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
           expect(getComputedStyle(frame).flexDirection).toBe(direction)
         }
         expect(getComputedStyle(tabs).flexWrap === 'wrap').toBe(enlarged)
+        expect(getComputedStyle(toggles).flexWrap === 'wrap').toBe(enlarged)
         for (const label of [
           within(trip).getByText(title),
           within(trip).getByText(subtitle),
@@ -54,14 +60,18 @@ test('mounted controls switch layout at AX5, retain their actions and restore th
           expect(getComputedStyle(label).whiteSpace === 'nowrap').toBe(!enlarged)
         }
       })
+      if (enlarged) fireEvent.click(bike)
       expect(view.getByTestId('chevron')).toBeVisible()
       fireEvent.keyDown(trigger, { key: 'Enter' })
       const option = await view.findByRole('option', { name: region })
       expect(view.getByTestId('selected')).toBeVisible()
-      expect(getComputedStyle(within(option).getByText(region)).whiteSpace === 'nowrap').toBe(!enlarged)
+      expect(
+        getComputedStyle(within(option).getByText(region)).whiteSpace === 'nowrap'
+      ).toBe(!enlarged)
       fireEvent.keyDown(option, { key: 'Enter' })
       await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'))
     }
+    expect(bike).toHaveAttribute('aria-pressed', 'true')
     fireEvent.click(within(trip).getByRole('button', { name: 'Edit' }))
     expect(result).toHaveTextContent('Edited')
     fireEvent.click(view.getByRole('button', { name: 'Send plan' }))

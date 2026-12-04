@@ -104,7 +104,11 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
         {description ? <ToastDescription>{description}</ToastDescription> : null}
 
         {t.action || t.cancel ? (
-          <XStack flexDirection={accessibleLayout ? 'column' : 'row'} gap="2" marginTop="2">
+          <XStack
+            flexDirection={accessibleLayout ? 'column' : 'row'}
+            gap="2"
+            marginTop="2"
+          >
             {t.cancel ? (
               <ToastAction
                 backgroundColor="transparent"
@@ -113,7 +117,7 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
                   handleClose()
                 }}
               >
-                <SizableText size="2" color="color-11">
+                <SizableText size="2" flexShrink={1} color="color-11">
                   {t.cancel.label}
                 </SizableText>
               </ToastAction>
@@ -128,7 +132,7 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
                   }
                 }}
               >
-                <SizableText size="2" fontWeight="600" color="background">
+                <SizableText size="2" flexShrink={1} fontWeight="600" color="background">
                   {t.action.label}
                 </SizableText>
               </ToastAction>

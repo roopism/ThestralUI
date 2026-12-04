@@ -1,5 +1,17 @@
 import { useState } from 'react'
-import { Button, Card, ListItem, Select, Tabs, Text, Toast, YStack, toast } from 'thestralui'
+import { Menu } from '@thestralui/menu'
+import {
+  Button,
+  Card,
+  ListItem,
+  Select,
+  Tabs,
+  Text,
+  Toast,
+  ToggleGroup,
+  YStack,
+  toast,
+} from 'thestralui'
 
 export const title = 'Review the trip plan with your team'
 export const subtitle = 'See every place on the map'
@@ -7,6 +19,7 @@ export const region = 'The bay and the hills near the old port'
 
 export default function TrailingActionsCase() {
   const [result, setResult] = useState('')
+  const [centerToast, setCenterToast] = useState(false)
   return (
     <YStack gap="2">
       <ListItem
@@ -20,6 +33,10 @@ export default function TrailingActionsCase() {
         <Text>More</Text>
       </ListItem>
       <Card>
+        <Card.Header testID="header">
+          <Text>{title}</Text>
+          <Button onPress={() => setResult('Reviewed')}>Review</Button>
+        </Card.Header>
         <Card.Footer testID="footer">
           <Button onPress={() => setResult('Draft saved')}>Keep draft</Button>
           <Button onPress={() => setResult('Sent')}>Send plan</Button>
@@ -34,6 +51,18 @@ export default function TrailingActionsCase() {
           ))}
         </Tabs.List>
       </Tabs>
+      <ToggleGroup
+        type="multiple"
+        orientation="horizontal"
+        flexDirection="row"
+        testID="toggles"
+      >
+        {['Bus routes', 'Bike paths'].map((label) => (
+          <ToggleGroup.Item key={label} value={label}>
+            <Text>{label}</Text>
+          </ToggleGroup.Item>
+        ))}
+      </ToggleGroup>
       <Select defaultValue="bay">
         <Select.Trigger testID="trigger">
           <Select.Value testID="value" />
@@ -51,7 +80,21 @@ export default function TrailingActionsCase() {
           </Select.Viewport>
         </Select.Content>
       </Select>
-      <Toast closeButton duration={Infinity} position="top-center">
+      <Menu>
+        <Menu.TriggerGroup>
+          {['Edit plan', 'View map'].map((label) => (
+            <Menu.Trigger key={label} asChild>
+              <Button>{label}</Button>
+            </Menu.Trigger>
+          ))}
+        </Menu.TriggerGroup>
+      </Menu>
+      <Button onPress={() => setCenterToast(true)}>Center notifications</Button>
+      <Toast
+        closeButton
+        duration={Infinity}
+        position={centerToast ? 'top-center' : undefined}
+      >
         <Button
           onPress={() =>
             toast('Trip saved', {

@@ -16,6 +16,7 @@ import {
   type MenuSubTriggerProps as BaseMenuSubTriggerProps,
   createBaseMenu,
 } from '@thestralui/create-menu'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { usePopperContextSlow } from '@thestralui/popper'
 import { needsPortalRepropagation } from '@thestralui/portal'
 import { ScrollView, type ScrollViewProps } from '@thestralui/scroll-view'
@@ -78,6 +79,7 @@ const TriggerGroupContext = React.createContext<TriggerGroupContextValue | null>
 const MenuTriggerGroup = createStyledHOC(
   View,
   ({ children, dir = 'ltr', ...props }: MenuTriggerGroupProps, forwardedRef) => {
+    const wrap = useAccessibleLayout()
     const entries = React.useRef(new Map<string, TriggerGroupEntry>())
     const active = React.useRef<TriggerGroupEntry | null>(null)
     const [tabStopId, setTabStopId] = React.useState<string | null>(null)
@@ -150,6 +152,7 @@ const MenuTriggerGroup = createStyledHOC(
       <TriggerGroupContext.Provider value={value}>
         <View
           flexDirection="row"
+          flexWrap={wrap ? 'wrap' : 'nowrap'}
           role="menubar"
           {...props}
           {...(isWeb && { dir })}

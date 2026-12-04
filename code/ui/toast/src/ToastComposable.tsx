@@ -598,6 +598,11 @@ const ToastViewport = createStyledHOC(
         aria-live="polite"
         {...edgeProps}
         {...sideProps}
+        {...(isWeb &&
+          ctx.accessibleLayout &&
+          xPosition !== 'center' && {
+            maxWidth: `calc(100% - ${(offsetObj.left ?? defaultOffset) + (offsetObj.right ?? defaultOffset)}px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))`,
+          })}
         {...(centerStyle ? { style: centerStyle } : null)}
         data-y-position={yPosition}
         data-x-position={xPosition}
@@ -788,7 +793,11 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
         {description && <ToastDescription>{description}</ToastDescription>}
 
         {(toast.action || toast.cancel) && (
-          <XStack flexDirection={ctx.accessibleLayout ? 'column' : 'row'} gap="2" marginTop="2">
+          <XStack
+            flexDirection={ctx.accessibleLayout ? 'column' : 'row'}
+            gap="2"
+            marginTop="2"
+          >
             {toast.cancel && (
               <ToastActionFrame
                 onPress={(e: any) => {
@@ -796,7 +805,9 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   handleClose()
                 }}
               >
-                <SizableText size="2">{toast.cancel.label}</SizableText>
+                <SizableText size="2" flexShrink={1}>
+                  {toast.cancel.label}
+                </SizableText>
               </ToastActionFrame>
             )}
             {toast.action && (
@@ -808,7 +819,9 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   }
                 }}
               >
-                <SizableText size="2">{toast.action.label}</SizableText>
+                <SizableText size="2" flexShrink={1}>
+                  {toast.action.label}
+                </SizableText>
               </ToastActionFrame>
             )}
           </XStack>
