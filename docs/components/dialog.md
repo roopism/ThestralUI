@@ -41,7 +41,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts) |
+| live-publishes adapted Dialog prop updates without remounting content | [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts) |
 
 ## Tokens
 
@@ -53,5 +53,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [DialogDemo.tsx](../../code/demos/src/DialogDemo.tsx)
-- Test — [DialogSheetAdaptHandoff.test.ts](../../code/kitchen-sink/e2e/DialogSheetAdaptHandoff.test.ts)
+- Fixture — [DialogFixture.tsx](../../code/test-app/src/families/DialogFixture.tsx)
+- Test — [DialogSheetAdaptHandoff.test.ts](../../code/test-app/e2e/DialogSheetAdaptHandoff.test.ts)

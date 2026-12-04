@@ -30,7 +30,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| Surface: nothing on by default, facets opt-in, level re-binds the theme | [Surface.test.tsx](../../code/kitchen-sink/tests/Surface.test.tsx) |
+| Surface: nothing on by default, facets opt-in, level re-binds the theme | [Surface.test.tsx](../../code/test-app/tests/Surface.test.tsx) |
 
 ## Tokens
 
@@ -42,4 +42,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [Surface.test.tsx](../../code/kitchen-sink/tests/Surface.test.tsx)
+- Test — [Surface.test.tsx](../../code/test-app/tests/Surface.test.tsx)

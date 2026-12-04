@@ -62,7 +62,7 @@ seven tests with one expected skip.
 cd code/core/web
 bun run build
 
-cd ../../kitchen-sink
+cd ../../test-app
 NODE_ENV=test THESTRALUI_TEST_ANIMATION_DRIVER=css npx playwright test tests/AnimatePresenceEnterExit.animated.test.tsx tests/AnimationBehavior.animated.test.tsx tests/AnimationsWithMediaQueries.animated.test.tsx tests/ExitTimingCheck.animated.test.ts tests/PopoverHoverableScoped.animated.test.tsx tests/Progress.animated.test.tsx tests/PseudoTransition.animated.test.tsx tests/StyledButtonVariantPseudoMerge.animated.test.tsx tests/TabHoverAnimation.animated.test.tsx tests/TabHoverPositionSmooth.animated.test.tsx tests/TooltipAnimation.animated.test.tsx tests/TooltipToolbarRow.animated.test.tsx --project=animated-css --workers=1 --retries=0
 ```
 

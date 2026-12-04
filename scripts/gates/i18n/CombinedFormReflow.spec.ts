@@ -8,7 +8,7 @@ const titles = {
   de: 'Möchten Sie die Einstellungen für den wöchentlichen Versand Ihrer persönlichen Benachrichtigungen speichern?',
 }
 
-// The W11 reflow runner mounts browser bundles directly, without a kitchen-sink server.
+// The W11 reflow runner mounts browser bundles directly, without a test-app server.
 const { outputFiles } = buildSync({
   stdin: {
     contents: `
@@ -26,7 +26,7 @@ const { outputFiles } = buildSync({
         </ThestralUIProvider>
       )
     `,
-    resolveDir: resolve(__dirname, '../../../code/kitchen-sink/src/usecases'),
+    resolveDir: resolve(__dirname, '../../../code/test-app/src/usecases'),
     loader: 'tsx',
   },
   bundle: true,
