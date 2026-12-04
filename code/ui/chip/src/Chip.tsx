@@ -1,0 +1,240 @@
+import {
+  composeEventHandlers,
+  createRefComponent,
+  isWeb,
+  resolveSizing,
+  styled,
+  Text,
+  useComposedRefs,
+  View,
+  type ComponentSize,
+  type GetProps,
+  type ThestralUIElement,
+} from '@thestralui/core'
+import { RovingFocusGroup } from '@thestralui/roving-focus'
+import { useControllableState } from '@thestralui/use-controllable-state'
+import * as React from 'react'
+import { TagGroupContext } from './TagGroup'
+
+export type ChipProps = Omit<GetProps<typeof View>, 'size' | 'dir'> & {
+  /** A unique, nonempty value identifies this chip in a TagGroup. */
+  value?: string
+  selected?: boolean
+  defaultSelected?: boolean
+  onSelectedChange?: (selected: boolean) => void
+  onRemove?: () => void
+  removeLabel?: string
+  icon?: React.ReactNode
+  size?: ComponentSize
+  dir?: 'ltr' | 'rtl'
+}
+
+const Surface = styled(View, {
+  displayName: 'ChipSurface',
+  flexDirection: 'row',
+  alignItems: 'stretch',
+  maxWidth: '100%',
+  borderWidth: 1,
+  borderStyle: 'solid',
+  backgroundColor: 'background',
+  borderColor: 'border-color',
+  variants: {
+    selected: {
+      true: { backgroundColor: 'background-press', borderColor: 'color' },
+    },
+    disabled: { true: { opacity: 0.5 } },
+  } as const,
+})
+
+const Action = styled(View, {
+  displayName: 'ChipAction',
+  render: 'button',
+  role: 'button',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexDirection: 'row',
+  flexShrink: 1,
+  cursor: 'web:pointer',
+  backgroundColor: 'transparent hover:background-hover press:background-press',
+  outlineColor: 'focus-visible:outline-color',
+  outlineWidth: 'focus-visible:2px',
+  outlineStyle: 'focus-visible:solid',
+})
+
+const Label = styled(Text, {
+  displayName: 'ChipLabel',
+  color: 'color',
+  userSelect: 'none',
+  flexShrink: 1,
+})
+
+export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
+  function Chip(props, forwardedRef) {
+    const {
+      value,
+      selected: selectedProp,
+      defaultSelected = false,
+      onSelectedChange,
+      onRemove,
+      removeLabel,
+      icon,
+      size,
+      dir,
+      theme,
+      accessibilityLabel,
+      accessibilityState,
+      'aria-label': ariaLabel,
+      disabled: disabledProp,
+      children,
+      onPress,
+      onKeyDown,
+      ...actionProps
+    } = props
+    const context = React.useContext(TagGroupContext)
+    const group = value !== undefined ? context : null
+    const [localSelected, setLocalSelected] = useControllableState({
+      prop: selectedProp,
+      defaultProp: defaultSelected,
+      onChange: onSelectedChange,
+    })
+    const selected = group
+      ? Array.isArray(group.selection)
+        ? group.selection.includes(value!)
+        : group.selection === value
+      : localSelected
+    const disabled = Boolean(
+      disabledProp || accessibilityState?.disabled || context?.disabled
+    )
+    const sizing = resolveSizing(size ?? context?.size)
+    const minimumTarget = isWeb ? 24 : 48
+    const height = Math.max(minimumTarget, sizing?.height ?? 0)
+    const radius = height / 2
+    const id = React.useId()
+    const actionRef = React.useRef<ThestralUIElement>(null)
+    const ref = useComposedRefs(forwardedRef, actionRef)
+    const register = group?.register
+    React.useLayoutEffect(() => {
+      if (isWeb && register && !disabled && actionRef.current) {
+        return register(id, actionRef.current as HTMLElement)
+      }
+    }, [register, id, disabled])
+
+    const removable = Boolean(onRemove || group?.onRemove)
+    function remove() {
+      if (disabled || !removable) return
+      if (group && selected) group.changeSelection(value!, false)
+      onRemove?.()
+      if (group) group.onRemove?.(value!)
+    }
+
+    const primaryName = ariaLabel ?? accessibilityLabel
+    const label =
+      primaryName ??
+      (typeof children === 'string' || typeof children === 'number' ? children : value)
+    const removeName = removeLabel ?? (label == null ? 'Remove tag' : `Remove ${label}`)
+    const buttonProps = {
+      disabled,
+      'aria-disabled': disabled,
+      ...(isWeb
+        ? { type: 'button' as const }
+        : { accessible: true, accessibilityRole: 'button' as const }),
+    }
+    const action = (
+      <Action
+        ref={ref}
+        minHeight={height}
+        minWidth={minimumTarget}
+        borderRadius={radius}
+        paddingInline={sizing?.paddingInline}
+        gap={sizing?.gap}
+        {...actionProps}
+        {...buttonProps}
+        {...(isWeb
+          ? {
+              'data-chip-id': group ? id : undefined,
+              'aria-label': primaryName,
+              'aria-pressed': selected,
+              'aria-keyshortcuts': removable ? 'Backspace Delete' : undefined,
+              onKeyDown: composeEventHandlers(onKeyDown, (event) => {
+                if (
+                  removable &&
+                  !disabled &&
+                  (event.key === 'Backspace' || event.key === 'Delete')
+                ) {
+                  event.preventDefault()
+                  if (!event.repeat) remove()
+                }
+              }),
+            }
+          : {
+              accessibilityLabel: primaryName,
+              accessibilityState: { ...accessibilityState, disabled, selected },
+            })}
+        onPress={composeEventHandlers(onPress, () => {
+          if (disabled) return
+          if (group) {
+            group.changeSelection(value!, !selected)
+            onSelectedChange?.(!selected)
+          } else {
+            setLocalSelected((previous) => !previous)
+          }
+        })}
+      >
+        {icon != null && (
+          <View render="span" aria-hidden>
+            {typeof icon === 'string' || typeof icon === 'number' ? (
+              <Label>{icon}</Label>
+            ) : (
+              icon
+            )}
+          </View>
+        )}
+        <Label fontSize={sizing?.fontSize} lineHeight={sizing?.lineHeight}>
+          {children}
+        </Label>
+      </Action>
+    )
+
+    return (
+      <Surface
+        theme={theme}
+        borderRadius={radius + 1}
+        selected={selected}
+        disabled={disabled}
+        {...(isWeb ? { dir } : { direction: dir })}
+      >
+        {isWeb && group ? (
+          <RovingFocusGroup.Item
+            asChild="except-style"
+            tabStopId={id}
+            tabIndex={disabled ? -1 : 0}
+          >
+            {action}
+          </RovingFocusGroup.Item>
+        ) : (
+          action
+        )}
+        {removable && (
+          <Action
+            {...buttonProps}
+            {...(isWeb
+              ? { 'aria-label': removeName }
+              : {
+                  accessibilityLabel: removeName,
+                  accessibilityState: { disabled },
+                })}
+            {...(isWeb && group && { tabIndex: -1 })}
+            minWidth={height}
+            minHeight={height}
+            borderRadius={radius}
+            onPress={remove}
+          >
+            <Label fontSize={sizing?.fontSize} lineHeight={sizing?.lineHeight}>
+              ×
+            </Label>
+          </Action>
+        )}
+      </Surface>
+    )
+  }
+)

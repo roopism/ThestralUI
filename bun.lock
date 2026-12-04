@@ -2574,6 +2574,24 @@
         "react": ">=19",
       },
     },
+    "code/ui/chip": {
+      "name": "@thestralui/chip",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/roving-focus": "workspace:*",
+        "@thestralui/use-controllable-state": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/collapsible": {
       "name": "@thestralui/collapsible",
       "version": "3.3.3",
@@ -2623,6 +2641,7 @@
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
+        "@thestralui/chip": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -3786,6 +3805,7 @@
       "name": "@thestralui/docs-site",
       "version": "4.0.0",
       "dependencies": {
+        "@thestralui/chip": "workspace:*",
         "@thestralui/config": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
@@ -5097,6 +5117,8 @@
     "@thestralui/checkbox": ["@thestralui/checkbox@workspace:code/ui/checkbox"],
 
     "@thestralui/checkbox-headless": ["@thestralui/checkbox-headless@workspace:code/ui/checkbox-headless"],
+
+    "@thestralui/chip": ["@thestralui/chip@workspace:code/ui/chip"],
 
     "@thestralui/cli": ["@thestralui/cli@workspace:code/core/cli"],
 

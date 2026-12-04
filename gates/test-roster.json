@@ -11042,6 +11042,17 @@
         "passes accessible names and label targets to native HTML checkboxes",
         "retains checked state when switching between a button and a native input"
       ],
+      "code/ui/components-test/Chip.native.test.tsx": [
+        "exposes separate accessible native controls for selection and removal",
+        "updates single selection and wraps native tags without grouping their touch targets"
+      ],
+      "code/ui/components-test/Chip.web.test.tsx": [
+        "disables selection and removal when the group is disabled",
+        "exposes independent selection and removal actions for a standalone chip",
+        "keeps focus on a remaining chip after Delete and Backspace",
+        "roves in reading order across enabled chips in RTL",
+        "tracks multiple choices and respects a controlled single value"
+      ],
       "code/ui/components-test/CollapsibleAria.web.test.tsx": [
         "Collapsible aria-controls > accordion items only reference content that is mounted",
         "Collapsible aria-controls > points at the rendered content and is dropped while closed"
