@@ -151,3 +151,48 @@ test('native Reduce Motion removes the shimmer and preserves the loading surface
     })
   }
 })
+
+test('native shimmer travel follows the measured width and reading direction in points', async () => {
+  const driver = defaultConfig.animations
+  const useAnimations = vi.fn(driver.useAnimations)
+  const measured = createThestralUI({
+    ...defaultConfig,
+    animations: { ...driver, useAnimations },
+  })
+  const onLayout = vi.fn()
+  const contents = (dir: 'ltr' | 'rtl') => (
+    <ThestralUIProvider config={measured} defaultTheme="light">
+      <Skeleton dir={dir} onLayout={onLayout} />
+    </ThestralUIProvider>
+  )
+  let tree!: TestRenderer.ReactTestRenderer
+  await act(async () => {
+    tree = TestRenderer.create(contents('ltr'))
+  })
+  const band = () =>
+    tree.root.find(
+      (node) => String(node.type) === 'View' && style(node).position === 'absolute'
+    )
+  const layout = (width: number) => ({
+    nativeEvent: { layout: { x: 0, y: 0, width, height: 16 } },
+  })
+  const measure = (width: number) => act(async () => band().props.onLayout(layout(width)))
+  const expectSweep = (start: number, end: number) => {
+    const transforms = useAnimations.mock.calls.map(([input]) => input.style.transform)
+    expect(transforms).toContainEqual([{ translateX: start }])
+    expect(transforms.at(-1)).toEqual([{ translateX: end }])
+    useAnimations.mockClear()
+  }
+  try {
+    await act(async () => surfaces(tree)[0].props.onLayout(layout(160)))
+    expect(onLayout).toHaveBeenCalledWith(layout(160))
+    await measure(80)
+    expectSweep(-120, 120)
+    await act(async () => tree.update(contents('rtl')))
+    expectSweep(120, -120)
+    await measure(40)
+    expectSweep(60, -60)
+  } finally {
+    await act(async () => tree.unmount())
+  }
+})

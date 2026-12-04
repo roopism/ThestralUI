@@ -27,6 +27,7 @@ Reserve the shape of pending content and identify the loading region to assistiv
 | --- | --- |
 | a multiline placeholder exposes one named, busy loading indicator | [Web accessibility test](../../../code/ui/components-test/Skeleton.web.test.tsx) |
 | native text placeholders form a single accessible, busy progress indicator | [Native accessibility test](../../../code/ui/components-test/Skeleton.native.test.tsx) |
+| native shimmer travel follows the measured width and reading direction in points | [Native direction test](../../../code/ui/components-test/Skeleton.native.test.tsx) |
 | native Reduce Motion removes the shimmer and preserves the loading surface | [Native motion test](../../../code/ui/components-test/Skeleton.native.test.tsx) |
 | text lines sweep across the surface and follow live motion preferences | [Browser motion test](../../../code/test-app/tests/Skeleton.animated.test.tsx) |
 

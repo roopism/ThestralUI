@@ -48,6 +48,29 @@ const Highlight = styled(View, {
   pointerEvents: 'none',
 })
 
+function NativeHighlight({
+  direction,
+  pass,
+}: {
+  direction: 'ltr' | 'rtl'
+  pass: number
+}) {
+  const [width, setWidth] = useState(0)
+  // Native Animated transform nodes require numeric distances on Android.
+  // This band occupies half the surface, so 1.5 band widths clears its edge.
+  const travel = width * (direction === 'rtl' ? -1.5 : 1.5)
+  return (
+    <Highlight
+      key={`${travel}-${pass}`}
+      aria-hidden
+      opacity={width ? 1 : 0}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      x={`${travel}px enter:${-travel}px`}
+      transition="transform 1200ms linear"
+    />
+  )
+}
+
 export const Skeleton = createStyledHOC(
   Surface,
   (
@@ -95,12 +118,16 @@ export const Skeleton = createStyledHOC(
           accessibilityState: { ...accessibilityState, busy: true },
         } as const)
     const highlight = moving ? (
-      <Highlight
-        key={`${direction}-${pass}`}
-        aria-hidden
-        x={direction === 'rtl' ? '-150% enter:150%' : '150% enter:-150%'}
-        transition="transform 1200ms linear"
-      />
+      process.env.THESTRALUI_TARGET === 'native' ? (
+        <NativeHighlight direction={direction} pass={pass} />
+      ) : (
+        <Highlight
+          key={`${direction}-${pass}`}
+          aria-hidden
+          x={direction === 'rtl' ? '-150% enter:150%' : '150% enter:-150%'}
+          transition="transform 1200ms linear"
+        />
+      )
     ) : null
 
     const count = Number.isFinite(lines) ? Math.max(1, Math.floor(lines)) : 1

@@ -11344,6 +11344,7 @@
       "code/ui/components-test/Skeleton.native.test.tsx": [
         "circles and rectangles resolve their dimensions and nested theme colors",
         "native Reduce Motion removes the shimmer and preserves the loading surface",
+        "native shimmer travel follows the measured width and reading direction in points",
         "native text placeholders form a single accessible, busy progress indicator"
       ],
       "code/ui/components-test/Skeleton.web.test.tsx": [
