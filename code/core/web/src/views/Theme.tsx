@@ -145,9 +145,10 @@ export function getThemedChildren(
   )
 }
 
-// A Fragment accepts only key and children, so the marker goes to the Fragment's own children.
+// A Fragment accepts only key, ref and children, so the marker goes to its children;
+// host elements would only render it as a DOM attribute.
 function disableChildTheme(child: React.ReactNode): React.ReactNode {
-  if (!isValidElement(child)) return child
+  if (!isValidElement(child) || typeof child.type === 'string') return child
   if (child.type === Fragment) {
     const { children } = child.props as { children?: React.ReactNode }
     return cloneElement(child, undefined, Children.map(children, disableChildTheme))
