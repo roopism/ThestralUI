@@ -15,5 +15,5 @@ jobs:
   gates:
     uses: ./.github/workflows/gates-template.yml
     with:
-      script: gates:w06:verify
+      script: gates:w06:linux
       retain-sbom: true

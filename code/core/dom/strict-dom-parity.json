@@ -742,7 +742,7 @@
       ],
       "thestraluiSources": [
         "code/core/web/src/dom/primitives.native.tsx:421-616",
-        "code/core/web/src/views/Slot.tsx:1-87"
+        "code/core/web/src/views/Slot.tsx:18-69"
       ],
       "thestraluiTests": [
         "code/core/core-test/domPrimitives.native.test.tsx",

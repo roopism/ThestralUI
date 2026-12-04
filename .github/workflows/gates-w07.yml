@@ -13,7 +13,9 @@ jobs:
       script: gates:w07
 
   reports:
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    runs-on: >-
+      ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && (matrix.runner == 'vitest' && vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     container: ${{ matrix.runner == 'playwright' && ((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && !vars.LINUX_RUNS_ON || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c' || '' }}
     strategy:
       fail-fast: false
@@ -92,7 +94,7 @@ jobs:
   trusted:
     if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     needs: candidate-bundle
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}

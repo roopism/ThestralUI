@@ -60,20 +60,20 @@ test.describe('TooltipGroup', () => {
   })
 
   test('standalone tooltips always have delay', async ({ page }) => {
-    const DELAY = 1000
+    const delay = 1000
+    const earlySample = 300
+    await page.clock.install({ time: 0 })
+    await page.clock.pauseAt(60_000)
 
-    // Show standalone A
-    await page.getByTestId('tooltip-trigger-standalone-a').hover()
-    await page.waitForTimeout(DELAY + 200)
-    expect(await tooltipVisible(page, 'tooltip-content-standalone-a')).toBe(true)
-
-    // Move to standalone B - should NOT appear quickly (has its own delay)
-    await page.getByTestId('tooltip-trigger-standalone-b').hover()
-    await page.waitForTimeout(300)
-
-    expect(
-      await tooltipVisible(page, 'tooltip-content-standalone-b'),
-      'Standalone tooltips should always wait for their delay'
-    ).toBe(false)
+    for (const id of ['standalone-a', 'standalone-b']) {
+      await page.getByTestId(`tooltip-trigger-${id}`).hover()
+      const content = `tooltip-content-${id}`
+      await page.clock.runFor(earlySample)
+      expect(await tooltipVisible(page, content)).toBe(false)
+      await page.clock.runFor(delay - earlySample - 1)
+      expect(await tooltipVisible(page, content)).toBe(false)
+      await page.clock.runFor(1)
+      await expect(page.getByTestId(content)).toBeAttached()
+    }
   })
 })

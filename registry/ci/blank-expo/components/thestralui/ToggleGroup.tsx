@@ -8,8 +8,10 @@
 import {
   type ComponentSize,
   createRefComponent,
+  type defaultSizing,
   type GetProps,
   isWeb,
+  resolveSizing,
   styled,
   type ThestralUIElement,
   withStaticProperties,
@@ -18,8 +20,6 @@ import { ToggleGroup as UiToggleGroup } from '@thestralui/toggle-group'
 import type * as React from 'react'
 
 export type ToggleGroupSize = ComponentSize | boolean
-
-const toggleGroupItemSize = { xs: 26, sm: 34, md: 38, lg: 42, xl: 50 } as const
 
 export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   displayName: 'ToggleGroupItem',
@@ -38,22 +38,24 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   outlineStyle: 'focus-visible:solid',
   zIndex: 'focus-visible:10',
   variants: {
-    size: styled.dynamic<keyof typeof toggleGroupItemSize | boolean>(
-      (value, { largeText }) => {
-        if (value === false) return
-        const size = value === true ? 'md' : value
-        const dimension = toggleGroupItemSize[size]
-        const borderRadius = size === 'xs' ? 'sm' : size === 'xl' ? 'lg' : 'md'
-        if (!isWeb && !largeText)
-          return { width: dimension, height: dimension, borderRadius }
-        return {
-          minWidth: dimension,
-          minHeight: dimension,
-          borderRadius,
-          ...(largeText && { maxWidth: '100%' }),
-        }
+    size: styled.dynamic<keyof typeof defaultSizing.sizes | boolean>((value, env) => {
+      const sizing = resolveSizing(value, env)
+      if (!sizing) return
+      const dimension = sizing.height + 2
+      const borderRadius = sizing.radius
+      if (!isWeb && !env.largeText)
+        return { width: dimension, height: dimension, borderRadius }
+      // Keep a 24px icon inside the two borders. Wider labels can grow.
+      const iconInset = Math.max(0, (sizing.height - 24) / 2)
+      return {
+        minWidth: dimension,
+        minHeight: dimension,
+        borderRadius,
+        ...(env.largeText
+          ? { maxWidth: '100%' }
+          : { paddingInline: iconInset < 8 ? iconInset : '2' }),
       }
-    ),
+    }),
   } as const,
   defaultVariants: {
     size: 'md',

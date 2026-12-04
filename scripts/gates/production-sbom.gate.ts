@@ -5,7 +5,8 @@ import { readLock, sha512 } from '../lib/production-dependencies'
 import { productionSbom } from '../lib/production-sbom'
 import { discoverPublicWorkspacePackages } from '../v3-release-dry-run-lib'
 import type { Gate } from './run'
-import { packWorkspace, readPackedManifest } from '../lib/workspace-archive'
+import { packWorkspace } from '../lib/workspace-archive'
+import { preparedArchives, verifiedManifest } from '../lib/w06-archives'
 
 export default {
   name: 'production-sbom',
@@ -20,10 +21,13 @@ export default {
         string,
         { version: string; integrity: string; license?: unknown }
       >()
-      const archive = join(dir, 'package.tgz')
-      for (const pkg of await discoverPublicWorkspacePackages(root)) {
-        packWorkspace(pkg.dir, archive)
-        const manifest = readPackedManifest(archive)
+      const packages = await discoverPublicWorkspacePackages(root)
+      const prepared = preparedArchives(root, packages)
+      for (const pkg of packages) {
+        const item = prepared?.packages.get(pkg.relativeDir)
+        const archive = item?.archive ?? join(dir, 'package.tgz')
+        if (!item) packWorkspace(pkg.dir, archive)
+        const manifest = await verifiedManifest(archive, item?.inventory)
         if (manifest.name !== pkg.name || manifest.version !== pkg.version)
           throw Error('Packed identity mismatch: ' + pkg.name)
         artifacts.set(pkg.name, {
@@ -31,7 +35,7 @@ export default {
           integrity: sha512(readFileSync(archive)),
           license: manifest.license,
         })
-        rmSync(archive)
+        if (!item) rmSync(archive)
       }
       const { bom, violations } = productionSbom(root, lock, artifacts)
       if (process.env.THESTRALUI_SBOM_PATH)

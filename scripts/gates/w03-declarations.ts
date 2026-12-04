@@ -1,9 +1,9 @@
+import { fork } from 'node:child_process'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
-import { mkdir, mkdtemp, readdir, realpath, rename, rm, symlink } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, realpath, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import ts from 'typescript-api'
-import pMap from 'p-map'
 import { discoverPublicWorkspacePackages } from '../v3-release-dry-run-lib'
 
 export interface PackedPackage {
@@ -52,56 +52,33 @@ export async function withPackedPackages<T>(
   const modulesDir = join(consumer, 'node_modules')
   try {
     await mkdir(modulesDir)
-    // Pack the complete candidate in one npm invocation. Directory specs never need the registry.
-    const proc = Bun.spawn(
-      [
-        'npm',
-        'pack',
-        '--offline',
-        '--silent',
-        '--ignore-scripts',
-        '--pack-destination',
-        consumer,
-        '--cache',
-        join(consumer, '.npm'),
-        ...workspaces.map((w) => './' + w.relativeDir),
-      ],
-      { stdout: 'ignore', stderr: 'pipe' }
-    )
-    const stderr = await new Response(proc.stderr).text()
-    if (await proc.exited) throw Error('npm pack failed: ' + stderr)
-    const packages = await pMap(
-      workspaces,
-      async (workspace, index) => {
-        const packed = join(modulesDir, workspace.name)
-        const stage = join(consumer, String(index))
-        const archive = join(
-          consumer,
-          workspace.name.replace(/^@/, '').replace('/', '-') +
-            '-' +
-            workspace.version +
-            '.tgz'
-        )
-        await mkdir(stage)
-        const unpack = Bun.spawn(['tar', '-xf', archive, '-C', stage], {
-          stdout: 'ignore',
-          stderr: 'pipe',
-        })
-        const unpackError = await new Response(unpack.stderr).text()
-        if (await unpack.exited)
-          throw Error(`Unpacking ${workspace.name} failed: ${unpackError}`)
-        await mkdir(resolve(packed, '..'), { recursive: true })
-        await rename(join(stage, 'package'), packed)
-        await rm(archive)
-        return {
-          name: workspace.name,
-          version: workspace.version,
-          dir: workspace.relativeDir,
-          packed,
-        }
-      },
-      { concurrency: 3 }
-    )
+    const packages = workspaces.map(({ name, version, relativeDir }) => ({
+      name,
+      version,
+      dir: relativeDir,
+      packed: join(modulesDir, name),
+    }))
+    // The Linux runner can miss an emulated child's exit event. Node reaps npm and tar
+    // and replies only after the complete candidate has been extracted.
+    const worker = fork(new URL('./w03-pack-worker.mjs', import.meta.url), {
+      execPath: 'node',
+      execArgv: [],
+      serialization: 'json',
+      stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
+    })
+    await new Promise<void>((done, reject) => {
+      worker.once('error', reject)
+      worker.once('disconnect', () =>
+        reject(Error('Package worker disconnected before finishing'))
+      )
+      worker.once('message', (result) => {
+        if (result === true) done()
+        else reject(Error(String(result)))
+      })
+      worker.send({ consumer, packages }, (error) => {
+        if (error) reject(error)
+      })
+    })
     // Packed siblings resolve to one another. Only external dependencies come from the host.
     const deps = join(root, 'node_modules')
     if (existsSync(deps)) {

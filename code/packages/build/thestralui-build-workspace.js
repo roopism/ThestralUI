@@ -14,10 +14,9 @@ const shouldWatch = args.includes('--watch')
 const shouldList = args.includes('--list')
 const requestedScript = readOption('--script')
 // An x64 process with an ARM64 CPU identification register is running under emulation.
-const retryEmulatedJsBuild =
+const retryEmulatedBuild =
   !shouldWatch &&
   !requestedScript &&
-  args.includes('--skip-types') &&
   !process.env.SKIP_JS &&
   process.env.RUNNER_ENVIRONMENT === 'self-hosted' &&
   process.platform === 'linux' &&
@@ -165,11 +164,14 @@ function drainQueue() {
       : spawn(process.execPath, [buildScript, ...item.args], {
           cwd: item.root,
           env: process.env,
-          stdio: 'inherit',
+          // The declaration compiler inherits stdout. Wait for it to finish writing
+          // if its parent crashes before starting a replacement package build.
+          stdio: retryEmulatedBuild ? ['inherit', 'pipe', 'inherit'] : 'inherit',
         })
+    child.stdout?.pipe(process.stdout, { end: false })
     runningChildren.add(child)
 
-    child.on('exit', onBuildExit.bind(null, item, child))
+    child.once('close', onBuildExit.bind(null, item, child))
   }
 }
 
@@ -179,13 +181,13 @@ function onBuildExit(item, child, code, signal) {
   queuedRoots.delete(item.root)
 
   if (
-    retryEmulatedJsBuild &&
+    retryEmulatedBuild &&
     !item.script &&
     !shuttingDown &&
     signal === 'SIGSEGV' &&
     !retriedBuilds.has(item.name)
   ) {
-    console.warn(`retrying ${item.name} after SIGSEGV in the emulated JS build`)
+    console.warn(`retrying ${item.name} after SIGSEGV in the emulated build`)
     retriedBuilds.add(item.name)
     enqueue(item)
     return
