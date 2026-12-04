@@ -23,6 +23,7 @@ export async function audit({ packages, checker, modules }: Declarations) {
     if (seen.has(surface)) continue
     seen.add(surface)
     const path = join(pkg.dir, relative(pkg.packed, file.fileName))
+    const cases = expected[pkg.name + subpath.slice(1)] ?? {}
     for (const binding of exports) {
       inspected++
       const { type, declaration } = bindingType(checker, binding)
@@ -37,8 +38,7 @@ export async function audit({ packages, checker, modules }: Declarations) {
         continue
       }
       if (
-        subpath === '.' &&
-        Object.hasOwn(expected[pkg.name] ?? {}, binding.name) &&
+        Object.hasOwn(cases, binding.name) &&
         !type.getCallSignatures().length &&
         !type.getConstructSignatures().length
       )

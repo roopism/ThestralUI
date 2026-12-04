@@ -60,7 +60,8 @@ function Cases() {
     if (!Object.hasOwn(useCases, name))
       return <Text testID="direct-usecase-not-found">Unknown test case: {name}</Text>
     const Fixture = useCases[name]
-    if (args.directUseCase) {
+    // The keyboard form pins its action to the screen and manages its own scroll area.
+    if (args.directUseCase || name === 'KeyboardAvoidingViewCase') {
       return (
         <>
           <Fixture key={generation} />

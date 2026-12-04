@@ -1390,7 +1390,11 @@
     },
     "code/core/use-keyboard-visible": {
       "name": "@thestralui/use-keyboard-visible",
-      "version": "3.3.3",
+      "version": "3.4.0",
+      "dependencies": {
+        "@thestralui/react-native-types": "workspace:*",
+        "@thestralui/web": "workspace:*",
+      },
       "devDependencies": {
         "@thestralui/build": "workspace:*",
         "react": "19.3.0",
@@ -1957,6 +1961,7 @@
         "@thestralui/themes": "workspace:*",
         "@thestralui/timer": "workspace:*",
         "@thestralui/toast": "workspace:*",
+        "@thestralui/use-keyboard-visible": "workspace:*",
         "@thestralui/web": "workspace:*",
         "burnt": "^0.13.0",
         "expo": "58.0.14",

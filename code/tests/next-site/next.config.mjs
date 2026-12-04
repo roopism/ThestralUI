@@ -57,6 +57,7 @@ const plugins = [
 export default (name, { defaultConfig }) => {
   /** @type {import('next').NextConfig} */
   let config = {
+    agentRules: false,
     productionBrowserSourceMaps: process.env.ANALYZE === 'true',
     // must set to false if using reanimated
     reactStrictMode: true,

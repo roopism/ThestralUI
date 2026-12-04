@@ -1,4 +1,10 @@
+import type { KeyboardMetrics } from '@thestralui/react-native-types'
 import React from 'react'
+
+/** Browsers expose a visual viewport, but don't report a native keyboard frame. */
+export function useKeyboardFrame(): KeyboardMetrics | undefined {
+  return undefined
+}
 
 /**
  * On mobile web the soft keyboard is not an event, it is a shrunken visual

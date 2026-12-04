@@ -14,10 +14,16 @@ test('S-40 rejects narrowing an accepted input and erasing the rejected input', 
         name: '@thestralui/core',
         version: '1.0.0',
         types: './index.d.ts',
-        files: ['index.d.ts'],
+        exports: {
+          '.': { types: './index.d.ts' },
+          './field': { types: './field.d.ts' },
+        },
+        files: ['index.d.ts', 'field.d.ts'],
       })
     )
     await writeFile(join(core, 'index.d.ts'), 'export type Smoke = true')
+    const field = join(core, 'field.d.ts')
+    await writeFile(field, 'export function Field(props: { mode: "open" }): null')
     const dir = join(root, 'code/tests/api-types')
     await mkdir(dir, { recursive: true })
     const sample = { prop: 'mode', accept: '"open"', reject: '"other"' }
@@ -26,6 +32,7 @@ test('S-40 rejects narrowing an accepted input and erasing the rejected input', 
       JSON.stringify({
         thestralui: { Field: sample, Dialog: sample, Button: sample, Drawer: sample },
         '@thestralui/core': {},
+        '@thestralui/core/field': { Field: sample },
       })
     )
     await writeFile(
@@ -38,6 +45,7 @@ test('S-40 rejects narrowing an accepted input and erasing the rejected input', 
         .join('\n')
     )
     const before = run()
+    await writeFile(field, 'export function Field(props: { mode: string }): null')
     await writeFile(
       decl,
       [
@@ -53,6 +61,7 @@ test('S-40 rejects narrowing an accepted input and erasing the rejected input', 
     expect(seeded.output).toContain('thestralui Field TS2322')
     expect(seeded.output).toContain('thestralui Dialog TS2578')
     expect(seeded.output).toContain('thestralui Drawer TS2578')
+    expect(seeded.output).toContain('@thestralui/core/field Field TS2578')
     expect(seeded.output).not.toMatch(/new .*thestralui Button TS/)
   })
 }, 120000)

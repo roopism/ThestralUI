@@ -58,6 +58,7 @@ function hosts(
 }
 
 hosts('View XStack YStack ZStack Square Circle Surface Separator ScrollView')
+hosts('KeyboardAvoidingView')
 hosts('Card Card.Header Card.Footer Card.Background CardHeader CardFooter')
 hosts('Avatar AvatarFrame AvatarFallbackFrame Group XGroup GroupFrame')
 hosts('Field FieldFrame FieldItemFrame ProgressFrame ProgressIndicatorFrame')

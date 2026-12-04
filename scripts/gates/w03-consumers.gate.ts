@@ -28,7 +28,7 @@ export async function audit({ consumer, checker, modules }: Declarations) {
     'type Assert<T extends true> = T',
   ]
   const owners = new Map<number, string>()
-  const roots = new Set([
+  const entries = new Set([
     'thestralui',
     '@thestralui/core',
     ...modules
@@ -36,8 +36,8 @@ export async function audit({ consumer, checker, modules }: Declarations) {
       .map((m) => m.pkg.name),
     ...Object.keys(cases),
   ])
-  for (const pkg of roots) {
-    const exported = modules.find((m) => m.pkg.name === pkg && m.subpath === '.')
+  for (const pkg of entries) {
+    const exported = modules.find((m) => m.pkg.name + m.subpath.slice(1) === pkg)
     if (!exported) {
       violations.push({ path, rule: 'missing-consumer-entry', snippet: pkg })
       continue

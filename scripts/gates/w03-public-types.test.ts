@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { declarationEntries } from './w03-declarations'
 import { proveGateRejection } from './self-test'
 import { withTypeFixture } from './w03-type-fixture'
@@ -12,7 +12,18 @@ test('S-09 rejects any exports and props, and a component replaced with data', a
     await mkdir(cases, { recursive: true })
     await writeFile(
       join(cases, 'consumer-cases.json'),
-      JSON.stringify({ thestralui: { Button: {} } })
+      JSON.stringify({ thestralui: { Button: {} }, 'thestralui/button': { Button: {} } })
+    )
+    await writeFile(
+      join(dirname(decl), 'package.json'),
+      JSON.stringify({
+        name: 'thestralui',
+        version: '1.0.0',
+        exports: {
+          '.': { types: './index.d.ts' },
+          './button': { types: './index.d.ts' },
+        },
+      })
     )
     await writeFile(decl, 'export function Button(props: { value: string }): null')
     const before = run()
@@ -33,6 +44,7 @@ test('S-09 rejects any exports and props, and a component replaced with data', a
     expect(seeded.output).toContain('[any-export] thestralui . Legacy')
     expect(seeded.output).toContain('[any-component-prop] thestralui . Field.label')
     expect(seeded.output).toContain('[non-callable-component] thestralui . Button')
+    expect(seeded.output).toContain('[non-callable-component] thestralui ./button Button')
   })
 }, 60000)
 

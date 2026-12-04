@@ -8,10 +8,14 @@ import type { ComponentType } from 'react'
 
 const loaders: Record<string, () => ComponentType<any>> = {
   AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
+  KeyboardAvoidingViewFixture: () =>
+    require('../families/KeyboardAvoidingViewFixture').KeyboardAvoidingViewFixture,
   SelectFixture: () => require('../families/SelectFixture').SelectFixture,
   SheetFixture: () => require('../families/SheetFixture').SheetFixture,
   TabsFixture: () => require('../families/TabsFixture').TabsFixture,
   ToastFixture: () => require('../families/ToastFixture').ToastFixture,
+  KeyboardAvoidingViewCase: () =>
+    require('./KeyboardAvoidingViewCase').KeyboardAvoidingViewCase,
   NativeTouchTargetsCase: () => require('./ControlSizesCase').NativeTouchTargetsCase,
   CombinedFormScreen: () => require('./CombinedFormScreen').CombinedFormScreen,
   W12Button: () => require('./W12Scenarios').W12Button,
