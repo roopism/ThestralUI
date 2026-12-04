@@ -207,6 +207,7 @@ describe('G1 temporary manifests', () => {
     )
     expect(output.dependencies).toEqual({ '@thestralui/core': '^3.0.0-beta.0' })
     expect(output.peerDependencies).toEqual({ '@thestralui/web': '3.0.0-beta.0' })
+    expect(output).not.toHaveProperty('publishConfig')
     expect(output.repository).toEqual({
       type: 'git',
       url: 'git+https://github.com/thestralui/ThestralUI.git',
@@ -229,7 +230,7 @@ describe('G1 temporary manifests', () => {
       'code/compiler/loader'
     )
     expect(packed.name).toBe('@thestralui/thestralui-loader')
-    expect(packed).not.toHaveProperty('publishConfig')
+    expect(packed.publishConfig).toEqual({})
     expect(packed.dependencies).toEqual({
       thestralui: 'npm:@thestralui/thestralui@~4.0.0',
       react: '^19',

@@ -87,8 +87,8 @@ const skipNativeTests =
   process.argv.includes('--skip-native-tests')
 const skipChecks =
   canary || rePublish || skipAll || process.argv.includes('--skip-checks')
-const skipBuild =
-  shouldFinish || rePublish || skipAll || process.argv.includes('--skip-build')
+const skipRequestedBuild = skipAll || process.argv.includes('--skip-build')
+const skipBuild = shouldFinish || rePublish || skipRequestedBuild
 const buildFast = canary || process.argv.includes('--build-fast')
 const planOnly = process.argv.includes('--plan-only')
 const dryRun = planOnly || process.argv.includes('--dry-run')
@@ -677,8 +677,7 @@ async function run() {
     const stagedReleaseArtifacts = new Map<string, PackedArtifact>()
     if (dryRun || (!shouldFinish && !skipPublish)) {
       const stageBuildArgs = []
-      if (skipAll || process.argv.includes('--skip-build')) stageBuildArgs.push('--skip-build')
-      else if (!dryRun) stageBuildArgs.push('--built-release')
+      if (!dryRun && !skipRequestedBuild) stageBuildArgs.push('--built-release')
       else if (skipBuild) stageBuildArgs.push('--skip-build')
       const g1Root = await mkdtemp(join(tmpdir(), 'thestralui-release-g1-'))
       const g1Output = join(g1Root, 'preview')

@@ -24,6 +24,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-types",
     "watch": "thestralui-build --skip-types --watch",

@@ -217,7 +217,7 @@ export function useTabContent(props: UseTabContentProps) {
       'data-orientation': orientation,
       hidden: !shouldMount,
       // A focusable native panel groups its children into one accessibility element.
-      tabIndex: isWeb ? 0 : -1,
+      tabIndex: process.env.THESTRALUI_TARGET === 'web' || isWeb ? 0 : -1,
     },
   }
 }

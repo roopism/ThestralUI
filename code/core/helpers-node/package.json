@@ -11,6 +11,7 @@
   "sideEffects": false,
   "main": "./dist/index.cjs",
   "types": "./types/index.d.ts",
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

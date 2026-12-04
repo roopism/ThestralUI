@@ -27,6 +27,7 @@
       "default": "./dist/cjs/css.cjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "thestralui-build --skip-native --watch",

@@ -31,6 +31,7 @@
       "import": "./dist/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "bun run build --watch",

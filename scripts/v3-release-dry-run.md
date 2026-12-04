@@ -1,9 +1,8 @@
 # V3 G1 packed release dry run
 
-This harness validates the release artifacts in isolation. It never publishes. The only
-source-tree writes it permits are the package builds explicitly requested before packing;
-all manifest rewriting, tarballs, extraction, installs, and reports live under a new
-directory in the operating-system temp root.
+This harness validates the release artifacts in isolation. It never publishes. Package
+builds write to the workspace. Manifest rewriting, tarballs, extraction, installs, and
+reports live under a new directory in the operating-system temp root.
 
 ## Private registry
 
@@ -32,6 +31,14 @@ Pass the G0 canary with `--canary`. The harness copies it to `/tmp`, excludes it
 workspace links, caches, and build output, and writes a new package manifest only in that
 copy. The copied manifest installs every staged ThestralUI package by absolute `file:` tarball.
 Any canary ThestralUI workspace dependency without a staged tarball is fatal.
+
+A fresh run builds declarations before packing. It keeps the full release archives,
+including declaration maps, and runs the CI JS build for the selected workspaces before
+checking their exact bytes against `gates/packed-canary.lock`. That CI build removes
+generated declaration maps from the workspace. The frozen consumer installs the original
+staged archives. `--built-release` uses already built release candidates and still prepares
+the CI workspace for this comparison. `--skip-build` requires the reviewed CI outputs
+to be present already.
 
 The canary may define:
 

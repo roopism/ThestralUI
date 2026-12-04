@@ -20,5 +20,6 @@
     "react-native": {
       "optional": true
     }
-  }
+  },
+  "publishConfig": {}
 }

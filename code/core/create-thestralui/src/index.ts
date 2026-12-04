@@ -123,7 +123,7 @@ ${chalk.bold(chalk.red(`Please pick a different project name 🥸`))}`
     try {
       await cloneStarter(template, resolvedProjectPath, projectName)
       process.chdir(resolvedProjectPath)
-      const registry = fs.readFileSync(path.join(__dirname, '../.npmrc.example'), 'utf8')
+      const registry = fs.readFileSync(path.join(__dirname, '../npmrc'), 'utf8')
       const starterConfig = fs.existsSync('.npmrc')
         ? fs.readFileSync('.npmrc', 'utf8')
         : ''

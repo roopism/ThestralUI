@@ -172,6 +172,7 @@
       "default": "./dist/esm/setup-burnt.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

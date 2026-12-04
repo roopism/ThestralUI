@@ -2,7 +2,7 @@
 
 Create a standalone Remix web app with React Router, Vite and ThestralUI. The CLI and the starter's ThestralUI packages use the private `@thestralui` scope. Third-party dependencies use the app's default registry.
 
-In the directory where you will run npm, configure `.npmrc` using the [client template](./.npmrc.example). Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages` and package read access. The starter also requires Git read access to `thestralui/ThestralUI`.
+Copy the [client template](./npmrc) to `.npmrc` in the directory where you will run npm. Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages` and package read access. The starter also requires Git read access to `thestralui/ThestralUI`.
 
 After the first release, run:
 

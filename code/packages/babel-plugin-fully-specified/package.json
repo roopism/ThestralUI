@@ -29,6 +29,7 @@
       "require": "./permanent/cjs/commonjs.js"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "test": "vitest --run"

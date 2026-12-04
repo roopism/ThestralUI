@@ -13,5 +13,6 @@
     ".": {
       "types": "./types.ts"
     }
-  }
+  },
+  "publishConfig": {}
 }

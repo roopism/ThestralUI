@@ -71,6 +71,7 @@
       "default": "./dist/esm/v6ThemeNames.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "bench": "bun bench/parse-cost.mjs",
     "generate:rust": "bun scripts/generateRustGrammar.ts",

@@ -118,7 +118,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | Property | Type |
 | --- | --- |
 | `onValueChange?` | `((value: string) => void) \| undefined` |
-| `ref?` | `Ref<any> \| undefined` |
+| `ref?` | `Ref<(HTMLElement & ThestralUIElementMethods) \| ViewInstance> \| undefined` |
 | `scope?` | `string \| undefined` |
 | `value?` | `string \| undefined` |
 | Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
@@ -278,25 +278,31 @@ Inherits [thestralui:View](base-view.generated.md).
 | `autoCorrect?` | `string \| undefined` |
 | `autoFocus?` | `boolean \| undefined` |
 | `autoSave?` | `string \| undefined` |
+| `blurRadius?` | `number \| undefined` |
+| `capInsets?` | `Readonly<{ bottom?: number \| undefined; left?: number \| undefined; right?: number \| undefined; top?: number \| undefined; }> \| undefined` |
 | `color?` | `((GetThemeValueForKey<"color"> \| FlatStyleObject<GetThemeValueForKey<"color"> \| undefined>) & string) \| undefined` |
 | `content?` | `((UnionableString \| Content \| FlatStyleObject<Content \| undefined>) & string) \| undefined` |
 | `contentEditable?` | `"inherit" \| Booleanish \| "plaintext-only" \| undefined` |
 | `contextMenu?` | `string \| undefined` |
-| `crossOrigin?` | `CrossOrigin` |
+| `crossOrigin?` | `"anonymous" \| "use-credentials" \| undefined` |
 | `dangerouslySetInnerHTML?` | `({ __html: string; } & { __html: string \| TrustedHTML; }) \| undefined` |
 | `datatype?` | `string \| undefined` |
 | `decoding?` | `"auto" \| "sync" \| "async" \| undefined` |
 | `defaultChecked?` | `boolean \| undefined` |
+| `defaultSource?` | `ImageSource \| undefined` |
 | `defaultValue?` | `string \| number \| readonly string[] \| undefined` |
 | `dir?` | `string \| undefined` |
 | `draggable?` | `Booleanish \| undefined` |
 | `enterKeyHint?` | `"enter" \| "search" \| "next" \| "done" \| "go" \| "previous" \| "send" \| undefined` |
 | `exportparts?` | `string \| undefined` |
+| `fadeDuration?` | `number \| undefined` |
 | `fetchPriority?` | `"auto" \| "high" \| "low" \| undefined` |
+| `focusable?` | `boolean \| undefined` |
 | `hidden?` | `boolean \| undefined` |
 | `inert?` | `boolean \| undefined` |
 | `inlist?` | `any` |
 | `inputMode?` | `"search" \| "none" \| "text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal" \| undefined` |
+| `internal_analyticTag?` | `string \| undefined` |
 | `ios?` | `({ name: SFSymbols7_0; weight?: "black" \| "medium" \| "thin" \| "light" \| "bold" \| "regular" \| "semibold" \| "heavy" \| "ultraLight" \| undefined; scale?: "small" \| "medium" \| "large" \| undefined; hierarchicalColor?: string \| undefined; paletteColors?: string[] \| undefined; } & { style?: { tint?: string \| undefined; } \| undefined; lazy?: boolean \| undefined; }) \| undefined` |
 | `is?` | `string \| undefined` |
 | `itemID?` | `string \| undefined` |
@@ -306,6 +312,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `itemType?` | `string \| undefined` |
 | `lang?` | `string \| undefined` |
 | `loading?` | `"eager" \| "lazy" \| undefined` |
+| `loadingIndicatorSource?` | `number \| Readonly<ImageURISource> \| undefined` |
 | `nonce?` | `string \| undefined` |
 | `objectFit?` | `((UnionableString \| ObjectFit \| FlatStyleObject<ObjectFit \| undefined>) & ObjectFit) \| undefined` |
 | `objectPosition?` | `((UnionableString \| ObjectPosition<string \| number> \| FlatStyleObject<ObjectPosition<string \| number> \| undefined>) & ObjectPosition<string \| number>) \| undefined` |
@@ -370,7 +377,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `onEncryptedCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onEnded?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onEndedCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
-| `onError?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
+| `onError?` | `(((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<ImageErrorEventData>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & ReactEventHandler<HTMLImageElement>) \| undefined` |
 | `onErrorCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onFocus?` | `(FocusEventHandler<HTMLDivElement> & FocusEventHandler<HTMLImageElement>) \| undefined` |
 | `onFocusCapture?` | `(((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<{ target: number; }>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & FocusEventHandler<HTMLImageElement>) \| undefined` |
@@ -386,9 +393,11 @@ Inherits [thestralui:View](base-view.generated.md).
 | `onKeyPressCapture?` | `KeyboardEventHandler<HTMLImageElement> \| undefined` |
 | `onKeyUp?` | `(KeyboardEventHandler<HTMLDivElement> & KeyboardEventHandler<HTMLImageElement>) \| undefined` |
 | `onKeyUpCapture?` | `(((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<{ key: string; code: string; altKey: boolean; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; repeat?: boolean \| undefined; isComposing?: boolean \| undefined; }>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & KeyboardEventHandler<HTMLImageElement>) \| undefined` |
-| `onLoad?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
+| `onLayout?` | `((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<{ layout: Readonly<{ x: number; y: number; width: number; height: number; }>; }>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => unknown) \| undefined` |
+| `onLoad?` | `(((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<ImageLoadEventData>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & ReactEventHandler<HTMLImageElement>) \| undefined` |
 | `onLoadCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
-| `onLoadStart?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
+| `onLoadEnd?` | `(() => void) \| undefined` |
+| `onLoadStart?` | `((() => void) & ReactEventHandler<HTMLImageElement>) \| undefined` |
 | `onLoadStartCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onLoadedData?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onLoadedDataCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
@@ -408,6 +417,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `onMouseOverCapture?` | `MouseEventHandler<HTMLImageElement> \| undefined` |
 | `onMouseUp?` | `(MouseEventHandler<HTMLDivElement> & MouseEventHandler<HTMLImageElement>) \| undefined` |
 | `onMouseUpCapture?` | `MouseEventHandler<HTMLImageElement> \| undefined` |
+| `onPartialLoad?` | `(() => void) \| undefined` |
 | `onPaste?` | `(ClipboardEventHandler<HTMLDivElement> & ClipboardEventHandler<HTMLImageElement>) \| undefined` |
 | `onPasteCapture?` | `ClipboardEventHandler<HTMLImageElement> \| undefined` |
 | `onPause?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
@@ -430,7 +440,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `onPointerOverCapture?` | `(((e: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: NativePointerEvent; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & PointerEventHandler<HTMLImageElement>) \| undefined` |
 | `onPointerUp?` | `(PointerEventHandler<HTMLDivElement> & PointerEventHandler<HTMLImageElement>) \| undefined` |
 | `onPointerUpCapture?` | `(((e: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: NativePointerEvent; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & PointerEventHandler<HTMLImageElement>) \| undefined` |
-| `onProgress?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
+| `onProgress?` | `(((event: Readonly<{ bubbles: boolean \| undefined; cancelable: boolean \| undefined; currentTarget: number \| ReactNativeElement; defaultPrevented: boolean \| undefined; dispatchConfig: Readonly<{ registrationName: string; }>; eventPhase: number \| undefined; preventDefault: () => void; isDefaultPrevented: () => boolean; stopPropagation: () => void; isPropagationStopped: () => boolean; isTrusted: boolean \| undefined; nativeEvent: Readonly<ImageProgressEventDataIOS>; persist: () => void; target: number \| ReactNativeElement \| undefined; timeStamp: number; type: string \| undefined; }>) => void) & ReactEventHandler<HTMLImageElement>) \| undefined` |
 | `onProgressCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onRateChange?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
 | `onRateChangeCapture?` | `ReactEventHandler<HTMLImageElement> \| undefined` |
@@ -482,11 +492,14 @@ Inherits [thestralui:View](base-view.generated.md).
 | `popoverTarget?` | `string \| undefined` |
 | `popoverTargetAction?` | `"hide" \| "show" \| "toggle" \| undefined` |
 | `prefix?` | `string \| undefined` |
+| `progressiveRenderingEnabled?` | `boolean \| undefined` |
 | `property?` | `string \| undefined` |
 | `radioGroup?` | `string \| undefined` |
-| `referrerPolicy?` | `HTMLAttributeReferrerPolicy \| undefined` |
+| `referrerPolicy?` | `"no-referrer" \| "no-referrer-when-downgrade" \| "origin" \| "origin-when-cross-origin" \| "same-origin" \| "strict-origin" \| "strict-origin-when-cross-origin" \| "unsafe-url" \| undefined` |
 | `rel?` | `string \| undefined` |
-| `resizeMode?` | `any` |
+| `resizeMethod?` | `"scale" \| "resize" \| "none" \| "auto" \| undefined` |
+| `resizeMode?` | `ImageResizeMode \| undefined` |
+| `resizeMultiplier?` | `number \| undefined` |
 | `resource?` | `string \| undefined` |
 | `results?` | `number \| undefined` |
 | `rev?` | `string \| undefined` |
@@ -494,20 +507,21 @@ Inherits [thestralui:View](base-view.generated.md).
 | `security?` | `string \| undefined` |
 | `sizes?` | `string \| undefined` |
 | `slot?` | `string \| undefined` |
-| `source?` | `any` |
+| `source?` | `ImageSource \| undefined` |
 | `spellCheck?` | `Booleanish \| undefined` |
-| `src?` | `string \| number \| undefined` |
+| `src?` | `string \| undefined` |
 | `srcSet?` | `string \| undefined` |
 | `suppressContentEditableWarning?` | `boolean \| undefined` |
 | `suppressHydrationWarning?` | `boolean \| undefined` |
 | `tabIndex?` | `number \| undefined` |
+| `tintColor?` | `____ColorValue_Internal \| undefined` |
 | `title?` | `string \| undefined` |
 | `translate?` | `((UnionableString \| Translate<string \| number> \| FlatStyleObject<Translate<string \| number> \| undefined>) & ("yes" \| "no")) \| undefined` |
 | `typeof?` | `string \| undefined` |
 | `unselectable?` | `"off" \| "on" \| undefined` |
 | `useMap?` | `string \| undefined` |
 | `vocab?` | `string \| undefined` |
-| Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture` |
+| Excluded inherited properties | `download`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture` |
 
 ## `@thestralui/context-menu:ContextMenu.Preview`, `@thestralui/ui:ContextMenu.Preview`, `thestralui:ContextMenu.Preview`
 

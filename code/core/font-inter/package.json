@@ -55,6 +55,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "subset": "node -r esbuild-register subset.ts",

@@ -93,6 +93,7 @@
       "default": "./dist/cjs/inject-styles.cjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",

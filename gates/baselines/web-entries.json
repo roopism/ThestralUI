@@ -129,11 +129,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ff8c9465c364647c16f269f13478d390780a67bea8bbe7dc137f2ac3a999ddfa",
+      "fingerprint": "bbb79e9de231d459ce1cd40ed705711768f45dbf25ed35014433fc86307babdc",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs-headless adds 1202 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
+      "reason": "@thestralui/tabs-headless adds 1191 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
       "expires": "2027-03-01"
     },
     {
@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f3c5c652743ee0ebb83b5c94bf561cd6b5ada0e5e06300b80cad15fe7cab2f69",
+      "fingerprint": "8a0c947fbca87e3b3e5f7acc9a9150adc633abb5041fbddea7d9b9ae39064a24",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141292 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141280 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "5da9c4b694a4b223642700397e3b7e839a441dfd1e56cda92ce3770c608a6a18",
+      "fingerprint": "4b32246beac7394d64399f82a3223860f71a3ff7a54f14095e5c65e7a41c669d",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122982 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122976 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

@@ -52,6 +52,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --exclude test",
     "test": "bun run build && vitest --run test",

@@ -33,6 +33,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --exclude __tests__",
     "watch": "thestralui-build --exclude __tests__ --watch",

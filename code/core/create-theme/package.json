@@ -24,6 +24,7 @@
       "default": "./dist/esm/index.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "test": "bun test tests/createThemes.test.ts",

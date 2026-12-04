@@ -20,6 +20,7 @@
     "thestralui-tsgo": "thestralui-tsgo.js",
     "teesx": "./teesx.sh"
   },
+  "publishConfig": {},
   "scripts": {
     "test": "vitest --run",
     "test:web": "bun run test"

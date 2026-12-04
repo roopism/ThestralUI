@@ -41,6 +41,7 @@
       "default": "./dist/esm/builder.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "test": "bun test tests/v5.test.ts",

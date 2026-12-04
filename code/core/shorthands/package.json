@@ -60,6 +60,7 @@
       "default": "./dist/esm/v6.mjs"
     }
   },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",
