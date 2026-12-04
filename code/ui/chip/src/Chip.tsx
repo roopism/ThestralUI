@@ -1,6 +1,7 @@
 import {
   composeEventHandlers,
   createRefComponent,
+  getTokens,
   isWeb,
   resolveSizing,
   styled,
@@ -112,7 +113,8 @@ export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
     const sizing = resolveSizing(size ?? context?.size)
     const minimumTarget = isWeb ? 24 : 48
     const height = Math.max(minimumTarget, sizing?.height ?? 0)
-    const radius = height / 2
+    // Older token sets omit the full radius. The control bounds clip a full-height radius to a capsule.
+    const radius = getTokens().radius.full ? 'full' : height
     const id = React.useId()
     const actionRef = React.useRef<ThestralUIElement>(null)
     const ref = useComposedRefs(forwardedRef, actionRef)
@@ -203,7 +205,7 @@ export const Chip = createRefComponent<ThestralUIElement, ChipProps>(
     return (
       <Surface
         theme={theme}
-        borderRadius={radius + 1}
+        borderRadius={radius}
         selected={selected}
         disabled={disabled}
         {...(isWeb ? { dir } : { direction: dir })}
