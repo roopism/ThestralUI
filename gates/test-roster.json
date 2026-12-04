@@ -1791,6 +1791,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -3244,6 +3245,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -4430,6 +4432,7 @@
         "DialogDemo renders without errors",
         "FieldDemo renders without errors",
         "FormsDemo renders without errors",
+        "GlassDemo renders without errors",
         "GroupDemo renders without errors",
         "HeadingsDemo renders without errors",
         "ImageDemo renders without errors",
@@ -5754,6 +5757,8 @@
         "take screenshots for FieldDemo for size 650x650",
         "take screenshots for FormsDemo for size 1200x630",
         "take screenshots for FormsDemo for size 650x650",
+        "take screenshots for GlassDemo for size 1200x630",
+        "take screenshots for GlassDemo for size 650x650",
         "take screenshots for GroupDemo for size 1200x630",
         "take screenshots for GroupDemo for size 650x650",
         "take screenshots for HeadingsDemo for size 1200x630",
@@ -11076,6 +11081,7 @@
         "DialogDemo renders from the shipped catalog",
         "FieldDemo renders from the shipped catalog",
         "FormsDemo renders from the shipped catalog",
+        "GlassDemo renders from the shipped catalog",
         "GroupDemo renders from the shipped catalog",
         "HeadingsDemo renders from the shipped catalog",
         "ImageDemo renders from the shipped catalog",
@@ -11123,6 +11129,18 @@
       ],
       "code/ui/components-test/FullscreenProps.web.test.tsx": [
         "fullscreen prop removal > does not register fullscreen as a stack or scroll-view variant"
+      ],
+      "code/ui/components-test/Glass.native.test.tsx": [
+        "Liquid Glass renders the native GlassView with token-resolved props",
+        "Reduce Transparency swaps Liquid Glass for the solid surface and back",
+        "a missing optional peer is detected safely by the real loader",
+        "with neither module it renders the solid theme surface",
+        "without Liquid Glass it falls back to expo-blur with a token tint layer"
+      ],
+      "code/ui/components-test/Glass.web.test.tsx": [
+        "browsers without backdrop-filter get the solid surface",
+        "prefers-reduced-transparency renders the solid surface and follows changes",
+        "web Glass blurs the backdrop and tints it with the surface token"
       ],
       "code/ui/components-test/HostPassthrough.native.test.tsx": [
         "'Button' points to its native host and detaches",
