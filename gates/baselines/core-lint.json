@@ -11505,14 +11505,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "578c67b9188ff44510fa20ec9dc83c0c9c18dafbbdef752dddd10fa36c964e01",
-      "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "let previouslyScrolling = false — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "d30ec5f421a7e98d1b3095fbbc97f81ea0cea59da29b61d007242585fc1ca1fd",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -11537,22 +11529,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1158747845b0a28213c1be5a9aac91b6696552eda44df8ecdeac884e93446c4b",
-      "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "if (!frameSize || !screenSize || isHidden || !open) return — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "2a462073f1fcde9dc70ee5b261ef9fddee035553813fcd39b50366905ee343ff",
-      "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "scrollBridge.release = release — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "0f46ea6fa01609781dfb67c42c816a6da30592189f53bc9b3f7d8dc596c8b1e8",
       "path": "code/ui/sheet/src/SheetImplementationCustom.tsx",
       "rule": "react-hooks(exhaustive-deps)",
@@ -11574,14 +11550,6 @@
       "rule": "react-hooks(rules-of-hooks)",
       "owner": "thestral-ui",
       "reason": "const adaptContext = useAdaptContext() — Sheet context propagation depends on portal setup at mount. Validate native portal registration and propagation before moving it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1966fe7ced47089d7ea9d92c1d67260e59c1c457b1c45b85b1b48203fc8a5d3d",
-      "path": "code/ui/sheet/src/SheetScrollView.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "setHasScrollView(true) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {
