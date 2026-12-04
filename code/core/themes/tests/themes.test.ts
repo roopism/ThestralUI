@@ -315,6 +315,8 @@ describe('v6 themes', () => {
 describe('v5 compat themes', () => {
   test('white descendants have legible strokes on their explicit and system surfaces', async () => {
     for (const pack of [await import('../src/v5'), await import('../src/v5-subtle')]) {
+      // The frozen packs also publish component aliases outside their ThemeNames union.
+      const aliases: Record<string, typeof pack.themes.light_white> = pack.themes
       for (const name of [
         'light_white_accent',
         'light_white_Tooltip',
@@ -322,12 +324,11 @@ describe('v5 compat themes', () => {
         'light_white_ProgressIndicator',
         'light_white_SliderActive',
       ] as const) {
-        const theme = pack.themes[name]
+        const theme = aliases[name]!
+        const stroke = theme['border-color-disabled']
+        expect(stroke).toBeString()
         for (const surface of [theme.background, pack.themes.light_white.background]) {
-          expect(
-            contrast(theme['border-color-disabled'], surface),
-            name
-          ).toBeGreaterThanOrEqual(3)
+          expect(contrast(stroke!, surface), name).toBeGreaterThanOrEqual(3)
         }
       }
     }

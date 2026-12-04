@@ -42,9 +42,13 @@ describe('v5 compatibility config', () => {
       normal.themes.light_blue.color9.val
     )
     for (const config of [normal, subtle]) {
-      const stroke = config.themes.light['border-color-disabled']?.val
-      expect(stroke).toBeString()
-      expect(config.themes.light_white['border-color-disabled']?.val).toBe(stroke)
+      for (const scheme of ['light', 'dark'] as const) {
+        const stroke = config.themes[scheme]['border-color-disabled']?.val
+        expect(stroke).toBeString()
+        expect(config.themes[`${scheme}_white`]['border-color-disabled']?.val).toBe(
+          stroke
+        )
+      }
     }
   })
 

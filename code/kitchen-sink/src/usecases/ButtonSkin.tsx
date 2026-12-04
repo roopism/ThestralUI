@@ -111,7 +111,7 @@ export const ButtonSkin = () => {
         <ListItem disabled variant="outlined" testID="stroke-list-item">
           Details
         </ListItem>
-        <Select>
+        <Select defaultValue="North">
           <Select.Trigger disabled aria-label="Region">
             <Select.Value />
           </Select.Trigger>
