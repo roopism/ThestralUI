@@ -534,14 +534,14 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
   // closing never has to switch an animated key from auto to a number. closing
   // from rest pins the current measurement for one commit before targeting 0.
   const [fixed, setFixed] = React.useState(!open)
-  const [pinned, setPinned] = React.useState(false)
+  const [pinnedHeight, setPinnedHeight] = React.useState<number | null>(null)
+  const pinned = pinnedHeight !== null
   const [contentPresent, setContentPresent] = React.useState(open)
   const [contentHeight, setContentHeight] = React.useState(0)
   const outerRef = React.useRef<ThestralUIElement | null>(null)
   const innerRef = React.useRef<ThestralUIElement | null>(null)
   const composedRef = useComposedRefs(outerRef, ref)
   const lastOuterHeightRef = React.useRef(0)
-  const pinnedHeightRef = React.useRef(0)
   const settleTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
@@ -556,24 +556,21 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
       setContentPresent(false)
     }
     if (!fixed) {
-      pinnedHeightRef.current = lastOuterHeightRef.current
+      setPinnedHeight(lastOuterHeightRef.current)
       setFixed(true)
-      setPinned(true)
     }
   }
 
-  // the pin commit paints the current height as a pixel value. flush styles,
-  // then retarget in a second pre-paint commit so drivers animate from the
-  // pinned number instead of jumping out of auto.
+  // Commit the measured start before sending the close target. CSS needs a
+  // style flush, and JS drivers publish their committed styles in a microtask.
   useIsomorphicLayoutEffect(() => {
     if (!pinned) return
+    const unpin = () => setPinnedHeight(null)
     if (isWeb) {
-      // reading layout forces the style flush; the value itself is unused
       void (outerRef.current as HTMLElement | null)?.offsetHeight
-      setPinned(false)
-      return
+      return queueMicrotask(unpin)
     }
-    const frame = requestAnimationFrame(() => setPinned(false))
+    const frame = requestAnimationFrame(unpin)
     return () => cancelAnimationFrame(frame)
   }, [pinned])
 
@@ -596,7 +593,7 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
     }
   })
 
-  const minHeight = pinned ? pinnedHeightRef.current : open ? contentHeight : 0
+  const minHeight = pinnedHeight ?? (open ? contentHeight : 0)
 
   return (
     <View
@@ -627,8 +624,13 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
       onTransition={(event) => {
         // the close transition is an in-place minHeight update; drop the
         // content only once it fully finished so the collapse stays animated
-        if (event.phase !== 'end' || event.cause !== 'update' || !event.finished) return
-        if (!prevOpenRef.current && !pinned) {
+        if (
+          event.phase === 'end' &&
+          event.cause === 'update' &&
+          event.finished &&
+          !prevOpenRef.current &&
+          !pinned
+        ) {
           setContentPresent(false)
         }
       }}
