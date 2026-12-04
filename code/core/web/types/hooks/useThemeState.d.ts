@@ -17,6 +17,5 @@ export declare const useThemeState: (props: UseThemeWithStateProps, isRoot: bool
 export declare function getNewThemeName(parentName: string | undefined, props: UseThemeWithStateProps, forceUpdate?: boolean): string | null;
 export declare const getThemeNameCacheSize: () => number;
 export declare function resolveThemeName(parentName: string, name: string | undefined, themes: Record<string, any>, forceUpdate?: boolean): string | null;
-export declare const hasThemeUpdatingProps: (props: UseThemeWithStateProps) => boolean;
 export {};
 //# sourceMappingURL=useThemeState.d.ts.map

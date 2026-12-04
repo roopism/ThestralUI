@@ -48,6 +48,39 @@
 | `unmountChildrenWhenHidden?` | `boolean \| undefined` |
 | `zIndex?` | `number \| undefined` |
 
+## `@thestralui/sheet:Sheet.Controlled`, `@thestralui/sheet:SheetControlled`, `@thestralui/ui:Sheet.Controlled`, `@thestralui/ui:SheetControlled`, `thestralui:Sheet.Controlled`, `thestralui:SheetControlled`
+
+| Property | Type |
+| --- | --- |
+| `aria-label?` | `string \| undefined` |
+| `aria-labelledby?` | `string \| undefined` |
+| `children?` | `ReactNode` |
+| `containerComponent?` | `ComponentType<any> \| undefined` |
+| `defaultOpen?` | `boolean \| undefined` |
+| `defaultPosition?` | `number \| undefined` |
+| `disableDrag?` | `boolean \| undefined` |
+| `disableHideWhenClosed?` | `boolean \| undefined` |
+| `disableRemoveScroll?` | `boolean \| undefined` |
+| `dismissOnOverlayPress?` | `boolean \| undefined` |
+| `dismissOnSnapToBottom?` | `boolean \| undefined` |
+| `handleDisableScroll?` | `boolean \| undefined` |
+| `modal?` | `boolean \| undefined` |
+| `moveOnKeyboardChange?` | `boolean \| undefined` |
+| `native?` | `boolean \| "ios"[] \| undefined` |
+| `onPositionChange?` | `PositionChangeHandler \| undefined` |
+| `onTransition?` | `((e: SheetTransitionEvent) => void) \| undefined` |
+| `portalProps?` | `PortalProps \| undefined` |
+| `position?` | `number \| undefined` |
+| `preferAdaptParentOpenState?` | `boolean \| undefined` |
+| `ref?` | `Ref<ViewInstance> \| undefined` |
+| `scope?` | `string \| undefined` |
+| `snapPoints?` | `(string \| number)[] \| undefined` |
+| `snapPointsMode?` | `SnapPointsMode \| undefined` |
+| `transition?` | `TransitionProp \| undefined` |
+| `transitionConfig?` | `AnimatedNumberStrategy \| undefined` |
+| `unmountChildrenWhenHidden?` | `boolean \| undefined` |
+| `zIndex?` | `number \| undefined` |
+
 ## `@thestralui/sheet:Sheet.Container`, `@thestralui/sheet:SheetContainer`, `@thestralui/sheet:SheetControlled.Container`, `@thestralui/ui:Sheet.Container`, `@thestralui/ui:SheetContainer`, `@thestralui/ui:SheetControlled.Container`, `thestralui:Sheet.Container`, `thestralui:SheetContainer`, `thestralui:SheetControlled.Container`
 
 Inherits [thestralui:View](base-view.generated.md).
@@ -150,39 +183,6 @@ Inherits [thestralui:View](base-view.generated.md).
 | `stickyHeaderHiddenOnScroll?` | `boolean \| undefined` |
 | `stickyHeaderIndices?` | `readonly number[] \| undefined` |
 | `zoomScale?` | `number \| undefined` |
-
-## `@thestralui/sheet:Sheet.Controlled`, `@thestralui/sheet:SheetControlled`, `@thestralui/ui:Sheet.Controlled`, `@thestralui/ui:SheetControlled`, `thestralui:Sheet.Controlled`, `thestralui:SheetControlled`
-
-| Property | Type |
-| --- | --- |
-| `aria-label?` | `string \| undefined` |
-| `aria-labelledby?` | `string \| undefined` |
-| `children?` | `ReactNode` |
-| `containerComponent?` | `ComponentType<any> \| undefined` |
-| `defaultOpen?` | `boolean \| undefined` |
-| `defaultPosition?` | `number \| undefined` |
-| `disableDrag?` | `boolean \| undefined` |
-| `disableHideWhenClosed?` | `boolean \| undefined` |
-| `disableRemoveScroll?` | `boolean \| undefined` |
-| `dismissOnOverlayPress?` | `boolean \| undefined` |
-| `dismissOnSnapToBottom?` | `boolean \| undefined` |
-| `handleDisableScroll?` | `boolean \| undefined` |
-| `modal?` | `boolean \| undefined` |
-| `moveOnKeyboardChange?` | `boolean \| undefined` |
-| `native?` | `boolean \| "ios"[] \| undefined` |
-| `onPositionChange?` | `PositionChangeHandler \| undefined` |
-| `onTransition?` | `((e: SheetTransitionEvent) => void) \| undefined` |
-| `portalProps?` | `PortalProps \| undefined` |
-| `position?` | `number \| undefined` |
-| `preferAdaptParentOpenState?` | `boolean \| undefined` |
-| `ref?` | `Ref<ViewInstance> \| undefined` |
-| `scope?` | `string \| undefined` |
-| `snapPoints?` | `(string \| number)[] \| undefined` |
-| `snapPointsMode?` | `SnapPointsMode \| undefined` |
-| `transition?` | `TransitionProp \| undefined` |
-| `transitionConfig?` | `AnimatedNumberStrategy \| undefined` |
-| `unmountChildrenWhenHidden?` | `boolean \| undefined` |
-| `zIndex?` | `number \| undefined` |
 
 ## `@thestralui/sheet:SheetController`, `@thestralui/ui:SheetController`, `thestralui:SheetController`
 
