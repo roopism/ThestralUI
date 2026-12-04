@@ -2827,6 +2827,10 @@
       ]
     },
     "chromium": {
+      "code/starters/monorepos/expo-next/apps/next/tests/field-notes.spec.ts": [
+        "edits a note with the keyboard and switches themes",
+        "server-rendered notes > renders the list and its design tokens before hydration"
+      ],
       "code/test-app/visual/families.visual.spec.ts": [
         "Accordion-dark-desktop",
         "Accordion-dark-phone",
@@ -8328,7 +8332,9 @@
         "create-thestralui CLI with --template flag > should create the project directory",
         "create-thestralui CLI with --template flag > should indicate successful project creation",
         "create-thestralui CLI with --template flag > should not contain any errors",
-        "create-thestralui CLI with --template flag > should skip the template picker step"
+        "create-thestralui CLI with --template flag > should skip the template picker step",
+        "generates an app from the exact release recorded in the installed CLI",
+        "scaffolds Expo and Next with a local design workspace and released library versions"
       ],
       "code/core/create-thestralui/test/cloneStarter.test.ts": [
         "passes the CI branch to Git as one argument without a shell"

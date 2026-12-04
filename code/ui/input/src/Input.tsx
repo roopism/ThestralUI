@@ -138,6 +138,9 @@ export const Input = createStyledHOC(
     // Handle keyboard submit
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === 'Enter' && onSubmitEditing) {
+        // consume the submit key like RN-web's TextInput, so a submit that moves
+        // focus (closing a sheet restores it to the trigger) cannot also press it
+        if (e.currentTarget.tagName === 'INPUT') e.preventDefault()
         onSubmitEditing({
           nativeEvent: { text: (e.target as HTMLInputElement).value },
         })

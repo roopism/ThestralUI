@@ -59,12 +59,15 @@ export function ThemedListItem() {
           icon={Star}
         />
       </ListItem.Apply>
-      <ListItem id="themed-list-item-child-icon" size="xl" color="red-600 dark:red-300">
-        <ListItem.Icon>
-          <Star />
-        </ListItem.Icon>
-        <ListItem.Text>Explicit icon child</ListItem.Text>
-      </ListItem>
+      {/* icons take one resolved colour, so pin the scheme instead of a dark: variant */}
+      <Theme name="light">
+        <ListItem id="themed-list-item-child-icon" size="xl" color="red-700">
+          <ListItem.Icon>
+            <Star />
+          </ListItem.Icon>
+          <ListItem.Text>Explicit icon child</ListItem.Text>
+        </ListItem>
+      </Theme>
       <ListItem
         id="themed-list-item-explicit-spacing"
         padding={0}
