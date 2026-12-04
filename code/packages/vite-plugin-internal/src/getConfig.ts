@@ -176,7 +176,7 @@ export function getConfig(thestraluiPlugin: any) {
       server: isNative
         ? {
             deps: {
-              inline: [/react-native-(?:reanimated|worklets)/],
+              inline: [/react-native-(?:reanimated|worklets)/, /@legendapp\/list/],
             },
           }
         : undefined,

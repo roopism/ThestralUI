@@ -1,0 +1,69 @@
+---
+title: FastList
+description: Recycle rows in long vertical and horizontal lists on native and web.
+name: fastList
+component: FastList
+package: fast-list
+---
+
+`FastList` uses Legend List to reuse row views as items enter the viewport. Give the list a bounded viewport and each item a stable key. Store per-item state against that key so a recycled row displays the new item’s state.
+
+## Explore the route
+
+Scroll through 64 checkpoints, or switch to the horizontal route and scroll left from the first checkpoint.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to explore the route.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/fast-list.js" />
+
+## Workspace setup
+
+Declare `@thestralui/fast-list` as `workspace:*` in the consuming app and install its optional recycler peer.
+
+```sh
+bun add @legendapp/list@3.9.2
+```
+
+## Usage
+
+```tsx
+import { FastList } from '@thestralui/fast-list'
+import { Text, YStack } from 'thestralui'
+
+const checkpoints = Array.from({ length: 64 }, (_, index) => `Checkpoint ${index + 1}`)
+
+export function Route() {
+  return (
+    <FastList
+      style={{ height: 200, width: '100%' }}
+      data={checkpoints}
+      keyExtractor={(name) => name}
+      estimatedItemSize={40}
+      renderItem={({ item }) => (
+        <YStack minH={40} justify="center">
+          <Text>{item}</Text>
+        </YStack>
+      )}
+    />
+  )
+}
+```
+
+`estimatedItemSize` is a starting estimate for the row height or horizontal item width. It defaults to size token `4`, with a fallback of 44. The recycler measures rendered items, so rows may grow with their content. When using `getFixedItemSize`, include the trailing separator in each item's exact extent. The last item has no separator.
+
+Separators use the theme’s border color and border width token `1`, with a fallback thickness of one logical pixel. Pass `ItemSeparatorComponent` to customize them, or `null` to remove them. Scroll indicators follow the theme on iOS and use the browser’s color scheme on web. Android draws its system indicator.
+
+Use `horizontal` with `dir="rtl"` for a route that starts at the right edge. Supply items in reading order and label each actionable row with its purpose. While a native screen reader is active, horizontal lists keep every row mounted so focus can reach offscreen items. Memory use then grows with the number of items.
+
+On web, the example marks each rendered row as a `listitem` inside a `list`. It sets `aria-posinset` to the one-based data index and `aria-setsize` to the total number of checkpoints. This gives the screen reader each row’s place in the full route as the mounted rows change.
+
+For pull-to-refresh on a vertical list, pass `onRefresh` and a controlled `refreshing` value. Set `refreshing` while the request is in flight and clear it when the request settles. A touch user on web can pull down from the top of the list.
+
+## FlatList benchmark
+
+In a production build on Linux arm64 with Chromium 159.0.8154.6, the median time to lay out the first row was 17.5 ms for FastList and 18.5 ms for React Native Web FlatList. All six measured two-second scrolls completed with zero missed JavaScript frames.
+
+The benchmark rendered 1,000 fixed-height rows of 48 pixels in a 384-pixel viewport and verified that row 1,000 became visible on every trial. It alternated list order, discarded one warmup per list and measured three trials per list.

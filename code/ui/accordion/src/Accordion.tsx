@@ -562,15 +562,13 @@ const HeightAnimator = createStyledHOC(View, (props, ref) => {
     }
   }
 
-  // the pin commit paints the current height as a pixel value. flush styles,
-  // then retarget in a second pre-paint commit so drivers animate from the
-  // pinned number instead of jumping out of auto.
+  // Commit the measured start before sending the close target. CSS needs a
+  // style flush, and JS drivers publish their committed styles in a microtask.
   useIsomorphicLayoutEffect(() => {
     if (!pinned) return
     if (isWeb) {
-      // reading layout forces the style flush; the value itself is unused
       void (outerRef.current as HTMLElement | null)?.offsetHeight
-      setPinned(false)
+      queueMicrotask(() => setPinned(false))
       return
     }
     const frame = requestAnimationFrame(() => setPinned(false))
