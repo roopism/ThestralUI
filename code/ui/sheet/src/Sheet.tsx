@@ -361,23 +361,24 @@ export const SheetRoot = createRefComponent<RNView, SheetProps>(
   }
 )
 
-const sheetParts = {
+export const Sheet = withStaticProperties(SheetRoot, {
+  Root: SheetRoot,
+  // the same callable as Sheet: decorating SheetRoot twice would make Sheet a bound copy
+  Controlled: SheetRoot as unknown as FunctionComponent<
+    Omit<SheetProps, 'open' | 'onOpenChange'> & { ref?: Ref<RNView> }
+  > & {
+    Container: typeof SheetContainer
+    Background: typeof SheetBackground
+    Overlay: typeof SheetOverlay
+    Handle: typeof SheetHandle
+    ScrollView: typeof SheetScrollView
+  },
+  useAnimatedPosition,
   Container: SheetContainer,
   Background: SheetBackground,
   Overlay: SheetOverlay,
   Handle: SheetHandle,
   ScrollView: SheetScrollView,
-}
-
-// the same callable as Sheet: decorating SheetRoot twice would make Sheet a bound copy
-export const SheetControlled = SheetRoot as unknown as FunctionComponent<
-  Omit<SheetProps, 'open' | 'onOpenChange'> & { ref?: Ref<RNView> }
-> &
-  typeof sheetParts
-
-export const Sheet = withStaticProperties(SheetRoot, {
-  Root: SheetRoot,
-  Controlled: SheetControlled,
-  useAnimatedPosition,
-  ...sheetParts,
 })
+
+export const SheetControlled = Sheet.Controlled

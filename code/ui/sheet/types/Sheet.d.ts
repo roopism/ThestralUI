@@ -2,6 +2,7 @@ import { type ThestralUIElement, type ViewProps } from '@thestralui/core';
 import type { FunctionComponent, Ref } from 'react';
 import type { ViewInstance as RNView } from '@thestralui/react-native-types';
 import { useAnimatedPosition } from './SheetContext.js';
+import { SheetScrollView } from './SheetScrollView.js';
 import type { SheetProps } from './types.js';
 export * from './types.js';
 export declare const SheetHandle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
@@ -36,125 +37,62 @@ export declare const SheetBackground: import("@thestralui/core").ThestralUICompo
     scope?: import("./types.js").SheetScopes;
 }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
 export declare const SheetRoot: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
-declare const sheetParts: {
-    Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
-        pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
-        style?: import("@thestralui/core").StackNonStyleProps['style'];
-        contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
-        refreshControl?: React.ReactElement<{
-            style?: import("@thestralui/core").StackNonStyleProps['style'];
-        }>;
-        keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
-        onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
-    } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
-        acceptsClassName: true;
-        neverFlatten: true;
-    }>;
-};
-export declare const SheetControlled: FunctionComponent<Omit<SheetProps, 'open' | 'onOpenChange'> & {
-    ref?: Ref<RNView>;
-}> & typeof sheetParts;
 export declare const Sheet: import("@thestralui/helpers").Combined<import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>, {
-    Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{
-        open?: boolean | undefined;
-    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-    ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
-        pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
-        style?: import("@thestralui/core").StackNonStyleProps['style'];
-        contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
-        refreshControl?: React.ReactElement<{
-            style?: import("@thestralui/core").StackNonStyleProps['style'];
-        }>;
-        keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
-        onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
-    } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
-        scope?: import("./types.js").SheetScopes;
-    }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
-        acceptsClassName: true;
-        neverFlatten: true;
-    }>;
     Root: import("@thestralui/compose-refs").RefComponent<RNView, SheetProps>;
-    Controlled: FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
+    Controlled: FunctionComponent<Omit<SheetProps, 'open' | 'onOpenChange'> & {
         ref?: Ref<RNView>;
     }> & {
-        Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{
-            open?: boolean | undefined;
-        }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-        Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{
-            open?: boolean | undefined;
-        }, "scope">, import("@thestralui/core").StaticConfigPublic>;
-        ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
-            pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
-            style?: import("@thestralui/core").StackNonStyleProps['style'];
-            contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
-            refreshControl?: React.ReactElement<{
-                style?: import("@thestralui/core").StackNonStyleProps['style'];
-            }>;
-            keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
-            onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
-            onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
-        } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
-            scope?: import("./types.js").SheetScopes;
-        }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
-            acceptsClassName: true;
-            neverFlatten: true;
-        }>;
+        Container: typeof SheetContainer;
+        Background: typeof SheetBackground;
+        Overlay: typeof SheetOverlay;
+        Handle: typeof SheetHandle;
+        ScrollView: typeof SheetScrollView;
     };
     useAnimatedPosition: typeof useAnimatedPosition;
+    Container: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "adjustPaddingForOffscreenContent" | "scope"> & Omit<ExtraContainerProps, "scope"> & {
+        scope?: import("./types.js").SheetScopes;
+    }, import("@thestralui/core").StackStyleBase, Omit<{}, "adjustPaddingForOffscreenContent" | "scope">, import("@thestralui/core").StaticConfigPublic>;
+    Background: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "disableHideBottomOverflow" | "scope"> & Omit<ExtraBackgroundProps, "scope"> & {
+        scope?: import("./types.js").SheetScopes;
+    }, import("@thestralui/core").StackStyleBase, Omit<{}, "disableHideBottomOverflow" | "scope">, import("@thestralui/core").StaticConfigPublic>;
+    Overlay: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
+        scope?: import("./types.js").SheetScopes;
+    }, import("@thestralui/core").StackStyleBase, Omit<{
+        open?: boolean | undefined;
+    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
+    Handle: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, ThestralUIElement, Omit<import("@thestralui/core").RNThestralUIViewNonStyleProps, "scope"> & Omit<{}, "scope"> & {
+        scope?: import("./types.js").SheetScopes;
+    }, import("@thestralui/core").StackStyleBase, Omit<{
+        open?: boolean | undefined;
+    }, "scope">, import("@thestralui/core").StaticConfigPublic>;
+    ScrollView: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/scroll-view").ScrollViewRef, Omit<import("@thestralui/core").ThestralUIComponentPropsBaseBase & Omit<import("@thestralui/core").StackNonStyleProps, "onScroll" | "style"> & import("@thestralui/core").RNViewProps & Omit<import("@thestralui/react-native-types").ScrollViewProps, "contentContainerStyle" | "keyboardShouldPersistTaps" | "onMomentumScrollBegin" | "onMomentumScrollEnd" | "onScrollBeginDrag" | "onScrollEndDrag" | "onScrollToTop" | "pointerEvents" | "refreshControl" | keyof import("@thestralui/core").RNViewProps | keyof import("@thestralui/core").StackNonStyleProps> & {
+        pointerEvents?: import("@thestralui/web").ViewProps['pointerEvents'];
+        style?: import("@thestralui/core").StackNonStyleProps['style'];
+        contentContainerStyle?: import("@thestralui/core").StylePiece | import("@thestralui/core").StackNonStyleProps['style'];
+        refreshControl?: React.ReactElement<{
+            style?: import("@thestralui/core").StackNonStyleProps['style'];
+        }>;
+        keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled';
+        onScroll?: import("@thestralui/scroll-view").WebScrollEventHandler;
+        onScrollToTop?: import("@thestralui/scroll-view").WebScrollEventHandler;
+        onScrollBeginDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
+        onScrollEndDrag?: import("@thestralui/scroll-view").WebScrollEventHandler;
+        onMomentumScrollBegin?: import("@thestralui/scroll-view").WebScrollEventHandler;
+        onMomentumScrollEnd?: import("@thestralui/scroll-view").WebScrollEventHandler;
+    } & import("react").RefAttributes<import("@thestralui/scroll-view").ScrollViewRef>, "scope"> & Omit<{}, "scope"> & {
+        scope?: import("./types.js").SheetScopes;
+    }, import("@thestralui/core").StackStyleBase, Omit<{}, "scope">, {
+        acceptsClassName: true;
+        neverFlatten: true;
+    }>;
 }>;
+export declare const SheetControlled: FunctionComponent<Omit<SheetProps, "onOpenChange" | "open"> & {
+    ref?: Ref<RNView>;
+}> & {
+    Container: typeof SheetContainer;
+    Background: typeof SheetBackground;
+    Overlay: typeof SheetOverlay;
+    Handle: typeof SheetHandle;
+    ScrollView: typeof SheetScrollView;
+};
 //# sourceMappingURL=Sheet.d.ts.map
