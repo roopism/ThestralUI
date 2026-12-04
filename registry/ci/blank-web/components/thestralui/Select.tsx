@@ -37,22 +37,28 @@ const SelectContext = createStyledContext<{ size?: SelectSize; disabled?: boolea
   disabled: undefined,
 })
 
-function frameSize(paddingInline: string, paddingBlock: string, borderRadius: string) {
+type SelectSizeRecipe = [
+  paddingInline: '2' | '3' | '4' | '6' | '8',
+  paddingBlock: '1' | '1.5' | '2' | '2.5',
+  borderRadius: 'sm' | 'md' | 'lg',
+  fontSize: 'xs' | 'sm' | 'base' | 'lg',
+  height: number,
+]
+
+function frameSize(
+  paddingInline: SelectSizeRecipe[0],
+  paddingBlock: SelectSizeRecipe[1],
+  borderRadius: SelectSizeRecipe[2]
+) {
   return { paddingInline, paddingBlock, borderRadius, gap: paddingBlock }
 }
 
-function textSize(fontSize: string) {
+function textSize(fontSize: SelectSizeRecipe[3]) {
   return { fontSize, lineHeight: fontSize }
 }
 
 function selectSizing<Style extends object>(
-  style: (
-    paddingInline: string,
-    paddingBlock: string,
-    borderRadius: string,
-    fontSize: string,
-    height: number
-  ) => Style
+  style: (...recipe: SelectSizeRecipe) => Style
 ) {
   const md = style('4', '2', 'md', 'sm', 38)
   return {
