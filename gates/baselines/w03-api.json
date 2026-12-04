@@ -1145,6 +1145,14 @@
       "expires": "2027-03-01"
     },
     {
+      "fingerprint": "6520f1fd8d527067deba2c842d6c81dc710827ed37b2e43d342b999fd8e6acff",
+      "path": "gates/api/reports/bento-get.api",
+      "rule": "api-package-removed",
+      "owner": "thestral-ui",
+      "reason": "PR #13 retired the bento-get CLI. Remove this row when the stable release reference advances past its 3.3.3 package set.",
+      "expires": "2027-03-01"
+    },
+    {
       "fingerprint": "c5884d57059c32d75f4ff26754834af659bb5d7ce00b644b5b92acd1f43e7732",
       "path": "gates/api/reports/thestralui--glass.api",
       "rule": "api-release-reference-missing",
