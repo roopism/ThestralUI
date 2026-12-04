@@ -1,6 +1,6 @@
 {
   "name": "@thestralui/helpers-thestralui",
-  "version": "3.3.3",
+  "version": "3.4.0",
   "license": "UNLICENSED",
   "source": "src/index.ts",
   "files": [
@@ -23,6 +23,15 @@
       "import": "./dist/esm/index.mjs",
       "require": "./dist/cjs/index.cjs",
       "default": "./dist/esm/index.mjs"
+    },
+    "./performance": {
+      "types": "./types/performance/index.d.ts",
+      "react-native": "./dist/esm/performance/index.native.js",
+      "browser": "./dist/esm/performance/index.mjs",
+      "module": "./dist/esm/performance/index.mjs",
+      "import": "./dist/esm/performance/index.mjs",
+      "require": "./dist/cjs/performance/index.cjs",
+      "default": "./dist/esm/performance/index.mjs"
     }
   },
   "publishConfig": {},
@@ -30,7 +39,8 @@
     "build": "thestralui-build",
     "watch": "thestralui-build --watch",
     "clean": "thestralui-build clean",
-    "clean:build": "thestralui-build clean:build"
+    "clean:build": "thestralui-build clean:build",
+    "test:web": "vitest run tests"
   },
   "dependencies": {
     "@thestralui/helpers": "workspace:*",
@@ -39,8 +49,10 @@
     "@thestralui/font-size": "workspace:*"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.1.0",
     "@thestralui/build": "workspace:*",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.0",
     "vitest": "4.1.11"
   },
