@@ -1935,6 +1935,7 @@
         "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/badge": "workspace:*",
         "@thestralui/breadcrumbs": "workspace:*",
+        "@thestralui/chip": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/context-menu": "workspace:*",
@@ -2503,6 +2504,24 @@
         "react": ">=19",
       },
     },
+    "code/ui/chip": {
+      "name": "@thestralui/chip",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/roving-focus": "workspace:*",
+        "@thestralui/use-controllable-state": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+      },
+    },
     "code/ui/collapsible": {
       "name": "@thestralui/collapsible",
       "version": "3.3.3",
@@ -2553,6 +2572,7 @@
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
         "@thestralui/breadcrumbs": "workspace:*",
+        "@thestralui/chip": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -3791,6 +3811,7 @@
         "@thestralui/aspect-ratio": "workspace:*",
         "@thestralui/badge": "workspace:*",
         "@thestralui/breadcrumbs": "workspace:*",
+        "@thestralui/chip": "workspace:*",
         "@thestralui/config": "workspace:*",
         "@thestralui/fast-list": "workspace:*",
         "@thestralui/skeleton": "workspace:*",
@@ -5046,6 +5067,8 @@
     "@thestralui/checkbox": ["@thestralui/checkbox@workspace:code/ui/checkbox"],
 
     "@thestralui/checkbox-headless": ["@thestralui/checkbox-headless@workspace:code/ui/checkbox-headless"],
+
+    "@thestralui/chip": ["@thestralui/chip@workspace:code/ui/chip"],
 
     "@thestralui/cli": ["@thestralui/cli@workspace:code/core/cli"],
 

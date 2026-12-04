@@ -16,5 +16,9 @@
   "@thestralui/breadcrumbs": {
     "band": "inputs",
     "marginalGzip": 2570
+  },
+  "@thestralui/chip": {
+    "band": "inputs",
+    "marginalGzip": 4537
   }
 }

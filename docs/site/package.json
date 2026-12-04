@@ -13,6 +13,7 @@
     "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
     "@thestralui/breadcrumbs": "workspace:*",
+    "@thestralui/chip": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/fast-list": "workspace:*",
     "@thestralui/skeleton": "workspace:*",

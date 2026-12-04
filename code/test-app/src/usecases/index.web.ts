@@ -17,6 +17,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   ButtonFixture: () => require('../families/ButtonFixture').ButtonFixture,
   CardFixture: () => require('../families/CardFixture').CardFixture,
   CheckboxFixture: () => require('../families/CheckboxFixture').CheckboxFixture,
+  ChipFixture: () => require('../families/ChipFixture').ChipFixture,
   ContextMenuFixture: () => require('../families/ContextMenuFixture').ContextMenuFixture,
   DialogFixture: () => require('../families/DialogFixture').DialogFixture,
   FieldFixture: () => require('../families/FieldFixture').FieldFixture,
