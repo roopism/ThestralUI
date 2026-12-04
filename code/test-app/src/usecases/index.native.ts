@@ -10,6 +10,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
   SelectFixture: () => require('../families/SelectFixture').SelectFixture,
   SheetFixture: () => require('../families/SheetFixture').SheetFixture,
+  SkeletonFixture: () => require('../families/SkeletonFixture').SkeletonFixture,
   TabsFixture: () => require('../families/TabsFixture').TabsFixture,
   ToastFixture: () => require('../families/ToastFixture').ToastFixture,
   NativeTouchTargetsCase: () => require('./ControlSizesCase').NativeTouchTargetsCase,
