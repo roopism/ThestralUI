@@ -19,5 +19,5 @@ export type AlertProps = Omit<GetProps<typeof View>, 'children' | 'role' | 'size
     messages?: Partial<typeof english>;
     dismissLabel?: string;
 };
-export declare function Alert({ variant, size, role, title, description, icon, action, onDismiss, messages, dismissLabel, theme, accessibilityLabel, 'aria-label': label, ...frameProps }: AlertProps): import("react").JSX.Element | null;
+export declare function createAlert(useAnnouncement: (message: string, live: 'assertive' | 'polite') => void): ({ variant, size, role, title, description, icon, action, onDismiss, messages, dismissLabel, theme, accessibilityLabel, 'aria-label': label, ...frameProps }: AlertProps) => import("react").JSX.Element | null;
 //# sourceMappingURL=Alert.d.ts.map
