@@ -27,23 +27,32 @@ h6 {
   padding: 0;
 }
 
-:where(li, select, input, button, [role='slider'], [role='listbox']) {
+:where(select, [role='slider'], [role='listbox']):not(:where(:focus-visible)) {
   outline: none;
 }
 
 .tm-fieldset {
   all: unset;
+  position: revert-layer;
+  isolation: revert-layer;
+  outline: revert;
 }
 
 :where(p, input, textarea, button, ul, ol, li, pre, dialog) {
   all: unset;
   box-sizing: border-box;
-}
 
-:where(:focus-visible) {
-  outline: revert;
-  /* WebKit omits the outline style on readonly text fields. */
-  outline-style: auto;
+  /* Leave placement and stacking of press targets to the component or its caller. */
+  &:where([data-pressable], .t_press_target, .is_View, .is_Text, .is_DOM) {
+    position: revert-layer;
+    isolation: revert-layer;
+  }
+
+  &:where(:focus-visible) {
+    outline: revert;
+    /* WebKit omits the outline style on readonly text fields. */
+    outline-style: auto;
+  }
 }
 
 /* `all: unset` above also unsets display, and this rule and the design
