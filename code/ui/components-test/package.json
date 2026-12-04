@@ -26,6 +26,7 @@
     "@thestralui/chip": "workspace:*",
     "@thestralui/empty": "workspace:*",
     "@thestralui/fake-react-native": "workspace:*",
+    "@thestralui/kbd": "workspace:*",
     "csstype": "^3.0.10",
     "jsdom": "28.1.0",
     "react": "19.3.0",

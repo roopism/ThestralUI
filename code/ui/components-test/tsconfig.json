@@ -10,7 +10,7 @@
     "../../test-app/src/usecases/CombinedFormScreen.tsx",
     "../../../scripts/gates/i18n/TrailingActionsCase.tsx"
   ],
-  "references": [{ "path": "../kbd" }],
+  "references": [{ "path": "../../core/react-native-use-responder-events" }],
   "exclude": [
     "types",
     "dist"
