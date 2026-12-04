@@ -7,6 +7,8 @@ export declare function scanAllSheets(collectThemes?: boolean, tokens?: TokensPa
 export declare function getThemeNameFromSelector(selector: string): string | undefined;
 export declare function stopAccumulatingRules(): () => void;
 export declare function updateRules(identifier: string, rules: string[]): boolean;
+declare let nonce: string;
+export { nonce as styleNonce };
 export declare function setNonce(_: string): void;
 export declare function insertStyleRules(rulesToInsert: RulesToInsert): void;
 export declare function shouldInsertStyleRules(identifier: string): boolean;

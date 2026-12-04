@@ -1,4 +1,4 @@
-import { insertStyleRules } from '../helpers/insertStyleRule'
+import { styleNonce, wrapStyleRules } from '../helpers/insertStyleRule'
 import { accessibilityTextScale } from './accessibilityTextScale'
 import type {
   initialLargeText as nativeSnapshot,
@@ -11,16 +11,16 @@ export const initialLargeText: typeof nativeSnapshot = () => false
 
 export const observeLargeText: typeof nativeSubscribe = (publish) => {
   const root = document.documentElement
-  // Keep the default below authored text styles and nested Text inheritance.
-  insertStyleRules({
-    _axWrap: [
-      'whiteSpace',
-      'break-spaces',
-      '_axWrap',
-      undefined,
-      ['@scope ([data-ax-reflow]) { :where(.is_Text) { white-space: break-spaces; } }'],
-    ],
-  })
+  let sheet: HTMLStyleElement | undefined
+  if (process.env.THESTRALUI_RUNTIME !== 'island') {
+    // The compiled island stylesheet carries this same default.
+    sheet = document.createElement('style')
+    sheet.nonce = styleNonce
+    sheet.textContent = wrapStyleRules(
+      '@scope ([data-ax-reflow]) { :where(.is_Text) { white-space: break-spaces; } }'
+    )
+    document.head.append(sheet)
+  }
   const update = () => {
     const style = getComputedStyle(root)
     const zoom = (parseFloat(style.zoom) || 1) / (style.zoom?.endsWith('%') ? 100 : 1)
@@ -45,6 +45,7 @@ export const observeLargeText: typeof nativeSubscribe = (publish) => {
     sizes?.disconnect()
     attributes.disconnect()
     probe.remove()
+    sheet?.remove()
     root.removeAttribute('data-ax-reflow')
   }
 }
