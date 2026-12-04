@@ -66,16 +66,19 @@ function selectSizing<Style extends object>(
   } as const
 }
 
-const selectTextSizing = selectSizing((_inline, _block, _radius, fontSize) => ({
-  fontSize,
-  lineHeight: fontSize,
-}))
+const selectText = {
+  context: SelectContext,
+  ...selectSizing((_inline, _block, _radius, fontSize) => ({
+    fontSize,
+    lineHeight: fontSize,
+  })),
+}
 
 // appearance: none drops the platform arrow, so the skin draws its own chevron:
 // two 5px gradient strokes in currentColor (it follows the theme), centered in
 // where the trigger's 16px icon sits, one 16px box in from the inline padding
-const nativeChevronStroke = (angle: number) =>
-  `linear-gradient(${angle}deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px))`
+const chevronStops =
+  'transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)'
 
 // Text, padding and borders set the intrinsic height and let larger text reflow.
 const selectNativeSizing = selectSizing(
@@ -100,7 +103,7 @@ const SelectNative = styled(SizableText, {
   borderWidth: 1,
   color: 'color disabled:placeholder-color',
   userSelect: 'none',
-  backgroundImage: `${nativeChevronStroke(45)}, ${nativeChevronStroke(-45)}`,
+  backgroundImage: `linear-gradient(45deg, ${chevronStops}), linear-gradient(-45deg, ${chevronStops})`,
   backgroundRepeat: 'no-repeat',
   backgroundSize: '5px 5px',
   ...selectNativeSizing,
@@ -128,10 +131,9 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
 })
 
 export const SelectValue = styled(SelectBehavior.Value, {
-  context: SelectContext,
   displayName: 'SelectValue',
   color: 'color disabled:placeholder-color',
-  ...selectTextSizing,
+  ...selectText,
 }).resolve(labelTruncation)
 
 const IconGlyph = styled(SizableText, {
@@ -158,13 +160,12 @@ export const SelectGroup = styled(SelectBehavior.Group, {
 })
 
 export const SelectLabel = styled(SelectBehavior.Label, {
-  context: SelectContext,
   displayName: 'SelectLabel',
   color: 'color-10',
   fontWeight: '600',
   paddingHorizontal: 10,
   paddingVertical: 6,
-  ...selectTextSizing,
+  ...selectText,
 })
 
 export const SelectItem = styled(SelectBehavior.Item, {
@@ -184,11 +185,10 @@ export const SelectItem = styled(SelectBehavior.Item, {
 })
 
 export const SelectItemText = styled(SelectBehavior.ItemText, {
-  context: SelectContext,
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
-  ...selectTextSizing,
+  ...selectText,
 }).resolve(labelTruncation)
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {
