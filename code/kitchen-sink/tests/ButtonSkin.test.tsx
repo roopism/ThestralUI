@@ -117,6 +117,12 @@ for (const theme of ['light', 'dark'] as const) {
     )
     const enabled = surface.getByText('Explore all')
     const disabled = surface.getByText('Unavailable')
+    await expect(surface.getByRole('button', { name: 'Unavailable' })).not.toHaveCSS(
+      'background-color',
+      await surface
+        .getByRole('button', { name: 'Explore all' })
+        .evaluate((el) => getComputedStyle(el).backgroundColor)
+    )
     await expect(disabled).not.toHaveCSS(
       'color',
       await enabled.evaluate((el) => getComputedStyle(el).color)

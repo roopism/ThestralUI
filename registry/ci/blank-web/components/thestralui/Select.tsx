@@ -32,7 +32,10 @@ const IconGlyph = styled(SizableText, {
 
 export type SelectSize = ComponentSize | boolean
 
-const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
+const SelectContext = createStyledContext<{ size?: SelectSize; disabled?: boolean }>({
+  size: 'md',
+  disabled: undefined,
+})
 
 const selectFrameSize = {
   xs: { paddingInline: '2', paddingBlock: '1', borderRadius: 'sm', gap: '1' },
@@ -139,7 +142,7 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
 export const SelectValue = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
-  color: 'color',
+  color: 'color disabled:placeholder-color',
   ellipsis: true,
   ...selectTextSizing,
 })
