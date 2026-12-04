@@ -1,6 +1,5 @@
 .env.local
 .next
-/next-env.d.ts
 .vercel
 .turbo
 out
