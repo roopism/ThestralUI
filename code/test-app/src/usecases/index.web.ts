@@ -31,6 +31,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   InputsFixture: () => require('../families/InputsFixture').InputsFixture,
   KeyboardAvoidingViewFixture: () =>
     require('../families/KeyboardAvoidingViewFixture').KeyboardAvoidingViewFixture,
+  KbdFixture: () => require('../families/KbdFixture').KbdFixture,
   LabelFixture: () => require('../families/LabelFixture').LabelFixture,
   LinearGradientFixture: () =>
     require('../families/LinearGradientFixture').LinearGradientFixture,

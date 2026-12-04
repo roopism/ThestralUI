@@ -201,6 +201,20 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await input.fill('First line\nSecond line')
     await expect(input).toBeFocused()
   },
+  async Kbd(page) {
+    const apple = page.getByTestId('kbd-apple')
+    const pc = page.getByTestId('kbd-pc')
+    const literal = page.getByTestId('kbd-literal')
+    await expect(apple.getByText('⌘⇧P', { exact: true })).toBeVisible()
+    await expect(pc.getByText('Ctrl+Shift+P', { exact: true })).toBeVisible()
+    await expect(pc).toHaveCSS('direction', 'ltr')
+    await expect(literal).toHaveText('Esc')
+    const large = await apple.boundingBox()
+    const medium = await pc.boundingBox()
+    const small = await literal.boundingBox()
+    expect(large!.height).toBeGreaterThan(medium!.height)
+    expect(medium!.height).toBeGreaterThan(small!.height)
+  },
   async Label(page) {
     await page.getByText('Notify on review', { exact: true }).click()
     await expect(page.getByRole('switch', { name: 'Notify on review' })).toBeChecked()
