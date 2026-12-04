@@ -2883,6 +2883,7 @@ const n17 = t([
   [236, 338],
   [237, 196],
 ])
+// The white subtheme inherits the stroke from the dark scheme here.
 const n18 = t([
   [0, 16],
   [1, 9],
@@ -2936,7 +2937,6 @@ const n18 = t([
   [234, 208],
   [235, 209],
   [236, 210],
-  [237, 14],
 ])
 const n19 = t([
   [0, 16],
@@ -7294,8 +7294,12 @@ export type ThemeNames =
 
 export type Themes = Record<ThemeNames, Theme>
 
-export const themes: Record<Exclude<ThemeNames, 'light_white'>, Required<Theme>> & {
+export const themes: Record<
+  Exclude<ThemeNames, 'light_white' | 'dark_white'>,
+  Required<Theme>
+> & {
   light_white: Theme
+  dark_white: Theme
 } = {
   light: n1,
   dark: n2,

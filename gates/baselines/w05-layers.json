@@ -9,7 +9,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "769be23baa81aed36128d89fe1e33fc479abbaa60af59503967bf8c71a7d2302",
+      "fingerprint": "19a64df83bfeabdd490a3bfc51dac50aa1d0b03cf70df0fe0c9e5bdae4287bac",
       "path": "code/core/config/src/v5.ts",
       "rule": "default-css-outside-thestralui-layer",
       "owner": "thestral-ui",
@@ -17,7 +17,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "968e8bcf84a91f522545f9145527791c8ea2503095f94bb9860d54e86a13cd42",
+      "fingerprint": "aa6bd4a1fe021a6ca9f7ccf592b1ced652a942ba684748a2fbb571f62d9eab8e",
       "path": "code/core/config/src/v5-subtle.ts",
       "rule": "default-css-outside-thestralui-layer",
       "owner": "thestral-ui",

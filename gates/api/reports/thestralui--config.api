@@ -1026,7 +1026,9 @@ shorthands = shorthands: {
     t: "top";
     z: "zIndex";
 }
-themes = themes: Record<ThemeNames, Required<Theme>>
+themes = themes: Record<Exclude<ThemeNames, 'light_white'>, Required<Theme>> & {
+    light_white: Theme;
+}
 tokens = tokens: {
     readonly radius: {
         0: number;
@@ -1936,7 +1938,9 @@ shorthands = shorthands: {
     t: "top";
     z: "zIndex";
 }
-themes = themes: Record<ThemeNames, Required<Theme>>
+themes = themes: Record<Exclude<ThemeNames, 'light_white'>, Required<Theme>> & {
+    light_white: Theme;
+}
 tokens = tokens: {
     readonly radius: {
         0: number;

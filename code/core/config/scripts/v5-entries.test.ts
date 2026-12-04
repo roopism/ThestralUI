@@ -41,6 +41,11 @@ describe('v5 compatibility config', () => {
     expect(subtle.themes.light_blue.color9.val).not.toBe(
       normal.themes.light_blue.color9.val
     )
+    for (const config of [normal, subtle]) {
+      const stroke = config.themes.light['border-color-disabled']?.val
+      expect(stroke).toBeString()
+      expect(config.themes.light_white['border-color-disabled']?.val).toBe(stroke)
+    }
   })
 
   test('can adopt the v3 theme-key grammar without changing v5 values', () => {
