@@ -137,11 +137,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "668b443cf907be80c6f848ff7f77de0548671abff660a432b4d6bc33b473468f",
+      "fingerprint": "9896a70773ec7f746e5659b0074fb87fe9a95dcd86094d14418678b3c74dc2e1",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs adds 5482 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
+      "reason": "@thestralui/tabs adds 5474 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
       "expires": "2027-03-01"
     },
     {
