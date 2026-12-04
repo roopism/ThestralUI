@@ -1,18 +1,15 @@
 import {
   createStyledHOC,
   getTokenValue,
-  getTokens,
-  normalizeColor,
   styled,
-  useTheme,
   useThemeName,
-  variableToString,
   withStaticProperties,
 } from '@thestralui/core'
 import type { Token } from '@thestralui/core'
 import { YStack } from '@thestralui/stacks'
 import { useSyncExternalStore } from 'react'
 import { AccessibilityInfo } from 'react-native'
+import { defaultTint } from './material'
 import { loadGlassModules } from './nativeModules'
 import type { GlassGroupProps, GlassProps } from './types'
 
@@ -21,14 +18,14 @@ const { GlassView, GlassContainer, BlurView } = loadGlassModules()
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
 // pass the native view's own props through untouched (the style pipeline drops colorScheme)
-const liquidProps = new Set([
-  'glassEffectStyle',
-  'tintColor',
-  'isInteractive',
-  'colorScheme',
-])
+const liquidProps = new Set(['glassEffectStyle', 'isInteractive', 'colorScheme'])
 const LiquidFrame =
-  GlassView && styled(GlassView, { displayName: 'Glass' }, { inlineProps: liquidProps })
+  GlassView &&
+  styled(
+    GlassView,
+    { displayName: 'Glass', overflow: 'hidden' },
+    { inlineProps: liquidProps }
+  )
 const LiquidGroupFrame =
   GlassContainer &&
   styled(
@@ -49,13 +46,19 @@ const GlassTint = styled(YStack, {
   pointerEvents: 'none',
 })
 
-// expo-blur material and strength per glass style, matched to the theme's scheme
+// Expo's light chrome draws white on Android at 0.97 × intensity (62 → 60%, 26 → 25%).
 const blurMaterial = {
-  regular: { light: 'systemMaterialLight', dark: 'systemMaterialDark', intensity: 80 },
+  regular: {
+    light: 'systemMaterialLight',
+    dark: 'systemMaterialDark',
+    intensity: 80,
+    whiteIntensity: 62,
+  },
   clear: {
     light: 'systemUltraThinMaterialLight',
     dark: 'systemUltraThinMaterialDark',
     intensity: 50,
+    whiteIntensity: 26,
   },
 } as const
 
@@ -97,16 +100,6 @@ const useReduceTransparency = () =>
     () => reduced
   )
 
-// GlassView takes a color value, so resolve the token (and any /opacity suffix) here
-function useColor(token: string | undefined) {
-  const theme = useTheme()
-  if (!token) return undefined
-  const [name, percent] = token.replace(/^\$/, '').split('/')
-  const value = theme[name] ?? getTokens().color[name]
-  const color = value ? variableToString(value) : name
-  return percent ? normalizeColor(color, Number(percent) / 100) : color
-}
-
 const GlassGroup = createStyledHOC(
   GlassGroupFrame,
   ({ spacing, ...rest }: GlassGroupProps, ref) => {
@@ -145,7 +138,6 @@ export const Glass = withStaticProperties(
     ) => {
       const reduce = useReduceTransparency()
       const scheme = useThemeName().startsWith('dark') ? 'dark' : 'light'
-      const tintColor = useColor(tint)
 
       if (LiquidFrame && !reduce) {
         return (
@@ -153,10 +145,11 @@ export const Glass = withStaticProperties(
             ref={ref}
             {...rest}
             glassEffectStyle={glassStyle}
-            tintColor={tintColor}
             isInteractive={interactive}
             colorScheme={scheme}
           >
+            {/* UIKit adapts its effect tint to the backdrop. Paint the authored alpha above it. */}
+            <GlassTint backgroundColor={tint ?? defaultTint[glassStyle]} />
             {children}
           </LiquidFrame>
         )
@@ -168,8 +161,8 @@ export const Glass = withStaticProperties(
           <BlurFrame
             ref={ref}
             {...rest}
-            tint={material[scheme]}
-            intensity={material.intensity}
+            tint={tint ? material[scheme] : 'systemChromeMaterialLight'}
+            intensity={tint ? material.intensity : material.whiteIntensity}
           >
             {tint ? <GlassTint backgroundColor={tint} /> : null}
             {children}

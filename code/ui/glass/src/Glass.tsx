@@ -1,16 +1,11 @@
 import { createStyledHOC, styled, withStaticProperties } from '@thestralui/core'
 import { YStack } from '@thestralui/stacks'
 import { useSyncExternalStore } from 'react'
+import { defaultTint } from './material'
 import type { GlassGroupProps, GlassProps } from './types'
 
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
-
-// backdrop blur and how much of the surface color shows through it, per glass style
-const material = {
-  regular: { backdropFilter: 'blur(24px) saturate(180%)', opacity: 60 },
-  clear: { backdropFilter: 'blur(8px) saturate(140%)', opacity: 25 },
-} as const
 
 const reduceQuery = '(prefers-reduced-transparency: reduce)'
 const canMatch = () => typeof window !== 'undefined' && !!window.matchMedia
@@ -57,13 +52,12 @@ export const Glass = withStaticProperties(
       ref
     ) => {
       const mode = useGlassMode()
-      const { backdropFilter, opacity } = material[glassStyle]
       return mode === 'blur' ? (
         <GlassFrame
           ref={ref as any}
           {...rest}
-          backgroundColor={tint ?? `${surface}/${opacity}`}
-          backdropFilter={backdropFilter}
+          backgroundColor={tint ?? defaultTint[glassStyle]}
+          backdropFilter={glassStyle === 'clear' ? 'blur(8px)' : 'blur(24px)'}
         />
       ) : (
         <GlassFrame ref={ref as any} {...rest} backgroundColor={surface} />

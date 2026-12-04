@@ -1,3 +1,4 @@
+import { getDefaultThestralUIConfig } from '@thestralui/config-default'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import TestRenderer, { act } from 'react-test-renderer'
 
@@ -25,32 +26,44 @@ vi.mock('react-native', async (load) => {
 })
 
 type Natives = Partial<Record<'GlassView' | 'GlassContainer' | 'BlurView', string>>
+const base = getDefaultThestralUIConfig()
 
 // each case loads Glass afresh: availability is decided once, when the module loads
-async function load(natives?: Natives) {
+async function load(
+  natives?: Natives,
+  theme: 'light' | 'dark' = 'light',
+  glassStyle?: 'clear' | 'regular'
+) {
   vi.resetModules()
   if (natives) {
     vi.doMock('../glass/src/nativeModules', () => ({ loadGlassModules: () => natives }))
   } else {
     vi.doUnmock('../glass/src/nativeModules')
   }
-  const { getDefaultThestralUIConfig } = await import('@thestralui/config-default')
   const { ThestralUIProvider, createThestralUI } = await import('@thestralui/core')
   const { Glass } = await import('../glass/src/Glass.native')
-  const config = createThestralUI(getDefaultThestralUIConfig())
+  const config = createThestralUI({
+    ...base,
+    themes: {
+      ...base.themes,
+      light: { ...base.themes.light, ink: '#141315' },
+      dark: { ...base.themes.dark, ink: '#f6f6f6' },
+    },
+  })
   let tree!: TestRenderer.ReactTestRenderer
   await act(async () => {
     tree = TestRenderer.create(
-      <ThestralUIProvider config={config} defaultTheme="light">
+      <ThestralUIProvider config={config} defaultTheme={theme}>
         <Glass.Group spacing="4">
           <Glass
-            glassStyle="clear"
-            tint="color/50"
+            glassStyle={glassStyle}
+            tint="ink/80"
+            surface="ink"
             interactive
             borderRadius="6"
             padding="4"
           >
-            <Glass testID="inner" />
+            <Glass testID="inner" glassStyle={glassStyle} />
           </Glass>
         </Glass.Group>
       </ThestralUIProvider>
@@ -60,7 +73,11 @@ async function load(natives?: Natives) {
   const style = (node: TestRenderer.ReactTestInstance) =>
     Object.assign({}, ...[node.props.style].flat(Infinity).filter(Boolean))
   const frame = () => find('View').find((node) => style(node).paddingTop !== undefined)!
-  return { tree, find, style, frame, config }
+  const tintLayers = (node: TestRenderer.ReactTestInstance) =>
+    node.findAll(
+      (child) => String(child.type) === 'View' && style(child).position === 'absolute'
+    )
+  return { tree, find, style, frame, tintLayers }
 }
 
 const full: Natives = {
@@ -69,6 +86,27 @@ const full: Natives = {
   BlurView: 'BlurView',
 }
 
+const materials = [
+  {
+    theme: 'light',
+    glassStyle: 'clear',
+    ink: 'rgba(20,19,21,0.8)',
+    white: 'rgba(255,255,255,0.25)',
+    blurTint: 'systemUltraThinMaterialLight',
+    intensity: 50,
+    whiteIntensity: 26,
+  },
+  {
+    theme: 'dark',
+    glassStyle: 'regular',
+    ink: 'rgba(246,246,246,0.8)',
+    white: 'rgba(255,255,255,0.6)',
+    blurTint: 'systemMaterialDark',
+    intensity: 80,
+    whiteIntensity: 62,
+  },
+] as const
+
 beforeEach(() => {
   a11y.initial = false
 })
@@ -76,50 +114,84 @@ afterEach(() => {
   delete (globalThis as any).expo
 })
 
-test('Liquid Glass renders the native GlassView with token-resolved props', async () => {
-  const { tree, find, style } = await load(full)
-  const [outer] = find('GlassView')
-  expect(outer.props).toMatchObject({
-    glassEffectStyle: 'clear',
-    isInteractive: true,
-    colorScheme: 'light',
-  })
-  expect(outer.props.tintColor).toMatch(/^(#|rgb|hsl)/)
-  expect(style(outer)).toMatchObject({ borderTopLeftRadius: expect.any(Number) })
-  expect(style(outer).paddingTop).toEqual(expect.any(Number))
-  expect(find('GlassView')).toHaveLength(2)
-  expect(find('GlassContainer')[0].props.spacing).toEqual(expect.any(Number))
-  // Glass adds no accessibility nodes of its own
-  expect(tree.root.findAll((node) => node.props.accessible === true)).toHaveLength(0)
-  await act(async () => tree.unmount())
-})
+test.each(materials)(
+  'Liquid Glass paints $glassStyle tints in $theme',
+  async ({ theme, glassStyle, ink, white }) => {
+    const { tree, find, style, tintLayers } = await load(full, theme, glassStyle)
+    const [outer, inner] = find('GlassView')
+    expect(outer.props).toMatchObject({
+      glassEffectStyle: glassStyle,
+      isInteractive: true,
+      colorScheme: theme,
+    })
+    expect(outer.props.tintColor).toBeUndefined()
+    expect(inner.props.tintColor).toBeUndefined()
+    expect(tintLayers(outer).map(style)).toMatchObject([
+      { backgroundColor: ink, pointerEvents: 'none' },
+      { backgroundColor: white, pointerEvents: 'none' },
+    ])
+    expect(tintLayers(inner).map((layer) => style(layer).backgroundColor)).toEqual([
+      white,
+    ])
+    expect(style(outer)).toMatchObject({
+      borderTopLeftRadius: expect.any(Number),
+      overflow: 'hidden',
+    })
+    expect(style(outer).paddingTop).toEqual(expect.any(Number))
+    expect(find('GlassView')).toHaveLength(2)
+    expect(find('GlassContainer')[0].props.spacing).toEqual(expect.any(Number))
+    // Glass adds no accessibility nodes of its own
+    expect(tree.root.findAll((node) => node.props.accessible === true)).toHaveLength(0)
+    await act(async () => tree.unmount())
+  }
+)
 
-test('without Liquid Glass it falls back to expo-blur with a token tint layer', async () => {
-  const { tree, find, style } = await load({ BlurView: 'BlurView' })
-  const [outer] = find('BlurView')
-  expect(outer.props).toMatchObject({
-    tint: 'systemUltraThinMaterialLight',
-    intensity: 50,
-  })
-  expect(find('GlassView')).toHaveLength(0)
-  expect(find('GlassContainer')).toHaveLength(0)
-  const tintLayers = (node: TestRenderer.ReactTestInstance) =>
-    node.findAll(
-      (child) => String(child.type) === 'View' && style(child).position === 'absolute'
+test.each(materials)(
+  'expo-blur draws $glassStyle with the $theme tint',
+  async ({ theme, glassStyle, ink, blurTint, intensity, whiteIntensity }) => {
+    const { tree, find, style, tintLayers } = await load(
+      { BlurView: 'BlurView' },
+      theme,
+      glassStyle
     )
-  // the tinted outer Glass gets one tint layer; the untinted inner one none
-  expect(tintLayers(outer)).toHaveLength(1)
-  expect(tintLayers(find('BlurView')[1])).toHaveLength(0)
-  await act(async () => tree.unmount())
-})
+    const [outer, inner] = find('BlurView')
+    expect(outer.props).toMatchObject({
+      tint: blurTint,
+      intensity,
+    })
+    expect(inner.props).toMatchObject({
+      tint: 'systemChromeMaterialLight',
+      intensity: whiteIntensity,
+    })
+    expect(find('GlassView')).toHaveLength(0)
+    expect(find('GlassContainer')).toHaveLength(0)
+    // the tinted outer Glass gets one tint layer; the untinted inner one none
+    expect(tintLayers(outer)).toHaveLength(1)
+    expect(style(tintLayers(outer)[0])).toMatchObject({
+      backgroundColor: ink,
+      pointerEvents: 'none',
+    })
+    expect(tintLayers(inner)).toHaveLength(0)
+    await act(async () => tree.unmount())
+  }
+)
 
-test('with neither module it renders the solid theme surface', async () => {
-  const { tree, find, style, frame } = await load({})
-  expect(find('GlassView')).toHaveLength(0)
-  expect(find('BlurView')).toHaveLength(0)
-  expect(style(frame()).backgroundColor).toBeTruthy()
-  await act(async () => tree.unmount())
-})
+test.each([
+  ['light', '#141315', '#fff'],
+  ['dark', '#f6f6f6', '#000'],
+] as const)(
+  'with neither module it renders the solid %s surfaces',
+  async (theme, ink, background) => {
+    const { tree, find, style, frame } = await load({}, theme)
+    expect(find('GlassView')).toHaveLength(0)
+    expect(find('BlurView')).toHaveLength(0)
+    expect(style(frame()).backgroundColor).toBe(ink)
+    expect(
+      style(find('View').find((node) => node.props.testID === 'inner')!).backgroundColor
+    ).toBe(background)
+    await act(async () => tree.unmount())
+  }
+)
 
 test('a missing optional peer is detected safely by the real loader', async () => {
   ;(globalThis as any).expo = { modules: { ExpoGlassEffect: {}, ExpoBlur: {} } }
