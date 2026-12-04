@@ -1,7 +1,8 @@
 import { shouldRenderNativePlatform, View } from '@thestralui/core'
 import { registerFocusable } from '@thestralui/focusable'
 import * as React from 'react'
-import { Switch as NativeSwitch } from 'react-native'
+import { findNodeHandle, Switch as NativeSwitch } from 'react-native'
+import type { LayoutRectangle } from '@thestralui/react-native-types'
 import type { UseSwitchNativeProps } from './types'
 
 /**
@@ -9,6 +10,8 @@ import type { UseSwitchNativeProps } from './types'
  */
 export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | null {
   const { id, disabled, native, nativeProps, checked, setChecked } = props
+  const [frame, setFrame] = React.useState<LayoutRectangle>()
+  const switchRef = React.useRef<React.ComponentRef<typeof NativeSwitch>>(null)
 
   React.useEffect(() => {
     if (!id) return
@@ -24,16 +27,46 @@ export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | 
 
   const renderNative = shouldRenderNativePlatform(native)
   if (renderNative === 'android' || renderNative === 'ios') {
-    const { hitSlop, onLayout, ...switchProps } = nativeProps ?? {}
+    const { hitSlop, onLayout, ...switchProps } = {
+      disabled,
+      value: checked,
+      onValueChange: setChecked,
+      ...nativeProps,
+    }
+    const inactive = switchProps.disabled ?? switchProps.accessibilityState?.disabled
     return (
-      <View asChild="except-style" role="switch" hitSlop={hitSlop} onLayout={onLayout}>
+      <>
+        {frame && !inactive && (
+          <View
+            position="absolute"
+            left={frame.x}
+            top={frame.y}
+            width={frame.width}
+            height={frame.height}
+            hitSlop={hitSlop}
+            accessible={false}
+            importantForAccessibility="no"
+            onPress={(event) => {
+              const next = !switchProps.value
+              if (switchProps.onChange) {
+                const target = findNodeHandle(switchRef.current)
+                if (target != null) {
+                  switchProps.onChange({ ...event, nativeEvent: { target, value: next } })
+                }
+              }
+              switchProps.onValueChange?.(next)
+            }}
+          />
+        )}
         <NativeSwitch
-          disabled={disabled}
-          value={checked}
-          onValueChange={setChecked}
+          ref={switchRef}
           {...switchProps}
+          onLayout={(event) => {
+            setFrame(event.nativeEvent.layout)
+            onLayout?.(event)
+          }}
         />
-      </View>
+      </>
     )
   }
 

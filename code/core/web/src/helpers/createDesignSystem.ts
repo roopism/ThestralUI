@@ -257,6 +257,8 @@ const getStaticCSS = (
 :where(._pe-boxnone)>* {pointer-events:auto;}`
 
   const webTargetSize = 24
+  const pressTarget =
+    ':is([data-pressable],.t_press_target,:where(.is_View,.is_Text,.is_DOM):is(button,[role=button],[role=checkbox],[role=combobox],[role=link],[role=radio],[role=switch],[role=tab]))'
   const baseDesignSystem = `._ovs-contain {overscroll-behavior:contain;}
 .t_unmounted .is_View, .t_unmounted .is_Text, .t_unmounted .is_DOM { transition: none !important; }
 :where(.is_View) { display: flex; align-items: stretch; flex-direction: column; flex-basis: auto; box-sizing: border-box; min-height: 0; min-width: 0; flex-shrink: 0; }
@@ -266,10 +268,8 @@ ${htmlResetCSS}
 @layer thestralui { :where(.t_sub_theme) { color: var(--${process.env.THESTRALUI_CSS_VARIABLE_PREFIX || ''}color); } }
 ._dsp_contents {display:contents;}
 ._no_backdrop::backdrop {display: none;}
-.t_press_target { position: relative; isolation: isolate; }
-.t_select_label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-:where(.t_input_target) { display: inline-flex; }
-:where(.t_press_target)::before { content: ''; position: absolute; inset: min(0px, calc(50% - ${webTargetSize / 2}px)); z-index: -1; }
+${pressTarget} { position: relative; isolation: isolate; }
+:where(${pressTarget})::before { content: ''; position: absolute; inset: min(0px, calc(50% - ${webTargetSize / 2}px)); z-index: -1; }
 ${pointerEventsCSS}
 ${hideScrollBarsCSS}`
   const designSystem = `${

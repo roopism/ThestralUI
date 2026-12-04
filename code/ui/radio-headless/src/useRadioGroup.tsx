@@ -121,7 +121,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
 
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
   const hasConsumerStoppedPropagationRef = useRef(false)
-  const composedRefs = useComposedRefs<UseRadioItemParams['ref']>(refProp, setButton)
+  const composedRefs = useComposedRefs<any>(refProp, setButton)
   const isArrowKeyPressedRef = useRef(false)
 
   const isFormControl = isWeb && (!button || !!button.closest('form'))
@@ -137,25 +137,24 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
   useEffect(() => {
     if (isWeb) {
       let clearArrow: ReturnType<typeof setTimeout> | undefined
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (ARROW_KEYS.includes(event.key)) {
-          clearTimeout(clearArrow)
+      const trackArrow = (event: KeyboardEvent) => {
+        if (!ARROW_KEYS.includes(event.key)) return
+        clearTimeout(clearArrow)
+        if (event.type === 'keydown') {
           isArrowKeyPressedRef.current = true
+        } else {
+          // Roving focus can move after the matching keyup.
+          clearArrow = setTimeout(() => {
+            isArrowKeyPressedRef.current = false
+          })
         }
       }
-      const handleKeyUp = (event: KeyboardEvent) => {
-        if (!ARROW_KEYS.includes(event.key)) return
-        // RovingFocusGroup schedules the focus move, even when keyup arrives first.
-        clearArrow = setTimeout(() => {
-          isArrowKeyPressedRef.current = false
-        })
-      }
-      document.addEventListener('keydown', handleKeyDown)
-      document.addEventListener('keyup', handleKeyUp)
+      document.addEventListener('keydown', trackArrow)
+      document.addEventListener('keyup', trackArrow)
       return () => {
         clearTimeout(clearArrow)
-        document.removeEventListener('keydown', handleKeyDown)
-        document.removeEventListener('keyup', handleKeyUp)
+        document.removeEventListener('keydown', trackArrow)
+        document.removeEventListener('keyup', trackArrow)
       }
     }
   }, [])
@@ -199,6 +198,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
           native && {
             accentColor,
             id,
+            onChange: selectItem,
             ...labelProps,
           })}
       />

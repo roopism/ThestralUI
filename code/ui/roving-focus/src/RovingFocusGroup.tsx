@@ -1,12 +1,10 @@
 import { createCollection } from '@thestralui/collection'
-import { useComposedRefs } from '@thestralui/compose-refs'
 import { isWeb } from '@thestralui/constants'
 import {
   Slot,
   View,
   createChangeEventDetails,
   createStyledContext,
-  useEvent,
   createRefComponent,
   type GetRef,
   type ThestralUIChangeEventDetails,
@@ -58,8 +56,6 @@ const RovingFocusGroupImpl = createRefComponent<
     asChild,
     ...groupProps
   } = props
-  const ref = React.useRef<RovingFocusGroupImplElement>(null)
-  const composedRefs = useComposedRefs(forwardedRef, ref)
   const direction = useDirection(dir)
   const [currentTabStopId = null, setCurrentTabStopId] = useControllableState<
     string | null,
@@ -72,16 +68,16 @@ const RovingFocusGroupImpl = createRefComponent<
     },
   })
   const [isTabbingBackOut, setIsTabbingBackOut] = React.useState(false)
-  // registrations are unknown during ssr; keep an entry stop until effects settle.
-  const [hasMounted, setHasMounted] = React.useState(false)
-  const handleEntryFocus = useEvent(onEntryFocus)
   const getItems = useCollection(__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT)
   const isClickFocusRef = React.useRef(false)
   const pendingFocusDetailsRef = React.useRef<RovingFocusChangeDetails | null>(null)
-  const [focusableItemsCount, setFocusableItemsCount] = React.useState(0)
-
+  // Null keeps the entry stop until the first client registration pass, including SSR.
+  const [focusableItemsCount, changeFocusableCount] = React.useReducer(
+    (count: number | null, delta: number) => (count ?? 0) + delta,
+    null
+  )
   React.useEffect(() => {
-    setHasMounted(true)
+    changeFocusableCount(0)
   }, [])
 
   const Comp = (asChild ? Slot : View) as typeof View
@@ -104,22 +100,20 @@ const RovingFocusGroupImpl = createRefComponent<
         },
         [currentTabStopId, setCurrentTabStopId]
       )}
-      setPendingFocusDetails={React.useCallback((details) => {
-        pendingFocusDetailsRef.current = details
-      }, [])}
+      pendingFocusDetails={pendingFocusDetailsRef}
       // commit before the browser moves focus: when keydown is dispatched from script
       // (e.g. Playwright's Firefox) no microtask runs before that default action
       onItemShiftTab={React.useCallback(
         () => flushSync(() => setIsTabbingBackOut(true)),
         []
       )}
-      setFocusableItemsCount={setFocusableItemsCount}
+      changeFocusableCount={changeFocusableCount}
     >
       <Comp
-        tabIndex={isTabbingBackOut || (hasMounted && focusableItemsCount === 0) ? -1 : 0}
+        tabIndex={isTabbingBackOut || focusableItemsCount === 0 ? -1 : 0}
         data-orientation={orientation}
         {...groupProps}
-        ref={composedRefs}
+        ref={forwardedRef}
         outlineStyle="none"
         // @ts-ignore
         onMouseDown={composeEventHandlers(props.onMouseDown, () => {
@@ -141,7 +135,7 @@ const RovingFocusGroupImpl = createRefComponent<
               event,
               event.currentTarget
             )
-            handleEntryFocus(details)
+            onEntryFocus?.(details)
 
             if (!details.isCanceled) {
               const items = getItems().filter((item) => item.focusable)
@@ -151,9 +145,7 @@ const RovingFocusGroupImpl = createRefComponent<
                 Boolean
               ) as typeof items
               const candidateNodes = candidateItems.map((item) => item.ref.current!)
-              focusFirst(candidateNodes, {
-                focusVisible: event.currentTarget.matches(':focus-visible'),
-              })
+              focusFirst(candidateNodes)
             }
           }
 
@@ -198,21 +190,22 @@ const RovingFocusGroupItem = createRefComponent<
   const id = tabStopId || autoId
   const context = useRovingFocusContext(__scopeRovingFocusGroup)
   const isCurrentTabStop = context.currentTabStopId === id
-  const getItems = useCollection(__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT)
+  const collectionScope = __scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT
+  const getItems = useCollection(collectionScope)
   const skipNextFocusRequestRef = React.useRef(false)
 
-  const { setFocusableItemsCount } = context
+  const { changeFocusableCount } = context
 
   React.useEffect(() => {
     if (focusable) {
-      setFocusableItemsCount((count) => count + 1)
-      return () => setFocusableItemsCount((count) => count - 1)
+      changeFocusableCount(1)
+      return () => changeFocusableCount(-1)
     }
-  }, [focusable, setFocusableItemsCount])
+  }, [focusable, changeFocusableCount])
 
   return (
     <Collection.ItemSlot
-      scope={__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT}
+      scope={collectionScope}
       id={id}
       focusable={focusable}
       active={active}
@@ -260,13 +253,13 @@ const RovingFocusGroupItem = createRefComponent<
                 const items = getItems().filter((item) => item.focusable)
                 let candidateNodes = items.map((item) => item.ref.current!)
 
-                if (focusIntent === 'last') candidateNodes.reverse()
-                else if (focusIntent === 'prev' || focusIntent === 'next') {
-                  if (focusIntent === 'prev') candidateNodes.reverse()
-                  const currentIndex = candidateNodes.indexOf(event.currentTarget)
-                  candidateNodes = context.loop
-                    ? wrapArray(candidateNodes, currentIndex + 1)
-                    : candidateNodes.slice(currentIndex + 1)
+                if (focusIntent === 'last' || focusIntent === 'prev')
+                  candidateNodes.reverse()
+                if (focusIntent === 'prev' || focusIntent === 'next') {
+                  const next = candidateNodes.indexOf(event.currentTarget) + 1
+                  const after = candidateNodes.slice(next)
+                  if (context.loop) after.push(...candidateNodes.slice(0, next))
+                  candidateNodes = after
                 }
 
                 /**
@@ -283,9 +276,9 @@ const RovingFocusGroupItem = createRefComponent<
                   // drop a move that is stale: when the timer runs late, the user
                   // may already have tabbed away, and focus must not jump back
                   if (origin.ownerDocument.activeElement !== origin) return
-                  context.setPendingFocusDetails(details)
-                  focusFirst(candidateNodes, { focusVisible: true })
-                  context.setPendingFocusDetails(null)
+                  context.pendingFocusDetails.current = details
+                  focusFirst(candidateNodes)
+                  context.pendingFocusDetails.current = null
                 })
               }
             }
@@ -336,9 +329,9 @@ interface RovingFocusGroupOptions {
 type RovingContextValue = RovingFocusGroupOptions & {
   currentTabStopId: string | null
   onItemFocus(tabStopId: string, event: React.MouseEvent | React.FocusEvent): void
-  setPendingFocusDetails(details: RovingFocusChangeDetails | null): void
+  pendingFocusDetails: React.RefObject<RovingFocusChangeDetails | null>
   onItemShiftTab(): void
-  setFocusableItemsCount: React.Dispatch<React.SetStateAction<number>>
+  changeFocusableCount(delta: number): void
 }
 
 // const [RovingFocusProvider, useRovingFocusContext] =
@@ -355,13 +348,10 @@ const ROVING_FOCUS_GROUP_CONTEXT = 'RovingFocusGroupContext'
 const RovingFocusGroup = withStaticProperties(
   createRefComponent<RovingFocusGroupElement, ScopedProps<RovingFocusGroupProps>>(
     (props: ScopedProps<RovingFocusGroupProps>, forwardedRef) => {
+      const scope = props.__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT
       return (
-        <Collection.Provider
-          scope={props.__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT}
-        >
-          <Collection.Slot
-            scope={props.__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT}
-          >
+        <Collection.Provider scope={scope}>
+          <Collection.Slot scope={scope}>
             <RovingFocusGroupImpl {...props} ref={forwardedRef} />
           </Collection.Slot>
         </Collection.Provider>
@@ -377,55 +367,40 @@ RovingFocusGroup.displayName = GROUP_NAME
 
 /* -----------------------------------------------------------------------------------------------*/
 
-// prettier-ignore
-const MAP_KEY_TO_FOCUS_INTENT: Record<string, FocusIntent> = {
-  ArrowLeft: 'prev',
-  ArrowUp: 'prev',
-  ArrowRight: 'next',
-  ArrowDown: 'next',
-  PageUp: 'first',
-  Home: 'first',
-  PageDown: 'last',
-  End: 'last',
-}
-
-function getDirectionAwareKey(key: string, dir?: Direction) {
-  if (dir !== 'rtl') return key
-  return key === 'ArrowLeft' ? 'ArrowRight' : key === 'ArrowRight' ? 'ArrowLeft' : key
-}
-
-type FocusIntent = 'first' | 'last' | 'prev' | 'next'
-
 function getFocusIntent(
-  event: React.KeyboardEvent,
+  { key }: React.KeyboardEvent,
   orientation?: Orientation,
   dir?: Direction
 ) {
-  const key = getDirectionAwareKey(event.key, dir)
-  if (orientation === 'vertical' && ['ArrowLeft', 'ArrowRight'].includes(key))
-    return undefined
-  if (orientation === 'horizontal' && ['ArrowUp', 'ArrowDown'].includes(key))
-    return undefined
-  return MAP_KEY_TO_FOCUS_INTENT[key]
+  switch (key) {
+    case 'ArrowLeft':
+    case 'ArrowRight':
+      if (orientation !== 'vertical') {
+        return (key === 'ArrowRight') !== (dir === 'rtl') ? 'next' : 'prev'
+      }
+      break
+    case 'ArrowUp':
+    case 'ArrowDown':
+      if (orientation !== 'horizontal') return key === 'ArrowUp' ? 'prev' : 'next'
+      break
+    case 'PageUp':
+    case 'Home':
+      return 'first'
+    case 'PageDown':
+    case 'End':
+      return 'last'
+  }
 }
 
-function focusFirst(candidates: HTMLElement[], options?: { focusVisible?: boolean }) {
+function focusFirst(candidates: HTMLElement[]) {
   const PREVIOUSLY_FOCUSED_ELEMENT = document.activeElement
   for (const candidate of candidates) {
     // if focus is already where we want to go, we don't want to keep going through the candidates
     if (candidate === PREVIOUSLY_FOCUSED_ELEMENT) return
     // @ts-ignore focusVisible is a newer API not yet in all TS libs
-    candidate.focus({ focusVisible: options?.focusVisible })
+    candidate.focus({ focusVisible: true })
     if (document.activeElement !== PREVIOUSLY_FOCUSED_ELEMENT) return
   }
-}
-
-/**
- * Wraps an array around itself at a given start index
- * Example: `wrapArray(['a', 'b', 'c', 'd'], 2) === ['c', 'd', 'a', 'b']`
- */
-function wrapArray<T>(array: T[], startIndex: number) {
-  return array.map((_, index) => array[(startIndex + index) % array.length])
 }
 
 export { RovingFocusGroup, RovingFocusGroupItem }

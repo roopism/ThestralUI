@@ -93,6 +93,8 @@ let startVisualizer: Function | undefined
 
 type ComponentSetState = React.Dispatch<React.SetStateAction<ThestralUIComponentState>>
 
+const releasedPress = { press: false, pressIn: false }
+
 export const componentSetStates = new Set<ComponentSetState>()
 const avoidReRenderKeys = new Set([
   'hover',
@@ -115,43 +117,25 @@ const groupPseudoKeys = [
 ] as const satisfies readonly (keyof PseudoGroupState)[]
 
 if (process.env.THESTRALUI_TARGET !== 'native' && typeof window !== 'undefined') {
-  const cancelPresses = () => {
-    // clear all press downs
+  const cancelPresses = (event: Event) => {
+    // Touch release also clears hover from compatibility mouse events.
+    const touch = event.type !== 'mouseup'
     componentSetStates.forEach((setState) =>
-      setState((prev) => {
-        if (prev.press || prev.pressIn) {
-          return {
-            ...prev,
-            press: false,
-            pressIn: false,
-          }
-        }
-        return prev
-      })
-    )
-    componentSetStates.clear()
-  }
-  const cancelTouches = () => {
-    // clear press and hover on touch end - hover may have been set
-    // via synthetic mouseenter event triggered by touch
-    componentSetStates.forEach((setState) =>
-      setState((prev) => {
-        if (prev.press || prev.pressIn || prev.hover) {
-          return {
-            ...prev,
-            press: false,
-            pressIn: false,
-            hover: false,
-          }
-        }
-        return prev
-      })
+      setState((previous) =>
+        previous.press || previous.pressIn || (touch && previous.hover)
+          ? {
+              ...previous,
+              ...releasedPress,
+              hover: touch ? false : previous.hover,
+            }
+          : previous
+      )
     )
     componentSetStates.clear()
   }
   addEventListener('mouseup', cancelPresses)
-  addEventListener('touchend', cancelTouches)
-  addEventListener('touchcancel', cancelTouches)
+  addEventListener('touchend', cancelPresses)
+  addEventListener('touchcancel', cancelPresses)
 
   // hold option to see debug visualization
   if (!isProd && process.env.NODE_ENV === 'development') {
@@ -232,32 +216,21 @@ let BaseText: any
 let BaseView: any
 let hasSetupBaseViews = false
 
-const lastInteractionWasKeyboard = { value: false }
-const lastInteractionWasTouch = { value: false }
+let lastInteractionWasKeyboard = false
+let lastInteractionWasTouch = false
 if (isWeb && typeof document !== 'undefined') {
-  document.addEventListener('keydown', () => {
-    if (!lastInteractionWasKeyboard.value) {
-      lastInteractionWasKeyboard.value = true
+  const trackInput = (event: Event) => {
+    if (event.type === 'touchstart') {
+      // A tap can synthesize mouseenter after touchend.
+      lastInteractionWasTouch = true
+    } else {
+      lastInteractionWasKeyboard = event.type === 'keydown'
+      if (event.type === 'mousemove') lastInteractionWasTouch = false
     }
-  })
-  document.addEventListener('mousedown', () => {
-    if (lastInteractionWasKeyboard.value) {
-      lastInteractionWasKeyboard.value = false
-    }
-  })
-  document.addEventListener('mousemove', () => {
-    if (lastInteractionWasKeyboard.value) {
-      lastInteractionWasKeyboard.value = false
-    }
-    // Real mouse movement clears touch flag
-    lastInteractionWasTouch.value = false
-  })
-  document.addEventListener('touchstart', () => {
-    lastInteractionWasTouch.value = true
-  })
-  // Don't reset on touchend - mouseenter fires after touchend
-  // and we need to still detect it as a touch interaction.
-  // Mouse move will reset it when there's real mouse activity.
+  }
+  for (const type of ['keydown', 'mousedown', 'mousemove', 'touchstart']) {
+    document.addEventListener(type, trackInput)
+  }
 }
 
 export function createComponent<
@@ -1327,7 +1300,7 @@ export function createComponent<
     )
 
     const {
-      viewProps: viewPropsIn,
+      viewProps: viewPropsIn = {},
       style: splitStylesStyle,
       classNames,
       pseudoGroups,
@@ -1368,7 +1341,7 @@ export function createComponent<
       onClick,
       theme: _themeProp,
       ...nonThestralUIProps
-    } = viewPropsIn || {}
+    } = viewPropsIn
 
     // these can ultimately be for DOM or custom animated views, so the type is loose
     let viewProps = nonThestralUIProps
@@ -1607,7 +1580,7 @@ export function createComponent<
     if (!isProd && process.env.NODE_ENV === 'development' && time) time`events-hooks`
 
     const unPress = () => {
-      setStateShallow({ press: false, pressIn: false })
+      setStateShallow(releasedPress)
     }
 
     if (!isProd && process.env.NODE_ENV === 'development' && isWeb) {
@@ -1724,32 +1697,31 @@ export function createComponent<
     const conditionalStates = !disabled ? splitStyles?.programStates : undefined
 
     const runtimePressStyle =
-      !disabled && (conditionalStates?.has('press') || conditionalStates?.has('active'))
-    const runtimeFocusStyle = !disabled && conditionalStates?.has('focus')
-    const runtimeFocusVisibleStyle = !disabled && conditionalStates?.has('focus-visible')
+      conditionalStates?.has('press') || conditionalStates?.has('active')
+    const runtimeFocusStyle = conditionalStates?.has('focus')
+    const runtimeFocusVisibleStyle = conditionalStates?.has('focus-visible')
 
+    const parentFocus = componentContext.setParentFocusState
     const attachFocus = Boolean(
       runtimePressStyle ||
       runtimeFocusStyle ||
       runtimeFocusVisibleStyle ||
       onFocus ||
       onBlur ||
-      !!componentContext.setParentFocusState
+      parentFocus
     )
 
     const hasDynamicGroupChildren = Boolean(groupName && state.hasDynGroupChildren)
 
-    const pressAction = onPress || onLongPress || (isWeb && onClick)
+    const pressAction =
+      onPress || onLongPress || (process.env.THESTRALUI_TARGET === 'web' && onClick)
     const hasRealPressEvents = Boolean(pressAction || onPressOut || onPressIn)
+    const needsPressState = Boolean(hasDynamicGroupChildren || runtimePressStyle)
     const attachPress = Boolean(
-      hasDynamicGroupChildren ||
-      runtimePressStyle ||
-      hasRealPressEvents ||
-      onMouseDown ||
-      onMouseUp
+      needsPressState || hasRealPressEvents || onMouseDown || onMouseUp
     )
 
-    const runtimeHoverStyle = !disabled && conditionalStates?.has('hover')
+    const runtimeHoverStyle = conditionalStates?.has('hover')
     // with a platform pseudo driver the hover STATE is driver-sourced; only keep
     // the JS hover listeners when something else needs them (dynamic group
     // children, or the user's own onMouseEnter/Leave handlers below).
@@ -1757,24 +1729,14 @@ export function createComponent<
       hasDynamicGroupChildren || (runtimeHoverStyle && !platformPseudo)
     )
     const attachHover =
-      (isWeb || isNativeDesktop) &&
-      !!(hasDynamicGroupChildren || needsHoverState || onMouseEnter || onMouseLeave)
+      (isWeb || isNativeDesktop) && !!(needsHoverState || onMouseEnter || onMouseLeave)
 
     // check presence rather than value to prevent reparenting bugs
     // allows for onPress={x ? function : undefined} without re-ordering dom
     const shouldAttach =
       !disabled &&
       !props.asChild &&
-      Boolean(
-        attachFocus ||
-        attachPress ||
-        attachHover ||
-        runtimePressStyle ||
-        runtimeHoverStyle ||
-        runtimeFocusStyle
-      )
-
-    const needsPressState = Boolean(hasDynamicGroupChildren || runtimePressStyle)
+      (attachFocus || attachPress || attachHover || runtimeHoverStyle)
 
     if (!isProd && process.env.NODE_ENV === 'development' && time) time`events-setup`
 
@@ -1792,13 +1754,14 @@ export function createComponent<
       })
     }
 
+    const role = viewProps.role ?? viewProps.accessibilityRole
     const pressTarget =
       !isHOC &&
       !isPassthrough &&
       (hasRealPressEvents ||
-        /^(button|checkbox|combobox|link|radio|switch|tab)$/.test(
-          viewProps.role ?? viewProps.accessibilityRole
-        ))
+        (process.env.THESTRALUI_TARGET === 'native' &&
+          role &&
+          /^(button|checkbox|combobox|link|radio|switch|tab)$/.test(role)))
 
     if (pressTarget) {
       if (process.env.THESTRALUI_TARGET === 'native') {
@@ -1812,14 +1775,16 @@ export function createComponent<
           const name =
             viewProps['aria-label'] ??
             viewProps.accessibilityLabel ??
-            getPressLabel(children)?.trim()
+            getPressLabel(children, BaseText, BaseView, isText)
+              ?.replace(/\s+/g, ' ')
+              .trim()
           if (name) viewProps.accessibilityLabel = name
         }
       } else {
-        viewProps.className = `${viewProps.className || ''} t_press_target`
+        viewProps['data-pressable'] = ''
         if (
           !asChild &&
-          !viewProps.role &&
+          !role &&
           (elementType === 'div' || elementType === 'span') &&
           pressAction &&
           (children != null || viewProps['aria-label'])
@@ -1843,21 +1808,14 @@ export function createComponent<
       }
     }
 
-    const events: ThestralUIComponentEvents | null = shouldAttach
+    const events: Partial<ThestralUIComponentEvents> | null = shouldAttach
       ? {
-          onPressOut: attachPress
-            ? (e) => {
-                unPress()
-                onPressOut?.(e)
-                onMouseUp?.(e)
-              }
-            : undefined,
           ...((attachHover || attachPress) && {
             onMouseEnter: (e) => {
               const next: Partial<typeof state> = {}
               // Don't set hover on touch devices - touch triggers mouseenter
               // but there's no corresponding mouseleave on touch end
-              if (needsHoverState && !lastInteractionWasTouch.value) {
+              if (needsHoverState && !lastInteractionWasTouch) {
                 next.hover = true
               }
               if (needsPressState) {
@@ -1883,61 +1841,59 @@ export function createComponent<
               onMouseLeave?.(e)
             },
           }),
-          onPressIn: attachPress
-            ? (e) => {
-                if (needsPressState) {
-                  setStateShallow({
-                    press: true,
-                    pressIn: true,
-                  })
-                }
-                onPressIn?.(e)
-                onMouseDown?.(e)
-                if (isWeb) {
-                  componentSetStates.add(setState)
-                }
+          ...(attachPress && {
+            onPressOut: (e) => {
+              unPress()
+              onPressOut?.(e)
+              onMouseUp?.(e)
+            },
+            onPressIn: (e) => {
+              if (needsPressState) {
+                setStateShallow({
+                  press: true,
+                  pressIn: true,
+                })
               }
-            : undefined,
+              onPressIn?.(e)
+              onMouseDown?.(e)
+              if (isWeb) {
+                componentSetStates.add(setState)
+              }
+            },
 
-          onPress: attachPress
-            ? (e) => {
-                unPress()
-                if (process.env.THESTRALUI_TARGET === 'web') {
-                  // @ts-ignore
-                  onClick?.(e)
-                  // matches RN pressable behavior - only when an explicit press
-                  // handler is set, so a press clause alone doesn't swallow clicks
-                  if (onPress || onClick) {
-                    e.stopPropagation()
-                  }
-                }
-                onPress?.(e)
-                if (process.env.THESTRALUI_TARGET === 'web') {
-                  onLongPress?.(e)
+            onPress: (e) => {
+              unPress()
+              if (process.env.THESTRALUI_TARGET === 'web') {
+                // @ts-ignore
+                onClick?.(e)
+                // matches RN pressable behavior - only when an explicit press
+                // handler is set, so a press clause alone doesn't swallow clicks
+                if (onPress || onClick) {
+                  e.stopPropagation()
                 }
               }
-            : undefined,
-          ...(process.env.THESTRALUI_TARGET === 'native' &&
-            attachPress &&
-            onLongPress && {
-              onLongPress: (e) => {
-                unPress()
+              onPress?.(e)
+              if (process.env.THESTRALUI_TARGET === 'web') {
                 onLongPress?.(e)
-              },
-            }),
+              }
+            },
+            ...(process.env.THESTRALUI_TARGET === 'native' &&
+              onLongPress && {
+                onLongPress: (e) => {
+                  unPress()
+                  onLongPress?.(e)
+                },
+              }),
+          }),
           ...(attachFocus && {
             onFocus: (e) => {
               const next: Partial<typeof state> = {}
-              if (componentContext.setParentFocusState) {
-                componentContext.setParentFocusState({ focusWithin: true })
+              if (parentFocus) {
+                parentFocus({ focusWithin: true })
                 next.focusWithin = true
               }
-              if (conditionalStates?.has('focus-visible')) {
-                if (lastInteractionWasKeyboard.value) {
-                  next.focusVisible = true
-                } else {
-                  next.focus = true
-                }
+              if (runtimeFocusVisibleStyle && lastInteractionWasKeyboard) {
+                next.focusVisible = true
               } else {
                 next.focus = true
               }
@@ -1945,9 +1901,7 @@ export function createComponent<
               onFocus?.(e)
             },
             onBlur: (e) => {
-              if (componentContext.setParentFocusState) {
-                componentContext.setParentFocusState({ focusWithin: false })
-              }
+              parentFocus?.({ focusWithin: false })
               setStateShallow({
                 focus: false,
                 focusVisible: false,
@@ -1972,7 +1926,7 @@ export function createComponent<
       if (hadPressPlumbing && !attachPress && !pseudoGroups?.size) {
         const clearPress =
           stateRef.current.setStateShallow ?? stateRef.current.baseSetStateShallow
-        clearPress?.({ press: false, pressIn: false })
+        clearPress?.(releasedPress)
       }
     }, [attachPress, pseudoGroups])
 
@@ -2038,22 +1992,7 @@ export function createComponent<
       // on native this is already merged into viewProps in useEvents
       if (process.env.THESTRALUI_TARGET === 'web') {
         const webStyleEvents = asChild === 'web' || asChild === 'except-style-web'
-        const passEvents = getWebEvents(
-          {
-            onPress,
-            onLongPress,
-            onPressIn,
-            onPressOut,
-            onMouseUp,
-            onMouseDown,
-            onMouseEnter,
-            onMouseLeave,
-            onFocus,
-            onBlur,
-          },
-          webStyleEvents
-        )
-        Object.assign(viewProps, passEvents)
+        Object.assign(viewProps, getWebEvents(viewPropsIn, webStyleEvents))
       } else {
         Object.assign(viewProps, { onPress, onLongPress })
       }

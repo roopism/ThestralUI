@@ -1,6 +1,6 @@
-import { isWeb } from '@thestralui/constants'
+import { isWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react'
-import { getGestureHandlerState, isGestureHandlerEnabled } from './gestureState'
+import { getGestureHandlerState } from './gestureState'
 import { getSheetReleasePosition } from './keyboardAvoidance'
 import type { ScrollBridge, SnapPointsMode } from './types'
 
@@ -26,8 +26,6 @@ interface GesturePanConfig {
   isKeyboardVisible?: boolean
   // set the animated position directly (for smooth dragging)
   setAnimatedPosition: (val: number) => void
-  // ref to scroll gesture for simultaneousWithExternalGesture
-  scrollGestureRef?: RefObject<any> | null
   // ref to pause keyboard hide events during gesture (action-sheet pattern)
   pauseKeyboardHandler?: RefObject<boolean>
 }
@@ -36,6 +34,26 @@ interface GesturePanResult {
   panGesture: any | null
   panGestureRef: RefObject<any>
   gestureHandlerEnabled: boolean
+}
+
+const initialGesture = {
+  startY: 0,
+  // accumulated position offset from all pan movements
+  accumulatedOffset: 0,
+  // track previous translation for direction detection (like actions-sheet)
+  prevTranslationY: 0,
+  // track if scroll was engaged (scrollY > 0) at some point
+  scrollEngaged: false,
+  // positions frozen at gesture start — keyboard may dismiss during drag (input blur),
+  // causing positions to revert. Frozen positions ensure stable snap calculation.
+  frozenPositions: [] as number[],
+  frozenIsKeyboardVisible: false,
+  // whether pan gesture actually started (vs just a tap in onBegin)
+  panStarted: false,
+  startedBelowTop: false,
+  upwardDragAfterTop: 0,
+  scrollUnlockedAfterTop: false,
+  keepScrollLockedAfterEnd: false,
 }
 
 /**
@@ -70,67 +88,33 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
     disableDrag,
     isShowingInnerSheet,
     setAnimatedPosition,
-    scrollGestureRef,
+    pauseKeyboardHandler,
   } = config
 
-  const gestureHandlerEnabled = isGestureHandlerEnabled()
+  const { enabled: gestureHandlerEnabled, Gesture } = getGestureHandlerState()
   const panGestureRef = useRef<any>(null)
-  const releaseConfigRef = useRef({
-    dismissOnSnapToBottom: config.dismissOnSnapToBottom === true,
-    snapPointsMode: config.snapPointsMode ?? 'percent',
-    isKeyboardVisible: config.isKeyboardVisible === true,
-  })
-  releaseConfigRef.current = {
-    dismissOnSnapToBottom: config.dismissOnSnapToBottom === true,
-    snapPointsMode: config.snapPointsMode ?? 'percent',
-    isKeyboardVisible: config.isKeyboardVisible === true,
-  }
+  const releaseConfigRef = useRef(config)
+  useIsomorphicLayoutEffect(() => {
+    releaseConfigRef.current = config
+  }, [config])
 
   // use refs for values that need to persist across gesture lifecycle
   // (useMemo closure variables get reset when gesture is recreated)
-  const gestureStateRef = useRef({
-    startY: 0,
-    // track last translation when pan was active (for position calculation after handoff)
-    lastPanTranslationY: 0,
-    // accumulated position offset from all pan movements
-    accumulatedOffset: 0,
-    // track previous translation for direction detection (like actions-sheet)
-    prevTranslationY: 0,
-    // track if scroll was engaged (scrollY > 0) at some point
-    scrollEngaged: false,
-    // positions frozen at gesture start — keyboard may dismiss during drag (input blur),
-    // causing positions to revert. Frozen positions ensure stable snap calculation.
-    frozenPositions: [] as number[],
-    frozenMinY: 0,
-    frozenIsKeyboardVisible: false,
-    // whether pan gesture actually started (vs just a tap in onBegin)
-    panStarted: false,
-    startedBelowTop: false,
-    upwardDragAfterTop: 0,
-    scrollUnlockedAfterTop: false,
-    keepScrollLockedAfterEnd: false,
-  })
+  const gestureStateRef = useRef({ ...initialGesture })
   const unlockScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => {
-    return () => {
-      if (unlockScrollTimer.current) {
-        clearTimeout(unlockScrollTimer.current)
-        unlockScrollTimer.current = null
-      }
+  const cancelUnlock = useCallback(() => {
+    if (unlockScrollTimer.current) {
+      clearTimeout(unlockScrollTimer.current)
+      unlockScrollTimer.current = null
     }
   }, [])
 
-  const onStart = useCallback(() => {
-    stopSpring()
-  }, [stopSpring])
+  useEffect(() => cancelUnlock, [cancelUnlock])
 
   const onEnd = useCallback(
-    (closestPoint: number, animationOverride?: any, keepScrollLocked = false) => {
-      if (unlockScrollTimer.current) {
-        clearTimeout(unlockScrollTimer.current)
-        unlockScrollTimer.current = null
-      }
+    (closestPoint: number, keepScrollLocked: boolean) => {
+      cancelUnlock()
       setIsDragging(false)
       scrollBridge.setParentDragging(false)
       scrollBridge.lockScrollAtTop = false
@@ -145,19 +129,20 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         scrollBridge.setScrollEnabled?.(true)
       }
       setPosition(closestPoint)
-      animateTo(closestPoint, animationOverride)
+      animateTo(closestPoint)
     },
-    [setIsDragging, scrollBridge, setPosition, animateTo]
+    [cancelUnlock, setIsDragging, scrollBridge, setPosition, animateTo]
   )
 
   const panGesture = useMemo(() => {
     // don't create gesture if disabled or RNGH not available
-    if (!gestureHandlerEnabled || disableDrag || isShowingInnerSheet || !frameSize) {
-      return null
-    }
-
-    const { Gesture } = getGestureHandlerState()
-    if (!Gesture) {
+    if (
+      !Gesture ||
+      !gestureHandlerEnabled ||
+      disableDrag ||
+      isShowingInnerSheet ||
+      !frameSize
+    ) {
       return null
     }
 
@@ -178,13 +163,13 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         // onBegin fires on ANY touch (including taps to focus inputs).
         // We do NOT set isDragging here — that would block keyboard animation.
         // Instead, isDragging is set in onStart (actual pan gesture recognized).
-        gs.panStarted = false
+        Object.assign(gs, initialGesture)
 
         // lightweight: pause keyboard handler to suppress hide events during gesture.
         // This prevents keyboard flicker if input blurs before onStart.
         // If this is just a tap, onFinalize un-pauses without setting isDragging.
-        if (config.pauseKeyboardHandler) {
-          config.pauseKeyboardHandler.current = true
+        if (pauseKeyboardHandler) {
+          pauseKeyboardHandler.current = true
         }
 
         // check position at gesture begin - before direction is known
@@ -192,24 +177,14 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         const atTop = pos <= minY + AT_TOP_THRESHOLD
         const currentScrollY = scrollBridge.y
         gs.startY = pos
-        gs.lastPanTranslationY = 0
-        gs.accumulatedOffset = 0
-        gs.prevTranslationY = 0
         gs.scrollEngaged = currentScrollY > 0 // track if scroll is already engaged
         // freeze positions at gesture start so keyboard dismiss during drag
         // doesn't change snap targets mid-gesture
         gs.frozenPositions = [...positions]
-        gs.frozenMinY = minY
-        gs.frozenIsKeyboardVisible = releaseConfigRef.current.isKeyboardVisible
+        gs.frozenIsKeyboardVisible = releaseConfigRef.current.isKeyboardVisible === true
         gs.startedBelowTop = !atTop
-        gs.upwardDragAfterTop = 0
-        gs.scrollUnlockedAfterTop = false
-        gs.keepScrollLockedAfterEnd = false
         scrollBridge.lockScrollAtTop = false
-        if (unlockScrollTimer.current) {
-          clearTimeout(unlockScrollTimer.current)
-          unlockScrollTimer.current = null
-        }
+        cancelUnlock()
 
         // if sheet not at top, DISABLE SCROLL immediately and lock to 0
         // this prevents scroll from firing before pan takes over
@@ -224,7 +199,7 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         setIsDragging(true)
 
         scrollBridge.initialPosition = gs.startY
-        onStart()
+        stopSpring()
       })
       .onChange((event: { translationY: number; velocityY: number }) => {
         const { translationY } = event
@@ -246,65 +221,21 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         const isCurrentlyAtTop = currentPos <= minY + AT_TOP_THRESHOLD
         const nodeIsScrolling = scrollY > 0
 
-        // decision matrix (from react-native-actions-sheet pattern)
-        // each frame, decide who handles the movement based on current state
-        //
-        // Key insight: we track accumulated offset separately from translation
-        // This allows seamless handoffs between pan and scroll
-        let panHandles = false
-
-        // BUG #1 FIX: Check if scroll content is actually scrollable
-        // If content doesn't fill the ScrollView, gestures should pass through to sheet
+        // A downward drag scrolls until the content reaches its top. An upward
+        // drag moves the sheet first, then hands off to scrollable content.
         const hasScrollableContent = scrollBridge.hasScrollableContent !== false
-
-        if (!isCurrentlyAtTop) {
-          // sheet not at top position
-          if (isSwipingDown) {
-            // swiping down while sheet not at top
-            // BUG #1 FIX: if content not scrollable, pan always handles
-            // only scroll if scrollY > 0 AND content is scrollable, otherwise pan handles
-            panHandles = !nodeIsScrolling || !hasScrollableContent
-          } else {
-            // swiping up while sheet not at top -> pan drags sheet up
-            panHandles = true
-          }
-        } else {
-          // sheet is at top position
-          if (isSwipingDown) {
-            // swiping down at top
-            if (nodeIsScrolling && hasScrollableContent) {
-              // scroll > 0 and content scrollable, let scroll handle (scroll back towards 0)
-              panHandles = false
-            } else if (gs.scrollEngaged && hasScrollableContent) {
-              // scroll WAS > 0 but now is 0 -> handoff from scroll to pan
-              // pan takes over to drag sheet down
-              panHandles = true
-            } else {
-              // scroll never engaged OR content not scrollable, just drag sheet down
-              panHandles = true
-            }
-          } else {
-            // swiping up at top
-            // if there's scrollable content, let scroll handle so user can scroll into content
-            // resistance only applies when there's NO scrollable content
-            if (hasScrollableContent) {
-              if (gs.startedBelowTop && !gs.scrollUnlockedAfterTop) {
-                gs.upwardDragAfterTop += Math.max(0, -deltaY)
-                if (gs.upwardDragAfterTop >= SCROLL_HANDOFF_THRESHOLD) {
-                  gs.scrollUnlockedAfterTop = true
-                  panHandles = false
-                } else {
-                  panHandles = true
-                }
-              } else {
-                // content is scrollable - let scroll handle (user wants to scroll down into content)
-                panHandles = false
-              }
-            } else {
-              // no scrollable content -> pan handles for resistance effect
-              panHandles = true
-            }
-          }
+        let panHandles =
+          !hasScrollableContent || (isSwipingDown ? !nodeIsScrolling : !isCurrentlyAtTop)
+        if (
+          hasScrollableContent &&
+          !isSwipingDown &&
+          isCurrentlyAtTop &&
+          gs.startedBelowTop &&
+          !gs.scrollUnlockedAfterTop
+        ) {
+          gs.upwardDragAfterTop += Math.max(0, -deltaY)
+          gs.scrollUnlockedAfterTop = gs.upwardDragAfterTop >= SCROLL_HANDOFF_THRESHOLD
+          panHandles = !gs.scrollUnlockedAfterTop
         }
 
         if (panHandles) {
@@ -350,11 +281,11 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         // actual animation target, so the sheet ends up at the right place.
         const snapPositions =
           gs.frozenPositions.length > 0 ? gs.frozenPositions : positions
-        const snapMinY = gs.frozenPositions.length > 0 ? gs.frozenMinY : minY
+        const snapMinY = snapPositions[0]
 
         // if sheet is at top and scroll is engaged, just stay at top
         if (currentPos <= snapMinY + AT_TOP_THRESHOLD && scrollBridge.y > 0) {
-          onEnd(0, undefined, keepScrollLockedAfterEnd)
+          onEnd(0, keepScrollLockedAfterEnd)
           return
         }
 
@@ -368,13 +299,13 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
           projectedEnd,
           currentPosition: currentPos,
           frameSize,
-          dismissOnSnapToBottom: releaseConfig.dismissOnSnapToBottom,
-          snapPointsMode: releaseConfig.snapPointsMode,
+          dismissOnSnapToBottom: releaseConfig.dismissOnSnapToBottom === true,
+          snapPointsMode: releaseConfig.snapPointsMode ?? 'percent',
           isKeyboardVisible: gs.frozenIsKeyboardVisible,
           isWeb,
         })
 
-        onEnd(closestPoint, undefined, keepScrollLockedAfterEnd)
+        onEnd(closestPoint, keepScrollLockedAfterEnd)
       })
       .onFinalize(() => {
         // clear scroll lock on finalize too (safety)
@@ -386,21 +317,15 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
         } else {
           // just a tap (onBegin fired but onStart never did) — un-pause keyboard handler
           // without setting isDragging (which would block keyboard animation effect)
-          if (config.pauseKeyboardHandler) {
-            config.pauseKeyboardHandler.current = false
+          if (pauseKeyboardHandler) {
+            pauseKeyboardHandler.current = false
           }
         }
       })
       .runOnJS(true)
-
-    // if we have a scroll gesture ref, make pan simultaneous with it
-    // this allows both gestures to run and we decide in onChange who handles it
-    if (scrollGestureRef?.current) {
-      return gesture.simultaneousWithExternalGesture(scrollGestureRef.current)
-    }
-
     return gesture
   }, [
+    Gesture,
     gestureHandlerEnabled,
     disableDrag,
     isShowingInnerSheet,
@@ -409,7 +334,9 @@ export function useGestureHandlerPan(config: GesturePanConfig): GesturePanResult
     scrollBridge,
     getCurrentPosition,
     resisted,
-    onStart,
+    stopSpring,
+    cancelUnlock,
+    pauseKeyboardHandler,
     onEnd,
     setIsDragging,
     setAnimatedPosition,

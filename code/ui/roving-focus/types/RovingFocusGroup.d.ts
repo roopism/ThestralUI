@@ -14,7 +14,7 @@ interface RovingFocusItemProps extends PrimitiveSpanProps {
     tabStopId?: string;
     active?: boolean;
 }
-declare const RovingFocusGroupItem: import("@thestralui/compose-refs").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusItemProps>>;
+declare const RovingFocusGroupItem: import("@thestralui/core").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusItemProps>>;
 type ScopedProps<P> = P & {
     __scopeRovingFocusGroup?: string;
 };
@@ -38,8 +38,8 @@ interface RovingFocusGroupOptions {
 }
 interface RovingFocusGroupProps extends RovingFocusGroupImplProps {
 }
-declare const RovingFocusGroup: import("@thestralui/helpers").Combined<import("@thestralui/compose-refs").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusGroupProps>>, {
-    Item: import("@thestralui/compose-refs").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusItemProps>>;
+declare const RovingFocusGroup: import("@thestralui/helpers").Combined<import("@thestralui/core").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusGroupProps>>, {
+    Item: import("@thestralui/core").RefComponent<import("@thestralui/core").ThestralUIElement, ScopedProps<RovingFocusItemProps>>;
 }>;
 export { RovingFocusGroup, RovingFocusGroupItem };
 export type { RovingFocusGroupProps, RovingFocusItemProps };

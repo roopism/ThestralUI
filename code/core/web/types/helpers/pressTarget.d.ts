@@ -1,4 +1,4 @@
-import type { Insets, LayoutEvent, ThestralUIComponentStateRef } from '../types';
+import type { Insets, LayoutEvent, ThestralUIComponentStateRef } from '../types.js';
 type PressProps = {
     hitSlop?: number | Insets | null;
     onLayout?: (event: LayoutEvent) => void;

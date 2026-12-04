@@ -189,16 +189,13 @@ export const TabsTab = createStyledHOC(
     } = tabProps
     const [layout, setLayout] = React.useState<TabLayout | null>(null)
     const triggerRef = React.useRef<ThestralUIElement>(null)
-    const emitInteraction = useEvent(
-      (type: InteractionType, layout: TabLayout | null) => {
-        onInteraction?.(type, layout)
-      }
-    )
+    const emitInteraction = useEvent(onInteraction)
 
+    const { registerTrigger, unregisterTrigger } = context
     React.useEffect(() => {
-      context.registerTrigger()
-      return () => context.unregisterTrigger()
-    }, [])
+      registerTrigger()
+      return unregisterTrigger
+    }, [registerTrigger, unregisterTrigger])
 
     React.useEffect(() => {
       if (!triggerRef.current || !isWeb) return
@@ -214,10 +211,9 @@ export const TabsTab = createStyledHOC(
         }
         setLayout((previous) =>
           previous &&
-          previous.width === next.width &&
-          previous.height === next.height &&
-          previous.x === next.x &&
-          previous.y === next.y
+          (Object.keys(next) as (keyof TabLayout)[]).every(
+            (key) => previous[key] === next[key]
+          )
             ? previous
             : next
         )
@@ -345,14 +341,10 @@ const TabsComponent = createStyledHOC(
       ...tabsProps
     } = props
     const {
-      value,
-      setValue,
-      baseId,
       direction,
-      triggersCount,
-      registerTrigger,
-      unregisterTrigger,
+      setValue,
       tabsProps: headlessTabsProps,
+      ...context
     } = useTabs({
       value: valueProp,
       onValueChange,
@@ -363,18 +355,7 @@ const TabsComponent = createStyledHOC(
     })
 
     return (
-      <TabsProvider
-        scope={__scopeTabs}
-        baseId={baseId}
-        value={value}
-        onChange={setValue}
-        orientation={orientation}
-        dir={direction}
-        activationMode={activationMode}
-        registerTrigger={registerTrigger}
-        triggersCount={triggersCount}
-        unregisterTrigger={unregisterTrigger}
-      >
+      <TabsProvider scope={__scopeTabs} {...context} dir={direction} onChange={setValue}>
         <TabsFrame
           direction={direction}
           {...headlessTabsProps}

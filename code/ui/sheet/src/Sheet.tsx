@@ -5,24 +5,21 @@ import {
   createRefComponent,
   createStyledHOC,
   styled,
+  hasReadableText,
   useMessages,
   View,
   type GetProps,
   type ThestralUIElement,
   type ViewProps,
 } from '@thestralui/core'
-import {
-  composeEventHandlers,
-  hasReadableText,
-  withStaticProperties,
-} from '@thestralui/helpers'
+import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
 import { resolveViewZIndex } from '@thestralui/portal'
 import { RemoveScroll } from '@thestralui/remove-scroll'
 import { XStack, YStack } from '@thestralui/stacks'
 import { useDidFinishSSR } from '@thestralui/use-did-finish-ssr'
 import { StackZIndexContext } from '@thestralui/z-index-stack'
 import type { FunctionComponent, Ref } from 'react'
-import { useContext, useEffect, useMemo, useRef } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import type { ViewInstance as RNView } from '@thestralui/react-native-types'
 import {
   SHEET_BACKGROUND_NAME,
@@ -56,21 +53,19 @@ type SheetViewProps<ExtraProps extends object = {}> = SheetScopedProps<
   GetProps<typeof View> & SheetStyleShorthandProps & ExtraProps
 >
 
+const openPointerEvents = {
+  open: {
+    true: { pointerEvents: 'auto' },
+    false: { pointerEvents: 'none' },
+  },
+} as const
+
 const SheetHandleFrame = styled(XStack, {
   displayName: SHEET_HANDLE_NAME,
 
   // the behavior Handle ships no opacity rules; open/close aesthetics (fade in
   // when open, dim when idle) live in the copied skin. see the canonical skin.
-  variants: {
-    open: {
-      true: {
-        pointerEvents: 'auto',
-      },
-      false: {
-        pointerEvents: 'none',
-      },
-    },
-  } as const,
+  variants: openPointerEvents,
 })
 
 const SheetOverlayFrame = styled(YStack, {
@@ -80,16 +75,7 @@ const SheetOverlayFrame = styled(YStack, {
   zIndex: 100_000 - 1,
   pointerEvents: 'auto',
 
-  variants: {
-    open: {
-      true: {
-        pointerEvents: 'auto',
-      },
-      false: {
-        pointerEvents: 'none',
-      },
-    },
-  } as const,
+  variants: openPointerEvents,
 })
 
 Object.assign(SheetOverlayFrame.staticConfig, { [SHEET_OVERLAY_MARKER]: true })
@@ -233,67 +219,40 @@ export const SheetContainer = createStyledHOC(
       }
     }, [open, frameSize])
 
-    const sheetContents = useMemo(() => {
-      if (context.onlyShowContainer) {
-        return (
-          <SheetContainerFrame
-            ref={composedContentRef}
-            flex={hasFit ? 0 : 1}
-            flexBasis={hasFit ? 'auto' : undefined}
-            maxHeight={hasFit ? undefined : '100%'}
-            pointerEvents={open ? 'auto' : 'none'}
-            data-state={open ? 'open' : 'closed'}
-            {...props}
-            onLayout={composeEventHandlers(props.onLayout, (event) => {
-              context.setFrameSize(event.nativeEvent.layout.height)
-            })}
-          >
-            <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
-              {children}
-            </StackZIndexContext>
-          </SheetContainerFrame>
-        )
-      }
-      const shouldUseFixedHeight = hasFit && !open && stableFrameSize.current
+    const onlyContainer = context.onlyShowContainer
+    const height = onlyContainer
+      ? undefined
+      : hasFit
+        ? open
+          ? undefined
+          : stableFrameSize.current || undefined
+        : frameSize
+    const sheetContents = (
+      <SheetContainerFrame
+        ref={composedContentRef}
+        flex={hasFit && (open || onlyContainer) ? 0 : 1}
+        flexBasis={hasFit ? 'auto' : undefined}
+        maxHeight={onlyContainer && hasFit ? undefined : '100%'}
+        height={height}
+        pointerEvents={open ? 'auto' : 'none'}
+        data-state={open ? 'open' : 'closed'}
+        {...props}
+        {...(onlyContainer && {
+          onLayout: composeEventHandlers(props.onLayout, (event) => {
+            context.setFrameSize(event.nativeEvent.layout.height)
+          }),
+        })}
+      >
+        <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
+          {children}
+        </StackZIndexContext>
+        {!onlyContainer && adjustPaddingForOffscreenContent && (
+          <View data-sheet-offscreen-pad height={offscreenSize} width="100%" />
+        )}
+      </SheetContainerFrame>
+    )
 
-      return (
-        <SheetContainerFrame
-          ref={composedContentRef}
-          flex={hasFit && open ? 0 : 1}
-          flexBasis={hasFit ? 'auto' : undefined}
-          maxHeight="100%"
-          height={
-            shouldUseFixedHeight
-              ? stableFrameSize.current
-              : hasFit
-                ? undefined
-                : frameSize
-          }
-          pointerEvents={open ? 'auto' : 'none'}
-          data-state={open ? 'open' : 'closed'}
-          {...props}
-        >
-          <StackZIndexContext zIndex={resolveViewZIndex(props.zIndex)}>
-            {children}
-          </StackZIndexContext>
-
-          {adjustPaddingForOffscreenContent && (
-            <View data-sheet-offscreen-pad height={offscreenSize} width="100%" />
-          )}
-        </SheetContainerFrame>
-      )
-    }, [
-      open,
-      props,
-      frameSize,
-      offscreenSize,
-      adjustPaddingForOffscreenContent,
-      hasFit,
-      context.onlyShowContainer,
-      context.setFrameSize,
-    ])
-
-    if (context.onlyShowContainer) return sheetContents
+    if (onlyContainer) return sheetContents
 
     return (
       <RemoveScroll enabled={!context.disableRemoveScroll && context.open}>

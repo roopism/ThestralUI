@@ -272,10 +272,7 @@ export const AdaptParent = ({
   const id = useId()
   const portalName = `AdaptPortal${scope}${id}`
 
-  const slotRef = React.useRef<AdaptSlotStore | null>(null)
-  if (!slotRef.current) {
-    slotRef.current = createAdaptSlotStore()
-  }
+  const [slot] = React.useState(createAdaptSlotStore)
 
   const staticConfig = React.useMemo(
     () => findAdaptConfig(adaptChildren, scope) ?? findAdaptConfig(children, scope),
@@ -446,7 +443,7 @@ export const AdaptParent = ({
         setAdaptConfig={setAdaptConfig}
         portalName={portalName}
         scopeName={scope}
-        slot={slotRef.current}
+        slot={slot}
         open={open}
         onOpenChange={onOpenChange}
         state={state}
@@ -551,11 +548,10 @@ export const AdaptPortalContents = (props: {
   children: React.ReactNode
   scope?: string
 }) => {
-  const isActive = useAdaptIsActive(props.scope)
-  const { slot } = useAdaptContext(props.scope)
+  const { active, slot } = useAdaptContext(props.scope)
 
   return (
-    <AdaptSlotPublisher isActive={isActive} slot={slot}>
+    <AdaptSlotPublisher isActive={active} slot={slot}>
       {props.children}
     </AdaptSlotPublisher>
   )
@@ -564,13 +560,9 @@ export const AdaptPortalContents = (props: {
 function AdaptSlotContents({ scope }: { scope?: string }) {
   const { slot } = useAdaptContext(scope)
 
-  React.useSyncExternalStore(
-    slot?.subscribe ?? emptySubscribe,
-    slot?.getSnapshot ?? emptySnapshot,
-    slot?.getSnapshot ?? emptySnapshot
-  )
-
-  return <>{slot?.element ?? null}</>
+  const snapshot = slot?.getSnapshot ?? emptySnapshot
+  React.useSyncExternalStore(slot?.subscribe ?? emptySubscribe, snapshot, snapshot)
+  return slot?.element ?? null
 }
 
 function AdaptSlotPublisher({
@@ -620,7 +612,7 @@ function AdaptSlotPublisher({
     }
   }, [slot])
 
-  return isActive ? null : <>{children}</>
+  return isActive ? null : children
 }
 
 const emptySubscribe = () => () => {}
@@ -630,10 +622,6 @@ const useAdaptIsActiveGiven = (config: AdaptConfig | null) => {
   const media = useMedia()
   const when = config?.when
   const platform = config?.platform
-
-  if (when == null && platform == null) {
-    return false
-  }
 
   let enabled = false
 

@@ -8,11 +8,12 @@ import {
   styled,
   useComposedRefs,
   useEvent,
+  hasReadableText,
   useMessages,
   useReducedMotion,
   View,
 } from '@thestralui/core'
-import { hasReadableText, withStaticProperties } from '@thestralui/helpers'
+import { withStaticProperties } from '@thestralui/helpers'
 import { Portal } from '@thestralui/portal'
 import { XStack, YStack } from '@thestralui/stacks'
 import { SizableText } from '@thestralui/text'

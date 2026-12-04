@@ -1106,6 +1106,7 @@ getTokenValue = getTokenValue: (value: Token | 'unset' | 'auto', group?: keyof T
 getTokens = getTokens: () => TokensParsed
 getVariable = export declare function getVariable(nameOrVariable: Variable | string | any, group?: TokenCategories): any;
 getVariableValue = export declare function getVariableValue(v: Variable | any, group?: TokenCategories): any;
+hasReadableText = export declare function hasReadableText(node: ReactNode): boolean;
 hooks = hooks: InternalHooks
 html = html: {
     a: import("../index.js").ThestralUIComponent<MergeHTMLProps<StrictDOMAnchorProps, HtmlTextProps, TextNonStyleProps>, ThestralUITextElement, MergeHTMLProps<StrictDOMAnchorProps, TextNonStyleProps, TextNonStyleProps>, ThestralUIStyleProps, {}>;

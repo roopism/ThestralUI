@@ -10,7 +10,7 @@ test('recomputes each hit inset after layout and retains larger caller insets', 
   let tree!: TestRenderer.ReactTestRenderer
   await act(async () => {
     tree = TestRenderer.create(
-      <ThestralUIProvider config={config}>
+      <ThestralUIProvider config={config} defaultTheme="light">
         <View
           testID="target"
           onPress={() => {}}

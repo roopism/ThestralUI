@@ -12,12 +12,12 @@ import type { GetProps } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 import { useSelectItemParentContext } from './context'
-import { getSelectOptionProps, getWebOptionProps } from './selectionController'
-import type {
-  SelectActiveChangeDetails,
-  SelectScopedProps,
-  SelectValueChangeDetails,
-} from './types'
+import {
+  activeChangeDetails,
+  getSelectOptionProps,
+  getWebOptionProps,
+} from './selectionController'
+import type { SelectScopedProps, SelectValueChangeDetails } from './types'
 
 /* -------------------------------------------------------------------------------------------------
  * SelectItem
@@ -189,12 +189,15 @@ export const SelectItem = createStyledHOC(
         if (event.clientX === last.x && event.clientY === last.y) return
         last.x = event.clientX
         last.y = event.clientY
-        setActiveIndex(index, {
-          reason: 'item-hover',
-          event: event.nativeEvent || event,
-          trigger: event.currentTarget,
+        setActiveIndex(
           index,
-        } as SelectActiveChangeDetails)
+          activeChangeDetails(
+            'item-hover',
+            index,
+            event.nativeEvent || event,
+            event.currentTarget
+          )
+        )
         // focus within the same event so the active flip and the focus styles land
         // in one commit. the emitter's rAF focus only lands in that commit where
         // the engine aligns mousemove with the frame (Chromium, Firefox); WebKit
@@ -255,7 +258,7 @@ export const SelectItem = createStyledHOC(
           },
           onMouseMove: handleMouseMove,
           onKeyDown: handleKeyDown,
-          onClick(event) {
+          onClick(event: React.MouseEvent<HTMLElement>) {
             if (disabled) return
             const shouldSelect =
               pendingMouseUpSelectionRef.current || allowSelectRef!.current
@@ -264,7 +267,7 @@ export const SelectItem = createStyledHOC(
               handleSelect(event)
             }
           },
-          onMouseUp(event) {
+          onMouseUp(event: React.MouseEvent<HTMLElement>) {
             if (disabled) return
             if (!allowMouseUpRef!.current) {
               // Re-enable mouseup and selection for subsequent interactions

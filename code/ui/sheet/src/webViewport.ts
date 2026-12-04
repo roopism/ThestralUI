@@ -22,11 +22,11 @@
 export const MIN_KEYBOARD_HEIGHT = 80
 
 export function isEditableElement(el: Element | null): boolean {
-  if (!el) return false
-  const tag = el.tagName
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
-  if ((el as HTMLElement).isContentEditable) return true
-  return false
+  return !!(
+    el &&
+    (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) ||
+      (el as HTMLElement).isContentEditable)
+  )
 }
 
 /**
@@ -36,8 +36,8 @@ export function isEditableElement(el: Element | null): boolean {
  */
 export function getStableLayoutViewportHeight(): number {
   if (typeof window === 'undefined') return 0
-  const ch = typeof document !== 'undefined' ? document.documentElement?.clientHeight : 0
-  if (ch && ch > 0) return ch
+  const ch = globalThis.document?.documentElement?.clientHeight || 0
+  if (ch > 0) return ch
   // fallback when clientHeight is unavailable (SSR / detached): best effort
   return Math.max(window.innerHeight || 0, window.visualViewport?.height || 0)
 }
@@ -60,12 +60,11 @@ export function getStableLayoutViewportHeight(): number {
 let _maxViewportHeight = 0
 let _visibleViewportHeight = 0
 function updateMaxViewportHeight(): void {
-  const ch = typeof document !== 'undefined' ? document.documentElement?.clientHeight : 0
-  _visibleViewportHeight = Math.max(ch || 0, window.innerHeight || 0)
+  const ch = globalThis.document?.documentElement?.clientHeight || 0
+  _visibleViewportHeight = Math.max(ch, window.innerHeight || 0)
   _maxViewportHeight = Math.max(
     _maxViewportHeight,
-    ch || 0,
-    window.innerHeight || 0,
+    _visibleViewportHeight,
     window.visualViewport?.height || 0,
     window.screen?.height || 0
   )
@@ -93,11 +92,18 @@ export function getVisibleViewportHeight(): number {
   return _visibleViewportHeight
 }
 
+function getViewportInset(offsetTop: number): number {
+  const viewport = globalThis.window?.visualViewport
+  return viewport
+    ? Math.max(
+        0,
+        Math.round(getStableLayoutViewportHeight() - (viewport.height + offsetTop))
+      )
+    : 0
+}
+
 export function getWebKeyboardResizeHeight(): number {
-  if (typeof window === 'undefined') return 0
-  const vv = window.visualViewport
-  if (!vv) return 0
-  return Math.max(0, Math.round(getStableLayoutViewportHeight() - vv.height))
+  return getViewportInset(0)
 }
 
 export function getWebVisualViewportOffsetTop(): number {
@@ -110,13 +116,7 @@ export function getWebVisualViewportOffsetTop(): number {
  * visual viewport during focus, offsetTop reduces the bottom-hidden area.
  */
 export function getWebKeyboardBottomInset(): number {
-  if (typeof window === 'undefined') return 0
-  const vv = window.visualViewport
-  if (!vv) return 0
-  const visibleBottom = getWebVisualViewportOffsetTop() + vv.height
-  return Math.max(0, Math.round(getStableLayoutViewportHeight() - visibleBottom))
+  return getViewportInset(getWebVisualViewportOffsetTop())
 }
 
-export function getWebKeyboardHeight(): number {
-  return getWebKeyboardResizeHeight()
-}
+export { getWebKeyboardResizeHeight as getWebKeyboardHeight }

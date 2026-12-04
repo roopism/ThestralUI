@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { SelectActiveChangeDetails } from './types.js';
 export type SelectMode = 'single' | 'multiple';
 export type SelectSelection = string | string[];
 export type SelectRegisteredItem = {
@@ -15,6 +16,7 @@ export type SelectItemRegistration = {
     unregister(): void;
 };
 export type SelectItemRegistry = ReturnType<typeof createSelectItemRegistry>;
+export declare function activeChangeDetails(reason: SelectActiveChangeDetails['reason'], index: number, event?: unknown, trigger?: unknown): SelectActiveChangeDetails;
 export declare function getSelectLabelText(label: ReactNode): string;
 export declare function createSelectItemRegistry(onChange?: () => void): {
     subscribe(listener: () => void): () => void;
@@ -31,7 +33,7 @@ export declare function createSelectItemRegistry(onChange?: () => void): {
     getTypeaheadLabels: () => string[];
 };
 export declare function normalizeSelectSelection(mode: SelectMode, value: SelectSelection | undefined): SelectSelection;
-export declare function selectedValuesFromSelection(mode: SelectMode, value: SelectSelection | undefined): string[];
+export declare function selectedValuesFromSelection(value: SelectSelection): string[];
 export declare function createSelectSelectionController({ mode: initialMode, value: initialValue, registry, }: {
     mode: SelectMode;
     value: SelectSelection;
@@ -57,7 +59,7 @@ export declare function createSelectSelectionController({ mode: initialMode, val
     readonly activeItem: SelectRegisteredItem | undefined;
     readonly shouldCloseOnSelect: boolean;
     setMode: (nextMode: SelectMode) => SelectSelection;
-    setValue: (nextValue: SelectSelection) => SelectSelection;
+    setValue: (nextValue: SelectSelection, nextMode?: SelectMode) => SelectSelection;
     isSelected: (itemValue: string) => boolean;
     toggle: (itemValue: string) => SelectSelection;
     selectionAnchor: () => SelectRegisteredItem | undefined;
@@ -78,8 +80,6 @@ export declare function getSelectOptionProps(mode: SelectMode, selected: boolean
         disabled: boolean;
     };
 } | {
-    accessibilityRole?: undefined;
-    accessibilityState?: undefined;
     role: 'option';
     'aria-selected': boolean;
     'aria-disabled': true | undefined;

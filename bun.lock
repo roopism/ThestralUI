@@ -2799,7 +2799,6 @@
         "@thestralui/constants": "workspace:*",
         "@thestralui/create-context": "workspace:*",
         "@thestralui/focusable": "workspace:*",
-        "@thestralui/get-font-sized": "workspace:*",
         "@thestralui/text": "workspace:*",
         "@thestralui/web": "workspace:*",
       },
@@ -3050,7 +3049,6 @@
       "version": "3.3.3",
       "dependencies": {
         "@thestralui/collection": "workspace:*",
-        "@thestralui/compose-refs": "workspace:*",
         "@thestralui/constants": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/create-context": "workspace:*",
@@ -3278,7 +3276,6 @@
       "name": "@thestralui/switch",
       "version": "3.3.3",
       "dependencies": {
-        "@thestralui/constants": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/focusable": "workspace:*",
         "@thestralui/react-native-types": "workspace:*",

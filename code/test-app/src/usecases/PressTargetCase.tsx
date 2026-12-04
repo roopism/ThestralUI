@@ -17,7 +17,7 @@ export function PressTargetCase() {
       }
 
   return (
-    <YStack padding="6" gap="3" items="flex-start">
+    <YStack padding="6" paddingTop={72} gap="3" items="flex-start">
       <Button testID="trip-button" onPress={() => setSaved(!saved)}>
         <Text>{saved ? 'Saved trip' : 'Save trip'}</Text>
       </Button>
@@ -65,7 +65,21 @@ export function PressTargetCase() {
       <Text testID="visual-frames">{`${buttonFrame} ${tabFrame}`}</Text>
       {!isWeb && (
         <>
-          <Switch native testID="alerts-switch" aria-label="Trip alerts" checked={alerts} onCheckedChange={setAlerts} />
+          <YStack
+            width={80}
+            height={64}
+            items="center"
+            justify="center"
+            testID="alerts-area"
+          >
+            <Switch
+              native
+              testID="alerts-switch"
+              aria-label="Trip alerts"
+              checked={alerts}
+              onCheckedChange={setAlerts}
+            />
+          </YStack>
           <Text testID="alerts-state">{alerts ? 'Enabled' : 'Disabled'}</Text>
         </>
       )}

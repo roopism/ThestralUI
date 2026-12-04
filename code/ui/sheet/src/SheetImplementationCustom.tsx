@@ -1299,60 +1299,23 @@ function getYPositions(
     return 0
   }
 
-  if (mode === 'mixed') {
-    if (typeof point === 'number') {
-      return screenSize - Math.min(screenSize, Math.max(0, point))
-    }
-    if (point === 'fit') {
-      return screenSize - Math.min(screenSize, frameSize)
-    }
-    if (point.endsWith('%')) {
-      const pct = Math.min(100, Math.max(0, Number(point.slice(0, -1)))) / 100
-      if (Number.isNaN(pct)) {
-        console.warn(
-          formatDiagnostic(
-            'THESTRALUI_SHEET_SNAP_POINT',
-            'Sheet',
-            'snapPoints contains an invalid percentage string',
-            'Use "fit", a pixel number, or a percentage such as "50%"',
-            'snapPoint',
-            point
-          )
-        )
-        return 0
-      }
-      return Math.round(screenSize - pct * screenSize)
-    }
-    console.warn(
-      formatDiagnostic(
-        'THESTRALUI_SHEET_SNAP_POINT',
-        'Sheet',
-        'snapPoints contains an unsupported mixed-mode value',
-        'Use "fit", a pixel number, or a percentage such as "50%"',
-        'snapPoint',
-        point
-      )
-    )
-    return 0
-  }
-
-  if (mode === 'fit') {
-    if (point === 0) return screenSize
-    return screenSize - Math.min(screenSize, frameSize)
-  }
-
-  if (mode === 'constant' && typeof point === 'number') {
+  const mixed = mode === 'mixed'
+  if ((mixed || mode === 'constant') && typeof point === 'number') {
     return screenSize - Math.min(screenSize, Math.max(0, point))
   }
+  if (mode === 'fit' || (mixed && point === 'fit')) {
+    return point === 0 ? screenSize : screenSize - Math.min(screenSize, frameSize)
+  }
 
-  const pct = Math.min(100, Math.max(0, Number(point))) / 100
-  if (Number.isNaN(pct)) {
+  const invalid = (message: string) => {
     console.warn(
       formatDiagnostic(
         'THESTRALUI_SHEET_SNAP_POINT',
         'Sheet',
-        'snapPoints contains a value that cannot be converted to a percentage',
-        'Use a numeric percentage such as 50',
+        message,
+        mixed
+          ? 'Use "fit", a pixel number, or a percentage such as "50%"'
+          : 'Use a numeric percentage such as 50',
         'snapPoint',
         point
       )
@@ -1360,5 +1323,20 @@ function getYPositions(
     return 0
   }
 
+  let percent = point
+  if (mixed) {
+    if (typeof point !== 'string' || !point.endsWith('%')) {
+      return invalid('snapPoints contains an unsupported mixed-mode value')
+    }
+    percent = point.slice(0, -1)
+  }
+  const pct = Math.min(100, Math.max(0, Number(percent))) / 100
+  if (Number.isNaN(pct)) {
+    return invalid(
+      mixed
+        ? 'snapPoints contains an invalid percentage string'
+        : 'snapPoints contains a value that cannot be converted to a percentage'
+    )
+  }
   return Math.round(screenSize - pct * screenSize)
 }

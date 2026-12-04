@@ -23,6 +23,7 @@ import {
   LayoutMeasurementController,
   styled,
   Theme,
+  hasReadableText,
   useMessages,
   useThemeName,
   View,
@@ -32,11 +33,7 @@ import type { DismissableProps } from '@thestralui/dismissable'
 import { Dismissable } from '@thestralui/dismissable'
 import type { FocusScopeProps } from '@thestralui/focus-scope'
 import { FocusScope, FocusScopeController } from '@thestralui/focus-scope'
-import {
-  composeEventHandlers,
-  hasReadableText,
-  withStaticProperties,
-} from '@thestralui/helpers'
+import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
 import {
   needsPortalRepropagation,
   Portal,
@@ -348,17 +345,13 @@ function useDialogAnimationReporter(context: DialogContextValue) {
 
 function useDialogPartPresence(
   context: DialogContextValue,
-  options: {
-    disabled?: boolean
-    forceMount?: boolean
-    id: string
-    onExitComplete?: () => void
-  }
+  disabled: boolean,
+  forceMount?: boolean,
+  reportExit?: () => void
 ) {
   const [isFullyHidden, setIsFullyHidden] = React.useState(!context.open)
-  const reactId = React.useId()
-  const partPresenceId = `${context.contentId}-${options.id}-${reactId}`
-  const keepMounted = options.forceMount || context.keepChildrenMounted
+  const partPresenceId = React.useId()
+  const keepMounted = forceMount || context.keepChildrenMounted
   const isPresent = context.open || !isFullyHidden
 
   useIsomorphicLayoutEffect(() => {
@@ -368,18 +361,18 @@ function useDialogPartPresence(
   }, [context.open, isFullyHidden])
 
   useIsomorphicLayoutEffect(() => {
-    if (options.disabled) return
+    if (disabled) return
 
     context.setPartPresence(partPresenceId, isPresent)
     return () => {
       context.setPartPresence(partPresenceId, false)
     }
-  }, [context.setPartPresence, isPresent, options.disabled, partPresenceId])
+  }, [context.setPartPresence, isPresent, disabled, partPresenceId])
 
   const onExitComplete = React.useCallback(() => {
     setIsFullyHidden(true)
-    options.onExitComplete?.()
-  }, [options.onExitComplete])
+    reportExit?.()
+  }, [reportExit])
 
   return {
     keepMounted,
@@ -433,11 +426,7 @@ const DialogOverlay = createStyledHOC(
     const context = useDialogContext(scope)
     const { forceMount = context.forceMount, ...overlayProps } = props
     const isAdapted = useAdaptIsActive(context.adaptScope)
-    const presence = useDialogPartPresence(context, {
-      disabled: isAdapted,
-      forceMount,
-      id: 'overlay',
-    })
+    const presence = useDialogPartPresence(context, isAdapted, forceMount)
 
     if ((!forceMount && isAdapted) || !presence.shouldRender) {
       return null
@@ -528,12 +517,12 @@ const DialogContent = createStyledHOC(
       },
       [reporter.onEnterComplete, onTransitionProp]
     )
-    const presence = useDialogPartPresence(context, {
-      disabled: isAdapted,
-      forceMount: context.forceMount,
-      id: 'content',
-      onExitComplete: reporter.onExitComplete,
-    })
+    const presence = useDialogPartPresence(
+      context,
+      isAdapted,
+      context.forceMount,
+      reporter.onExitComplete
+    )
 
     const Content = context.modal ? DialogContentModal : DialogContentNonModal
     const contents = (
@@ -850,19 +839,20 @@ const DialogTitleFrame = styled(H2, {
 type DialogTitleExtraProps = ScopedProps<{}>
 type DialogTitleProps = DialogTitleExtraProps & GetProps<typeof DialogTitleFrame>
 
+function useDialogLabel(setPresent: (present: boolean) => void) {
+  // Register before paint so Content can reference the mounted label.
+  useIsomorphicLayoutEffect(() => {
+    setPresent(true)
+    return () => setPresent(false)
+  }, [setPresent])
+}
+
 const DialogTitle = createStyledHOC(
   DialogTitleFrame,
   function DialogTitle(props: DialogTitleExtraProps, forwardedRef) {
     const { scope, ...titleProps } = props
     const context = useDialogContext(scope)
-    const setTitlePresent = context.setTitlePresent
-    // register before paint so Content can reference this title on first paint
-    useIsomorphicLayoutEffect(() => {
-      setTitlePresent(true)
-      return () => {
-        setTitlePresent(false)
-      }
-    }, [setTitlePresent])
+    useDialogLabel(context.setTitlePresent)
     return <DialogTitleFrame id={context.titleId} {...titleProps} ref={forwardedRef} />
   }
 )
@@ -884,14 +874,7 @@ const DialogDescription = createStyledHOC(
   function DialogDescription(props: DialogDescriptionExtraProps, forwardedRef) {
     const { scope, ...descriptionProps } = props
     const context = useDialogContext(scope)
-    const setDescriptionPresent = context.setDescriptionPresent
-    // register before paint so Content can reference this description on first paint
-    useIsomorphicLayoutEffect(() => {
-      setDescriptionPresent(true)
-      return () => {
-        setDescriptionPresent(false)
-      }
-    }, [setDescriptionPresent])
+    useDialogLabel(context.setDescriptionPresent)
     return (
       <DialogDescriptionFrame
         id={context.descriptionId}

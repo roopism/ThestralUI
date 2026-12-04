@@ -14,6 +14,7 @@ import { useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { createChangeEventDetails, useEvent, useIsTouchDevice } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
+import { activeChangeDetails } from './selectionController'
 import { SCROLL_ARROW_THRESHOLD } from './constants'
 import {
   SelectItemParentProvider,
@@ -21,11 +22,7 @@ import {
   useSelectContext,
   useSelectItemParentContext,
 } from './context'
-import type {
-  SelectActiveChangeDetails,
-  SelectImplProps,
-  SelectOpenChangeDetails,
-} from './types'
+import type { SelectImplProps, SelectOpenChangeDetails } from './types'
 
 export const SelectInlineImpl = (
   props: Pick<SelectImplProps, 'children' | 'scope' | 'open' | 'listContentRef'>
@@ -155,12 +152,10 @@ export const SelectInlineImpl = (
 
   const onMatch = useEvent((index: number) => {
     if (!open) return
-    setActiveIndex(index, {
-      reason: 'keyboard',
-      event: latestKeyboardEventRef.current,
-      trigger: undefined,
+    setActiveIndex(
       index,
-    } as SelectActiveChangeDetails)
+      activeChangeDetails('keyboard', index, latestKeyboardEventRef.current)
+    )
   })
 
   // the interaction context for the floating hooks. every hook memoizes its
@@ -210,12 +205,10 @@ export const SelectInlineImpl = (
       selectedIndex,
       onNavigate: (index) => {
         if (index !== null) {
-          setActiveIndex(index, {
-            reason: 'list-navigation',
-            event: latestKeyboardEventRef.current,
-            trigger: undefined,
+          setActiveIndex(
             index,
-          } as SelectActiveChangeDetails)
+            activeChangeDetails('list-navigation', index, latestKeyboardEventRef.current)
+          )
         }
       },
       disabledIndices: registry.getDisabledIndices(),
@@ -279,7 +272,7 @@ export const SelectInlineImpl = (
           }),
         })
       },
-      getFloatingProps(props) {
+      getFloatingProps(props?: Parameters<typeof interactions.getFloatingProps>[0]) {
         const onPointerInside = () => {
           state.current.isMouseOutside = false
           setControlledScrolling(false)

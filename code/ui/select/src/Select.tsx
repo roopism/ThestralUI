@@ -8,6 +8,7 @@ import {
   createStyledContext,
   styled,
   Text,
+  useEvent,
   useMessages,
   View,
 } from '@thestralui/core'
@@ -34,8 +35,10 @@ import { SelectScrollDownButton, SelectScrollUpButton } from './SelectScrollButt
 import { SelectTrigger } from './SelectTrigger'
 import { SelectViewport } from './SelectViewport'
 import {
+  activeChangeDetails,
   createSelectItemRegistry,
   createSelectSelectionController,
+  normalizeSelectSelection,
   selectedValuesFromSelection,
   type SelectMode,
   type SelectSelection,
@@ -491,7 +494,7 @@ function SelectInner(
   })
 
   const selectedValues = React.useMemo(
-    () => selectedValuesFromSelection(mode, valueState),
+    () => selectedValuesFromSelection(normalizeSelectSelection(mode, valueState)),
     [mode, valueState]
   )
   const value = multiple ? selectedValues : (selectedValues[0] ?? '')
@@ -503,8 +506,7 @@ function SelectInner(
   const [controller] = React.useState(() =>
     createSelectSelectionController({ mode, value, registry })
   )
-  controller.setMode(mode)
-  controller.setValue(value)
+  controller.setValue(value, mode)
 
   React.useEffect(() => {
     if (process.env.THESTRALUI_TARGET !== 'native' || !props.id) return
@@ -549,7 +551,7 @@ function SelectInner(
       native === 'web' ||
       (Array.isArray(native) && native.includes('web')))
 
-  const setActiveIndex = React.useCallback(
+  const setActiveIndex = useEvent(
     (index: number | null, details?: SelectActiveChangeDetails) => {
       if (activeIndexRef.current === index) return
       activeIndexRef.current = index
@@ -561,79 +563,61 @@ function SelectInner(
           onActiveChange?.(item.value, details)
         }
       }
-    },
-    [controller, emitActiveIndex, onActiveChange, registry]
-  )
-
-  const activeDetails = React.useCallback(
-    (
-      reason: SelectActiveChangeDetails['reason'],
-      index: number,
-      event?: unknown
-    ): SelectActiveChangeDetails => ({
-      reason,
-      event,
-      trigger: undefined,
-      index,
-    }),
-    []
+    }
   )
 
   const moveActive = React.useCallback(
     (direction: 1 | -1, event?: unknown) => {
       const nextIndex = registry.nextEnabledIndex(activeIndexRef.current, direction)
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('keyboard', nextIndex, event))
+        setActiveIndex(nextIndex, activeChangeDetails('keyboard', nextIndex, event))
       }
     },
-    [activeDetails, registry, setActiveIndex]
+    [registry, setActiveIndex]
   )
 
   const typeaheadRef = React.useRef({ text: '', timeout: null as any })
   const search = React.useCallback(
     (text: string, event?: unknown) => {
-      clearTimeout(typeaheadRef.current.timeout)
-      typeaheadRef.current.text += text
-      let nextIndex = registry.findTypeaheadIndex(
-        typeaheadRef.current.text,
-        activeIndexRef.current
-      )
-      if (nextIndex < 0 && typeaheadRef.current.text.length > 1) {
-        typeaheadRef.current.text = text
+      const typeahead = typeaheadRef.current
+      clearTimeout(typeahead.timeout)
+      typeahead.text += text
+      let nextIndex = registry.findTypeaheadIndex(typeahead.text, activeIndexRef.current)
+      if (nextIndex < 0 && typeahead.text.length > 1) {
+        typeahead.text = text
         nextIndex = registry.findTypeaheadIndex(text, activeIndexRef.current)
       }
-      typeaheadRef.current.timeout = setTimeout(() => {
-        typeaheadRef.current.text = ''
+      typeahead.timeout = setTimeout(() => {
+        typeahead.text = ''
       }, 750)
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('keyboard', nextIndex, event))
+        setActiveIndex(nextIndex, activeChangeDetails('keyboard', nextIndex, event))
       }
     },
-    [activeDetails, registry, setActiveIndex]
+    [registry, setActiveIndex]
   )
 
   React.useEffect(() => {
     return () => clearTimeout(typeaheadRef.current.timeout)
   }, [])
 
+  const itemCount = registry.getItems().length
   React.useEffect(() => {
     if (open) {
       const nextIndex = controller.initialActiveIndex()
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('list-navigation', nextIndex))
+        setActiveIndex(nextIndex, activeChangeDetails('list-navigation', nextIndex))
       }
     } else {
       setActiveIndex(null)
     }
-  }, [open, selectedIndex, registry.getItems().length])
+  }, [controller, open, selectedIndex, itemCount, setActiveIndex])
 
   const selectValue = React.useCallback(
     (nextItemValue: string, details: SelectValueChangeDetails) => {
       const item = registry.getItem(nextItemValue)
       if (!item || item.disabled) return
-      controller.setMode(mode)
-      controller.setValue(value)
-      const previousValue = controller.value
+      const previousValue = controller.setValue(value, mode)
       const nextValue = controller.toggle(nextItemValue)
       requestValueChange(nextValue, details)
       if (details.isCanceled) {

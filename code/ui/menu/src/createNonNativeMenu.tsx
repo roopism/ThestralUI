@@ -131,7 +131,6 @@ const MenuTriggerGroup = createStyledHOC(
         requestAnimationFrame(() => next.focusContent())
       }
     })
-    const onFocus = useEvent((id: string) => setTabStopId(id))
     const value = React.useMemo(
       () => ({
         dir,
@@ -142,9 +141,9 @@ const MenuTriggerGroup = createStyledHOC(
         isActive,
         contains,
         move,
-        onFocus,
+        onFocus: setTabStopId,
       }),
-      [dir, tabStopId, register, activate, isOpen, isActive, contains, move, onFocus]
+      [dir, tabStopId, register, activate, isOpen, isActive, contains, move]
     )
     return (
       <TriggerGroupContext.Provider value={value}>
@@ -380,14 +379,7 @@ export function createNonNativeMenu() {
     })
     const openRef = React.useRef(open)
     openRef.current = open
-    const {
-      setActiveTrigger,
-      registerTrigger,
-      unregisterTrigger,
-      activeTriggerIdRef,
-      activeGroupRef,
-      activeGroup,
-    } = useMenuTriggerSetup(open)
+    const { activeGroup, ...triggerSetup } = useMenuTriggerSetup(open)
     const effectiveModal = outerGroup || activeGroup ? false : modal
 
     return (
@@ -397,20 +389,13 @@ export function createNonNativeMenu() {
         triggerRef={triggerRef}
         contentId={useId()}
         openRef={openRef}
-        onOpenChange={React.useCallback(
-          (nextOpen: boolean) => setOpen(nextOpen),
-          [setOpen]
-        )}
+        onOpenChange={setOpen}
         onOpenToggle={React.useCallback(
           () => setOpen((prevOpen) => !prevOpen),
           [setOpen]
         )}
         modal={effectiveModal}
-        setActiveTrigger={setActiveTrigger}
-        registerTrigger={registerTrigger}
-        unregisterTrigger={unregisterTrigger}
-        activeTriggerIdRef={activeTriggerIdRef}
-        activeGroupRef={activeGroupRef}
+        {...triggerSetup}
       >
         <Menu
           scope={scope || DROPDOWN_MENU_CONTEXT}
@@ -508,6 +493,12 @@ export function createNonNativeMenu() {
         else activateSelf()
       }
 
+      const toggleSelf = () => {
+        if (context.openRef.current) context.setActiveTrigger(null)
+        else openSelf()
+        context.onOpenToggle()
+      }
+
       const shouldRejectHover = () =>
         disabled ||
         (context.openRef.current &&
@@ -585,12 +576,7 @@ export function createNonNativeMenu() {
                       event.ctrlKey === true
                     )
                       return
-                    if (context.openRef.current) {
-                      context.setActiveTrigger(null)
-                    } else {
-                      openSelf()
-                    }
-                    context.onOpenToggle()
+                    toggleSelf()
                     // prevent trigger focusing when opening
                     // this allows the content to be given focus without competition
                     if (!context.openRef.current) event.preventDefault()
@@ -607,12 +593,7 @@ export function createNonNativeMenu() {
                   return
                 }
                 if (['Enter', ' '].includes(event.key)) {
-                  if (context.openRef.current) {
-                    context.setActiveTrigger(null)
-                  } else {
-                    openSelf()
-                  }
-                  context.onOpenToggle()
+                  toggleSelf()
                 }
                 if (event.key === 'ArrowDown') {
                   openSelf()

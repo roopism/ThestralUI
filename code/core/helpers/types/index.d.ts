@@ -3,7 +3,6 @@ export * from './clamp.js';
 export * from './reservedThemeProps.js';
 export * from './themeClassNames.js';
 export * from './composeEventHandlers.js';
-export * from './hasReadableText.js';
 export * from './types.js';
 export * from './shouldRenderNativePlatform.js';
 export * from './tokenCategories.js';

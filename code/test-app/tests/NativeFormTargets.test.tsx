@@ -20,4 +20,5 @@ test('the enlarged label activates each compact HTML form control', async ({ pag
       await expect(control).toBeChecked()
     }
   }
+  await expect(page.getByTestId('active-mode')).toHaveText('walk')
 })

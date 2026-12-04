@@ -5,6 +5,8 @@ import { Button, Text, View } from 'thestralui'
 import { expect, test } from 'vitest'
 
 const config = createThestralUI(defaultConfig)
+// Use the same native host implementation as the built native-test entry.
+const { Text: NativeText }: typeof import('react-native') = require('react-native')
 
 test('a native press host owns the current visible label and preserves explicit names', async () => {
   const render = (count: number, name?: string) => (
@@ -13,7 +15,9 @@ test('a native press host owns the current visible label and preserves explicit 
         <View aria-hidden>
           <Text>Star</Text>
         </View>
-        <Text>Trips ({count})</Text>
+        <Text>
+          Trips (<NativeText>{count}</NativeText>)
+        </Text>
       </Button>
     </ThestralUIProvider>
   )

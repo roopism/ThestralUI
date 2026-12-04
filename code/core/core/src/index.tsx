@@ -1,6 +1,7 @@
 // re-exports all of @thestralui/web just adds hooks
 export { createRefComponent, type RefProp } from '@thestralui/compose-refs'
 export * from '@thestralui/web'
+export { hasReadableText } from './hasReadableText'
 export { MessageProvider, useMessages, type MessageCatalog } from './MessageProvider'
 
 import type {
