@@ -6,9 +6,10 @@ import type { GlassGroupProps, GlassProps } from './types'
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
 
+// backdrop blur and how much of the surface color shows through it, per glass style
 const material = {
-  regular: { backdropFilter: 'blur(24px) saturate(180%)', tint: '$background06' },
-  clear: { backdropFilter: 'blur(8px) saturate(140%)', tint: '$background02' },
+  regular: { backdropFilter: 'blur(24px) saturate(180%)', opacity: 60 },
+  clear: { backdropFilter: 'blur(8px) saturate(140%)', opacity: 25 },
 } as const
 
 const reduceQuery = '(prefers-reduced-transparency: reduce)'
@@ -50,22 +51,22 @@ export const Glass = withStaticProperties(
         glassStyle = 'regular',
         tint,
         interactive: _interactive,
-        surface,
+        surface = 'background',
         ...rest
       }: GlassProps,
       ref
     ) => {
       const mode = useGlassMode()
-      const { backdropFilter, tint: defaultTint } = material[glassStyle]
+      const { backdropFilter, opacity } = material[glassStyle]
       return mode === 'blur' ? (
         <GlassFrame
           ref={ref as any}
           {...rest}
-          backgroundColor={tint ?? defaultTint}
+          backgroundColor={tint ?? `${surface}/${opacity}`}
           backdropFilter={backdropFilter}
         />
       ) : (
-        <GlassFrame ref={ref as any} {...rest} backgroundColor={surface ?? '$background'} />
+        <GlassFrame ref={ref as any} {...rest} backgroundColor={surface} />
       )
     }
   ),

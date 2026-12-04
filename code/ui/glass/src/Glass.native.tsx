@@ -2,6 +2,7 @@ import {
   createStyledHOC,
   getTokenValue,
   getTokens,
+  normalizeColor,
   styled,
   useTheme,
   useThemeName,
@@ -19,10 +20,24 @@ const { GlassView, GlassContainer, BlurView } = loadGlassModules()
 
 const GlassFrame = styled(YStack, { displayName: 'Glass' })
 const GlassGroupFrame = styled(YStack, { displayName: 'GlassGroup' })
-const LiquidFrame = GlassView && styled(GlassView, { displayName: 'Glass' })
+// pass the native view's own props through untouched (the style pipeline drops colorScheme)
+const liquidProps = new Set(['glassEffectStyle', 'tintColor', 'isInteractive', 'colorScheme'])
+const LiquidFrame =
+  GlassView && styled(GlassView, { displayName: 'Glass' }, { inlineProps: liquidProps })
 const LiquidGroupFrame =
-  GlassContainer && styled(GlassContainer, { displayName: 'GlassGroup' })
-const BlurFrame = BlurView && styled(BlurView, { displayName: 'Glass', overflow: 'hidden' })
+  GlassContainer &&
+  styled(
+    GlassContainer,
+    { displayName: 'GlassGroup' },
+    { inlineProps: new Set(['spacing']) }
+  )
+const BlurFrame =
+  BlurView &&
+  styled(
+    BlurView,
+    { displayName: 'Glass', overflow: 'hidden' },
+    { inlineProps: new Set(['tint', 'intensity']) }
+  )
 const GlassTint = styled(YStack, { position: 'absolute', inset: 0, pointerEvents: 'none' })
 
 // expo-blur material and strength per glass style, matched to the theme's scheme
@@ -69,11 +84,14 @@ function subscribe(listener: () => void) {
 const useReduceTransparency = () =>
   useSyncExternalStore(subscribe, () => reduced, () => reduced)
 
+// GlassView takes a color value, so resolve the token (and any /opacity suffix) here
 function useColor(token: string | undefined) {
   const theme = useTheme()
   if (!token) return undefined
-  const value = theme[token] ?? getTokens().color[token]
-  return value ? variableToString(value) : token
+  const [name, percent] = token.replace(/^\$/, '').split('/')
+  const value = theme[name] ?? getTokens().color[name]
+  const color = value ? variableToString(value) : name
+  return percent ? normalizeColor(color, Number(percent) / 100) : color
 }
 
 export const GlassGroup = createStyledHOC(
@@ -147,7 +165,7 @@ export const Glass = withStaticProperties(
       }
 
       return (
-        <GlassFrame ref={ref as any} {...rest} backgroundColor={surface ?? '$background'}>
+        <GlassFrame ref={ref as any} {...rest} backgroundColor={surface ?? 'background'}>
           {children}
         </GlassFrame>
       )

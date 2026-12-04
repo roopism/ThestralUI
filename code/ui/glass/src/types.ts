@@ -8,7 +8,7 @@ export type GlassExtraProps = {
   tint?: ColorTokens | ThemeTokens
   /** iOS 26 Liquid Glass responds to touch. Other platforms ignore it. */
   interactive?: boolean
-  /** Theme or color token drawn when no material is available or transparency is reduced. Default `$background`. */
+  /** Theme or color token drawn when no material is available or transparency is reduced. Default `background`. */
   surface?: ColorTokens | ThemeTokens
 }
 

@@ -8,6 +8,7 @@
     "test",
     "dist",
     "types",
+    "./glass",
     "./linear-gradient",
     "./native.d.ts",
     "./native-test.d.ts",
@@ -100,6 +101,9 @@
     },
     {
       "path": "../group"
+    },
+    {
+      "path": "../glass"
     },
     {
       "path": "../image"
