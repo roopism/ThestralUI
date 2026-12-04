@@ -1,0 +1,77 @@
+{
+  "name": "@thestralui/native-nav-theme",
+  "version": "4.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "types",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/cjs",
+  "module": "dist/esm",
+  "types": "./types/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./types/index.d.ts",
+      "react-native": "./dist/esm/index.native.js",
+      "browser": "./dist/esm/index.mjs",
+      "module": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/esm/index.mjs"
+    }
+  },
+  "publishConfig": {},
+  "scripts": {
+    "build": "thestralui-build",
+    "watch": "thestralui-build --watch",
+    "clean": "thestralui-build clean",
+    "clean:build": "thestralui-build clean:build",
+    "test": "bun run test:types && bun run test:web && bun run test:ios && bun run test:android",
+    "test:web": "THESTRALUI_TARGET=web vitest --run --config ../../packages/vite-plugin-internal/src/vite.config.ts",
+    "test:ios": "TEST_NATIVE_PLATFORM=ios THESTRALUI_TARGET=native vitest --run --config test/vitest.native.config.ts",
+    "test:android": "TEST_NATIVE_PLATFORM=android THESTRALUI_TARGET=native vitest --run --config test/vitest.native.config.ts",
+    "test:types": "tsc --noEmit -p test"
+  },
+  "dependencies": {
+    "@thestralui/web": "workspace:*"
+  },
+  "devDependencies": {
+    "@react-navigation/bottom-tabs": "8.0.0-alpha.57",
+    "@react-navigation/native": "8.0.0-alpha.51",
+    "@react-navigation/native-stack": "8.0.0-alpha.59",
+    "@thestralui/build": "workspace:*",
+    "@thestralui/core": "workspace:*",
+    "react": "19.3.0",
+    "react-test-renderer": "19.3.0",
+    "vitest": "4.1.11",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@react-navigation/bottom-tabs": "^7 || ^8.0.0-0",
+    "@react-navigation/native": "^7 || ^8.0.0-0",
+    "@react-navigation/native-stack": "^7 || ^8.0.0-0",
+    "react": ">=19",
+    "react-native-screens": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@react-navigation/bottom-tabs": {
+      "optional": true
+    },
+    "@react-navigation/native": {
+      "optional": true
+    },
+    "@react-navigation/native-stack": {
+      "optional": true
+    },
+    "react-native-screens": {
+      "optional": true
+    }
+  },
+  "module:jsx": "dist/jsx"
+}

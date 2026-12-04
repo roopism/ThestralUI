@@ -3007,6 +3007,37 @@
         "react": ">=19",
       },
     },
+    "code/ui/native-nav-theme": {
+      "name": "@thestralui/native-nav-theme",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/web": "workspace:*",
+      },
+      "devDependencies": {
+        "@react-navigation/bottom-tabs": "8.0.0-alpha.57",
+        "@react-navigation/native": "8.0.0-alpha.51",
+        "@react-navigation/native-stack": "8.0.0-alpha.59",
+        "@thestralui/build": "workspace:*",
+        "@thestralui/core": "workspace:*",
+        "react": "19.3.0",
+        "react-test-renderer": "19.3.0",
+        "typescript": "7.0.2",
+        "vitest": "4.1.11",
+      },
+      "peerDependencies": {
+        "@react-navigation/bottom-tabs": "^7 || ^8.0.0-0",
+        "@react-navigation/native": "^7 || ^8.0.0-0",
+        "@react-navigation/native-stack": "^7 || ^8.0.0-0",
+        "react": ">=19",
+        "react-native-screens": "^4",
+      },
+      "optionalPeers": [
+        "@react-navigation/bottom-tabs",
+        "@react-navigation/native",
+        "@react-navigation/native-stack",
+        "react-native-screens",
+      ],
+    },
     "code/ui/popover": {
       "name": "@thestralui/popover",
       "version": "4.0.0",
@@ -4916,6 +4947,8 @@
 
     "@react-native/virtualized-lists": ["@react-native/virtualized-lists@0.88.0", "", { "dependencies": { "invariant": "^2.2.4", "nullthrows": "^1.1.1" }, "peerDependencies": { "@types/react": "^19.2.0", "react": "*", "react-native": "0.88.0" }, "optionalPeers": ["@types/react"] }, "sha512-zpZIOAbobdS93edwHkNUdGDzvElNeQJqukRERRPns3/ucPvuMd2G4fYpmVJSVjhxtGCcLLB1PFndLYYfwaYoBQ=="],
 
+    "@react-navigation/bottom-tabs": ["@react-navigation/bottom-tabs@8.0.0-alpha.57", "", { "dependencies": { "@react-navigation/elements": "^3.0.0-alpha.55" }, "peerDependencies": { "@react-navigation/native": "^8.0.0-alpha.51", "react": ">= 19.2.0", "react-native": "*", "react-native-safe-area-context": ">= 5.5.0", "react-native-screens": ">= 4.30.0" } }, "sha512-qEN/3gobxdQqWRw2ZIddAeYwebH80voPdlSRc6WHFBjbUM5BoISKWXOa0r//v0s8jUxCLV0kyRzBE+s7V5UEBw=="],
+
     "@react-navigation/core": ["@react-navigation/core@8.0.0-alpha.41", "", { "dependencies": { "@react-navigation/routers": "^8.0.0-alpha.21", "fast-deep-equal": "^3.1.3", "react-is": "^19.2.6", "use-latest-callback": "^0.3.5", "warn-once": "^0.1.1" }, "peerDependencies": { "react": ">= 19.2.0" } }, "sha512-tdcXQ+2AcmAfU1GxGY2MiFVaM/qwpCKG05RHqWbzNC/pSNdNNRcEchAgvkOo/7G8NHViO4rpl9p6AK+Mqj7/OQ=="],
 
     "@react-navigation/elements": ["@react-navigation/elements@3.0.0-alpha.55", "", { "dependencies": { "use-latest-callback": "^0.3.5", "use-sync-external-store": "^1.6.0" }, "peerDependencies": { "@callstack/liquid-glass": ">= 0.6.0", "@react-navigation/native": "^8.0.0-alpha.51", "react": ">= 19.2.0", "react-native": "*", "react-native-safe-area-context": ">= 5.5.0", "react-native-screens": ">= 4.30.0" } }, "sha512-sxm9eY/C6ZgpZVDfRVM6N6MkIndb7MfindGKMYKl1yHQywQv09qzXWAytHhd8UCTxHXEWYIx1e5hhJUcfdJQHA=="],
@@ -5273,6 +5306,8 @@
     "@thestralui/native-bundle": ["@thestralui/native-bundle@workspace:code/packages/native-bundle"],
 
     "@thestralui/native-ci": ["@thestralui/native-ci@workspace:code/packages/native-ci"],
+
+    "@thestralui/native-nav-theme": ["@thestralui/native-nav-theme@workspace:code/ui/native-nav-theme"],
 
     "@thestralui/native-registry": ["@thestralui/native-registry@workspace:code/core/native-registry"],
 

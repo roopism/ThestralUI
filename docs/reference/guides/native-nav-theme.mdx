@@ -1,0 +1,187 @@
+---
+title: Native navigation themes
+description: Use the active ThestralUI theme for stack headers, tab bars, and screen backgrounds.
+---
+
+Add `"@thestralui/native-nav-theme": "workspace:*"` to your app's dependencies when
+the app and this private package share a workspace. Keep your existing routes and
+navigator packages. Call `useNativeNavigationTheme()` inside the ThestralUI
+provider, in the component that renders your navigator.
+
+The hook reads the nearest theme's resolved color values on iOS, Android and web.
+The navigation theme uses these tokens and supplies the platform's system fonts.
+Use color strings in the light and dark palettes for these roles. A native-only
+opaque color such as `PlatformColor()` takes the same fallback as a missing token.
+
+| Navigation color | ThestralUI theme token |
+| --- | --- |
+| Screen background and card (headers and tab bar) | `background` |
+| Title text | `color` |
+| Primary tint and selected tabs | `accent-background`, falling back to text |
+| Inactive tabs | `placeholder-color`, falling back to text |
+| Border | `border-color`, falling back to the scheme's neutral border |
+| Notification | `red-10`, falling back to the primary tint |
+
+## React Navigation
+
+Pass `theme` to the app's navigation container and `screenOptions` to each
+navigator. This example uses the app's existing screen components.
+
+```tsx
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { NavigationContainer } from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { useNativeNavigationTheme } from '@thestralui/native-nav-theme'
+import { DetailsScreen, HomeScreen, SavedScreen } from './screens'
+
+const Stack = createNativeStackNavigator()
+const Tabs = createBottomTabNavigator()
+
+function LibraryTabs() {
+  const { tabScreenOptions } = useNativeNavigationTheme()
+  return (
+    <Tabs.Navigator screenOptions={tabScreenOptions}>
+      <Tabs.Screen name="Home" component={HomeScreen} />
+      <Tabs.Screen name="Saved" component={SavedScreen} />
+    </Tabs.Navigator>
+  )
+}
+
+export function AppNavigation() {
+  const { theme, nativeStackScreenOptions } = useNativeNavigationTheme()
+  return (
+    <NavigationContainer theme={theme}>
+      <Stack.Navigator screenOptions={nativeStackScreenOptions}>
+        <Stack.Screen name="Library" component={LibraryTabs} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="Details"
+          component={DetailsScreen}
+          options={{ headerLargeTitleEnabled: true }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  )
+}
+```
+
+Large titles are an iOS stack feature. For a title that collapses on scroll, use
+a screen-filling `ScrollView` or `FlatList` with
+`contentInsetAdjustmentBehavior="automatic"`. Android and web use the regular
+header colors. [React Navigation native stack](https://reactnavigation.org/docs/native-stack-navigator/#headerlargetitleenabled)
+
+## Expo Router
+
+Expo Router owns the navigation container. Set the theme on its `ThemeProvider`
+and use the stack defaults in the root layout. This example follows the device
+scheme. An app with a theme preference can pass its selected theme name to
+`defaultTheme`.
+
+```tsx fileName="app/_layout.tsx"
+import { useNativeNavigationTheme } from '@thestralui/native-nav-theme'
+import { Stack } from 'expo-router'
+import { ThemeProvider } from 'expo-router/react-navigation'
+import { useColorScheme } from 'react-native'
+import { ThestralUIProvider } from 'thestralui'
+import config from '../thestralui.config'
+
+export default function RootLayout() {
+  const scheme = useColorScheme() ?? 'light'
+  return (
+    <ThestralUIProvider config={config} defaultTheme={scheme}>
+      <ThemedStack />
+    </ThestralUIProvider>
+  )
+}
+
+function ThemedStack() {
+  const { theme, nativeStackScreenOptions } = useNativeNavigationTheme()
+  return (
+    <ThemeProvider value={theme}>
+      <Stack screenOptions={nativeStackScreenOptions}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+    </ThemeProvider>
+  )
+}
+```
+
+The `expo-router/react-navigation` import applies to SDK 56 and later. On SDK 55
+and earlier, import `ThemeProvider` from `@react-navigation/native`.
+[Expo Router migration guide](https://docs.expo.dev/router/migrate/sdk-55-to-56/)
+
+For the JavaScript tab bar, pass the tab options in the tab group's layout.
+
+```tsx fileName="app/(tabs)/_layout.tsx"
+import { useNativeNavigationTheme } from '@thestralui/native-nav-theme'
+import { Tabs } from 'expo-router'
+
+export default function TabLayout() {
+  const { tabScreenOptions } = useNativeNavigationTheme()
+  return <Tabs screenOptions={tabScreenOptions} />
+}
+```
+
+For a screens-backed tab bar, `NativeTabs` accepts color props directly. Give
+each trigger the name of a route in the group. Use `expo-router/native-tabs`
+on SDK 58 and later, or `expo-router/unstable-native-tabs` on SDKs 55–57.
+
+```tsx fileName="app/(tabs)/_layout.tsx"
+import { useNativeNavigationTheme } from '@thestralui/native-nav-theme'
+import { NativeTabs } from 'expo-router/native-tabs'
+
+export default function TabLayout() {
+  const { theme, tabScreenOptions } = useNativeNavigationTheme()
+  const inactive = tabScreenOptions.tabBarInactiveTintColor
+  const active = theme.colors.primary
+  return (
+    <NativeTabs
+      tintColor={active}
+      backgroundColor={theme.colors.card}
+      iconColor={{ default: inactive, selected: active }}
+      labelStyle={{ default: { color: inactive }, selected: { color: active } }}
+      disableTransparentOnScrollEdge
+    >
+      <NativeTabs.Trigger name="index" contentStyle={{ backgroundColor: theme.colors.background }}>
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  )
+}
+```
+
+On iOS 26 and later, the system draws the native tab bar's glass background
+using the content beneath it. The trigger's `contentStyle` gives that content
+the theme's screen background. [Expo native tab properties](https://docs.expo.dev/versions/latest/sdk/router/native-tabs/#backgroundcolor)
+
+## Sub-themes
+
+Wrap the navigator component that calls the hook in a ThestralUI `Theme`. For
+example, `<Theme name="blue"><LibraryTabs /></Theme>` uses the configured
+`light_blue` or `dark_blue` palette for the Library tab bar and its headers.
+If the nested navigator also changes scheme, wrap it in the navigation library's
+`<ThemeProvider value={theme}>` using the theme returned inside that scope. This
+gives native controls and descendant screens the same scheme as the tab bar.
+A theme inside one screen applies to its descendants. Place the hook in that
+scope and pass its options to the screen if its parent header should use those
+colors too. [ThestralUI themes](/docs/core/theme/)
+
+## Outside React
+
+With a known palette and scheme, call the pure helpers directly. Pass color
+strings or ThestralUI variables with a string `val`. Recompute these options
+when you change the palette.
+
+```ts
+import {
+  createNativeNavigationTheme,
+  getNativeStackScreenOptions,
+  getTabScreenOptions,
+} from '@thestralui/native-nav-theme'
+
+const theme = createNativeNavigationTheme(
+  { background: '#141821', color: '#f5f7fb', 'accent-background': '#b9c7ff' },
+  'dark'
+)
+const stackOptions = getNativeStackScreenOptions(theme)
+const tabOptions = getTabScreenOptions(theme)
+```
