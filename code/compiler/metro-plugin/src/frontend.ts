@@ -144,9 +144,12 @@ const compilerImplementationVersions = (
 function scanOptionsHash(
   options: MetroCompilerScanOptions,
   projectGeneration: string,
-  projectSourcesHash: string
+  projectSourcesHash: string,
+  islandBuild?: string | null
 ): string {
-  return contentHash(JSON.stringify({ options, projectGeneration, projectSourcesHash }))
+  return contentHash(
+    JSON.stringify({ options, projectGeneration, projectSourcesHash, islandBuild })
+  )
 }
 
 // Metro entries can live inside node_modules (expo-router's entry reaches app
@@ -335,7 +338,8 @@ export class MetroCompilerFrontend {
     this.#scanOptionsHash = scanOptionsHash(
       options,
       compilerProject.generation,
-      projectSourcesHash
+      projectSourcesHash,
+      this.config.zero?.islandBuild ?? undefined
     )
     this.#installCaches(options, compilerProject, projectSourcesHash)
     const speculativeRoots = new Set<string>()
@@ -533,7 +537,8 @@ export class MetroCompilerFrontend {
     const optionsHash = scanOptionsHash(
       options,
       compilerProject.generation,
-      contentHash(JSON.stringify(projectSources))
+      contentHash(JSON.stringify(projectSources)),
+      this.config.zero?.islandBuild ?? undefined
     )
     if (
       validation.valid &&
@@ -1091,7 +1096,9 @@ export class MetroCompilerFrontend {
     // An island build is a full-runtime graph: it contributes its compiler
     // atomic CSS to the one artifact and is never erased or judged.
     if (zero.islandBuild) {
-      zero.artifact.setIslandModuleCSS(zero.islandBuild, id, plan.css)
+      // Each Metro island is a separate compilation. Keep its local module
+      // rules until the serializer can select the modules Metro includes.
+      zero.artifact.setZeroModuleCSS(id, plan.css)
       return null
     }
 
@@ -1157,7 +1164,7 @@ export class MetroCompilerFrontend {
       this.#scanOptionsHash ?? ''
     )
     const zero = this.config.zero
-    if (zero && !zero.islandBuild) {
+    if (zero) {
       // the plans and the artifact are the same scan's output, so they are
       // published together or the warm path has nothing safe to reuse
       await cache.publishZeroCSS({
@@ -1180,7 +1187,7 @@ export class MetroCompilerFrontend {
    */
   async #rehydrateZeroCSS(cache: MetroCompilerCache, generation: string) {
     const zero = this.config.zero
-    if (!zero || zero.islandBuild) return true
+    if (!zero) return true
     const sidecar = await cache.readZeroCSS(generation)
     if (!sidecar) return false
     zero.artifact.clearGraphs()

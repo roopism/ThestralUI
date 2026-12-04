@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 import Static from '@thestralui/static'
@@ -153,6 +153,7 @@ export interface MetroZeroFinalizeInput {
   controller: MetroZeroController
   /** The serialized bundle, hashed into the island's output receipt. */
   bundleCode: string
+  islandModules: string[]
 }
 
 /**
@@ -169,7 +170,18 @@ export function finalizeMetroZero(input: MetroZeroFinalizeInput): {
   const outDir = controller.resolved.outDir
 
   if (controller.islandBuild) {
-    const fragment = [...controller.artifact.islandCSS(controller.islandBuild)].join('')
+    // Metro may transform a speculative module during the frontend scan. Only
+    // modules in the serialized island can reference their compiled classes.
+    const included = new Set(
+      input.islandModules.map((file) =>
+        existsSync(file) ? realpathSync.native(file) : file
+      )
+    )
+    const fragment = controller.artifact
+      .zeroModuleEntries()
+      .filter(([id]) => included.has(id))
+      .map(([, css]) => css)
+      .join('')
     const file = islandFragmentPath(outDir, controller.islandBuild)
     mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, fragment)

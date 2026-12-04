@@ -2980,10 +2980,6 @@
         "Tooltip-light-desktop",
         "Tooltip-light-phone"
       ],
-      "code/starters/monorepos/expo-next/apps/next/tests/field-notes.spec.ts": [
-        "edits a note with the keyboard and switches themes",
-        "server-rendered notes > renders the list and its design tokens before hydration"
-      ],
       "code/tests/integration/tests/simple.integration.test.js": [
         "D3 layers runtime ThestralUI CSS with grammar-owned and passthrough Tailwind rules",
         "builds SSR without virtual CSS and hydrates it with the hybrid client",
@@ -5961,6 +5957,9 @@
         "E4 Metro compiler frontend > reuses per-file plans across processes and recompiles only what an edit reached",
         "E4 Metro compiler frontend > warns loudly when CommonJS interop hides every component from the analyzer"
       ],
+      "code/compiler/metro-plugin/test/islandCSS.test.ts": [
+        "island CSS follows the serialized dependencies and prelude in module order"
+      ],
       "code/compiler/metro-plugin/test/metroResolver.test.ts": [
         "accepts the metro 0.87 resolver that expo sdk 58 ships",
         "resolves asset requires without a compiler source record",
@@ -7850,8 +7849,8 @@
         "static-resolve entry > resolves theme tokens for web element"
       ],
       "code/core/core-test/staticResolveTestApp.test.ts": [
-        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > resolves test-app real-world component styles",
+        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > times a cold 1k-element resolveStatic batch"
       ],
       "code/core/core-test/styleNativeMappings.native.test.tsx": [
