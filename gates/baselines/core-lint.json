@@ -7473,14 +7473,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "3038988c998e050662b079871aaaef26f6921daa4302aaf72b304a9fec7d66d7",
-      "path": "code/packages/build/thestralui-build-workspace.js",
-      "rule": "eslint(no-loop-func)",
-      "owner": "thestral-ui",
-      "reason": "child.on('exit', (code, signal) => { — Verify closure behavior across successive iterations before changing the captured value.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "cef379e8db8f60f99c2714aaf6d2225b13605905a7351ad70d541d390f9dbcf2",
       "path": "code/packages/build/thestralui-build-workspace.js",
       "rule": "eslint(no-unmodified-loop-condition)",

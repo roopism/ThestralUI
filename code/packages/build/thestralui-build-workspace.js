@@ -13,6 +13,16 @@ const root = path.resolve(readOption('--root') || process.cwd())
 const shouldWatch = args.includes('--watch')
 const shouldList = args.includes('--list')
 const requestedScript = readOption('--script')
+// An x64 process with an ARM64 CPU identification register is running under emulation.
+const retryEmulatedJsBuild =
+  !shouldWatch &&
+  !requestedScript &&
+  args.includes('--skip-types') &&
+  !process.env.SKIP_JS &&
+  process.env.RUNNER_ENVIRONMENT === 'self-hosted' &&
+  process.platform === 'linux' &&
+  process.arch === 'x64' &&
+  FSE.existsSync('/sys/devices/system/cpu/cpu0/regs/identification/midr_el1')
 const skipInitialBuild = Boolean(process.env.SKIP_INITIAL_BUILD)
 const requestedConcurrency = Number(readOption('--concurrency'))
 const concurrency =
@@ -122,6 +132,7 @@ const packageNames = new Set(packages.map((item) => item.name))
 const scheduledBuilds = new Set()
 const completedBuilds = new Set()
 const failedBuilds = new Set()
+const retriedBuilds = new Set()
 const queuedRoots = new Set()
 const dirtyRoots = new Set()
 const runningChildren = new Set()
@@ -158,37 +169,52 @@ function drainQueue() {
         })
     runningChildren.add(child)
 
-    child.on('exit', (code, signal) => {
-      runningChildren.delete(child)
-      running--
-      queuedRoots.delete(item.root)
-
-      const failed = Boolean(code || signal)
-
-      if (code && !shuttingDown) {
-        console.error(`build failed for ${item.name} with exit code ${code}`)
-        if (!shouldWatch) process.exitCode = code
-      } else if (signal && !shuttingDown) {
-        console.error(`build stopped for ${item.name} by ${signal}`)
-        if (!shouldWatch) process.exitCode = 1
-      }
-
-      if (dirtyRoots.delete(item.root)) {
-        enqueue(item)
-      }
-
-      if (!shouldWatch) {
-        if (failed) {
-          failedBuilds.add(item.name)
-        } else {
-          completedBuilds.add(item.name)
-        }
-        scheduleWorkspaceBuilds()
-      }
-
-      drainQueue()
-    })
+    child.on('exit', onBuildExit.bind(null, item, child))
   }
+}
+
+function onBuildExit(item, child, code, signal) {
+  runningChildren.delete(child)
+  running--
+  queuedRoots.delete(item.root)
+
+  if (
+    retryEmulatedJsBuild &&
+    !item.script &&
+    !shuttingDown &&
+    signal === 'SIGSEGV' &&
+    !retriedBuilds.has(item.name)
+  ) {
+    console.warn(`retrying ${item.name} after SIGSEGV in the emulated JS build`)
+    retriedBuilds.add(item.name)
+    enqueue(item)
+    return
+  }
+
+  const failed = Boolean(code || signal)
+
+  if (code && !shuttingDown) {
+    console.error(`build failed for ${item.name} with exit code ${code}`)
+    if (!shouldWatch) process.exitCode = code
+  } else if (signal && !shuttingDown) {
+    console.error(`build stopped for ${item.name} by ${signal}`)
+    if (!shouldWatch) process.exitCode = 1
+  }
+
+  if (dirtyRoots.delete(item.root)) {
+    enqueue(item)
+  }
+
+  if (!shouldWatch) {
+    if (failed) {
+      failedBuilds.add(item.name)
+    } else {
+      completedBuilds.add(item.name)
+    }
+    scheduleWorkspaceBuilds()
+  }
+
+  drainQueue()
 }
 
 function scheduleWorkspaceBuilds() {
