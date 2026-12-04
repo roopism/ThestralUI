@@ -201,7 +201,7 @@ export function useButton<Props extends ButtonBehaviorProps>(
     iconAfter,
     iconSize,
     render,
-    scaleIcon = 1,
+    scaleIcon,
     ...frameProps
   } = buttonProps
   const { noTextWrap, textProps, ...textStyleProps } = wrappedTextProps
@@ -228,9 +228,30 @@ export function useButton<Props extends ButtonBehaviorProps>(
     { ...textPropsOption, ...textStyleProps }
   )
 
-  const resolvedRender =
-    render ??
-    (isNested ? 'span' : disabled ? <button type="button" disabled /> : undefined)
+  // Nested buttons act as presentation parts. Clear activation handlers and use
+  // a span so the enclosing button keeps its single focus stop.
+  const interactionProps = isNested
+    ? {
+        role: 'none',
+        tabIndex: -1,
+        'aria-disabled': undefined,
+        disabled: undefined,
+        onPress: undefined,
+        onPressIn: undefined,
+        onPressOut: undefined,
+        onLongPress: undefined,
+        onClick: undefined,
+        onKeyDown: undefined,
+        onKeyUp: undefined,
+        render: render ?? ('span' as const),
+      }
+    : disabled
+      ? {
+          disabled: true,
+          tabIndex: -1,
+          render: render ?? <button type="button" disabled />,
+        }
+      : render != null && { render }
 
   const resolvedProps = {
     ...(process.env.THESTRALUI_TARGET === 'native' &&
@@ -238,29 +259,7 @@ export function useButton<Props extends ButtonBehaviorProps>(
       !isNested && { accessible: true }),
     ...frameProps,
     'aria-disabled': !!disabled,
-    ...(disabled && {
-      disabled: true,
-      tabIndex: -1,
-    }),
-    ...(resolvedRender === undefined ? null : { render: resolvedRender }),
-    ...(isNested && {
-      // a nested Button is a presentation part, not a control: strip the
-      // interactive semantics so we never place a focusable role=button (with
-      // its own press/keyboard handlers) inside the outer native <button>. that
-      // nesting is invalid html, adds an extra focus stop, and bubbles
-      // activation to the outer control. resolvedRender already makes it a span.
-      role: 'none',
-      tabIndex: -1,
-      'aria-disabled': undefined,
-      disabled: undefined,
-      onPress: undefined,
-      onPressIn: undefined,
-      onPressOut: undefined,
-      onLongPress: undefined,
-      onClick: undefined,
-      onKeyDown: undefined,
-      onKeyUp: undefined,
-    }),
+    ...interactionProps,
     children: (
       <ButtonNestingContext.Provider value={true}>
         {renderIcon(icon)}
