@@ -16636,8 +16636,8 @@
       "probe": "function"
     },
     "thestralui/native#Glass": {
-      "gzip": 238675,
-      "brotli": 235128,
+      "gzip": 238740,
+      "brotli": 235206,
       "probe": "function"
     },
     "thestralui/native#Group": {
@@ -16711,8 +16711,8 @@
       "probe": "function"
     },
     "thestralui/native#KeyboardAvoidingView": {
-      "gzip": 238676,
-      "brotli": 235129,
+      "gzip": 238741,
+      "brotli": 235207,
       "probe": "object"
     },
     "thestralui/native#Label": {
@@ -18895,8 +18895,8 @@
       "probe": "function"
     },
     "thestralui/native-test#Glass": {
-      "gzip": 242258,
-      "brotli": 238611,
+      "gzip": 242224,
+      "brotli": 238704,
       "probe": "function"
     },
     "thestralui/native-test#Group": {
@@ -18970,8 +18970,8 @@
       "probe": "function"
     },
     "thestralui/native-test#KeyboardAvoidingView": {
-      "gzip": 242259,
-      "brotli": 238612,
+      "gzip": 242225,
+      "brotli": 238704,
       "probe": "object"
     },
     "thestralui/native-test#Label": {
