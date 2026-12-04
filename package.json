@@ -139,6 +139,7 @@
     "gates:source-integrity": "bun run gates source-integrity",
     "gates:workflow-hardening": "bun run gates workflow-hardening",
     "gates:w06": "bun run gates:w06:tests && bun run gates:w06:verify",
+    "gates:w06:linux": "node --import=tsx ./scripts/w06-archives.ts",
     "gates:w06:tests": "tsc -p scripts/gates && bun test ./scripts/gates/renderer-policy.test.ts ./scripts/gates/integrity.test.ts ./scripts/gates/dependency-security.test.ts ./scripts/gates/workflow-hardening.test.ts && bun scripts/gates/renderer-integrity.self-test.ts && (cd code/compiler/vite-plugin && bun run test:web test/devIslandFile.test.ts) && (cd code/core/create-thestralui && bun run vitest run test/cloneStarter.test.ts)",
     "gates:w06:verify": "bun run gates:commit-subject && bun run gates:dependency-integrity && bun run gates:packed-integrity && bun run gates:production-sbom && bun run gates:renderer-integrity && bun run gates:renderer-safety && bun run gates:source-integrity && bun run gates:workflow-hardening",
     "hooks:install": "git config --local core.hooksPath .githooks",

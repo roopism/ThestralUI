@@ -1,6 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { packWorkspace, readPackedManifest, runtimeLockFields } from './workspace-archive'
+import { packWorkspace, runtimeLockFields } from './workspace-archive'
+import { preparedArchives, verifiedManifest } from './w06-archives'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import {
@@ -76,19 +77,21 @@ export async function reviewedCanary(root: string, lock: BunLock) {
   // can stage another version or use npm, so their actual archive bytes get checked separately.
   const temp = mkdtempSync(join(tmpdir(), 'thestralui-reviewed-archives-'))
   try {
+    const prepared = preparedArchives(root, workspaces)
     for (const pkg of selected) {
-      const archive = join(temp, 'package.tgz')
-      packWorkspace(pkg.dir, archive)
+      const item = prepared?.packages.get(pkg.relativeDir)
+      const archive = item?.archive ?? join(temp, 'package.tgz')
+      if (!item) packWorkspace(pkg.dir, archive)
       if (sha512(readFileSync(archive)) !== committed.packages[pkg.name][2])
         throw Error('Reviewed canary archive digest mismatch: ' + pkg.name)
       if (
         !isDeepStrictEqual(
-          runtimeLockFields(readPackedManifest(archive)),
+          runtimeLockFields(await verifiedManifest(archive, item?.inventory)),
           committed.packages[pkg.name][1]
         )
       )
         throw Error('Reviewed archive dependency metadata mismatch: ' + pkg.name)
-      rmSync(archive)
+      if (!item) rmSync(archive)
     }
   } finally {
     rmSync(temp, { recursive: true, force: true })

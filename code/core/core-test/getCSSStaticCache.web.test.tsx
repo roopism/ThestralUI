@@ -1,6 +1,6 @@
 // getCSS caches its configuration-static half. That half is only static if the
 // cache invalidates on everything it reads, so this drives the cached
-// implementation and a verbatim copy of the uncached one through the same call
+// implementation and an independent uncached reference through the same call
 // sequence and asserts byte equality at every step.
 //
 // One call proves nothing here: getCSS is since-last-call stateful, so call 100
@@ -28,7 +28,7 @@ type Opts = {
   exclude?: 'themes' | 'design-system' | string | null
 }
 
-// getCSS exactly as it read before the static half was cached
+// Recompute the expected stylesheet on every call, including the static rules.
 const referenceGetCSS = (
   themeConfig: any,
   opts: Opts = {},
@@ -63,13 +63,20 @@ const referenceGetCSS = (
   const pointerEventsCSS = `:where(._pe-boxonly)>* {pointer-events:none;}
 :where(._pe-boxnone)>* {pointer-events:auto;}`
 
+  const pressTarget =
+    ':is([data-pressable],.t_press_target,:where(.is_View,.is_Text,.is_DOM):is(button,[role=button],[role=checkbox],[role=combobox],[role=link],[role=radio],[role=switch],[role=tab]))'
+
   const designSystem = `._ovs-contain {overscroll-behavior:contain;}
 .t_unmounted .is_View, .t_unmounted .is_Text, .t_unmounted .is_DOM { transition: none !important; }
 :where(.is_View) { display: flex; align-items: stretch; flex-direction: column; flex-basis: auto; box-sizing: border-box; min-height: 0; min-width: 0; flex-shrink: 0; }
 :where(.is_Text) { display: inline; box-sizing: border-box; word-wrap: break-word; white-space: pre-wrap; margin: 0; }
 ${htmlResetCSS}
 @scope (.is_Text) to (.is_View) { :where(.is_Text) { white-space: inherit; word-wrap: inherit; } }
-@layer thestralui { :where(.t_sub_theme) { color: var(--${process.env.THESTRALUI_CSS_VARIABLE_PREFIX || ''}color); } }
+@layer thestralui {
+:where(.t_sub_theme) { color: var(--${process.env.THESTRALUI_CSS_VARIABLE_PREFIX || ''}color); }
+${pressTarget} { position: relative; isolation: isolate; }
+:where(${pressTarget})::before { content: ''; position: absolute; inset: min(0px, calc(50% - 12px)); z-index: -1; }
+}
 ._dsp_contents {display:contents;}
 ._no_backdrop::backdrop {display: none;}
 ${pointerEventsCSS}

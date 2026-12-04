@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -7,9 +6,10 @@ import {
   tarMemberError,
 } from '../v3-release-dry-run-lib'
 import type { Violation } from '../lib/exceptions'
-import { inspectSecrets, sourceFiles } from './integrity'
+import { inspectSecrets } from './integrity'
 import type { Gate } from './run'
 import { packWorkspace } from '../lib/workspace-archive'
+import { cachedArchivePaths, preparedArchives, tarInventory } from '../lib/w06-archives'
 
 const absolutePath = /^(?:\/|\\|[a-z]:[\\/]|file:)/i
 function sourceMapFindings(path: string, text: string): Violation[] {
@@ -76,14 +76,7 @@ export async function inspectPackedArchive(
   packagePath: string,
   inventory?: string[]
 ) {
-  const list =
-    inventory ??
-    execFileSync('tar', ['-tzf', archive], {
-      encoding: 'utf8',
-      maxBuffer: 32 * 1024 * 1024,
-    })
-      .trimEnd()
-      .split('\n')
+  const list = inventory ?? tarInventory(archive)
   const bytes = await Bun.file(archive).arrayBuffer()
   const files = await new Bun.Archive(bytes).files()
   let releases: Record<string, { version: string }> | undefined
@@ -150,17 +143,31 @@ export default {
   async run(root = process.cwd()) {
     const packages = await discoverPublicWorkspacePackages(root)
     if (!packages.length) throw Error('No public packages discovered')
-    const cached = sourceFiles(root).filter((path) => /\.(?:tgz|tar\.gz)$/i.test(path))
+    const cached = cachedArchivePaths(root)
+    const prepared = preparedArchives(root, packages)
     const temporary = await mkdtemp(join(tmpdir(), 'thestralui-packed-integrity-'))
     const target = join(temporary, 'package.tgz')
     const violations: Violation[] = []
     try {
       for (const pkg of packages) {
-        packWorkspace(pkg.dir, target)
-        violations.push(...(await inspectPackedArchive(target, pkg.relativeDir)))
+        const item = prepared?.packages.get(pkg.relativeDir)
+        if (!item) packWorkspace(pkg.dir, target)
+        violations.push(
+          ...(await inspectPackedArchive(
+            item?.archive ?? target,
+            pkg.relativeDir,
+            item?.inventory
+          ))
+        )
       }
       for (const tarball of cached)
-        violations.push(...(await inspectPackedArchive(join(root, tarball), tarball)))
+        violations.push(
+          ...(await inspectPackedArchive(
+            join(root, tarball),
+            tarball,
+            prepared?.cached.get(tarball)?.inventory
+          ))
+        )
     } finally {
       await rm(temporary, { recursive: true, force: true })
     }

@@ -4,12 +4,8 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { packWorkspace } from '../../../../scripts/lib/workspace-archive'
-import {
-  discoverPublicWorkspacePackages,
-  expandInternalPackageClosure,
-} from '../../../../scripts/v3-release-dry-run-lib'
-import { createStarterSource, readManifest, root } from './starter-fixture'
+import { starterArchiveOverrides } from './starter-archives'
+import { createStarterSource, readManifest } from './starter-fixture'
 
 const temp = mkdtempSync(join(tmpdir(), 'expo-next-scaffold-'))
 try {
@@ -32,15 +28,14 @@ try {
   // Install the release-shaped packages from this checkout, including unpublished changes.
   const manifestFile = join(project, 'package.json')
   const manifest = readManifest(manifestFile)
-  const libraries = expandInternalPackageClosure(
-    await discoverPublicWorkspacePackages(root),
-    ['thestralui', '@thestralui/config', '@thestralui/eslint-plugin']
+  const archives = process.env.THESTRALUI_STARTER_ARCHIVES
+  Object.assign(
+    manifest.overrides,
+    await starterArchiveOverrides(
+      archives || join(temp, 'archives'),
+      archives ? 'verify' : 'pack'
+    )
   )
-  for (const { name, dir } of libraries) {
-    const archive = join(temp, name.replace('/', '-') + '.tgz')
-    packWorkspace(dir, archive)
-    manifest.overrides[name] = 'file:' + archive
-  }
   writeFileSync(manifestFile, JSON.stringify(manifest))
   // Bun overrides skip npm: aliases, so point the scoped umbrella alias at its archive.
   const designFile = join(project, 'packages/design/package.json')

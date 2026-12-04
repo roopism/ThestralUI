@@ -28,6 +28,7 @@ exports[`webpack-tests > 2. extracts className for complex views but keeps other
   >
     <div
       class="is_View _f-1841970073 _o-2052502900 who"
+      data-pressable=""
     />
     <div
       class="is_View _f-1841970073 _b-882581922 _p-380778870 _i-1175693305 ease-in-out-top"
@@ -52,6 +53,7 @@ exports[`webpack-tests > 2. extracts className for complex views but keeps other
   >
     <div
       class="is_View _f-1841970073 _o-2052502900 who"
+      data-pressable=""
     />
     <div
       class="is_View _f-1841970073 _b-882528300 _p-380778870 _i-291730777 ease-in-out-top"

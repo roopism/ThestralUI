@@ -104,15 +104,21 @@ for (const animationDriver of ['css', 'reanimated', 'motion']) {
       const marker = document.getElementById('after-accordion-marker')
       if (!trigger || !wrapper || !marker) throw new Error('accordion test nodes missing')
 
-      const sampleFor = async (durationMs: number) => {
-        const samples: Array<{ height: number; markerY: number }> = []
+      const sampleFor = async (
+        durationMs: number,
+        stopAt?: (height: number) => boolean
+      ) => {
+        const samples: Array<{ height: number; markerY: number; at: number }> = []
         const startedAt = performance.now()
         do {
           await new Promise(requestAnimationFrame)
+          const height = Number.parseFloat(getComputedStyle(wrapper).height)
           samples.push({
-            height: Number.parseFloat(getComputedStyle(wrapper).height),
+            height,
             markerY: marker.getBoundingClientRect().y,
+            at: performance.now(),
           })
+          if (stopAt?.(height)) break
         } while (performance.now() - startedAt < durationMs)
         return samples
       }
@@ -133,9 +139,39 @@ for (const animationDriver of ['css', 'reanimated', 'motion']) {
       const inlineAfterResize = (wrapper as HTMLElement).style.height
 
       trigger.click()
-      const closingBeforeReverse = await sampleFor(100)
+      // Reverse while the close is visibly in flight, within its 300 ms animation.
+      const closingBeforeReverse = await sampleFor(
+        300,
+        (height) => height > openHeight * 0.2 && height < openHeight * 0.8
+      )
+      // Read the first open commit while the browser is still on the closing
+      // frame. Under load the next frame can arrive after a CSS reverse ends.
+      const reversal = new Promise<{ height: number; at: number }>((resolve) => {
+        const observer = new MutationObserver(() => {
+          if (trigger.getAttribute('aria-expanded') !== 'true') return
+          observer.disconnect()
+          resolve({
+            height: Number.parseFloat(getComputedStyle(wrapper).height),
+            at: performance.now(),
+          })
+        })
+        observer.observe(trigger, {
+          attributes: true,
+          attributeFilter: ['aria-expanded'],
+        })
+      })
+      let cssReverseMs = 0
+      const recordReverse = (event: TransitionEvent) => {
+        if (event.target === wrapper && event.propertyName === 'min-height') {
+          cssReverseMs = event.elapsedTime * 1000
+        }
+      }
+      wrapper.addEventListener('transitionend', recordReverse)
+      const reversedAt = performance.now()
       trigger.click()
+      const committed = await reversal
       const reopening = await sampleFor(450)
+      wrapper.removeEventListener('transitionend', recordReverse)
 
       trigger.click()
       const closing = await sampleFor(450)
@@ -148,6 +184,9 @@ for (const animationDriver of ['css', 'reanimated', 'motion']) {
         openHeight,
         inlineAfterResize,
         closingBeforeReverse,
+        committed,
+        cssReverseMs,
+        reversedAt,
         reopening,
         closing,
       }
@@ -166,12 +205,31 @@ for (const animationDriver of ['css', 'reanimated', 'motion']) {
     expect(result.inlineAfterResize.endsWith('px')).toBe(false)
 
     const beforeReverse = result.closingBeforeReverse.at(-1)?.height ?? 0
-    const afterReverse = result.reopening[0]?.height ?? 0
-    expect(beforeReverse).toBeGreaterThan(1)
-    expect(beforeReverse).toBeLessThan(result.openHeight - 1)
-    expect(afterReverse).toBeGreaterThan(1)
-    expect(afterReverse).toBeLessThan(result.openHeight - 1)
-    expect(Math.abs(afterReverse - beforeReverse)).toBeLessThan(result.openHeight * 0.2)
+    const afterReverse = result.committed.height
+    const reversalTiming = JSON.stringify({
+      beforeReverse,
+      afterReverse,
+      commitMs: result.committed.at - result.reversedAt,
+      firstFrameMs: result.reopening[0].at - result.reversedAt,
+      cssReverseMs: result.cssReverseMs,
+    })
+    expect(beforeReverse, reversalTiming).toBeGreaterThan(result.openHeight * 0.2)
+    expect(beforeReverse, reversalTiming).toBeLessThan(result.openHeight * 0.8)
+    expect(afterReverse, reversalTiming).toBeGreaterThan(1)
+    expect(afterReverse, reversalTiming).toBeLessThan(result.openHeight - 1)
+    expect(Math.abs(afterReverse - beforeReverse), reversalTiming).toBeLessThan(
+      result.openHeight * 0.2
+    )
+    if (animationDriver === 'css') {
+      expect(result.cssReverseMs, reversalTiming).toBeGreaterThan(0)
+    } else {
+      expect(
+        result.reopening.some(
+          ({ height }) => height > afterReverse && height < result.openHeight - 1
+        ),
+        reversalTiming
+      ).toBe(true)
+    }
     expect(result.reopening.at(-1)?.height).toBeCloseTo(result.openHeight, 0)
 
     expect(
