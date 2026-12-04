@@ -11,9 +11,7 @@
     "src",
     "dist"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native --skip-types",
     "watch": "bun run build --watch",

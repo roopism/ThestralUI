@@ -1,6 +1,47 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createNpmRegistryClient } from './release-npm-registry'
+import {
+  createNpmRegistryClient,
+  publishedPackageName,
+  releaseNpmEnvironment,
+  releaseRegistry,
+} from './release-npm-registry'
+
+describe('private package distribution', () => {
+  test('scopes release artifacts and rejects foreign scopes', () => {
+    expect(publishedPackageName('@thestralui/core')).toBe('@thestralui/core')
+    for (const name of ['thestralui', 'create-thestralui', 'thestralui-loader']) {
+      expect(publishedPackageName(name)).toBe(`@thestralui/${name}`)
+    }
+    expect(() => publishedPackageName('@other/core')).toThrow('Invalid')
+  })
+
+  test('accepts only the private registry and loopback test registries', () => {
+    expect(releaseRegistry('https://npm.pkg.github.com/')).toBe(
+      'https://npm.pkg.github.com'
+    )
+    expect(releaseRegistry('http://127.0.0.1:19700/')).toBe('http://127.0.0.1:19700')
+    for (const url of [
+      'https://registry.npmjs.org',
+      'http://npm.pkg.github.com',
+      'https://npm.pkg.github.com.example',
+      'https://token@npm.pkg.github.com',
+      'http://localhost:19700/path',
+    ]) {
+      expect(() => releaseRegistry(url)).toThrow('Release registry')
+    }
+  })
+
+  test('configures npm auth for only the selected registry host', () => {
+    const env = releaseNpmEnvironment({
+      THESTRALUI_RELEASE_REGISTRY: 'http://127.0.0.1:19700',
+      NODE_AUTH_TOKEN: 'test-token',
+    })
+    expect(env['npm_config_@thestralui:registry']).toBe('http://127.0.0.1:19700')
+    expect(env['npm_config_//127.0.0.1:19700/:_authToken']).toBe('test-token')
+    expect(env).not.toHaveProperty('npm_config_//npm.pkg.github.com/:_authToken')
+  })
+})
 
 describe('npm registry release reads', () => {
   test('checks a scoped package version through the registry HTTP API', async () => {

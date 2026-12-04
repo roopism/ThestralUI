@@ -129,27 +129,27 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "bbb79e9de231d459ce1cd40ed705711768f45dbf25ed35014433fc86307babdc",
+      "fingerprint": "ef29a608ecfdd46d455781c666600a8306d33f69e061d483a92eb81edb440758",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs-headless adds 1191 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
+      "reason": "@thestralui/tabs-headless adds 1180 B over styled View in the primitives band. The headless tabs entry includes the tab list, tab and panel interaction state.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "50fb6810d9c9b72d9a6a1f2a9545536fdcfc7f4c705c68415a350badcfa0b330",
+      "fingerprint": "91c77c343aaf6fd586f4d62c3065e5efc898ed33e5077f529d81659f83a3bae3",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/tabs adds 5458 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
+      "reason": "@thestralui/tabs adds 5452 B over styled View in the inputs band. The tabs family includes selection, focus navigation, lists and panels.",
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7c88f5f0d963f93f90a04882ccb09d00603082adcfc0e2867d8c619839e9a930",
+      "fingerprint": "e9bb65e3d35fcb7e3755bb25d21025bf39fe0b7bb47ae2c6a95ae02022255ce8",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141288 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141277 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ce49fd605598c742260a0ffc99051b729d41189201fc60cd11f1dfe2912ac143",
+      "fingerprint": "bf1d0e4ac2e41c5013e86a3953e5781db609cc918f2cabba0dd33cae9bd1c9a1",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122941 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122936 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

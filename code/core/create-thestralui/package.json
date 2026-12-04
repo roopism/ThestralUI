@@ -7,13 +7,12 @@
   },
   "files": [
     "run.js",
+    "npmrc",
     "dist"
   ],
   "sideEffects": false,
   "main": "dist/index.cjs",
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "start": "./run.js",
     "//": "disabling for now need to migrate to new stack",

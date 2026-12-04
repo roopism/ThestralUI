@@ -207,13 +207,35 @@ describe('G1 temporary manifests', () => {
     )
     expect(output.dependencies).toEqual({ '@thestralui/core': '^3.0.0-beta.0' })
     expect(output.peerDependencies).toEqual({ '@thestralui/web': '3.0.0-beta.0' })
+    expect(output).not.toHaveProperty('publishConfig')
     expect(output.repository).toEqual({
       type: 'git',
-      url: 'git+https://github.com/roopism/thestralUI',
+      url: 'git+https://github.com/thestralui/ThestralUI.git',
       directory: 'code/example',
     })
     expect(source).toEqual(original)
     expect(JSON.stringify(output)).not.toContain('workspace:')
+  })
+
+  test('scopes legacy names and preserves their import keys through registry aliases', () => {
+    const packed = createTemporaryPackManifest(
+      {
+        name: 'thestralui-loader',
+        publishConfig: { access: 'public', registry: 'https://registry.npmjs.org' },
+        dependencies: { thestralui: 'workspace:~', react: '^19' },
+        peerDependencies: { thestralui: '>=3' },
+      },
+      new Map([['thestralui', '4.0.0']]),
+      '/repo',
+      'code/compiler/loader'
+    )
+    expect(packed.name).toBe('@thestralui/thestralui-loader')
+    expect(packed.publishConfig).toEqual({})
+    expect(packed.dependencies).toEqual({
+      thestralui: 'npm:@thestralui/thestralui@~4.0.0',
+      react: '^19',
+    })
+    expect(packed.peerDependencies?.thestralui).toBe('npm:@thestralui/thestralui@>=3')
   })
 
   test('normalizes bin metadata while preserving V3 executable targets', () => {
@@ -396,8 +418,8 @@ describe('G1 tarball audits', () => {
       expect(manifest.peerDependenciesMeta[name]).toEqual({ optional: true })
       expect(manifest.devDependencies[name]).toBeDefined()
     }
-    expect(manifest.devDependencies['react-native']).toBe('0.86.2')
-    expect(manifest.devDependencies['react-native-web']).toBe('~0.21.0')
+    expect(manifest.devDependencies['react-native']).toBe('0.88.0')
+    expect(manifest.devDependencies['react-native-web']).toBe('~0.21.4')
   })
 
   test('accepts a minimal inventory and rejects tests, fixtures, cache, and unsafe paths', () => {
@@ -536,7 +558,9 @@ describe('G1 isolation and preview', () => {
         { name: '@thestralui/core', tarball: "/tmp/g1 artifacts/core's.tgz" },
         'beta'
       )
-    ).toBe(`npm publish '/tmp/g1 artifacts/core'\\''s.tgz' --access public --tag 'beta'`)
+    ).toBe(
+      `npm publish '/tmp/g1 artifacts/core'\\''s.tgz' --registry 'https://npm.pkg.github.com' --access restricted --tag 'beta'`
+    )
   })
 
   test('publishes requested artifacts but retains dependency-closure audit artifacts', () => {
@@ -546,6 +570,8 @@ describe('G1 isolation and preview', () => {
     ]
     expect(
       publishCommandsForRequested(artifacts, new Set(['@thestralui/core']), 'beta')
-    ).toEqual(["npm publish '/tmp/core.tgz' --access public --tag 'beta'"])
+    ).toEqual([
+      "npm publish '/tmp/core.tgz' --registry 'https://npm.pkg.github.com' --access restricted --tag 'beta'",
+    ])
   })
 })

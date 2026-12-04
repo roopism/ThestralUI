@@ -40,9 +40,7 @@
       "default": "./metro.cjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "watch": "bun run build --skip-native --watch",

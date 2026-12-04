@@ -53,6 +53,7 @@ describe('workspace version rewriting', () => {
     try {
       const { source, commit } = createStarterSource(tmpDir)
       const starter = path.join(source, starterPath, 'package.json')
+      fs.writeFileSync(path.join(source, starterPath, '.npmrc'), 'save-exact=true\n')
       const pkg = readManifest(starter)
       pkg.dependencies.react = '19.1.0'
       pkg.devDependencies.typescript = '~5.9.2'
@@ -93,8 +94,13 @@ describe('workspace version rewriting', () => {
       const version = `^${releaseVersion}`
       expect(output).toContain(`cd ${directory}`)
       expect(result.name).toBe('test-project')
+      expect(fs.readFileSync(path.join(tmpDir, directory, '.npmrc'), 'utf8')).toMatch(
+        /\$\{NODE_AUTH_TOKEN\}\nsave-exact=true\n$/
+      )
       expect(result.dependencies['@thestralui/config']).toBe(version)
-      expect(result.dependencies['thestralui']).toBe(version)
+      expect(result.dependencies['thestralui']).toBe(
+        `npm:@thestralui/thestralui@${version}`
+      )
       expect(result.dependencies['react']).toBe('19.1.0')
       expect(result.devDependencies['@thestralui/vite-plugin']).toBe(version)
       expect(result.devDependencies['typescript']).toBe('~5.9.2')

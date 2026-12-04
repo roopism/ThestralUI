@@ -30,9 +30,7 @@
       "default": "./dist/cjs/internal.cjs"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": {},
   "scripts": {
     "build": "thestralui-build --skip-native",
     "test:web": "vitest --run --config vite.test.config.ts",
