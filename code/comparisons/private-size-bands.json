@@ -24,5 +24,9 @@
   "@thestralui/empty": {
     "band": "simple",
     "marginalGzip": 1100
+  },
+  "@thestralui/kbd": {
+    "band": "simple",
+    "marginalGzip": 1611
   }
 }

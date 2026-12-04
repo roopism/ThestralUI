@@ -1,0 +1,55 @@
+---
+title: Kbd
+description: Display a keyboard key or shortcut using the reader’s platform conventions.
+name: kbd
+component: Kbd
+package: kbd
+---
+
+## Live example
+
+The command menu shortcut follows the keyboard on this device. Escape is a literal key label.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to see the shortcuts for your platform.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/kbd.js" />
+
+## Usage
+
+Import `Kbd` from the private workspace package `@thestralui/kbd`. Use text
+children for a literal keycap or pass an ordered list of key names to `keys`.
+Use `Mod` for the primary shortcut modifier.
+
+```tsx
+import { Kbd } from '@thestralui/kbd'
+
+export function OpenSearchShortcut() {
+  return <Kbd keys={['Mod', 'K']} />
+}
+```
+
+This shortcut appears as **⌘K** on Apple platforms and **Ctrl+K** on a PC or
+Android. Kbd displays the shortcut. Your application handles the key press.
+
+## Props
+
+| Prop | Values | Usage |
+| --- | --- | --- |
+| `children` | Text | Display a literal label such as `<Kbd>F1</Kbd>`. |
+| `keys` | A string or a readonly array of strings | Format a named key or a combination in the supplied order. |
+| `platform` | `"apple"` or `"pc"` | Override platform detection to show instructions for a particular keyboard. |
+| `size` | `"small"`, `"medium"`, or `"large"` | Choose keycap dimensions. The default is `"medium"`. |
+
+Kbd takes its foreground, surface and border colors from the active theme.
+The same shortcut works in a light, dark or nested theme and keeps the supplied
+key order in right-to-left text.
+
+## Accessibility
+
+Kbd renders an HTML `kbd` element on the web and accessible text on iOS and
+Android. A screen reader gets the full names in a formatted shortcut, such as
+“Command + K” for “⌘K”. For a translated shortcut, pass `aria-label` on
+the web or `accessibilityLabel` on native.

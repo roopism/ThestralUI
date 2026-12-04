@@ -10,6 +10,7 @@
     "../../test-app/src/usecases/CombinedFormScreen.tsx",
     "../../../scripts/gates/i18n/TrailingActionsCase.tsx"
   ],
+  "references": [{ "path": "../kbd" }],
   "exclude": [
     "types",
     "dist"
