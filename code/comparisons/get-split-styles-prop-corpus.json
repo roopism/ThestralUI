@@ -934,7 +934,7 @@
       "dynamicPropCount": 0,
       "line": 15,
       "props": {
-        "aria-label": "Nate Wienert",
+        "aria-label": "John Doe",
         "src": "https://images.unsplash.com/photo-1531384441138-2736e62e0919?&w=100&h=100&dpr=2&q=80"
       },
       "source": "code/demos/src/AvatarDemo.tsx",
@@ -2814,7 +2814,7 @@
       "props": {
         "flex": 1,
         "id": "name",
-        "defaultValue": "Nate Wienert"
+        "defaultValue": "John Doe"
       },
       "source": "code/demos/src/DialogDemo.tsx",
       "scenarios": [
@@ -3700,7 +3700,7 @@
       "props": {
         "flex": 1,
         "id": "name",
-        "defaultValue": "Nate Wienert"
+        "defaultValue": "John Doe"
       },
       "source": "code/demos/src/LabelDemo.tsx",
       "scenarios": [
@@ -79333,7 +79333,7 @@
       "line": 43,
       "props": {
         "name": "twitter:creator",
-        "content": "@natebirdman"
+        "content": "@johndoe"
       },
       "source": "code/thestralui.dev/app/_layout.tsx",
       "scenarios": [
@@ -81372,7 +81372,7 @@
       "props": {
         "url": "https://github.com/roopism/thestralUI",
         "name": "github.com/roopism/thestralUI",
-        "author": "nate"
+        "author": "John Doe"
       },
       "source": "code/thestralui.dev/app/(site)/community.tsx",
       "scenarios": [
@@ -92608,7 +92608,7 @@
       "dynamicPropCount": 1,
       "line": 304,
       "props": {
-        "aria-label": "Nate Wienert"
+        "aria-label": "John Doe"
       },
       "source": "code/thestralui.dev/components/ComponentPreview.tsx",
       "scenarios": [
@@ -101518,7 +101518,7 @@
       "line": 32,
       "props": {
         "target": "_blank",
-        "href": "https://github.com/sponsors/natew"
+        "href": "https://example.com/sponsors/john-doe"
       },
       "source": "code/thestralui.dev/features/docs/SponsorButton.tsx",
       "scenarios": [
@@ -103911,7 +103911,7 @@
       "dynamicPropCount": 0,
       "line": 705,
       "props": {
-        "href": "https://x.com/natebirdman",
+        "href": "https://example.com/john-doe",
         "target": "_blank",
         "rel": "noreferrer"
       },
@@ -108887,7 +108887,7 @@
       "line": 901,
       "props": {
         "asChild": true,
-        "href": "https://github.com/sponsors/natew"
+        "href": "https://example.com/sponsors/john-doe"
       },
       "source": "code/thestralui.dev/features/site/header/Header.tsx",
       "scenarios": [

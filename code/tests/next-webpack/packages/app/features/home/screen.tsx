@@ -193,7 +193,7 @@ const items = [
 export function HomeScreen({ pagesMode = false }: { pagesMode?: boolean }) {
   const linkTarget = pagesMode ? '/pages-example-user' : '/user'
   const linkProps = useLink({
-    href: `${linkTarget}/nate`,
+    href: `${linkTarget}/john`,
   })
 
   return (
@@ -281,10 +281,10 @@ function SheetDemo() {
             <Paragraph text="center">Made by</Paragraph>
             <Anchor
               color="blue-10"
-              href="https://twitter.com/natebirdman"
+              href="https://example.com/people/john-doe"
               target="_blank"
             >
-              @natebirdman,
+              John Doe,
             </Anchor>
             <Anchor
               color="blue-10"
