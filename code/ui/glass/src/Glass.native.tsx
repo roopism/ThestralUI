@@ -107,7 +107,7 @@ function useColor(token: string | undefined) {
   return percent ? normalizeColor(color, Number(percent) / 100) : color
 }
 
-export const GlassGroup = createStyledHOC(
+const GlassGroup = createStyledHOC(
   GlassGroupFrame,
   ({ spacing, ...rest }: GlassGroupProps, ref) => {
     const reduce = useReduceTransparency()

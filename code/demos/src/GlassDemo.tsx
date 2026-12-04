@@ -1,5 +1,5 @@
 import { Paragraph, XStack } from 'thestralui'
-import { Glass, GlassGroup } from '@thestralui/glass'
+import { Glass } from '@thestralui/glass'
 import { LinearGradient } from '@thestralui/linear-gradient'
 
 export function GlassDemo() {
@@ -16,7 +16,7 @@ export function GlassDemo() {
         <Paragraph fontWeight="600">Regular glass</Paragraph>
         <Paragraph>Frosted over the backdrop</Paragraph>
       </Glass>
-      <GlassGroup spacing="4">
+      <Glass.Group spacing="4">
         <XStack gap="3">
           <Glass glassStyle="clear" interactive rounded="10" px="4" py="2">
             <Paragraph>Clear</Paragraph>
@@ -32,7 +32,7 @@ export function GlassDemo() {
             <Paragraph>Tinted</Paragraph>
           </Glass>
         </XStack>
-      </GlassGroup>
+      </Glass.Group>
     </LinearGradient>
   )
 }
