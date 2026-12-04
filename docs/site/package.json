@@ -12,6 +12,7 @@
     "@legendapp/list": "3.9.2",
     "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
+    "@thestralui/breadcrumbs": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/fast-list": "workspace:*",
     "@thestralui/skeleton": "workspace:*",

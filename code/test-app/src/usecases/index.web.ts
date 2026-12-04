@@ -13,6 +13,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   AspectRatioFixture: () => require('../families/AspectRatioFixture').AspectRatioFixture,
   AvatarFixture: () => require('../families/AvatarFixture').AvatarFixture,
   BadgeFixture: () => require('../families/BadgeFixture').BadgeFixture,
+  BreadcrumbsFixture: () => require('../families/BreadcrumbsFixture').BreadcrumbsFixture,
   ButtonFixture: () => require('../families/ButtonFixture').ButtonFixture,
   CardFixture: () => require('../families/CardFixture').CardFixture,
   CheckboxFixture: () => require('../families/CheckboxFixture').CheckboxFixture,

@@ -12,6 +12,7 @@ export const families = {
   AspectRatio: 'test=AspectRatioFixture',
   Avatar: 'test=AvatarFixture',
   Badge: 'test=BadgeFixture',
+  Breadcrumbs: 'test=BreadcrumbsFixture',
   Button: 'test=ButtonFixture',
   Card: 'test=CardFixture',
   Checkbox: 'test=CheckboxFixture',

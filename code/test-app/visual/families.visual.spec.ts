@@ -59,6 +59,18 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
       '99+'
     )
   },
+  async Breadcrumbs(page) {
+    const rtl = page.getByRole('navigation', { name: 'موقع الدليل' })
+    await expect(rtl).toHaveAttribute('dir', 'rtl')
+    await expect(rtl.getByText('‹')).toBeVisible()
+    const trail = page.getByRole('navigation', { name: 'Guide location' })
+    await expect(trail.locator('[aria-current="page"]')).toHaveText('Wetlands')
+    await trail.getByRole('button', { name: 'Show more pages' }).click()
+    const menu = page.getByRole('menu')
+    await expect(menu).toBeInViewport({ ratio: 1 })
+    await expect(menu.getByRole('menuitem', { name: 'Field guides' })).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: 'Birds' })).toBeVisible()
+  },
   async Button(page) {
     const button = page.getByRole('button', { name: 'Outlined', exact: true })
     await button.focus()

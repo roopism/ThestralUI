@@ -46,6 +46,7 @@
     "@thestralui/animations-reanimated": "workspace:*",
     "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
+    "@thestralui/breadcrumbs": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/constants": "workspace:*",
     "@thestralui/context-menu": "workspace:*",
