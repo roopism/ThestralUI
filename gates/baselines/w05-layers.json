@@ -25,7 +25,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ead77760916479bee24b0fddecd721179f6a224225177355c7f2108ef1f51eab",
+      "fingerprint": "444c0e3bdb215c620e3c6a7ac374ef5244826d3ebd167ec4ce9fa47b1bcb14c5",
       "path": "code/core/core/reset.css",
       "rule": "css-outside-thestralui-layer",
       "owner": "thestral-ui",
@@ -153,7 +153,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "0c8b46bead274ee573f61ea9ed5887b5d0fe44228805a9e6d9a11c825bbea9b0",
+      "fingerprint": "3ac5fd313ac3b545eb004d1505b74f57892f7087bf6ad6f90dfa05c87910e8ab",
       "path": "code/core/web/reset.css",
       "rule": "css-outside-thestralui-layer",
       "owner": "thestral-ui",
