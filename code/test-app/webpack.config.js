@@ -6,6 +6,8 @@ const { ThestralUIPlugin } = require('thestralui-loader')
 
 const NODE_ENV = process.env.NODE_ENV || 'development'
 const isProduction = NODE_ENV === 'production'
+// Browser CI opens a fresh page for each case and never edits the running application.
+const liveReload = !process.env.CI
 
 const boolVals = {
   true: true,
@@ -56,11 +58,12 @@ module.exports = {
     aggregateTimeout: 1500,
   },
   devServer: {
-    client: {
+    client: liveReload && {
       overlay: false,
       logging: 'error',
     },
-    hot: true,
+    hot: liveReload,
+    liveReload,
     static: [
       {
         directory: path.join(__dirname, 'public'),
@@ -152,7 +155,7 @@ module.exports = {
       importsWhitelist: ['constants.js'],
       disableExtraction,
     }),
-    isProduction ? null : new ReactRefreshWebpackPlugin(),
+    !isProduction && liveReload && new ReactRefreshWebpackPlugin(),
     new webpack.DefinePlugin({
       __DEV__: NODE_ENV === 'development' ? 'true' : 'false',
       process: {
