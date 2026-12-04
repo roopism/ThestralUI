@@ -81,19 +81,26 @@ function style(node: ReactTestInstance) {
 }
 
 test('list and footer actions stack at AX5 while labels and explicit sizing survive the change', async () => {
+  const changePlan = vi.fn()
   const setScale = await mount(
     <>
       <ListItem
         testID="list"
         title="Review the trip plan"
         subTitle="Check every stop"
-        iconAfter={() => <Button>Change plan</Button>}
+        iconAfter={() => <Button onPress={changePlan}>Change plan</Button>}
       />
       <ListItem testID="composed">
         <ListItem.Text>Read the trip plan</ListItem.Text>
         <ListItem.Text ellipsis>Keep compact</ListItem.Text>
+        <ListItem.Text ellipsis={false}>Always wrap</ListItem.Text>
+        <ListItem.Text numberOfLines={2}>Two lines</ListItem.Text>
       </ListItem>
       <Card>
+        <Card.Header testID="header">
+          <Text>Trip details</Text>
+          <Button>Review trip</Button>
+        </Card.Header>
         <Card.Footer testID="footer">
           <Button>Save draft</Button>
           <Button>Send plan</Button>
@@ -102,9 +109,10 @@ test('list and footer actions stack at AX5 while labels and explicit sizing surv
       </Card>
     </>
   )
-  for (const scale of [1, ax5, 1]) {
+  for (const scale of [1, 1.353, ...axScales, 1]) {
     await setScale(scale)
-    const enlarged = scale === ax5
+    const enlarged = axScales.includes(scale)
+    expect(style(host('header')).flexDirection).toBe('column')
     for (const id of ['list', 'composed', 'footer']) {
       expect(style(host(id)).flexDirection, id).toBe(enlarged ? 'column' : 'row')
     }
@@ -116,9 +124,15 @@ test('list and footer actions stack at AX5 while labels and explicit sizing surv
       expect(label(text).props.numberOfLines, text).toBe(enlarged ? undefined : 1)
     }
     expect(label('Keep compact').props.numberOfLines).toBe(1)
+    expect(label('Always wrap').props.numberOfLines).toBeUndefined()
+    expect(label('Two lines').props.numberOfLines).toBe(2)
     expect(style(host('fixed'))).toMatchObject({ height: 68, flexDirection: 'row' })
-    for (const text of ['Change plan', 'Save draft', 'Send plan']) {
+    for (const text of ['Change plan', 'Review trip', 'Save draft', 'Send plan']) {
       expect(parentHost(label(text)).props.role).toBe('button')
+    }
+    if (scale === ax5) {
+      await act(async () => parentHost(label('Change plan')).props.onClick(pressEvent()))
+      expect(changePlan).toHaveBeenCalledTimes(1)
     }
   }
 })

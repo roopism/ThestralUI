@@ -17,15 +17,14 @@ import {
   styled,
   withStaticProperties,
 } from '@thestralui/core'
-import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import {
   Select as SelectBehavior,
   SelectNativeComponentContext,
+  useSelectItemParentContext,
   type SelectProps as SelectBehaviorProps,
   type SelectScopedProps,
 } from '@thestralui/select'
 import { SizableText } from '@thestralui/text'
-import { createContext, useContext } from 'react'
 
 const IconGlyph = styled(SizableText, {
   displayName: 'SelectIconGlyph',
@@ -54,11 +53,17 @@ const Check = ({ size = 14 }: { size?: number }) => (
 export type SelectSize = ComponentSize | boolean
 
 const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
-const SelectCompactLabelContext = createContext(true)
 
-function useSelectLabelLines(ellipsis: GetProps<typeof SelectBehavior.Value>['ellipsis']) {
-  const compact = useContext(SelectCompactLabelContext)
-  return (ellipsis ?? compact) === true ? 1 : undefined
+function useSelectLabelLayout({
+  scope,
+  ellipsis,
+}: Pick<GetProps<typeof SelectBehavior.Value>, 'scope' | 'ellipsis'>) {
+  const { accessibleLayout } = useSelectItemParentContext(scope)
+  const compact = ellipsis ?? !accessibleLayout
+  return {
+    numberOfLines: compact === true ? 1 : undefined,
+    whiteSpace: accessibleLayout && !compact ? ('web:break-spaces' as const) : undefined,
+  }
 }
 
 const selectFrameSize = {
@@ -210,8 +215,8 @@ const SelectValueFrame = styled(SelectBehavior.Value, {
 })
 
 export const SelectValue = createStyledHOC(SelectValueFrame, (props, ref) => {
-  const lines = useSelectLabelLines(props.ellipsis)
-  return <SelectValueFrame numberOfLines={lines} {...props} ref={ref} />
+  const layout = useSelectLabelLayout(props)
+  return <SelectValueFrame {...layout} {...props} ref={ref} />
 })
 
 export const SelectIcon = styled(SelectBehavior.Icon, {
@@ -281,8 +286,8 @@ const SelectItemTextFrame = styled(SelectBehavior.ItemText, {
 })
 
 export const SelectItemText = createStyledHOC(SelectItemTextFrame, (props, ref) => {
-  const lines = useSelectLabelLines(props.ellipsis)
-  return <SelectItemTextFrame numberOfLines={lines} {...props} ref={ref} />
+  const layout = useSelectLabelLayout(props)
+  return <SelectItemTextFrame {...layout} {...props} ref={ref} />
 })
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {
@@ -346,13 +351,10 @@ export function SelectRoot<
   Value extends string = string,
   Multiple extends boolean | undefined = false,
 >({ size = true, ...props }: SelectRootProps<Value, Multiple>) {
-  const accessibleLayout = useAccessibleLayout()
   return (
     <SelectNativeComponentContext.Provider value={SelectNative}>
       <SelectContext.Provider size={size}>
-        <SelectCompactLabelContext.Provider value={!accessibleLayout}>
-          <SelectBehavior.Root<Value, Multiple> size={size} {...props} />
-        </SelectCompactLabelContext.Provider>
+        <SelectBehavior.Root<Value, Multiple> size={size} {...props} />
       </SelectContext.Provider>
     </SelectNativeComponentContext.Provider>
   )

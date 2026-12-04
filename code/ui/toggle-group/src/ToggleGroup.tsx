@@ -2,6 +2,7 @@ import { createRefComponent } from '@thestralui/compose-refs'
 import { isWeb } from '@thestralui/constants'
 import { registerFocusable } from '@thestralui/focusable'
 import { withStaticProperties } from '@thestralui/helpers'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { RovingFocusGroup } from '@thestralui/roving-focus'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import { useDirection } from '@thestralui/use-direction'
@@ -336,12 +337,14 @@ const ToggleGroupImpl = createStyledHOC(
       ...toggleGroupProps
     } = props
     const direction = useDirection(dir)
+    const wrap = useAccessibleLayout() && orientation === 'horizontal'
 
     const content = (
       <ToggleGroupFrame
         role="group"
         ref={forwardedRef}
         data-disabled={disabled ? '' : undefined}
+        {...(wrap && { flexWrap: 'wrap' })}
         {...toggleGroupProps}
       />
     )

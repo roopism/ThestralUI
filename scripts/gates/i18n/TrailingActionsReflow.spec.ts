@@ -18,22 +18,22 @@ async function isBelow(first: Locator, next: Locator) {
 
 async function expectTextFits(label: Locator, frame: Locator, multiline = false) {
   await expect(label).toBeVisible()
-  const bounds = (await frame.boundingBox())!
-  const visibleLabel = (await label.boundingBox())!
-  expect(bounds.x).toBeGreaterThanOrEqual(-1)
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(
-    await frame.evaluate(() => innerWidth + 1)
+  // Sample the container and every line in one layout pass, including moving toasts.
+  const { bounds, visibleLabel, lines, viewport } = await frame.evaluate(
+    (container, el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return {
+        bounds: container.getBoundingClientRect().toJSON(),
+        visibleLabel: el.getBoundingClientRect().toJSON(),
+        lines: Array.from(range.getClientRects(), (rect) => rect.toJSON()),
+        viewport: innerWidth,
+      }
+    },
+    await label.elementHandle()
   )
-  const lines = await label.evaluate((el) => {
-    const range = document.createRange()
-    range.selectNodeContents(el)
-    return Array.from(range.getClientRects(), (r) => ({
-      x: r.x,
-      y: r.y,
-      width: r.width,
-      height: r.height,
-    }))
-  })
+  expect(bounds.x).toBeGreaterThanOrEqual(-1)
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport + 1)
   expect(lines.length).toBeGreaterThan(0)
   if (multiline)
     expect(new Set(lines.map((r) => Math.round(r.y))).size).toBeGreaterThan(1)
@@ -106,6 +106,28 @@ for (const mode of ['fontSize', 'zoom'] as const) {
   })
 }
 
+test('a media query updates an existing row when the root rem changes on resize', async ({
+  page,
+}) => {
+  const trip = page.getByTestId('trip')
+  const subtitle = trip.getByText('See every place on the map')
+  const edit = trip.getByRole('button', { name: 'Edit' })
+  await page.addStyleTag({
+    content: '@media (min-width: 400px) { html { font-size: 357.1% } }',
+  })
+  await expect(trip).toBeVisible()
+  await expect(trip).toHaveCSS('flex-direction', 'row')
+  await edit.focus()
+  await page.setViewportSize({ width: 420, height: 800 })
+  await expect(trip).toHaveCSS('flex-direction', 'column')
+  await expect.poll(() => isBelow(subtitle, edit)).toBe(true)
+  await expect(edit).toBeFocused()
+  await page.setViewportSize({ width: 320, height: 800 })
+  await expect(trip).toHaveCSS('flex-direction', 'row')
+  await expect.poll(() => isBelow(subtitle, edit)).toBe(false)
+  await expect(edit).toBeFocused()
+})
+
 test('horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5', async ({
   page,
 }) => {
@@ -129,12 +151,21 @@ test('horizontal tabs and a custom select retain their labels, selection and key
     }
     await expect(value).toHaveText(label)
     if (enlarged) await expectTextFits(value, trigger, true)
-    await expect(page.getByTestId('chevron')).toBeVisible()
+    const chevron = page.getByTestId('chevron')
+    await expect(chevron).toBeVisible()
+    await expectTextFits(chevron, trigger)
     await trigger.click()
     const option = page.getByRole('option', { name: label })
     await expect(option).toHaveAttribute('aria-selected', 'true')
-    if (enlarged) await expectTextFits(option.getByText(label), option, true)
-    await expect(option.getByTestId('selected')).toBeVisible()
+    const optionLabel = option.getByText(label)
+    if (enlarged) {
+      await expectTextFits(optionLabel, option, true)
+    } else {
+      await expect(optionLabel).toHaveCSS('white-space', 'nowrap')
+    }
+    const indicator = option.getByTestId('selected')
+    await expect(indicator).toBeVisible()
+    await expectTextFits(indicator, option)
     await page.getByRole('option', { name: 'The lake' }).click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(value).toHaveText('The lake')

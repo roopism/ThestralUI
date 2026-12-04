@@ -772,6 +772,7 @@ function ToastList({ renderItem }: ToastListProps) {
 
 function DefaultToastContent({ toast }: { toast: ToastT }) {
   const ctx = useToastContext('Toast.Item')
+  const whiteSpace = ctx.accessibleLayout ? 'web:break-spaces' : undefined
   const { handleClose } = useToastItemContext()
   const toastType = toast.type ?? 'default'
   const dismissible = toast.dismissible !== false
@@ -789,8 +790,10 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
       <ToastIcon />
 
       <YStack flex={ctx.accessibleLayout ? undefined : 1} minWidth={0} gap="1">
-        {title && <ToastTitle>{title}</ToastTitle>}
-        {description && <ToastDescription>{description}</ToastDescription>}
+        {title && <ToastTitle whiteSpace={whiteSpace}>{title}</ToastTitle>}
+        {description && (
+          <ToastDescription whiteSpace={whiteSpace}>{description}</ToastDescription>
+        )}
 
         {(toast.action || toast.cancel) && (
           <XStack
@@ -805,7 +808,7 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   handleClose()
                 }}
               >
-                <SizableText size="2" flexShrink={1}>
+                <SizableText size="2" flexShrink={1} whiteSpace={whiteSpace}>
                   {toast.cancel.label}
                 </SizableText>
               </ToastActionFrame>
@@ -819,7 +822,7 @@ function DefaultToastContent({ toast }: { toast: ToastT }) {
                   }
                 }}
               >
-                <SizableText size="2" flexShrink={1}>
+                <SizableText size="2" flexShrink={1} whiteSpace={whiteSpace}>
                   {toast.action.label}
                 </SizableText>
               </ToastActionFrame>

@@ -84,6 +84,7 @@ export const ToastAction = styled(ToastBehavior.Action, {
 
 function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
   const { closeButton, accessibleLayout } = useToasts()
+  const whiteSpace = accessibleLayout ? 'web:break-spaces' : undefined
   const { handleClose } = useToastItem()
   const dismissible = t.dismissible !== false
 
@@ -100,8 +101,10 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
       <ToastBehavior.Icon />
 
       <YStack flex={accessibleLayout ? undefined : 1} minWidth={0} gap="1">
-        {title ? <ToastTitle>{title}</ToastTitle> : null}
-        {description ? <ToastDescription>{description}</ToastDescription> : null}
+        {title ? <ToastTitle whiteSpace={whiteSpace}>{title}</ToastTitle> : null}
+        {description ? (
+          <ToastDescription whiteSpace={whiteSpace}>{description}</ToastDescription>
+        ) : null}
 
         {t.action || t.cancel ? (
           <XStack
@@ -117,7 +120,12 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
                   handleClose()
                 }}
               >
-                <SizableText size="2" flexShrink={1} color="color-11">
+                <SizableText
+                  size="2"
+                  flexShrink={1}
+                  whiteSpace={whiteSpace}
+                  color="color-11"
+                >
                   {t.cancel.label}
                 </SizableText>
               </ToastAction>
@@ -132,7 +140,13 @@ function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
                   }
                 }}
               >
-                <SizableText size="2" flexShrink={1} fontWeight="600" color="background">
+                <SizableText
+                  size="2"
+                  flexShrink={1}
+                  whiteSpace={whiteSpace}
+                  fontWeight="600"
+                  color="background"
+                >
                   {t.action.label}
                 </SizableText>
               </ToastAction>

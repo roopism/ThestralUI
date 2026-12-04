@@ -14,6 +14,7 @@ import {
 import { FocusScopeController } from '@thestralui/focus-scope'
 import { registerFocusable } from '@thestralui/focusable'
 import { withStaticProperties } from '@thestralui/helpers'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import type { ControllableStateSetter } from '@thestralui/use-controllable-state'
 import * as React from 'react'
@@ -576,6 +577,7 @@ function SelectInner(
     selectedIndexRef.current = selectedIndex
   })
 
+  const accessibleLayout = useAccessibleLayout()
   const shouldRenderWebNative =
     isWeb &&
     (native === true ||
@@ -703,6 +705,7 @@ function SelectInner(
 
   const content = (
     <SelectItemParentProvider
+      accessibleLayout={accessibleLayout}
       scopeName={scope}
       scope={scope}
       adaptScope={adaptScope}

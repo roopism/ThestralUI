@@ -27,8 +27,12 @@ test.each(['fontSize', 'zoom'] as const)(
     Element.prototype.scrollIntoView ??= () => {}
     const root = document.documentElement
     const original = root.style[property]
+    // Install the app CSS before rendering so portal styles retain their cascade order in jsdom.
+    const stylesheet = document.createElement('style')
+    stylesheet.textContent = config.getCSS()
+    document.head.appendChild(stylesheet)
     const view = render(
-      <ThestralUIProvider config={config} defaultTheme="light">
+      <ThestralUIProvider disableInjectCSS config={config} defaultTheme="light">
         <TrailingActionsCase />
       </ThestralUIProvider>
     )
@@ -89,6 +93,7 @@ test.each(['fontSize', 'zoom'] as const)(
       expect(result).toHaveTextContent('Shared')
     } finally {
       view.unmount()
+      stylesheet.remove()
       root.style[property] = original
     }
   }

@@ -6,11 +6,13 @@
 import {
   type ComponentSize,
   createRefComponent,
+  createStyledHOC,
   type GetProps,
   styled,
   type ThestralUIElement,
   withStaticProperties,
 } from '@thestralui/core'
+import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { ToggleGroup as UiToggleGroup } from '@thestralui/toggle-group'
 import type * as React from 'react'
 
@@ -24,7 +26,7 @@ const toggleGroupItemSize = {
   xl: { width: 50, height: 50, borderRadius: 'lg' },
 } as const
 
-export const ToggleGroupItem = styled(UiToggleGroup.Item, {
+const ToggleGroupItemFrame = styled(UiToggleGroup.Item, {
   displayName: 'ToggleGroupItem',
   // "on" swaps the item onto the brand theme rather than recoloring its
   // background, so the fill, the border and the icon (icons read theme.color,
@@ -42,10 +44,33 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
       ...toggleGroupItemSize,
       true: toggleGroupItemSize.md,
     },
+    fit: styled.dynamic<keyof typeof toggleGroupItemSize | boolean>((value) => {
+      if (!value) return
+      const preset = toggleGroupItemSize[value === true ? 'md' : value]
+      return {
+        minWidth: preset.width,
+        minHeight: preset.height,
+        maxWidth: '100%',
+        borderRadius: preset.borderRadius,
+      }
+    }),
   } as const,
   defaultVariants: {
     size: 'md',
   },
+})
+
+export const ToggleGroupItem = createStyledHOC(ToggleGroupItemFrame, (props, ref) => {
+  const enlarged = useAccessibleLayout()
+  const { size = 'md', ...itemProps } = props
+  return (
+    <ToggleGroupItemFrame
+      size={enlarged ? false : size}
+      fit={enlarged ? size : false}
+      {...itemProps}
+      ref={ref}
+    />
+  )
 })
 
 // see Dialog.tsx: withStaticProperties assigns in place, so composing onto

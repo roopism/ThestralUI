@@ -83,6 +83,7 @@ export const ListItemText = createStyledHOC(ListItemTextFrame, (props, ref) => {
   const compact = props.ellipsis ?? !stacked
   return (
     <ListItemTextFrame
+      whiteSpace={stacked && !compact ? 'web:break-spaces' : undefined}
       numberOfLines={compact === true ? 1 : undefined}
       {...props}
       ref={ref}
