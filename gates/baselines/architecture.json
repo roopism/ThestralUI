@@ -2329,14 +2329,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1665e61234002785458b272b8a1c84328925e3fa5adb8f14cbf3bfe50fff67c2",
-      "path": "code/ui/thestralui/src/components/Toast.tsx",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public thestralui/toast entry reaches useToasts in code/ui/thestralui/src/components/Toast.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "4a549737fa436792da65bb750cac6e0b5cb8411f969acfe35374d440a8205448",
       "path": "code/ui/thestralui/src/index.ts",
       "rule": "S-17",

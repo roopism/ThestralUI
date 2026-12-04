@@ -140,7 +140,6 @@ type DisposeFn = () => void
 export type EmitterSubscriber<Val> = (cb: (val: Val) => void) => DisposeFn
 
 export interface SelectItemParentContextValue {
-  accessibleLayout?: boolean
   adaptScope: string
   scopeName: string
   id?: string

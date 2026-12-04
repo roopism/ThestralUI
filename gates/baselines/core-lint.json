@@ -12873,14 +12873,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "9ff6f6e3cd86fce4414f2397c438cc874842ab3e4fa1d3384d35b5d53421d9f9",
-      "path": "code/ui/menu/src/createNonNativeMenu.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "registerTrigger(triggerId, setTriggerOpen, group) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "dbfa320d5c6e7db8d960da074ed9b7d7cf8e24840923f05dd4280f8566bc1fbe",
       "path": "code/ui/menu/src/createNonNativeMenu.tsx",
       "rule": "react(refs)",
@@ -13921,43 +13913,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1f17bb9a143973b72c7bfdef27eae5e0728c290319e6430130b8d51de8dfc08c",
-      "path": "code/ui/select/src/Select.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "listRef.current.length = itemNodes.length — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "acfb6e88e6eba9bd7e4ba2d56d7f608556229498c879fe28769524dbdf2cad5b",
-      "path": "code/ui/select/src/Select.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "listContentRef.current = registry.getTypeaheadLabels() — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e3cba771c94e5eb14c48493b68a27139d1c3d9fe8847a2d6033aaa440e059d8b",
-      "path": "code/ui/select/src/Select.tsx",
-      "rule": "react(refs)",
-      "owner": "thestral-ui",
-      "reason": "for (let i = 0; i < itemNodes.length; i++) listRef.current[i] = itemNodes[i] — This render accesses a mutable ref. Verify ownership, update timing and renders before changing it.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "93656bbefab81bdff9fad768a8c48769dcb0bb9a834df246991779dbd0750143",
       "path": "code/ui/select/src/SelectImpl.tsx",
       "rule": "react-hooks(exhaustive-deps)",
       "owner": "thestral-ui",
       "reason": "listItemsRef.current[selectedIndex]?.scrollIntoView({ block: 'nearest' }) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d0b89330cb5e65e382ddef207623e0781db56cc705b4abe59692acd9b6092f23",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "}, interactionsProps) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {
@@ -14046,22 +14006,6 @@
       "rule": "react(set-state-in-effect)",
       "owner": "thestral-ui",
       "reason": "setFallback(false) — This effect synchronizes React state. Test the initial and subsequent render sequence before removing the extra update.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b21d2dc165ebeec2675c0221584305492d0c864274a0c713a05b2b467b345e30",
-      "path": "code/ui/select/src/SelectImpl.tsx",
-      "rule": "react(use-memo)",
-      "owner": "thestral-ui",
-      "reason": "}, interactionsProps) — The dependency representation prevents compiler analysis. Preserve its invalidation and identity behavior when rewriting it.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "5994782b0dea99b441310447d45ec36ddcd81fd8be7fe41a967fc618f365cf5f",
-      "path": "code/ui/select/src/SelectScrollButton.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "refs.setFloating(node as HTMLElement | null) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
       "expires": "2027-03-01"
     },
     {
@@ -14673,14 +14617,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c91453d0d93a83a02593f795908e0c94da5de142a3a184f357deab786c9f7dbb",
-      "path": "code/ui/tabs/src/Tabs.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "context.registerTrigger() — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "103b22632a1970e26d041e895e0f5985ec978d18b386b0d0560f22c3dba94219",
       "path": "code/ui/thestralui/src/views/Anchor.native.tsx",
       "rule": "eslint(no-unused-vars)",
@@ -14694,86 +14630,6 @@
       "rule": "eslint(no-unused-vars)",
       "owner": "thestral-ui",
       "reason": "({ href, target, rel, ...props }: AnchorProps, ref) => { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "772f1eccfce57a202cec7cf53f91cfc6d5945dc2d0f8f6166d351f00c13cb029",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "import type { ExternalToast, ToastT, ToastToDismiss, ToastType } from './ToastState' — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c02919b99288f0e064524b6d5762f3ee5a828d95d133d9eb5ef9f3666edef10c",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "function ToastIcon(props: { children?: React.ReactNode }) { — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "f4709a397ed36c1170b88ff553963150c1b18314f6460104182f6d9abd7147ce",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "eslint(no-unused-vars)",
-      "owner": "thestral-ui",
-      "reason": "const toastType = toast.type ?? 'default' — Review removal against module initialization, destructured prop filtering and exported signatures.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "46be85197d336e94cd863cbf67d1f689776809afc74e018dfe510eacc0464bde",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "pauseTimer() — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "7b668a6a50ac61e28c3c10bf5f60fae47456d4b918aea7fa689966aa7518fb23",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "ctx.triggerDismissCooldown() — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "e0a8f0b14acfea428e11f185b29d6a5e853cc16cc541e953db098656e1c86740",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "ctx.removeToastHeight(toast.id) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b0f3a15ea676093a733c7801ac5998b9c84b42a82131ba452489a6bb62611b99",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "const timer = setTimeout(() => ctx.removeToast(toast), TIME_BEFORE_UNMOUNT) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "0f1483a08dee3bd60d3e817160cf6b04433eb42cb4a8de1d48428713cdd81dd3",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "ctx.setExpanded(true) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "52cb02451a8f2caede500db4e8edcc3554f2cb5704042c7b9ad187bbac956486",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "const itemCtx = useToastItemContext() — The optional toast-item context lookup can throw when outside a toast item. Exercise both compositions before replacing the fallback.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "dab171723ca18ab50539e615fc79ddccb4b6779677a3e12a118e76da65c90ae0",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "react-hooks(rules-of-hooks)",
-      "owner": "thestral-ui",
-      "reason": "const itemCtx = useToastItemContext() — The optional toast-item context lookup can throw when outside a toast item. Exercise both compositions before replacing the fallback.",
       "expires": "2027-03-01"
     },
     {

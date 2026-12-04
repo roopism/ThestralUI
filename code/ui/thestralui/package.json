@@ -344,7 +344,6 @@
     "@thestralui/get-font-sized": "workspace:*",
     "@thestralui/get-token": "workspace:*",
     "@thestralui/group": "workspace:*",
-    "@thestralui/helpers": "workspace:*",
     "@thestralui/helpers-thestralui": "workspace:*",
     "@thestralui/image": "workspace:*",
     "@thestralui/input": "workspace:*",

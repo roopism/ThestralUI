@@ -2,6 +2,7 @@ import '@testing-library/jest-dom'
 import { defaultConfig } from '@thestralui/config/v6'
 import { ThestralUIProvider, createThestralUI } from '@thestralui/core'
 import { fireEvent, render, waitFor, within } from '@testing-library/react'
+import { ListItem } from 'thestralui'
 import { afterEach, expect, test, vi } from 'vitest'
 import TrailingActionsCase, {
   region,
@@ -98,3 +99,39 @@ test.each(['fontSize', 'zoom'] as const)(
     }
   }
 )
+
+test('explicit line counts override the compact label default at each scale', async () => {
+  const root = document.documentElement
+  const original = root.style.fontSize
+  const stylesheet = document.createElement('style')
+  stylesheet.textContent = config.getCSS()
+  document.head.appendChild(stylesheet)
+  const view = render(
+    <ThestralUIProvider disableInjectCSS config={config} defaultTheme="light">
+      <ListItem.Text numberOfLines={2}>Two lines</ListItem.Text>
+      <ListItem.Text ellipsis={false}>Always wrap</ListItem.Text>
+      <ListItem.Text ellipsis>Always compact</ListItem.Text>
+    </ThestralUIProvider>
+  )
+  try {
+    for (const size of ['16px', '57px', '16px']) {
+      root.style.fontSize = size
+      await waitFor(() => {
+        expect(root.hasAttribute('data-ax-reflow')).toBe(size === '57px')
+        const limited = getComputedStyle(view.getByText('Two lines'))
+        expect(limited.webkitLineClamp).toBe('2')
+        expect(limited.whiteSpace).not.toBe('nowrap')
+        expect(getComputedStyle(view.getByText('Always wrap')).whiteSpace).not.toBe(
+          'nowrap'
+        )
+        expect(getComputedStyle(view.getByText('Always compact')).whiteSpace).toBe(
+          'nowrap'
+        )
+      })
+    }
+  } finally {
+    view.unmount()
+    stylesheet.remove()
+    root.style.fontSize = original
+  }
+})

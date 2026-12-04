@@ -56,7 +56,9 @@ interface ToggleGroupImplMultipleProps extends ToggleGroupImplProps {
     disableDeactivation?: boolean;
 }
 type RovingFocusGroupProps = React.ComponentPropsWithoutRef<typeof RovingFocusGroup>;
-declare const ToggleGroupFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {}, import("@thestralui/web").StaticConfigPublic>;
+declare const ToggleGroupFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
+    orientation?: "horizontal" | "vertical" | undefined;
+}, import("@thestralui/web").StaticConfigPublic>;
 type ToggleGroupImplExtraProps = {
     orientation?: 'horizontal' | 'vertical';
     rovingFocus?: boolean;

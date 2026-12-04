@@ -1,3 +1,4 @@
+import { expect } from '@jest/globals'
 import { by, device, element, expect as detoxExpect, waitFor } from 'detox'
 import { assertAppearance } from '../scenarios/hierarchy'
 const journey = process.env.W12_JOURNEY || 'workspace-light'

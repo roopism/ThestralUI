@@ -47,13 +47,13 @@ export const SelectViewport = createStyledHOC(
     const itemContext = useSelectItemParentContext(scope)
     const isAdapted = useAdaptIsActive(context.adaptScope)
     const generatedId = React.useId()
-    const sheetViewportId = viewportProps.id || generatedId
+    const listboxId = viewportProps.id || generatedId
     const { onSheetViewportIdChange } = context
     useIsomorphicLayoutEffect(() => {
-      if (!isWeb || !isAdapted) return
-      onSheetViewportIdChange?.(sheetViewportId)
+      if (!isWeb || itemContext.shouldRenderWebNative) return
+      onSheetViewportIdChange?.(listboxId)
       return () => onSheetViewportIdChange?.(undefined)
-    }, [isAdapted, onSheetViewportIdChange, sheetViewportId])
+    }, [itemContext.shouldRenderWebNative, listboxId, onSheetViewportIdChange])
     const viewportRef = React.useRef<any>(null)
     const registeredItemCount = itemContext.registry.getItems().length
 
@@ -111,7 +111,7 @@ export const SelectViewport = createStyledHOC(
       let content = (
         <SelectViewportFrame
           {...frameProps}
-          id={isWeb ? sheetViewportId : viewportProps.id}
+          id={isWeb ? listboxId : viewportProps.id}
           {...(isWeb && (getSelectListboxProps(itemContext.mode) as any))}
           data-select-viewport=""
           ref={composedRefs}
@@ -155,6 +155,7 @@ export const SelectViewport = createStyledHOC(
               data-state="open"
               maxWidth="100%"
               {...viewportProps}
+              id={listboxId}
               {...context.floatingPosition}
               outlineWidth={0}
               {...floatingProps}

@@ -1,4 +1,4 @@
-import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
+import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import { getThemedIconSize, useGetThemedIcon } from '@thestralui/helpers-thestralui'
 import { YStack } from '@thestralui/stacks'
 import type { TextParentStyles } from '@thestralui/text'
@@ -6,9 +6,7 @@ import { SizableText, textParentProps, wrapChildrenInText } from '@thestralui/te
 import type { ColorTokens, ComponentSize, GetProps } from '@thestralui/web'
 import {
   createStyledContext,
-  createStyledHOC,
   getConfig,
-  isWeb,
   resolveSizing,
   splitStyleProps,
   styled,
@@ -36,10 +34,12 @@ export const ListItemContext = createStyledContext<{
 
 // structural layout and the disabled pointer-event block. Sizing (padding,
 // font) lives in a skin — see thestralui's components/ListItem.tsx
-const ListItemRow = styled(View, {
+export const ListItemFrame = styled(View, {
   context: ListItemContext,
   displayName: 'ListItemFrame',
+  // role is the cross-platform one; render only lands on web
   role: 'listitem',
+  render: 'li',
   alignItems: 'center',
   justifyContent: 'space-between',
   flexWrap: 'nowrap',
@@ -55,41 +55,18 @@ const ListItemRow = styled(View, {
       },
     },
   } as const,
-})
+}).resolve((_, { largeText }) =>
+  largeText ? { flexDirection: 'column', alignItems: 'stretch' } : undefined
+)
 
-export const ListItemFrame = createStyledHOC(ListItemRow, (props, ref) => {
-  const stacked = useAccessibleLayout()
-  return (
-    <ListItemRow
-      render="li"
-      data-ax-reflow={(isWeb && stacked) || undefined}
-      {...(stacked && { flexDirection: 'column', alignItems: 'stretch' })}
-      {...props}
-      ref={ref}
-    />
-  )
-})
-
-const ListItemTextFrame = styled(SizableText, {
+export const ListItemText = styled(SizableText, {
   context: ListItemContext,
   displayName: 'ListItemText',
   size: true,
   flexGrow: 1,
   flexShrink: 1,
   cursor: 'inherit',
-})
-
-export const ListItemText = createStyledHOC(ListItemTextFrame, (props, ref) => {
-  const stacked = useAccessibleLayout()
-  const compact = props.ellipsis ?? !stacked
-  return (
-    <ListItemTextFrame
-      numberOfLines={compact === true ? 1 : undefined}
-      {...props}
-      ref={ref}
-    />
-  )
-})
+}).resolve(labelTruncation)
 
 export const ListItemSubtitle = styled(ListItemText, {
   context: ListItemContext,

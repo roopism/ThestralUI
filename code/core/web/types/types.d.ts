@@ -305,6 +305,7 @@ export type ReactComponentWithRef<Props, Ref> = ComponentType<Props & {
 export type ComponentSetStateShallow = React.Dispatch<React.SetStateAction<Partial<ThestralUIComponentState>>>;
 export type ComponentSetState = Dispatch<SetStateAction<ThestralUIComponentState>>;
 export type ComponentContextI = NativeTextContext & {
+    largeText?: boolean;
     disableSSR?: boolean;
     inText: boolean;
     language: LanguageContextType | null;
@@ -1873,6 +1874,7 @@ export type GetStyleState = {
     flatExitKeys?: Set<string>;
     flatHasEnterStyle?: boolean;
     flatHasPlatformPseudo?: boolean;
+    readRuntimeTextScale?: boolean;
     flatUsesSafeArea?: boolean;
     overriddenContextProps?: Record<string, any>;
     originalContextPropValues?: Record<string, any>;
@@ -2019,6 +2021,7 @@ export declare const styledDynamicSymbol: unique symbol;
  * of its value, which is what makes per-clause invocation sound.
  */
 export type StyledDynamicEnv = {
+    largeText: boolean;
     fonts: ThestralUIConfig['fonts'];
     tokens: TokensParsed;
     theme: Themes extends {

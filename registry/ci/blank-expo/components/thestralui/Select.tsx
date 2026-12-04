@@ -9,18 +9,17 @@
 //
 // Sizing is preset-based: `size` is one of xs sm md lg xl (default md), owned
 // inline here like every other skin.
+import { controlTextSize } from '@thestralui/helpers-thestralui/controlTextSize'
+import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import {
   type ComponentSize,
   createStyledContext,
-  createStyledHOC,
-  type GetProps,
   styled,
   withStaticProperties,
 } from '@thestralui/core'
 import {
   Select as SelectBehavior,
   SelectNativeComponentContext,
-  useSelectItemParentContext,
   type SelectProps as SelectBehaviorProps,
   type SelectScopedProps,
 } from '@thestralui/select'
@@ -32,21 +31,9 @@ const IconGlyph = styled(SizableText, {
   userSelect: 'none',
 })
 
-const ChevronDown = ({ size = 16 }: { size?: number }) => (
-  <IconGlyph fontSize={size} lineHeight={1}>
+const chevronDown = (
+  <IconGlyph fontSize={16} lineHeight={1}>
     ▾
-  </IconGlyph>
-)
-
-const ChevronUp = ({ size = 16 }: { size?: number }) => (
-  <IconGlyph fontSize={size} lineHeight={1}>
-    ▴
-  </IconGlyph>
-)
-
-const Check = ({ size = 14 }: { size?: number }) => (
-  <IconGlyph fontSize={size} lineHeight={1}>
-    ✓
   </IconGlyph>
 )
 
@@ -54,36 +41,12 @@ export type SelectSize = ComponentSize | boolean
 
 const SelectContext = createStyledContext<{ size?: SelectSize }>({ size: 'md' })
 
-function useSelectLabelLayout({
-  scope,
-  ellipsis,
-  numberOfLines,
-}: Pick<GetProps<typeof SelectBehavior.Value>, 'scope' | 'ellipsis' | 'numberOfLines'>) {
-  const { accessibleLayout } = useSelectItemParentContext(scope)
-  const compact = ellipsis ?? !accessibleLayout
-  return {
-    numberOfLines: compact === true ? 1 : undefined,
-    whiteSpace:
-      accessibleLayout && !compact && !numberOfLines
-        ? ('web:break-spaces' as const)
-        : undefined,
-  }
-}
-
 const selectFrameSize = {
   xs: { paddingInline: '2', paddingBlock: '1', borderRadius: 'sm', gap: '1' },
   sm: { paddingInline: '3', paddingBlock: '1.5', borderRadius: 'md', gap: '1.5' },
   md: { paddingInline: '4', paddingBlock: '2', borderRadius: 'md', gap: '2' },
   lg: { paddingInline: '6', paddingBlock: '2', borderRadius: 'md', gap: '2' },
   xl: { paddingInline: '8', paddingBlock: '2.5', borderRadius: 'lg', gap: '2.5' },
-} as const
-
-const selectTextSize = {
-  xs: { fontSize: 'xs', lineHeight: 'xs' },
-  sm: { fontSize: 'sm', lineHeight: 'sm' },
-  md: { fontSize: 'sm', lineHeight: 'sm' },
-  lg: { fontSize: 'base', lineHeight: 'base' },
-  xl: { fontSize: 'lg', lineHeight: 'lg' },
 } as const
 
 const selectItemSize = {
@@ -100,66 +63,30 @@ const selectItemSize = {
 const nativeChevronStroke = (angle: number) =>
   `linear-gradient(${angle}deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px))`
 
-const nativeChevronPosition = (paddingInline: number) => {
-  const center = paddingInline + 8
-  return `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`
+// The HTML select uses the same frame and text presets as the custom trigger.
+// Its minimum height includes the border and its trailing padding leaves 20px for the arrow.
+function nativeSelectSize(
+  size: keyof typeof selectFrameSize,
+  minHeight: number,
+  inlinePadding: number
+) {
+  const center = inlinePadding + 8
+  return {
+    ...selectFrameSize[size],
+    ...controlTextSize[size],
+    minHeight,
+    paddingRight: inlinePadding + 20,
+    backgroundPosition: `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`,
+  }
 }
 
 const selectNativeSize = {
-  // a native <select> ignores line-height, so it gets the control height
-  // (line height plus vertical padding) plus its 1px border on each side,
-  // and room for the chevron
-  xs: {
-    ...selectTextSize.xs,
-    paddingInline: '2',
-    paddingBlock: '1',
-    borderRadius: 'sm',
-    gap: '1',
-    minHeight: 26,
-    paddingRight: 28,
-    backgroundPosition: nativeChevronPosition(8),
-  },
-  sm: {
-    ...selectTextSize.sm,
-    paddingInline: '3',
-    paddingBlock: '1.5',
-    borderRadius: 'md',
-    gap: '1.5',
-    minHeight: 34,
-    paddingRight: 32,
-    backgroundPosition: nativeChevronPosition(12),
-  },
-  md: {
-    ...selectTextSize.md,
-    paddingInline: '4',
-    paddingBlock: '2',
-    borderRadius: 'md',
-    gap: '2',
-    minHeight: 38,
-    paddingRight: 36,
-    backgroundPosition: nativeChevronPosition(16),
-  },
-  lg: {
-    ...selectTextSize.lg,
-    paddingInline: '6',
-    paddingBlock: '2',
-    borderRadius: 'md',
-    gap: '2',
-    minHeight: 42,
-    paddingRight: 44,
-    backgroundPosition: nativeChevronPosition(24),
-  },
-  xl: {
-    ...selectTextSize.xl,
-    paddingInline: '8',
-    paddingBlock: '2.5',
-    borderRadius: 'lg',
-    gap: '2.5',
-    minHeight: 50,
-    paddingRight: 52,
-    backgroundPosition: nativeChevronPosition(32),
-  },
-} as const
+  xs: nativeSelectSize('xs', 26, 8),
+  sm: nativeSelectSize('sm', 34, 12),
+  md: nativeSelectSize('md', 38, 16),
+  lg: nativeSelectSize('lg', 42, 24),
+  xl: nativeSelectSize('xl', 50, 32),
+}
 
 const SelectNative = styled(SizableText, {
   displayName: 'SelectNative',
@@ -205,29 +132,21 @@ export const SelectTrigger = styled(SelectBehavior.Trigger, {
   defaultVariants: { size: 'md' },
 })
 
-const SelectValueFrame = styled(SelectBehavior.Value, {
+export const SelectValue = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
   color: 'color',
   variants: {
-    size: {
-      ...selectTextSize,
-      true: selectTextSize.md,
-    },
+    size: controlTextSize,
   } as const,
   defaultVariants: { size: 'md' },
-})
-
-export const SelectValue = createStyledHOC(SelectValueFrame, (props, ref) => {
-  const layout = useSelectLabelLayout(props)
-  return <SelectValueFrame {...layout} {...props} ref={ref} />
-})
+}).resolve(labelTruncation)
 
 export const SelectIcon = styled(SelectBehavior.Icon, {
   context: SelectContext,
   displayName: 'SelectIcon',
   marginLeft: 'auto',
-  children: <ChevronDown />,
+  children: chevronDown,
 })
 
 export const SelectGroup = styled(SelectBehavior.Group, {
@@ -243,10 +162,7 @@ export const SelectLabel = styled(SelectBehavior.Label, {
   paddingHorizontal: 10,
   paddingVertical: 6,
   variants: {
-    size: {
-      ...selectTextSize,
-      true: selectTextSize.md,
-    },
+    size: controlTextSize,
   } as const,
   defaultVariants: { size: 'md' },
 })
@@ -275,31 +191,27 @@ export const SelectItem = styled(SelectBehavior.Item, {
   defaultVariants: { size: 'md' },
 })
 
-const SelectItemTextFrame = styled(SelectBehavior.ItemText, {
+export const SelectItemText = styled(SelectBehavior.ItemText, {
   context: SelectContext,
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
   variants: {
-    size: {
-      ...selectTextSize,
-      true: selectTextSize.md,
-    },
+    size: controlTextSize,
   } as const,
   defaultVariants: { size: 'md' },
-})
-
-export const SelectItemText = createStyledHOC(SelectItemTextFrame, (props, ref) => {
-  const layout = useSelectLabelLayout(props)
-  return <SelectItemTextFrame {...layout} {...props} ref={ref} />
-})
+}).resolve(labelTruncation)
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {
   displayName: 'SelectItemIndicator',
   alignItems: 'center',
   justifyContent: 'center',
   marginLeft: 'auto',
-  children: <Check size={14} />,
+  children: (
+    <IconGlyph fontSize={14} lineHeight={1}>
+      ✓
+    </IconGlyph>
+  ),
 })
 
 export const SelectIndicator = styled(SelectBehavior.Indicator, {
@@ -325,7 +237,11 @@ export const SelectScrollUpButton = styled(SelectBehavior.ScrollUpButton, {
   backgroundColor: 'background',
   height: 28,
   justifyContent: 'center',
-  children: <ChevronUp size={16} />,
+  children: (
+    <IconGlyph fontSize={16} lineHeight={1}>
+      ▴
+    </IconGlyph>
+  ),
 })
 
 export const SelectScrollDownButton = styled(SelectBehavior.ScrollDownButton, {
@@ -334,7 +250,7 @@ export const SelectScrollDownButton = styled(SelectBehavior.ScrollDownButton, {
   backgroundColor: 'background',
   height: 28,
   justifyContent: 'center',
-  children: <ChevronDown size={16} />,
+  children: chevronDown,
 })
 
 export const SelectSeparator = styled(SelectBehavior.Separator, {

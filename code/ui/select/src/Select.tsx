@@ -15,7 +15,6 @@ import {
 import { FocusScopeController } from '@thestralui/focus-scope'
 import { registerFocusable } from '@thestralui/focusable'
 import { withStaticProperties } from '@thestralui/helpers'
-import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import type { ControllableStateSetter } from '@thestralui/use-controllable-state'
 import * as React from 'react'
@@ -35,15 +34,15 @@ import { SelectScrollDownButton, SelectScrollUpButton } from './SelectScrollButt
 import { SelectTrigger } from './SelectTrigger'
 import { SelectViewport } from './SelectViewport'
 import {
+  activeChangeDetails,
   createSelectItemRegistry,
   createSelectSelectionController,
-  selectedValuesFromSelection,
+  normalizeSelectSelection,
   type SelectMode,
   type SelectSelection,
 } from './selectionController'
 import type {
   SelectActiveChangeDetails,
-  SelectImplProps,
   SelectOpenChangeDetails,
   SelectProps,
   SelectScopedProps,
@@ -96,7 +95,6 @@ export const SelectValue = createStyledHOC(
       forwardedRef,
       context.onValueNodeChange as any
     )
-    const isEmptyValue = context.selectedValues.length === 0
 
     // the label comes from the registry, which items fill in after mount and
     // outside any context value, so this is the one registry subscriber
@@ -107,27 +105,27 @@ export const SelectValue = createStyledHOC(
     )
 
     // renderValue is synchronous for ssr and lazy item mounting
-    const registeredValue =
-      context.mode === 'multiple'
-        ? context.selectedValues.map((value, index) => (
-            <React.Fragment key={value}>
-              {index ? separator : null}
-              {itemParentContext.registry.getItem(value)?.label ?? value}
-            </React.Fragment>
-          ))
-        : (itemParentContext.registry.getItem(context.selectedValues[0])?.label ??
-          context.value)
-    const children =
-      childrenProp !== undefined
-        ? childrenProp
-        : context.renderValue
-          ? context.renderValue(context.value)
-          : registeredValue
-    const selectValueChildren = isEmptyValue ? (placeholder ?? children) : children
+    let children = childrenProp
+    if (children === undefined) {
+      if (context.renderValue) {
+        children = context.renderValue(context.value)
+      } else if (context.mode === 'multiple') {
+        children = context.selectedValues.map((value, index) => (
+          <React.Fragment key={value}>
+            {index ? separator : null}
+            {itemParentContext.registry.getItem(value)?.label ?? value}
+          </React.Fragment>
+        ))
+      } else {
+        children =
+          itemParentContext.registry.getItem(context.selectedValues[0])?.label ??
+          context.value
+      }
+    }
 
     return (
       <SelectValueFrame pointerEvents="none" ref={composedRefs} {...props}>
-        {selectValueChildren}
+        {context.selectedValues.length ? children : (placeholder ?? children)}
       </SelectValueFrame>
     )
   }
@@ -249,6 +247,9 @@ export const SelectGroupFrame = styled(View, {
 const NativeSelectFrame = styled(Text, {
   displayName: 'NativeSelect',
   render: 'select',
+  maxWidth: '100%',
+  whiteSpace: 'break-spaces',
+  overflowWrap: 'anywhere',
 })
 const NativeSelect = NativeSelectFrame as any
 
@@ -273,11 +274,6 @@ export const SelectGroup = createStyledHOC(
               render: StyledNativeSelect,
               size: itemParentContext.size,
               style: { appearance: 'none' },
-            })}
-            {...(itemParentContext.accessibleLayout && {
-              maxWidth: '100%',
-              whiteSpace: 'break-spaces',
-              overflowWrap: 'anywhere',
             })}
             {...groupProps}
             // @ts-ignore it's ok since render="select"
@@ -316,7 +312,7 @@ export const SelectGroup = createStyledHOC(
     })()
 
     return (
-      <SelectGroupContextProvider scope={scope} id={groupId || ''}>
+      <SelectGroupContextProvider scope={scope} id={groupId}>
         {content}
       </SelectGroupContextProvider>
     )
@@ -367,10 +363,6 @@ export const SelectLabel = createStyledHOC(
 export const SelectSeparator = styled(View, {
   displayName: 'SelectSeparator',
 })
-
-const SelectSheetImpl = (props: SelectImplProps) => {
-  return <>{props.children}</>
-}
 
 /* -------------------------------------------------------------------------------------------------
  * Select
@@ -443,18 +435,16 @@ export const Select = withStaticProperties(SelectRoot, {
   FocusScope: FocusScopeController,
 })
 
-function useEmitter<A>() {
-  const listenersRef = React.useRef<Set<Function>>(new Set())
-  const emit = React.useCallback((value: A) => {
-    listenersRef.current.forEach((l) => l(value))
-  }, [])
-  const subscribe = React.useCallback((listener: (val: A) => void) => {
-    listenersRef.current.add(listener)
+function createEmitter<Value>() {
+  const listeners = new Set<(value: Value) => void>()
+  const emit = (value: Value) => listeners.forEach((listener) => listener(value))
+  const subscribe = (listener: (value: Value) => void) => {
+    listeners.add(listener)
     return () => {
-      listenersRef.current.delete(listener)
+      listeners.delete(listener)
     }
-  }, [])
-  return [emit, subscribe] as const
+  }
+  return { emit, subscribe }
 }
 
 function SelectInner(
@@ -491,7 +481,6 @@ function SelectInner(
 
   const isAdapted = useAdaptIsActive(adaptScope)
   const [sheetViewportId, setSheetViewportId] = React.useState<string>()
-  const SelectImpl = isAdapted ? SelectSheetImpl : SelectInlineImpl
   const mode: SelectMode = multiple ? 'multiple' : 'single'
 
   const [valueState, requestValueChange] = useControllableState<
@@ -505,20 +494,18 @@ function SelectInner(
   })
 
   const value = React.useMemo(
-    () =>
-      mode === 'multiple'
-        ? selectedValuesFromSelection(mode, valueState)
-        : typeof valueState === 'string'
-          ? valueState
-          : '',
+    () => normalizeSelectSelection(mode, valueState),
     [mode, valueState]
   )
   const selectedValues = React.useMemo(
-    () => selectedValuesFromSelection(mode, value),
-    [mode, value]
+    () => (Array.isArray(value) ? value : value ? [value] : []),
+    [value]
   )
 
-  const [, rerenderRegistry] = React.useReducer((version) => version + 1, 0)
+  const [registryVersion, rerenderRegistry] = React.useReducer(
+    (version) => version + 1,
+    0
+  )
   const [registry] = React.useState(() => createSelectItemRegistry(rerenderRegistry))
   const [controller] = React.useState(() =>
     createSelectSelectionController({ mode, value, registry })
@@ -545,10 +532,8 @@ function SelectInner(
   // the roving tabindex) subscribes and updates only itself.
   // null until first open so floating-ui starts from selectedIndex
   const activeIndexRef = React.useRef<number | null>(null)
+  const [activeChanges] = React.useState(createEmitter<number | null>)
 
-  const [emitActiveIndex, activeIndexSubscribe] = useEmitter<number | null>()
-
-  const selectedIndexRef = React.useRef<number | null>(null)
   // a focus-driven scroll makes the browser re-dispatch mousemove under a
   // pointer that never moved; items compare against this to ignore it
   const lastPointerRef = React.useRef({ x: -1, y: -1 })
@@ -556,19 +541,13 @@ function SelectInner(
   const listRef = React.useRef<Array<HTMLElement | null>>([])
   const [valueNode, setValueNode] = React.useState<HTMLElement | null>(null)
   const selectedIndex = Math.max(0, controller.selectionAnchorIndex())
-  listContentRef.current = registry.getTypeaheadLabels()
-  // the registry re-renders this on every registration and node change, so
-  // the list ref (floating-ui's focus target array) mirrors it here
-  const itemNodes = registry.getNodes()
-  listRef.current.length = itemNodes.length
-  for (let i = 0; i < itemNodes.length; i++) listRef.current[i] = itemNodes[i]
+  // Publish committed registry changes before child layout effects use the
+  // navigation targets. The ref identities stay stable across registrations.
+  React.useInsertionEffect(() => {
+    listContentRef.current = registry.getTypeaheadLabels()
+    listRef.current = registry.getNodes()
+  }, [registry, registryVersion])
 
-  // Intentionally dependency-less: selectedIndexRef mirrors every render for non-reactive reads.
-  useIsomorphicLayoutEffect(() => {
-    selectedIndexRef.current = selectedIndex
-  })
-
-  const accessibleLayout = useAccessibleLayout()
   const shouldRenderWebNative =
     isWeb &&
     (native === true ||
@@ -580,7 +559,7 @@ function SelectInner(
       if (activeIndexRef.current === index) return
       activeIndexRef.current = index
       controller.setActiveIndex(index)
-      emitActiveIndex(index)
+      activeChanges.emit(index)
       if (typeof index === 'number') {
         const item = registry.getItems()[index]
         if (item && details) {
@@ -590,28 +569,14 @@ function SelectInner(
     }
   )
 
-  const activeDetails = React.useCallback(
-    (
-      reason: SelectActiveChangeDetails['reason'],
-      index: number,
-      event?: unknown
-    ): SelectActiveChangeDetails => ({
-      reason,
-      event,
-      trigger: undefined,
-      index,
-    }),
-    []
-  )
-
   const moveActive = React.useCallback(
     (direction: 1 | -1, event?: unknown) => {
       const nextIndex = registry.nextEnabledIndex(activeIndexRef.current, direction)
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('keyboard', nextIndex, event))
+        setActiveIndex(nextIndex, activeChangeDetails('keyboard', nextIndex, event))
       }
     },
-    [activeDetails, registry, setActiveIndex]
+    [registry, setActiveIndex]
   )
 
   const typeaheadRef = React.useRef({ text: '', timeout: null as any })
@@ -631,10 +596,10 @@ function SelectInner(
         typeaheadRef.current.text = ''
       }, 750)
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('keyboard', nextIndex, event))
+        setActiveIndex(nextIndex, activeChangeDetails('keyboard', nextIndex, event))
       }
     },
-    [activeDetails, registry, setActiveIndex]
+    [registry, setActiveIndex]
   )
 
   React.useEffect(() => {
@@ -646,19 +611,12 @@ function SelectInner(
     if (open) {
       const nextIndex = controller.initialActiveIndex()
       if (nextIndex >= 0) {
-        setActiveIndex(nextIndex, activeDetails('list-navigation', nextIndex))
+        setActiveIndex(nextIndex, activeChangeDetails('list-navigation', nextIndex))
       }
     } else {
       setActiveIndex(null)
     }
-  }, [
-    activeDetails,
-    controller,
-    open,
-    registeredItemCount,
-    selectedIndex,
-    setActiveIndex,
-  ])
+  }, [controller, open, registeredItemCount, selectedIndex, setActiveIndex])
 
   const selectValue = React.useCallback(
     (nextItemValue: string, details: SelectValueChangeDetails) => {
@@ -703,7 +661,6 @@ function SelectInner(
 
   const content = (
     <SelectItemParentProvider
-      accessibleLayout={accessibleLayout}
       scopeName={scope}
       scope={scope}
       adaptScope={adaptScope}
@@ -711,7 +668,7 @@ function SelectInner(
       selectedValues={selectedValues}
       registry={registry}
       size={sizeProp}
-      activeIndexSubscribe={activeIndexSubscribe}
+      activeIndexSubscribe={activeChanges.subscribe}
       activeIndexRef={activeIndexRef}
       requestOpenChange={requestOpenChange}
       id={id}
@@ -750,19 +707,12 @@ function SelectInner(
         renderValue={renderValue}
         lazyMount={lazyMount}
       >
-        {shouldRenderWebNative ? (
+        {shouldRenderWebNative || isAdapted ? (
           children
         ) : (
-          <SelectImpl
-            activeIndexRef={activeIndexRef}
-            listContentRef={listContentRef}
-            selectedIndexRef={selectedIndexRef}
-            {...props}
-            open={open}
-            value={value}
-          >
+          <SelectInlineImpl scope={scope} open={open} listContentRef={listContentRef}>
             {children}
-          </SelectImpl>
+          </SelectInlineImpl>
         )}
       </SelectProvider>
       {isWeb && !shouldRenderWebNative && name

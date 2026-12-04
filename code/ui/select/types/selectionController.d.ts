@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { SelectActiveChangeDetails } from './types.js';
 export type SelectMode = 'single' | 'multiple';
 export type SelectSelection = string | string[];
 export type SelectRegisteredItem = {
@@ -15,6 +16,7 @@ export type SelectItemRegistration = {
     unregister(): void;
 };
 export type SelectItemRegistry = ReturnType<typeof createSelectItemRegistry>;
+export declare function activeChangeDetails(reason: SelectActiveChangeDetails['reason'], index: number, event?: unknown, trigger?: unknown): SelectActiveChangeDetails;
 export declare function getSelectLabelText(label: ReactNode): string;
 export declare function createSelectItemRegistry(onChange?: () => void): {
     subscribe(listener: () => void): () => void;

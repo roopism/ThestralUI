@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { SelectActiveChangeDetails } from './types'
 
 export type SelectMode = 'single' | 'multiple'
 export type SelectSelection = string | string[]
@@ -19,6 +20,15 @@ export type SelectItemRegistration = {
 }
 
 export type SelectItemRegistry = ReturnType<typeof createSelectItemRegistry>
+
+export function activeChangeDetails(
+  reason: SelectActiveChangeDetails['reason'],
+  index: number,
+  event?: unknown,
+  trigger?: unknown
+): SelectActiveChangeDetails {
+  return { reason, index, event, trigger }
+}
 
 export function getSelectLabelText(label: ReactNode): string {
   if (typeof label === 'string' || typeof label === 'number') {
@@ -50,8 +60,6 @@ export function createSelectItemRegistry(onChange?: () => void) {
 
   const getItems = () => items
 
-  const getItem = (value: string) => items.find((item) => item.value === value)
-
   const findIndex = (key: string | symbol) => {
     if (!indices) {
       indices = new Map()
@@ -65,6 +73,8 @@ export function createSelectItemRegistry(onChange?: () => void) {
   }
 
   const getIndex: (value: string) => number = findIndex
+  const getItem = (value: string): SelectRegisteredItem | undefined =>
+    items[getIndex(value)]
 
   /** the mounted nodes in item order; the owner mirrors this into its list ref */
   const getNode = (item?: SelectRegisteredItem) =>
@@ -115,11 +125,10 @@ export function createSelectItemRegistry(onChange?: () => void) {
     items.push(registeredItem)
     notify()
 
-    const registrationIndex = () => items.findIndex((item) => item.id === id)
     return {
       id,
       update(next) {
-        const index = registrationIndex()
+        const index = findIndex(id)
         if (index < 0) return
         const current = items[index]
         if ('textValue' in next) {
@@ -159,7 +168,7 @@ export function createSelectItemRegistry(onChange?: () => void) {
         notify()
       },
       unregister() {
-        const index = registrationIndex()
+        const index = findIndex(id)
         if (index < 0) return
         items.splice(index, 1)
         registrationsById.delete(id)

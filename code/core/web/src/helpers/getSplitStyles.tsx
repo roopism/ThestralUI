@@ -1573,6 +1573,8 @@ export const getSplitStyles: StyleSplitter = (
   if (styleState.flatGroupKeys?.size) pseudoGroups = styleState.flatGroupKeys
   if (styleState.flatGroupMedia?.size) mediaGroups = styleState.flatGroupMedia
   if (styleProps.isStatic) {
+    // A live font scale cannot be folded into a build-time style.
+    if (styleState.readRuntimeTextScale) return null
     for (const property in classNames) {
       const identifier = classNames[property]
       if (rulesToInsert[identifier]) continue

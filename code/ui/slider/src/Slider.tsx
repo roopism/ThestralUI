@@ -349,8 +349,6 @@ const SliderActive = createStyledHOC(
     const { __scopeSlider, ...rangeProps } = props
     const context = useSliderContext(__scopeSlider)
     const orientation = useSliderOrientationContext(__scopeSlider)
-    const ref = React.useRef<View>(null)
-    const composedRefs = useComposedRefs(forwardedRef, ref)
     const valuesCount = context.values.length
     const percentages = context.values.map((value) =>
       convertValueToPercentage(value, context.min, context.max)
@@ -364,7 +362,7 @@ const SliderActive = createStyledHOC(
         data-orientation={context.orientation}
         data-disabled={context.disabled ? '' : undefined}
         {...rangeProps}
-        ref={composedRefs}
+        ref={forwardedRef}
         {...{
           [orientation.startEdge]: `${offsetStart}%`,
           [orientation.endEdge]: `${offsetEnd}%`,

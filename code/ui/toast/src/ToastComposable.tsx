@@ -7,19 +7,19 @@ import {
   createStyledContext,
   styled,
   useComposedRefs,
+  useConfiguration,
   useEvent,
   useMessages,
   useReducedMotion,
   View,
 } from '@thestralui/core'
 import { withStaticProperties } from '@thestralui/helpers'
-import { useAccessibleLayout } from '@thestralui/helpers/useAccessibleLayout'
 import { Portal } from '@thestralui/portal'
 import { XStack, YStack } from '@thestralui/stacks'
 import { SizableText } from '@thestralui/text'
 import * as React from 'react'
 import type { SwipeDirection } from './types'
-import type { ExternalToast, ToastT, ToastToDismiss, ToastType } from './ToastState'
+import type { ExternalToast, ToastT, ToastToDismiss } from './ToastState'
 import { ToastState } from './ToastState'
 import type { BurntToastOptions } from './types'
 import { dispatchNativeToast } from './dispatchNativeToast'
@@ -83,29 +83,17 @@ interface ToastContextValue {
   reducedMotion: boolean
   accessibleLayout: boolean
   toastHeight: number
-  native: boolean
-  burntOptions?: Omit<BurntToastOptions, 'title' | 'message' | 'duration'>
-  notificationOptions?: NotificationOptions
   icons?: ToastIcons
 }
 
-const ToastContext = createStyledContext<ToastContextValue>({}, 'Toast__')
+const ToastContext = createStyledContext<ToastContextValue>(undefined, 'Toast__')
 
 const useToastContextValue = ToastContext.useStyledContext
-
-function hasToastContext(ctx: Partial<ToastContextValue> | null | undefined) {
-  return (
-    !!ctx &&
-    Array.isArray(ctx.toasts) &&
-    typeof ctx.setToastHeight === 'function' &&
-    typeof ctx.removeToast === 'function'
-  )
-}
 
 function useToastContext(consumerName: string) {
   const ctx = useToastContextValue()
 
-  if (!hasToastContext(ctx)) {
+  if (!ctx) {
     throw new Error(`\`${consumerName}\` must be used within \`Toast\``)
   }
 
@@ -123,7 +111,7 @@ interface ToastItemContextValue {
 
 const ToastItemContext = React.createContext<ToastItemContextValue | null>(null)
 
-function useToastItemContext() {
+export function useToastItem() {
   const ctx = React.useContext(ToastItemContext)
   if (!ctx) {
     throw new Error('useToastItemContext must be used within Toast.Item or Toast.List')
@@ -267,7 +255,7 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
       icons,
     } = props
 
-    const accessibleLayout = useAccessibleLayout()
+    const accessibleLayout = !!useConfiguration().largeText
     const systemReducedMotion = useReducedMotion()
     const reducedMotion = reducedMotionProp ?? systemReducedMotion
     const [toasts, setToasts] = React.useState<ToastT[]>([])
@@ -279,25 +267,21 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
     // Lock height updates during expand/collapse CSS transition to prevent
     // font-loading onLayout corrections from restarting the animation mid-flight.
     // useLayoutEffect fires before paint, so the lock is set before any onLayout callbacks.
-    const heightsLockedRef = React.useRef(false)
+    const heightsLockedUntil = React.useRef(0)
     const prevExpandedRef = React.useRef(expanded)
 
     React.useLayoutEffect(() => {
       if (prevExpandedRef.current !== expanded) {
-        heightsLockedRef.current = true
+        heightsLockedUntil.current = Date.now() + 350
         prevExpandedRef.current = expanded
       }
-      const timer = setTimeout(() => {
-        heightsLockedRef.current = false
-      }, 350)
-      return () => clearTimeout(timer)
     }, [expanded])
 
     // Round + skip small changes to prevent cascading re-renders from
     // sub-pixel onLayout jitter during font loading or CSS transitions
     const setToastHeight = React.useCallback(
       (toastId: string | number, height: number) => {
-        if (heightsLockedRef.current && !accessibleLayout) return
+        if (!accessibleLayout && Date.now() < heightsLockedUntil.current) return
         const rounded = Math.round(height)
         setHeights((prev) => {
           const existing = prev[toastId]
@@ -318,73 +302,39 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
     }, [])
 
     // Cooldown after dismiss - prevents collapse while stack rebalances
-    const dismissCooldownRef = React.useRef(false)
-    const dismissCooldownTimerRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-    React.useEffect(() => () => clearTimeout(dismissCooldownTimerRef.current), [])
-
+    const dismissCooldownUntil = React.useRef(0)
     const triggerDismissCooldown = React.useCallback(() => {
-      dismissCooldownRef.current = true
-      if (dismissCooldownTimerRef.current) {
-        clearTimeout(dismissCooldownTimerRef.current)
-      }
-      dismissCooldownTimerRef.current = setTimeout(() => {
-        dismissCooldownRef.current = false
-      }, 800)
+      dismissCooldownUntil.current = Date.now() + 800
     }, [])
+    const isInDismissCooldown = React.useCallback(
+      () => Date.now() < dismissCooldownUntil.current,
+      []
+    )
 
-    const isInDismissCooldown = React.useCallback(() => dismissCooldownRef.current, [])
+    const receiveToast = useEvent((toast: ToastT | ToastToDismiss) => {
+      if ('dismiss' in toast) {
+        setToasts((toasts) =>
+          toasts.map((t) => (t.id === toast.id ? { ...t, delete: true } : t))
+        )
+        return
+      }
+      if (toast.toasterId !== toasterId) return
+      if (
+        native &&
+        dispatchNativeToast(toast, { duration, burntOptions, notificationOptions })
+      )
+        return
 
-    // Store object props in refs so the subscription effect doesn't
-    // re-subscribe on every render when consumers pass inline objects.
-    const burntOptionsRef = React.useRef(burntOptions)
-    const notificationOptionsRef = React.useRef(notificationOptions)
-    React.useEffect(() => {
-      burntOptionsRef.current = burntOptions
-    }, [burntOptions])
-    React.useEffect(() => {
-      notificationOptionsRef.current = notificationOptions
-    }, [notificationOptions])
-
-    // subscribe to toast state
-    React.useEffect(() => {
-      return ToastState.subscribe((toast) => {
-        if ((toast as ToastToDismiss).dismiss) {
-          setToasts((toasts) =>
-            toasts.map((t) => (t.id === toast.id ? { ...t, delete: true } : t))
-          )
-          return
-        }
-
-        if ((toast as ToastT).toasterId !== toasterId) {
-          return
-        }
-
-        // Native dispatch: intercept before entering state so no in-app toast renders.
-        // On failure (e.g. permission denied), falls through to in-app.
-        if (native) {
-          const handled = dispatchNativeToast(toast as ToastT, {
-            duration,
-            burntOptions: burntOptionsRef.current,
-            notificationOptions: notificationOptionsRef.current,
-          })
-          if (handled) return
-        }
-
-        setToasts((toasts) => {
-          const idx = toasts.findIndex((t) => t.id === toast.id)
-          if (idx !== -1) {
-            return [
-              ...toasts.slice(0, idx),
-              // a re-created toast is shown again: drop the delete flag a
-              // previous dismiss left on it, or it would never render again.
-              { ...toasts[idx], ...toast, delete: false },
-              ...toasts.slice(idx + 1),
-            ]
-          }
-          return [toast as ToastT, ...toasts]
-        })
+      setToasts((toasts) => {
+        const index = toasts.findIndex((t) => t.id === toast.id)
+        if (index === -1) return [toast, ...toasts]
+        // A new notification with the same id revives the item while it is exiting.
+        const next = toasts.slice()
+        next[index] = { ...next[index], ...toast, delete: false }
+        return next
       })
-    }, [native, duration, toasterId])
+    })
+    React.useEffect(() => ToastState.subscribe(receiveToast), [receiveToast])
 
     // collapse when 1 toast left, or when a new toast is added while expanded
     const prevToastCountRef = React.useRef(toasts.length)
@@ -392,13 +342,13 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
       const prevCount = prevToastCountRef.current
       prevToastCountRef.current = toasts.length
 
-      if (toasts.length <= 1 && !dismissCooldownRef.current) {
+      if (toasts.length <= 1 && !isInDismissCooldown()) {
         setExpanded(false)
       } else if (toasts.length > prevCount && expanded) {
         // new toast added while expanded — collapse to show the new front toast
         setExpanded(false)
       }
-    }, [toasts.length, expanded])
+    }, [toasts.length, expanded, isInDismissCooldown])
 
     const removeToast = React.useCallback((toastToRemove: ToastT) => {
       setToasts((toasts) => {
@@ -433,9 +383,6 @@ const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
       closeButton,
       reducedMotion,
       accessibleLayout,
-      native,
-      burntOptions,
-      notificationOptions,
       icons,
     }
 
@@ -507,7 +454,6 @@ const ToastViewport = createStyledHOC(
     const listRef = React.useRef<ThestralUIElement>(null)
     const viewportRef = useComposedRefs(ref, listRef)
     const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-    const hoverCooldownRef = React.useRef(false)
     const deferredCollapseRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
     const mouseInsideRef = React.useRef(false)
 
@@ -527,38 +473,32 @@ const ToastViewport = createStyledHOC(
     // (setup-safe-area on native, env(safe-area-inset-*) on web) and the
     // offset stays breathing room past it via margin. one path for both
     // platforms — no provider-insets plumbing here.
-    const defaultOffset = typeof offset === 'number' ? offset : VIEWPORT_OFFSET
-    const offsetObj =
-      typeof offset === 'object'
-        ? offset
-        : {
-            top: defaultOffset,
-            right: defaultOffset,
-            bottom: defaultOffset,
-            left: defaultOffset,
-          }
+    const edgeOffset = (edge: 'top' | 'bottom' | 'left' | 'right') =>
+      typeof offset === 'number' ? offset : (offset[edge] ?? VIEWPORT_OFFSET)
+    const marginLeft = edgeOffset('left')
+    const marginRight = edgeOffset('right')
 
     // a number sets all four sides — on native left/right define the width,
     // so carrying a safe-area top in a number squeezes the toast into a
     // narrow column; use the object form to move one edge.
     const edgeProps =
       yPosition === 'top'
-        ? { top: 'safe' as const, marginTop: offsetObj.top ?? defaultOffset }
-        : { bottom: 'safe' as const, marginBottom: offsetObj.bottom ?? defaultOffset }
+        ? { top: 'safe' as const, marginTop: edgeOffset('top') }
+        : { bottom: 'safe' as const, marginBottom: edgeOffset('bottom') }
 
     const sideProps = isWeb
       ? xPosition === 'left'
-        ? { left: 'safe' as const, marginLeft: offsetObj.left ?? defaultOffset }
+        ? { left: 'safe' as const, marginLeft }
         : xPosition === 'right'
-          ? { right: 'safe' as const, marginRight: offsetObj.right ?? defaultOffset }
+          ? { right: 'safe' as const, marginRight }
           : null
       : // native: always set both left + right so viewport fills screen
         // (no fixed width on native — left/right offsets define the width)
         {
           left: 'safe' as const,
-          marginLeft: offsetObj.left ?? defaultOffset,
+          marginLeft,
           right: 'safe' as const,
-          marginRight: offsetObj.right ?? defaultOffset,
+          marginRight,
         }
 
     // web center keeps its 50% + translate centering (margins would uncenter it)
@@ -567,6 +507,8 @@ const ToastViewport = createStyledHOC(
         ? { left: '50%', transform: 'translateX(-50%)' }
         : null
 
+    const { setExpanded } = ctx
+    const hasToasts = ctx.toasts.length > 0
     // hotkey
     React.useEffect(() => {
       if (!isWeb) return
@@ -574,8 +516,8 @@ const ToastViewport = createStyledHOC(
         const isHotkeyPressed =
           hotkey.length > 0 &&
           hotkey.every((key) => (event as any)[key] || event.code === key)
-        if (isHotkeyPressed && ctx.toasts.length) {
-          ctx.setExpanded(true)
+        if (isHotkeyPressed && hasToasts) {
+          setExpanded(true)
           ;(listRef.current as HTMLElement)?.focus()
         }
         // Escape is handled by individual toast items via onKeyDown
@@ -583,9 +525,16 @@ const ToastViewport = createStyledHOC(
       }
       document.addEventListener('keydown', handleKeyDown)
       return () => document.removeEventListener('keydown', handleKeyDown)
-    }, [hotkey, ctx.toasts.length])
+    }, [hotkey, hasToasts, setExpanded])
 
     const hotkeyLabel = hotkey.join('+').replace(/Key/g, '').replace(/Digit/g, '')
+
+    const onFocusChange = (focused: boolean) => (event: React.FocusEvent) => {
+      if (event.currentTarget.contains(event.relatedTarget)) return
+      if (focused ? ctx.toasts.length > 1 : !ctx.isInDismissCooldown())
+        ctx.setExpanded(focused)
+      ctx.setInteracting(focused)
+    }
 
     // the toast has no theme of its own. the portal re-establishes the theme
     // it was mounted in at the root, and that is the theme toasts render in.
@@ -601,7 +550,7 @@ const ToastViewport = createStyledHOC(
         {...(isWeb &&
           ctx.accessibleLayout &&
           xPosition !== 'center' && {
-            maxWidth: `calc(100% - ${(offsetObj.left ?? defaultOffset) + (offsetObj.right ?? defaultOffset)}px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))`,
+            maxWidth: `calc(100% - ${marginLeft + marginRight}px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))`,
           })}
         {...(centerStyle ? { style: centerStyle } : null)}
         data-y-position={yPosition}
@@ -610,46 +559,30 @@ const ToastViewport = createStyledHOC(
           ? {
               onMouseEnter: () => {
                 mouseInsideRef.current = true
-                if (deferredCollapseRef.current) {
-                  clearTimeout(deferredCollapseRef.current)
-                  deferredCollapseRef.current = undefined
-                }
-                if (
-                  ctx.toasts.length > 1 &&
-                  !ctx.interacting &&
-                  !hoverCooldownRef.current
-                ) {
+                clearTimeout(deferredCollapseRef.current)
+                if (ctx.toasts.length > 1 && !ctx.interacting) {
                   hoverTimeoutRef.current = setTimeout(() => ctx.setExpanded(true), 50)
                 }
               },
               onMouseLeave: () => {
                 mouseInsideRef.current = false
-                if (hoverTimeoutRef.current) {
-                  clearTimeout(hoverTimeoutRef.current)
-                  hoverTimeoutRef.current = undefined
-                }
-                if (!ctx.interacting && !ctx.isInDismissCooldown()) {
-                  ctx.setExpanded(false)
-                } else if (ctx.isInDismissCooldown()) {
+                clearTimeout(hoverTimeoutRef.current)
+                if (ctx.isInDismissCooldown()) {
                   // During dismiss cooldown, defer collapse until well after
                   // the exit animation completes to prevent mid-animation bounce.
                   // The cooldown is 800ms, spring exit is ~500ms — 1200ms covers both.
-                  if (deferredCollapseRef.current) {
-                    clearTimeout(deferredCollapseRef.current)
-                  }
+                  clearTimeout(deferredCollapseRef.current)
                   deferredCollapseRef.current = setTimeout(() => {
-                    deferredCollapseRef.current = undefined
                     if (!mouseInsideRef.current) {
                       ctx.setExpanded(false)
                     }
                   }, 1200)
+                } else if (!ctx.interacting) {
+                  ctx.setExpanded(false)
                 }
               },
               onPointerDown: () => {
-                if (hoverTimeoutRef.current) {
-                  clearTimeout(hoverTimeoutRef.current)
-                  hoverTimeoutRef.current = undefined
-                }
+                clearTimeout(hoverTimeoutRef.current)
                 ctx.setInteracting(true)
               },
               onPointerUp: () => ctx.setInteracting(false),
@@ -663,32 +596,8 @@ const ToastViewport = createStyledHOC(
               },
             })}
         {...(isWeb && {
-          onFocus: (event: React.FocusEvent) => {
-            // keyboard focus entered — expand stack and pause timers
-            if (
-              !(event.currentTarget as HTMLElement).contains(
-                event.relatedTarget as HTMLElement
-              )
-            ) {
-              if (ctx.toasts.length > 1) {
-                ctx.setExpanded(true)
-              }
-              ctx.setInteracting(true)
-            }
-          },
-          onBlur: (event: React.FocusEvent) => {
-            // focus left the toaster — collapse and resume timers
-            if (
-              !(event.currentTarget as HTMLElement).contains(
-                event.relatedTarget as HTMLElement
-              )
-            ) {
-              ctx.setInteracting(false)
-              if (!ctx.isInDismissCooldown()) {
-                ctx.setExpanded(false)
-              }
-            }
-          },
+          onFocus: onFocusChange(true),
+          onBlur: onFocusChange(false),
         })}
         {...rest}
       >
@@ -718,23 +627,39 @@ export interface ToastItemRenderProps {
   handleClose: () => void
 }
 
+type ToastActionAppearance = {
+  button?: Pick<GetProps<typeof ToastActionFrame>, 'backgroundColor'>
+  label?: Pick<GetProps<typeof SizableText>, 'color' | 'fontWeight'>
+}
+
+interface ToastParts {
+  Item: React.ComponentType<Pick<ToastItemProps, 'toast' | 'index' | 'children'>>
+  Title: React.ComponentType<React.PropsWithChildren>
+  Description: React.ComponentType<React.PropsWithChildren>
+  Close: React.ComponentType<Pick<GetProps<typeof ToastCloseFrame>, 'alignSelf'>>
+  Action: React.ComponentType<GetProps<typeof ToastActionFrame>>
+  action?: ToastActionAppearance
+  cancel?: ToastActionAppearance
+}
+
 export interface ToastListProps {
+  /** Components and action styles used by the default item renderer. */
+  parts?: ToastParts
   /**
    * Custom render function for each toast item
    */
   renderItem?: (props: ToastItemRenderProps) => React.ReactNode
 }
 
-function ToastList({ renderItem }: ToastListProps) {
+function ToastList({ renderItem, parts = Toast }: ToastListProps) {
   const ctx = useToastContext('Toast.List')
 
   // render all toasts — hidden ones have opacity 0 but stay mounted
   // so they smoothly transition when visible toasts are dismissed
-  const maxRender = ctx.toasts.length
 
   return (
     <AnimatePresence>
-      {ctx.toasts.slice(0, maxRender).map((toast, index) => {
+      {ctx.toasts.map((toast, index) => {
         const handleClose = () => {
           if (toast.dismissible === false) return
           toast.onDismiss?.(toast)
@@ -746,19 +671,15 @@ function ToastList({ renderItem }: ToastListProps) {
           handleClose,
         }
 
-        if (!renderItem) {
-          return (
-            <ToastItemContext.Provider key={toast.id} value={itemContextValue}>
-              <ToastItemInner toast={toast} index={index}>
-                <DefaultToastContent toast={toast} />
-              </ToastItemInner>
-            </ToastItemContext.Provider>
-          )
-        }
-
         return (
           <ToastItemContext.Provider key={toast.id} value={itemContextValue}>
-            {renderItem({ toast, index, handleClose })}
+            {renderItem ? (
+              renderItem({ toast, index, handleClose })
+            ) : (
+              <parts.Item toast={toast} index={index}>
+                <DefaultToastContent parts={parts} />
+              </parts.Item>
+            )}
           </ToastItemContext.Provider>
         )
       })}
@@ -770,65 +691,54 @@ function ToastList({ renderItem }: ToastListProps) {
  * DefaultToastContent - default rendering for toast items
  * -----------------------------------------------------------------------------------------------*/
 
-function DefaultToastContent({ toast }: { toast: ToastT }) {
+function DefaultToastContent({ parts }: { parts: ToastParts }) {
   const ctx = useToastContext('Toast.Item')
-  const { handleClose } = useToastItemContext()
-  const toastType = toast.type ?? 'default'
-  const dismissible = toast.dismissible !== false
+  const { toast, handleClose } = useToastItem()
 
-  const title = typeof toast.title === 'function' ? toast.title() : toast.title
-  const description =
-    typeof toast.description === 'function' ? toast.description() : toast.description
+  function contentText(Part: ToastParts['Title'], content: ToastT['title']) {
+    const text = typeof content === 'function' ? content() : content
+    return text ? <Part>{text}</Part> : null
+  }
 
+  function actionButton(kind: 'action' | 'cancel') {
+    const action = toast[kind]
+    if (!action) return null
+    return (
+      <parts.Action
+        {...parts[kind]?.button}
+        onPress={(event: any) => {
+          action.onClick?.(event)
+          if (kind === 'cancel' || !event.defaultPrevented) handleClose()
+        }}
+      >
+        <SizableText size="2" flexShrink={1} {...parts[kind]?.label}>
+          {action.label}
+        </SizableText>
+      </parts.Action>
+    )
+  }
+
+  const direction = ctx.accessibleLayout ? 'column' : 'row'
   return (
     <XStack
-      flexDirection={ctx.accessibleLayout ? 'column' : 'row'}
+      flexDirection={direction}
       alignItems={ctx.accessibleLayout ? 'stretch' : 'flex-start'}
       gap="3"
     >
       <ToastIcon />
-
       <YStack flex={ctx.accessibleLayout ? undefined : 1} minWidth={0} gap="1">
-        {title && <ToastTitle>{title}</ToastTitle>}
-        {description && <ToastDescription>{description}</ToastDescription>}
-
+        {contentText(parts.Title, toast.title)}
+        {contentText(parts.Description, toast.description)}
         {(toast.action || toast.cancel) && (
-          <XStack
-            flexDirection={ctx.accessibleLayout ? 'column' : 'row'}
-            gap="2"
-            marginTop="2"
-          >
-            {toast.cancel && (
-              <ToastActionFrame
-                onPress={(e: any) => {
-                  toast.cancel?.onClick?.(e)
-                  handleClose()
-                }}
-              >
-                <SizableText size="2" flexShrink={1}>
-                  {toast.cancel.label}
-                </SizableText>
-              </ToastActionFrame>
-            )}
-            {toast.action && (
-              <ToastActionFrame
-                onPress={(e: any) => {
-                  toast.action?.onClick?.(e)
-                  if (!(e as any).defaultPrevented) {
-                    handleClose()
-                  }
-                }}
-              >
-                <SizableText size="2" flexShrink={1}>
-                  {toast.action.label}
-                </SizableText>
-              </ToastActionFrame>
-            )}
+          <XStack flexDirection={direction} gap="2" marginTop="2">
+            {actionButton('cancel')}
+            {actionButton('action')}
           </XStack>
         )}
       </YStack>
-
-      {ctx.closeButton && dismissible && <ToastClose alignSelf="flex-start" />}
+      {ctx.closeButton && toast.dismissible !== false && (
+        <parts.Close alignSelf="flex-start" />
+      )}
     </XStack>
   )
 }
@@ -926,11 +836,6 @@ const ToastItemInner = createStyledHOC(
     // but the exiting toast should stay at its pre-removal position
     const swipeExitYRef = React.useRef<number | null>(null)
 
-    const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
-    const closeTimerStartRef = React.useRef(0)
-    const lastPauseTimeRef = React.useRef(0)
-    const remainingTimeRef = React.useRef(toast.duration ?? ctx.duration)
-
     const isFront = index === 0
     const isVisible = index < ctx.visibleToasts
     const toastType = toast.type ?? 'default'
@@ -938,59 +843,54 @@ const ToastItemInner = createStyledHOC(
     const dismissible = toast.dismissible !== false
     const duration = toast.duration ?? ctx.duration
 
-    const [yPosition] = ctx.position.split('-') as ['top' | 'bottom', string]
-    const isTop = yPosition === 'top'
+    const isTop = ctx.position.startsWith('top')
+    const timer = React.useRef<{
+      id?: ReturnType<typeof setTimeout>
+      deadline?: number
+      remaining: number
+    }>({ remaining: duration }).current
 
     // Expanded accessibility text needs the measured height on either platform.
     const measureExpanded = isWeb || ctx.accessibleLayout
-    const expandedOffset = measureExpanded
-      ? (() => {
-          let totalHeight = 0
-          let activeCount = 0
-          for (let i = 0; i < index; i++) {
-            const toastId = ctx.toasts[i]?.id
-            if (toastId == null) continue
-            const h = ctx.heights[toastId]
-            if (h === 0) continue
-            totalHeight += h ?? ctx.toastHeight
-            activeCount++
-          }
-          return totalHeight + activeCount * ctx.gap
-        })()
-      : index * (ctx.toastHeight + ctx.gap)
+    let expandedOffset = 0
+    if (measureExpanded) {
+      for (let i = 0; i < index && i < ctx.toasts.length; i++) {
+        const height = ctx.heights[ctx.toasts[i].id]
+        if (height !== 0) expandedOffset += (height ?? ctx.toastHeight) + ctx.gap
+      }
+    } else {
+      expandedOffset = index * (ctx.toastHeight + ctx.gap)
+    }
 
-    // Refs for stable access in callbacks — avoids putting expandedOffset/expanded
-    // in deps which would cause timer restarts on every height measurement
-    const expandedOffsetRef = React.useRef(expandedOffset)
-    expandedOffsetRef.current = expandedOffset
-    const isExpandedRef = React.useRef(ctx.expanded)
-    isExpandedRef.current = ctx.expanded
+    const stackDirection = isTop ? 1 : -1
+    const currentY = stackDirection * (ctx.expanded ? expandedOffset : ctx.gap * index)
+    const markRemoved = useEvent(() => {
+      setRemoved(true)
+      if (ctx.expanded) setOffsetBeforeRemove(expandedOffset)
+    })
 
     // timer — no height-zeroing needed here because auto-dismiss only fires
     // when not expanded/interacting (timer is paused during hover)
     const startTimer = React.useCallback(() => {
       if (duration === Number.POSITIVE_INFINITY || toastType === 'loading') return
-      closeTimerStartRef.current = Date.now()
-      closeTimerRef.current = setTimeout(() => {
+      timer.deadline = Date.now() + timer.remaining
+      timer.id = setTimeout(() => {
         toast.onAutoClose?.(toast)
         setRemoved(true)
-      }, remainingTimeRef.current)
-    }, [duration, toastType, toast])
+      }, timer.remaining)
+    }, [duration, toastType, toast, timer])
 
     const pauseTimer = useEvent(() => {
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current)
+      clearTimeout(timer.id)
+      if (timer.deadline !== undefined) {
+        timer.remaining = Math.max(0, timer.deadline - Date.now())
+        timer.deadline = undefined
       }
-      if (lastPauseTimeRef.current < closeTimerStartRef.current) {
-        const elapsed = Date.now() - closeTimerStartRef.current
-        remainingTimeRef.current = Math.max(0, remainingTimeRef.current - elapsed)
-      }
-      lastPauseTimeRef.current = Date.now()
     })
 
     const resumeTimer = useEvent(() => {
       if (ctx.expanded || ctx.interacting) return
-      remainingTimeRef.current = duration
+      timer.remaining = duration
       startTimer()
     })
 
@@ -1006,17 +906,15 @@ const ToastItemInner = createStyledHOC(
         setRemoved(false)
         return
       }
-      setRemoved(true)
-      if (isExpandedRef.current) {
-        setOffsetBeforeRemove(expandedOffsetRef.current)
-      }
-    }, [toast.delete, toast])
+      markRemoved()
+    }, [toast.delete, toast, markRemoved])
 
+    const { removeToast, removeToastHeight } = ctx
     React.useEffect(() => {
       if (!removed || swipeOut) return
-      const timer = setTimeout(() => ctx.removeToast(toast), TIME_BEFORE_UNMOUNT)
-      return () => clearTimeout(timer)
-    }, [removed, swipeOut, toast, ctx.removeToast])
+      const timeout = setTimeout(() => removeToast(toast), TIME_BEFORE_UNMOUNT)
+      return () => clearTimeout(timeout)
+    }, [removed, swipeOut, toast, removeToast])
 
     React.useEffect(() => {
       // all toasts have independent timers (same as Sonner)
@@ -1027,14 +925,14 @@ const ToastItemInner = createStyledHOC(
         startTimer()
       }
       return () => {
-        if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+        clearTimeout(timer.id)
       }
-    }, [ctx.expanded, ctx.interacting, startTimer])
+    }, [ctx.expanded, ctx.interacting, startTimer, pauseTimer, timer])
 
     // reset remaining time when duration changes
     React.useEffect(() => {
-      remainingTimeRef.current = duration
-    }, [duration])
+      timer.remaining = duration
+    }, [duration, timer])
 
     // animations
     const {
@@ -1062,24 +960,12 @@ const ToastItemInner = createStyledHOC(
         toast.onDismiss?.(toast)
         // freeze stackY at swipe time — after removeToast, context re-renders
         // recalculate expandedOffset with the wrong toast array
-        swipeExitYRef.current = isExpandedRef.current
-          ? isTop
-            ? expandedOffsetRef.current
-            : -expandedOffsetRef.current
-          : isFront
-            ? 0
-            : isTop
-              ? ctx.gap * index
-              : -ctx.gap * index
+        swipeExitYRef.current = currentY
         setRemoved(true)
         ctx.removeToast(toast)
         animateOut(exitDirection, velocity)
       },
-      onCancel: () => {
-        springBack(() => {
-          resumeTimer()
-        })
-      },
+      onCancel: () => springBack(resumeTimer),
     })
 
     // Only the front card has its natural height while the stack is collapsed.
@@ -1096,85 +982,57 @@ const ToastItemInner = createStyledHOC(
 
     // remove height on unmount
     React.useEffect(() => {
-      return () => {
-        ctx.removeToastHeight(toast.id)
-      }
-    }, [toast.id, ctx.removeToastHeight])
+      return () => removeToastHeight(toast.id)
+    }, [toast.id, removeToastHeight])
 
-    const handleClose = React.useCallback(() => {
+    const handleClose = useEvent(() => {
       if (!dismissible) return
       ctx.triggerDismissCooldown()
       toast.onDismiss?.(toast)
-      setRemoved(true)
-      if (isExpandedRef.current) {
-        setOffsetBeforeRemove(expandedOffsetRef.current)
-      }
-    }, [dismissible, toast, ctx.triggerDismissCooldown])
+      markRemoved()
+    })
 
     const itemContextValue = React.useMemo<ToastItemContextValue>(
       () => ({ toast, handleClose }),
       [toast, handleClose]
     )
 
-    // front toast height for collapsed stacking
-    let frontToastHeight = -1
-    for (const t of ctx.toasts) {
-      const h = ctx.heights[t.id]
-      if (h != null && h > 0) {
-        frontToastHeight = h
-        break
-      }
-    }
-
+    const frontToast = ctx.toasts.find(({ id }) => ctx.heights[id] > 0)
     const stackScale = !ctx.expanded && !isFront ? 1 - index * 0.05 : 1
 
     // When removed, freeze Y at the saved offset so the exiting toast doesn't jump
     // as other toasts rebalance (Sonner: --offset uses offsetBeforeRemove when removed)
-    const activeExpandedOffset = removed ? offsetBeforeRemove : expandedOffset
+    const stackY =
+      ctx.expanded && removed ? stackDirection * offsetBeforeRemove : currentY
 
-    const stackY = ctx.expanded
-      ? isTop
-        ? activeExpandedOffset
-        : -activeExpandedOffset
-      : isFront
-        ? 0
-        : isTop
-          ? ctx.gap * index
-          : -ctx.gap * index
-
-    const computedOpacity = removed && !swipeOut ? 0 : index >= ctx.visibleToasts ? 0 : 1
+    const computedOpacity = !isVisible || (removed && !swipeOut) ? 0 : 1
     const computedZIndex = removed ? 0 : ctx.visibleToasts - index + 1
     // collapsed, the cards behind the front toast take its height, so a taller
     // toast never hangs out below the stack. web also pins the measured height
     // while expanded for smooth expand/collapse transitions
     const collapsedHeight =
-      !isFront && frontToastHeight > 0 ? frontToastHeight : undefined
+      !isFront && frontToast ? ctx.heights[frontToast.id] : undefined
     const computedHeight = ctx.expanded
       ? isWeb && !ctx.accessibleLayout
         ? ctx.heights[toast.id] || undefined
         : undefined
       : collapsedHeight
-    const computedPointerEvents = index >= ctx.visibleToasts ? 'none' : 'auto'
+    const computedPointerEvents = isVisible ? 'auto' : 'none'
 
     // gap filler for hover stability
     const gapFillerHeight = ctx.expanded ? ctx.gap + 1 : 0
 
-    // data attributes
-    const dataAttributes = {
-      'data-mounted': mounted ? 'true' : 'false',
-      'data-removed': removed ? 'true' : 'false',
-      'data-swipe-out': swipeOut ? 'true' : 'false',
-      'data-visible': isVisible ? 'true' : 'false',
-      'data-front': isFront ? 'true' : 'false',
-      'data-index': String(index),
-      'data-type': toastType,
-      'data-expanded': ctx.expanded ? 'true' : 'false',
-    }
-
     return (
       <ToastPositionWrapper
         testID={rest.testID}
-        {...dataAttributes}
+        data-mounted={String(mounted)}
+        data-removed={String(removed)}
+        data-swipe-out={String(swipeOut)}
+        data-visible={String(isVisible)}
+        data-front={String(isFront)}
+        data-index={String(index)}
+        data-type={toastType}
+        data-expanded={String(ctx.expanded)}
         transition={
           isDragging || ctx.reducedMotion
             ? undefined
@@ -1215,7 +1073,6 @@ const ToastItemInner = createStyledHOC(
         >
           <ToastItemFrame
             ref={ref}
-            data-ax-reflow={(isWeb && ctx.accessibleLayout) || undefined}
             role={toastType === 'error' ? 'alert' : 'status'}
             {...(isWeb
               ? { 'aria-live': liveRegion }
@@ -1246,7 +1103,7 @@ const ToastItemInner = createStyledHOC(
             {...rest}
           >
             {/* gap filler to prevent hover flicker */}
-            {ctx.expanded && gapFillerHeight > 0 && (
+            {gapFillerHeight > 0 && (
               <View
                 position="absolute"
                 left={0}
@@ -1290,15 +1147,7 @@ const ToastDescription = styled(SizableText, {
  * -----------------------------------------------------------------------------------------------*/
 
 const ToastClose = createStyledHOC(ToastCloseFrame, function ToastClose(props, ref) {
-  // try to get handleClose from context, but allow manual override
-  let handleClose: (() => void) | undefined
-  try {
-    const itemCtx = useToastItemContext()
-    handleClose = itemCtx.handleClose
-  } catch {
-    // not inside a Toast.Item context, require manual onPress
-  }
-
+  const item = React.useContext(ToastItemContext)
   const ctx = useToastContext('Toast.Close')
   const messages = useMessages()
 
@@ -1306,7 +1155,7 @@ const ToastClose = createStyledHOC(ToastCloseFrame, function ToastClose(props, r
     <ToastCloseFrame
       ref={ref}
       aria-label={messages['toast.close']}
-      onPress={handleClose}
+      onPress={item?.handleClose}
       {...props}
     >
       {props.children ?? ctx.icons?.close ?? <DefaultCloseIcon />}
@@ -1326,34 +1175,14 @@ const ToastAction = createStyledHOC(ToastActionFrame, function ToastAction(props
  * ToastIcon - renders icon based on toast type
  * -----------------------------------------------------------------------------------------------*/
 
-function ToastIcon(props: { children?: React.ReactNode }) {
+function ToastIcon(_props: { children?: React.ReactNode }) {
   const ctx = useToastContext('Toast.Icon')
-  let toast: ToastT | undefined
-
-  try {
-    const itemCtx = useToastItemContext()
-    toast = itemCtx.toast
-  } catch {
-    // not inside a Toast.Item context
-    return null
-  }
-
+  const toast = React.useContext(ToastItemContext)?.toast
   if (!toast) return null
 
-  // if custom icon provided on toast, use it
-  if (toast.icon !== undefined) {
-    return (
-      <View flexShrink={0} marginTop="0-5">
-        {toast.icon}
-      </View>
-    )
-  }
-
-  const toastType = toast.type ?? 'default'
-
-  // only show icons if explicitly provided via icons prop (no built-in defaults)
-  const icon = ctx.icons?.[toastType] ?? null
-  if (!icon) return null
+  const icon =
+    toast.icon === undefined ? ctx.icons?.[toast.type ?? 'default'] : toast.icon
+  if (toast.icon === undefined && !icon) return null
 
   return (
     <View flexShrink={0} marginTop="0-5">
@@ -1375,14 +1204,6 @@ export function useToasts() {
     closeButton: ctx.closeButton,
     accessibleLayout: ctx.accessibleLayout,
   }
-}
-
-/* -------------------------------------------------------------------------------------------------
- * useToastItem hook for accessing current toast in custom content
- * -----------------------------------------------------------------------------------------------*/
-
-export function useToastItem() {
-  return useToastItemContext()
 }
 
 /* -------------------------------------------------------------------------------------------------

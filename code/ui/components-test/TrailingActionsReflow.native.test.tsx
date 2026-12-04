@@ -3,7 +3,8 @@ import { createThestralUI, ThestralUIProvider } from '@thestralui/core'
 import { pressEvent } from '@thestralui/fake-react-native/pressEvent'
 import { Menu } from '@thestralui/menu'
 import { Toast as UnstyledToast } from '@thestralui/toast'
-import { createContext, useContext, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
+import { createRequire } from 'node:module'
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer'
 import {
   Adapt,
@@ -22,40 +23,74 @@ import { afterEach, expect, test, vi } from 'vitest'
 // iOS multipliers from React Native's RCTFontSizeMultiplier.
 const ax5 = 3.571
 const axScales = [1.786, 2.143, 2.643, 3.143, ax5]
-const fontScale = createContext(1)
-vi.mock('react-native', async (load) => {
-  const rn = await load<typeof import('react-native')>()
-  return {
-    ...rn,
-    useWindowDimensions: () => ({
-      width: 320,
-      height: 800,
-      scale: 2,
-      fontScale: useContext(fontScale),
-    }),
-  }
-})
-
 const config = createThestralUI(defaultConfig)
 let tree: TestRenderer.ReactTestRenderer
 
 afterEach(async () => {
   await act(async () => tree?.unmount())
+  vi.restoreAllMocks()
 })
 
+function watchDimensions() {
+  // The native core test bundle loads its platform host through CommonJS.
+  const { Dimensions } = createRequire(import.meta.url)(
+    '@thestralui/fake-react-native'
+  ) as typeof import('react-native')
+  const window = { width: 320, height: 800, scale: 2, fontScale: 1 }
+  const listeners = new Set<Parameters<typeof Dimensions.addEventListener>[1]>()
+  vi.spyOn(Dimensions, 'get').mockImplementation(() => window)
+  vi.spyOn(Dimensions, 'addEventListener').mockImplementation((_type, listener) => {
+    listeners.add(listener)
+    return { remove: () => listeners.delete(listener) }
+  })
+  return {
+    listeners,
+    setScale: (scale: number) =>
+      act(async () => {
+        window.fontScale = scale
+        for (const listener of listeners) listener({ window, screen: window })
+      }),
+  }
+}
+
 async function mount(children: ReactElement) {
-  const screen = (scale: number) => (
-    <fontScale.Provider value={scale}>
+  const { setScale } = watchDimensions()
+  await act(async () => {
+    tree = TestRenderer.create(
       <ThestralUIProvider config={config} defaultTheme="light">
         {children}
       </ThestralUIProvider>
-    </fontScale.Provider>
+    )
+  })
+  return setScale
+}
+
+test('independent providers share the platform listener and release it after the last unmount', async () => {
+  const { listeners, setScale } = watchDimensions()
+  const provider = (id: string) => (
+    <ThestralUIProvider key={id} config={config} defaultTheme="light">
+      <Card.Footer testID={id} />
+    </ThestralUIProvider>
   )
   await act(async () => {
-    tree = TestRenderer.create(screen(1))
+    tree = TestRenderer.create(
+      <>
+        {provider('first')}
+        {provider('second')}
+      </>
+    )
   })
-  return (scale: number) => act(async () => tree.update(screen(scale)))
-}
+  expect(listeners.size).toBe(1)
+  await setScale(ax5)
+  expect(style(host('first')).flexDirection).toBe('column')
+  expect(style(host('second')).flexDirection).toBe('column')
+  await act(async () => tree.update(<>{provider('second')}</>))
+  expect(listeners.size).toBe(1)
+  await setScale(1)
+  expect(style(host('second')).flexDirection).toBe('row')
+  await act(async () => tree.unmount())
+  expect(listeners.size).toBe(0)
+})
 
 function host(id: string) {
   return tree.root.find(
