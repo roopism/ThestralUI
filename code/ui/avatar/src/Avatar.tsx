@@ -58,7 +58,6 @@ const AvatarImage = createRefComponent<ThestralUIElement, AvatarImageProps>(
       ...imageProps
     } = props
     const context = useAvatarContext(IMAGE_NAME, __scopeAvatar)
-    const [status, setStatus] = React.useState<ImageLoadingStatus>('idle')
 
     // Support both `src` (web) and `source` (RN) props
     const imageSource =
@@ -70,14 +69,23 @@ const AvatarImage = createRefComponent<ThestralUIElement, AvatarImageProps>(
         ? undefined
         : imageSource
 
-    React.useEffect(() => {
-      // If src is falsy, immediately set error status so fallback renders
-      if (!resolvedSrc) {
-        setStatus('error')
-      } else {
-        setStatus('idle')
-      }
-    }, [resolvedSrc])
+    const initialStatus = resolvedSrc ? 'idle' : 'error'
+    const [image, setImage] = React.useState<{
+      source: typeof resolvedSrc
+      status: ImageLoadingStatus
+    }>(() => ({ source: resolvedSrc, status: initialStatus }))
+
+    // Reset as the source changes. Cached images can load before passive effects run.
+    if (image.source !== resolvedSrc) {
+      setImage({ source: resolvedSrc, status: initialStatus })
+    }
+
+    const { status } = image
+    function finish(status: 'loaded' | 'error') {
+      setImage((current) =>
+        current.source === resolvedSrc ? { source: resolvedSrc, status } : current
+      )
+    }
 
     React.useEffect(() => {
       onLoadingStatusChange(status)
@@ -113,15 +121,8 @@ const AvatarImage = createRefComponent<ThestralUIElement, AvatarImageProps>(
           ref={forwardedRef}
           // @ts-ignore
           src={resolvedSrc}
-          // onLoadStart={() => {
-          //   // setStatus('loading')
-          // }}
-          onError={() => {
-            setStatus('error')
-          }}
-          onLoad={() => {
-            setStatus('loaded')
-          }}
+          onError={() => finish('error')}
+          onLoad={() => finish('loaded')}
         />
       </YStack>
     )

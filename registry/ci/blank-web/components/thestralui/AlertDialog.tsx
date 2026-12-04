@@ -16,6 +16,8 @@ export const AlertDialogOverlay = styled(UiAlertDialog.Overlay, {
 export const AlertDialogContent = styled(UiAlertDialog.Content, {
   displayName: 'AlertDialogContent',
   ...dialogContentStyles,
+  maxWidth: '90%',
+  gap: '2',
 })
 
 const AlertDialogRoot = createRefComponent<

@@ -2,13 +2,14 @@
 
 // Styled ToggleGroup = the unstyled @thestralui/ui ToggleGroup behavior + the
 // default v2-look skin on its Item (theme palette, border, hover/press/focus
-// color styling, the default active appearance) and the size table: a square
-// hit target, the control height plus the skin's 1px border.
+// color styling, the default active appearance) and the size table: a minimum
+// hit target that can grow with its label.
 // Single skin definition; the shadcn registry item is generated from this file.
 import {
   type ComponentSize,
   createRefComponent,
   type GetProps,
+  isWeb,
   styled,
   type ThestralUIElement,
   withStaticProperties,
@@ -31,6 +32,7 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   borderColor:
     'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
   borderWidth: 1,
+  paddingInline: '2',
   outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineWidth: 'focus-visible:2px',
   outlineStyle: 'focus-visible:solid',
@@ -42,9 +44,14 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
         const size = value === true ? 'md' : value
         const dimension = toggleGroupItemSize[size]
         const borderRadius = size === 'xs' ? 'sm' : size === 'xl' ? 'lg' : 'md'
-        return largeText
-          ? { minWidth: dimension, minHeight: dimension, maxWidth: '100%', borderRadius }
-          : { width: dimension, height: dimension, borderRadius }
+        if (!isWeb && !largeText)
+          return { width: dimension, height: dimension, borderRadius }
+        return {
+          minWidth: dimension,
+          minHeight: dimension,
+          borderRadius,
+          ...(largeText && { maxWidth: '100%' }),
+        }
       }
     ),
   } as const,

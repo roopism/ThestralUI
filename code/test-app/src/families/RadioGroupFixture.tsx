@@ -14,7 +14,7 @@ export function RadioGroupFixture() {
           </XStack>
         ))}
       </RadioGroup>
-      <RadioBehavior aria-label="Unstyled interval" defaultValue="day">
+      <RadioBehavior gap="2" aria-label="Unstyled interval" defaultValue="day">
         {['day', 'night'].map((name) => (
           <RadioBehavior.Item
             key={name}

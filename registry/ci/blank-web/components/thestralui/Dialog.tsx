@@ -38,6 +38,8 @@ export const DialogOverlay = styled(UiDialog.Overlay, {
 export const DialogContent = styled(UiDialog.Content, {
   displayName: 'DialogContent',
   ...dialogContentStyles,
+  maxWidth: '90%',
+  gap: '2',
 })
 
 // `withStaticProperties` assigns onto the component it is given, so composing the

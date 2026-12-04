@@ -6,7 +6,7 @@ export function PopoverFixture() {
       <Popover.Trigger asChild>
         <Button>Open editor</Button>
       </Popover.Trigger>
-      <Popover.Content>
+      <Popover.Content gap="2">
         <Popover.Arrow />
         <Label htmlFor="popover-note">Note</Label>
         <Input id="popover-note" />

@@ -6,6 +6,7 @@ import { getDefaultThestralUIConfig } from '@thestralui/config-default'
 import { View, ThestralUIProvider, createThestralUI, styled } from '@thestralui/core'
 import type { RenderResult } from '@testing-library/react'
 import { render } from '@testing-library/react'
+import { createRef } from 'react'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 const conf = createThestralUI(getDefaultThestralUIConfig())
@@ -65,8 +66,10 @@ describe('Button root text styling', () => {
 
 describe('Button basic functionality', () => {
   it('should render a button element', () => {
-    const { getByRole } = render(<ButtonTest>Click me</ButtonTest>)
+    const ref = createRef<React.ComponentRef<typeof Button>>()
+    const { getByRole } = render(<ButtonTest ref={ref}>Click me</ButtonTest>)
     expect(getByRole(BUTTON_ROLE)).toBeTruthy()
+    expect(ref.current).toBe(getByRole(BUTTON_ROLE))
   })
 
   it('should display button text', () => {

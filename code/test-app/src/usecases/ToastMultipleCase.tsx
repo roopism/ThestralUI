@@ -5,15 +5,22 @@ import {
   Info,
   LoaderCircle,
 } from '@thestralui/local-icons'
+import { useState, type ReactNode } from 'react'
 import {
+  Button,
+  H4,
+  ScrollView,
+  Separator,
+  Text,
+  Theme,
   Toast,
   toast,
   useToastItem,
   type ToastPosition,
   type ToastT,
-} from '@thestralui/toast'
-import { useState, type ReactNode } from 'react'
-import { Button, H4, Separator, Text, XStack, YStack } from 'thestralui'
+  XStack,
+  YStack,
+} from 'thestralui'
 
 const corners: ToastPosition[] = [
   'top-left',
@@ -25,10 +32,26 @@ const corners: ToastPosition[] = [
 ]
 
 const icons = {
-  info: <Info color="blue-600" size={18} />,
-  warning: <AlertTriangle color="yellow-600" size={18} />,
-  error: <CircleX color="red-600" size={18} />,
-  success: <CircleCheck color="green-600" size={18} />,
+  info: (
+    <Theme name="blue">
+      <Info color="color" size={18} />
+    </Theme>
+  ),
+  warning: (
+    <Theme name="yellow">
+      <AlertTriangle color="color" size={18} />
+    </Theme>
+  ),
+  error: (
+    <Theme name="red">
+      <CircleX color="color" size={18} />
+    </Theme>
+  ),
+  success: (
+    <Theme name="green">
+      <CircleCheck color="color" size={18} />
+    </Theme>
+  ),
   loading: <LoaderCircle color="color-11" size={18} />,
 }
 
@@ -223,6 +246,29 @@ function Notification({ closeButton }: { closeButton: boolean }) {
   )
 }
 
+function SelectionButton({
+  pressed,
+  size,
+  onPress,
+  children,
+}: {
+  pressed: boolean
+  size?: 'sm'
+  onPress: () => void
+  children: ReactNode
+}) {
+  return (
+    <Button
+      size={size}
+      aria-pressed={pressed}
+      theme={pressed ? 'inverse' : undefined}
+      onPress={onPress}
+    >
+      {children}
+    </Button>
+  )
+}
+
 export function ToastMultipleCase() {
   const [position, move] = useState<ToastPosition>('bottom-right')
   const [showClose, toggleClose] = useState(true)
@@ -244,53 +290,64 @@ export function ToastMultipleCase() {
       expand={expanded}
       closeButton={showClose}
     >
-      <YStack gap="4" padding="4">
-        <H4>Toast List - Composable v2 API</H4>
-        <Text fontWeight="600">Position</Text>
-        <XStack gap="2" flexWrap="wrap">
-          {corners.map((corner) => (
-            <Button
-              key={corner}
-              size="sm"
-              aria-pressed={corner === position}
-              backgroundColor={corner === position ? 'color-8' : undefined}
-              onPress={() => move(corner)}
-            >
-              {corner}
-            </Button>
-          ))}
-        </XStack>
-        <XStack gap="2" flexWrap="wrap">
-          {options.map(({ label, enabled, set }) => (
-            <Button
-              key={label}
-              aria-pressed={enabled}
-              backgroundColor={enabled ? 'color-8' : undefined}
-              onPress={() => set(!enabled)}
-            >
-              {label}: {enabled ? 'On' : 'Off'}
-            </Button>
-          ))}
-        </XStack>
-        {examples.map(({ title, controls }) => (
-          <YStack key={title} gap="2">
-            <Separator />
-            <Text fontWeight="600">{title}</Text>
+      <XStack flex={1} flexDirection="max-md:column">
+        <ScrollView flex={1} minWidth={0} minHeight={0}>
+          <YStack gap="4" padding="4">
+            <H4>Toast List - Composable v2 API</H4>
+            <Text fontWeight="600">Position</Text>
             <XStack gap="2" flexWrap="wrap">
-              {controls}
+              {corners.map((corner) => (
+                <SelectionButton
+                  key={corner}
+                  size="sm"
+                  pressed={corner === position}
+                  onPress={() => move(corner)}
+                >
+                  {corner}
+                </SelectionButton>
+              ))}
             </XStack>
+            <XStack gap="2" flexWrap="wrap">
+              {options.map(({ label, enabled, set }) => (
+                <SelectionButton
+                  key={label}
+                  pressed={enabled}
+                  onPress={() => set(!enabled)}
+                >
+                  {label}: {enabled ? 'On' : 'Off'}
+                </SelectionButton>
+              ))}
+            </XStack>
+            {examples.map(({ title, controls }) => (
+              <YStack key={title} gap="2">
+                <Separator />
+                <Text fontWeight="600">{title}</Text>
+                <XStack gap="2" flexWrap="wrap">
+                  {controls}
+                </XStack>
+              </YStack>
+            ))}
           </YStack>
-        ))}
-      </YStack>
-      <Toast.Viewport>
-        <Toast.List
-          renderItem={({ toast: item, index }) => (
-            <Toast.Item index={index} toast={item} testID={`toast-item-${index}`}>
-              <Notification closeButton={showClose} />
-            </Toast.Item>
-          )}
-        />
-      </Toast.Viewport>
+        </ScrollView>
+        <YStack
+          position="relative"
+          width="50% max-md:100%"
+          height="100% max-md:35%"
+          backgroundColor="background"
+          borderColor="border-color"
+          borderWidth={1}
+        >
+          <Toast.Viewport portalToRoot={false} position="absolute" maxWidth="85%">
+            <Toast.List
+              renderItem={({ toast: item, index }) => (
+                <Toast.Item index={index} toast={item} testID={`toast-item-${index}`}>
+                  <Notification closeButton={showClose} />
+                </Toast.Item>
+              )}
+            />
+          </Toast.Viewport>
+        </YStack>
+      </XStack>
     </Toast>
   )
 }
