@@ -49,6 +49,9 @@
       "path": "../ui/sheet"
     },
     {
+      "path": "../ui/skeleton"
+    },
+    {
       "path": "../ui/slider"
     },
     {

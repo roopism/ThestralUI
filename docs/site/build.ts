@@ -18,10 +18,13 @@ export async function buildSite(output = join(site, 'dist')) {
       readReferences(),
       build({
         absWorkingDir: site,
-        entryPoints: examples.map(({ id }) => ({
-          in: 'example:' + id,
-          out: 'examples/' + id,
-        })),
+        entryPoints: [
+          ...examples.map(({ id }) => ({
+            in: 'example:' + id,
+            out: 'examples/' + id,
+          })),
+          { in: 'skeleton-demo.ts', out: 'reference/skeleton' },
+        ],
         outdir: assets,
         chunkNames: 'shared/[name]-[hash]',
         bundle: true,
@@ -78,7 +81,7 @@ export async function buildSite(output = join(site, 'dist')) {
     await rm(output, { recursive: true, force: true })
     await rename(stage, output)
     console.info(
-      `Built ${pages.size} static pages (${references.length} references, ${examples.length} live examples) in ${relative(join(site, '../..'), output)}. Internal links verified.`
+      `Built ${pages.size} static pages (${references.length} references, ${examples.length} catalog examples) in ${relative(join(site, '../..'), output)}. Internal links verified.`
     )
   } finally {
     await rm(stage, { recursive: true, force: true })

@@ -71,6 +71,7 @@
     "@thestralui/roving-focus": "workspace:*",
     "@thestralui/select": "workspace:*",
     "@thestralui/sheet": "workspace:*",
+    "@thestralui/skeleton": "workspace:*",
     "@thestralui/slider": "workspace:*",
     "@thestralui/stacks": "workspace:*",
     "@thestralui/switch": "workspace:*",

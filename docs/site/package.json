@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@thestralui/config": "workspace:*",
+    "@thestralui/demos": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "thestralui": "workspace:*"

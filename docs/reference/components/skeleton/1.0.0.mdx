@@ -1,0 +1,59 @@
+---
+title: Skeleton
+description: Reserve space for content while it loads on web, iOS and Android.
+name: skeleton
+component: Skeleton
+package: skeleton
+demoName: Skeleton
+---
+
+## Live example
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to try the loading placeholder.</noscript>
+  </div>
+</div>
+
+<script type="module" src="/assets/reference/skeleton.js"></script>
+
+## Usage
+
+Import `Skeleton` from the private workspace package `@thestralui/skeleton`. Replace the placeholder with the content when the request completes.
+
+```tsx
+import { Skeleton } from '@thestralui/skeleton'
+import { Paragraph } from 'thestralui'
+
+export function ArticleSummary({ summary }: { summary?: string }) {
+  return summary === undefined ? (
+    <Skeleton shape="text" lines={3} size="4" aria-label="Loading article summary" />
+  ) : (
+    <Paragraph>{summary}</Paragraph>
+  )
+}
+```
+
+## Shapes and sizing
+
+| Prop | Default | Behavior |
+| --- | --- | --- |
+| `shape` | `"rect"` | Use `"circle"` for an avatar, `"rect"` for a block, or `"text"` for one or more lines. |
+| `size` | `"4"` | Sets the circle diameter, rectangle height, or height of each text line. Pass a named size, a size token, or a numeric dimension. |
+| `lines` | `1` | Sets the number of rows for `"text"`. With multiple rows, the last one fills 70% of the width and aligns with the reading edge. |
+| `dir` | `DirectionProvider`, then `"ltr"` | Set `"ltr"` or `"rtl"` to override the reading direction. The shimmer follows this direction. |
+
+The named sizes `"xs"`, `"sm"`, `"md"`, `"lg"`, and `"xl"` map to the `"2"`, `"3"`, `"4"`, `"6"`, and `"8"` size tokens respectively. Rectangles and text use the available width by default. Use a width prop to match the content you expect.
+
+```tsx
+<Skeleton shape="circle" size="10" aria-label="Loading profile picture" />
+<Skeleton shape="rect" width="75%" size="12" aria-label="Loading cover photo" />
+```
+
+## Theme and motion
+
+The surface and highlight take their colors from the active theme, including dark and nested themes. A configured animation driver moves the highlight across the surface. Reduce Motion keeps the placeholder still and responds to changes while it is visible.
+
+## Accessibility
+
+Give the placeholder a name that identifies the pending content. Use `aria-label` or `accessibilityLabel` on every platform. On the web, Skeleton exposes one indeterminate progress bar with `aria-busy="true"`. On iOS and Android it exposes the progress bar role and a busy accessibility state. The individual text rows and animated highlight are decorative.

@@ -800,6 +800,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
       ],
+      "code/kitchen-sink/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
+      ],
       "code/kitchen-sink/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
         "pseudo + variant with pseudo should merge",
@@ -1194,6 +1197,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > short content: sheet renders with non-zero height (not collapsed)",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
+      ],
+      "code/kitchen-sink/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
       ],
       "code/kitchen-sink/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
@@ -1590,6 +1596,9 @@
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: close button dismisses sheet",
         "Sheet.ScrollView inside snapPointsMode=\"fit\" > tall content: scrollview is capped at viewport and scrolls"
       ],
+      "code/kitchen-sink/tests/Skeleton.animated.test.tsx": [
+        "text lines sweep across the surface and follow live motion preferences"
+      ],
       "code/kitchen-sink/tests/StyledButtonVariantPseudoMerge.animated.test.tsx": [
         "animation + pseudo + variant with pseudo should merge",
         "pseudo + variant with pseudo should merge",
@@ -1814,6 +1823,7 @@
         "SeparatorDemo renders without errors",
         "ShapesDemo renders without errors",
         "SheetDemo renders without errors",
+        "SkeletonDemo renders without errors",
         "SliderDemo renders without errors",
         "SpinnerDemo renders without errors",
         "StacksDemo renders without errors",
@@ -3268,6 +3278,7 @@
         "SeparatorDemo renders without errors",
         "ShapesDemo renders without errors",
         "SheetDemo renders without errors",
+        "SkeletonDemo renders without errors",
         "SliderDemo renders without errors",
         "SpinnerDemo renders without errors",
         "StacksDemo renders without errors",
@@ -4455,6 +4466,7 @@
         "SeparatorDemo renders without errors",
         "ShapesDemo renders without errors",
         "SheetDemo renders without errors",
+        "SkeletonDemo renders without errors",
         "SliderDemo renders without errors",
         "SpinnerDemo renders without errors",
         "StacksDemo renders without errors",
@@ -5803,6 +5815,8 @@
         "take screenshots for ShapesDemo for size 650x650",
         "take screenshots for SheetDemo for size 1200x630",
         "take screenshots for SheetDemo for size 650x650",
+        "take screenshots for SkeletonDemo for size 1200x630",
+        "take screenshots for SkeletonDemo for size 650x650",
         "take screenshots for SliderDemo for size 1200x630",
         "take screenshots for SliderDemo for size 650x650",
         "take screenshots for SpinnerDemo for size 1200x630",
@@ -11104,6 +11118,7 @@
         "SeparatorDemo renders from the shipped catalog",
         "ShapesDemo renders from the shipped catalog",
         "SheetDemo renders from the shipped catalog",
+        "SkeletonDemo renders from the shipped catalog",
         "SliderDemo renders from the shipped catalog",
         "SpinnerDemo renders from the shipped catalog",
         "StacksDemo renders from the shipped catalog",
@@ -11583,6 +11598,15 @@
       "code/ui/components-test/SheetViewport.web.test.tsx": [
         "retains the largest viewport without measuring layout on each sheet render",
         "the visible viewport follows the larger of layout and inner height without reading layout"
+      ],
+      "code/ui/components-test/Skeleton.native.test.tsx": [
+        "circles and rectangles resolve their dimensions and nested theme colors",
+        "native Reduce Motion removes the shimmer and preserves the loading surface",
+        "native text placeholders form a single accessible, busy progress indicator"
+      ],
+      "code/ui/components-test/Skeleton.web.test.tsx": [
+        "a multiline placeholder exposes one named, busy loading indicator",
+        "the default placeholder announces loading and forwards its host ref"
       ],
       "code/ui/components-test/SkinIsolation.web.test.tsx": [
         "skins still expose the behavior parts they do not restyle",

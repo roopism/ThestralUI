@@ -1,0 +1,146 @@
+import {
+  createStyledHOC,
+  isWeb,
+  styled,
+  useConfiguration,
+  useReducedMotion,
+  View,
+  type GetProps,
+  type SizeTokens,
+} from '@thestralui/core'
+import { useDirection } from '@thestralui/use-direction'
+import { useEffect, useState } from 'react'
+
+const sizeTokens = { xs: '2', sm: '3', md: '4', lg: '6', xl: '8' } as const
+
+type ViewProps = GetProps<typeof View>
+
+type SkeletonOptions = {
+  children?: never
+  /** The outline of the content being loaded. */
+  shape?: 'text' | 'circle' | 'rect'
+  /** Number of placeholder rows for the text shape. */
+  lines?: number
+  /** Row or rectangle height, or the diameter of a circle. */
+  size?: keyof typeof sizeTokens | SizeTokens | number
+  /** Reading direction for the text rows and shimmer. */
+  dir?: 'ltr' | 'rtl'
+}
+
+export type SkeletonProps = ViewProps & SkeletonOptions
+
+const Surface = styled(View, {
+  displayName: 'Skeleton',
+  position: 'relative',
+  overflow: 'hidden',
+  backgroundColor: 'color/12',
+  borderRadius: '2',
+  flexShrink: 0,
+})
+
+const Highlight = styled(View, {
+  displayName: 'SkeletonHighlight',
+  position: 'absolute',
+  alignSelf: 'center',
+  width: '50%',
+  height: '100%',
+  backgroundColor: 'color/16',
+  pointerEvents: 'none',
+})
+
+export const Skeleton = createStyledHOC(
+  Surface,
+  (
+    {
+      shape = 'rect',
+      lines = 1,
+      size = '4',
+      dir,
+      'aria-label': ariaLabel,
+      accessibilityLabel,
+      accessibilityState,
+      ...props
+    }: SkeletonOptions &
+      Pick<ViewProps, 'aria-label' | 'accessibilityLabel' | 'accessibilityState'>,
+    ref
+  ) => {
+    const dimension =
+      typeof size === 'string' && Object.hasOwn(sizeTokens, size)
+        ? sizeTokens[size as keyof typeof sizeTokens]
+        : size
+    const direction = useDirection(dir)
+    const reducedMotion = useReducedMotion()
+    const { animationDriver } = useConfiguration()
+    const moving = !reducedMotion && animationDriver && !animationDriver.isStub
+    const [pass, setPass] = useState(0)
+    useEffect(() => {
+      if (!moving) return
+      // Only start a new sweep here. The driver interpolates each transform.
+      const timer = setInterval(() => setPass((value) => value + 1), 1500)
+      return () => clearInterval(timer)
+    }, [moving])
+
+    const label = ariaLabel ?? accessibilityLabel ?? 'Loading'
+    const accessibility = isWeb
+      ? ({
+          dir: direction,
+          role: 'progressbar',
+          'aria-busy': true,
+          'aria-label': label,
+        } as const)
+      : ({
+          accessible: true,
+          accessibilityLabel: label,
+          accessibilityRole: 'progressbar',
+          accessibilityState: { ...accessibilityState, busy: true },
+        } as const)
+    const highlight = moving ? (
+      <Highlight
+        key={`${direction}-${pass}`}
+        aria-hidden
+        x={direction === 'rtl' ? '-150% enter:150%' : '150% enter:-150%'}
+        transition="transform 1200ms linear"
+      />
+    ) : null
+
+    const count = Number.isFinite(lines) ? Math.max(1, Math.floor(lines)) : 1
+    if (shape === 'text' && count > 1) {
+      return (
+        <View
+          ref={ref}
+          width="100%"
+          gap="2"
+          direction={direction}
+          {...props}
+          {...accessibility}
+        >
+          {Array.from({ length: count }, (_, index) => (
+            <Surface
+              key={index}
+              aria-hidden
+              alignSelf="flex-start"
+              width={index === count - 1 ? '70%' : '100%'}
+              height={dimension}
+            >
+              {highlight}
+            </Surface>
+          ))}
+        </View>
+      )
+    }
+
+    return (
+      <Surface
+        ref={ref}
+        width={shape === 'circle' ? dimension : '100%'}
+        height={dimension}
+        borderRadius={shape === 'circle' ? 100_000 : '2'}
+        direction={direction}
+        {...props}
+        {...accessibility}
+      >
+        {highlight}
+      </Surface>
+    )
+  }
+)
