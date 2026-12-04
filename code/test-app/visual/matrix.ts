@@ -19,6 +19,7 @@ export const families = {
   Chip: 'test=ChipFixture',
   ContextMenu: 'test=ContextMenuFixture',
   Dialog: 'test=DialogFixture',
+  Empty: 'test=EmptyFixture',
   Field: 'test=FieldFixture',
   Forms: 'test=FormsFixture',
   Group: 'test=GroupFixture',

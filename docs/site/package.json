@@ -15,6 +15,7 @@
     "@thestralui/breadcrumbs": "workspace:*",
     "@thestralui/chip": "workspace:*",
     "@thestralui/config": "workspace:*",
+    "@thestralui/empty": "workspace:*",
     "@thestralui/fast-list": "workspace:*",
     "@thestralui/skeleton": "workspace:*",
     "react": "19.3.0",

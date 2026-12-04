@@ -202,3 +202,43 @@ test('breadcrumbs reference opens its overflow and links to the catalog example'
   await expect(page.locator('#example-source')).toContainText('@thestralui/breadcrumbs')
   await expect(trail).toBeVisible()
 })
+
+test('empty wraps large text in RTL and its action works from the keyboard', async ({
+  page,
+}) => {
+  await page.goto('/docs/components/empty/')
+  const preview = page.locator('#live-example')
+  const group = preview.getByRole('group', { name: 'No matching trails' })
+  await expect(group).toBeVisible()
+  await preview.evaluate((element) => {
+    element.setAttribute('dir', 'rtl')
+    element.style.inlineSize = '14rem'
+    element.tabIndex = -1
+  })
+  await page.addStyleTag({
+    content:
+      '#live-example :is(h2, p) { font-size: 2rem !important; line-height: 1.3 !important; }',
+  })
+  await expect(group).toHaveCSS('direction', 'rtl')
+  await expect(group).toHaveCSS('align-items', 'center')
+  const description = group.getByText(
+    'Clear the distance filter to see every trail in this guide.'
+  )
+  const lines = await description.evaluate((element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return new Set(Array.from(range.getClientRects(), (rect) => rect.top)).size
+  })
+  expect(lines).toBeGreaterThan(1)
+  expect(
+    await group.evaluate((element) => element.scrollWidth <= element.clientWidth)
+  ).toBe(true)
+  expect(
+    await preview.evaluate((element) => element.scrollWidth <= element.clientWidth)
+  ).toBe(true)
+  await preview.focus()
+  await page.keyboard.press('Tab')
+  await expect(group.getByRole('button', { name: 'Clear filter' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(preview.getByText('Cedar Loop · 4 km')).toBeVisible()
+})

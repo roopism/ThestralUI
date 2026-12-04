@@ -20,6 +20,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   ChipFixture: () => require('../families/ChipFixture').ChipFixture,
   ContextMenuFixture: () => require('../families/ContextMenuFixture').ContextMenuFixture,
   DialogFixture: () => require('../families/DialogFixture').DialogFixture,
+  EmptyFixture: () => require('../families/EmptyFixture').EmptyFixture,
   FieldFixture: () => require('../families/FieldFixture').FieldFixture,
   FormsFixture: () => require('../families/FormsFixture').FormsFixture,
   GlassFixture: () => require('../families/GlassFixture').GlassFixture,

@@ -146,6 +146,17 @@ const states: Record<keyof typeof families, (page: Page) => Promise<void>> = {
     await page.getByLabel('Name', { exact: true }).fill('Ada')
     await expect(page.getByRole('dialog')).toBeVisible()
   },
+  async Empty(page) {
+    const state = page.getByRole('group', { name: 'No saved trails' })
+    await expect(state.getByRole('heading', { level: 2 })).toHaveText('No saved trails')
+    await expect(state.locator('[aria-hidden="true"] svg')).toBeVisible()
+    const save = state.getByRole('button', { name: 'Save Cedar Loop' })
+    await save.click()
+    await expect(page.getByText('Cedar Loop', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Remove trail' }).click()
+    await save.focus()
+    await expect(save).toBeFocused()
+  },
   async Field(page) {
     await page.getByPlaceholder('Contact address').fill('ada@invalid.test')
     await page.getByPlaceholder('Next field').focus()
