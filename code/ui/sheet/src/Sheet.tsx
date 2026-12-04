@@ -369,15 +369,14 @@ const sheetParts = {
   ScrollView: SheetScrollView,
 }
 
-// the same callable as Sheet: decorating SheetRoot twice would make Sheet a bound copy
 export const SheetControlled = SheetRoot as unknown as FunctionComponent<
-  Omit<SheetProps, 'open' | 'onOpenChange'> & { ref?: Ref<RNView> }
-> &
+    Omit<SheetProps, 'open' | 'onOpenChange'> & { ref?: Ref<RNView> }
+  > &
   typeof sheetParts
 
 export const Sheet = withStaticProperties(SheetRoot, {
   Root: SheetRoot,
-  Controlled: SheetControlled,
+  Controlled: SheetRoot,
   useAnimatedPosition,
   ...sheetParts,
 })

@@ -1,4 +1,4 @@
-export { Glass, GlassGroup } from './Glass'
+export { Glass } from './Glass'
 export type {
   GlassExtraProps,
   GlassGroupExtraProps,
