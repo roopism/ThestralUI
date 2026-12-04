@@ -48,6 +48,7 @@ export function PointerEventsCase() {
       <View position="relative" width={300} height={200}>
         <Square
           testID="box-none-behind"
+          aria-label="Activate background square"
           position="absolute"
           left={20}
           top={20}
@@ -64,6 +65,7 @@ export function PointerEventsCase() {
           opacity={0.5}
           bg="purple-500"
           testID="box-none-parent"
+          role="presentation"
           pointerEvents="box-none"
           onPress={() => add('box-none-parent')}
         >
@@ -71,6 +73,7 @@ export function PointerEventsCase() {
             size={60}
             bg="green-500"
             testID="box-none-child"
+            aria-label="Activate foreground square"
             onPress={() => add('box-none-child')}
           />
         </XStack>

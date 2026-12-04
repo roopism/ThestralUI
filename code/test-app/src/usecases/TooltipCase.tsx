@@ -4,9 +4,11 @@ export function TooltipCase() {
   return (
     <YStack gap="3" padding="3">
       <Tooltip restMs={0} delay={0} focus={{ enabled: true }}>
-        <Tooltip.Trigger testID="focus-tooltip-trigger">
-          <Button>Keyboard hint</Button>
-        </Tooltip.Trigger>
+        <YStack display="contents" testID="focus-tooltip-trigger">
+          <Tooltip.Trigger asChild>
+            <Button>Keyboard hint</Button>
+          </Tooltip.Trigger>
+        </YStack>
         <Tooltip.Content>
           <Paragraph testID="focus-tooltip-content">Focused control</Paragraph>
         </Tooltip.Content>
