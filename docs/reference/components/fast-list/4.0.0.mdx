@@ -64,6 +64,6 @@ For pull-to-refresh on a vertical list, pass `onRefresh` and a controlled `refre
 
 ## FlatList benchmark
 
-FastList and React Native Web FlatList each took a median of 16.4 ms to lay out the first row in a production build on Linux arm64 with Chromium 159.0.8154.6. Each list missed a median of zero JavaScript frames during a two-second scroll. One FastList trial missed two frames.
+In a production build on Linux arm64 with Chromium 159.0.8154.6, the median time to lay out the first row was 17.5 ms for FastList and 18.5 ms for React Native Web FlatList. All six measured two-second scrolls completed with zero missed JavaScript frames.
 
 The benchmark rendered 1,000 fixed-height rows of 48 pixels in a 384-pixel viewport and verified that row 1,000 became visible on every trial. It alternated list order, discarded one warmup per list and measured three trials per list.
