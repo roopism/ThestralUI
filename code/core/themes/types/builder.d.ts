@@ -31,9 +31,9 @@ type PaletteFromToken<Token> = Token extends `${infer Name}-${Shade}` ? Name : n
 export type Palette = PaletteFromToken<ColorTokenName>;
 export type Scheme = 'light' | 'dark';
 export type Level = 1 | 2 | 3 | 4;
-export declare const semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color'];
+export declare const semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color', 'border-color-disabled'];
 export type SemanticThemeKey = (typeof semanticThemeKeys)[number];
-export type ThemeScale<TokenName extends string = ColorTokenName> = Record<Exclude<SemanticThemeKey, 'shadow-color'>, Shade | TokenName> & {
+export type ThemeScale<TokenName extends string = ColorTokenName> = Record<Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>, Shade | TokenName> & {
     'shadow-color': ShadowName;
 };
 export declare function raise<TokenName extends string>(scale: ThemeScale<TokenName>, steps: number): ThemeScale<TokenName>;
@@ -321,7 +321,7 @@ export type DefaultRecipe = {
 export type Ramp<PaletteName extends string = Palette> = Record<`color-${Level | 5 | 6 | 7 | 8 | 9 | 10 | 11}`, `${PaletteName}-${Shade}`>;
 export declare function rampReversed(scheme: Scheme, scale?: ThemeScale<string>): boolean;
 export declare function ramp<const PaletteName extends string>(palette: PaletteName, scheme: Scheme, scale?: ThemeScale<string>): Ramp<PaletteName>;
-export declare function fromShades<const PaletteName extends string, TokenName extends string>(palette: PaletteName, scale: ThemeScale<TokenName>): Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName>;
+export declare function fromShades<const PaletteName extends string, TokenName extends string>(palette: PaletteName, scale: ThemeScale<TokenName>): Record<keyof ThemeScale, `${PaletteName}-${Shade}` | TokenName>;
 export type PaletteRecipe = {
     scheme: Scheme;
     palette: string;

@@ -25,13 +25,14 @@ import {
   type ThemeProps,
   withStaticProperties,
 } from '@thestralui/core'
-import { getThemedIconSize } from '@thestralui/helpers-thestralui'
 import { textParentInlineProps } from '@thestralui/text'
-import React from 'react'
+import type React from 'react'
 
 export type ButtonSize = ComponentSize | boolean
 
-const ButtonContext = createStyledContext<{ size?: ButtonSize }>({ size: 'md' })
+const ButtonContext = createStyledContext<
+  { size?: ButtonSize } & Pick<ButtonBehaviorProps, 'color' | 'fontWeight'>
+>({ size: 'md', color: undefined, fontWeight: undefined })
 
 // icon/px lookups outside the size variants: false opts out of the size
 // styles, so those paths read the default rung instead. undefined when
@@ -40,6 +41,8 @@ const buttonSizing = (
   size: ButtonSize | undefined,
   env?: SizingEnv
 ): ResolvedSizing | undefined => resolveSizing(size, env) ?? resolveSizing(undefined, env)
+
+const buttonIconSize = (size?: ButtonSize) => buttonSizing(size)?.icon ?? 16
 
 const getButtonFrameSize = styled.dynamic<ButtonSize>((val, env) => {
   const sizing = resolveSizing(val, env)
@@ -81,8 +84,8 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
   borderStyle: 'solid',
   borderWidth: 1,
   cursor: 'web:pointer',
-  opacity: 'press:0.7',
-  outlineColor: 'focus-visible:outline-color',
+  opacity: 'press:0.7 disabled:0.35',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:2px',
   variants: {
@@ -92,14 +95,22 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
 
     disabled: {
       true: {
-        opacity: 0.35,
+        color: 'placeholder-color',
       },
     },
 
     variant: {
       outlined: {
         backgroundColor: 'transparent',
-        borderColor: 'border-color',
+        borderColor: 'border-color disabled:border-color-disabled',
+        opacity: 'disabled:1',
+      },
+      soft: {
+        width: '100%',
+        backgroundColor: 'background disabled:background/45',
+        borderColor: 'border-color disabled:border-color-disabled',
+        opacity: 'disabled:1',
+        fontWeight: '400',
       },
       quiet: {
         backgroundColor: 'transparent',
@@ -145,13 +156,7 @@ export const ButtonText = styled(ButtonBehaviorText, {
 
 export const ButtonIcon = ({ size, ...props }: ButtonBehaviorIconProps) => {
   const context = ButtonContext.useStyledContext()
-
-  return (
-    <ButtonBehaviorIcon
-      {...props}
-      size={size ?? getThemedIconSize(buttonSizing(context?.size)?.icon)}
-    />
-  )
+  return <ButtonBehaviorIcon {...props} size={size ?? buttonIconSize(context?.size)} />
 }
 
 const ButtonComponent = createStyledHOC(
@@ -162,26 +167,28 @@ const ButtonComponent = createStyledHOC(
   ) {
     return (
       <Theme name="level2">
-        <ButtonInner ref={ref} buttonBehaviorProps={props} />
+        <ButtonInner ref={ref} props={props} />
       </Theme>
     )
   },
   { staticConfig: { inlineProps: textParentInlineProps } }
 )
 
-const ButtonInner = React.forwardRef<
-  any,
-  { buttonBehaviorProps: ButtonBehaviorProps & { size?: ButtonSize } }
->(function ButtonInner({ buttonBehaviorProps }, ref) {
+function ButtonInner({
+  props,
+  ref,
+}: {
+  props: ButtonBehaviorProps & { size?: ButtonSize }
+  ref: React.Ref<React.ComponentRef<typeof ButtonFrame>>
+}) {
   const context = ButtonContext.useStyledContext()
-  const size = (buttonBehaviorProps.size ?? context?.size ?? 'md') as ButtonSize
-  const { props: buttonProps } = useButton(buttonBehaviorProps, {
+  const { props: buttonProps } = useButton(props, {
     Text: ButtonText,
-    iconSize: getThemedIconSize(buttonSizing(size)?.icon),
+    iconSize: buttonIconSize(props.size ?? context?.size ?? 'md'),
   })
 
   return <ButtonFrame ref={ref} {...buttonProps} />
-})
+}
 
 export const Button = withStaticProperties(ButtonComponent, {
   Frame: ButtonFrame,

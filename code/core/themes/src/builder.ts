@@ -68,11 +68,12 @@ export const semanticThemeKeys = [
   'shadow-color',
   'accent-background',
   'accent-color',
+  'border-color-disabled',
 ] as const
 
 export type SemanticThemeKey = (typeof semanticThemeKeys)[number]
 export type ThemeScale<TokenName extends string = ColorTokenName> = Record<
-  Exclude<SemanticThemeKey, 'shadow-color'>,
+  Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>,
   Shade | TokenName
 > & { 'shadow-color': ShadowName }
 
@@ -354,12 +355,14 @@ export function fromShades<const PaletteName extends string, TokenName extends s
   palette: PaletteName,
   scale: ThemeScale<TokenName>
 ): Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName> {
-  return Object.fromEntries(
+  const resolved = Object.fromEntries(
     Object.entries(scale).map(([key, value]) => [
       key,
       typeof value === 'number' ? `${palette}-${value}` : value,
     ])
   ) as Record<SemanticThemeKey, `${PaletteName}-${Shade}` | TokenName>
+  resolved['border-color-disabled'] = resolved['border-color']
+  return resolved
 }
 
 export type PaletteRecipe = {
@@ -374,7 +377,7 @@ export type PaletteTheme = Record<keyof Ramp | SemanticThemeKey | ShadowName, st
 
 // sRGB channels of a hex, rgb() or hsl() color, which is every form a palette
 // is authored in. anything else is unknown and leaves the theme untouched.
-function channels(color: string): [number, number, number] | null {
+function channels(color: string, opaqueOnly: boolean): [number, number, number] | null {
   const value = color.trim().toLowerCase()
   const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(value)
   if (hex) {
@@ -385,6 +388,7 @@ function channels(color: string): [number, number, number] | null {
             .map((digit) => digit + digit)
             .join('')
         : hex[1]
+    if (opaqueOnly && digits.length === 8 && !digits.endsWith('ff')) return null
     return [0, 2, 4].map((offset) => parseInt(digits.slice(offset, offset + 2), 16)) as [
       number,
       number,
@@ -395,6 +399,10 @@ function channels(color: string): [number, number, number] | null {
   if (!fn) return null
   const parts = fn[2].split(/[\s,/]+/).filter(Boolean)
   if (parts.length < 3) return null
+  if (opaqueOnly && parts[3]) {
+    const alpha = Number.parseFloat(parts[3]) / (parts[3].endsWith('%') ? 100 : 1)
+    if (alpha < 1) return null
+  }
   const numbers = parts.slice(0, 3).map((part) => Number.parseFloat(part))
   if (numbers.some((number) => Number.isNaN(number))) return null
   if (fn[1].startsWith('rgb')) return numbers as [number, number, number]
@@ -414,12 +422,12 @@ function channels(color: string): [number, number, number] | null {
   return [(r + m) * 255, (g + m) * 255, (b + m) * 255]
 }
 
-function luminance(color: string): number | null {
-  const rgb = channels(color)
+function luminance(color: string, opaqueOnly = false): number | null {
+  const rgb = channels(color, opaqueOnly)
   if (!rgb) return null
   const [r, g, b] = rgb.map((channel) => {
     const unit = channel / 255
-    return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
+    return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
@@ -461,7 +469,8 @@ function readable(
   ]
   if (bold)
     pairs.push(['background', ['color', 'color-hover', 'color-press', 'color-focus']])
-  const valueOf = (token: string) => luminance(colors[token] ?? token)
+  const valueOf = (token: string, opaqueOnly = false) =>
+    luminance(colors[token] ?? token, opaqueOnly)
   for (const [fill, keys] of pairs) {
     const fillLuminance = valueOf(theme[fill])
     if (fillLuminance === null) continue
@@ -480,7 +489,7 @@ function readable(
         theme[key] = mirrored
     }
   }
-  // Move the placeholder and focus ring toward the text on the same ramp,
+  // Move muted text and strokes toward the text on the same ramp,
   // stopping at the first legible shade so their emphasis stays distinct.
   const background = valueOf(theme.background)
   const type = /^(.*)-(\d+)$/.exec(theme.color)
@@ -488,6 +497,7 @@ function readable(
     for (const [key, minimum] of [
       ['placeholder-color', MIN_TEXT_CONTRAST],
       ['outline-color', MIN_OUTLINE_CONTRAST],
+      ['border-color-disabled', MIN_OUTLINE_CONTRAST],
     ] as const) {
       const named = /^(.*)-(\d+)$/.exec(theme[key])
       if (!named || named[1] !== type[1]) continue
@@ -498,7 +508,7 @@ function readable(
       let best = -1
       for (let i = from; ; i += direction) {
         const candidate = `${named[1]}-${shades[i]}`
-        const luminance = valueOf(candidate)
+        const luminance = valueOf(candidate, key === 'border-color-disabled')
         if (luminance !== null) {
           const ratio = contrast(background, luminance)
           if (ratio > best) {
@@ -508,6 +518,9 @@ function readable(
           if (ratio >= minimum) break
         }
         if (i === to) break
+      }
+      if (key === 'border-color-disabled' && best < minimum) {
+        theme[key] = contrast(background, 0) > contrast(background, 1) ? 'black' : 'white'
       }
     }
   }

@@ -78,6 +78,22 @@ assert.equal(generated.light_inverse, generated.dark)
 assert.notEqual(generated.light, generated.dark)
 console.info('generate-themes authored-scheme probe passed')
 
+// Partial themes inherit missing roles and may declare their roles in a different order.
+const partialThemes = {
+  light: { color: '#111', background: '#eee', 'border-color-disabled': '#666' },
+  light_accent: { 'border-color-disabled': '#777', color: '#222' },
+}
+const partial = await generateThemes(writeThemeFile('partial.js', partialThemes))
+const partialJs = transformSync(partial.generated, { loader: 'ts', format: 'esm' }).code
+const { themes: roundTrip } = await import(
+  'data:text/javascript;base64,' + Buffer.from(partialJs).toString('base64')
+)
+assert.deepEqual(roundTrip, partialThemes)
+assert.deepEqual(
+  Object.keys(roundTrip.light_accent),
+  Object.keys(partialThemes.light_accent)
+)
+
 // generated names must work both as runtime keys and as types.
 const namedThemes = {
   light: { background: '#fff' },

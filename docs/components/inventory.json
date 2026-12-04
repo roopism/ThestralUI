@@ -200,7 +200,9 @@
       "code/demos/src/BuildAButtonDemo.tsx"
     ],
     "tests": [
+      "code/ui/components-test/button-soft.native.test.tsx",
       "code/kitchen-sink/tests/ButtonCustom.test.tsx",
+      "code/kitchen-sink/tests/ButtonSkin.test.tsx",
       "code/kitchen-sink/e2e/ThemeLevels.test.ts"
     ]
   },

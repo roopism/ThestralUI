@@ -9,9 +9,11 @@ export const manifest = {
     'background-hover',
     'background-press',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'border-color-press',
     'color',
+    'placeholder-color',
   ],
   // selection is the v2-compat `active` prop (emits data-state="active"), not a
   // canonical `selected` variant — declare it so W5 covers the state.

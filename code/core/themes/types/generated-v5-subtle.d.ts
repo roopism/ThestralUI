@@ -235,6 +235,7 @@ export type Theme = {
     background0025: string;
     background002: string;
     background001: string;
+    borderColorDisabled: string;
     outlineColor: string;
 } & {
     [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string;
@@ -245,6 +246,7 @@ declare const kebabKeys: {
     readonly backgroundFocus: 'background-focus';
     readonly backgroundActive: 'background-active';
     readonly borderColor: 'border-color';
+    readonly borderColorDisabled: 'border-color-disabled';
     readonly borderColorHover: 'border-color-hover';
     readonly borderColorPress: 'border-color-press';
     readonly borderColorFocus: 'border-color-focus';

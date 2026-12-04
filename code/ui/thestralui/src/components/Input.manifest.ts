@@ -7,9 +7,11 @@ export const manifest = {
   tokens: [
     'background',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'border-color-focus',
     'outline-color',
     'color',
+    'placeholder-color',
   ],
 } satisfies SkinManifest

@@ -74,15 +74,17 @@ const listItemIconPx = (size: unknown, scaleIcon = 1): number | undefined => {
 // the additive-border "outlined" appearance (formerly themeableVariantStyles.outlined
 // from ThemeableStack, now removed from the behavior package).
 const outlined = {
-  backgroundColor: 'transparent hover:transparent press:transparent',
+  backgroundColor: 'transparent hover:transparent press:transparent disabled:transparent',
   borderWidth: 1,
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
+  borderColor:
+    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
 } as const
 
 export const ListItemFrame = styled(ListItemBehaviorFrame, {
   context: ListItemContext,
   displayName: 'ListItem',
-  backgroundColor: 'background hover:background-hover press:background-press',
+  backgroundColor:
+    'background hover:background-hover press:background-press disabled:background/50',
   borderColor: 'border-color hover:border-color-hover press:border-color-press',
   color: 'color',
   cursor: 'default',
@@ -102,7 +104,6 @@ export const ListItemFrame = styled(ListItemBehaviorFrame, {
 
     disabled: {
       true: {
-        opacity: 0.5,
         pointerEvents: 'none',
       },
     },
@@ -161,7 +162,7 @@ export const ListItemIcon = ({
 
 const ListItemComponent = createStyledHOC(
   ListItemFrame,
-  function ListItem(props: ListItemBehaviorProps, ref) {
+  function ListItem(props: ListItemBehaviorProps & { disabled?: boolean }, ref) {
     // the `icon` prop is themed here, before the frame renders, so the skin
     // resolves its px up front instead of reading them back off the context
     const contextSize = ListItemContext.useStyledContext()?.size
@@ -170,6 +171,7 @@ const ListItemComponent = createStyledHOC(
     const iconSize = props.iconSize ?? listItemIconPx(size, scaleIcon)
     const { props: listItemProps } = useListItem({
       ...props,
+      color: props.color ?? (props.disabled ? 'placeholder-color' : undefined),
       iconSize,
       scaleIcon: props.iconSize == null ? 1 : scaleIcon,
     })

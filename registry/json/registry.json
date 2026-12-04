@@ -59,11 +59,10 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "v2-look Button: named sizes from the inline size table, circular and variant (outlined/quiet) skins, icon + text composition on the unstyled @thestralui/ui Button behavior.",
+      "description": "Button with named sizes, circular, outlined, quiet and soft styles, plus leading and trailing icons.",
       "dependencies": [
         "@thestralui/button",
         "@thestralui/core",
-        "@thestralui/helpers-thestralui",
         "@thestralui/text"
       ],
       "categories": [
@@ -76,9 +75,11 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "outline-color",
-          "color"
+          "color",
+          "placeholder-color"
         ],
         "states": [
           "disabled",
@@ -123,6 +124,7 @@
           "background",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "outline-color"
@@ -173,10 +175,15 @@
         "tokens": [
           "background",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-focus",
           "outline-color",
-          "color"
+          "color",
+          "placeholder-color"
+        ],
+        "states": [
+          "disabled"
         ]
       }
     },
@@ -224,9 +231,11 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
-          "color"
+          "color",
+          "placeholder-color"
         ],
         "states": [
           "disabled",
@@ -296,6 +305,7 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "outline-color",
@@ -332,12 +342,14 @@
           "background-press",
           "background-focus",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "outline-color",
           "color",
           "color-10"
         ],
         "states": [
+          "disabled",
           "pressed"
         ]
       }
@@ -412,11 +424,13 @@
           "background-press",
           "color",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "outline-color"
         ],
         "states": [
+          "disabled",
           "pressed"
         ]
       }
@@ -566,12 +580,14 @@
           "background-hover",
           "background-press",
           "border-color",
+          "border-color-disabled",
           "border-color-hover",
           "border-color-press",
           "outline-color"
         ],
         "states": [
           "checked",
+          "disabled",
           "pressed"
         ]
       }

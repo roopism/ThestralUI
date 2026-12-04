@@ -111,6 +111,14 @@ function generatedThemesToTypescript(themes: Record<string, any>) {
     string,
     string,
   ][]
+  const keys = baseKeys.map(([key]) => key)
+  // A uniform pack needs each key index only once, in the shared key table.
+  const uniformKeys = [...dedupedThemes.values()].every((theme) => {
+    const names = Object.keys(theme)
+    return (
+      names.length === keys.length && names.every((key, index) => key === keys[index])
+    )
+  })
 
   const baseTypeString = `export type Theme = {
 ${baseKeys
@@ -124,9 +132,9 @@ ${baseKeys
 
   // add in the helper function to generate a theme:
   out += `
-function t(a: [number, number][], scheme?: 'light' | 'dark') {
+function t(a: ${uniformKeys ? 'number[]' : '[number, number][]'}, scheme?: 'light' | 'dark') {
   let res: Record<string,string> = {}
-  for (const [ki, vi] of a) {
+  for (const [ki, vi] of ${uniformKeys ? 'a.entries()' : 'a'}) {
     res[ks[ki] as string] = colors[vi] as string
   }
   if (scheme) Object.defineProperty(res, Symbol.for('thestralui.theme.scheme'), { value: scheme })
@@ -146,7 +154,6 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
   out += ']\n\n'
 
   // add all keys array
-  const keys = baseKeys.map(([k]) => k)
   out += `const ks = [\n`
   out += keys.map((k) => JSON.stringify(k)).join(',\n')
   out += `]\n\n`
@@ -162,7 +169,7 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
     const key = themeIdentity(theme)
     const names = dedupedThemeToNames.get(key)!
     const name = `n${nameI}`
-    const baseTheme = `const ${name} = ${objectToJsString(theme, keys, valueToIndex)}`
+    const baseTheme = `const ${name} = ${objectToJsString(theme, keys, valueToIndex, uniformKeys)}`
     out += `\n${baseTheme}`
     names.forEach((n) => {
       exported += `\n  ${JSON.stringify(n)}: ${name},`
@@ -178,13 +185,13 @@ function t(a: [number, number][], scheme?: 'light' | 'dark') {
 function objectToJsString(
   obj: object,
   keys: string[],
-  valueToIndex: Record<string, number>
+  valueToIndex: Record<string, number>,
+  uniformKeys: boolean
 ) {
   let arrItems: string[] = []
   for (const key in obj) {
-    const ki = keys.indexOf(key)
     const vi = valueToIndex[obj[key]]
-    arrItems.push(`[${ki}, ${vi}]`)
+    arrItems.push(uniformKeys ? String(vi) : `[${keys.indexOf(key)}, ${vi}]`)
   }
   const scheme = Reflect.get(obj, themeSchemeKey)
   return `t([${arrItems.join(',')}]${scheme === 'light' || scheme === 'dark' ? `, ${JSON.stringify(scheme)}` : ''})`

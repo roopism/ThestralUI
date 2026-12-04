@@ -198,10 +198,6 @@ export function useButton<Props extends ButtonBehaviorProps>(
     color: iconColor,
     size: resolvedIconSize === undefined ? undefined : resolvedIconSize * scaleIcon,
   })
-  const [themedIcon, themedIconAfter] = [icon, iconAfter].map((item) => {
-    return item ? getThemedIcon(item) : null
-  })
-
   // adjacent text children join into one Text: `<Button>hi {name}</Button>` is
   // two children, and wrapping them separately lays them out with a gap,
   // ellipsizes per fragment, reads as fragments to assistive tech, and throws
@@ -247,9 +243,9 @@ export function useButton<Props extends ButtonBehaviorProps>(
     }),
     children: (
       <ButtonNestingContext.Provider value={true}>
-        {themedIcon}
+        {getThemedIcon(icon)}
         {wrappedChildren}
-        {themedIconAfter}
+        {getThemedIcon(iconAfter)}
       </ButtonNestingContext.Provider>
     ),
   }

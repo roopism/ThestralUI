@@ -30,7 +30,11 @@ export function TestComponent() {
       <Button onPress={() => setCount((c) => c + 1)}>
         <Text color="white">Increment</Text>
       </Button>
-      <YStack padding="4" backgroundColor="blue-5 max-sm:red-5" borderRadius="4">
+      <YStack
+        padding="4"
+        backgroundColor="blue-5 max-sm:red-5"
+        borderRadius="4"
+      >
         <Text>Media query test (blue above sm, red below sm)</Text>
       </YStack>
     </YStack>

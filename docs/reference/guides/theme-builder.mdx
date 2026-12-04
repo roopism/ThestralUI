@@ -213,6 +213,13 @@ use that field in your resolver. `createThemes` does not reserve `scheme`,
 `palette`, `level`, or `treatment`; these are conventions implemented by the
 default resolver.
 
+### Disabled controls
+
+Use `border-color-disabled` for a disabled border or outline. The default theme
+resolver selects a stroke with at least 3:1 contrast against its surface. Keep
+the frame opaque so that contrast survives rendering. A custom skin can mute the
+label with `placeholder-color` and tint the fill with `background/45`.
+
 ## No component themes, templates, or masks
 
 V3 does not inspect styled component display names or look for uppercase theme name

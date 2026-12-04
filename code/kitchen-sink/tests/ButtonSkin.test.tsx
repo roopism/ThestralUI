@@ -41,6 +41,86 @@ test('disables press and focus behavior', async ({ page }) => {
   await expect(page.getByTestId('button-skin-press-count')).toHaveText('presses:0')
 })
 
+test('soft bar fills its row and keeps a regular label and hairline border', async ({
+  page,
+}) => {
+  const surface = page.getByTestId('stroke-surface')
+  const bar = page.getByRole('button', { name: 'Explore all' })
+  await expect(bar).toHaveCSS(
+    'width',
+    await surface.evaluate((el) => getComputedStyle(el).width)
+  )
+  await expect(bar).toHaveCSS('border-top-width', '1px')
+  await expect(bar).toHaveCSS('border-top-style', 'solid')
+  await expect(bar.getByText('Explore all')).toHaveCSS('font-weight', '400')
+  const pageFill = await surface.evaluate((el) => getComputedStyle(el).backgroundColor)
+  await expect(bar).not.toHaveCSS('background-color', pageFill)
+  await expect(bar).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await bar.click()
+  await expect(page.getByTestId('button-skin-press-count')).toHaveText('presses:1')
+})
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`disabled control borders have 3:1 contrast on the ${theme} surface`, async ({
+    page,
+  }) => {
+    if (theme === 'dark')
+      await setupPage(page, { name: 'ButtonSkin', type: 'useCase', theme })
+    const surface = page.getByTestId('stroke-surface')
+    const background = await surface.evaluate(
+      (el) => getComputedStyle(el).backgroundColor
+    )
+    const controls = [
+      surface.getByRole('button', { name: 'Unavailable' }),
+      surface.getByRole('button', { name: 'Checkout' }),
+      surface.getByRole('checkbox'),
+      surface.getByRole('textbox'),
+      surface.getByRole('radio'),
+      surface.getByTestId('stroke-list-item'),
+      surface.getByLabel('Region'),
+      surface.getByRole('slider'),
+      surface.getByLabel('Pin'),
+    ]
+    const luminance = (css: string) => {
+      const channels = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(css)
+      if (!channels) throw Error(`Expected an opaque sRGB color, received ${css}`)
+      const [r, g, b] = channels.slice(1).map((channel) => {
+        const c = Number(channel) / 255
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const ground = luminance(background)
+    for (const control of controls) {
+      await expect(control).toBeVisible()
+      await expect(control).toHaveCSS('opacity', '1')
+      const [color, width] = await control.evaluate((el) => {
+        const { borderTopColor, borderTopWidth } = getComputedStyle(el)
+        return [borderTopColor, borderTopWidth]
+      })
+      expect(parseFloat(width)).toBeGreaterThan(0)
+      const stroke = luminance(color)
+      expect(
+        (Math.max(stroke, ground) + 0.05) / (Math.min(stroke, ground) + 0.05),
+        control.toString()
+      ).toBeGreaterThanOrEqual(3)
+    }
+    const checkout = surface.getByRole('button', { name: 'Checkout' })
+    await expect(checkout).toHaveCSS('outline-width', '1px')
+    await expect(checkout).toHaveCSS('outline-style', 'solid')
+    await expect(checkout).toHaveCSS(
+      'outline-color',
+      await checkout.evaluate((el) => getComputedStyle(el).borderTopColor)
+    )
+    const enabled = surface.getByText('Explore all')
+    const disabled = surface.getByText('Unavailable')
+    await expect(disabled).not.toHaveCSS(
+      'color',
+      await enabled.evaluate((el) => getComputedStyle(el).color)
+    )
+  })
+}
+
 test('nested button is a non-interactive presentation part', async ({ page }) => {
   const outer = page.getByTestId('button-skin-nested-outer')
   const inner = page.getByTestId('button-skin-nested-inner')

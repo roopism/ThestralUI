@@ -297,7 +297,7 @@ describe('A1 reassembly join (real style-grammar tables + real skins)', () => {
     expect(states.button).toEqual(['disabled', 'pressed'])
     expect(states.sheet).toEqual(['open'])
     // extraStates escape hatch: on-state via activeStyle -> checked
-    expect(states.togglegroup).toEqual(['checked', 'pressed'])
+    expect(states.togglegroup).toEqual(['checked', 'disabled', 'pressed'])
     // extraStates: v2-compat `active` selection prop -> selected
     expect(states.listitem).toEqual(['disabled', 'pressed', 'selected'])
 

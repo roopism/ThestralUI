@@ -12,6 +12,13 @@ import {
 import { themes } from '../src/generated'
 import { tokens } from '../src/tokens'
 
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+
 describe('v6 themes', () => {
   test('the static output matches the authored tree', () => {
     expect(themes).toEqual(authoredThemes)
@@ -22,6 +29,19 @@ describe('v6 themes', () => {
   test('the neutral light ground has a readable placeholder and focus ring', () => {
     expect(themes.light['placeholder-color']).toBe(tokens.color['mauve-700'])
     expect(themes.light['outline-color']).toBe(tokens.color['mauve-600'])
+  })
+
+  test('disabled strokes contrast with the surface and the ground around a raised control', () => {
+    for (const [name, theme] of Object.entries(themes)) {
+      const stroke = luminance(theme['border-color-disabled'])
+      const parent = name.replace(/_level[234]$/, '') as keyof typeof themes
+      for (const surface of [theme.background, themes[parent].background]) {
+        const ground = luminance(surface)
+        const ratio =
+          (Math.max(stroke, ground) + 0.05) / (Math.min(stroke, ground) + 0.05)
+        expect(ratio, name + ' on ' + surface).toBeGreaterThanOrEqual(3)
+      }
+    }
   })
 
   // black and white pin a scheme outright where `inverse` only flips whatever
@@ -140,10 +160,7 @@ describe('v6 themes', () => {
   // levels, so one wrong base silently pointed 26 themes the wrong way.
   test('hover always lifts and press always pushes, in every theme', () => {
     const lightness = (hex: string) => {
-      const channels = [1, 3, 5]
-        .map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
-        .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-      const y = 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!
+      const y = luminance(hex)
       return y <= 216 / 24389 ? (y * 24389) / 27 : Math.cbrt(y) * 116 - 16
     }
 
@@ -219,6 +236,20 @@ describe('v6 themes', () => {
     expect(() => paletteTokens({ brand: indigo.slice(1) })).toThrow(
       'palette "brand" needs 11 colors'
     )
+  })
+
+  test('disabled strokes stay visible when a custom surface ramp lacks contrast', () => {
+    const { themes: pale } = createPaletteThemes({ surface: Array(11).fill('#eee') })
+    const { themes: deep } = createPaletteThemes({ surface: Array(11).fill('#222') })
+    expect(pale.light['border-color-disabled']).toBe(tokens.color.black)
+    expect(deep.dark['border-color-disabled']).toBe(tokens.color.white)
+  })
+
+  test('translucent palette strokes cannot pass on their unpainted RGB channels', () => {
+    const { themes: glass } = createPaletteThemes({
+      surface: ['#fff', ...Array(9).fill('rgba(0, 0, 0, 0.1)'), '#111'],
+    })
+    expect(glass.light['border-color-disabled']).toBe('#111')
   })
 
   test('palette themes ground on the surface ramp and derive the accent from brand', () => {

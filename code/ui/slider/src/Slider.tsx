@@ -508,6 +508,7 @@ const SliderThumb = createStyledHOC(
         aria-valuenow={value}
         aria-valuemax={context.max}
         aria-orientation={context.orientation}
+        aria-disabled={context.disabled || undefined}
         data-orientation={context.orientation}
         data-disabled={context.disabled ? '' : undefined}
         tabIndex={context.disabled ? undefined : 0}

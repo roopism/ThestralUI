@@ -56,11 +56,12 @@ const inputSize = {
 const inputSkin = {
   fontFamily: 'body',
   lineHeight: isWeb ? 'sm' : undefined,
-  color: 'color',
+  color: 'color disabled:placeholder-color',
   backgroundColor: 'background',
-  borderColor: 'border-color hover:border-color-hover focus:border-color-focus',
+  borderColor:
+    'border-color hover:border-color-hover focus:border-color-focus disabled:border-color-disabled',
   borderWidth: 1,
-  outlineColor: 'focus-visible:outline-color',
+  outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineWidth: 'focus-visible:2px',
   outlineStyle: 'focus-visible:solid',
 } as const

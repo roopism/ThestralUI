@@ -42,7 +42,9 @@ export const CheckboxFrame = styled(CheckboxBehavior, {
     disabled: {
       true: {
         cursor: 'not-allowed',
-        opacity: 0.45,
+        backgroundColor: 'background/45',
+        borderColor: 'border-color-disabled',
+        outlineColor: 'border-color-disabled',
       },
     },
   } as const,
