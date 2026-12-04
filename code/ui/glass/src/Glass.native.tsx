@@ -93,7 +93,7 @@ const GlassTint = styled(YStack, {
 // Fabric blends against the rendered effect when these are siblings. UIKit
 // isolates its content view, so a blend plane inside the effect would be opaque.
 const NeutralBackdrop = styled(GlassTint, {
-  backgroundColor: '#fff',
+  backgroundColor: 'white',
   mixBlendMode: 'saturation',
 })
 
