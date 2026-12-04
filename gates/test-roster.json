@@ -2977,10 +2977,6 @@
         "Tooltip-light-desktop",
         "Tooltip-light-phone"
       ],
-      "code/starters/monorepos/expo-next/apps/next/tests/field-notes.spec.ts": [
-        "edits a note with the keyboard and switches themes",
-        "server-rendered notes > renders the list and its design tokens before hydration"
-      ],
       "code/tests/integration/tests/simple.integration.test.js": [
         "D3 layers runtime ThestralUI CSS with grammar-owned and passthrough Tailwind rules",
         "builds SSR without virtual CSS and hydrates it with the hybrid client",
@@ -7841,8 +7837,8 @@
         "static-resolve entry > resolves theme tokens for web element"
       ],
       "code/core/core-test/staticResolveTestApp.test.ts": [
-        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > resolves test-app real-world component styles",
+        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > times a cold 1k-element resolveStatic batch"
       ],
       "code/core/core-test/styleNativeMappings.native.test.tsx": [
