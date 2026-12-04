@@ -22,7 +22,7 @@ test('a list item exposes a labelled group, heading, description and action', ()
               New messages will appear here.
             </Empty.Description>
             <Empty.Actions>
-              <button>Compose</button>
+              <button type="button">Compose</button>
             </Empty.Actions>
           </Empty>
         </li>

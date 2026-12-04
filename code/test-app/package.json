@@ -49,6 +49,7 @@
     "@thestralui/core": "workspace:*",
     "@thestralui/dialog": "workspace:*",
     "@thestralui/dismissable": "workspace:*",
+    "@thestralui/empty": "workspace:*",
     "@thestralui/focus-scope": "workspace:*",
     "@thestralui/font-inter": "workspace:*",
     "@thestralui/get-token": "workspace:*",

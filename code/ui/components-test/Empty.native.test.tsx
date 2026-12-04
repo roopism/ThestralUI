@@ -15,6 +15,7 @@ afterAll(() => {
 const themes = {
   light: { background: '#eeeeee', color: '#222222' },
   dark: { background: '#111111', color: '#ffffff' },
+  light_blue: { background: '#ccddff', color: '#223355' },
   dark_blue: { background: '#002244', color: '#ddeeff' },
 }
 const config = createThestralUI({ ...defaultConfig, themes })
@@ -77,16 +78,23 @@ test('native slots inherit size and respond to light, dark and nested themes', (
 
   const view = render(example('light', 'sm'))
   const style = (id: string) => styleSheet.flatten(view.getByTestId(id).props.style)
+  // iOS can hand the native view a color for each appearance in one dynamic value.
+  function color(
+    value: string | { dynamic: { light: string; dark: string } },
+    scheme: 'light' | 'dark'
+  ) {
+    return typeof value === 'string' ? value : value.dynamic[scheme]
+  }
   const titleSize = style('title').fontSize
   const descriptionSize = style('description').fontSize
-  expect(style('empty').backgroundColor).toBe(themes.light.background)
-  expect(style('title').color).toBe(themes.light.color)
+  expect(color(style('empty').backgroundColor, 'light')).toBe(themes.light.background)
+  expect(color(style('title').color, 'light')).toBe(themes.light.color)
   view.rerender(example('dark', 'xl'))
-  expect(style('empty').backgroundColor).toBe(themes.dark.background)
-  expect(style('description').color).toBe(themes.dark.color)
+  expect(color(style('empty').backgroundColor, 'dark')).toBe(themes.dark.background)
+  expect(color(style('description').color, 'dark')).toBe(themes.dark.color)
   expect(style('title').fontSize).toBeGreaterThan(titleSize)
   expect(style('description').fontSize).toBeGreaterThan(descriptionSize)
   view.rerender(example('dark', 'xl', true))
-  expect(style('empty').backgroundColor).toBe(themes.dark_blue.background)
-  expect(style('title').color).toBe(themes.dark_blue.color)
+  expect(color(style('empty').backgroundColor, 'dark')).toBe(themes.dark_blue.background)
+  expect(color(style('title').color, 'dark')).toBe(themes.dark_blue.color)
 })

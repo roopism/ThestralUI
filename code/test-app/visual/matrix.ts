@@ -15,6 +15,7 @@ export const families = {
   Checkbox: 'test=CheckboxFixture',
   ContextMenu: 'test=ContextMenuFixture',
   Dialog: 'test=DialogFixture',
+  Empty: 'test=EmptyFixture',
   Field: 'test=FieldFixture',
   Forms: 'test=FormsFixture',
   Group: 'test=GroupFixture',

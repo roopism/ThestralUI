@@ -1935,6 +1935,7 @@
         "@thestralui/core": "workspace:*",
         "@thestralui/dialog": "workspace:*",
         "@thestralui/dismissable": "workspace:*",
+        "@thestralui/empty": "workspace:*",
         "@thestralui/focus-scope": "workspace:*",
         "@thestralui/font-inter": "workspace:*",
         "@thestralui/get-token": "workspace:*",
@@ -2492,6 +2493,7 @@
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.1.0",
         "@testing-library/react-native": "12.9.0",
+        "@thestralui/empty": "workspace:*",
         "@thestralui/fake-react-native": "workspace:*",
         "csstype": "^3.0.10",
         "jsdom": "28.1.0",
@@ -2616,6 +2618,21 @@
       "peerDependencies": {
         "react": ">=19",
         "react-dom": "*",
+      },
+    },
+    "code/ui/empty": {
+      "name": "@thestralui/empty",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/constants": "workspace:*",
+        "@thestralui/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+      },
+      "peerDependencies": {
+        "react": ">=19",
       },
     },
     "code/ui/field": {
@@ -3656,6 +3673,7 @@
       "version": "4.0.0",
       "dependencies": {
         "@thestralui/config": "workspace:*",
+        "@thestralui/empty": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "thestralui": "workspace:*",
@@ -4953,6 +4971,8 @@
     "@thestralui/dom": ["@thestralui/dom@workspace:code/core/dom"],
 
     "@thestralui/element": ["@thestralui/element@workspace:code/packages/element"],
+
+    "@thestralui/empty": ["@thestralui/empty@workspace:code/ui/empty"],
 
     "@thestralui/eslint-plugin": ["@thestralui/eslint-plugin@workspace:code/core/eslint-plugin"],
 

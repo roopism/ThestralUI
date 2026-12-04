@@ -41,7 +41,7 @@ The root reads the active background color. The title and description read the a
 
 ## API
 
-[Packed declaration table](api/empty.generated.md) · [Package signatures](../../../gates/api/reports/thestralui--empty.api)
+[Packed declaration table](../api/private/empty.generated.md) · [Package signatures](../../../gates/api/reports/thestralui--empty.api)
 
 ## Evidence
 
