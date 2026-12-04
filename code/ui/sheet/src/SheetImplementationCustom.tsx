@@ -470,13 +470,13 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
       return value
     })
 
-    function stopSpring() {
+    const stopSpring = useEvent(() => {
       animatedNumber.stop()
       if (scrollBridge.onFinishAnimate) {
         scrollBridge.onFinishAnimate()
         scrollBridge.onFinishAnimate = undefined
       }
-    }
+    })
 
     const animateTo = useEvent((position: number, animationOverride?: any) => {
       if (frameSize === 0) return
@@ -687,6 +687,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
 
     // the drag surface turns this into a PanResponder. it is built here because
     // the handlers close over the sheet's live drag state and the scroll bridge.
+    const keyboardVisibleOnRelease = useEvent(() => isKeyboardVisible)
     const panConfig = React.useMemo((): PanResponderConfig | null => {
       if (disableDrag) return null
       if (!frameSize) return null
@@ -711,12 +712,9 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
               document.head.appendChild(sheetHiddenStyleSheet)
             }
           }
-          if (!val) {
-            sheetHiddenStyleSheet.innerText = ''
-          } else {
-            sheetHiddenStyleSheet.innerText =
-              ':root * { user-select: none !important; -webkit-user-select: none !important; }'
-          }
+          sheetHiddenStyleSheet.innerText = val
+            ? ':root * { user-select: none !important; -webkit-user-select: none !important; }'
+            : ''
         }
       }
 
@@ -727,7 +725,6 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
         }
 
         isExternalDrag = false
-        previouslyScrolling = false
         setPanning(false)
         // use the actual current animated position rather than dragAt + startY.
         // after mid-gesture handoffs (pan→scroll→pan), startY can be stale
@@ -743,7 +740,7 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
           frameSize,
           dismissOnSnapToBottom,
           snapPointsMode,
-          isKeyboardVisible,
+          isKeyboardVisible: keyboardVisibleOnRelease(),
           isWeb,
         })
 
@@ -758,8 +755,6 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
           dragAt: state.dy,
         })
       }
-
-      let previouslyScrolling = false
 
       const onMoveShouldSet = (
         e: GestureResponderEvent,
@@ -782,27 +777,14 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
           }
 
           if (scrollBridge.hasScrollableContent === true) {
-            if (scrollBridge.scrollLock) {
+            if (scrollBridge.scrollLock || scrollBridge.y !== 0) return false
+            // Keep an upward drag with the ScrollView while the sheet is near its top.
+            if (
+              dy < 0 &&
+              hasScrollView.current &&
+              scrollBridge.paneY - 5 <= scrollBridge.paneMinY
+            )
               return false
-            }
-
-            const isScrolled = scrollBridge.y !== 0
-
-            // Update the dragging direction
-            const isDraggingUp = dy < 0
-
-            // we can treat near top instead of exactly to avoid trouble with springs
-            const isNearTop = scrollBridge.paneY - 5 <= scrollBridge.paneMinY
-            if (isScrolled) {
-              previouslyScrolling = true
-              return false
-            }
-            // prevent drag once at top and pulling up
-            if (isNearTop) {
-              if (hasScrollView.current && isDraggingUp) {
-                return false
-              }
-            }
           }
 
           // we could do some detection of other touchables and cancel here..
@@ -851,7 +833,6 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
       // direct snap to position without release calculation (for handoff cases)
       scrollBridge.snapToPosition = (positionIndex: number) => {
         isExternalDrag = false
-        previouslyScrolling = false
         setPanning(false)
         setPosition(positionIndex)
         animateTo(positionIndex)
@@ -865,16 +846,10 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
         onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: grant,
         onPanResponderMove: (_e, { dy }) => {
-          const toFull = dy + startY
-          const to = resisted(toFull, minY)
+          const to = resisted(dy + startY, minY)
 
           // handles the case where you hand off back and forth more than once
-          const isAtTop = to <= minY
-          if (isAtTop) {
-            scrollBridge.setParentDragging(false)
-          } else {
-            scrollBridge.setParentDragging(true)
-          }
+          scrollBridge.setParentDragging(!(to <= minY))
 
           setAnimatedPositionDirect(to)
         },
@@ -891,6 +866,13 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
       setPosition,
       dismissOnSnapToBottom,
       snapPointsMode,
+      keyboardVisibleOnRelease,
+      providerProps.handleRef,
+      scrollBridge,
+      stopSpring,
+      getAnimatedPosition,
+      setAnimatedPositionDirect,
+      setIsDragging,
     ])
 
     // animate to the current keyboard-adjusted position when the keyboard state
@@ -910,16 +892,10 @@ export const SheetImplementationCustom = createRefComponent<View, SheetProps>(
     // non-keyboard-adjusted position for the chosen snap index.
     const wasDragging = React.useRef(false)
     React.useEffect(() => {
-      if (isDragging) {
-        wasDragging.current = true
-        return
-      }
-      if (!wasDragging.current) return
-      wasDragging.current = false
-      // drag just ended — reconcile position with latest activePositions
-      if (!frameSize || !screenSize || isHidden || !open) return
-      animateTo(position)
-    }, [isDragging])
+      const released = wasDragging.current && !isDragging
+      wasDragging.current = isDragging
+      if (released && frameSize && screenSize && !isHidden && open) animateTo(position)
+    }, [isDragging, frameSize, screenSize, isHidden, open, position, animateTo])
 
     // dismiss keyboard when sheet closes
     React.useEffect(() => {

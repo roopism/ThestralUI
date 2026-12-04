@@ -118,28 +118,24 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
     const lastEmittedScrollOffset = useRef(0)
     const focusedInputScrollFrame = useRef(0)
 
-    const forceScrollTo = (y: number) => {
+    const forceScrollTo = React.useCallback((y: number) => {
       scrollRef.current?.scrollTo?.({ x: 0, y, animated: false })
       currentScrollOffset.current = y
-    }
+    }, [])
 
-    const setScrollEnabled = (next: boolean, lockTo?: number) => {
-      if (!next) {
-        const lockY = lockTo ?? scrollBridge.scrollLockY ?? currentScrollOffset.current
-        if (scrollBridge.enabled === false && scrollBridge.scrollLockY === lockY) {
-          return
-        }
-        scrollBridge.enabled = false
+    const setScrollEnabled = React.useCallback(
+      (next: boolean, lockTo?: number) => {
+        const lockY = next
+          ? undefined
+          : (lockTo ?? scrollBridge.scrollLockY ?? currentScrollOffset.current)
+        if (scrollBridge.enabled === next && scrollBridge.scrollLockY === lockY) return
+        scrollBridge.enabled = next
         scrollBridge.scrollLockY = lockY
-        if (currentScrollOffset.current !== lockY) forceScrollTo(lockY)
-      } else {
-        if (scrollBridge.enabled === true && scrollBridge.scrollLockY === undefined) {
-          return
-        }
-        scrollBridge.enabled = true
-        scrollBridge.scrollLockY = undefined
-      }
-    }
+        if (lockY !== undefined && currentScrollOffset.current !== lockY)
+          forceScrollTo(lockY)
+      },
+      [forceScrollTo, scrollBridge]
+    )
 
     const emitManualScroll = React.useCallback(
       (node: HTMLElement, y: number) => {
@@ -240,7 +236,7 @@ const SheetScrollViewCustom = createRefComponent<ScrollViewRef, SheetScrollViewP
         scrollBridge.setScrollEnabled = undefined
         scrollBridge.forceScrollTo = undefined
       }
-    }, [])
+    }, [setHasScrollView, scrollBridge, forceScrollTo, setScrollEnabled])
 
     const updateScrollable = () => {
       if (parentHeight.current && contentHeight.current) {
