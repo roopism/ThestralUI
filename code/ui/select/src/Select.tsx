@@ -519,25 +519,10 @@ function SelectInner(
   )
 
   const [, rerenderRegistry] = React.useReducer((version) => version + 1, 0)
-  const registryRef = React.useRef<ReturnType<typeof createSelectItemRegistry> | null>(
-    null
+  const [registry] = React.useState(() => createSelectItemRegistry(rerenderRegistry))
+  const [controller] = React.useState(() =>
+    createSelectSelectionController({ mode, value, registry })
   )
-  if (!registryRef.current) {
-    registryRef.current = createSelectItemRegistry(rerenderRegistry)
-  }
-  const registry = registryRef.current
-
-  const controllerRef = React.useRef<ReturnType<
-    typeof createSelectSelectionController
-  > | null>(null)
-  if (!controllerRef.current) {
-    controllerRef.current = createSelectSelectionController({
-      mode,
-      value,
-      registry,
-    })
-  }
-  const controller = controllerRef.current
   controller.setMode(mode)
   controller.setValue(value)
 
