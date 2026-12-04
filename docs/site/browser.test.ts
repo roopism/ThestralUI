@@ -93,3 +93,17 @@ test('dialog opens with a name and returns to its trigger', async ({ page }) => 
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test('the Badge reference and catalog demonstrate count overflow', async ({ page }) => {
+  for (const route of ['/docs/components/badge/', '/components/badge/']) {
+    await page.goto(route)
+    const preview = page.locator('#live-example')
+    await expect(preview.getByRole('status', { name: '99 unread messages' })).toHaveText(
+      '99'
+    )
+    await preview.getByRole('button', { name: 'Add message' }).click()
+    await expect(preview.getByRole('status', { name: '100 unread messages' })).toHaveText(
+      '99+'
+    )
+  }
+})

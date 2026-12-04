@@ -1,0 +1,79 @@
+---
+title: Badge
+description: Show a short label, unread count or presence indicator.
+name: badge
+component: Badge
+package: badge
+demoName: Badge
+---
+
+Badge displays a short label, a count or a dot on web, iOS and Android. Its
+colors follow the surrounding light, dark or nested theme.
+
+## Try the unread count
+
+Add a message to see the visible count change from `99` to `99+`. The
+accessible label keeps the full count.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to try the unread counter.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/badge.js" />
+
+[View the example source and prop types](/components/badge/).
+
+## Usage
+
+Import Badge from its private workspace package.
+
+```tsx
+import { Badge } from '@thestralui/badge'
+
+export function ReviewLabel() {
+  return <Badge variant="soft">In review</Badge>
+}
+```
+
+## Place a dot on an Avatar
+
+Give the wrapper relative positioning and place Badge next to the Avatar inside
+it. `top-end` follows the reading direction, placing the dot on the right in
+left-to-right layouts and on the left in right-to-left layouts.
+
+```tsx
+import { Badge } from '@thestralui/badge'
+import { Avatar, Paragraph, YStack } from 'thestralui'
+
+export function PresenceAvatar() {
+  return (
+    <YStack position="relative" self="flex-start">
+      <Avatar circular size="14" aria-label="Ada Lin">
+        <Avatar.Fallback bg="background-hover" items="center" justify="center">
+          <Paragraph>AL</Paragraph>
+        </Avatar.Fallback>
+      </Avatar>
+      <Badge dot placement="top-end" aria-label="Online" />
+    </YStack>
+  )
+}
+```
+
+## Props
+
+| Prop | Values | Behavior |
+| --- | --- | --- |
+| `variant` | `solid`, `soft`, `outline` | Defaults to `solid`. Choose a filled, muted or outlined surface. |
+| `size` | `small`, `medium`, `large` | Defaults to `medium`. Sizes the label and its frame, or the diameter of a dot. |
+| `children` | Text | Supplies the visible label. |
+| `count` | Number | Replaces the label with a count. Values over 99 display as `99+`. |
+| `dot` | Boolean | Draws a dot in place of the count or label. |
+| `placement` | `top-start`, `top-end` | Anchors the badge to a logical corner of its positioned ancestor. Omit it to keep the badge in the flow. |
+
+## Accessibility
+
+Label a meaningful dot with `aria-label` or the native `accessibilityLabel`.
+Leave a decorative dot unnamed when nearby text already states its meaning.
+Counts expose their full value to assistive technology. Give the count a
+contextual label such as `120 unread messages` when a number alone is ambiguous.

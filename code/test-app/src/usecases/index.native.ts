@@ -8,6 +8,7 @@ import type { ComponentType } from 'react'
 
 const loaders: Record<string, () => ComponentType<any>> = {
   AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
+  BadgeFixture: () => require('../families/BadgeFixture').BadgeFixture,
   SelectFixture: () => require('../families/SelectFixture').SelectFixture,
   SheetFixture: () => require('../families/SheetFixture').SheetFixture,
   TabsFixture: () => require('../families/TabsFixture').TabsFixture,

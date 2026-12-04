@@ -17,7 +17,7 @@ export function checkExamples(expected: string[], actual: string[]) {
   }
 }
 
-function readExample(id: string) {
+function readExample(id: string, familyPackage?: string) {
   const path = join(exampleDir, id + '.tsx')
   const source = readFileSync(path, 'utf8')
   const file = ts.createSourceFile(
@@ -45,9 +45,10 @@ function readExample(id: string) {
       const specifier = statement.moduleSpecifier
       if (
         !ts.isStringLiteral(specifier) ||
-        !/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text)
+        (!/^(react|thestralui(?:\/[\w-]+)?)$/.test(specifier.text) &&
+          specifier.text !== familyPackage)
       ) {
-        throw Error(`${path}: examples must use public ThestralUI components`)
+        throw Error(`${path}: unsupported example import ${specifier.getText(file)}`)
       }
     }
     if (ts.isVariableStatement(statement)) {
@@ -72,25 +73,35 @@ function readExample(id: string) {
   return { id, links, ...notes, usage: usage.join('').trim() }
 }
 
-export function declarationTable(id: string) {
-  const markdown = readFileSync(join(docs, 'api', id + '.generated.md'), 'utf8')
+export function declarationTable(id: string, directory = docs) {
+  const markdown = readFileSync(join(directory, 'api', id + '.generated.md'), 'utf8')
   const body = markdown
     .replace(/^#[^\n]*\n/, '')
-    .replace(/\((base-(?:view|text))\.generated\.md\)/g, '(/props/$1/)')
+    .replace(
+      /\((?:\.\.\/\.\.\/api\/)?(base-(?:view|text))\.generated\.md\)/g,
+      '(/props/$1/)'
+    )
   return marked.parse(body, { async: false })
 }
 
 export function readCatalog() {
-  const specs = readdirSync(docs)
-    .filter((name) => name.endsWith('.md'))
-    .map((name) => name.slice(0, -3))
-    .sort()
+  const privateDirectory = join(docs, 'private')
+  const specs = [docs, privateDirectory]
+    .flatMap((directory) =>
+      readdirSync(directory)
+        .filter((name) => name.endsWith('.md'))
+        .map((name) => ({ id: name.slice(0, -3), directory }))
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))
   if (!specs.length) throw Error('Missing component contracts')
   checkExamples(
-    specs,
+    specs.map(({ id }) => id),
     readdirSync(exampleDir)
       .filter((name) => name.endsWith('.tsx'))
       .map((name) => name.slice(0, -4))
   )
-  return specs.map((id) => ({ ...readExample(id), props: declarationTable(id) }))
+  return specs.map(({ id, directory }) => ({
+    ...readExample(id, directory === privateDirectory ? `@thestralui/${id}` : undefined),
+    props: declarationTable(id, directory),
+  }))
 }

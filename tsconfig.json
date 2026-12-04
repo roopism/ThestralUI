@@ -335,6 +335,9 @@
       "path": "code/ui/avatar"
     },
     {
+      "path": "code/ui/badge"
+    },
+    {
       "path": "code/ui/button"
     },
     {

@@ -36,6 +36,9 @@
       "path": "../packages/local-icons"
     },
     {
+      "path": "../ui/badge"
+    },
+    {
       "path": "../ui/toast"
     }
   ]

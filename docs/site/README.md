@@ -9,7 +9,9 @@ rendered internal links, including fragments and local assets. Serve that
 directory from the root of a static host with directory indexes enabled.
 
 Guide and API pages come from `docs/reference`. Each component contract in
-`docs/components` requires an original `examples/<family>.tsx`. Export a
+`docs/components` or `docs/components/private` requires an original
+`examples/<family>.tsx`. A private example can import its own
+`@thestralui/<family>` workspace package. Export a
 default example function and the strings `summary`, `variants`, and
 `accessibility`. The site displays the same source it runs under the v6
 provider. The prop tables in `docs/components/api` come from the repository's
