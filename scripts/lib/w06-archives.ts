@@ -6,29 +6,39 @@ import { sourceFiles } from '../gates/integrity'
 import type { WorkspacePackage } from '../v3-release-dry-run-lib'
 import { sha512, type Fields } from './production-dependencies'
 import { sourceRevision } from './source-revision.mjs'
-import { packWorkspace, readPackedManifest } from './workspace-archive'
+import {
+  packedManifestArgs,
+  packWorkspaceArgs,
+  readPackedManifest,
+} from './workspace-archive'
 
 export function cachedArchivePaths(root: string) {
   return sourceFiles(root).filter((path) => /\.(?:tgz|tar\.gz)$/i.test(path))
 }
 
-export function tarInventory(archive: string) {
-  return execFileSync('tar', ['-tzf', archive], {
-    encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024,
-  })
-    .trimEnd()
-    .split('\n')
+function tarInventoryArgs(archive: string) {
+  return ['-tzf', archive]
 }
 
-function inspect(archive: string, path: string) {
-  return { path, digest: sha512(readFileSync(archive)), inventory: tarInventory(archive) }
+function members(output: string) {
+  return output.trimEnd().split('\n')
 }
+
+export function tarInventory(archive: string) {
+  return members(
+    execFileSync('tar', tarInventoryArgs(archive), {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    })
+  )
+}
+
+type ArchiveRecord = { path: string; digest: string; inventory: string[] }
 
 type Receipt = {
   source: ReturnType<typeof sourceRevision>
-  packages: ReturnType<typeof inspect>[]
-  cached: ReturnType<typeof inspect>[]
+  packages: ArchiveRecord[]
+  cached: ArchiveRecord[]
 }
 
 export async function verifiedManifest(
@@ -48,21 +58,69 @@ export async function verifiedManifest(
   return manifest.json()
 }
 
-export function prepareArchives(root: string, packages: WorkspacePackage[], dir: string) {
+function archiveTargets(root: string, packages: WorkspacePackage[], dir: string) {
+  return [
+    ...packages.map((pkg, i) => ({
+      pkg,
+      path: pkg.relativeDir,
+      archive: join(dir, i + '.tgz'),
+    })),
+    ...cachedArchivePaths(root).map((path) => ({
+      pkg: undefined,
+      path,
+      archive: join(root, path),
+    })),
+  ]
+}
+
+export function planArchives(root: string, packages: WorkspacePackage[], dir: string) {
+  return {
+    source: sourceRevision(root),
+    manifest: ['tar', ...packedManifestArgs('-')],
+    members: ['tar', ...tarInventoryArgs('-')],
+    archives: archiveTargets(root, packages, dir).map(({ pkg, archive }) => ({
+      archive,
+      ...(pkg && { cwd: pkg.dir, pack: ['bun', ...packWorkspaceArgs(archive)] }),
+    })),
+  }
+}
+
+type Measurement = { digest: string; members: string; manifest?: string }
+
+export function sealArchives(
+  root: string,
+  packages: WorkspacePackage[],
+  dir: string,
+  measurements: { source: Receipt['source']; archives: Record<string, Measurement> }
+) {
   const source = sourceRevision(root)
-  const receipt: Receipt = {
-    source,
-    packages: packages.map((pkg, index) => {
-      const archive = join(dir, index + '.tgz')
-      packWorkspace(pkg.dir, archive)
-      const manifest = readPackedManifest(archive)
+  assert.deepEqual(measurements.source, source, 'Source changed during packing')
+  const targets = archiveTargets(root, packages, dir)
+  assert.deepEqual(
+    Object.keys(measurements.archives).sort(),
+    targets.map(({ archive }) => archive).sort(),
+    'Archive measurement roster mismatch'
+  )
+  const receipt: Receipt = { source, packages: [], cached: [] }
+  for (const { pkg, path, archive } of targets) {
+    const measured = measurements.archives[archive]
+    assert.deepEqual(
+      Object.keys(measured).sort(),
+      pkg ? ['digest', 'manifest', 'members'] : ['digest', 'members'],
+      'Archive measurement fields mismatch: ' + path
+    )
+    const digest = sha512(readFileSync(archive))
+    assert.equal(digest, measured.digest, 'Archive changed after measurement: ' + path)
+    const record = { path, digest, inventory: members(measured.members) }
+    if (pkg) {
+      const manifest = JSON.parse(measured.manifest!)
       assert.equal(manifest.name, pkg.name)
       assert.equal(manifest.version, pkg.version)
-      return inspect(archive, pkg.relativeDir)
-    }),
-    cached: cachedArchivePaths(root).map((path) => inspect(join(root, path), path)),
+      receipt.packages.push(record)
+    } else {
+      receipt.cached.push(record)
+    }
   }
-  assert.deepEqual(sourceRevision(root), source, 'Source changed during packing')
   const file = join(dir, 'receipt.json')
   const bytes = Buffer.from(JSON.stringify(receipt))
   writeFileSync(file, bytes)
@@ -96,7 +154,7 @@ export function preparedArchives(root: string, packages: WorkspacePackage[]) {
     expectedFiles.sort(),
     'Archive directory contents mismatch'
   )
-  const checked = <T extends ReturnType<typeof inspect>>(row: T, archive: string) => {
+  const checked = <T extends ArchiveRecord>(row: T, archive: string) => {
     assert.equal(
       sha512(readFileSync(archive)),
       row.digest,

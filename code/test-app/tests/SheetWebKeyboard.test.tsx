@@ -55,6 +55,30 @@ async function rect(page: import('@playwright/test').Page, testID: string) {
   }, testID)
 }
 
+async function waitForSettledSheet(
+  page: import('@playwright/test').Page,
+  previousTarget: string | null
+) {
+  const target = await page.waitForFunction(
+    (previous) => {
+      const dialog = document.querySelector<HTMLElement>('[role="dialog"]')
+      if (!dialog?.style.transform) return ''
+      const bounds = dialog.getBoundingClientRect()
+      const positioned =
+        previous === null
+          ? Math.abs(bounds.top + bounds.height - document.documentElement.clientHeight) <
+            1
+          : dialog.style.transform !== previous
+      // The bouncy transform crosses its destination before it settles. Read the
+      // frame only after the new target is committed and the compositor is idle.
+      return positioned && !dialog.getAnimations().length ? dialog.style.transform : ''
+    },
+    previousTarget,
+    { timeout: 5000 }
+  )
+  return target.jsonValue()
+}
+
 async function openSheet(
   page: import('@playwright/test').Page,
   opts: { kb?: string } = {}
@@ -76,13 +100,14 @@ test.describe('Sheet web keyboard avoidance', () => {
     page,
   }) => {
     await openSheet(page)
+    const openTarget = await waitForSettledSheet(page, null)
 
     const before = await rect(page, 'sheet-web-kb-frame')
     expect(before).toBeTruthy()
 
     await page.getByTestId('sheet-web-kb-body').click()
     await simulateKeyboard(page, KB_HEIGHT)
-    await page.waitForTimeout(700)
+    await waitForSettledSheet(page, openTarget)
 
     const after = await rect(page, 'sheet-web-kb-frame')
     expect(after).toBeTruthy()

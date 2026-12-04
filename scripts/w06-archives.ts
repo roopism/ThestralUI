@@ -1,24 +1,21 @@
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { discoverPublicWorkspacePackages } from './v3-release-dry-run-lib'
-import { prepareArchives } from './lib/w06-archives'
+import { planArchives, sealArchives } from './lib/w06-archives'
 
-// Node owns each pack and tar child through completion on emulated Linux.
-async function verify() {
-  const dir = mkdtempSync(join(tmpdir(), 'w06-archives-'))
-  try {
-    const root = process.cwd()
-    const packages = await discoverPublicWorkspacePackages(root)
-    const evidence = prepareArchives(root, packages, dir)
-    execFileSync('bun', ['run', 'gates:w06:verify'], {
-      env: { ...process.env, ...evidence },
-      stdio: 'inherit',
-    })
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
+async function run() {
+  const [stage, dir] = process.argv.slice(2)
+  assert(
+    dir && (stage === 'plan' || stage === 'seal'),
+    'Expected plan or seal and a directory'
+  )
+  const root = process.cwd()
+  const packages = await discoverPublicWorkspacePackages(root)
+  const result =
+    stage === 'plan'
+      ? planArchives(root, packages, dir)
+      : sealArchives(root, packages, dir, JSON.parse(readFileSync(0, 'utf8')))
+  process.stdout.write(JSON.stringify(result))
 }
 
-void verify()
+void run()

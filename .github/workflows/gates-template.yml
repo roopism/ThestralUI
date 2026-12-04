@@ -34,7 +34,7 @@ jobs:
     # These workstreams exercise process startup deadlines and use a native Studio listener.
     runs-on: >-
       ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-      && (contains(fromJSON('["gates:w00","gates:w05","gates:w06:tests","gates:w07","gates:w08","gates:w11","gates:w15"]'), inputs.script)
+      && (contains(fromJSON('["gates:w00","gates:w05","gates:w06:tests","gates:w07","gates:w08","gates:w11","gates:w14:tests","gates:w15"]'), inputs.script)
       && vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
           fetch-depth: ${{ (inputs.script == 'gates:w08' || inputs.script == 'gates') && '0' || '1' }}
       - uses: ./.github/actions/install
-      - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08' || (inputs.script == 'gates:w14' && runner.environment == 'self-hosted')
+      - if: inputs.script == 'gates:w11' || inputs.script == 'gates:w08' || (inputs.script == 'gates:w14:verify' && runner.environment == 'self-hosted')
         run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} --only-shell chromium
       - if: inputs.script == 'gates:w07'
         run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} --only-shell chromium
@@ -50,7 +50,7 @@ jobs:
         run: bunx --no-install playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} chromium firefox webkit
       - run: |
           # W14 also builds packages in fresh directories after the install step.
-          if [[ "$GATE_SCRIPT" == gates:w14 && "$RUNNER_ENVIRONMENT" == self-hosted &&
+          if [[ "$GATE_SCRIPT" == gates:w14:verify && "$RUNNER_ENVIRONMENT" == self-hosted &&
                 "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 &&
                 -e /sys/devices/system/cpu/cpu0/regs/identification/midr_el1 ]]; then
             ulimit -c 0

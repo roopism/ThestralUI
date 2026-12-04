@@ -7,7 +7,12 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  tests:
+    uses: ./.github/workflows/gates-template.yml
+    with:
+      script: gates:w14:tests
+
   gates:
     uses: ./.github/workflows/gates-template.yml
     with:
-      script: gates:w14
+      script: gates:w14:verify
