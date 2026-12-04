@@ -309,6 +309,7 @@ export function ToastMultipleCase() {
           </YStack>
         </ScrollView>
         <YStack
+          position="relative"
           width="50% max-md:100%"
           height="100% max-md:35%"
           backgroundColor="background"
