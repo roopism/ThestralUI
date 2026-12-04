@@ -165,6 +165,10 @@ export function getDynamicEnv(styleState: GetStyleState): StyledDynamicEnv {
   }
 
   const next = {
+    get largeText() {
+      styleState.readRuntimeTextScale = true
+      return !!context?.largeText
+    },
     fonts,
     tokens: conf.tokensParsed,
     theme,

@@ -1,4 +1,8 @@
-import { withThestralUI } from '@thestralui/next-plugin'
+import { createRequire } from 'node:module'
+
+// Load the webpack adapter through the same module system as its loaders.
+const require = createRequire(import.meta.url)
+const { withThestralUI } = require('@thestralui/next-plugin')
 
 Error.stackTraceLimit = Infinity
 

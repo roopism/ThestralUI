@@ -38,7 +38,7 @@ Inherits [thestralui:View](base-view.generated.md).
 
 | Property | Type |
 | --- | --- |
-| `renderItem?` | `((props: ToastItemRenderProps) => ReactNode) \| undefined` |
+| `renderItem?` | `((props: ToastItemRenderProps, renderDefault?: ((parts: ToastParts) => ReactNode) \| undefined) => ReactNode) \| undefined` |
 
 ## `@thestralui/toast:Toast.Item`, `@thestralui/ui:Toast.Item`, `thestralui:Toast.Item`, `thestralui:ToastItem`
 

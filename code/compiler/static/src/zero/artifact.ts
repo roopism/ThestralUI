@@ -100,6 +100,14 @@ export class ZeroCSSArtifact {
   css(): string {
     const parts: string[] = []
     if (this.#config) parts.push(this.#config)
+    if (this.#expectedIslands.length) {
+      // An island's text-scale observer toggles the root attribute, while its
+      // stylesheet is compiled ahead of time instead of installed at mount.
+      const wrap =
+        '@scope ([data-ax-reflow]) { :where(.is_Text) { white-space: break-spaces; } }'
+      const layer = process.env.THESTRALUI_CSS_LAYER
+      parts.push(layer ? `@layer ${layer} {${wrap}}` : wrap)
+    }
     for (const moduleId of [...this.#zero.keys()].sort()) {
       parts.push(this.#zero.get(moduleId)!)
     }

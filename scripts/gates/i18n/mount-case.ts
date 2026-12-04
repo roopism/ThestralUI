@@ -3,7 +3,11 @@ import { build } from 'esbuild'
 
 export async function mountCase(
   page: Page,
-  name: 'RtlKeyboardCase' | 'ReflowCase',
+  name:
+    | 'RtlKeyboardCase'
+    | 'ReflowCase'
+    | 'TrailingActionsCase'
+    | 'NativeSelectReflowCase',
   lang: 'en' | 'ar' | 'ja' | 'de' = 'en'
 ) {
   const { outputFiles } = await build({

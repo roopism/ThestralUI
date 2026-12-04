@@ -231,14 +231,16 @@ async function collect(
         })
         mkdirSync(join(scratch, 'code'), { recursive: true })
         symlinkSync(join(root, 'code/core'), join(scratch, 'code/core'), 'dir')
-        if (existsSync(join(suite.cwd, 'node_modules')))
-          symlinkSync(join(suite.cwd, 'node_modules'), join(cwd, 'node_modules'), 'dir')
+        const modules = join(
+          packagePath === 'scripts/gates/fixtures/next' ? root : suite.cwd,
+          'node_modules'
+        )
+        if (existsSync(modules)) symlinkSync(modules, join(cwd, 'node_modules'), 'dir')
         Object.assign(env, { W07_NEXT_FIXTURE_SOURCE: suite.cwd })
       }
       const production = { ...env, NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1' }
       if (packagePath === 'scripts/gates/fixtures/next') {
         // The fixture starts `node_modules/next` from a production build, as w09-next does.
-        symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir')
         buildNextFixture(root, { cwd, env: production, stdio: 'inherit' })
       }
       if (packagePath === 'code/starters/monorepos/expo-next/apps/next') {

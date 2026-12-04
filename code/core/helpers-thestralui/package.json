@@ -24,6 +24,24 @@
       "require": "./dist/cjs/index.cjs",
       "default": "./dist/esm/index.mjs"
     },
+    "./controlTextSize": {
+      "types": "./types/controlTextSize.d.ts",
+      "react-native": "./dist/esm/controlTextSize.native.js",
+      "browser": "./dist/esm/controlTextSize.mjs",
+      "module": "./dist/esm/controlTextSize.mjs",
+      "import": "./dist/esm/controlTextSize.mjs",
+      "require": "./dist/cjs/controlTextSize.cjs",
+      "default": "./dist/esm/controlTextSize.mjs"
+    },
+    "./labelTruncation": {
+      "types": "./types/labelTruncation.d.ts",
+      "react-native": "./dist/esm/labelTruncation.native.js",
+      "browser": "./dist/esm/labelTruncation.mjs",
+      "module": "./dist/esm/labelTruncation.mjs",
+      "import": "./dist/esm/labelTruncation.mjs",
+      "require": "./dist/cjs/labelTruncation.cjs",
+      "default": "./dist/esm/labelTruncation.mjs"
+    },
     "./performance": {
       "types": "./types/performance/index.d.ts",
       "react-native": "./dist/esm/performance/index.native.js",

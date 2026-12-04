@@ -1745,14 +1745,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "4557cf453ae009b33705dde65319d75789e7c45abf11cbb5bc1ecd7cf7fbe4d6",
-      "path": "code/ui/card/src/index.ts",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public @thestralui/card entry reaches useContext in code/core/use-did-finish-ssr/src/index.ts. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "02e59ca593de2191ae1b8405cc6961e751c2394d6490b29b0862dedbe9d52236",
       "path": "code/ui/checkbox-headless/src/index.ts",
       "rule": "S-17",
@@ -1894,14 +1886,6 @@
       "rule": "S-17",
       "owner": "thestral-ui",
       "reason": "The public @thestralui/linear-gradient entry reaches useTheme in code/ui/linear-gradient/src/LinearGradient.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "8996fc67085a502bd3553a8fee4005131e07c20f5437b52ae8fee4db7649d84f",
-      "path": "code/ui/list-item/src/index.ts",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public @thestralui/list-item entry reaches useGetThemedIcon in code/ui/list-item/src/ListItem.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
       "expires": "2027-03-01"
     },
     {
@@ -2193,14 +2177,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "e7385b5234935c7690ddbe8cd9a3b1c7ed5fc070938a36d203858a58f08432cb",
-      "path": "code/ui/thestralui/src/components/Select.tsx",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public thestralui/select entry reaches useIsomorphicLayoutEffect in code/core/core/src/runtime.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "256598a3e4f21546f7a3e30ba5137a0a6bac66619d725e9d13a2e87d66336a07",
       "path": "code/ui/thestralui/src/components/Separator.tsx",
       "rule": "S-17",
@@ -2246,22 +2222,6 @@
       "rule": "S-17",
       "owner": "thestral-ui",
       "reason": "The public thestralui/tabs entry reaches useIsomorphicLayoutEffect in code/core/core/src/runtime.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1665e61234002785458b272b8a1c84328925e3fa5adb8f14cbf3bfe50fff67c2",
-      "path": "code/ui/thestralui/src/components/Toast.tsx",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public thestralui/toast entry reaches useToasts in code/ui/thestralui/src/components/Toast.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "ddd68cbb9044b0046fd72edfe477ed0a90d14c043ec3a01931bb37333e8c421a",
-      "path": "code/ui/thestralui/src/components/ToggleGroup.tsx",
-      "rule": "S-17",
-      "owner": "thestral-ui",
-      "reason": "The public thestralui/toggle-group entry reaches useIsomorphicLayoutEffect in code/core/core/src/runtime.tsx. Splitting client bindings from server-consumable helpers requires an RSC compatibility review.",
       "expires": "2027-03-01"
     },
     {

@@ -1889,14 +1889,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "6543f4f256e872839198f5f3ab136cdfc6acb2197e9673b2772eb146a0fa8294",
-      "path": "code/ui/select/src/selectionController.ts",
-      "rule": "unused-export",
-      "owner": "thestral-ui",
-      "reason": "Confirm consumers of normalizeSelectSelection in selectionController.ts across installed package subpaths before removing its export.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "7ce853641015b98fc54f709b4e13a26ac0c56c88a505c94452d01b5189c75f47",
       "path": "code/ui/select/src/SelectScrollButton.native.tsx",
       "rule": "unused-file",

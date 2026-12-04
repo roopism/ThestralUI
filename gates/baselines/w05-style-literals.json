@@ -297,38 +297,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1c6328b4a94232a905d6636f550a3e0235c54103306b0fc10f67ccc0558ecd12",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "b5caba03097ecbc278d4a1ff46dcacb77ab7005047447f1e9510165087082acb",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "73051c47feb18d2213d8b9ae209b6a2bc5bf490dbee502e34960e389422e63b4",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "1395f833e6e79d5dc0ed3454a189a52ccb2cabf14159580e433e3711c90c5f2f",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "raw-space",
-      "owner": "thestral-ui",
-      "reason": "Toast viewport offsets share a numeric API with caller overrides and native safe-area placement.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "51eaef2e9582d7784fae56e7fb42d07a226f8b122dcb2f465385021f9e579f0e",
       "path": "code/ui/toast/src/ToastComposable.tsx",
       "rule": "raw-space",

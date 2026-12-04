@@ -368,6 +368,7 @@ export function updateRules(identifier: string, rules: string[]) {
 }
 
 let nonce = ''
+export { nonce as styleNonce }
 export function setNonce(_: string) {
   nonce = _
 }

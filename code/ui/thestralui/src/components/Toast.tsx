@@ -1,33 +1,18 @@
-// Styled Toast = the unstyled @thestralui/toast behavior + the default skin,
-// layered here in `thestralui`. Single skin definition; the shadcn registry item is
-// generated from this file. Because the behavior renders its default toast
-// content internally, the styled default content lives HERE and is wired through
-// Toast.List's `renderItem`, so the copy-paste registry item is a complete,
-// customizable toast (no hidden styling in the behavior package).
-//
-// Surfaced at both the `thestralui` root (shadowing the unstyled @thestralui/toast
-// composable Toast) and the `thestralui/toast` subpath. There is exactly one Toast
-// API in v3 — the old imperative ToastProvider/useToastController was removed.
+'use client'
+
+// The styled list supplies its presentation to the shared Toast renderer.
 import {
   Toast as ToastBehavior,
   toast,
   useToastItem,
   useToasts,
   type ExternalToast,
-  type ToastItemRenderProps,
   type ToastListProps,
   type ToastPosition,
   type ToastRootProps,
   type ToastT,
 } from '@thestralui/toast'
-import {
-  createRefComponent,
-  styled,
-  type ThestralUIElement,
-  withStaticProperties,
-} from '@thestralui/core'
-import { SizableText } from '@thestralui/text'
-import { XStack, YStack } from '@thestralui/stacks'
+import { type RefComponent, styled, type ThestralUIElement } from '@thestralui/core'
 
 /* -------------------------------------------------------------------------------------------------
  * Styled parts — the default skin over the unstyled @thestralui/toast primitives.
@@ -77,108 +62,40 @@ export const ToastAction = styled(ToastBehavior.Action, {
   backgroundColor: 'color-5 hover:color-6 press:color-7',
 })
 
-/* -------------------------------------------------------------------------------------------------
- * ToastDefaultContent — the default toast body (icon / title / description /
- * actions / close), styled. Rendered via Toast.List's renderItem below.
- * -----------------------------------------------------------------------------------------------*/
-
-function ToastDefaultContent({ toast: t }: { toast: ToastT }) {
-  const { closeButton } = useToasts()
-  const { handleClose } = useToastItem()
-  const dismissible = t.dismissible !== false
-
-  const title = typeof t.title === 'function' ? t.title() : t.title
-  const description =
-    typeof t.description === 'function' ? t.description() : t.description
-
-  return (
-    <XStack alignItems="flex-start" gap="3">
-      <ToastBehavior.Icon />
-
-      <YStack flex={1} gap="1">
-        {title ? <ToastTitle>{title}</ToastTitle> : null}
-        {description ? <ToastDescription>{description}</ToastDescription> : null}
-
-        {t.action || t.cancel ? (
-          <XStack gap="2" marginTop="2">
-            {t.cancel ? (
-              <ToastAction
-                backgroundColor="transparent"
-                onPress={(e: any) => {
-                  t.cancel?.onClick?.(e)
-                  handleClose()
-                }}
-              >
-                <SizableText size="2" color="color-11">
-                  {t.cancel.label}
-                </SizableText>
-              </ToastAction>
-            ) : null}
-            {t.action ? (
-              <ToastAction
-                backgroundColor="color-11 hover:color-10 press:color-9"
-                onPress={(e: any) => {
-                  t.action?.onClick?.(e)
-                  if (!(e as any).defaultPrevented) {
-                    handleClose()
-                  }
-                }}
-              >
-                <SizableText size="2" fontWeight="600" color="background">
-                  {t.action.label}
-                </SizableText>
-              </ToastAction>
-            ) : null}
-          </XStack>
-        ) : null}
-      </YStack>
-
-      {closeButton && dismissible ? <ToastClose /> : null}
-    </XStack>
-  )
-}
-
-const renderStyledToast = ({ toast: t, index }: ToastItemRenderProps) => (
-  <ToastItem toast={t} index={index}>
-    <ToastDefaultContent toast={t} />
-  </ToastItem>
-)
-
-// Capture the behavior parts up front. `withStaticProperties` assigns onto the
-// component it is given, so composing directly onto ToastBehavior would rewrite
-// @thestralui/toast's own Toast.List/.Item for every consumer of the unstyled
-// package — and ToastList below would end up rendering itself.
-const BehaviorList = ToastBehavior.List
-const BehaviorViewport = ToastBehavior.Viewport
-const BehaviorIcon = ToastBehavior.Icon
-
-// Styled list — defaults renderItem to the styled default content so a bare
-// `<Toast.List />` is styled; a consumer-supplied renderItem still overrides it.
-function ToastList(props: ToastListProps) {
-  return <BehaviorList renderItem={renderStyledToast} {...props} />
-}
-
-/* -------------------------------------------------------------------------------------------------
- * Toast — the styled composable API (styled parts on the behavior root).
- * -----------------------------------------------------------------------------------------------*/
-
-// A distinct root, so the styled parts hang off this skin instead of mutating
-// the shared behavior component (see BehaviorList above).
-const ToastRoot = createRefComponent<ThestralUIElement, ToastRootProps>(
-  function Toast(props, ref) {
-    return <ToastBehavior {...props} ref={ref} />
-  }
-)
-
-export const Toast = withStaticProperties(ToastRoot, {
-  Viewport: BehaviorViewport,
-  List: ToastList,
+const parts = {
   Item: ToastItem,
   Title: ToastTitle,
   Description: ToastDescription,
   Close: ToastClose,
   Action: ToastAction,
-  Icon: BehaviorIcon,
+}
+
+const defaultParts = {
+  ...parts,
+  cancel: {
+    button: { backgroundColor: 'transparent' },
+    label: { color: 'color-11' },
+  },
+  action: {
+    button: { backgroundColor: 'color-11 hover:color-10 press:color-9' },
+    label: { fontWeight: '600', color: 'background' },
+  },
+} as const
+
+const renderStyledToast: NonNullable<ToastListProps['renderItem']> = (_, renderDefault) =>
+  renderDefault?.(defaultParts)
+
+function ToastList({ renderItem = renderStyledToast }: ToastListProps) {
+  return <ToastBehavior.List renderItem={renderItem} />
+}
+
+// Copy the root and its shared parts before attaching the styled parts.
+const ToastRoot: RefComponent<ThestralUIElement, ToastRootProps> &
+  Pick<typeof ToastBehavior, 'Viewport' | 'Icon'> = ToastBehavior
+
+export const Toast = Object.assign(ToastRoot.bind(null), ToastRoot, {
+  List: ToastList,
+  ...parts,
 })
 
 // Re-export the non-visual surface so `thestralui/toast` is a drop-in for the

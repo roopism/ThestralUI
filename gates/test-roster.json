@@ -3092,6 +3092,9 @@
         "T-42 de settings review reflows and retains focus and the draft",
         "T-42 ja settings review reflows and retains focus and the draft"
       ],
+      "scripts/gates/i18n/NativeSelectReflow.spec.ts": [
+        "the native HTML select fits a multiline AX5 value and keeps keyboard and form selection"
+      ],
       "scripts/gates/i18n/Reflow.spec.ts": [
         "Arabic navigation keeps its reading and keyboard focus order at 320px",
         "ar rows wrap and controls keep their focus at narrow widths and layout zoom",
@@ -3106,6 +3109,16 @@
         "Slider decreases with ArrowRight and increases with ArrowLeft",
         "Tabs uses reversed horizontal arrows",
         "ToggleGroup uses reversed horizontal arrows"
+      ],
+      "scripts/gates/i18n/TrailingActionsReflow.spec.ts": [
+        "a media query updates an existing row when the root rem changes on resize",
+        "horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5",
+        "horizontal toggles fit their AX5 labels and retain selection when text size changes",
+        "list and card actions reflow on live AX5 fontSize and return to a row",
+        "list and card actions reflow on live AX5 zoom and return to a row",
+        "the menubar wraps triggers at AX5 and keeps its arrow key order",
+        "toast actions fit at AX5 and respond after scale changes in the center viewport",
+        "toast actions fit at AX5 and respond after scale changes in the default viewport"
       ]
     },
     "default": {
@@ -5602,6 +5615,9 @@
         "T-42 de settings review reflows and retains focus and the draft",
         "T-42 ja settings review reflows and retains focus and the draft"
       ],
+      "scripts/gates/i18n/NativeSelectReflow.spec.ts": [
+        "the native HTML select fits a multiline AX5 value and keeps keyboard and form selection"
+      ],
       "scripts/gates/i18n/Reflow.spec.ts": [
         "Arabic navigation keeps its reading and keyboard focus order at 320px",
         "ar rows wrap and controls keep their focus at narrow widths and layout zoom",
@@ -5616,6 +5632,16 @@
         "Slider decreases with ArrowRight and increases with ArrowLeft",
         "Tabs uses reversed horizontal arrows",
         "ToggleGroup uses reversed horizontal arrows"
+      ],
+      "scripts/gates/i18n/TrailingActionsReflow.spec.ts": [
+        "a media query updates an existing row when the root rem changes on resize",
+        "horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5",
+        "horizontal toggles fit their AX5 labels and retain selection when text size changes",
+        "list and card actions reflow on live AX5 fontSize and return to a row",
+        "list and card actions reflow on live AX5 zoom and return to a row",
+        "the menubar wraps triggers at AX5 and keeps its arrow key order",
+        "toast actions fit at AX5 and respond after scale changes in the center viewport",
+        "toast actions fit at AX5 and respond after scale changes in the default viewport"
       ]
     },
     "initial-html": {
@@ -5913,6 +5939,9 @@
         "T-42 de settings review reflows and retains focus and the draft",
         "T-42 ja settings review reflows and retains focus and the draft"
       ],
+      "scripts/gates/i18n/NativeSelectReflow.spec.ts": [
+        "the native HTML select fits a multiline AX5 value and keeps keyboard and form selection"
+      ],
       "scripts/gates/i18n/Reflow.spec.ts": [
         "Arabic navigation keeps its reading and keyboard focus order at 320px",
         "ar rows wrap and controls keep their focus at narrow widths and layout zoom",
@@ -5927,6 +5956,16 @@
         "Slider decreases with ArrowRight and increases with ArrowLeft",
         "Tabs uses reversed horizontal arrows",
         "ToggleGroup uses reversed horizontal arrows"
+      ],
+      "scripts/gates/i18n/TrailingActionsReflow.spec.ts": [
+        "a media query updates an existing row when the root rem changes on resize",
+        "horizontal tabs and a custom select retain their labels, selection and keyboard order through AX5",
+        "horizontal toggles fit their AX5 labels and retain selection when text size changes",
+        "list and card actions reflow on live AX5 fontSize and return to a row",
+        "list and card actions reflow on live AX5 zoom and return to a row",
+        "the menubar wraps triggers at AX5 and keeps its arrow key order",
+        "toast actions fit at AX5 and respond after scale changes in the center viewport",
+        "toast actions fit at AX5 and respond after scale changes in the default viewport"
       ]
     },
     "webkit-programs": {
@@ -7864,6 +7903,7 @@
         "static-resolve native entry > resolves theme tokens for native element"
       ],
       "code/core/core-test/staticResolve.web.test.tsx": [
+        "static-resolve entry > keeps live text size in the runtime and extracts an explicit line limit",
         "static-resolve entry > merges staticConfig defaultProps into element props",
         "static-resolve entry > performance: timing 1000-element batch resolution",
         "static-resolve entry > polymorphic resolveStatic handles JSON string in and out",
@@ -11266,6 +11306,9 @@
       "code/ui/components-test/MenuNoPortal.web.test.tsx": [
         "menu content without an explicit Menu.Portal > renders the trigger and the content"
       ],
+      "code/ui/components-test/MenuTriggerGroup.web.test.tsx": [
+        "the menubar wraps at AX5 and keeps the focused trigger through text size changes"
+      ],
       "code/ui/components-test/MessageCatalog.web.test.tsx": [
         "a dialog close gets the default label only without readable text",
         "a slider value change does not pull focus back from another control",
@@ -11535,6 +11578,21 @@
       "code/ui/components-test/TouchTarget.native.test.tsx": [
         "T-14 measures fixed native frames plus hitSlop at every control size",
         "T-14 rejects a shrunken native target including asymmetric hitSlop"
+      ],
+      "code/ui/components-test/TrailingActionsReflow.native.test.tsx": [
+        "a row of labeled toggles wraps at AX5 and keeps its selection when text size returns to standard",
+        "custom Select shows the whole selected value and option and preserves explicit truncation",
+        "horizontal tabs wrap at AX5 while vertical tabs and caller dimensions stay intact",
+        "independent providers share the platform listener and release it after the last unmount",
+        "list and footer actions stack at AX5 while labels and explicit sizing survive the change",
+        "menu triggers wrap at AX1 through AX5 and respect explicit layout",
+        "styled toast offsets follow measured AX5 content and action labels can grow",
+        "unstyled toast offsets follow measured AX5 content and action labels can grow"
+      ],
+      "code/ui/components-test/TrailingActionsReflow.web.test.tsx": [
+        "explicit line counts override the compact label default at each scale",
+        "mounted controls reflow at AX5 fontSize, retain their actions and restore the default layout",
+        "mounted controls reflow at AX5 zoom, retain their actions and restore the default layout"
       ],
       "code/ui/components-test/V6DefaultSize.native.test.tsx": [
         "v6 default component size on native > keeps Tailwind numeric tokens",

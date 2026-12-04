@@ -1,3 +1,4 @@
+import { controlTextSize } from '@thestralui/helpers-thestralui/controlTextSize'
 import {
   type ComponentSize,
   createStyledContext,
@@ -22,14 +23,6 @@ const tabsTabSize = {
   md: { paddingInline: '4', paddingBlock: '2', gap: '2' },
   lg: { paddingInline: '6', paddingBlock: '2', gap: '2' },
   xl: { paddingInline: '8', paddingBlock: '2.5', gap: '2.5' },
-} as const
-
-const tabsTextSize = {
-  xs: { fontSize: 'xs', lineHeight: 'xs' },
-  sm: { fontSize: 'sm', lineHeight: 'sm' },
-  md: { fontSize: 'sm', lineHeight: 'sm' },
-  lg: { fontSize: 'base', lineHeight: 'base' },
-  xl: { fontSize: 'lg', lineHeight: 'lg' },
 } as const
 
 export const TabsFrame = styled(TabsBehavior, {
@@ -87,11 +80,10 @@ const TabsTabText = styled(Text, {
   context: TabsContext,
   fontFamily: 'body',
   color: 'color',
+  flexShrink: 1,
+  overflowWrap: 'anywhere',
   variants: {
-    size: {
-      ...tabsTextSize,
-      true: tabsTextSize.md,
-    },
+    size: controlTextSize,
   },
   defaultVariants: {
     size: 'md',

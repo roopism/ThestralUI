@@ -6,7 +6,7 @@ import { composeEventHandlers, withStaticProperties } from '@thestralui/helpers'
 import { RovingFocusGroup, type RovingFocusGroupProps } from '@thestralui/roving-focus'
 import { useTab, useTabContent, useTabs, useTabsList } from '@thestralui/tabs-headless'
 import type { GetProps, StylePiece, ThestralUIElement } from '@thestralui/web'
-import { useEvent } from '@thestralui/web'
+import { isEqualShallow, useEvent } from '@thestralui/web'
 import * as React from 'react'
 import type { LayoutRectangle } from '@thestralui/react-native-types'
 import { TabsProvider, useTabsContext } from './StyledContext'
@@ -23,11 +23,15 @@ export const TabsFrame = styled(View, {
 export const TabsListFrame = styled(Group, {
   displayName: 'TabsList',
   role: 'tablist',
-})
+}).resolve(({ orientation }, { largeText }) =>
+  largeText && orientation === 'horizontal' ? { flexWrap: 'wrap' } : undefined
+)
 
 export const TabsTabFrame = styled(View, {
   displayName: 'TabsTrigger',
   role: 'tab',
+  flexBasis: 'auto',
+  maxWidth: '100%',
 
   variants: {
     disabled: {
@@ -115,7 +119,7 @@ export const TabsList = createStyledHOC(
   TabsListFrame,
   function TabsList(propsIn: TabsListExtraProps, forwardedRef) {
     const props: TabsListProps = propsIn
-    const { __scopeTabs, loop = true, disabled = false, children, ...listProps } = props
+    const { __scopeTabs, loop = true, disabled = false, ...listProps } = props
     const context = useTabsContext(__scopeTabs)
     const { listProps: headlessListProps } = useTabsList({
       orientation: context.orientation,
@@ -136,9 +140,7 @@ export const TabsList = createStyledHOC(
             orientation={context.orientation}
             ref={forwardedRef}
             {...listProps}
-          >
-            {children}
-          </TabsListFrame>
+          />
         </RovingFocusGroup>
       </TabsListDisabledContext.Provider>
     )
@@ -181,24 +183,15 @@ export const TabsTab = createStyledHOC(
       activationMode: context.activationMode,
       onChange: context.onChange,
     })
-    const {
-      onPress: activateOnPress,
-      onKeyDown: activateOnKeyDown,
-      onFocus: activateOnFocus,
-      ...tabA11yProps
-    } = tabProps
     const [layout, setLayout] = React.useState<TabLayout | null>(null)
     const triggerRef = React.useRef<ThestralUIElement>(null)
-    const emitInteraction = useEvent(
-      (type: InteractionType, layout: TabLayout | null) => {
-        onInteraction?.(type, layout)
-      }
-    )
+    const emitInteraction = useEvent(onInteraction)
 
+    const { registerTrigger, unregisterTrigger } = context
     React.useEffect(() => {
-      context.registerTrigger()
-      return () => context.unregisterTrigger()
-    }, [])
+      registerTrigger()
+      return unregisterTrigger
+    }, [registerTrigger, unregisterTrigger])
 
     React.useEffect(() => {
       if (!triggerRef.current || !isWeb) return
@@ -213,13 +206,7 @@ export const TabsTab = createStyledHOC(
           y: element.offsetTop,
         }
         setLayout((previous) =>
-          previous &&
-          previous.width === next.width &&
-          previous.height === next.height &&
-          previous.x === next.x &&
-          previous.y === next.y
-            ? previous
-            : next
+          previous && isEqualShallow(previous, next) ? previous : next
         )
       }
 
@@ -268,16 +255,16 @@ export const TabsTab = createStyledHOC(
           onMouseLeave={composeEventHandlers(onMouseLeave, () => {
             emitInteraction('hover', null)
           })}
-          {...tabA11yProps}
+          {...tabProps}
           theme={isSelected ? (activeTheme ?? null) : null}
           {...groupItemProps}
           {...triggerProps}
           // after triggerProps so active styles beat base styles from styled() skins
           style={[triggerProps.style, isSelected && activeStyle]}
           ref={composeRefs(forwardedRef, triggerRef)}
-          onPress={composeEventHandlers(onPress ?? undefined, activateOnPress as any)}
+          onPress={composeEventHandlers(onPress, tabProps.onPress as any)}
           {...(isWeb && {
-            onKeyDown: composeEventHandlers(onKeyDown, activateOnKeyDown),
+            onKeyDown: composeEventHandlers(onKeyDown, tabProps.onKeyDown),
             // emit the focus interaction before activating, matching the order
             // the indicator animations were built against
             onFocus: composeEventHandlers(
@@ -286,7 +273,7 @@ export const TabsTab = createStyledHOC(
                 if (layout) {
                   emitInteraction('focus', layout)
                 }
-              }, activateOnFocus)
+              }, tabProps.onFocus)
             ),
             onBlur: composeEventHandlers(onBlur, () => {
               emitInteraction('focus', null)
@@ -302,7 +289,7 @@ export const TabsContent = createStyledHOC(
   TabsContentFrame,
   function TabsContent(propsIn: TabsContentExtraProps, forwardedRef) {
     const props: TabsContentProps = propsIn
-    const { __scopeTabs, value, forceMount, children, ...contentProps } = props
+    const { __scopeTabs, value, forceMount, ...contentProps } = props
     const context = useTabsContext(__scopeTabs)
     const { shouldMount, contentProps: headlessContentProps } = useTabContent({
       baseId: context.baseId,
@@ -323,9 +310,7 @@ export const TabsContent = createStyledHOC(
         {...headlessContentProps}
         {...contentProps}
         ref={forwardedRef}
-      >
-        {children}
-      </TabsContentFrame>
+      />
     )
   }
 )
@@ -339,20 +324,16 @@ const TabsComponent = createStyledHOC(
       value: valueProp,
       onValueChange,
       defaultValue,
-      orientation = 'horizontal',
+      orientation,
       dir,
-      activationMode = 'automatic',
+      activationMode,
       ...tabsProps
     } = props
     const {
-      value,
       setValue,
-      baseId,
       direction,
-      triggersCount,
-      registerTrigger,
-      unregisterTrigger,
       tabsProps: headlessTabsProps,
+      ...context
     } = useTabs({
       value: valueProp,
       onValueChange,
@@ -363,18 +344,7 @@ const TabsComponent = createStyledHOC(
     })
 
     return (
-      <TabsProvider
-        scope={__scopeTabs}
-        baseId={baseId}
-        value={value}
-        onChange={setValue}
-        orientation={orientation}
-        dir={direction}
-        activationMode={activationMode}
-        registerTrigger={registerTrigger}
-        triggersCount={triggersCount}
-        unregisterTrigger={unregisterTrigger}
-      >
+      <TabsProvider scope={__scopeTabs} {...context} onChange={setValue} dir={direction}>
         <TabsFrame
           direction={direction}
           {...headlessTabsProps}

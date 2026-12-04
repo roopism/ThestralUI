@@ -58,6 +58,7 @@
 | `inText?` | `boolean \| undefined` |
 | `insets?` | `{ top: number; right: number; bottom: number; left: number; } \| null \| undefined` |
 | `language?` | `Partial<{ [x: string]: FontLanguages; }> \| null \| undefined` |
+| `largeText?` | `boolean \| undefined` |
 | `parentFontSize?` | `number \| undefined` |
 | `parentLineHeight?` | `` number \| "normal" \| `${number}px` \| undefined `` |
 | `scope?` | `string \| undefined` |

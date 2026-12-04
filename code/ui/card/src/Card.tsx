@@ -22,7 +22,7 @@ export const CardFooter = styled(CardHeader, {
   flexDirection: 'row',
   marginTop: 'auto',
   marginBottom: 0,
-})
+}).resolve((_, { largeText }) => (largeText ? { flexDirection: 'column' } : undefined))
 
 export const CardBackground = styled(YStack, {
   displayName: 'CardBackground',

@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import { createServer } from 'node:net'
 import { cp, mkdtemp, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import type { Gate } from './run'
 
 export function buildNextFixture(
@@ -36,7 +36,10 @@ export default {
     const root = process.cwd()
     const fixture = await mkdtemp(join(tmpdir(), 'thestralui-next-'))
     try {
-      await cp(join(root, 'scripts/gates/fixtures/next'), fixture, { recursive: true })
+      await cp(join(root, 'scripts/gates/fixtures/next'), fixture, {
+        recursive: true,
+        filter: (source) => basename(source) !== 'node_modules',
+      })
       await symlink(join(root, 'node_modules'), join(fixture, 'node_modules'), 'dir')
       const options = {
         cwd: fixture,

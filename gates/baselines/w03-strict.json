@@ -23809,14 +23809,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "655d5847932c427bf8a3858835e81cfa1516e39f7831097d7b82adc2b7004910",
-      "path": "code/ui/toast/src/ToastComposable.tsx",
-      "rule": "TS7053",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Element implicitly has an 'any' type because expression of type 'ToastType' can't be used to index type 'ToastIcons'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "6563c1815547c3d24021fb9bb408b78841cd987637b79dc72c79c03d1e28e920",
       "path": "code/ui/ui/src/index.ts",
       "rule": "TS2305",

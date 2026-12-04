@@ -1,3 +1,5 @@
+'use client'
+
 // Styled ToggleGroup = the unstyled @thestralui/ui ToggleGroup behavior + the
 // default v2-look skin on its Item (theme palette, border, hover/press/focus
 // color styling, the default active appearance) and the size table: a square
@@ -16,13 +18,7 @@ import type * as React from 'react'
 
 export type ToggleGroupSize = ComponentSize | boolean
 
-const toggleGroupItemSize = {
-  xs: { width: 26, height: 26, borderRadius: 'sm' },
-  sm: { width: 34, height: 34, borderRadius: 'md' },
-  md: { width: 38, height: 38, borderRadius: 'md' },
-  lg: { width: 42, height: 42, borderRadius: 'md' },
-  xl: { width: 50, height: 50, borderRadius: 'lg' },
-} as const
+const toggleGroupItemSize = { xs: 26, sm: 34, md: 38, lg: 42, xl: 50 } as const
 
 export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   displayName: 'ToggleGroupItem',
@@ -40,10 +36,17 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   outlineStyle: 'focus-visible:solid',
   zIndex: 'focus-visible:10',
   variants: {
-    size: {
-      ...toggleGroupItemSize,
-      true: toggleGroupItemSize.md,
-    },
+    size: styled.dynamic<keyof typeof toggleGroupItemSize | boolean>(
+      (value, { largeText }) => {
+        if (value === false) return
+        const size = value === true ? 'md' : value
+        const dimension = toggleGroupItemSize[size]
+        const borderRadius = size === 'xs' ? 'sm' : size === 'xl' ? 'lg' : 'md'
+        return largeText
+          ? { minWidth: dimension, minHeight: dimension, maxWidth: '100%', borderRadius }
+          : { width: dimension, height: dimension, borderRadius }
+      }
+    ),
   } as const,
   defaultVariants: {
     size: 'md',
