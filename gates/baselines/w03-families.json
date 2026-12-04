@@ -13329,14 +13329,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "1000c5ca5cad2e72aabd22ea51c3949177397d1d8d640b3a467d33eb585ef974",
-      "path": "docs/components/inventory.json",
-      "rule": "T-06-missing-test",
-      "owner": "thestral-ui",
-      "reason": "No existing component suite or launched test-app case imports and uses this packed binding: thestralui:Toast.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e2403fc32320e0c860b4b8df90d515c14221734aa826d385faf79ab1c8f98fcb",
       "path": "docs/components/inventory.json",
       "rule": "T-06-missing-test",

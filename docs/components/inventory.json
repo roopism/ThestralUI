@@ -2103,7 +2103,8 @@
       "code/test-app/src/families/ToastFixture.tsx"
     ],
     "tests": [
-      "code/test-app/tests/Toast.test.tsx"
+      "code/test-app/tests/Toast.test.tsx",
+      "code/ui/components-test/Toast.native.test.tsx"
     ]
   },
   {
