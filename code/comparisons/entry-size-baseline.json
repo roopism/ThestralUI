@@ -8298,12 +8298,12 @@
       "probe": "function"
     },
     "@thestralui/sheet/keyboard-avoiding-view": {
-      "gzip": 34516,
-      "brotli": 35354
+      "gzip": 34435,
+      "brotli": 35295
     },
     "@thestralui/sheet/keyboard-avoiding-view#KeyboardAvoidingView": {
-      "gzip": 34441,
-      "brotli": 35306,
+      "gzip": 34368,
+      "brotli": 35265,
       "probe": "object"
     },
     "@thestralui/sheet/package.json": {
@@ -8311,8 +8311,8 @@
       "brotli": 869
     },
     "@thestralui/sheet/package.json#default": {
-      "gzip": 660,
-      "brotli": 645,
+      "gzip": 728,
+      "brotli": 715,
       "probe": "object"
     },
     "@thestralui/sheet/package.json#dependencies": {
@@ -13233,6 +13233,15 @@
       "brotli": 3009,
       "probe": "function"
     },
+    "@thestralui/web/keyboard-frame": {
+      "gzip": 158,
+      "brotli": 142
+    },
+    "@thestralui/web/keyboard-frame#useKeyboardFrame": {
+      "gzip": 60,
+      "brotli": 42,
+      "probe": "function"
+    },
     "@thestralui/web/package.json": {
       "gzip": 1124,
       "brotli": 1107
@@ -14072,8 +14081,8 @@
       "probe": "function"
     },
     "thestralui#KeyboardAvoidingView": {
-      "gzip": 34412,
-      "brotli": 35244,
+      "gzip": 34340,
+      "brotli": 35171,
       "probe": "object"
     },
     "thestralui#Label": {
@@ -16569,8 +16578,8 @@
       "probe": "function"
     },
     "thestralui/native#KeyboardAvoidingView": {
-      "gzip": 235838,
-      "brotli": 232477,
+      "gzip": 236517,
+      "brotli": 233174,
       "probe": "object"
     },
     "thestralui/native#Label": {
@@ -18823,8 +18832,8 @@
       "probe": "function"
     },
     "thestralui/native-test#KeyboardAvoidingView": {
-      "gzip": 239881,
-      "brotli": 235806,
+      "gzip": 240595,
+      "brotli": 237070,
       "probe": "object"
     },
     "thestralui/native-test#Label": {
@@ -23687,8 +23696,8 @@
       "probe": "function"
     },
     "thestralui/web#KeyboardAvoidingView": {
-      "gzip": 34412,
-      "brotli": 35244,
+      "gzip": 34340,
+      "brotli": 35171,
       "probe": "object"
     },
     "thestralui/web#Label": {

@@ -11,6 +11,24 @@ export const bandLimits = {
   datetime: 81920,
 } as const
 
+export const sheetManifestEntry = '@thestralui/sheet/package.json#default'
+export const sheetKeyboardViewEntry = '@thestralui/sheet/keyboard-avoiding-view'
+
+// The owner approved this exact manifest increase when Sheet gained the keyboard view export.
+export function isSheetManifestRekey(
+  key: string,
+  previousGzip: number | null | undefined,
+  candidateGzip: number | null | undefined,
+  addsKeyboardView: boolean
+) {
+  return (
+    addsKeyboardView &&
+    key === sheetManifestEntry &&
+    previousGzip === 660 &&
+    candidateGzip === 728
+  )
+}
+
 // A history-free handover can supply its reviewed predecessor as a directory.
 export function readBaseBudget(path: string): unknown | undefined {
   const directory = process.env.W08_BASE_DIR
