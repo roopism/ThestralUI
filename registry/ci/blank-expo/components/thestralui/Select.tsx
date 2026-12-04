@@ -36,7 +36,6 @@ type SelectSizeRecipe = [
   paddingBlock: '1' | '1.5' | '2' | '2.5',
   borderRadius: 'sm' | 'md' | 'lg',
   fontSize: 'xs' | 'sm' | 'base' | 'lg',
-  height: number,
 ]
 
 function frameSize(
@@ -54,15 +53,15 @@ function textSize(fontSize: SelectSizeRecipe[3]) {
 function selectSizing<Style extends object>(
   style: (...recipe: SelectSizeRecipe) => Style
 ) {
-  const md = style('4', '2', 'md', 'sm', 38)
+  const md = style('4', '2', 'md', 'sm')
   return {
     variants: {
       size: {
-        xs: style('2', '1', 'sm', 'xs', 26),
-        sm: style('3', '1.5', 'md', 'sm', 34),
+        xs: style('2', '1', 'sm', 'xs'),
+        sm: style('3', '1.5', 'md', 'sm'),
         md,
-        lg: style('6', '2', 'md', 'base', 42),
-        xl: style('8', '2.5', 'lg', 'lg', 50),
+        lg: style('6', '2', 'md', 'base'),
+        xl: style('8', '2.5', 'lg', 'lg'),
         true: md,
       },
     },
@@ -80,15 +79,14 @@ const selectTextSizing = selectSizing((_inline, _block, _radius, fontSize) =>
 const nativeChevronStroke = (angle: number) =>
   `linear-gradient(${angle}deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px))`
 
-// Use the trigger height as a floor so larger text can expand the native select.
+// Text, padding and borders set the intrinsic height and let larger text reflow.
 const selectNativeSizing = selectSizing(
-  (paddingInline, paddingBlock, radius, fontSize, height) => {
+  (paddingInline, paddingBlock, radius, fontSize) => {
     const padding = Number(paddingInline) * 4
     const center = padding + 8
     return {
       ...frameSize(paddingInline, paddingBlock, radius),
       ...textSize(fontSize),
-      minHeight: height,
       paddingRight: padding + 20,
       backgroundPosition: `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`,
     }
