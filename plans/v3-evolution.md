@@ -1,6 +1,6 @@
-# ThestralUI v3 styling and compiler execution plan
+# ThestralUI v3 styling and compiler acceptance criteria
 
-2026-07-12. This is the acceptance contract and dispatch queue for the v3
+2026-07-12. This is the acceptance contract for the v3
 styling, component, and compiler work. It supersedes the exploratory sequencing
 in the sibling research docs. Those docs retain implementation background;
 when they conflict with this file, this file wins.
@@ -290,7 +290,7 @@ All completed lanes ─> G0 integrated canary ─> G1 release dry run ─> owner
 `A`, `B`, and `E0/E1` can progress in parallel because their owner files do not
 overlap. Heavy validation is serialized on the MacBook Air.
 
-## Dispatch packets
+## Implementation requirements
 
 ### A0 — one style-grammar registry
 
@@ -773,67 +773,6 @@ On the integrated release-staging tree:
    duplicate grammar tables, and undeclared dependencies.
 6. Produce the exact publish command and artifact/version list, then stop for
    owner authorization.
-
-## MacBook Air execution policy
-
-The bottleneck is build/browser/simulator load, not agent reasoning. Use three
-logical lanes but one heavy machine lane.
-
-| class | examples | policy |
-| --- | --- | --- |
-| light | plan/code review, `rg`, focused unit/type fixture | may overlap |
-| medium | one package build, focused Vitest suite, analyzer benchmark | one or two only with healthy load/memory |
-| heavy | root typecheck/build, static parity corpus, Vite browser, Metro/native, packed canary | exactly one at a time |
-
-- Keep at most two implementation workers active on non-overlapping owner
-  surfaces plus one planning/review coordinator.
-- A worker announces only a heavy lane or a substantive blocker/final handoff.
-- Before a heavy command, check load/memory and confirm no abandoned watcher,
-  Metro, browser, or simulator tree. Stop only processes the lane started.
-- Prefer targeted package builds/tests during development. Run the root/full
-  matrix once at a wave boundary or in CI, never after every small edit.
-- Use one root `bun run watch` only when several consecutive package edits make
-  it cheaper; do not run targeted builds concurrently with it.
-- Browser and native proof run serially. No parallel Playwright instances and
-  no fire-and-forget background harnesses.
-- Long checks need captured logs and an owning session; an agent handoff is not
-  proof that a process finished.
-
-## Coordination and review contract
-
-- The coordinator owns this acceptance list, planning, diff review, and final
-  proof comparison. Workers own implementation packets.
-- Give every worker this plan plus one packet id and narrow owner paths. Do not
-  relay only a chat summary.
-- Use separate worktrees/branches from current `v3-beta`; never branch-switch a
-  shared checkout. Continue A1 in the existing #4126 worktree because it owns
-  the parked recovery diff.
-- A0 and A1 are consecutive commits on the existing #4126 branch; they share
-  grammar/parser/converter owner files and must not be split across workers.
-- Each packet ends in a coherent commit on its feature branch with exact test
-  output and remaining gaps. No unvalidated checkpoint commits.
-- Reviewer order: contract/API review, diff review, targeted proof replay, then
-  integration. A worker's green summary is not coordinator verification.
-- No feature branch lands while its old path/fallback/debug probes/TODOs remain.
-- PRs target `v3-beta`. Direct `v3-beta`/`main` pushes, npm publish, tags, and
-  release commands remain owner-gated.
-
-## First dispatch queue
-
-1. **A0:** build the shared grammar registry and inverse tests.
-2. **A1:** recover/rewrite the parked token-first patch on #4126 and run the
-   exact web/native/built/packed gate.
-3. **In parallel, E0:** land ModuleRunner evaluation for Vite.
-4. **In parallel, B0:** land the resolver-key registry and TS/runtime matching.
-5. **A2:** align v6 tokens after A1 semantics are stable.
-6. **B1 then B2:** compound/context/class strings, then complete repository
-   migration and old-path deletion.
-7. **C0/C1:** prove size + Button before touching the component fleet.
-8. **D0:** wire official Tailwind using A0's candidate filter.
-9. **E1/E2:** choose the analyzer and build the shared graph/IR.
-10. **C2/C3** and **E3/E4** proceed on separate owner files, with heavy gates
-    serialized.
-11. **C4**, then **E5**, then the integrated **G0/G1** closeout.
 
 ## Stop conditions
 

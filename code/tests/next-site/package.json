@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "./scripts/dev.sh",
     "clean:build": "thestralui-build clean:build",
-    "ci:build": "bun run next:build && bun run build:bento",
+    "ci:build": "bun run next:build --webpack",
     "ci:build:no-extract": "DISABLE_EXTRACTION=true bun run ci:build",
     "ci:build:debug": "DEBUG=thestralui bun run ci:build",
     "dev:analyze": "ANALYZE=true bun run dev",
-    "dev:next": "bun run next",
+    "dev:next": "bun run next dev --webpack",
     "test-bak": "./scripts/test.sh",
     "test:run": "node -r esbuild-register ../../node_modules/.bin/playwright test",
     "test:dev": "bun run test:run",

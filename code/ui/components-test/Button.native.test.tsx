@@ -12,8 +12,6 @@ import TestRenderer, { act } from 'react-test-renderer'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { pressEvent } from '@thestralui/fake-react-native/pressEvent'
 
-import { Button as KitchenSinkButton } from '../../kitchen-sink/src/components/Button'
-
 const conf = createThestralUI(getDefaultThestralUIConfig())
 const GESTURE_ENABLED_FREEZE_KEY = '__thestralui_gesture_enabled_freeze__'
 
@@ -229,18 +227,14 @@ describe('Button native text', () => {
   })
 })
 
-describe('copied Button skin native behavior', () => {
+describe('public Button skin native behavior', () => {
   test('handles a press and removes disabled press responders', async () => {
     vi.useFakeTimers()
     const onPress = vi.fn()
     const rendered = await renderButton(
-      <KitchenSinkButton
-        testID="button-skin-native"
-        minPressDuration={0}
-        onPress={onPress}
-      >
+      <Button testID="button-skin-native" minPressDuration={0} onPress={onPress}>
         HELLO
-      </KitchenSinkButton>
+      </Button>
     )
     const responder = rendered.root.find(
       (node) =>
@@ -259,14 +253,14 @@ describe('copied Button skin native behavior', () => {
     expect(onPress).toHaveBeenCalledTimes(1)
 
     const disabled = await renderButton(
-      <KitchenSinkButton
+      <Button
         testID="button-skin-native-disabled"
         disabled
         minPressDuration={0}
         onPress={onPress}
       >
         HELLO
-      </KitchenSinkButton>
+      </Button>
     )
     const activeDisabledResponders = disabled.root.findAll((node) => {
       return (

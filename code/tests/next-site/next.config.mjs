@@ -6,14 +6,14 @@ process.env.IGNORE_TS_CONFIG_PATHS = 'true'
 // process.env.THESTRALUI_ENABLE_DYNAMIC_LOAD = '1'
 
 const plugins = [
-  withThestralUI(
-    // see thestralui.build.ts for details
-  ),
+  withThestralUI({ useThestralUISVG: true }),
   (config) => {
     return {
       ...config,
       webpack(webpackConfig, options) {
         webpackConfig.resolve.alias ??= {}
+        webpackConfig.resolve.alias['@react-native/assets-registry/registry$'] =
+          'react-native-web/dist/modules/AssetRegistry'
 
         if (process.env.PROFILE) {
           webpackConfig.resolve.alias['react-dom'] =

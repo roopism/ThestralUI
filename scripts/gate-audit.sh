@@ -150,7 +150,7 @@ echo
 echo "--- CI task graph (the matrix must be executable in checks.yaml) ---"
 verify_ci_plan \
   "test-web" \
-  "bun turbo run test:web --filter='!@thestralui/kitchen-sink' --dry=json" \
+  "bun turbo run test:web --filter='!@thestralui/test-app' --dry=json" \
   "@thestralui/build#test:web,@thestralui/codemod-flat-values#test:web,@thestralui/components-test#test:web,@thestralui/core-test#test:web,@thestralui/dom#test:web,@thestralui/eslint-plugin#test:web,@thestralui/language-service#test:web,@thestralui/static-tests#test:web,@thestralui/style-grammar#test:web,@thestralui/tailwind#test:web,@thestralui/to-tailwind#test:web,@thestralui/web#test:web,integration#test:web"
 verify_ci_plan \
   "test-native" \

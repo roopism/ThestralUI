@@ -173,7 +173,7 @@ describe('styled context token preservation', () => {
   // more complex test setup to properly simulate component state and style merging.
   // The core token preservation functionality is verified by the above tests.
   // Pseudo style context override tests can be added when needed with proper
-  // integration test setup (e.g., in kitchen-sink with actual rendered components).
+  // integration test setup (e.g., in test-app with actual rendered components).
   //
   // The fix ensures that when variants set context props, the original token
   // string (like '8') is preserved instead of the resolved CSS variable

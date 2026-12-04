@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test'
 import { build } from 'esbuild'
-import { resolve } from 'node:path'
 
 export async function mountCase(
   page: Page,
@@ -19,7 +18,7 @@ export async function mountCase(
           <ThestralUIProvider config={config} defaultTheme="light"><Case /></ThestralUIProvider>
         )
       `,
-      resolveDir: resolve('scripts/gates/i18n'),
+      resolveDir: __dirname,
       loader: 'tsx',
     },
     bundle: true,

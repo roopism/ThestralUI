@@ -20,7 +20,7 @@ import React, { useMemo, useState } from 'react'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 
 // bare v6 defaultConfig has level/inverse sub-themes only; add a blue pair
-// the way kitchen-sink's custom themes do so nested pinning is testable
+// the way test-app's custom themes do so nested pinning is testable
 const config = createThestralUI({
   ...defaultConfig,
   themes: {

@@ -1,6 +1,7 @@
 import '@thestralui/core/reset.css'
 
 import '../app.css'
+import '../public/thestralui.generated.css'
 
 import type { ColorScheme } from '@thestralui/next-theme'
 import { NextThemeProvider, useRootTheme } from '@thestralui/next-theme'

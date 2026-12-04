@@ -31,7 +31,7 @@ node_modules
 
 .vercel
 
-code/kitchen-sink/ios
+code/test-app/ios
 
 # published zero-runtime island bundles and CSS artifacts
 code/tests/zero-runtime/public
@@ -66,14 +66,13 @@ code/starters/zero-runtime/receipts.json
 *.mobileprovision
 **/serviceAccount*.json
 
-code/kitchen-sink/ios
-code/kitchen-sink/android
+code/test-app/ios
+code/test-app/android
 
 code/studio/types/**
 
 .expo
 .vite-inspect
-.claude/
 
 # Playwright
 .playwright-report/

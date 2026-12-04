@@ -8,8 +8,8 @@ test('the native timing gate rejects a probe that changed without remeasuring', 
   await withGateFixture('scripts/gates/fixtures/source', name, async (root) => {
     // the probe hashes cover these files, so the fixture carries its own copies
     for (const entry of [
-      'code/kitchen-sink/perf',
-      'code/kitchen-sink/e2e/android-profiles.json',
+      'code/test-app/perf',
+      'code/test-app/e2e/android-profiles.json',
       'scripts/native-timing',
       'gates/baselines/native-timing.json',
     ]) {
@@ -20,10 +20,7 @@ test('the native timing gate rejects a probe that changed without remeasuring', 
     // offline mode: no evidence directory and no base ref, as in a plain checkout
     const { W13_BASE_REF: _base, W13_EVIDENCE_DIR: _evidence, ...env } = process.env
     const before = runFixtureGate(root, [name], env)
-    await appendFile(
-      join(root, 'code/kitchen-sink/perf/FrameFixture.tsx'),
-      '\n// edited\n'
-    )
+    await appendFile(join(root, 'code/test-app/perf/FrameFixture.tsx'), '\n// edited\n')
     const after = runFixtureGate(root, [name], env)
     proveGateRejection(name, before, after, /Probe blob mismatch: remeasure/)
   })

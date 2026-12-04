@@ -33,7 +33,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| validates required fields and focuses the first invalid native control | [FieldForm.test.ts](../../code/kitchen-sink/e2e/FieldForm.test.ts) |
+| validates required fields and focuses the first invalid native control | [FieldForm.test.ts](../../code/test-app/e2e/FieldForm.test.ts) |
 
 ## Tokens
 
@@ -45,5 +45,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [FormsDemo.tsx](../../code/demos/src/FormsDemo.tsx)
-- Test — [FieldForm.test.ts](../../code/kitchen-sink/e2e/FieldForm.test.ts)
+- Fixture — [FormsFixture.tsx](../../code/test-app/src/families/FormsFixture.tsx)
+- Test — [FieldForm.test.ts](../../code/test-app/e2e/FieldForm.test.ts)

@@ -69,8 +69,8 @@ describe('reprefixDisplayNames', () => {
   })
 
   test('swaps to a consumer prefix', () => {
-    expect(reprefixDisplayNames(src, 'Demo', 'KitchenSink')).toBe(
-      `styled(Frame, { displayName: 'KitchenSinkButtonFrame' })\nstyled(T, { displayName: 'KitchenSinkButtonText' })`
+    expect(reprefixDisplayNames(src, 'Demo', 'Example')).toBe(
+      `styled(Frame, { displayName: 'ExampleButtonFrame' })\nstyled(T, { displayName: 'ExampleButtonText' })`
     )
   })
 

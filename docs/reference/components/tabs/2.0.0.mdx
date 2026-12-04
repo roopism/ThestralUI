@@ -4,16 +4,7 @@ description: Use in pages to manage sub-pages
 name: tabs
 component: Tabs
 package: tabs
-demoName: Tabs
 ---
-
-<HeroContainer>
-  <TabsDemo />
-</HeroContainer>
-
-```tsx hero template=Tabs
-
-```
 
 <Highlights
   features={[
@@ -271,12 +262,4 @@ const { isSelected, shouldMount, contentProps } = useTabContent({
 
 ### Animations
 
-Here is a demo with more advanced animations using [AnimatePresence](/docs/core/animations#animatepresence-and-exitstyle) and [Tab](#tabstab)'s `onInteraction` prop.
-
-<HeroContainer noPad showAnimationDriverControl>
-  <TabsAdvancedDemo />
-</HeroContainer>
-
-```tsx hero template=TabsAdvanced
-
-```
+Advanced tab animations can use [AnimatePresence](/docs/core/animations#animatepresence-and-exitstyle) and [Tab](#tabstab)'s `onInteraction` prop.
