@@ -103,6 +103,7 @@ export const ListItemFrame = styled(ListItemBehaviorFrame, {
 
     disabled: {
       true: {
+        color: 'placeholder-color',
         pointerEvents: 'none',
       },
     },
@@ -161,7 +162,7 @@ export const ListItemIcon = ({
 
 const ListItemComponent = createStyledHOC(
   ListItemFrame,
-  function ListItem(props: ListItemBehaviorProps & { disabled?: boolean }, ref) {
+  function ListItem(props: ListItemBehaviorProps, ref) {
     // the `icon` prop is themed here, before the frame renders, so the skin
     // resolves its px up front instead of reading them back off the context
     const contextSize = ListItemContext.useStyledContext()?.size
@@ -170,7 +171,6 @@ const ListItemComponent = createStyledHOC(
     const iconSize = props.iconSize ?? listItemIconPx(size, scaleIcon)
     const { props: listItemProps } = useListItem({
       ...props,
-      color: props.color ?? (props.disabled ? 'placeholder-color' : undefined),
       iconSize,
       scaleIcon: props.iconSize == null ? 1 : scaleIcon,
     })

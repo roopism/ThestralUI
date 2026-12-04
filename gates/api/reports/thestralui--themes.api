@@ -32,6 +32,7 @@ Theme = export type Theme = {
     'shadow-color': string;
     'accent-background': string;
     'accent-color': string;
+    'border-color-disabled': string;
     'shadow-1': string;
     'shadow-2': string;
     'shadow-3': string;
@@ -996,7 +997,7 @@ ShadowName = export type ShadowName = keyof (typeof shadows)['light'];
 ThemeDefinitionContext = export type ThemeDefinitionContext<Parent extends ThemeRecipe = ThemeRecipe> = {
 	parent: Parent;
 };
-ThemeScale = export type ThemeScale<TokenName extends string = ColorTokenName> = Record<Exclude<SemanticThemeKey, 'shadow-color'>, Shade | TokenName> & {
+ThemeScale = export type ThemeScale<TokenName extends string = ColorTokenName> = Record<Exclude<SemanticThemeKey, 'shadow-color' | 'border-color-disabled'>, Shade | TokenName> & {
     'shadow-color': ShadowName;
 };
 Treatment = export type Treatment = keyof typeof scales;
@@ -1600,7 +1601,7 @@ scales = scales: {
         };
     };
 }
-semanticThemeKeys = semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color']
+semanticThemeKeys = semanticThemeKeys: readonly ['background', 'background-hover', 'background-press', 'background-focus', 'background-active', 'border-color', 'border-color-hover', 'border-color-press', 'border-color-focus', 'color', 'color-hover', 'color-press', 'color-focus', 'placeholder-color', 'outline-color', 'shadow-color', 'accent-background', 'accent-color', 'border-color-disabled']
 shades = shades: readonly [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 shadows = shadows: {
     readonly light: {
@@ -2635,6 +2636,7 @@ V5Theme = export type Theme = {
     background0025: string;
     background002: string;
     background001: string;
+    borderColorDisabled: string;
     outlineColor: string;
 } & {
     [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string;
@@ -3044,6 +3046,7 @@ V5SubtleTheme = export type Theme = {
     background0025: string;
     background002: string;
     background001: string;
+    borderColorDisabled: string;
     outlineColor: string;
 } & {
     [K in keyof typeof kebabKeys as (typeof kebabKeys)[K]]: string;

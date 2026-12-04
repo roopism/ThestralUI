@@ -16,7 +16,9 @@ test.each(['light', 'dark'] as const)(
     await act(async () => {
       rendered = TestRenderer.create(
         <ThestralUIProvider config={config} defaultTheme={scheme}>
-          <Button variant="soft">Explore all</Button>
+          <Button variant="soft" size="lg">
+            Explore all
+          </Button>
           <Button variant="soft" disabled>
             <Button.Text>Unavailable</Button.Text>
           </Button>
