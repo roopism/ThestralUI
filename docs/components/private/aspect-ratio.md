@@ -44,3 +44,4 @@ The size variant resolves a width from the configured size scale. The frame uses
 - [Native layout and accessibility](../../../code/ui/components-test/AspectRatio.native.test.tsx)
 - [Visual fixture](../../../code/test-app/src/families/AspectRatioFixture.tsx)
 - [Browser layout](../../../code/test-app/tests/AspectRatio.test.tsx)
+- [Packed size measurement](../../../code/comparisons/private-size-bands.json)
