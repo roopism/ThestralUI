@@ -193,7 +193,7 @@ const items = [
 export function HomeScreen({ pagesMode = false }: { pagesMode?: boolean }) {
   const linkTarget = pagesMode ? '/pages-example-user' : '/user'
   const linkProps = useLink({
-    href: `${linkTarget}/john-doe`,
+    href: `${linkTarget}/john`,
   })
 
   return (
