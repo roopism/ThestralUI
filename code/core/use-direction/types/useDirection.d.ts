@@ -5,7 +5,7 @@ interface DirectionProviderProps {
 	dir: Direction;
 }
 export declare const DirectionProvider: React.FC<DirectionProviderProps>;
-export declare function useDirection(localDir?: Direction): Direction;
+export declare function useDirection(localDir?: Direction, fallback?: Direction): Direction;
 export declare const Provider: React.FC<DirectionProviderProps>;
 export {};
 

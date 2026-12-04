@@ -53,6 +53,10 @@ const itemWidth = 72
 const press = vi.fn()
 let tree: TestRenderer.ReactTestRenderer
 
+function Separator({ leadingItem }: { leadingItem: string }) {
+  return <View accessible={false} testID={`separator-${leadingItem}`} />
+}
+
 function contents(data: string[]) {
   return (
     <ThestralUIProvider config={config} defaultTheme="light">
@@ -64,7 +68,7 @@ function contents(data: string[]) {
         estimatedItemSize={itemWidth}
         getFixedItemSize={() => itemWidth}
         keyExtractor={(item) => item}
-        ItemSeparatorComponent={null}
+        ItemSeparatorComponent={Separator}
         renderItem={({ item }) => (
           <View accessible={false} style={{ width: itemWidth }}>
             <Text accessible accessibilityLabel={item}>{item}</Text>
@@ -86,10 +90,13 @@ function accessibleHosts() {
   function visit(node: TestRenderer.ReactTestRendererJSON | string | null) {
     if (!node || typeof node === 'string') return
     const { props } = node
+    const style = Object.assign({}, ...[props.style].flat(Infinity))
     if (
       props.accessibilityElementsHidden ||
       props['aria-hidden'] ||
-      props.importantForAccessibility === 'no-hide-descendants'
+      props.importantForAccessibility === 'no-hide-descendants' ||
+      style.opacity === 0 ||
+      style.display === 'none'
     ) return
     if (props.accessible === true) {
       hosts.push(node)
@@ -101,6 +108,13 @@ function accessibleHosts() {
   if (Array.isArray(root)) root.forEach(visit)
   else visit(root)
   return hosts
+}
+
+function cellPositions() {
+  return tree.root.findAll((node) => String(node.type) === 'View')
+    .map((node) => Object.assign({}, ...[node.props.style].flat(Infinity)))
+    .filter((style) => style.position === 'absolute' && typeof style.left === 'number')
+    .map((style) => style.left)
 }
 
 function labels() {
@@ -154,7 +168,9 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   const expected = (data: string[]) => data.flatMap((item) => [item, `Open ${item}`])
   await setReader(true)
   await act(async () => layout())
+  expect(scrollView().props.style).toMatchObject({ direction: 'ltr' })
   expect(labels()).toEqual(expected(items))
+  expect(cellPositions()).toEqual(items.map((_, i) => (items.length - 1 - i) * itemWidth))
 
   const lastAction = accessibleHosts().at(-1)!
   expect(lastAction.props.accessibilityRole).toBe('button')
@@ -164,6 +180,16 @@ test('exposes every RTL row and its action in data order after scrolling and reo
   const reordered = [...items].reverse()
   await act(async () => tree.update(contents(reordered)))
   expect(labels()).toEqual(expected(reordered))
+
+  const extended = [...reordered, 'New stop']
+  await act(async () => tree.update(contents(extended)))
+  expect(labels()).toEqual(expected(extended))
+  const separators = tree.root.findAll((node) =>
+    String(node.type) === 'View' && node.props.testID?.startsWith('separator-')
+  )
+  expect(separators.map((node) => node.props.testID)).toEqual(
+    reordered.map((item) => `separator-${item}`)
+  )
   await setReader(false)
   await act(async () => layout())
   expect(labels().length).toBeLessThan(reordered.length * 2)

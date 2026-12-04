@@ -12,6 +12,7 @@ const reader = vi.hoisted(() => ({
 }))
 
 vi.mock('@legendapp/list/react-native', () => ({
+  useIsLastItem: () => false,
   LegendList: (props: {
     ItemSeparatorComponent?: React.ComponentType<{ leadingItem: string }>
     data: string[]

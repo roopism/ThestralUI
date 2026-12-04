@@ -1,7 +1,7 @@
 import type { LegendListProps, LegendListRef } from '@legendapp/list/react'
 import {
   View,
-  getTokenValue,
+  getTokens,
   useComposedRefs,
   useTheme,
   useThemeName,
@@ -37,6 +37,7 @@ export type FastListProps<Item> = Pick<
 function Divider({ vertical }: { vertical?: boolean }) {
   const theme = useTheme()
   const color = (theme['border-color'] ?? theme.borderColor ?? theme.color)?.get()
+  const thickness = getTokens().borderWidth?.[1]?.val ?? 1
   return (
     <View
       aria-hidden
@@ -44,8 +45,8 @@ function Divider({ vertical }: { vertical?: boolean }) {
       flexShrink={0}
       alignSelf="stretch"
       backgroundColor={color}
-      width={vertical ? 1 : undefined}
-      height={vertical ? undefined : 1}
+      width={vertical ? thickness : undefined}
+      height={vertical ? undefined : thickness}
     />
   )
 }
@@ -62,12 +63,13 @@ export function useListDefaults<Item>({
   ...props
 }: FastListProps<Item>) {
   const themeName = useThemeName()
-  const size = estimatedItemSize ?? getTokenValue('4', 'size')
+  const size: unknown = estimatedItemSize ?? getTokens().size?.[4]?.val
   return {
     ...props,
     ref: useComposedRefs<FastListRef | null>(ref),
     horizontal,
-    estimatedItemSize: typeof size === 'number' && size > 0 ? size : 44,
+    estimatedItemSize:
+      typeof size === 'number' && Number.isFinite(size) && size > 0 ? size : 44,
     ItemSeparatorComponent: ItemSeparatorComponent ?? undefined,
     indicatorStyle: indicatorStyle ?? (themeName.startsWith('dark') ? 'white' : 'black'),
   }

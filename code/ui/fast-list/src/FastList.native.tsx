@@ -1,8 +1,18 @@
-import { LegendList } from '@legendapp/list/react-native'
+import { LegendList, useIsLastItem } from '@legendapp/list/react-native'
 import { useDirection } from '@thestralui/use-direction'
 import { useCallback, useEffect, useState } from 'react'
 import { AccessibilityInfo, I18nManager, View } from 'react-native'
 import { type FastListProps, useListDefaults } from './shared'
+
+function TrailingSeparator<Item>({
+  component: Separator,
+  item,
+}: {
+  component: NonNullable<FastListProps<Item>['ItemSeparatorComponent']>
+  item: Item
+}) {
+  return useIsLastItem() ? null : <Separator leadingItem={item} />
+}
 
 export function FastList<Item>(props: FastListProps<Item>) {
   const { dir, renderItem, keyExtractor, ItemSeparatorComponent: Separator, ...list } =
@@ -32,21 +42,22 @@ export function FastList<Item>(props: FastListProps<Item>) {
   const renderRow = useCallback(
     (info: Parameters<typeof renderItem>[0]) => (
       <View
-        key={keyExtractor?.(info.item, info.index)}
+        key={keepAll ? keyExtractor?.(info.item, info.index) : undefined}
         accessible={false}
         style={{ direction: rtl ? 'rtl' : 'ltr', flexDirection: 'row' }}
       >
         {renderItem(info)}
-        {Separator && info.index < list.data.length - 1 && (
-          <Separator leadingItem={info.item} />
-        )}
+        {Separator && <TrailingSeparator component={Separator} item={info.item} />}
       </View>
     ),
-    [renderItem, keyExtractor, rtl, Separator, list.data.length]
+    [renderItem, keepAll, keyExtractor, rtl, Separator]
   )
   return (
     <LegendList
       {...list}
+      // Cells already have physical x positions. Prevent the native scroll
+      // view from mirroring them a second time on an RTL device.
+      style={list.horizontal ? { ...list.style, direction: 'ltr' } : list.style}
       // Start with ordered slots when a reader joins a scrolled list. Slot keys
       // track positions so data edits preserve the native traversal order.
       key={keepAll ? 'reading' : 'scrolling'}

@@ -1,7 +1,18 @@
-import { LegendList } from '@legendapp/list/react'
+import { LegendList, useIsLastItem } from '@legendapp/list/react'
 import { useDirection } from '@thestralui/use-direction'
 import { useCallback, useRef } from 'react'
 import { type FastListProps, useListDefaults } from './shared'
+
+function HorizontalSeparator<Item>({
+  component: Separator,
+  item,
+}: {
+  component: NonNullable<FastListProps<Item>['ItemSeparatorComponent']>
+  item: Item
+}) {
+  const last = useIsLastItem()
+  return last ? null : <Separator leadingItem={item} />
+}
 
 export function FastList<Item>(props: FastListProps<Item>) {
   const {
@@ -16,27 +27,24 @@ export function FastList<Item>(props: FastListProps<Item>) {
     ...list
   } = useListDefaults(props)
   const direction = useDirection(dir)
-  const horizontalRTL = list.horizontal && direction === 'rtl'
-  // The recycler positions RTL cells in physical coordinates. Restore reading
-  // direction inside each cell so its text and trailing separator flow together.
-  const renderRTLItem = useCallback(
+  // The recycler positions cells in physical coordinates. Give the item and
+  // its trailing separator their own flex row in the list's reading direction.
+  const renderHorizontalItem = useCallback(
     (info: Parameters<typeof renderItem>[0]) => (
-      <div dir="rtl" style={{ display: 'flex' }}>
+      <div dir={direction} style={{ display: 'flex' }}>
         {renderItem(info)}
-        {Separator && info.index < list.data.length - 1 && (
-          <Separator leadingItem={info.item} />
-        )}
+        {Separator && <HorizontalSeparator component={Separator} item={info.item} />}
       </div>
     ),
-    [renderItem, Separator, list.data.length]
+    [direction, renderItem, Separator]
   )
   const start = useRef<React.Touch | undefined>(undefined)
   const canPull = !list.horizontal && !!onRefresh && !refreshing
   return (
     <LegendList
       {...list}
-      renderItem={horizontalRTL ? renderRTLItem : renderItem}
-      ItemSeparatorComponent={horizontalRTL ? undefined : Separator}
+      renderItem={list.horizontal ? renderHorizontalItem : renderItem}
+      ItemSeparatorComponent={list.horizontal ? undefined : Separator}
       recycleItems
       rtl={direction === 'rtl'}
       dir={direction}

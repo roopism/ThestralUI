@@ -52,3 +52,42 @@ test('a downward pull from the start refreshes once and respects the controlled 
   pull(0, 95)
   expect(onRefresh).toHaveBeenCalledTimes(1)
 })
+
+test.each(['rtl', 'ltr'] as const)('the trailing separator follows a changed %s row count', async (dir) => {
+  // Supply viewport dimensions to the real recycler in jsdom.
+  const width = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(180)
+  const height = vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(60)
+  const separator = ({ leadingItem }: { leadingItem: string }) => (
+    <span role="separator" aria-label={leadingItem} />
+  )
+  function list(data: string[]) {
+    return (
+      <ThestralUIProvider config={config}>
+        <FastList
+          horizontal
+          dir={dir}
+          data={data}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          getFixedItemSize={() => 60}
+          ItemSeparatorComponent={separator}
+        />
+      </ThestralUIProvider>
+    )
+  }
+  try {
+    const view = render(list(rows))
+    await view.findByRole('button', { name: 'C' })
+    const separators = () => view.getAllByRole('separator').map((el) => el.getAttribute('aria-label'))
+    expect(separators()).toEqual(['A', 'B'])
+    view.rerender(list([...rows, 'D']))
+    await view.findByRole('button', { name: 'D' })
+    expect(separators()).toEqual(['A', 'B', 'C'])
+    view.rerender(list(rows.slice(0, 2)))
+    expect(separators()).toEqual(['A'])
+    view.unmount()
+  } finally {
+    width.mockRestore()
+    height.mockRestore()
+  }
+})
