@@ -183,8 +183,7 @@ test.describe.serial('v3 integrated canary', () => {
   test('builds production and hydrates real SSR markup without browser failures', async ({
     page,
   }) => {
-    execFileSync('bun', ['run', 'web:build'], { cwd: root, stdio: 'inherit' })
-    execFileSync('bun', ['run', 'web:ssr'], { cwd: root, stdio: 'inherit' })
+    execFileSync('bun', ['run', 'web:build:app'], { cwd: root, stdio: 'inherit' })
 
     const serverEntry = join(root, 'dist-ssr/ssr.mjs')
     const serverModule = await import(
