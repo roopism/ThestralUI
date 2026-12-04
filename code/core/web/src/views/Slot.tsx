@@ -21,15 +21,10 @@ export const Slot = memo(
 
     if (isValidElement(children)) {
       const mergedProps = mergeSlotProps(children, slotProps)
-      return cloneElement(
-        children,
-        children.type['avoidForwardRef']
-          ? mergedProps
-          : {
-              ...mergedProps,
-              ref: composeRefs(forwardedRef, (children as any).props.ref),
-            }
-      )
+      if (!(children.type as { avoidForwardRef?: boolean }).avoidForwardRef) {
+        mergedProps.ref = composeRefs(forwardedRef, (children as any).props.ref)
+      }
+      return cloneElement(children, mergedProps)
     }
 
     return Children.count(children) > 1 ? Children.only(null) : null
@@ -48,7 +43,7 @@ Slottable['displayName'] = 'Slottable'
 
 /* ---------------------------------------------------------------------------------------------- */
 
-const pressMap = isWeb
+const pressMap: Record<string, string> = isWeb
   ? {
       onPress: 'onClick',
       onPressOut: 'onMouseUp',
@@ -56,32 +51,19 @@ const pressMap = isWeb
     }
   : {}
 
+function mapPressProps(props: Record<string, any>) {
+  for (const key in pressMap) {
+    if (key in props) {
+      props[pressMap[key]] = props[key]
+      delete props[key]
+    }
+  }
+}
+
 function mergeSlotProps(child: any, slotProps: Record<string, any>) {
-  const childProps = child.props
-  const isHTMLChild = typeof child.type === 'string'
-
-  // convert RN press events to web events for HTML children
-  if (isHTMLChild) {
-    for (const key in pressMap) {
-      if (key in slotProps) {
-        slotProps[pressMap[key]] = slotProps[key]
-        delete slotProps[key]
-      }
-    }
-  }
-
-  // merge slot props with child props (child wins via overlay)
-  const merged = mergeSlotStyleProps(slotProps, childProps)
-
-  // convert child's RN press events to web events after merge
-  if (isHTMLChild) {
-    for (const key in pressMap) {
-      if (key in merged) {
-        merged[pressMap[key]] = merged[key]
-        delete merged[key]
-      }
-    }
-  }
-
+  const html = typeof child.type === 'string'
+  if (html) mapPressProps(slotProps)
+  const merged = mergeSlotStyleProps(slotProps, child.props)
+  if (html) mapPressProps(merged)
   return merged
 }

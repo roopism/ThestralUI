@@ -10,6 +10,7 @@ export interface ThestralUIGuardRules {
 	"no-host-elements": Rule.RuleModule;
 	"no-nested-glass": Rule.RuleModule;
 	"no-style-overrides": Rule.RuleModule;
+	"require-icon-button-label": Rule.RuleModule;
 	"strict-tokens": Rule.RuleModule;
 }
 export interface ThestralUIEslintPlugin {

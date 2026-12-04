@@ -132,6 +132,17 @@ export type AdaptProps = {
 
 type Component = (props: any) => any
 
+function ignoreRegistration() {}
+
+const emptyRegistrations = {
+  registerTarget: ignoreRegistration,
+  unregisterTarget: ignoreRegistration,
+  registerContents: ignoreRegistration,
+  unregisterContents: ignoreRegistration,
+  registerRenderCallback: ignoreRegistration,
+  unregisterRenderCallback: ignoreRegistration,
+}
+
 const adaptContextKeys = [
   'Contents',
   'scopeName',
@@ -165,12 +176,7 @@ export const AdaptContext = createStyledContext<
       onTransition: () => {},
     },
     targetFullyHidden: true,
-    registerTarget: () => {},
-    unregisterTarget: () => {},
-    registerContents: () => {},
-    unregisterContents: () => {},
-    registerRenderCallback: () => {},
-    unregisterRenderCallback: () => {},
+    ...emptyRegistrations,
   },
   {
     keys: adaptContextKeys,
@@ -260,6 +266,41 @@ function findAdaptConfig(children: React.ReactNode, scope: string): AdaptConfig 
   return null
 }
 
+function createRegistrations(scope: string) {
+  // Only the development diagnostics inspect registrations.
+  if (process.env.NODE_ENV !== 'development') {
+    return { callbacks: emptyRegistrations, isEmpty: () => true }
+  }
+
+  const counts = { target: 0, contents: 0, render: 0 }
+  function unregister(kind: keyof typeof counts) {
+    counts[kind] = Math.max(0, counts[kind] - 1)
+  }
+
+  return {
+    isEmpty: () => counts.target === 0 && counts.contents === 0 && counts.render === 0,
+    callbacks: {
+      registerTarget() {
+        counts.target += 1
+        if (counts.target > 1) {
+          console.error(
+            `Adapt expected exactly one target in scope "${scope}", but ${counts.target} targets registered.`
+          )
+        }
+      },
+      unregisterTarget: () => unregister('target'),
+      registerContents() {
+        counts.contents += 1
+      },
+      unregisterContents: () => unregister('contents'),
+      registerRenderCallback() {
+        counts.render += 1
+      },
+      unregisterRenderCallback: () => unregister('render'),
+    },
+  }
+}
+
 export const AdaptParent = ({
   children,
   adaptChildren,
@@ -272,10 +313,7 @@ export const AdaptParent = ({
   const id = useId()
   const portalName = `AdaptPortal${scope}${id}`
 
-  const slotRef = React.useRef<AdaptSlotStore | null>(null)
-  if (!slotRef.current) {
-    slotRef.current = createAdaptSlotStore()
-  }
+  const [slot] = React.useState(createAdaptSlotStore)
 
   const staticConfig = React.useMemo(
     () => findAdaptConfig(adaptChildren, scope) ?? findAdaptConfig(children, scope),
@@ -297,9 +335,7 @@ export const AdaptParent = ({
   const [exiting, setExiting] = React.useState(false)
   const [present, setPresent] = React.useState(false)
   const [targetFullyHidden, setTargetFullyHidden] = React.useState(!open)
-  const targetCountRef = React.useRef(0)
-  const contentsCountRef = React.useRef(0)
-  const renderCallbackCountRef = React.useRef(0)
+  const registrations = React.useMemo(() => createRegistrations(scope), [scope])
   const rawActiveRef = React.useRef(false)
   const openRef = React.useRef(open)
   const wasTargetHiddenRef = React.useRef(!rawActive)
@@ -311,13 +347,6 @@ export const AdaptParent = ({
   const skipNextAnimation = Boolean(
     rawActive && wasTargetHiddenRef.current && hasHadActiveTargetRef.current && open
   )
-
-  const releasePresenceLatch = React.useCallback(() => {
-    setExiting(false)
-    if (!rawActiveRef.current) {
-      setPresent(false)
-    }
-  }, [])
 
   useIsomorphicLayoutEffect(() => {
     if (shouldStartExit) {
@@ -369,64 +398,25 @@ export const AdaptParent = ({
         // (finished === false) transition leaves the latch as-is.
         if (e.phase !== 'end' || e.finished === false) return
 
-        if (e.cause !== 'close') {
-          setTargetFullyHidden(false)
-          return
-        }
-
-        if (openRef.current && rawActiveRef.current) {
+        if (e.cause !== 'close' || (openRef.current && rawActiveRef.current)) {
           setTargetFullyHidden(false)
           return
         }
 
         setTargetFullyHidden(true)
-        releasePresenceLatch()
+        setExiting(false)
+        if (!rawActiveRef.current) setPresent(false)
       },
     }),
-    [releasePresenceLatch, skipNextAnimation, targetHidden]
+    [skipNextAnimation, targetHidden]
   )
-
-  const registerTarget = React.useCallback(() => {
-    targetCountRef.current += 1
-
-    if (process.env.NODE_ENV === 'development' && targetCountRef.current > 1) {
-      console.error(
-        `Adapt expected exactly one target in scope "${scope}", but ${targetCountRef.current} targets registered.`
-      )
-    }
-  }, [scope])
-
-  const unregisterTarget = React.useCallback(() => {
-    targetCountRef.current = Math.max(0, targetCountRef.current - 1)
-  }, [])
-
-  const registerContents = React.useCallback(() => {
-    contentsCountRef.current += 1
-  }, [])
-
-  const unregisterContents = React.useCallback(() => {
-    contentsCountRef.current = Math.max(0, contentsCountRef.current - 1)
-  }, [])
-
-  const registerRenderCallback = React.useCallback(() => {
-    renderCallbackCountRef.current += 1
-  }, [])
-
-  const unregisterRenderCallback = React.useCallback(() => {
-    renderCallbackCountRef.current = Math.max(0, renderCallbackCountRef.current - 1)
-  }, [])
 
   React.useEffect(() => {
     if (process.env.NODE_ENV !== 'development') return
     if (!active) return
 
     const timer = setTimeout(() => {
-      if (
-        rawActiveRef.current &&
-        targetCountRef.current === 0 &&
-        contentsCountRef.current === 0 &&
-        renderCallbackCountRef.current === 0
-      ) {
+      if (rawActiveRef.current && registrations.isEmpty()) {
         console.error(
           `Adapt is active in scope "${scope}" but no target registered with useAdaptTarget(), Adapt.Contents marker, or render callback consumed it.`
         )
@@ -434,7 +424,7 @@ export const AdaptParent = ({
     })
 
     return () => clearTimeout(timer)
-  }, [active, scope])
+  }, [active, registrations, scope])
 
   const FinalContents = Contents || AdaptSlotContents
 
@@ -446,18 +436,13 @@ export const AdaptParent = ({
         setAdaptConfig={setAdaptConfig}
         portalName={portalName}
         scopeName={scope}
-        slot={slotRef.current}
+        slot={slot}
         open={open}
         onOpenChange={onOpenChange}
         state={state}
         handoff={handoff}
         targetFullyHidden={targetFullyHidden}
-        registerTarget={registerTarget}
-        unregisterTarget={unregisterTarget}
-        registerContents={registerContents}
-        unregisterContents={unregisterContents}
-        registerRenderCallback={registerRenderCallback}
-        unregisterRenderCallback={unregisterRenderCallback}
+        {...registrations.callbacks}
       >
         {children}
       </ProvideAdaptContext>
@@ -551,11 +536,10 @@ export const AdaptPortalContents = (props: {
   children: React.ReactNode
   scope?: string
 }) => {
-  const isActive = useAdaptIsActive(props.scope)
-  const { slot } = useAdaptContext(props.scope)
+  const { active, slot } = useAdaptContext(props.scope)
 
   return (
-    <AdaptSlotPublisher isActive={isActive} slot={slot}>
+    <AdaptSlotPublisher isActive={active} slot={slot}>
       {props.children}
     </AdaptSlotPublisher>
   )
@@ -564,13 +548,9 @@ export const AdaptPortalContents = (props: {
 function AdaptSlotContents({ scope }: { scope?: string }) {
   const { slot } = useAdaptContext(scope)
 
-  React.useSyncExternalStore(
-    slot?.subscribe ?? emptySubscribe,
-    slot?.getSnapshot ?? emptySnapshot,
-    slot?.getSnapshot ?? emptySnapshot
-  )
-
-  return <>{slot?.element ?? null}</>
+  const snapshot = slot?.getSnapshot ?? emptySnapshot
+  React.useSyncExternalStore(slot?.subscribe ?? emptySubscribe, snapshot, snapshot)
+  return slot?.element ?? null
 }
 
 function AdaptSlotPublisher({
@@ -620,7 +600,7 @@ function AdaptSlotPublisher({
     }
   }, [slot])
 
-  return isActive ? null : <>{children}</>
+  return isActive ? null : children
 }
 
 const emptySubscribe = () => () => {}
@@ -630,10 +610,6 @@ const useAdaptIsActiveGiven = (config: AdaptConfig | null) => {
   const media = useMedia()
   const when = config?.when
   const platform = config?.platform
-
-  if (when == null && platform == null) {
-    return false
-  }
 
   let enabled = false
 

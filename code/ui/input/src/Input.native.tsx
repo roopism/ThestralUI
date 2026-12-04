@@ -11,9 +11,11 @@ const NativeTextInput: React.ComponentType<
   RNTextInputProps & React.RefAttributes<TextInputInstance>
 > = TextInput
 
-const StyledInput = styled(NativeTextInput, styledBody[0], styledBody[1]).resolve(
-  resolveMultilineInputSize
-)
+const StyledInput = styled(
+  NativeTextInput,
+  { ...styledBody[0], outlineWidth: 0 },
+  styledBody[1]
+).resolve(resolveMultilineInputSize)
 
 /**
  * A web-aligned input component for React Native.

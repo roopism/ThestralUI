@@ -37,7 +37,6 @@ export function useRadioGroup(params: UseRadioGroupParams) {
     native,
     accentColor,
     orientation,
-    ref,
   } = params
   const [value, setValue] = useControllableState({
     prop: valueProp,
@@ -122,39 +121,40 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
 
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
   const hasConsumerStoppedPropagationRef = useRef(false)
-  const ref = useRef<any>(null)
-  const composedRefs = useComposedRefs(refProp, (node) => setButton(node), ref)
+  const composedRefs = useComposedRefs<any>(refProp, setButton)
   const isArrowKeyPressedRef = useRef(false)
 
-  const isFormControl = isWeb ? (button ? Boolean(button.closest('form')) : true) : false
+  const isFormControl = isWeb && (!button || !!button.closest('form'))
 
   const checked = groupValue === value
 
   const labelId = useLabelContext(button)
-  const labelledBy = ariaLabelledby || labelId
+  const labelProps = {
+    'aria-label': params['aria-label'],
+    'aria-labelledby': ariaLabelledby || labelId,
+  }
 
   useEffect(() => {
     if (isWeb) {
       let clearArrow: ReturnType<typeof setTimeout> | undefined
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (ARROW_KEYS.includes(event.key)) {
-          clearTimeout(clearArrow)
+      const trackArrow = (event: KeyboardEvent) => {
+        if (!ARROW_KEYS.includes(event.key)) return
+        clearTimeout(clearArrow)
+        if (event.type === 'keydown') {
           isArrowKeyPressedRef.current = true
+        } else {
+          // Roving focus can move after the matching keyup.
+          clearArrow = setTimeout(() => {
+            isArrowKeyPressedRef.current = false
+          })
         }
       }
-      const handleKeyUp = (event: KeyboardEvent) => {
-        if (!ARROW_KEYS.includes(event.key)) return
-        // RovingFocusGroup schedules the focus move, even when keyup arrives first.
-        clearArrow = setTimeout(() => {
-          isArrowKeyPressedRef.current = false
-        })
-      }
-      document.addEventListener('keydown', handleKeyDown)
-      document.addEventListener('keyup', handleKeyUp)
+      document.addEventListener('keydown', trackArrow)
+      document.addEventListener('keyup', trackArrow)
       return () => {
         clearTimeout(clearArrow)
-        document.removeEventListener('keydown', handleKeyDown)
-        document.removeEventListener('keyup', handleKeyUp)
+        document.removeEventListener('keydown', trackArrow)
+        document.removeEventListener('keyup', trackArrow)
       }
     }
   }, [])
@@ -174,6 +174,9 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
   }
 
   const isDisabled = disabled || itemDisabled
+  const selectItem = () => {
+    if (!checked) onChange?.(value)
+  }
 
   return {
     providerValue: {
@@ -184,7 +187,6 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
     bubbleInput: (
       <BubbleInput
         isHidden={!native}
-        control={button}
         bubbles={!hasConsumerStoppedPropagationRef.current}
         name={name}
         value={value}
@@ -195,8 +197,8 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
           native && {
             accentColor,
             id,
-            'aria-label': params['aria-label'],
-            'aria-labelledby': labelledBy,
+            onChange: selectItem,
+            ...labelProps,
           })}
       />
     ),
@@ -205,21 +207,14 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
       'data-state': getState(checked),
       'data-disabled': isDisabled ? '' : undefined,
       role: 'radio' as any,
-      'aria-label': params['aria-label'],
-      'aria-labelledby': labelledBy,
+      ...labelProps,
       'aria-checked': checked,
       'aria-required': required,
       disabled: isDisabled,
       ref: composedRefs,
-      ...(isWeb && {
-        type: 'button',
-        value: value,
-      }),
       id,
       onPress: composeEventHandlers(onPress, (event: GestureResponderEvent) => {
-        if (!checked) {
-          onChange?.(value)
-        }
+        selectItem()
 
         if (isFormControl) {
           hasConsumerStoppedPropagationRef.current = event.isPropagationStopped()
@@ -230,6 +225,8 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
         }
       }),
       ...(isWeb && {
+        type: 'button',
+        value,
         onKeyDown: composeEventHandlers(
           (event: RadioEvent<'onKeyDown'>) => {
             if ('key' in event) onKeyDown?.(event)
@@ -237,11 +234,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
           (event) => {
             // react-native-web and native expose the key on nativeEvent.
             const { key } = event.nativeEvent
-            if (key === 'Enter' || key === ' ') {
-              if (!checked) {
-                onChange?.(value)
-              }
-            }
+            if (key === 'Enter' || key === ' ') selectItem()
           }
         ),
         onFocus: composeEventHandlers(
@@ -255,7 +248,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
              * of updating `context.value`) so that the radio change event fires.
              */
             if (isArrowKeyPressedRef.current) {
-              ;(ref.current as HTMLButtonElement)?.click()
+              button?.click()
             }
           }
         ),

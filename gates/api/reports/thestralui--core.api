@@ -1090,6 +1090,11 @@ getMedia = getMedia: () => MediaQueryState
 getMutatedAutoVariableCSS = getMutatedAutoVariableCSS: () => string
 getNativeStyleEngine = export declare function getNativeStyleEngine(): NativeStyleEngine | null;
 getPlatformDriver = export declare function getPlatformDriver(): PlatformDriver | null;
+getPressLabelProps = export declare function getPressLabelProps(children: ReactNode, fallback: string): {
+    'aria-label'?: string;
+    title?: string;
+    accessibilityHint?: string;
+};
 getSetting = getSetting: <Key extends keyof GenericThestralUISettings>(key: Key) => GenericThestralUISettings[Key]
 getSplitStyles = getSplitStyles: StyleSplitter
 getStyleCompat = export declare function getStyleCompat(): StyleCompat;

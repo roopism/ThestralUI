@@ -1,6 +1,6 @@
 import { useComposedRefs } from '@thestralui/compose-refs'
 import { useAdaptIsActive } from '@thestralui/adapt'
-import { isWeb as runtimeIsWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
+import { useIsomorphicLayoutEffect } from '@thestralui/constants'
 import {
   createChangeEventDetails,
   createStyledHOC,
@@ -12,6 +12,7 @@ import type { GetProps } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 import { useSelectItemParentContext } from './context'
+import { isWeb } from './constants'
 import {
   activeChangeDetails,
   getSelectOptionProps,
@@ -24,10 +25,6 @@ import type { SelectScopedProps, SelectValueChangeDetails } from './types'
  * -----------------------------------------------------------------------------------------------*/
 
 const ITEM_NAME = 'SelectItem'
-const isWeb =
-  process.env.THESTRALUI_TARGET === 'web' ||
-  (process.env.THESTRALUI_TARGET !== 'native' && runtimeIsWeb)
-
 type SelectItemContextValue = {
   value: string
   textId: string
@@ -258,7 +255,7 @@ export const SelectItem = createStyledHOC(
           },
           onMouseMove: handleMouseMove,
           onKeyDown: handleKeyDown,
-          onClick(event) {
+          onClick(event: React.MouseEvent<HTMLElement>) {
             if (disabled) return
             const shouldSelect =
               pendingMouseUpSelectionRef.current || allowSelectRef!.current
@@ -267,7 +264,7 @@ export const SelectItem = createStyledHOC(
               handleSelect(event)
             }
           },
-          onMouseUp(event) {
+          onMouseUp(event: React.MouseEvent<HTMLElement>) {
             if (disabled) return
             if (!allowMouseUpRef!.current) {
               // Re-enable mouseup and selection for subsequent interactions

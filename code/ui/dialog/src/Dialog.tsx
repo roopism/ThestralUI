@@ -23,6 +23,8 @@ import {
   LayoutMeasurementController,
   styled,
   Theme,
+  getPressLabelProps,
+  useEvent,
   useMessages,
   useThemeName,
   View,
@@ -316,8 +318,7 @@ const PassthroughTheme = ({
 }
 
 function useDialogAnimationReporter(context: DialogContextValue) {
-  const onAnimationCompleteRef = React.useRef(context.onAnimationComplete)
-  onAnimationCompleteRef.current = context.onAnimationComplete
+  const onAnimationComplete = useEvent(context.onAnimationComplete)
 
   const openRef = React.useRef(context.open)
   const pendingTransitionRef = React.useRef<boolean | null>(context.open ? true : null)
@@ -332,29 +333,25 @@ function useDialogAnimationReporter(context: DialogContextValue) {
       // A transition is pending only for the most recently rendered open state.
       if (pendingTransitionRef.current !== open) return
       pendingTransitionRef.current = null
-      onAnimationCompleteRef.current?.({ open })
+      onAnimationComplete({ open })
     }
 
     return {
       onEnterComplete: () => reportComplete(true),
       onExitComplete: () => reportComplete(false),
     }
-  }, [])
+  }, [onAnimationComplete])
 }
 
 function useDialogPartPresence(
   context: DialogContextValue,
-  options: {
-    disabled?: boolean
-    forceMount?: boolean
-    id: string
-    onExitComplete?: () => void
-  }
+  disabled: boolean,
+  forceMount?: boolean,
+  reportExit?: () => void
 ) {
   const [isFullyHidden, setIsFullyHidden] = React.useState(!context.open)
-  const reactId = React.useId()
-  const partPresenceId = `${context.contentId}-${options.id}-${reactId}`
-  const keepMounted = options.forceMount || context.keepChildrenMounted
+  const partPresenceId = React.useId()
+  const keepMounted = forceMount || context.keepChildrenMounted
   const isPresent = context.open || !isFullyHidden
 
   useIsomorphicLayoutEffect(() => {
@@ -364,18 +361,18 @@ function useDialogPartPresence(
   }, [context.open, isFullyHidden])
 
   useIsomorphicLayoutEffect(() => {
-    if (options.disabled) return
+    if (disabled) return
 
     context.setPartPresence(partPresenceId, isPresent)
     return () => {
       context.setPartPresence(partPresenceId, false)
     }
-  }, [context.setPartPresence, isPresent, options.disabled, partPresenceId])
+  }, [context.setPartPresence, isPresent, disabled, partPresenceId])
 
   const onExitComplete = React.useCallback(() => {
     setIsFullyHidden(true)
-    options.onExitComplete?.()
-  }, [options.onExitComplete])
+    reportExit?.()
+  }, [reportExit])
 
   return {
     keepMounted,
@@ -429,11 +426,7 @@ const DialogOverlay = createStyledHOC(
     const context = useDialogContext(scope)
     const { forceMount = context.forceMount, ...overlayProps } = props
     const isAdapted = useAdaptIsActive(context.adaptScope)
-    const presence = useDialogPartPresence(context, {
-      disabled: isAdapted,
-      forceMount,
-      id: 'overlay',
-    })
+    const presence = useDialogPartPresence(context, isAdapted, forceMount)
 
     if ((!forceMount && isAdapted) || !presence.shouldRender) {
       return null
@@ -524,12 +517,12 @@ const DialogContent = createStyledHOC(
       },
       [reporter.onEnterComplete, onTransitionProp]
     )
-    const presence = useDialogPartPresence(context, {
-      disabled: isAdapted,
-      forceMount: context.forceMount,
-      id: 'content',
-      onExitComplete: reporter.onExitComplete,
-    })
+    const presence = useDialogPartPresence(
+      context,
+      isAdapted,
+      context.forceMount,
+      reporter.onExitComplete
+    )
 
     const Content = context.modal ? DialogContentModal : DialogContentNonModal
     const contents = (
@@ -846,19 +839,20 @@ const DialogTitleFrame = styled(H2, {
 type DialogTitleExtraProps = ScopedProps<{}>
 type DialogTitleProps = DialogTitleExtraProps & GetProps<typeof DialogTitleFrame>
 
+function useDialogLabel(setPresent: (present: boolean) => void) {
+  // Register before paint so Content can reference the mounted label.
+  useIsomorphicLayoutEffect(() => {
+    setPresent(true)
+    return () => setPresent(false)
+  }, [setPresent])
+}
+
 const DialogTitle = createStyledHOC(
   DialogTitleFrame,
   function DialogTitle(props: DialogTitleExtraProps, forwardedRef) {
     const { scope, ...titleProps } = props
     const context = useDialogContext(scope)
-    const setTitlePresent = context.setTitlePresent
-    // register before paint so Content can reference this title on first paint
-    useIsomorphicLayoutEffect(() => {
-      setTitlePresent(true)
-      return () => {
-        setTitlePresent(false)
-      }
-    }, [setTitlePresent])
+    useDialogLabel(context.setTitlePresent)
     return <DialogTitleFrame id={context.titleId} {...titleProps} ref={forwardedRef} />
   }
 )
@@ -880,14 +874,7 @@ const DialogDescription = createStyledHOC(
   function DialogDescription(props: DialogDescriptionExtraProps, forwardedRef) {
     const { scope, ...descriptionProps } = props
     const context = useDialogContext(scope)
-    const setDescriptionPresent = context.setDescriptionPresent
-    // register before paint so Content can reference this description on first paint
-    useIsomorphicLayoutEffect(() => {
-      setDescriptionPresent(true)
-      return () => {
-        setDescriptionPresent(false)
-      }
-    }, [setDescriptionPresent])
+    useDialogLabel(context.setDescriptionPresent)
     return (
       <DialogDescriptionFrame
         id={context.descriptionId}
@@ -932,9 +919,7 @@ const DialogClose = createStyledHOC(
     return (
       <DialogCloseFrame
         // visible words name the close; only an icon or a bare symbol needs the label
-        aria-label={
-          hasReadableText(closeProps.children) ? undefined : messages['dialog.close']
-        }
+        {...getPressLabelProps(closeProps.children, messages['dialog.close'])}
         render={isInsideButton ? 'span' : 'button'}
         {...closeProps}
         ref={forwardedRef}
@@ -945,15 +930,6 @@ const DialogClose = createStyledHOC(
     )
   }
 )
-
-function hasReadableText(node: React.ReactNode): boolean {
-  if (typeof node === 'string' || typeof node === 'number')
-    return /[\p{L}\p{N}]/u.test(String(node))
-  if (Array.isArray(node)) return node.some(hasReadableText)
-  if (React.isValidElement(node))
-    return hasReadableText((node.props as { children?: React.ReactNode }).children)
-  return false
-}
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -1089,7 +1065,6 @@ const Dialog = withStaticProperties(
 
     const setPartPresence = React.useCallback((id: string, present: boolean) => {
       const presentPartIds = presentPartIdsRef.current
-      if (presentPartIds.has(id) === present) return
       if (present) presentPartIds.add(id)
       else presentPartIds.delete(id)
       setPresentPartCount(presentPartIds.size)

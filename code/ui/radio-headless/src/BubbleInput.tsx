@@ -3,30 +3,27 @@ import { usePrevious } from '@thestralui/use-previous'
 
 interface BubbleInputProps extends Omit<React.HTMLProps<HTMLInputElement>, 'checked'> {
   checked: boolean
-  control: HTMLElement | null
   bubbles: boolean
   isHidden?: boolean
   accentColor?: string
 }
 
 export const BubbleInput = (props: BubbleInputProps) => {
-  const { checked, bubbles = true, control, isHidden, accentColor, ...inputProps } = props
+  const { checked, bubbles = true, isHidden, accentColor, ...inputProps } = props
   const ref = React.useRef<HTMLInputElement>(null)
   const prevChecked = usePrevious(checked)
 
   // Bubble checked change to parents (e.g form change event)
   React.useEffect(() => {
+    if (prevChecked === checked) return
     const input = ref.current!
-    const inputProto = window.HTMLInputElement.prototype
-    const descriptor = Object.getOwnPropertyDescriptor(
-      inputProto,
+    const setChecked = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
       'checked'
-    ) as PropertyDescriptor
-    const setChecked = descriptor.set
-    if (prevChecked !== checked && setChecked) {
-      const event = new Event('click', { bubbles })
+    )?.set
+    if (setChecked) {
       setChecked.call(input, checked)
-      input.dispatchEvent(event)
+      input.dispatchEvent(new Event('click', { bubbles }))
     }
   }, [prevChecked, checked, bubbles])
 
@@ -41,7 +38,6 @@ export const BubbleInput = (props: BubbleInputProps) => {
       style={{
         ...(isHidden
           ? {
-              // ...controlSize,
               position: 'absolute',
               pointerEvents: 'none',
               opacity: 0,

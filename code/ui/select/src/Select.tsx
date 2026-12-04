@@ -15,6 +15,7 @@ import {
 import { FocusScopeController } from '@thestralui/focus-scope'
 import { registerFocusable } from '@thestralui/focusable'
 import { withStaticProperties } from '@thestralui/helpers'
+import { LabelFrame } from '@thestralui/label'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import type { ControllableStateSetter } from '@thestralui/use-controllable-state'
 import * as React from 'react'
@@ -267,50 +268,47 @@ export const SelectGroup = createStyledHOC(
     const itemParentContext = useSelectItemParentContext(scope)
     const StyledNativeSelect = React.useContext(SelectNativeComponentContext)
 
-    const content = (() => {
-      if (itemParentContext.shouldRenderWebNative) {
-        return (
-          <NativeSelect
-            {...(StyledNativeSelect && {
-              render: StyledNativeSelect,
-              size: itemParentContext.size,
-              style: { appearance: 'none' },
-            })}
-            {...groupProps}
-            // @ts-ignore it's ok since render="select"
-            value={context.value}
-            multiple={context.mode === 'multiple'}
-            name={itemParentContext.name}
-            form={itemParentContext.form}
-            id={itemParentContext.id}
-            onChange={
-              ((event: React.ChangeEvent<HTMLSelectElement>) => {
-                const value =
-                  context.mode === 'multiple'
-                    ? Array.from(
-                        event.currentTarget.selectedOptions,
-                        (option) => option.value
-                      )
-                    : event.currentTarget.value
-                itemParentContext.changeNativeValue(value, event.nativeEvent)
-              }) as any
-            }
-            ref={forwardedRef}
-          >
-            {props.children}
-          </NativeSelect>
-        )
-      }
-      return (
-        <SelectGroupFrame
-          // @ts-ignore
-          role="group"
-          aria-labelledby={groupId}
+    const content = itemParentContext.shouldRenderWebNative ? (
+      <LabelFrame display="inline-flex" className="t_press_target">
+        <NativeSelect
+          {...(StyledNativeSelect && {
+            render: StyledNativeSelect,
+            size: itemParentContext.size,
+            style: { appearance: 'none' },
+          })}
           {...groupProps}
+          // @ts-ignore it's ok since render="select"
+          value={context.value}
+          multiple={context.mode === 'multiple'}
+          name={itemParentContext.name}
+          form={itemParentContext.form}
+          id={itemParentContext.id}
+          onChange={
+            ((event: React.ChangeEvent<HTMLSelectElement>) => {
+              const value =
+                context.mode === 'multiple'
+                  ? Array.from(
+                      event.currentTarget.selectedOptions,
+                      (option) => option.value
+                    )
+                  : event.currentTarget.value
+              itemParentContext.changeNativeValue(value, event.nativeEvent)
+            }) as any
+          }
           ref={forwardedRef}
-        />
-      )
-    })()
+        >
+          {props.children}
+        </NativeSelect>
+      </LabelFrame>
+    ) : (
+      <SelectGroupFrame
+        // @ts-ignore
+        role="group"
+        aria-labelledby={groupId}
+        {...groupProps}
+        ref={forwardedRef}
+      />
+    )
 
     return (
       <SelectGroupContextProvider scope={scope} id={groupId}>
@@ -462,8 +460,6 @@ function SelectInner(
     children,
     open,
     requestOpenChange,
-    defaultOpen: _defaultOpen,
-    onOpenChange: _onOpenChange,
     value: valueProp,
     defaultValue,
     onValueChange,
@@ -480,6 +476,7 @@ function SelectInner(
     zIndex,
   } = props
 
+  const nativeId = React.useId()
   const isAdapted = useAdaptIsActive(adaptScope)
   const [sheetViewportId, setSheetViewportId] = React.useState<string>()
   const mode: SelectMode = multiple ? 'multiple' : 'single'
@@ -613,7 +610,7 @@ function SelectInner(
     }
   }, [controller, open, registeredItemCount, selectedIndex, setActiveIndex])
 
-  const selectValue = React.useCallback(
+  const selectValue = useEvent(
     (nextItemValue: string, details: SelectValueChangeDetails) => {
       const item = registry.getItem(nextItemValue)
       if (!item || item.disabled) return
@@ -634,23 +631,19 @@ function SelectInner(
           ) as SelectOpenChangeDetails
         )
       }
-    },
-    [controller, mode, registry, requestOpenChange, requestValueChange, value]
+    }
   )
 
-  const changeNativeValue = React.useCallback(
-    (nextValue: SelectSelection, event: unknown) => {
-      const details = createChangeEventDetails(
-        'native-change',
-        event
-      ) as SelectValueChangeDetails
-      requestValueChange(nextValue, details)
-      if (!details.isCanceled) {
-        controller.setValue(nextValue)
-      }
-    },
-    [controller, requestValueChange]
-  )
+  const changeNativeValue = useEvent((nextValue: SelectSelection, event: unknown) => {
+    const details = createChangeEventDetails(
+      'native-change',
+      event
+    ) as SelectValueChangeDetails
+    requestValueChange(nextValue, details)
+    if (!details.isCanceled) {
+      controller.setValue(nextValue)
+    }
+  })
 
   const content = (
     <SelectItemParentProvider
@@ -664,7 +657,7 @@ function SelectInner(
       activeIndexSubscribe={activeChanges.subscribe}
       activeIndexRef={activeIndexRef}
       requestOpenChange={requestOpenChange}
-      id={id}
+      id={id ?? (shouldRenderWebNative ? nativeId : undefined)}
       name={name}
       form={form}
       selectValue={selectValue}

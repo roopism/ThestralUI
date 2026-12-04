@@ -1600,6 +1600,11 @@
       "brotli": 207,
       "probe": "function"
     },
+    "@thestralui/core#getPressLabelProps": {
+      "gzip": 2508,
+      "brotli": 2522,
+      "probe": "function"
+    },
     "@thestralui/core#GroupContext": {
       "gzip": 105,
       "brotli": 89,
@@ -2526,6 +2531,11 @@
       "brotli": 129635,
       "probe": "function"
     },
+    "@thestralui/core/native#getPressLabelProps": {
+      "gzip": 132590,
+      "brotli": 131954,
+      "probe": "function"
+    },
     "@thestralui/core/native#GroupContext": {
       "gzip": 130379,
       "brotli": 129635,
@@ -3398,6 +3408,11 @@
     "@thestralui/core/native-test#FontLanguage": {
       "gzip": 87513,
       "brotli": 86230,
+      "probe": "function"
+    },
+    "@thestralui/core/native-test#getPressLabelProps": {
+      "gzip": 89540,
+      "brotli": 88327,
       "probe": "function"
     },
     "@thestralui/core/native-test#GroupContext": {

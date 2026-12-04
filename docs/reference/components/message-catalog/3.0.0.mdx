@@ -7,7 +7,7 @@ package: core
 ---
 
 <IntroParagraph>
-  MessageProvider supplies translated labels for Dialog, Select, Slider and Toast. Descendants inherit the enclosing messages. A label supplied directly on a component takes precedence.
+  MessageProvider supplies translated labels for Dialog, Select, Sheet, Slider and Toast. Descendants inherit the enclosing messages. A label supplied directly on a component takes precedence.
 </IntroParagraph>
 
 [Try the live example](/components/message-catalog/).
@@ -33,13 +33,15 @@ Import `useMessages` from `@thestralui/core` to read the current subtree’s
 `MessageCatalog` type. Use `Partial<MessageCatalog>` to check the keys in a
 translation passed to `MessageProvider`.
 
+A custom close control can spread `getPressLabelProps(children, fallback)` from `@thestralui/core` onto its press host. Pass a localized fallback for the default icon and place any caller-supplied label after these props.
+
 ### MessageProvider
 
 <PropsTable
   data={[
     {
       name: 'messages',
-      type: "Partial<{ 'dialog.close': string; 'select.valueSeparator': string; 'slider.minimum': string; 'slider.maximum': string; 'slider.value': string; 'toast.region': string; 'toast.close': string; }>",
+      type: "Partial<{ 'dialog.close': string; 'select.valueSeparator': string; 'sheet.handle': string; 'slider.minimum': string; 'slider.maximum': string; 'slider.value': string; 'toast.region': string; 'toast.close': string; }>",
       description: 'Translated strings to override in this subtree.',
     },
     {

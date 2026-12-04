@@ -16,6 +16,7 @@ import {
   withStaticProperties,
 } from '@thestralui/core'
 import { registerFocusable } from '@thestralui/focusable'
+import { LabelFrame } from '@thestralui/label'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import React, { useMemo } from 'react'
 
@@ -135,30 +136,39 @@ const CheckboxComponent = createStyledHOC(
       [checked, checkboxProps.disabled]
     )
 
+    const generatedId = React.useId()
     if (shouldRenderNativePlatform(native) === 'web') {
       const { labelledBy, 'aria-labelledby': ariaLabelledBy, ...inputProps } = props
       return (
-        <View
-          {...inputProps}
-          ref={(node) => {
-            checkboxRef(node)
-            if (isWeb && node instanceof HTMLInputElement)
-              node.indeterminate = isIndeterminate(checked)
-          }}
-          render={
-            <input
-              type="checkbox"
-              aria-labelledby={
-                labelledBy ?? ariaLabelledBy ?? checkboxProps['aria-labelledby']
-              }
-              checked={checked === true}
-              onChange={(event) => {
-                setChecked(event.currentTarget.checked)
-                if (isIndeterminate(checkedProp)) event.currentTarget.indeterminate = true
-              }}
-            />
-          }
-        />
+        <LabelFrame
+          htmlFor={props.id ?? generatedId}
+          display="inline-flex"
+          className="t_press_target"
+        >
+          <View
+            {...inputProps}
+            id={props.id ?? generatedId}
+            ref={(node) => {
+              checkboxRef(node)
+              if (isWeb && node instanceof HTMLInputElement)
+                node.indeterminate = isIndeterminate(checked)
+            }}
+            render={
+              <input
+                type="checkbox"
+                aria-labelledby={
+                  labelledBy ?? ariaLabelledBy ?? checkboxProps['aria-labelledby']
+                }
+                checked={checked === true}
+                onChange={(event) => {
+                  setChecked(event.currentTarget.checked)
+                  if (isIndeterminate(checkedProp))
+                    event.currentTarget.indeterminate = true
+                }}
+              />
+            }
+          />
+        </LabelFrame>
       )
     }
 

@@ -4,10 +4,9 @@ import { getVariableValue, resolveTextMetrics } from '@thestralui/core'
 // Sizing (padding, font, radius) lives in the thestralui skin
 // (code/ui/thestralui/src/components/Input.tsx), which owns a size table per
 // size. Theme decoration (palette, border, background, font family, hover/focus
-// color styling) lives there too, NOT here. Kept: the native outline reset,
-// tab focusability, and the flex-overflow fix.
+// color styling) lives there too. The behavior primitive keeps tab focusability
+// and the flex-overflow fix.
 export const defaultStyles = {
-  outlineWidth: 0,
   tabIndex: 0,
 
   // this fixes a flex bug where it overflows container

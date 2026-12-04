@@ -7,12 +7,23 @@ type Props = TextParentStyles & {
   size?: unknown
 }
 
+const inheritedTextProps = [
+  'color',
+  'fontFamily',
+  'fontSize',
+  'fontWeight',
+  'letterSpacing',
+  'textAlign',
+  'size',
+  'fontStyle',
+] as const
+
 export function wrapChildrenInText(
   TextComponent: any,
   propsIn: Props & {},
   extraProps?: Record<string, any>
 ) {
-  const { children, textProps, noTextWrap } = propsIn
+  const { children, textProps, noTextWrap, ellipsis, maxFontSizeMultiplier } = propsIn
 
   if (noTextWrap || !children) {
     return [children]
@@ -22,21 +33,10 @@ export function wrapChildrenInText(
     ...extraProps,
   }
 
-  // to avoid setting undefined
-  for (const key of [
-    'color',
-    'fontFamily',
-    'fontSize',
-    'fontWeight',
-    'letterSpacing',
-    'textAlign',
-    'size',
-    'fontStyle',
-  ] as const) {
+  for (const key of inheritedTextProps) {
     const value = propsIn[key]
     if (value) props[key] = value
   }
-  const { ellipsis, maxFontSizeMultiplier } = propsIn
   if (ellipsis !== undefined) props.ellipsis = ellipsis
   if (maxFontSizeMultiplier != null) props.maxFontSizeMultiplier = maxFontSizeMultiplier
 

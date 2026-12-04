@@ -209,6 +209,79 @@ export const noStyleOverrides: Rule.RuleModule = {
   },
 }
 
+// Report only icon slots whose Button has no source for a name in this file.
+export const requireIconButtonLabel: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'require an accessible name on icon-only Buttons' },
+    schema: [],
+    messages: { missingLabel: 'Give this icon-only Button an aria-label.' },
+  },
+  create(context) {
+    return {
+      JSXElement(node: any) {
+        const { name, attributes } = node.openingElement
+        const namespace = name.type === 'JSXMemberExpression'
+        const local = namespace ? name.object : name
+        if (
+          local.type !== 'JSXIdentifier' ||
+          (namespace && name.property.name !== 'Button')
+        )
+          return
+        if (
+          !attributes.some((attr: any) => ['icon', 'iconAfter'].includes(attr.name?.name))
+        )
+          return
+        let scope = context.sourceCode.getScope(node)
+        while (scope.upper && !scope.set.has(local.name)) scope = scope.upper
+        const binding = scope.set.get(local.name)?.defs[0]
+        if (
+          binding?.type !== 'ImportBinding' ||
+          !isThestralUISource(String(binding.parent.source.value)) ||
+          !(namespace
+            ? binding.node.type === 'ImportNamespaceSpecifier'
+            : binding.node.type === 'ImportSpecifier' &&
+              binding.node.imported.type === 'Identifier' &&
+              binding.node.imported.name === 'Button')
+        )
+          return
+        if (
+          node.children.some((child: any) =>
+            child.type === 'JSXText'
+              ? child.value.trim()
+              : child.type !== 'JSXExpressionContainer' ||
+                child.expression.type !== 'JSXEmptyExpression'
+          )
+        )
+          return
+        for (const attr of attributes) {
+          if (attr.type === 'JSXSpreadAttribute') return
+          if (
+            ![
+              'aria-label',
+              'aria-labelledby',
+              'accessibilityLabel',
+              'accessibilityLabelledBy',
+              'id',
+              'title',
+              'render',
+              'children',
+            ].includes(attr.name.name)
+          )
+            continue
+          const value =
+            attr.value?.type === 'JSXExpressionContainer'
+              ? attr.value.expression
+              : attr.value
+          if (value && (value.type !== 'Literal' || String(value.value ?? '').trim()))
+            return
+        }
+        context.report({ node: node.openingElement, messageId: 'missingLabel' })
+      },
+    }
+  },
+}
+
 export const strictTokens: Rule.RuleModule = {
   meta: {
     type: 'problem',

@@ -1,7 +1,8 @@
-import { shouldRenderNativePlatform } from '@thestralui/core'
+import { shouldRenderNativePlatform, View } from '@thestralui/core'
 import { registerFocusable } from '@thestralui/focusable'
 import * as React from 'react'
-import { Switch as NativeSwitch } from 'react-native'
+import { findNodeHandle, Switch as NativeSwitch } from 'react-native'
+import type { LayoutRectangle } from '@thestralui/react-native-types'
 import type { UseSwitchNativeProps } from './types'
 
 /**
@@ -9,6 +10,9 @@ import type { UseSwitchNativeProps } from './types'
  */
 export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | null {
   const { id, disabled, native, nativeProps, checked, setChecked } = props
+  const [frame, setFrame] = React.useState<LayoutRectangle>()
+  const [origin, setOrigin] = React.useState({ x: 0, y: 0 })
+  const switchRef = React.useRef<React.ComponentRef<typeof NativeSwitch>>(null)
 
   React.useEffect(() => {
     if (!id) return
@@ -24,7 +28,55 @@ export function useSwitchNative(props: UseSwitchNativeProps): React.ReactNode | 
 
   const renderNative = shouldRenderNativePlatform(native)
   if (renderNative === 'android' || renderNative === 'ios') {
-    return <NativeSwitch value={checked} onValueChange={setChecked} {...nativeProps} />
+    const { hitSlop, onLayout, ...switchProps } = {
+      disabled,
+      value: checked,
+      onValueChange: setChecked,
+      ...nativeProps,
+    }
+    const inactive = switchProps.disabled ?? switchProps.accessibilityState?.disabled
+    return (
+      <>
+        {frame && !inactive && (
+          <View
+            position="absolute"
+            left={0}
+            top={0}
+            x={frame.x - origin.x}
+            y={frame.y - origin.y}
+            width={frame.width}
+            height={frame.height}
+            hitSlop={hitSlop}
+            accessible={false}
+            importantForAccessibility="no"
+            onLayout={(event) => {
+              // Yoga's absolute origin includes the parent border and can start
+              // on the right in RTL. Translate between measured coordinates.
+              const { x, y } = event.nativeEvent.layout
+              if (origin.x !== x || origin.y !== y) setOrigin({ x, y })
+            }}
+            onPress={(event) => {
+              const next = !switchProps.value
+              if (switchProps.onChange) {
+                const target = findNodeHandle(switchRef.current)
+                if (target != null) {
+                  switchProps.onChange({ ...event, nativeEvent: { target, value: next } })
+                }
+              }
+              switchProps.onValueChange?.(next)
+            }}
+          />
+        )}
+        <NativeSwitch
+          ref={switchRef}
+          {...switchProps}
+          onLayout={(event) => {
+            setFrame(event.nativeEvent.layout)
+            onLayout?.(event)
+          }}
+        />
+      </>
+    )
   }
 
   return null

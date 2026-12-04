@@ -38,6 +38,7 @@
     "@thestralui/compose-refs": "workspace:*",
     "@thestralui/constants": "workspace:*",
     "@thestralui/core": "workspace:*",
+    "@thestralui/label": "workspace:*",
     "@thestralui/create-context": "workspace:*",
     "@thestralui/dismissable": "workspace:*",
     "@thestralui/floating": "workspace:*",

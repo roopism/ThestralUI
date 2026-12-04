@@ -2,7 +2,6 @@ import { useComposedRefs } from '@thestralui/compose-refs'
 import { isWeb, useIsomorphicLayoutEffect } from '@thestralui/constants'
 import { createContext } from '@thestralui/create-context'
 import { focusFocusable } from '@thestralui/focusable'
-import { getFontSized } from '@thestralui/get-font-sized'
 import { SizableText } from '@thestralui/text'
 import type { GetProps } from '@thestralui/web'
 import { createStyledHOC as styledHOC, styled } from '@thestralui/web'
@@ -27,16 +26,11 @@ const [LabelProvider, useLabelContextImpl] = createContext<LabelContextValue>(NA
 export const LabelFrame = /* @__PURE__ */ styled(SizableText, {
   displayName: 'Label',
   render: 'label',
-  size: true,
   backgroundColor: 'transparent',
   display: 'flex',
   alignItems: 'center',
   userSelect: 'none',
   cursor: 'default',
-
-  variants: {
-    size: getFontSized,
-  } as const,
 })
 
 export type LabelProps = GetProps<typeof LabelFrame> & {

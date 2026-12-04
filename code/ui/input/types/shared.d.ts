@@ -1,5 +1,4 @@
 export declare const defaultStyles: {
-    readonly outlineWidth: 0;
     readonly tabIndex: 0;
     readonly minWidth: 0;
 };
@@ -20,7 +19,6 @@ export declare const resolveMultilineInputSize: (props: Record<string, any>, env
 } | undefined;
 export declare const INPUT_NAME = "Input";
 export declare const styledBody: readonly [{
-    readonly outlineWidth: 0;
     readonly tabIndex: 0;
     readonly minWidth: 0;
     readonly name: "Input";

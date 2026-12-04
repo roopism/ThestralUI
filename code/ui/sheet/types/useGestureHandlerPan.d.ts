@@ -16,7 +16,6 @@ interface GesturePanConfig {
     snapPointsMode?: SnapPointsMode;
     isKeyboardVisible?: boolean;
     setAnimatedPosition: (val: number) => void;
-    scrollGestureRef?: RefObject<any> | null;
     pauseKeyboardHandler?: RefObject<boolean>;
 }
 interface GesturePanResult {

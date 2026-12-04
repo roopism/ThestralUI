@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@thestralui/core": "workspace:*",
+    "@thestralui/label": "workspace:*",
     "@thestralui/radio-headless": "workspace:*",
     "@thestralui/roving-focus": "workspace:*"
   },
