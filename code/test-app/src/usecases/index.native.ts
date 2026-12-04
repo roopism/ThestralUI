@@ -1,0 +1,95 @@
+// native usecase registry (lazy). includes native-only usecases.
+// AUTO-SHAPED lazy registry: each usecase module is required (and therefore
+// evaluated) only when its component is first accessed, not when this index loads.
+// Object.keys(useCases) lists names without evaluating any usecase (getters are not
+// invoked by Object.keys); useCases[name] evaluates just that one. This avoids the
+// per-launch eval of every usecase that made Detox app relaunches slow.
+import type { ComponentType } from 'react'
+
+const loaders: Record<string, () => ComponentType<any>> = {
+  AlertDialogFixture: () => require('../families/AlertDialogFixture').AlertDialogFixture,
+  KeyboardAvoidingViewFixture: () =>
+    require('../families/KeyboardAvoidingViewFixture').KeyboardAvoidingViewFixture,
+  SelectFixture: () => require('../families/SelectFixture').SelectFixture,
+  SheetFixture: () => require('../families/SheetFixture').SheetFixture,
+  TabsFixture: () => require('../families/TabsFixture').TabsFixture,
+  ToastFixture: () => require('../families/ToastFixture').ToastFixture,
+  KeyboardAvoidingViewCase: () =>
+    require('./KeyboardAvoidingViewCase').KeyboardAvoidingViewCase,
+  NativeTouchTargetsCase: () => require('./ControlSizesCase').NativeTouchTargetsCase,
+  CombinedFormScreen: () => require('./CombinedFormScreen').CombinedFormScreen,
+  W12Button: () => require('./W12Scenarios').W12Button,
+  W12Checkbox: () => require('./W12Scenarios').W12Checkbox,
+  W12Dialog: () => require('./W12Scenarios').W12Dialog,
+  W12ListItem: () => require('./W12Scenarios').W12ListItem,
+  W12RadioGroup: () => require('./W12Scenarios').W12RadioGroup,
+  W12Select: () => require('./W12Scenarios').W12Select,
+  W12Slider: () => require('./W12Scenarios').W12Slider,
+  W12Switch: () => require('./W12Scenarios').W12Switch,
+  W12Tabs: () => require('./W12Scenarios').W12Tabs,
+  W12Toast: () => require('./W12Scenarios').W12Toast,
+  W12Appearance: () => require('./W12Appearance.native').W12Appearance,
+  W12Field: () => require('./W12Appearance.native').W12Field,
+  StyleCompatCase: () => require('./StyleCompatCase').StyleCompatCase,
+  FirstThemeChangeCase: () => require('./FirstThemeChangeCase').FirstThemeChangeCase,
+  ThemeUpdateNativeCase: () => require('./ThemeUpdateNativeCase').ThemeUpdateNativeCase,
+  NativeRegistryParityCase: () =>
+    require('./NativeRegistryParityCase').NativeRegistryParityCase,
+  NativeRegistryRuntimeClonesCase: () =>
+    require('./NativeRegistryRuntimeClonesCase').NativeRegistryRuntimeClonesCase,
+  NativeRegistryFreezeRevealCase: () =>
+    require('./NativeRegistryFreezeRevealCase').NativeRegistryFreezeRevealCase,
+  NativeRegistryCorrectnessCase: () =>
+    require('./NativeRegistryCorrectnessCase').NativeRegistryCorrectnessCase,
+  AccordionDefaultOpenCase: () =>
+    require('./AccordionDefaultOpenCase').AccordionDefaultOpenCase,
+  Benchmark: () => require('./Benchmark').Benchmark,
+  CompilerExtraction: () => require('./CompilerExtraction').CompilerExtraction,
+  CompilerTernaryActive: () => require('./CompilerTernaryActive').CompilerTernaryActive,
+  DialogSheetAdaptHandoffCase: () =>
+    require('./DialogSheetAdaptHandoffCase').DialogSheetAdaptHandoffCase,
+  AdaptLiveSlotSpikeCase: () =>
+    require('./AdaptLiveSlotSpikeCase').AdaptLiveSlotSpikeCase,
+  Example: () => require('./Example').Example,
+  FieldValidatedSignupCase: () =>
+    require('./FieldValidatedSignupCase').FieldValidatedSignupCase,
+  GroupPressNative: () => require('./GroupPressNative').GroupPressNative,
+  GroupPressTransitionMatrix: () =>
+    require('./GroupPressTransitionMatrix').GroupPressTransitionMatrix,
+  MediaQueryGtMd: () => require('./MediaQueryGtMd').MediaQueryGtMd,
+  MenuRadioGroupCase: () => require('./MenuRadioGroupCase').MenuRadioGroupCase,
+  NativeMixedDriverCase: () => require('./NativeMixedDriverCase').NativeMixedDriverCase,
+  NativePortalTest: () => require('./NativePortalTest').NativePortalTest,
+  PointerEventsCase: () => require('./PointerEventsCase').PointerEventsCase,
+  PressStyleNative: () => require('./PressStyleNative').PressStyleNative,
+  PressStyleScrollStuck: () => require('./PressStyleScrollStuck').PressStyleScrollStuck,
+  SelectAndroidOnPress: () => require('./SelectAndroidOnPress').SelectAndroidOnPress,
+  SelectMultipleCase: () => require('./SelectMultipleCase').SelectMultipleCase,
+  SelectRemount: () => require('./SelectRemount').SelectRemount,
+  ShorthandVariables: () => require('./ShorthandVariables').ShorthandVariables,
+  SheetDragResistCase: () => require('./SheetDragResistCase').SheetDragResistCase,
+  SheetKeyboardDragCase: () => require('./SheetKeyboardDragCase').SheetKeyboardDragCase,
+  SheetKeyboardFitContentCase: () =>
+    require('./SheetKeyboardFitContentCase').SheetKeyboardFitContentCase,
+  SheetScrollableDrag: () => require('./SheetScrollableDrag').SheetScrollableDrag,
+  SheetFit3pcNativeRepro: () =>
+    require('./SheetFit3pcNativeRepro').SheetFit3pcNativeRepro,
+  SheetPressRegressionCase: () =>
+    require('./SheetPressRegressionCase').SheetPressRegressionCase,
+  TabsOnInteraction: () => require('./TabsOnInteraction').TabsOnInteraction,
+  ThemeChangeBasic: () => require('./ThemeChangeBasic').ThemeChangeBasic,
+  ThemeMutation: () => require('./ThemeMutation').ThemeMutation,
+  ThemeLevels: () => require('./ThemeLevels').ThemeLevels,
+  ToastMultipleCase: () => require('./ToastMultipleCase').ToastMultipleCase,
+  NestedPressExclusive: () => require('./NestedPressExclusive').NestedPressExclusive,
+  W12Interaction: () => require('./W12Interaction.native').W12Interaction,
+}
+
+export const useCases: Record<string, ComponentType<any>> = {}
+for (const key of Object.keys(loaders)) {
+  Object.defineProperty(useCases, key, {
+    enumerable: true,
+    configurable: true,
+    get: () => loaders[key](),
+  })
+}

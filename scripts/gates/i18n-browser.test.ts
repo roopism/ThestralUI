@@ -25,7 +25,7 @@ async function seedBrowserCase(
     const gates = join(root, 'scripts/gates')
     await cp(join(import.meta.dir, 'i18n'), join(gates, 'i18n'), { recursive: true })
     await symlink(resolve('node_modules'), join(root, 'node_modules'), 'dir')
-    const cases = 'code/kitchen-sink/src/usecases'
+    const cases = 'code/test-app/src/usecases'
     await mkdir(join(root, cases), { recursive: true })
     const screen = join(cases, 'CombinedFormScreen.tsx')
     await copyFile(resolve(screen), join(root, screen))

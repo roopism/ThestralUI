@@ -363,7 +363,7 @@ flip and the props spread in `getSplitStyles`.
 
 ## Baseline update, 2026-09-03: zero-runtime starter, v6 token expansion
 
-The `codex/tailwind-coverage-audit` merge (`c4e1425d66`) added eleven token
+The Tailwind coverage audit merge (`c4e1425d66`) added eleven token
 domains to `v6-base.ts` (`width`, `minWidth`, `maxWidth`, `inlineSize`,
 `minInlineSize`, `maxInlineSize`, `flexBasis`, `outlineWidth`, `outlineOffset`,
 `boxShadow`, `perspective`), taking the v6 pack from 138 configured tokens to

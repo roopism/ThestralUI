@@ -11,7 +11,7 @@ import {
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
-import profile from '../../code/kitchen-sink/perf/low-end-profile.json'
+import profile from '../../code/test-app/perf/low-end-profile.json'
 import { abi } from './build'
 import { save } from './admission'
 

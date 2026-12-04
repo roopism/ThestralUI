@@ -73,20 +73,6 @@ export type DriftConsumer = {
 
 export const driftConsumers: DriftConsumer[] = [
   {
-    key: 'demos',
-    displayNamePrefix: 'Demo',
-    dir: 'code/demos/src',
-    filename: (b) => `${b}.tsx`,
-    writeAuthorized: false,
-  },
-  {
-    key: 'kitchen-sink',
-    displayNamePrefix: 'KitchenSink',
-    dir: 'code/kitchen-sink/src/components',
-    filename: (b) => `${b}.tsx`,
-    writeAuthorized: false,
-  },
-  {
     key: 'site',
     displayNamePrefix: 'Site',
     dir: 'code/thestralui.dev/components',

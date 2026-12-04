@@ -1,0 +1,55 @@
+appId: com.thestralui.thestraluitestapp
+name: Save with the numeric and multiline keyboards open
+tags:
+  - component
+---
+- launchApp:
+    arguments:
+      RCT_jsLocation: localhost:9034
+      directUseCase: KeyboardAvoidingViewCase
+- assertVisible: 'Keyboard closed'
+- tapOn:
+    id: keyboard-pin
+- inputText: '1234'
+- assertVisible: 'Keyboard open'
+- assertVisible:
+    id: keyboard-pin
+    text: '1234'
+# the iOS driver reports focused=false for every element, so focus is only queryable on Android
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: keyboard-pin
+          focused: true
+- assertVisible:
+    id: keyboard-save
+- tapOn:
+    id: keyboard-save
+- assertVisible: 'Saved 1'
+- assertVisible: 'Keyboard closed'
+- tapOn:
+    id: keyboard-pin
+- assertVisible: 'Keyboard open'
+- tapOn:
+    id: keyboard-description
+- inputText: 'Repair the roof'
+- assertVisible:
+    id: keyboard-description
+    text: 'Repair the roof'
+# the iOS driver reports focused=false for every element, so focus is only queryable on Android
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: keyboard-description
+          focused: true
+- assertVisible: 'Keyboard open'
+- assertVisible:
+    id: keyboard-save
+- tapOn:
+    id: keyboard-save
+- assertVisible: 'Saved 2'
+- assertVisible: 'Keyboard closed'

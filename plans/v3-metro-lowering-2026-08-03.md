@@ -127,11 +127,7 @@ with `--minify false` also `grep -c __ThestralUINativeView` which was 20).
   `__ThestralUINativeStyle*` hoisted styles, 13 `_withStableStyle`. The minified
   variant (drop `--minify false`) also ships the lowered fixture (style object
   survives minification; the identifier does not, see sentinel note above).
-- Build logs from this session lived in the session scratchpad
-  (`embed-nomin/`, `embed-fixed/`, `embed-min/` under
-  `/private/tmp/claude-501/-Users-n8--worktrees-v3-engine-native/327cb1de-*/scratchpad`);
-  they are session-temporary, so rerun the commands above rather than hunting
-  for them.
+- Rerun the commands above to regenerate the build logs.
 
 ### Web answer for a2943
 

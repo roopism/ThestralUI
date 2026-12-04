@@ -110,7 +110,7 @@
       },
       {
         "command": "NODE_ENV=test npx playwright test tests/MenuAsChildPosition.test.tsx",
-        "cwd": "code/kitchen-sink",
+        "cwd": "code/test-app",
         "status": "passed",
         "testsPassed": 1
       }
@@ -232,7 +232,7 @@
       "skipped": 0,
       "status": "intentional-difference",
       "severity": "none",
-      "localEvidence": ["code/core/core-test/domPrimitives.native.test.tsx", "code/kitchen-sink/tests/MenuAsChildPosition.test.tsx"],
+      "localEvidence": ["code/core/core-test/domPrimitives.native.test.tsx", "code/test-app/tests/MenuAsChildPosition.test.tsx"],
       "note": "Owned html.* lowers directly; arbitrary-host delegation uses ThestralUI Slot/asChild instead of RSD's render-function compat API."
     },
     {
@@ -746,7 +746,7 @@
       ],
       "thestraluiTests": [
         "code/core/core-test/domPrimitives.native.test.tsx",
-        "code/kitchen-sink/tests/MenuAsChildPosition.test.tsx"
+        "code/test-app/tests/MenuAsChildPosition.test.tsx"
       ],
       "rationale": "ThestralUI lowers owned html.* directly and uses its established Slot/asChild composition for host delegation; it does not expose RSD's native-props render-function API."
     },

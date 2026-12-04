@@ -2,7 +2,7 @@
 //   GETCSS_BENCH=1 THESTRALUI_TARGET=web npx vitest --run \
 //     --config ../../packages/vite-plugin-internal/src/vite.config.ts \
 //     getCSSBench.web.test.tsx
-// numbers go in plans/v3-handoff-log.md; this never runs in the gate.
+// this benchmark runs on demand.
 
 import { appendFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from 'vitest'

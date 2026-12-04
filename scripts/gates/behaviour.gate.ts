@@ -4,20 +4,14 @@ import { join } from 'node:path'
 import type { Gate } from './run'
 
 const suites = {
-  web: [
-    'RuntimeCleanup',
-    'DemosRender',
-    'CombinedFormScreen',
-    'StateOwnership',
-    'HostPassthrough',
-  ],
+  web: ['RuntimeCleanup', 'CombinedFormScreen', 'StateOwnership', 'HostPassthrough'],
   native: ['Toast', 'CombinedFormScreen', 'StateOwnership', 'HostPassthrough'],
 }
 
 export default {
   name: 'behaviour',
   description:
-    'Exercise cleanup, catalog, interaction, ownership and host contracts on web and native renderers.',
+    'Exercise cleanup, interaction, ownership and host contracts on web and native renderers.',
   async run() {
     const cwd = join(process.cwd(), 'code/ui/components-test')
     for (const [target, names] of Object.entries(suites)) {
@@ -58,7 +52,7 @@ export default {
           'test:behaviour:browsers',
           ...(project === 'all' ? [] : ['--project', project]),
         ],
-        { cwd: join(process.cwd(), 'code/kitchen-sink'), stdio: 'inherit' }
+        { cwd: join(process.cwd(), 'code/test-app'), stdio: 'inherit' }
       )
       notes.push(`Headless Playwright contracts passed (${project}).`)
     } else {

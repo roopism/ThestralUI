@@ -30,7 +30,7 @@ Keep a form's trailing action reachable while a native software keyboard is open
 | --- | --- |
 | iOS combines token padding with the larger of safe area and keyboard overlap | [iOS form layout](../../code/ui/components-test/KeyboardAvoidingView.native.test.tsx) |
 | Android measures partial overlap and clears it when adjustResize shrinks the host | [Android form layout](../../code/ui/components-test/KeyboardAvoidingView.native.test.tsx) |
-| a smaller visual viewport leaves the web form layout unchanged | [Mobile web form](../../code/kitchen-sink/tests/KeyboardAvoidingView.test.tsx) |
+| a smaller visual viewport leaves the web form layout unchanged | [Mobile web form](../../code/test-app/tests/KeyboardAvoidingView.test.tsx) |
 
 ## Tokens
 
@@ -42,7 +42,7 @@ The consumer's space tokens set the form padding and the gap between its fields 
 
 ## Evidence
 
-- [PIN demo](../../code/demos/src/KeyboardAvoidingViewDemo.tsx)
-- [Mobile web form](../../code/kitchen-sink/tests/KeyboardAvoidingView.test.tsx)
+- [PIN demo](../../code/test-app/src/families/KeyboardAvoidingViewFixture.tsx)
+- [Mobile web form](../../code/test-app/tests/KeyboardAvoidingView.test.tsx)
 - [Native keyboard and layout tests](../../code/ui/components-test/KeyboardAvoidingView.native.test.tsx)
-- [Maestro form submission flow](../../code/kitchen-sink/flows/KeyboardAvoidingView.yaml)
+- [Maestro form submission flow](../../code/test-app/flows/KeyboardAvoidingView.yaml)

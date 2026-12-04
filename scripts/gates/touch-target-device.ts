@@ -3,14 +3,14 @@ import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { checkDeviceFrames } from '../../code/kitchen-sink/e2e/utils/touchTarget'
+import { checkDeviceFrames } from '../../code/test-app/e2e/utils/touchTarget'
 import type { Gate } from './run'
 
 export function deviceTargetGate(platform: 'ios' | 'android'): Gate {
-  const cwd = 'code/kitchen-sink'
+  const cwd = 'code/test-app'
   return {
     name: `touch-target-device-${platform}`,
-    description: `Measure real ${platform} kitchen-sink pressable frames in headless Detox.`,
+    description: `Measure real ${platform} test-app pressable frames in headless Detox.`,
     async run() {
       const file = `touch-target-${platform}.json`
       const imported = process.env.W10_DEVICE_IMPORT_DIR

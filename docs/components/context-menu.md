@@ -50,7 +50,7 @@ Usage and composition examples appear in [2.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| a right click does not open it when the caller pins open to false | [ContextMenuControlled.test.tsx](../../code/kitchen-sink/tests/ContextMenuControlled.test.tsx) |
+| a right click does not open it when the caller pins open to false | [ContextMenuControlled.test.tsx](../../code/test-app/tests/ContextMenuControlled.test.tsx) |
 
 ## Tokens
 
@@ -62,4 +62,4 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Test — [ContextMenuControlled.test.tsx](../../code/kitchen-sink/tests/ContextMenuControlled.test.tsx)
+- Test — [ContextMenuControlled.test.tsx](../../code/test-app/tests/ContextMenuControlled.test.tsx)
