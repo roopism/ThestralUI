@@ -2,11 +2,12 @@ import { watch } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { buildSite } from './build'
 
-const output = join(import.meta.dir, '.thestralui', 'dev')
-
 const port = Number(process.env.PORT || 19650)
 if (!Number.isInteger(port) || port < 19650 || port > 19699)
   throw Error('Use a port between 19650 and 19699.')
+const cache = join(import.meta.dir, '.thestralui')
+let output = join(cache, `dev-${port}-a`)
+let nextOutput = join(cache, `dev-${port}-b`)
 await buildSite(output)
 const server = Bun.serve({
   port,
@@ -38,7 +39,11 @@ async function rebuild() {
   while (pending) {
     pending = false
     try {
-      await buildSite(output)
+      // Serve the previous build until the complete replacement is ready.
+      await buildSite(nextOutput)
+      const previousOutput = output
+      output = nextOutput
+      nextOutput = previousOutput
     } catch (error) {
       console.error(error)
     }
@@ -47,7 +52,8 @@ async function rebuild() {
 }
 
 function onContentChange(_: string, name: string | null) {
-  if (!name || /^(dist|\.thestralui|node_modules|\.turbo)(\/|$)/.test(name)) return
+  if (!name || /^(dist|\.thestralui|node_modules|\.turbo|test-results)(\/|$)/.test(name))
+    return
   clearTimeout(timer)
   timer = setTimeout(rebuild, 200)
 }
