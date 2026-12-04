@@ -24,4 +24,6 @@ scoped package when the site declares that package as a workspace dependency.
 Run the focused build checks with `bun test docs/site/site.test.ts`. For a
 headless browser pass, install the workspace Chromium build with
 `bunx playwright install chromium` and run `bun run --cwd docs/site test:browser`.
-The suite starts and stops its own server on port 19651.
+The suite starts and stops its own server on port 19651. Set `PORT` to choose
+another port from 19650 through 19699. On a self-hosted runner, an inherited
+`PORT` outside that range leaves the suite on its default port.
