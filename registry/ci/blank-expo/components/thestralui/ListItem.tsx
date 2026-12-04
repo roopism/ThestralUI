@@ -74,16 +74,17 @@ const listItemIconPx = (size: unknown, scaleIcon = 1): number | undefined => {
 // the additive-border "outlined" appearance (formerly themeableVariantStyles.outlined
 // from ThemeableStack, now removed from the behavior package).
 const outlined = {
-  backgroundColor: 'transparent hover:transparent press:transparent',
+  backgroundColor: 'transparent hover:transparent press:transparent disabled:transparent',
   borderWidth: 1,
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
 } as const
 
 export const ListItemFrame = styled(ListItemBehaviorFrame, {
   context: ListItemContext,
   displayName: 'ListItem',
-  backgroundColor: 'background hover:background-hover press:background-press',
-  borderColor: 'border-color hover:border-color-hover press:border-color-press',
+  backgroundColor:
+    'background hover:background-hover press:background-press disabled:background/50',
+  borderColor:
+    'border-color hover:border-color-hover press:border-color-press disabled:border-color-disabled',
   color: 'color',
   cursor: 'default',
 
@@ -102,7 +103,7 @@ export const ListItemFrame = styled(ListItemBehaviorFrame, {
 
     disabled: {
       true: {
-        opacity: 0.5,
+        color: 'placeholder-color',
         pointerEvents: 'none',
       },
     },

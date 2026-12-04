@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "fingerprint": "d578fd66c69d8145e040b9bbfdcec804f67b896e9ec64eac68562f5bd5ff0286",
+      "fingerprint": "7e8cb2fec5d81ccdd19b69718da941e71782834ceefa3b67f691889939311b0d",
       "path": "code/core/config/src/v6.ts",
       "rule": "default-css-outside-thestralui-layer",
       "owner": "thestral-ui",
@@ -9,7 +9,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "69f0977d2b3bf4dea9d2a77b0222c7890b74a3fcc5f0dabeb7135b53bd4d8dab",
+      "fingerprint": "850f981d324455f94eff12257b85e1109b0a620245e9b900e44dae773557e7f0",
       "path": "code/core/config/src/v5.ts",
       "rule": "default-css-outside-thestralui-layer",
       "owner": "thestral-ui",
@@ -17,7 +17,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "119f52d40c7fe74c37cbd258cf9aedd642ae13bce452743dac0c512bbb0535fe",
+      "fingerprint": "c87566dec065330288f76b9206e805a4fa66d0919d75e8aede2c8cd7a6abc404",
       "path": "code/core/config/src/v5-subtle.ts",
       "rule": "default-css-outside-thestralui-layer",
       "owner": "thestral-ui",

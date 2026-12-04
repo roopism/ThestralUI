@@ -41,6 +41,15 @@ describe('v5 compatibility config', () => {
     expect(subtle.themes.light_blue.color9.val).not.toBe(
       normal.themes.light_blue.color9.val
     )
+    for (const config of [normal, subtle]) {
+      for (const scheme of ['light', 'dark'] as const) {
+        const stroke = config.themes[scheme]['border-color-disabled']?.val
+        expect(stroke).toBeString()
+        expect(config.themes[`${scheme}_white`]['border-color-disabled']?.val).toBe(
+          stroke
+        )
+      }
+    }
   })
 
   test('can adopt the v3 theme-key grammar without changing v5 values', () => {
@@ -48,6 +57,10 @@ describe('v5 compatibility config', () => {
 
     expect(converted.light['background-hover']).toBe(themes.light.backgroundHover)
     expect(converted.light['border-color']).toBe(themes.light.borderColor)
+    expect(converted.light['border-color-disabled']).toBe(
+      themes.light.borderColorDisabled
+    )
+    expect(converted.light.borderColorDisabled).toBe(themes.light.borderColorDisabled)
     // the ramp keeps its v5 step numbers and values; only the spelling moves
     expect(converted.light['color-11']).toBe(themes.light.color11)
     expect(converted.light).not.toHaveProperty('backgroundHover')

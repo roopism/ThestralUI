@@ -9,6 +9,7 @@ export const manifest = {
     'background-hover',
     'background-press',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'border-color-press',
     'outline-color',

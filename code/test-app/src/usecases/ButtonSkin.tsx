@@ -1,6 +1,22 @@
 import { useState } from 'react'
-import { Text, View, XStack, YStack, type GetProps } from 'thestralui'
-import { Button } from '../components/Button'
+import {
+  Button,
+  Checkbox,
+  Input,
+  ListItem,
+  RadioGroup,
+  Select,
+  Slider,
+  Surface,
+  Switch,
+  Tabs,
+  Text,
+  ToggleGroup,
+  View,
+  XStack,
+  YStack,
+  type GetProps,
+} from 'thestralui'
 
 type MarkerProps = { color?: GetProps<typeof View>['backgroundColor']; size?: number }
 
@@ -40,6 +56,55 @@ function RoundMark({ color, size }: MarkerProps) {
   )
 }
 
+function DisabledControls({ onPress }: { onPress: () => void }) {
+  return (
+    <YStack testID="stroke-surface" bg="background" width={320} items="flex-start">
+      <Button variant="soft" onPress={onPress}>
+        Explore all
+      </Button>
+      <Button variant="soft" disabled>
+        Unavailable
+      </Button>
+      <Button variant="outlined" disabled outlineWidth={1} outlineStyle="solid">
+        Checkout
+      </Button>
+      <Checkbox disabled aria-label="Subscribe" />
+      <Input disabled aria-label="Address" />
+      <RadioGroup aria-label="Delivery">
+        <RadioGroup.Item disabled value="pickup" aria-label="Pickup" />
+      </RadioGroup>
+      <ListItem disabled variant="outlined" testID="stroke-list-item">
+        Details
+      </ListItem>
+      <Select defaultValue="North">
+        <Select.Trigger disabled aria-label="Region">
+          <Select.Value />
+        </Select.Trigger>
+      </Select>
+      <Slider disabled defaultValue={[50]} aria-label="Volume">
+        <Slider.Thumb aria-label="Volume" />
+      </Slider>
+      <ToggleGroup type="single" disabled>
+        <ToggleGroup.Item value="pinned" aria-label="Pin" />
+      </ToggleGroup>
+      <Switch disabled borderWidth={1} aria-label="Updates">
+        <Switch.Thumb />
+      </Switch>
+      <Tabs defaultValue="current">
+        <Tabs.List aria-label="Bookings">
+          <Tabs.Tab value="current">Current</Tabs.Tab>
+          <Tabs.Tab value="upcoming" disabled borderWidth={1}>
+            Upcoming
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
+      <Surface outlined interactive aria-disabled testID="stroke-panel">
+        <Text>Summary</Text>
+      </Surface>
+    </YStack>
+  )
+}
+
 function Activation() {
   const [count, setCount] = useState(0)
   const increment = () => setCount((previous) => previous + 1)
@@ -52,6 +117,7 @@ function Activation() {
         Unavailable
       </Button>
       <Text testID="button-skin-press-count">presses:{count}</Text>
+      <DisabledControls onPress={increment} />
     </>
   )
 }

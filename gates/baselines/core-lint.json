@@ -12281,22 +12281,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "836866ae02e1b9a5843a9800cbf03866f3dfaec568bdf4280485cb4bba39782b",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "last = setTimeout(callback, amt) — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c8580f0766796a7646a1e4cef545c139da34033325c5d99eb32aac14608dec2d",
-      "path": "code/ui/slider/src/Slider.tsx",
-      "rule": "react-hooks(exhaustive-deps)",
-      "owner": "thestral-ui",
-      "reason": "const node = sliderRef.current as any as HTMLDivElement — Changing the dependency array can change subscription lifetime or callback identity; verify the rerender behavior first.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "6505492400ddeddb18ac5b673c3a8d5386a0804136a2c658947935a446efc24d",
       "path": "code/ui/slider/src/SliderImpl.tsx",
       "rule": "eslint(no-unused-vars)",

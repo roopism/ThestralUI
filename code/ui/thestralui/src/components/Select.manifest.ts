@@ -10,9 +10,11 @@ export const manifest = {
     'background-press',
     'background-focus',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'outline-color',
     'color',
+    'placeholder-color',
     'color-10',
   ],
   native: [

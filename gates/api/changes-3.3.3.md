@@ -10,11 +10,12 @@ Exact entry-specific breaking changes and consumer instructions are in
 | --- | --- |
 | `@thestralui/core` | The root, `/native`, and `/native-test` export `MessageProvider`, `useMessages`, `MessageCatalog`, and `useReducedMotion`. Pass a partial catalog to a provider. Omitted entries inherit from the parent. |
 | `@thestralui/web` | The root exports `useReducedMotion()`. TypeScript also resolves the side-effect import `import '@thestralui/web/reset.css'`. |
-| `@thestralui/button` | `ButtonBehaviorProps` and `useButton` explicitly accept optional `id`, `title`, `aria-label`, `aria-labelledby`, `accessibilityLabel`, and `accessibilityLabelledBy`. |
+| `@thestralui/button` | `ButtonBehaviorProps` and `useButton` explicitly accept optional `id`, `title`, `aria-label`, `aria-labelledby`, `accessibilityLabel`, and `accessibilityLabelledBy`. `ButtonFrame` accepts `variant="soft"` for a full-width frame with a hairline border. |
 | `@thestralui/checkbox-headless` | `useCheckbox` returns `checkboxProps` with optional `accessible` and `aria-required`. |
 | `@thestralui/radio-headless` | `useRadioGroup` can return `aria-required` on the frame. `useRadioGroupItem` accepts and forwards `aria-label`. |
 | `@thestralui/switch-headless` | The native `useSwitch` props include `role` and `aria-checked`. The web props include optional `aria-required`. |
 | `@thestralui/use-keyboard-visible` | `useKeyboardFrame()` returns the native keyboard's end coordinates when available. On web it returns `undefined`. |
+| `@thestralui/themes` | Generated themes expose `border-color-disabled` for disabled borders and outlines. Existing authored themes can omit it. |
 
 ## Component contracts in 4.0.0
 
@@ -28,7 +29,7 @@ below a flexing scroll view to keep it reachable while typing.
 | `@thestralui/radio-group` | `RadioGroup` accepts optional `dir`. Forward `'ltr'` or `'rtl'`, or omit the prop to inherit direction. Derive wrapper props from the current component. |
 | `@thestralui/select` | `SelectValue` and `Select.Value` accept optional `separator`. Omit it for the catalog's multi-selection separator. Derive component statics from this release. The selection-value type still uses its single-value and multiple-value modes. `SelectContextValue` also has optional sheet viewport ID and change callback members. |
 | `@thestralui/ui` | Update exact component and compound-static annotations for the radio, select, and scroll-related re-exports. |
-| `thestralui` | The styled Button adds optional `title`. Its other accessible-name props retain their existing input types. The styled radio frame, Select parts, and scrolling components carry the new underlying contracts. Rebuild typed skins against their current exports. The root, `/web`, `/native`, and `/native-test` also export `MessageProvider` and the `MessageCatalog` type. Import `useMessages` from `@thestralui/core`. |
+| `thestralui` | The styled Button adds optional `title`. Its other accessible-name props retain their existing input types. It accepts `variant="soft"` for a full-width tinted bar. Derive frame props from `typeof ButtonFrame` to include the new variant. Wrappers around `facets.interactive` can read its disabled border and outline styles directly. The styled radio frame, Select parts, and scrolling components carry the new underlying contracts. Rebuild typed skins against their current exports. The root, `/web`, `/native`, and `/native-test` also export `MessageProvider` and the `MessageCatalog` type. Import `useMessages` from `@thestralui/core`. |
 
 ## React Native and scroll handles in 4.0.0
 

@@ -4,6 +4,7 @@ import type { GetProps, ThestralUIComponentPropsBaseBase } from '@thestralui/web
 import type { FunctionComponent, JSX, ReactNode } from 'react';
 export declare const ButtonFrame: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUIElement, import("@thestralui/web").StackNonStyleProps, import("@thestralui/web").StackStyleBase, {
     disabled?: boolean | undefined;
+    variant?: "soft" | undefined;
 }, import("@thestralui/web").StaticConfigPublic>;
 export declare const ButtonText: import("@thestralui/web").ThestralUIComponent<import("@thestralui/web").TamaDefer, import("@thestralui/web").ThestralUITextElement, import("@thestralui/web").TextNonStyleProps, import("@thestralui/web").TextStylePropsBase, {}, import("@thestralui/web").StaticConfigPublic>;
 export type ButtonIconProps = {
@@ -12,7 +13,6 @@ export type ButtonIconProps = {
     scaleIcon?: number;
     size?: number;
 };
-export declare const ButtonIcon: ({ children, color, scaleIcon, size }: ButtonIconProps) => any;
 type ButtonIconInput = JSX.Element | FunctionComponent<{
     color?: any;
     size?: any;
@@ -20,6 +20,10 @@ type ButtonIconInput = JSX.Element | FunctionComponent<{
     color?: any;
     size?: any;
 }) => ReactNode) | null;
+declare function ThemedIcon({ children, color, scaleIcon, size, }: Omit<ButtonIconProps, 'children'> & {
+    children: ReactNode | ButtonIconInput;
+}): any;
+export declare const ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon>;
 /**
  * The props `useButton` reads and replaces. It hands the frame everything else
  * untouched, so this is exactly what its result omits.

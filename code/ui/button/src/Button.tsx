@@ -18,6 +18,13 @@ export const ButtonFrame = styled(View, {
   justifyContent: 'center',
 
   variants: {
+    variant: {
+      soft: {
+        width: '100%',
+        borderWidth: 1,
+        borderStyle: 'solid',
+      },
+    },
     disabled: {
       true: {
         pointerEvents: 'none',
@@ -43,7 +50,18 @@ export type ButtonIconProps = {
   size?: number
 }
 
-export const ButtonIcon = ({ children, color, scaleIcon = 1, size }: ButtonIconProps) => {
+type ButtonIconInput =
+  | JSX.Element
+  | FunctionComponent<{ color?: any; size?: any }>
+  | ((props: { color?: any; size?: any }) => ReactNode)
+  | null
+
+function ThemedIcon({
+  children,
+  color,
+  scaleIcon = 1,
+  size,
+}: Omit<ButtonIconProps, 'children'> & { children: ReactNode | ButtonIconInput }) {
   const getThemedIcon = useGetThemedIcon({
     color,
     size: size === undefined ? undefined : size * scaleIcon,
@@ -52,11 +70,8 @@ export const ButtonIcon = ({ children, color, scaleIcon = 1, size }: ButtonIconP
   return getThemedIcon(children)
 }
 
-type ButtonIconInput =
-  | JSX.Element
-  | FunctionComponent<{ color?: any; size?: any }>
-  | ((props: { color?: any; size?: any }) => ReactNode)
-  | null
+export const ButtonIcon: (props: ButtonIconProps) => ReturnType<typeof ThemedIcon> =
+  ThemedIcon
 
 /**
  * The props `useButton` reads and replaces. It hands the frame everything else
@@ -186,22 +201,23 @@ export function useButton<Props extends ButtonBehaviorProps>(
     iconAfter,
     iconSize,
     render,
-    scaleIcon = 1,
+    scaleIcon,
     ...frameProps
   } = buttonProps
   const { noTextWrap, textProps, ...textStyleProps } = wrappedTextProps
 
   useIconNameWarning(propsIn, isNested)
 
-  const resolvedIconSize = iconSize ?? iconSizeOption
-  const getThemedIcon = useGetThemedIcon({
-    color: iconColor,
-    size: resolvedIconSize === undefined ? undefined : resolvedIconSize * scaleIcon,
-  })
-  const [themedIcon, themedIconAfter] = [icon, iconAfter].map((item) => {
-    return item ? getThemedIcon(item) : null
-  })
-
+  const renderIcon = (child: ButtonIconInput | undefined) =>
+    child && (
+      <ThemedIcon
+        color={iconColor}
+        size={iconSize ?? iconSizeOption}
+        scaleIcon={scaleIcon}
+      >
+        {child}
+      </ThemedIcon>
+    )
   // adjacent text children join into one Text: `<Button>hi {name}</Button>` is
   // two children, and wrapping them separately lays them out with a gap,
   // ellipsizes per fragment, reads as fragments to assistive tech, and throws
@@ -212,9 +228,30 @@ export function useButton<Props extends ButtonBehaviorProps>(
     { ...textPropsOption, ...textStyleProps }
   )
 
-  const resolvedRender =
-    render ??
-    (isNested ? 'span' : disabled ? <button type="button" disabled /> : undefined)
+  // Nested buttons act as presentation parts. Clear activation handlers and use
+  // a span so the enclosing button keeps its single focus stop.
+  const interactionProps = isNested
+    ? {
+        role: 'none',
+        tabIndex: -1,
+        'aria-disabled': undefined,
+        disabled: undefined,
+        onPress: undefined,
+        onPressIn: undefined,
+        onPressOut: undefined,
+        onLongPress: undefined,
+        onClick: undefined,
+        onKeyDown: undefined,
+        onKeyUp: undefined,
+        render: render ?? ('span' as const),
+      }
+    : disabled
+      ? {
+          disabled: true,
+          tabIndex: -1,
+          render: render ?? <button type="button" disabled />,
+        }
+      : render != null && { render }
 
   const resolvedProps = {
     ...(process.env.THESTRALUI_TARGET === 'native' &&
@@ -222,34 +259,12 @@ export function useButton<Props extends ButtonBehaviorProps>(
       !isNested && { accessible: true }),
     ...frameProps,
     'aria-disabled': !!disabled,
-    ...(disabled && {
-      disabled: true,
-      tabIndex: -1,
-    }),
-    ...(resolvedRender === undefined ? null : { render: resolvedRender }),
-    ...(isNested && {
-      // a nested Button is a presentation part, not a control: strip the
-      // interactive semantics so we never place a focusable role=button (with
-      // its own press/keyboard handlers) inside the outer native <button>. that
-      // nesting is invalid html, adds an extra focus stop, and bubbles
-      // activation to the outer control. resolvedRender already makes it a span.
-      role: 'none',
-      tabIndex: -1,
-      'aria-disabled': undefined,
-      disabled: undefined,
-      onPress: undefined,
-      onPressIn: undefined,
-      onPressOut: undefined,
-      onLongPress: undefined,
-      onClick: undefined,
-      onKeyDown: undefined,
-      onKeyUp: undefined,
-    }),
+    ...interactionProps,
     children: (
       <ButtonNestingContext.Provider value={true}>
-        {themedIcon}
+        {renderIcon(icon)}
         {wrappedChildren}
-        {themedIconAfter}
+        {renderIcon(iconAfter)}
       </ButtonNestingContext.Provider>
     ),
   }

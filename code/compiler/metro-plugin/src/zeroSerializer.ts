@@ -72,6 +72,12 @@ export function applyMetroZeroRuntime(
 
       const finalized = finalizeMetroZero({
         controller: zero,
+        islandModules: zero.islandBuild
+          ? [
+              ...graph.dependencies.keys(),
+              ...preModules.map((entry: { path: string }) => entry.path),
+            ]
+          : [],
         bundleCode: typeof output === 'string' ? output : '',
       })
 

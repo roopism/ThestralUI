@@ -1,12 +1,12 @@
 import { type ButtonIconProps as ButtonBehaviorIconProps } from '@thestralui/button';
 import { type ComponentSize, type GetProps, type ThemeProps } from '@thestralui/core';
-import React from 'react';
+import type React from 'react';
 export type ButtonSize = ComponentSize | boolean;
 export declare const ButtonFrame: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUIElement, import("@thestralui/core").StackNonStyleProps, import("@thestralui/core").StackStyleBase, {
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, import("@thestralui/core").StaticConfigPublic>;
 export declare const ButtonText: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, import("@thestralui/core").TextNonStyleProps, import("@thestralui/core").TextStylePropsBase, {
     size?: ButtonSize | undefined;
@@ -95,7 +95,7 @@ declare const ButtonComponent: import("@thestralui/core").ThestralUIComponent<im
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, "maxFontSizeMultiplier" | "noTextWrap" | "size" | "textProps" | "theme" | ("color" | "ellipsis" | "font" | "fontFamily" | "fontSize" | "fontStyle" | "fontVariant" | "fontWeight" | "letterSpacing" | "lineHeight" | "numberOfLines" | "textAlign" | "textDecoration" | "textDecorationColor" | "textDecorationDistance" | "textDecorationLine" | "textDecorationStyle" | "textOverflow" | "textShadow" | "textShadowColor" | "textShadowOffset" | "textShadowRadius" | "textTransform" | "userSelect" | "verticalAlign" | "whiteSpace" | "wordWrap" | "writingDirection") | keyof {
     children?: React.ReactNode;
     disabled?: boolean;
@@ -216,7 +216,7 @@ export declare const Button: import("@thestralui/core").Combined<import("@thestr
     circular?: boolean | undefined;
     disabled?: boolean | undefined;
     size?: ButtonSize | undefined;
-    variant?: "outlined" | "quiet" | undefined;
+    variant?: "outlined" | "quiet" | "soft" | undefined;
 }, "maxFontSizeMultiplier" | "noTextWrap" | "size" | "textProps" | "theme" | ("color" | "ellipsis" | "font" | "fontFamily" | "fontSize" | "fontStyle" | "fontVariant" | "fontWeight" | "letterSpacing" | "lineHeight" | "numberOfLines" | "textAlign" | "textDecoration" | "textDecorationColor" | "textDecorationDistance" | "textDecorationLine" | "textDecorationStyle" | "textOverflow" | "textShadow" | "textShadowColor" | "textShadowOffset" | "textShadowRadius" | "textTransform" | "userSelect" | "verticalAlign" | "whiteSpace" | "wordWrap" | "writingDirection") | keyof {
     children?: React.ReactNode;
     disabled?: boolean;
@@ -258,7 +258,7 @@ export declare const Button: import("@thestralui/core").Combined<import("@thestr
         circular?: boolean | undefined;
         disabled?: boolean | undefined;
         size?: ButtonSize | undefined;
-        variant?: "outlined" | "quiet" | undefined;
+        variant?: "outlined" | "quiet" | "soft" | undefined;
     }, import("@thestralui/core").StaticConfigPublic>;
     Icon: typeof ButtonIcon;
     Text: import("@thestralui/core").ThestralUIComponent<import("@thestralui/core").TamaDefer, import("@thestralui/core").ThestralUITextElement, import("@thestralui/core").TextNonStyleProps, import("@thestralui/core").TextStylePropsBase, {

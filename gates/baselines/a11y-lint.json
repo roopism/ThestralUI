@@ -1185,7 +1185,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "f8197a7a0ce7fc5e3746a50bff50397845d09b1bddaf8289e1677beaad554707",
+      "fingerprint": "6607e42a44827bf45b7be74ce9de28df169f31f33fbc913987ffa88348ae9889",
       "path": "code/ui/button/src/Button.tsx",
       "rule": "jsx-a11y/control-has-associated-label",
       "owner": "thestral-ui",

@@ -10,6 +10,7 @@ export const manifest = {
     'background-press',
     'color',
     'border-color',
+    'border-color-disabled',
     'border-color-hover',
     'border-color-press',
     'outline-color',

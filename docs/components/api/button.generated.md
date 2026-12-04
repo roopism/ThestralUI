@@ -7,6 +7,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | Property | Type |
 | --- | --- |
 | `disabled?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
+| `variant?` | `FlatStyleValue<"soft"> \| undefined` |
 | Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
 
 ## `@thestralui/button:ButtonIcon`, `@thestralui/ui:ButtonIcon`, `thestralui:Button.Icon`, `thestralui:ButtonIcon`
@@ -69,7 +70,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `title?` | `string \| undefined` |
 | `type?` | `"button" \| "reset" \| "submit" \| undefined` |
 | `value?` | `string \| number \| readonly string[] \| undefined` |
-| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| undefined>> \| undefined` |
+| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| "soft" \| undefined>> \| undefined` |
 | `writingDirection?` | `FlatStyleValue<"ltr" \| "rtl" \| "unset" \| "auto" \| undefined>` |
 | Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
 
@@ -82,7 +83,7 @@ Inherits [thestralui:View](base-view.generated.md).
 | `circular?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
 | `disabled?` | `FlatStyleValue<NonNullable<boolean \| undefined>> \| undefined` |
 | `size?` | `FlatStyleValue<NonNullable<ButtonSize \| undefined>> \| undefined` |
-| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| undefined>> \| undefined` |
+| `variant?` | `FlatStyleValue<NonNullable<"outlined" \| "quiet" \| "soft" \| undefined>> \| undefined` |
 | Excluded inherited properties | `download`, `onLayout`, `onMoveShouldSetResponder`, `onMoveShouldSetResponderCapture`, `onResponderEnd`, `onResponderGrant`, `onResponderMove`, `onResponderReject`, `onResponderRelease`, `onResponderStart`, `onResponderTerminate`, `onResponderTerminationRequest`, `onScrollShouldSetResponder`, `onScrollShouldSetResponderCapture`, `onSelectionChangeShouldSetResponder`, `onSelectionChangeShouldSetResponderCapture`, `onStartShouldSetResponder`, `onStartShouldSetResponderCapture`, `rel` |
 
 ## `thestralui:Button.Text`, `thestralui:ButtonText`

@@ -15,6 +15,11 @@ describe('v6 config', () => {
     const created = createThestralUI(defaultConfig)
     expect(created.themes.light.background).toBeTruthy()
     expect(created.themes.dark.background).toBeTruthy()
+    for (const scheme of ['light', 'dark'] as const) {
+      expect(created.themes[scheme]['border-color-disabled'].val).toBe(
+        themes[scheme]['border-color-disabled']
+      )
+    }
     expect(created.tokensParsed.color['brand-600']).toBeTruthy()
     expect(created.tokensParsed.space['4']).toBeTruthy()
     expect(created.tokensParsed.space['0.5']).toBeTruthy()
