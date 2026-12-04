@@ -148,7 +148,6 @@ const SelectNative = styled(SizableText, {
   borderColor: 'border-color',
   borderWidth: 1,
   color: 'color',
-  outlineWidth: 0,
   userSelect: 'none',
   backgroundImage: `${nativeChevronStroke(45)}, ${nativeChevronStroke(-45)}`,
   backgroundRepeat: 'no-repeat',

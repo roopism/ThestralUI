@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Input, ScrollView, Text, View, YStack } from 'thestralui'
 
 type Observations = Record<string, boolean | string | number>
@@ -74,16 +74,13 @@ export function DOMNodeAPIs() {
     nodes.current[name] = node as HTMLElement
   }
   const [results, setResults] = useState<Observations>({})
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const { parent, first, second, label, input, scroll } = nodes.current
-      setResults(
-        parent && first && second && label && input && scroll
-          ? inspect(parent, first, second, label, input)
-          : { error: 'refs not attached' }
-      )
-    })
-    return () => cancelAnimationFrame(frame)
+  useLayoutEffect(() => {
+    const { parent, first, second, label, input, scroll } = nodes.current
+    setResults(
+      parent && first && second && label && input && scroll
+        ? inspect(parent, first, second, label, input)
+        : { error: 'refs not attached' }
+    )
   }, [])
   return (
     <YStack gap="2" padding="2">

@@ -27,12 +27,7 @@ h6 {
   padding: 0;
 }
 
-li,
-select,
-input,
-button,
-[role='slider'],
-[role='listbox'] {
+:where(li, select, input, button, [role='slider'], [role='listbox']) {
   outline: none;
 }
 
@@ -43,6 +38,10 @@ button,
 :where(p, input, textarea, button, ul, ol, li, pre, dialog) {
   all: unset;
   box-sizing: border-box;
+}
+
+:where(:focus-visible) {
+  outline: revert;
 }
 
 /* `all: unset` above also unsets display, and this rule and the design
