@@ -10,6 +10,10 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: gates-w10-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   gates:
     if: ${{ !inputs.devices_only }}
@@ -18,7 +22,7 @@ jobs:
       script: gates:w10:web
 
   ios:
-    runs-on: macos-26
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON || '"macos-26"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -27,14 +31,20 @@ jobs:
       - name: Prepare the simulator app
         working-directory: code/test-app
         run: |
-          brew tap wix/brew
-          brew install applesimutils
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && ! command -v applesimutils >/dev/null; then
+            brew install wix/brew/applesimutils
+          fi
+          command -v applesimutils
           bunx detox build-framework-cache
           bunx expo prebuild --platform ios --no-install
           bun run pod
-          udid=$(xcrun simctl list devices available -j | node -e 'let devices = JSON.parse(require("node:fs").readFileSync(0)).devices; let iphone = Object.values(devices).flat().find(device => device.name.startsWith("iPhone") && device.isAvailable); if (!iphone) throw Error("No available iPhone simulator"); console.log(iphone.udid)')
-          xcrun simctl bootstatus "$udid" -b
+          profile=$(xcrun simctl list devices available -j | jq -er 'first(.devices | to_entries[] | .key as $runtime | .value[] | select(.isAvailable and (.deviceTypeIdentifier | contains(".iPhone-"))) | [$runtime, .deviceTypeIdentifier] | @tsv)')
+          IFS=$'\t' read -r runtime device_type <<< "$profile"
+          udid=$(xcrun simctl create "W10-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$device_type" "$runtime")
           echo "DETOX_DEVICE_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$udid" -b
+          port=$(node -e 'require("node:net").createServer().listen(0, "127.0.0.1", function () { console.log(this.address().port); this.close() })')
+          echo "DETOX_METRO_PORT=$port" >> "$GITHUB_ENV"
       - run: bun run gates:touch-target-device-ios
         env:
           W10_DEVICE_EXPORT_DIR: ${{ runner.temp }}/w10
@@ -44,9 +54,12 @@ jobs:
           name: w10-targets-${{ github.run_attempt }}-ios
           path: ${{ runner.temp }}/w10/touch-target-ios.json
           if-no-files-found: error
+      - name: Remove the test simulator
+        if: always() && env.DETOX_DEVICE_UDID != ''
+        run: xcrun simctl delete "$DETOX_DEVICE_UDID"
 
   android:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON && vars.ANDROID_KVM_RUNS_ON || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -65,7 +78,10 @@ jobs:
           bunx expo prebuild --platform android --no-install
           bash scripts/prepare-detox-android.sh
           bun run detox:build:android
-          sudo chmod 666 /dev/kvm
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
+            sudo chmod 666 /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
       - uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a
         with:
           api-level: 31

@@ -322,7 +322,11 @@ async function measure() {
   }
 }
 try {
-  process.stdout.write(JSON.stringify(await measure()) + '\n')
+  const result = JSON.stringify(await measure()) + '\n'
+  // Gate self-tests run this worker against temporary package trees.
+  if (process.env.W08_SIZE_REPORT && root === resolve(import.meta.dirname, '../..'))
+    writeFileSync(process.env.W08_SIZE_REPORT, result)
+  process.stdout.write(result)
 } finally {
   rmSync(stage, { recursive: true, force: true })
 }

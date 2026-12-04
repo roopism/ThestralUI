@@ -9,10 +9,14 @@ permissions:
 env:
   test_container_app_path: code/test-app-go
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Run Maestro Tests (${{ matrix.ios_device.slug }}, exports=${{ matrix.package-exports }})
-    runs-on: macos-14
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON && vars.XCODE_16_2_RUNS_ON || '"macos-15"') }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -35,16 +39,18 @@ jobs:
           fetch-depth: 1
 
       - name: Set Xcode version
-        run: sudo xcode-select -s /Applications/Xcode_16.2.app
+        run: |
+          developer_dir="/Applications/Xcode_16.2.app/Contents/Developer"
+          DEVELOPER_DIR="$developer_dir" xcodebuild -version
+          echo "DEVELOPER_DIR=$developer_dir" >> "$GITHUB_ENV"
 
       - name: Install Maestro
         env:
           MAESTRO_VERSION: cli-2.3.0
         run: |
-          curl -fsSL "https://github.com/mobile-dev-inc/maestro/releases/download/${MAESTRO_VERSION}/maestro.zip" -o maestro.zip
-          unzip -q maestro.zip
-          mv maestro "$HOME/.maestro"
-          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+          curl -fsSL "https://github.com/mobile-dev-inc/maestro/releases/download/${MAESTRO_VERSION}/maestro.zip" -o "$RUNNER_TEMP/maestro.zip"
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
 
       - name: Install Dependencies
         uses: ./.github/actions/install
@@ -52,25 +58,17 @@ jobs:
       - name: Boot iOS Simulator
         working-directory: ${{ github.workspace }}
         run: |
-          xcrun simctl shutdown all 2>/dev/null || true
-          sleep 1
-
           DEVICE_NAME="${{ matrix.ios_device.name }}"
-          DEVICE_ID=$(xcrun simctl list devices available -j | jq -r --arg name "$DEVICE_NAME" '.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name == $name) | .udid' | head -1)
-          if [ -z "$DEVICE_ID" ]; then
-            echo "::error::$DEVICE_NAME simulator not found"
-            xcrun simctl list devices available
-            exit 1
-          fi
-          echo "Booting simulator: $DEVICE_NAME ($DEVICE_ID)"
-          xcrun simctl boot "$DEVICE_ID" || true
-          xcrun simctl bootstatus "$DEVICE_ID" -b
+          device_type="com.apple.CoreSimulator.SimDeviceType.${DEVICE_NAME// /-}"
+          runtime=$(xcrun simctl list devices available -j | jq -er --arg type "$device_type" 'first(.devices | to_entries[] | select(any(.value[]; .isAvailable and .deviceTypeIdentifier == $type)) | .key)')
+          DEVICE_ID=$(xcrun simctl create "$DEVICE_NAME CI" "$device_type" "$runtime")
           echo "SIM_DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$DEVICE_ID" -b
           echo "MAESTRO_DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
 
           echo "Waiting for simulator to be fully ready for Maestro..."
           for i in {1..30}; do
-            if $HOME/.maestro/bin/maestro --device "$DEVICE_ID" test --help > /dev/null 2>&1; then
+            if maestro --device "$DEVICE_ID" test --help > /dev/null 2>&1; then
               echo "Maestro can communicate with device"
               break
             fi
@@ -144,3 +142,7 @@ jobs:
           name: maestro-artifacts-${{ matrix.ios_device.slug }}-exports-${{ matrix.package-exports }}
           path: |
             ~/.maestro/tests/**/*
+
+      - name: Remove the test simulator
+        if: always() && env.SIM_DEVICE_ID != ''
+        run: xcrun simctl delete "$SIM_DEVICE_ID"
