@@ -158,7 +158,9 @@ const RovingFocusGroupImpl = createRefComponent<
                 Boolean
               ) as typeof items
               const candidateNodes = candidateItems.map((item) => item.ref.current!)
-              focusFirst(candidateNodes, { focusVisible: false })
+              focusFirst(candidateNodes, {
+                focusVisible: event.currentTarget.matches(':focus-visible'),
+              })
             }
           }
 

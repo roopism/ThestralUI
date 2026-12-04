@@ -21,6 +21,7 @@ test('each roving group is a single stop in the tab order', async ({ page }) => 
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Tab')
     seen.push(await focused(page))
+    await expect(page.locator(':focus-visible')).toBeFocused()
   }
 
   // one stop per group, in document order. the tabpanel is its own stop, which
