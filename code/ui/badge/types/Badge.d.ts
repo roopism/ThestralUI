@@ -23,6 +23,8 @@ declare const sizes: {
 type BadgeContentProps = {
     size?: keyof typeof sizes;
     count?: number;
+    /** Visible label for counts above 99. The exact count supplies the default accessible name. */
+    overflowLabel?: string;
     dot?: boolean;
 };
 export type BadgeProps = GetProps<typeof BadgeFrame> & BadgeContentProps;

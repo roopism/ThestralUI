@@ -39,6 +39,25 @@ test('updates the visible count at the overflow boundary and exposes the exact c
   expect(region).toHaveTextContent(/^99\+$/)
 })
 
+test('localizes the overflow label and keeps the exact count accessible', () => {
+  const view = render(
+    provider(
+      <>
+        <Badge count={100} />
+        <Badge count={99} overflowLabel="Plus de 99" />
+        <Badge count={125} overflowLabel="Plus de 99" />
+        <Badge count={126} overflowLabel="Plus de 99" aria-label="126 messages non lus" />
+      </>
+    )
+  )
+  expect(view.getByRole('status', { name: '100' })).toHaveTextContent(/^99\+$/)
+  expect(view.getByRole('status', { name: '99' })).toHaveTextContent(/^99$/)
+  expect(view.getByRole('status', { name: '125' })).toHaveTextContent(/^Plus de 99$/)
+  expect(view.getByRole('status', { name: '126 messages non lus' })).toHaveTextContent(
+    /^Plus de 99$/
+  )
+})
+
 test('hides decorative dots and announces dots with direct or external names', () => {
   const view = render(
     provider(

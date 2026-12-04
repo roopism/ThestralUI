@@ -6,6 +6,7 @@ import {
   View,
   type GetProps,
 } from '@thestralui/core'
+import english from './messages/en'
 
 const BadgeFrame = styled(View, {
   displayName: 'Badge',
@@ -55,6 +56,8 @@ const sizes = {
 type BadgeContentProps = {
   size?: keyof typeof sizes
   count?: number
+  /** Visible label for counts above 99. The exact count supplies the default accessible name. */
+  overflowLabel?: string
   dot?: boolean
 }
 
@@ -67,6 +70,7 @@ export const Badge = createStyledHOC(
       variant = 'solid',
       size = 'medium',
       count,
+      overflowLabel = english['badge.overflow'],
       dot = false,
       children,
       'aria-label': ariaLabel,
@@ -85,7 +89,7 @@ export const Badge = createStyledHOC(
     const labelledBy = ariaLabelledBy ?? accessibilityLabelledBy
     const decorative = dot && !label && !labelledBy?.length
     const live = !decorative && (dot || count != null)
-    const content = count == null ? children : count > 99 ? '99+' : count
+    const content = count == null ? children : count > 99 ? overflowLabel : count
 
     return (
       <BadgeFrame

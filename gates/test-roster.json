@@ -10838,6 +10838,7 @@
       ],
       "code/ui/components-test/Badge.web.test.tsx": [
         "hides decorative dots and announces dots with direct or external names",
+        "localizes the overflow label and keeps the exact count accessible",
         "pins overlays to the logical start and end edges",
         "updates the visible count at the overflow boundary and exposes the exact count"
       ],

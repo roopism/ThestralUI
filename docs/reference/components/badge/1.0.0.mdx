@@ -36,6 +36,22 @@ export function ReviewLabel() {
 }
 ```
 
+## Translate the overflow label
+
+Counts above 99 display `99+` by default. Pass your translation to
+`overflowLabel` to customize the visible text. This example shows “Plus de 99”
+and exposes “120 messages non lus” to screen readers.
+
+```tsx
+import { Badge } from '@thestralui/badge'
+
+export function UnreadMessages() {
+  return (
+    <Badge count={120} overflowLabel="Plus de 99" aria-label="120 messages non lus" />
+  )
+}
+```
+
 ## Place a dot on an Avatar
 
 Give the wrapper relative positioning and place Badge next to the Avatar inside
@@ -67,7 +83,8 @@ export function PresenceAvatar() {
 | `variant` | `solid`, `soft`, `outline` | Defaults to `solid`. Choose a filled, muted or outlined surface. |
 | `size` | `small`, `medium`, `large` | Defaults to `medium`. Sizes the label and its frame, or the diameter of a dot. |
 | `children` | Text | Supplies the visible label. |
-| `count` | Number | Replaces the label with a count. Values over 99 display as `99+`. |
+| `count` | Number | Replaces the label with a count. Values over 99 display the overflow label. |
+| `overflowLabel` | String | Complete visible text for counts above 99. Defaults to `99+`. Assistive technology still receives the exact count. |
 | `dot` | Boolean | Draws a dot in place of the count or label. |
 | `placement` | `top-start`, `top-end` | Anchors the badge to a logical corner of its positioned ancestor. Omit it to keep the badge in the flow. |
 

@@ -53,6 +53,7 @@ test('exposes the full native count and distinguishes named and decorative dots'
   await renderBadges(
     <>
       <Badge testID="count" count={124} />
+      <Badge testID="localized-count" count={125} overflowLabel="Plus de 99" />
       <Badge testID="named-count" count={0} accessibilityLabel="No unread messages" />
       <Badge testID="dot" dot count={8}>
         Draft
@@ -69,6 +70,8 @@ test('exposes the full native count and distinguishes named and decorative dots'
     accessibilityLiveRegion: 'polite',
   })
   expect(label('count').children).toEqual(['99+'])
+  expect(host('localized-count').props.accessibilityLabel).toBe('125')
+  expect(label('localized-count').children).toEqual(['Plus de 99'])
   expect(host('named-count').props.accessibilityLabel).toBe('No unread messages')
   expect(label('named-count').children).toEqual(['0'])
   expect(host('dot').props).toMatchObject({
