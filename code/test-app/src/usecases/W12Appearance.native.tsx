@@ -3,13 +3,15 @@ import {
   ScrollView,
   Text,
   TextInput,
+  type TextProps,
   useColorScheme,
   useWindowDimensions,
 } from 'react-native'
-import { Button, YStack } from 'thestralui'
+import { Button, ListItem, YStack } from 'thestralui'
 
 export const workspaceDescription =
   'International product design and accessible mobile engineering working group'
+const tripTitle = 'Review the trip plan with your team'
 
 export function W12Field() {
   return (
@@ -29,6 +31,16 @@ export function W12Appearance() {
   const { fontScale } = useWindowDimensions()
   const [complete, setComplete] = useState(false)
   const [lines, setLines] = useState('')
+  const [wrappedTitle, setWrappedTitle] = useState(false)
+  const [edited, setEdited] = useState(false)
+  const titleProps: Pick<TextProps, 'testID' | 'onTextLayout'> = {
+    testID: wrappedTitle ? 'w12-trip-wrapped' : 'w12-trip-title',
+    onTextLayout: ({ nativeEvent: { lines } }) => {
+      setWrappedTitle(
+        lines.length > 1 && lines.map((line) => line.text.trim()).join(' ') === tripTitle
+      )
+    },
+  }
   return (
     <ScrollView testID="w12-journey-scroll" contentContainerStyle={{ padding: 24 }}>
       <YStack gap="4">
@@ -56,6 +68,17 @@ export function W12Appearance() {
           Confirm
         </Button>
         {complete && <Text testID="w12-confirmed">Confirmed</Text>}
+        <ListItem
+          testID="w12-trip"
+          title={tripTitle}
+          textProps={titleProps}
+          iconAfter={
+            <Button testID="w12-trip-action" size="sm" onPress={() => setEdited(true)}>
+              Edit
+            </Button>
+          }
+        />
+        {edited && <Text testID="w12-trip-edited">Trip edited</Text>}
       </YStack>
     </ScrollView>
   )

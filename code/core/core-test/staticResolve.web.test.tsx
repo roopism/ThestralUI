@@ -51,6 +51,23 @@ describe('static-resolve entry', () => {
     expect(hasBgRule).toBe(true)
   })
 
+  test('keeps live text size in the runtime and extracts an explicit line limit', () => {
+    const label: StaticResolveElementPlan = {
+      id: 'trip-label',
+      props: {},
+      staticConfig: {
+        isText: true,
+        resolvers: [
+          (props, env) => ({
+            whiteSpace: props.numberOfLines === 1 || !env.largeText ? 'nowrap' : 'normal',
+          }),
+        ],
+      },
+    }
+    expect(resolveStaticElement(label).ok).toBe(false)
+    expect(resolveStaticElement({ ...label, props: { numberOfLines: 1 } }).ok).toBe(true)
+  })
+
   test('resolves theme tokens for web element', () => {
     const element: StaticResolveElementPlan = {
       id: 'elem-tokens',

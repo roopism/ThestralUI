@@ -1,3 +1,4 @@
+import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import { getThemedIconSize, useGetThemedIcon } from '@thestralui/helpers-thestralui'
 import { YStack } from '@thestralui/stacks'
 import type { TextParentStyles } from '@thestralui/text'
@@ -54,7 +55,9 @@ export const ListItemFrame = styled(View, {
       },
     },
   } as const,
-})
+}).resolve((_, { largeText }) =>
+  largeText ? { flexDirection: 'column', alignItems: 'stretch' } : undefined
+)
 
 export const ListItemText = styled(SizableText, {
   context: ListItemContext,
@@ -62,9 +65,8 @@ export const ListItemText = styled(SizableText, {
   size: true,
   flexGrow: 1,
   flexShrink: 1,
-  ellipsis: true,
   cursor: 'inherit',
-})
+}).resolve(labelTruncation)
 
 export const ListItemSubtitle = styled(ListItemText, {
   context: ListItemContext,
@@ -180,7 +182,7 @@ export function useListItem<Props extends ListItemBehaviorProps>(
         <>
           {icon ? getThemedIcon(icon) : null}
           {title || subTitle ? (
-            <YStack flex={1}>
+            <YStack flexGrow={1} flexShrink={1} minWidth={0}>
               {typeof title === 'string' ? (
                 <ListItemTitle {...textStyleProps} {...textProps}>
                   {title}

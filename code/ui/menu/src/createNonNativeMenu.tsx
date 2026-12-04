@@ -75,6 +75,10 @@ type MenuTriggerGroupProps = ViewProps & { dir?: Direction }
 
 const TriggerGroupContext = React.createContext<TriggerGroupContextValue | null>(null)
 
+const MenuBarFrame = View.resolve((_, { largeText }) => ({
+  flexWrap: largeText ? 'wrap' : 'nowrap',
+}))
+
 const MenuTriggerGroup = createStyledHOC(
   View,
   ({ children, dir = 'ltr', ...props }: MenuTriggerGroupProps, forwardedRef) => {
@@ -131,7 +135,6 @@ const MenuTriggerGroup = createStyledHOC(
         requestAnimationFrame(() => next.focusContent())
       }
     })
-    const onFocus = useEvent((id: string) => setTabStopId(id))
     const value = React.useMemo(
       () => ({
         dir,
@@ -142,13 +145,13 @@ const MenuTriggerGroup = createStyledHOC(
         isActive,
         contains,
         move,
-        onFocus,
+        onFocus: setTabStopId,
       }),
-      [dir, tabStopId, register, activate, isOpen, isActive, contains, move, onFocus]
+      [dir, tabStopId, register, activate, isOpen, isActive, contains, move]
     )
     return (
       <TriggerGroupContext.Provider value={value}>
-        <View
+        <MenuBarFrame
           flexDirection="row"
           role="menubar"
           {...props}
@@ -156,7 +159,7 @@ const MenuTriggerGroup = createStyledHOC(
           ref={forwardedRef}
         >
           {children}
-        </View>
+        </MenuBarFrame>
       </TriggerGroupContext.Provider>
     )
   }
@@ -176,18 +179,19 @@ type MenuContextValue = {
     id: string,
     setOpen: MenuTriggerStateSetter,
     group: TriggerGroupContextValue | null
-  ): void
-  unregisterTrigger(id: string): void
+  ): () => void
   activeTriggerIdRef: React.RefObject<string | null>
   activeGroupRef: React.RefObject<TriggerGroupContextValue | null>
 }
 
 function useMenuTriggerSetup(open: boolean) {
-  const triggerStateSettersRef = React.useRef(new Map<string, MenuTriggerStateSetter>())
-  const activeTriggerIdRef = React.useRef<string | null>(null)
-  const triggerGroupsRef = React.useRef(
-    new Map<string, TriggerGroupContextValue | null>()
+  const triggers = React.useRef(
+    new Map<
+      string,
+      { setOpen: MenuTriggerStateSetter; group: TriggerGroupContextValue | null }
+    >()
   )
+  const activeTriggerIdRef = React.useRef<string | null>(null)
   const activeGroupRef = React.useRef<TriggerGroupContextValue | null>(null)
   const [activeGroup, setActiveGroup] = React.useState<TriggerGroupContextValue | null>(
     null
@@ -197,14 +201,13 @@ function useMenuTriggerSetup(open: boolean) {
     const prevId = activeTriggerIdRef.current
     if (prevId === id) return
     if (prevId) {
-      triggerStateSettersRef.current.get(prevId)?.(false)
+      triggers.current.get(prevId)?.setOpen(false)
     }
     activeTriggerIdRef.current = id
-    activeGroupRef.current = id ? (triggerGroupsRef.current.get(id) ?? null) : null
+    const next = id ? triggers.current.get(id) : undefined
+    activeGroupRef.current = next?.group ?? null
     setActiveGroup(activeGroupRef.current)
-    if (id && open) {
-      triggerStateSettersRef.current.get(id)?.(true)
-    }
+    if (open) next?.setOpen(true)
   })
 
   const registerTrigger = useEvent(
@@ -213,21 +216,14 @@ function useMenuTriggerSetup(open: boolean) {
       setOpenState: MenuTriggerStateSetter,
       group: TriggerGroupContextValue | null
     ) => {
-      triggerGroupsRef.current.set(id, group)
-      triggerStateSettersRef.current.set(id, setOpenState)
+      triggers.current.set(id, { setOpen: setOpenState, group })
       setOpenState(activeTriggerIdRef.current === id && open)
+      return () => {
+        triggers.current.delete(id)
+        if (activeTriggerIdRef.current === id) setActiveTrigger(null)
+      }
     }
   )
-
-  const unregisterTrigger = useEvent((id: string) => {
-    triggerStateSettersRef.current.delete(id)
-    triggerGroupsRef.current.delete(id)
-    if (activeTriggerIdRef.current === id) {
-      activeTriggerIdRef.current = null
-      activeGroupRef.current = null
-      setActiveGroup(null)
-    }
-  })
 
   React.useEffect(() => {
     if (!open) {
@@ -236,14 +232,13 @@ function useMenuTriggerSetup(open: boolean) {
     }
     const activeId = activeTriggerIdRef.current
     if (activeId) {
-      triggerStateSettersRef.current.get(activeId)?.(true)
+      triggers.current.get(activeId)?.setOpen(true)
     }
   }, [open, setActiveTrigger])
 
   return {
     setActiveTrigger,
     registerTrigger,
-    unregisterTrigger,
     activeTriggerIdRef,
     activeGroupRef,
     activeGroup,
@@ -348,6 +343,16 @@ type MenuScrollViewProps = ScrollViewProps
 
 /* -----------------------------------------------------------------------------------------------*/
 
+const menuContentVariables = {
+  '--thestralui-menu-content-transform-origin':
+    'var(--thestralui-popper-transform-origin)',
+  '--thestralui-menu-content-available-width': 'var(--thestralui-popper-available-width)',
+  '--thestralui-menu-content-available-height':
+    'var(--thestralui-popper-available-height)',
+  '--thestralui-menu-trigger-width': 'var(--thestralui-popper-anchor-width)',
+  '--thestralui-menu-trigger-height': 'var(--thestralui-popper-anchor-height)',
+} as React.CSSProperties
+
 export function createNonNativeMenu() {
   const { Menu } = createBaseMenu()
 
@@ -380,14 +385,7 @@ export function createNonNativeMenu() {
     })
     const openRef = React.useRef(open)
     openRef.current = open
-    const {
-      setActiveTrigger,
-      registerTrigger,
-      unregisterTrigger,
-      activeTriggerIdRef,
-      activeGroupRef,
-      activeGroup,
-    } = useMenuTriggerSetup(open)
+    const { activeGroup, ...triggers } = useMenuTriggerSetup(open)
     const effectiveModal = outerGroup || activeGroup ? false : modal
 
     return (
@@ -397,20 +395,13 @@ export function createNonNativeMenu() {
         triggerRef={triggerRef}
         contentId={useId()}
         openRef={openRef}
-        onOpenChange={React.useCallback(
-          (nextOpen: boolean) => setOpen(nextOpen),
-          [setOpen]
-        )}
+        onOpenChange={setOpen}
         onOpenToggle={React.useCallback(
           () => setOpen((prevOpen) => !prevOpen),
           [setOpen]
         )}
         modal={effectiveModal}
-        setActiveTrigger={setActiveTrigger}
-        registerTrigger={registerTrigger}
-        unregisterTrigger={unregisterTrigger}
-        activeTriggerIdRef={activeTriggerIdRef}
-        activeGroupRef={activeGroupRef}
+        {...triggers}
       >
         <Menu
           scope={scope || DROPDOWN_MENU_CONTEXT}
@@ -460,14 +451,17 @@ export function createNonNativeMenu() {
       const [triggerOpen, setTriggerOpen] = React.useState(false)
 
       // extract stable refs so re-registration doesn't happen when context object changes
-      const { registerTrigger, unregisterTrigger } = context
-      React.useEffect(() => {
+      const { registerTrigger } = context
+      const registerWithMenu = useEvent(() =>
         registerTrigger(triggerId, setTriggerOpen, group)
-        return () => unregisterTrigger(triggerId)
-      }, [registerTrigger, unregisterTrigger, triggerId, group?.register])
+      )
+      React.useEffect(
+        () => registerWithMenu(),
+        [registerWithMenu, registerTrigger, triggerId, group?.register]
+      )
 
       // activate this trigger: set popper reference and update shared triggerRef for close-auto-focus
-      const activateSelf = React.useCallback(() => {
+      const activateSelf = useEvent(() => {
         context.setActiveTrigger(triggerId)
         const el = triggerElRef.current
         if (el) {
@@ -478,9 +472,7 @@ export function createNonNativeMenu() {
             requestAnimationFrame(() => popperCtx.update?.())
           }
         }
-      }, [context, triggerId, popperCtx])
-
-      const activate = useEvent(activateSelf)
+      })
       const focusContent = useEvent(() => {
         document
           .getElementById(context.contentId)
@@ -494,7 +486,7 @@ export function createNonNativeMenu() {
           ref: triggerElRef,
           openRef: context.openRef,
           disabled,
-          activate,
+          activate: activateSelf,
           focusContent,
           onOpenChange: context.onOpenChange,
         }
@@ -506,6 +498,12 @@ export function createNonNativeMenu() {
       const openSelf = () => {
         if (group) group.activate(entry.current)
         else activateSelf()
+      }
+
+      const toggleSelf = () => {
+        if (context.openRef.current) context.setActiveTrigger(null)
+        else openSelf()
+        context.onOpenToggle()
       }
 
       const shouldRejectHover = () =>
@@ -585,12 +583,7 @@ export function createNonNativeMenu() {
                       event.ctrlKey === true
                     )
                       return
-                    if (context.openRef.current) {
-                      context.setActiveTrigger(null)
-                    } else {
-                      openSelf()
-                    }
-                    context.onOpenToggle()
+                    toggleSelf()
                     // prevent trigger focusing when opening
                     // this allows the content to be given focus without competition
                     if (!context.openRef.current) event.preventDefault()
@@ -607,12 +600,7 @@ export function createNonNativeMenu() {
                   return
                 }
                 if (['Enter', ' '].includes(event.key)) {
-                  if (context.openRef.current) {
-                    context.setActiveTrigger(null)
-                  } else {
-                    openSelf()
-                  }
-                  context.onOpenToggle()
+                  toggleSelf()
                 }
                 if (event.key === 'ArrowDown') {
                   openSelf()
@@ -731,23 +719,7 @@ export function createNonNativeMenu() {
             if (!context.modal || isRightClick) hasInteractedOutsideRef.current = true
           })}
           style={
-            isWeb
-              ? {
-                  ...(props.style as object),
-                  ...({
-                    '--thestralui-menu-content-transform-origin':
-                      'var(--thestralui-popper-transform-origin)',
-                    '--thestralui-menu-content-available-width':
-                      'var(--thestralui-popper-available-width)',
-                    '--thestralui-menu-content-available-height':
-                      'var(--thestralui-popper-available-height)',
-                    '--thestralui-menu-trigger-width':
-                      'var(--thestralui-popper-anchor-width)',
-                    '--thestralui-menu-trigger-height':
-                      'var(--thestralui-popper-anchor-height)',
-                  } as React.CSSProperties),
-                }
-              : props.style
+            isWeb ? { ...(props.style as object), ...menuContentVariables } : props.style
           }
         />
       )
@@ -800,25 +772,7 @@ export function createNonNativeMenu() {
           scope={scope || DROPDOWN_MENU_CONTEXT}
           {...subContentProps}
           ref={forwardedRef}
-          style={
-            isWeb
-              ? {
-                  ...(props.style as object),
-                  ...({
-                    '--thestralui-menu-content-transform-origin':
-                      'var(--thestralui-popper-transform-origin)',
-                    '--thestralui-menu-content-available-width':
-                      'var(--thestralui-popper-available-width)',
-                    '--thestralui-menu-content-available-height':
-                      'var(--thestralui-popper-available-height)',
-                    '--thestralui-menu-trigger-width':
-                      'var(--thestralui-popper-anchor-width)',
-                    '--thestralui-menu-trigger-height':
-                      'var(--thestralui-popper-anchor-height)',
-                  } as React.CSSProperties),
-                }
-              : null
-          }
+          style={isWeb ? { ...(props.style as object), ...menuContentVariables } : null}
         />
       )
     }
@@ -840,45 +794,28 @@ export function createNonNativeMenu() {
 
   /* -----------------------------------------------------------------------------------------------*/
 
-  // direct pass-through from base menu preserves the wrapped styled components
-  const Group = Menu.Group
-  const Label = Menu.Label
-  const Item = Menu.Item
-  const CheckboxItem = Menu.CheckboxItem
-  const RadioGroup = Menu.RadioGroup
-  const RadioItem = Menu.RadioItem
-  const ItemIndicator = Menu.ItemIndicator
-  const Separator = Menu.Separator
-  const Arrow = Menu.Arrow
-  const SubTrigger = Menu.SubTrigger
-
-  const ItemTitle = Menu.ItemTitle
-  const ItemSubtitle = Menu.ItemSubtitle
-  const ItemImage = Menu.ItemImage
-  const ItemIcon = Menu.ItemIcon
-
   return withStaticProperties(MenuComp, {
     Root: MenuComp,
     Trigger: MenuTrigger,
     TriggerGroup: MenuTriggerGroup,
     Portal: MenuPortal,
     Content: MenuContent,
-    Group,
-    Label,
-    Item,
-    CheckboxItem,
-    RadioGroup,
-    RadioItem,
-    ItemIndicator,
-    Separator,
-    Arrow,
+    Group: Menu.Group,
+    Label: Menu.Label,
+    Item: Menu.Item,
+    CheckboxItem: Menu.CheckboxItem,
+    RadioGroup: Menu.RadioGroup,
+    RadioItem: Menu.RadioItem,
+    ItemIndicator: Menu.ItemIndicator,
+    Separator: Menu.Separator,
+    Arrow: Menu.Arrow,
     Sub: MenuSub,
-    SubTrigger,
+    SubTrigger: Menu.SubTrigger,
     SubContent: MenuSubContent,
-    ItemTitle,
-    ItemSubtitle,
-    ItemImage,
-    ItemIcon,
+    ItemTitle: Menu.ItemTitle,
+    ItemSubtitle: Menu.ItemSubtitle,
+    ItemImage: Menu.ItemImage,
+    ItemIcon: Menu.ItemIcon,
     ScrollView: MenuScrollView,
   })
 }

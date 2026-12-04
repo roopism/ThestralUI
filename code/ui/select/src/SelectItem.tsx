@@ -12,12 +12,12 @@ import type { GetProps } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 import { useSelectItemParentContext } from './context'
-import { getSelectOptionProps, getWebOptionProps } from './selectionController'
-import type {
-  SelectActiveChangeDetails,
-  SelectScopedProps,
-  SelectValueChangeDetails,
-} from './types'
+import {
+  activeChangeDetails,
+  getSelectOptionProps,
+  getWebOptionProps,
+} from './selectionController'
+import type { SelectScopedProps, SelectValueChangeDetails } from './types'
 
 /* -------------------------------------------------------------------------------------------------
  * SelectItem
@@ -189,12 +189,15 @@ export const SelectItem = createStyledHOC(
         if (event.clientX === last.x && event.clientY === last.y) return
         last.x = event.clientX
         last.y = event.clientY
-        setActiveIndex(index, {
-          reason: 'item-hover',
-          event: event.nativeEvent || event,
-          trigger: event.currentTarget,
+        setActiveIndex(
           index,
-        } as SelectActiveChangeDetails)
+          activeChangeDetails(
+            'item-hover',
+            index,
+            event.nativeEvent || event,
+            event.currentTarget
+          )
+        )
         // focus within the same event so the active flip and the focus styles land
         // in one commit. the emitter's rAF focus only lands in that commit where
         // the engine aligns mousemove with the frame (Chromium, Firefox); WebKit
@@ -233,7 +236,7 @@ export const SelectItem = createStyledHOC(
       [allowSelectRef, disabled, handleSelect, getItemProps, moveActive, search]
     )
 
-    const selectItemProps = React.useMemo(() => {
+    function getSelectItemProps() {
       const compose = (name: keyof typeof restProps, handler: (event: any) => void) =>
         composeEventHandlers(restProps[name] as any, handler)
       if (getItemProps) {
@@ -315,17 +318,7 @@ export const SelectItem = createStyledHOC(
         onMouseMove: compose('onMouseMove', handleMouseMove),
         onPress: compose('onPress', handleSelect),
       }
-    }, [
-      allowMouseUpRef,
-      allowSelectRef,
-      disabled,
-      handleKeyDown,
-      handleMouseMove,
-      handleSelect,
-      getItemProps,
-      restProps,
-      selectTimeoutRef,
-    ])
+    }
 
     const accessibilityProps = isWeb
       ? getWebOptionProps(isSelected, disabled)
@@ -360,7 +353,7 @@ export const SelectItem = createStyledHOC(
                   : -1
             }
             zIndex={100}
-            {...selectItemProps}
+            {...getSelectItemProps()}
             {...accessibilityProps}
           />
         )}

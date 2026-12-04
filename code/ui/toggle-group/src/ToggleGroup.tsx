@@ -21,11 +21,6 @@ const TOGGLE_GROUP_CONTEXT = 'ToggleGroup'
  * ToggleGroupItem
  * -----------------------------------------------------------------------------------------------*/
 
-type ToggleGroupItemContextValue = { disabled?: boolean }
-
-const { Provider: ToggleGroupItemProvider } =
-  createStyledContext<ToggleGroupItemContextValue>()
-
 const { Provider: ToggleGroupContext, useStyledContext: useToggleGroupContext } =
   createStyledContext<ToggleGroupContextValue>({})
 
@@ -43,79 +38,52 @@ const ToggleGroupItem = createStyledHOC(
   ToggleFrame,
   (propsIn: ScopedProps<ToggleGroupItemExtraProps>, forwardedRef) => {
     const props: ScopedProps<ToggleGroupItemProps> = propsIn
-    const valueContext = useToggleGroupValueContext(props.__scopeToggleGroup)
-    const context = useToggleGroupContext(props.__scopeToggleGroup)
-    const toggleContext = ToggleContext.useStyledContext(props.__scopeToggleGroup)
-    const active = valueContext?.value.includes(props.value)
-    const color = (props as any).color || toggleContext.color
+    const { __scopeToggleGroup, value, ...itemProps } = props
+    const valueContext = useToggleGroupValueContext(__scopeToggleGroup)
+    const context = useToggleGroupContext(__scopeToggleGroup)
+    const toggleContext = ToggleContext.useStyledContext(__scopeToggleGroup)
+    const active = valueContext.value.includes(value)
+    const color = (props.color as typeof toggleContext.color) || toggleContext.color
     const disabled = context.disabled || props.disabled || false
 
     const inner = (
-      <ToggleGroupItemImpl
+      <Toggle
         ref={forwardedRef}
+        {...(valueContext.type === 'single' && { 'aria-pressed': undefined })}
         // on the roving path the group owns the tab order, so the item carries no
         // tabIndex of its own: Slot overlays child props over the roving Item's,
         // so a tabIndex here wins the merge and puts every toggle back in the tab
         // order. off that path nothing else makes the toggle focusable.
         {...(context.rovingFocus ? null : { tabIndex: disabled ? -1 : 0 })}
-        {...(props as any)}
+        {...itemProps}
         active={active}
         disabled={disabled}
+        onActiveChange={(pressed) => {
+          if (pressed) valueContext.onItemActivate(value)
+          else valueContext.onItemDeactivate(value)
+        }}
       />
     )
 
     return (
-      <ToggleGroupItemProvider scope={props.__scopeToggleGroup}>
-        <ToggleContext.Provider color={color} active={active}>
-          {context.rovingFocus ? (
-            <RovingFocusGroup.Item
-              asChild="except-style"
-              __scopeRovingFocusGroup={props.__scopeToggleGroup || TOGGLE_GROUP_CONTEXT}
-              tabIndex={disabled ? -1 : 0}
-              active={active}
-            >
-              {inner}
-            </RovingFocusGroup.Item>
-          ) : (
-            inner
-          )}
-        </ToggleContext.Provider>
-      </ToggleGroupItemProvider>
+      <ToggleContext.Provider color={color} active={active}>
+        {context.rovingFocus ? (
+          <RovingFocusGroup.Item
+            asChild="except-style"
+            __scopeRovingFocusGroup={__scopeToggleGroup || TOGGLE_GROUP_CONTEXT}
+            tabIndex={disabled ? -1 : 0}
+            active={active}
+          >
+            {inner}
+          </RovingFocusGroup.Item>
+        ) : (
+          inner
+        )}
+      </ToggleContext.Provider>
     )
   }
 )
 ToggleGroupItem.displayName = TOGGLE_GROUP_ITEM_NAME
-
-/* -----------------------------------------------------------------------------------------------*/
-
-type ToggleGroupItemImplProps = Omit<ToggleProps, 'defaultActive' | 'onActiveChange'> & {
-  value: string
-}
-
-const ToggleGroupItemImpl = createRefComponent<
-  ThestralUIElement,
-  ScopedProps<ToggleGroupItemImplProps>
->((props, forwardedRef) => {
-  const { __scopeToggleGroup, value, ...itemProps } = props
-  const valueContext = useToggleGroupValueContext(__scopeToggleGroup)
-  const singleProps = { 'aria-pressed': undefined }
-  const typeProps = valueContext.type === 'single' ? singleProps : undefined
-
-  return (
-    <Toggle
-      {...typeProps}
-      {...itemProps}
-      ref={forwardedRef}
-      onActiveChange={(pressed) => {
-        if (pressed) {
-          valueContext.onItemActivate(value)
-        } else {
-          valueContext.onItemDeactivate(value)
-        }
-      }}
-    />
-  )
-})
 
 /* -------------------------------------------------------------------------------------------------
  * ToggleGroup
@@ -182,7 +150,6 @@ ToggleGroup.displayName = TOGGLE_GROUP_NAME
 
 type ToggleGroupValueContextValue = {
   type: 'single' | 'multiple'
-  defaultValue?: string | string[]
   value: string[]
   onItemActivate(value: string): void
   onItemDeactivate(value: string): void
@@ -211,9 +178,8 @@ const ToggleGroupImplSingle = createRefComponent<
   const {
     value: valueProp,
     defaultValue,
-    onValueChange = () => {},
+    onValueChange,
     disableDeactivation = false,
-    children,
     ...toggleGroupSingleProps
   } = props
 
@@ -228,16 +194,13 @@ const ToggleGroupImplSingle = createRefComponent<
       scope={props.__scopeToggleGroup}
       type="single"
       value={value ? [value] : []}
-      defaultValue={value}
       onItemActivate={setValue}
       onItemDeactivate={React.useCallback(
         () => (disableDeactivation ? null : setValue('')),
         [setValue, disableDeactivation]
       )}
     >
-      <ToggleGroupImpl {...toggleGroupSingleProps} ref={forwardedRef}>
-        {children}
-      </ToggleGroupImpl>
+      <ToggleGroupImpl {...toggleGroupSingleProps} ref={forwardedRef} />
     </ToggleGroupValueProvider>
   )
 })
@@ -259,9 +222,8 @@ const ToggleGroupImplMultiple = createRefComponent<
   const {
     value: valueProp,
     defaultValue,
-    onValueChange = () => {},
+    onValueChange,
     disableDeactivation,
-    children,
     ...toggleGroupMultipleProps
   } = props
 
@@ -287,13 +249,10 @@ const ToggleGroupImplMultiple = createRefComponent<
       scope={props.__scopeToggleGroup}
       type="multiple"
       value={value}
-      defaultValue={value}
       onItemActivate={handleButtonActivate}
       onItemDeactivate={handleButtonDeactivate}
     >
-      <ToggleGroupImpl {...toggleGroupMultipleProps} ref={forwardedRef}>
-        {children}
-      </ToggleGroupImpl>
+      <ToggleGroupImpl {...toggleGroupMultipleProps} ref={forwardedRef} />
     </ToggleGroupValueProvider>
   )
 })
@@ -309,6 +268,11 @@ type RovingFocusGroupProps = React.ComponentPropsWithoutRef<typeof RovingFocusGr
 
 const ToggleGroupFrame = styled(View, {
   displayName: TOGGLE_GROUP_NAME,
+  variants: {
+    orientation: styled.dynamic<'horizontal' | 'vertical'>((orientation, { largeText }) =>
+      largeText && orientation === 'horizontal' ? { flexWrap: 'wrap' } : undefined
+    ),
+  },
 })
 
 type ToggleGroupImplExtraProps = {
@@ -319,7 +283,8 @@ type ToggleGroupImplExtraProps = {
   color?: string
 }
 
-type ToggleGroupImplProps = GetProps<typeof ToggleGroupFrame> & ToggleGroupImplExtraProps
+type ToggleGroupImplProps = Omit<GetProps<typeof ToggleGroupFrame>, 'orientation'> &
+  ToggleGroupImplExtraProps
 
 const ToggleGroupImpl = createStyledHOC(
   ToggleGroupFrame,
@@ -342,6 +307,7 @@ const ToggleGroupImpl = createStyledHOC(
         role="group"
         ref={forwardedRef}
         data-disabled={disabled ? '' : undefined}
+        orientation={orientation}
         {...toggleGroupProps}
       />
     )

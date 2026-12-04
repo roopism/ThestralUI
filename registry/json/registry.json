@@ -325,6 +325,7 @@
       "description": "v2-look Select: styled trigger/value/icon, viewport with shadow, items with highlight + check indicator, scroll buttons and separators, over the unstyled @thestralui/ui Select behavior. Adapts to a Sheet on native.",
       "dependencies": [
         "@thestralui/core",
+        "@thestralui/helpers-thestralui",
         "@thestralui/select",
         "@thestralui/text"
       ],
@@ -507,6 +508,7 @@
       "description": "v2-look Tabs: token-based trigger sizing with theme background, hover/press/focus styling, and disabled dimming over the unstyled @thestralui/ui Tabs behavior.",
       "dependencies": [
         "@thestralui/core",
+        "@thestralui/helpers-thestralui",
         "@thestralui/tabs",
         "@thestralui/text"
       ],
@@ -533,11 +535,9 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "v2-look Toast (v2 composable API): card background/border/radius/padding/shadow/focus outline, styled title/description text, rounded close button, action/cancel buttons, and the styled default toast content wired through Toast.List renderItem, over the unstyled @thestralui/toast behavior (state engine, stacking, drag-to-dismiss, timers).",
+      "description": "v2-look Toast (v2 composable API): card background/border/radius/padding/shadow/focus outline, styled title/description text, rounded close button, action/cancel buttons, and the styled parts used by the default Toast.List renderer, over the unstyled @thestralui/toast behavior (state engine, stacking, drag-to-dismiss, timers).",
       "dependencies": [
         "@thestralui/core",
-        "@thestralui/stacks",
-        "@thestralui/text",
         "@thestralui/toast"
       ],
       "categories": [

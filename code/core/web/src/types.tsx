@@ -631,6 +631,7 @@ export type ComponentSetStateShallow = React.Dispatch<
 export type ComponentSetState = Dispatch<SetStateAction<ThestralUIComponentState>>
 
 export type ComponentContextI = NativeTextContext & {
+  largeText?: boolean
   disableSSR?: boolean
   inText: boolean
   language: LanguageContextType | null
@@ -3214,6 +3215,7 @@ export type GetStyleState = {
   flatExitKeys?: Set<string>
   flatHasEnterStyle?: boolean
   flatHasPlatformPseudo?: boolean
+  readRuntimeTextScale?: boolean
   flatUsesSafeArea?: boolean
   // Track style values that override context props (for issues #3670, #3676)
   overriddenContextProps?: Record<string, any>
@@ -3424,6 +3426,7 @@ export const styledDynamicSymbol = Symbol.for('thestralui.styledDynamic')
  * of its value, which is what makes per-clause invocation sound.
  */
 export type StyledDynamicEnv = {
+  largeText?: boolean
   fonts: ThestralUIConfig['fonts']
   tokens: TokensParsed
   theme: Themes extends { [key: string]: infer B } ? B : unknown

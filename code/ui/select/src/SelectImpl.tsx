@@ -1,12 +1,12 @@
 import {
   inner,
   offset,
+  shift,
   size,
   useClick,
   useFloatingRaw as useFloatingDom,
   useInteractions,
   useListNavigation,
-  useRole,
   useTypeahead,
   type FloatingInteractionContext,
   type SideObject,
@@ -16,26 +16,26 @@ import { createChangeEventDetails, useEvent, useIsTouchDevice } from '@thestralu
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 import { SCROLL_ARROW_THRESHOLD } from './constants'
+import { activeChangeDetails } from './selectionController'
 import {
   SelectItemParentProvider,
   SelectProvider,
   useSelectContext,
   useSelectItemParentContext,
 } from './context'
-import type {
-  SelectActiveChangeDetails,
-  SelectImplProps,
-  SelectOpenChangeDetails,
-} from './types'
+import type { SelectImplProps, SelectOpenChangeDetails } from './types'
 
-export const SelectInlineImpl = (props: SelectImplProps) => {
+export const SelectInlineImpl = (
+  props: Pick<SelectImplProps, 'scope' | 'open' | 'listContentRef' | 'children'>
+) => {
   const { scope, children, open = false, listContentRef } = props
 
   const selectContext = useSelectContext(scope)
   const selectItemParentContext = useSelectItemParentContext(scope)
   const { setActiveIndex, selectedIndex, activeIndexRef } = selectContext
 
-  const { requestOpenChange, registry, lastPointerRef } = selectItemParentContext
+  const { requestOpenChange, registry, lastPointerRef, activeIndexSubscribe } =
+    selectItemParentContext
 
   const touch = useIsTouchDevice()
 
@@ -100,7 +100,7 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
       size({
         apply({ rects, elements }) {
           // the list overhangs the trigger by 4px a side (with the -4 cross offset)
-          elements.floating.style.minWidth = `${rects.reference.width + 8}px`
+          elements.floating.style.minWidth = `min(100%, ${rects.reference.width + 8}px)`
         },
       }),
       inner({
@@ -122,6 +122,7 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
         referenceOverflowThreshold: 20,
       }),
       offset({ crossAxis: -4 }),
+      shift(),
     ],
   } as any)
 
@@ -154,12 +155,10 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
 
   const onMatch = useEvent((index: number) => {
     if (!open) return
-    setActiveIndex(index, {
-      reason: 'keyboard',
-      event: latestKeyboardEventRef.current,
-      trigger: undefined,
+    setActiveIndex(
       index,
-    } as SelectActiveChangeDetails)
+      activeChangeDetails('keyboard', index, latestKeyboardEventRef.current)
+    )
   })
 
   // the interaction context for the floating hooks. every hook memoizes its
@@ -198,10 +197,9 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
     [open, onOpenChange, refs, referenceElement, floatingElement]
   )
 
-  const interactionsProps = [
+  const interactions = useInteractions([
     useClick(interactionContext, { event: 'mousedown', keyboardHandlers: false }),
     // useDismiss removed - already handled by Dismissable in SelectContent
-    useRole(interactionContext, { role: 'listbox' }),
     useListNavigation(interactionContext, {
       listRef: listItemsRef,
       // items focus themselves from the active-index emitter, and the hook's
@@ -210,12 +208,10 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
       selectedIndex,
       onNavigate: (index) => {
         if (index !== null) {
-          setActiveIndex(index, {
-            reason: 'list-navigation',
-            event: latestKeyboardEventRef.current,
-            trigger: undefined,
+          setActiveIndex(
             index,
-          } as SelectActiveChangeDetails)
+            activeChangeDetails('list-navigation', index, latestKeyboardEventRef.current)
+          )
         }
       },
       disabledIndices: registry.getDisabledIndices(),
@@ -233,13 +229,7 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
         state.current.isTyping = e
       },
     }),
-  ]
-
-  const interactions = useInteractions(
-    React.useMemo(() => {
-      return interactionsProps
-    }, interactionsProps)
-  )
+  ])
 
   // the trigger and viewport getters. items get getItemProps alone, which is
   // stable once the list mounts, so the floating element mounting (a new
@@ -344,11 +334,13 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
 
     scrollActiveIntoView(activeIndexRef.current)
 
-    return selectItemParentContext.activeIndexSubscribe(scrollActiveIntoView)
+    return activeIndexSubscribe(scrollActiveIntoView)
   }, [
     open,
     controlledScrolling,
-    selectItemParentContext.activeIndexSubscribe,
+    activeIndexRef,
+    activeIndexSubscribe,
+    listItemsRef,
     updateScrollArrows,
   ])
 

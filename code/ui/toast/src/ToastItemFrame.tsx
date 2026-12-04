@@ -53,8 +53,8 @@ export const ToastCloseFrame = styled(XStack, {
   alignItems: 'center',
   justifyContent: 'center',
   cursor: 'pointer',
-  width: 24,
-  height: 24,
+  minWidth: 24,
+  minHeight: 24,
 })
 
 /* -------------------------------------------------------------------------------------------------
@@ -67,7 +67,8 @@ export const ToastActionFrame = styled(XStack, {
   alignItems: 'center',
   justifyContent: 'center',
   cursor: 'pointer',
-  height: 24,
+  minHeight: 24,
+  maxWidth: '100%',
 })
 
 /* -------------------------------------------------------------------------------------------------

@@ -20,6 +20,9 @@ export const ITEM_TEXT_NAME = 'SelectItemText'
 
 export const SelectItemTextFrame = styled(Text, {
   displayName: ITEM_TEXT_NAME,
+  minWidth: 0,
+  flexShrink: 1,
+  overflowWrap: 'anywhere',
 })
 
 type SelectItemTextExtraProps = SelectScopedProps<{}>
@@ -33,7 +36,7 @@ export const SelectItemText = createStyledHOC(
     forwardedRef: React.Ref<ThestralUITextElement> | null
   ) {
     const props: SelectItemTextProps = propsIn
-    const { scope, className, ...itemTextProps } = props
+    const { scope, ...itemTextProps } = props
     // note: only uses itemParentContext (not selectContext) to avoid re-renders
     // when activeIndex changes on hover
     const itemParentContext = useSelectItemParentContext(scope)
@@ -56,7 +59,6 @@ export const SelectItemText = createStyledHOC(
 
     return (
       <SelectItemTextFrame
-        className={className}
         id={itemContext.textId}
         {...itemTextProps}
         ref={forwardedRef}

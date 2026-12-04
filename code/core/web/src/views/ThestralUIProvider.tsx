@@ -4,6 +4,7 @@ import React, { useEffect } from 'react'
 import { getSetting } from '../config'
 import { ComponentContext } from '../contexts/ComponentContext'
 import { stopAccumulatingRules } from '../helpers/insertStyleRule'
+import { useAccessibleLayout } from '../hooks/useAccessibleLayout'
 import { updateMediaListeners } from '../hooks/useMedia'
 import type { AnimationDriver, ThestralUIProviderProps } from '../types'
 import { ConfigRevisionCheck } from './ConfigRevisionCheck'
@@ -12,18 +13,6 @@ import { ThestralUIRoot } from './ThestralUIRoot'
 import { ThemeProvider } from './ThemeProvider'
 
 const isProd = process.env.NODE_ENV === 'production'
-
-// cache first theme key per config to avoid Object.keys allocation on every render
-let _cachedFirstKey: string | undefined
-let _cachedConfig: any
-
-function firstThemeKey(config: any): string | undefined {
-  if (config !== _cachedConfig) {
-    _cachedConfig = config
-    _cachedFirstKey = config?.themes ? Object.keys(config.themes)[0] : undefined
-  }
-  return _cachedFirstKey
-}
 
 export function ThestralUIProvider({
   children,
@@ -36,7 +25,10 @@ export function ThestralUIProvider({
 }: ThestralUIProviderProps) {
   // fall back to first theme when defaultTheme is null/undefined
   // (e.g. useColorScheme() returns null on first render in RN 0.83+)
-  const defaultTheme = defaultThemeProp || firstThemeKey(config) || 'light'
+  const defaultTheme = React.useMemo(
+    () => defaultThemeProp || Object.keys(config?.themes ?? {})[0] || 'light',
+    [config, defaultThemeProp]
+  )
   useIsomorphicLayoutEffect(() => {
     updateMediaListeners()
     if (!process.env.THESTRALUI_DID_OUTPUT_CSS) {
@@ -49,6 +41,7 @@ export function ThestralUIProvider({
     [insets?.top, insets?.right, insets?.bottom, insets?.left]
   )
 
+  const largeText = useAccessibleLayout()
   const configuredAnimationDriver = config?.animations as AnimationDriver | undefined
   const defaultAnimationDriver =
     !configuredAnimationDriver || configuredAnimationDriver.isStub
@@ -63,6 +56,7 @@ export function ThestralUIProvider({
     <ComponentContext.Provider
       animationDriver={defaultAnimationDriver}
       insets={memoizedInsets}
+      largeText={largeText}
     >
       <ThemeProvider
         defaultTheme={defaultTheme}

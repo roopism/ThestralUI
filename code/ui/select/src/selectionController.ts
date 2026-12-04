@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { SelectActiveChangeDetails } from './types'
 
 export type SelectMode = 'single' | 'multiple'
 export type SelectSelection = string | string[]
@@ -19,6 +20,15 @@ export type SelectItemRegistration = {
 }
 
 export type SelectItemRegistry = ReturnType<typeof createSelectItemRegistry>
+
+export function activeChangeDetails(
+  reason: SelectActiveChangeDetails['reason'],
+  index: number,
+  event?: unknown,
+  trigger?: unknown
+): SelectActiveChangeDetails {
+  return { reason, index, event, trigger }
+}
 
 export function getSelectLabelText(label: ReactNode): string {
   if (typeof label === 'string' || typeof label === 'number') {
@@ -50,8 +60,6 @@ export function createSelectItemRegistry(onChange?: () => void) {
 
   const getItems = () => items
 
-  const getItem = (value: string) => items.find((item) => item.value === value)
-
   const findIndex = (key: string | symbol) => {
     if (!indices) {
       indices = new Map()
@@ -65,6 +73,8 @@ export function createSelectItemRegistry(onChange?: () => void) {
   }
 
   const getIndex: (value: string) => number = findIndex
+  const getItem = (value: string): SelectRegisteredItem | undefined =>
+    items[getIndex(value)]
 
   /** the mounted nodes in item order; the owner mirrors this into its list ref */
   const getNode = (item?: SelectRegisteredItem) =>
@@ -115,11 +125,10 @@ export function createSelectItemRegistry(onChange?: () => void) {
     items.push(registeredItem)
     notify()
 
-    const registrationIndex = () => items.findIndex((item) => item.id === id)
     return {
       id,
       update(next) {
-        const index = registrationIndex()
+        const index = findIndex(id)
         if (index < 0) return
         const current = items[index]
         if ('textValue' in next) {
@@ -159,7 +168,7 @@ export function createSelectItemRegistry(onChange?: () => void) {
         notify()
       },
       unregister() {
-        const index = registrationIndex()
+        const index = findIndex(id)
         if (index < 0) return
         items.splice(index, 1)
         registrationsById.delete(id)
@@ -252,20 +261,11 @@ export function normalizeSelectSelection(
   if (mode === 'single') {
     return typeof value === 'string' ? value : ''
   }
-  const values = Array.isArray(value) ? value : []
-  return [...new Set(values)]
+  return Array.isArray(value) ? [...new Set(value)] : []
 }
 
-export function selectedValuesFromSelection(
-  mode: SelectMode,
-  value: SelectSelection | undefined
-): string[] {
-  const normalized = normalizeSelectSelection(mode, value)
-  return mode === 'multiple'
-    ? (normalized as string[])
-    : normalized
-      ? [normalized as string]
-      : []
+export function selectedValuesFromSelection(value: SelectSelection): string[] {
+  return Array.isArray(value) ? value : value ? [value] : []
 }
 
 export function createSelectSelectionController({
@@ -281,18 +281,16 @@ export function createSelectSelectionController({
   let value = normalizeSelectSelection(mode, initialValue)
   let activeIndex: number | null = null
 
-  const selectedValues = () => selectedValuesFromSelection(mode, value)
+  const selectedValues = () => selectedValuesFromSelection(value)
 
-  const setValue = (nextValue: SelectSelection) => {
+  const setValue = (nextValue: SelectSelection, nextMode = mode) => {
+    mode = nextMode
     value = normalizeSelectSelection(mode, nextValue)
     return value
   }
 
   const setMode = (nextMode: SelectMode) => {
-    if (mode !== nextMode) {
-      mode = nextMode
-      setValue(value)
-    }
+    if (mode !== nextMode) setValue(value, nextMode)
     return value
   }
 
@@ -312,25 +310,23 @@ export function createSelectSelectionController({
     return value
   }
 
-  const selectionAnchor = () => {
+  const selectionAnchorIndex = () => {
     const values = selectedValues()
     for (let index = values.length - 1; index >= 0; index--) {
-      const item = registry.getItem(values[index])
-      if (item) return item
+      const itemIndex = registry.getIndex(values[index])
+      if (itemIndex >= 0) return itemIndex
     }
-    const firstEnabledIndex = registry.firstEnabledIndex()
-    return firstEnabledIndex < 0 ? undefined : registry.getItems()[firstEnabledIndex]
+    return registry.firstEnabledIndex()
   }
 
-  const selectionAnchorIndex = () => {
-    const anchor = selectionAnchor()
-    return anchor ? registry.getIndex(anchor.value) : -1
-  }
+  const selectionAnchor = (): SelectRegisteredItem | undefined =>
+    registry.getItems()[selectionAnchorIndex()]
 
   const initialActiveIndex = () => {
     const anchorIndex = selectionAnchorIndex()
-    const anchor = anchorIndex < 0 ? undefined : registry.getItems()[anchorIndex]
-    return anchor && !anchor.disabled ? anchorIndex : registry.firstEnabledIndex()
+    return registry.getItems()[anchorIndex]?.disabled
+      ? registry.firstEnabledIndex()
+      : anchorIndex
   }
 
   const activeItem = () =>
@@ -397,7 +393,7 @@ export function getSelectOptionProps(
       },
     }
   }
-  return { ...getWebOptionProps(selected, disabled) }
+  return getWebOptionProps(selected, disabled)
 }
 
 export function getWebOptionProps(selected: boolean, disabled: boolean) {
