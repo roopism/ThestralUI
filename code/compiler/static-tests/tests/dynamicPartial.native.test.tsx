@@ -50,22 +50,22 @@ test('native opacity partial extraction preserves static and dynamic host styles
       code: 'local/dynamic-style-value',
       component: 'View',
       prop: 'opacity',
-      start: 338,
-      end: 476,
+      start: 341,
+      end: 479,
     },
     {
       code: 'local/dynamic-style-value',
       component: 'View',
       prop: 'opacity',
-      start: 483,
-      end: 663,
+      start: 486,
+      end: 666,
     },
     {
       code: 'local/dynamic-style-value',
       component: 'DynamicFixtureCard',
       prop: 'opacity',
-      start: 670,
-      end: 736,
+      start: 673,
+      end: 739,
     },
   ])
   const output = await extractForNative(source)

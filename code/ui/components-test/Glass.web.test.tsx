@@ -2,7 +2,7 @@ import '@testing-library/jest-dom'
 
 import { getDefaultThestralUIConfig } from '@thestralui/config-default'
 import { ThestralUIProvider, createThestralUI } from '@thestralui/core'
-import { Glass, GlassGroup } from '@thestralui/glass'
+import { Glass } from '@thestralui/glass'
 import { act, render } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
@@ -46,11 +46,11 @@ function declared(element: Element, property: string) {
 function renderGlass() {
   return render(
     <ThestralUIProvider config={conf} defaultTheme="light">
-      <GlassGroup data-testid="group" spacing="4">
+      <Glass.Group data-testid="group" spacing="4">
         <Glass data-testid="glass" glassStyle="regular" borderRadius="4" padding="4">
           <span>Now playing</span>
         </Glass>
-      </GlassGroup>
+      </Glass.Group>
     </ThestralUIProvider>
   )
 }

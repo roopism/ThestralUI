@@ -113,11 +113,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "7e9239c24127f1fae583a19aae82672459c18512925e5ce34313f3a19a4f9bfd",
+      "fingerprint": "82a85a43581f3d16164a644fdd4a74a6e130e55167d813b283e49d05be52779d",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/sheet adds 24759 B over styled View in the heavy band. The sheet includes its gesture controller, scrolling and portal integration.",
+      "reason": "@thestralui/sheet adds 24752 B over styled View in the heavy band. The sheet includes its gesture controller, scrolling and portal integration.",
       "expires": "2027-03-01"
     },
     {
@@ -145,11 +145,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "77ec7616d05067f65c660e168b7e350386955e61c513b9cc3c68edaed61a3109",
+      "fingerprint": "e9bb65e3d35fcb7e3755bb25d21025bf39fe0b7bb47ae2c6a95ae02022255ce8",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "thestralui adds 141307 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
+      "reason": "thestralui adds 141277 B over styled View in the heavy band. The documented root namespace exports the full styled component catalog.",
       "expires": "2027-03-01"
     },
     {
@@ -169,11 +169,11 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "abda78f27f8fdcedc893287158628e24e68ef823cf04821d5caa9f2cbbdc549f",
+      "fingerprint": "feb7bb71e23febeb51c2d684b356e2d4898475208dd6c1ad506033159e62045f",
       "path": "code/comparisons/size-bands.json",
       "rule": "family-size-band",
       "owner": "thestral-ui",
-      "reason": "@thestralui/ui adds 122963 B over styled View in the heavy band. The UI root namespace exports all component families.",
+      "reason": "@thestralui/ui adds 122954 B over styled View in the heavy band. The UI root namespace exports all component families.",
       "expires": "2027-03-01"
     }
   ]

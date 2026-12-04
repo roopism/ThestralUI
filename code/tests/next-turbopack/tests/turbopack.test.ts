@@ -56,9 +56,8 @@ describe('Turbopack + ThestralUI CLI optimization', () => {
     // CSS import at top
     expect(optimized.split('\n')[0]).toBe('import "./_TestComponent.css"')
 
-    // Text components flattened to <span className={...}>
-    expect(optimized).toContain('<span className={')
-    expect(optimized).toContain('_cn')
+    // Text components flattened to <span> with their static atomic className
+    expect(optimized).toContain('<span className="is_Text _c-')
 
     // Original <Text ...> JSX should be replaced
     expect(optimized).not.toMatch(/<Text color=/)

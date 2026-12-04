@@ -36,7 +36,7 @@ const getMode = () =>
 // the server renders the blur; a client that cannot blur or reduces transparency swaps to the solid surface
 const useGlassMode = () => useSyncExternalStore(subscribe, getMode, () => 'blur' as const)
 
-export const GlassGroup = createStyledHOC(
+const GlassGroup = createStyledHOC(
   GlassGroupFrame,
   ({ spacing: _spacing, ...rest }: GlassGroupProps, ref) => (
     <GlassGroupFrame ref={ref as any} {...rest} />

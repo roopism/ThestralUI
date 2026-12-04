@@ -1,5 +1,3 @@
-process.env.THESTRALUI_TARGET = 'native'
-
 import { transform } from 'esbuild'
 import * as ReactModule from 'react'
 import * as JSXRuntime from 'react/jsx-runtime'
@@ -9,6 +7,11 @@ import { afterEach, expect, test, vi } from 'vitest'
 import configDefault from '../../../core/config-default'
 import * as Core from '../../../core/web/src'
 import { extractForNative } from './lib/extract'
+
+// imports are hoisted above plain statements; core reads the target while loading
+vi.hoisted(() => {
+  process.env.THESTRALUI_TARGET = 'native'
+})
 
 vi.mock('react-native', async (importOriginal) => {
   const original = await importOriginal<typeof import('react-native')>()
