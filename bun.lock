@@ -2087,6 +2087,7 @@
         "@babel/preset-typescript": "^7.26.0",
         "@playwright/test": "1.65.2",
         "@thestralui/build": "workspace:*",
+        "@thestralui/cli": "workspace:*",
         "thestralui-loader": "workspace:*",
       },
     },
