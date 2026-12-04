@@ -43,6 +43,7 @@ import {
   useMotionValue,
   useMotionValueEvent,
   type ValueTransition,
+  visualElementStore,
 } from 'motion/react'
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
@@ -1402,6 +1403,29 @@ function createMotionView(defaultTag: string) {
           target = { ...webStyle }
           for (const key in directStyle) {
             if (key in webStyle) target[key] = [directStyle[key], webStyle[key]]
+          }
+        } else if (!isDirect && webStyle.transform !== undefined) {
+          const previous = visualElementStore.get(node)?.getValue('transform')?.animation
+          if (
+            previous &&
+            node
+              .getAnimations?.()
+              .some((animation) =>
+                (animation.effect as KeyframeEffect | null)
+                  ?.getKeyframes?.()
+                  .some((frame) => 'transform' in frame)
+              )
+          ) {
+            // Hold this frame's playhead before reading the transform. WebKit
+            // can advance the computed style while JS is handling the reversal.
+            const time = previous.time
+            previous.pause()
+            previous.time = time
+            const from = getComputedStyle(node).transform
+            previous.cancel()
+            // Keep the sample inline until Motion installs its new keyframes.
+            node.style.transform = from
+            target = { ...webStyle, transform: [from, webStyle.transform] }
           }
         }
         if (isDirect) {

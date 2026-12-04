@@ -1,8 +1,6 @@
 {
-  "commit": "0f159b81dc300c434d9e15a15265b184f8ce6d4d",
-  "tree": "7c33ad4697498c76e7a851ef56a37d1d2c7b868f",
-  "measuredAtCommit": "0f159b81dc300c434d9e15a15265b184f8ce6d4d",
-  "nodeVersion": "24.22.3",
+  "measuredAtCommit": "9f24c338b08b9e224ba7b80950a5f831d9f4e69e",
+  "nodeVersion": "24.16.0",
   "measuredOn": "linux-x64",
   "compression": "Node gzipSync level 9; output depends on Node's bundled zlib",
   "thresholds": {
@@ -13,38 +11,38 @@
   "baseline": {
     "vite": {
       "base": {
-        "jsGzip": 68410,
-        "cssGzip": 4270,
+        "jsGzip": 59835,
+        "cssGzip": 4236,
         "islandJsGzip": null
       },
       "islands": {
-        "jsGzip": 69345,
-        "cssGzip": 4274,
-        "islandJsGzip": 78194
+        "jsGzip": 60776,
+        "cssGzip": 4240,
+        "islandJsGzip": 75432
       }
     },
     "next-webpack": {
       "base": {
-        "jsGzip": 150980,
-        "cssGzip": 4270,
+        "jsGzip": 141407,
+        "cssGzip": 4236,
         "islandJsGzip": null
       },
       "islands": {
-        "jsGzip": 151996,
-        "cssGzip": 4274,
-        "islandJsGzip": 78510
+        "jsGzip": 142426,
+        "cssGzip": 4240,
+        "islandJsGzip": 75471
       }
     },
     "metro-web": {
       "base": {
-        "jsGzip": 70416,
-        "cssGzip": 4270,
+        "jsGzip": 61844,
+        "cssGzip": 4236,
         "islandJsGzip": null
       },
       "islands": {
-        "jsGzip": 71212,
-        "cssGzip": 4920,
-        "islandJsGzip": 125945
+        "jsGzip": 62614,
+        "cssGzip": 4902,
+        "islandJsGzip": 124079
       }
     }
   }

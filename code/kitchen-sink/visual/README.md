@@ -20,4 +20,6 @@ bun run gates w09-visual
 
 For one case, append `--project=chromium --grep 'Button-dark-phone$'` to the update command. On a Chromium-only machine set `W09_CHROMIUM_ONLY=1` to select headless Chromium. A restricted run reports pending Firefox and WebKit comparisons. Review the changed PNGs under `baselines/darwin/<engine>` before accepting the update. The normal gate requires every expected filename and viewport, rejects unreferenced baselines, and disables snapshot writes. CI compares on macOS and uploads expected, actual and diff images from `code/kitchen-sink/test-results/w09-visual` on failure. Linux checks the Mac baseline roster.
 
+W07 compares the Linux snapshots in `baselines/linux/<engine>` inside `mcr.microsoft.com/playwright:v1.65.2-noble`. To record candidates, use that image with `--platform linux/amd64` and run the snapshot update command above. Run the same Playwright command again without `--update-snapshots=all` to check all 432 comparisons before owner review.
+
 `bun test ./code/kitchen-sink/visual/self-test.test.ts` removes a required WebKit baseline and changes the pixels in a temporary image to verify both failures and the diff artifact.
