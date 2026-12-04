@@ -5,16 +5,8 @@ body,
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  min-width: calc(100vw - (100vw - 100%)); /* reserve space for scrollbar */
+  min-width: 100%;
   margin: 0;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-a {
-  color: inherit;
 }
 
 h1,
@@ -27,10 +19,6 @@ h6 {
   padding: 0;
 }
 
-:where(select, [role='slider'], [role='listbox']):not(:where(:focus-visible)) {
-  outline: none;
-}
-
 .tm-fieldset {
   all: unset;
   position: revert-layer;
@@ -40,7 +28,6 @@ h6 {
 
 :where(p, input, textarea, button, ul, ol, li, pre, dialog) {
   all: unset;
-  box-sizing: border-box;
 
   /* Leave placement and stacking of press targets to the component or its caller. */
   &:where([data-pressable], .t_press_target, .is_View, .is_Text, .is_DOM) {
@@ -55,6 +42,11 @@ h6 {
   }
 }
 
+/* Apply border-box after the zero-specificity reset above. */
+* {
+  box-sizing: border-box;
+}
+
 /* `all: unset` above also unsets display, and this rule and the design
    system's `:where(.is_View)` base are both zero specificity, so whichever
    sheet loads last wins. Restate the base display so a thestralui-rendered
@@ -64,6 +56,10 @@ h6 {
 }
 :where(.is_Text) {
   display: inline;
+}
+
+a {
+  color: inherit;
 }
 
 a.tm-button,
