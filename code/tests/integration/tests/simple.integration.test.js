@@ -5,6 +5,7 @@ import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import waitPort from 'wait-port'
 
+const host = '127.0.0.1'
 const devPort = 5008
 const hmrPort = 5011
 const prodPort = 5009
@@ -12,8 +13,8 @@ const hydratePort = 5010
 
 test.describe.configure({ mode: 'serial' })
 
-function spawnServer(command, args) {
-  const proc = spawn(command, args, {
+function spawnServer(script, port) {
+  const proc = spawn('bun', ['run', script, '--host', host, '--port', String(port)], {
     cwd: process.cwd(),
     stdio: 'pipe',
     detached: true,
@@ -69,7 +70,7 @@ async function waitForContent(page, port) {
     logs[message.type()].push(message.text())
   })
 
-  await page.goto(`http://localhost:${port}`, {
+  await page.goto(`http://${host}:${port}`, {
     waitUntil: 'load',
     timeout: 30000,
   })
@@ -139,9 +140,9 @@ test(`loads dev mode no error or warning logs`, async ({ page }) => {
       receipts.push(values[1])
     }
   })
-  const server = spawnServer('bun', ['run', 'dev', '--port', String(devPort)])
+  const server = spawnServer('dev', devPort)
   try {
-    await waitPort({ port: devPort, host: 'localhost' })
+    await waitPort({ port: devPort, host })
     await waitForContent(page, devPort)
     await expect.poll(() => receipts.length).toBe(3)
     await expect(page.locator('#receipt-flattened')).toHaveCSS('padding', '10px')
@@ -199,10 +200,10 @@ test.fixme(
   // plans/dom-tailwind-flat-values.md:940-951: runtime layer interop is the
   // named unblocker; until then unlayered ThestralUI rules win over layered CSS.
   async ({ page }) => {
-    const server = spawnServer('bun', ['run', 'dev', '--port', String(devPort)])
+    const server = spawnServer('dev', devPort)
     try {
-      await waitPort({ port: devPort, host: 'localhost' })
-      await page.goto(`http://localhost:${devPort}`)
+      await waitPort({ port: devPort, host })
+      await page.goto(`http://${host}:${devPort}`)
       await expect(page.locator('#hybrid-grid')).toHaveCSS('display', 'grid')
       await expect(page.locator('#hybrid-cascade')).toHaveCSS(
         'background-color',
@@ -219,10 +220,10 @@ test(`updates passthrough candidates on add, remove, and re-add`, async ({ page 
   const tokensPath = path.resolve('src/tokens.ts')
   const original = readFileSync(fixturePath, 'utf8')
   const originalTokens = readFileSync(tokensPath, 'utf8')
-  const server = spawnServer('bun', ['run', 'dev', '--port', String(hmrPort)])
+  const server = spawnServer('dev', hmrPort)
   try {
-    await waitPort({ port: hmrPort, host: 'localhost' })
-    await page.goto(`http://localhost:${hmrPort}`)
+    await waitPort({ port: hmrPort, host })
+    await page.goto(`http://${host}:${hmrPort}`)
     await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
 
     writeFileSync(fixturePath, original.replace('grid-cols-[121px]', 'grid-cols-[137px]'))
@@ -255,10 +256,10 @@ test(`builds to prod same thing`, async ({ page }) => {
     }
   )
   execSync('bun run build:prod', { stdio: 'pipe' })
-  const server = spawnServer('bun', ['run', 'preview', '--port', String(prodPort)])
+  const server = spawnServer('preview', prodPort)
 
   try {
-    await waitPort({ port: prodPort, host: 'localhost' })
+    await waitPort({ port: prodPort, host })
     await waitForContent(page, prodPort)
   } finally {
     await killServer(server)
@@ -338,9 +339,9 @@ test('builds SSR without virtual CSS and hydrates it with the hybrid client', as
   expect(hydratedHTML).not.toBe(clientHTML)
   writeFileSync(clientHTMLPath, hydratedHTML)
 
-  const server = spawnServer('bun', ['run', 'preview', '--port', String(hydratePort)])
+  const server = spawnServer('preview', hydratePort)
   try {
-    await waitPort({ port: hydratePort, host: 'localhost' })
+    await waitPort({ port: hydratePort, host })
     await waitForContent(page, hydratePort)
   } finally {
     writeFileSync(clientHTMLPath, clientHTML)

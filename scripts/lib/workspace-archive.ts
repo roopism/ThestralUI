@@ -2,29 +2,33 @@ import { RUNTIME_DEPENDENCY_FIELDS } from '../v3-release-dry-run-lib'
 import type { Fields } from './production-dependencies'
 import { execFileSync } from 'node:child_process'
 
+export function packWorkspaceArgs(target: string) {
+  return [
+    'pm',
+    'pack',
+    '--ignore-scripts',
+    '--gzip-level',
+    '1',
+    '--quiet',
+    '--filename',
+    target,
+  ]
+}
+
 export function packWorkspace(dir: string, target: string) {
-  execFileSync(
-    'bun',
-    [
-      'pm',
-      'pack',
-      '--ignore-scripts',
-      '--gzip-level',
-      '1',
-      '--quiet',
-      '--filename',
-      target,
-    ],
-    {
-      cwd: dir,
-      stdio: ['ignore', 'ignore', 'pipe'],
-    }
-  )
+  execFileSync('bun', packWorkspaceArgs(target), {
+    cwd: dir,
+    stdio: ['ignore', 'ignore', 'pipe'],
+  })
+}
+
+export function packedManifestArgs(archive: string) {
+  return ['-xOzf', archive, 'package/package.json']
 }
 
 export function readPackedManifest(archive: string): Fields {
   return JSON.parse(
-    execFileSync('tar', ['-xOzf', archive, 'package/package.json'], { encoding: 'utf8' })
+    execFileSync('tar', packedManifestArgs(archive), { encoding: 'utf8' })
   )
 }
 

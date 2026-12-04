@@ -28,6 +28,5 @@ jobs:
       - name: Give Firefox a home directory owned by the container user
         if: runner.environment == 'github-hosted'
         run: chown "$(id -u)" "$HOME"
-      - run: bun run gates:behaviour
-        env:
-          W15_BROWSER_PROJECT: all
+      - working-directory: code/test-app
+        run: bun run test:behaviour:browsers
