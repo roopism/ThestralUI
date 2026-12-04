@@ -1,5 +1,5 @@
-FROM node:24.22.3-bookworm-slim AS node
-FROM ghcr.io/actions/actions-runner:2.338.2
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS node
+FROM ghcr.io/actions/actions-runner:2.338.2@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
 
 USER root
 COPY --from=node /usr/local/ /usr/local/
