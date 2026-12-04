@@ -68,7 +68,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     timeout-minutes: 30
     env:
       NODE_OPTIONS: '--max-old-space-size=6144'
@@ -79,10 +79,21 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      - name: Restore Turbo cache
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
       - name: Install
         uses: ./.github/actions/install
         with:
           packages-token: ${{ github.token }}
+          workspace-focus: '@thestralui/registry-blank-web'
+          workspace-types: 'true'
 
       - name: Get Playwright version
         id: pw-version
@@ -109,18 +120,6 @@ jobs:
       # runs a full apt-get update, which is the step that intermittently hangs
       # the runner. integration-tests still needs it for webkit.
 
-      - name: Restore Turbo cache
-        if: runner.environment == 'github-hosted'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: |
-            turbo-${{ runner.os }}-
-
-      - name: Build the packages the blank web app consumes
-        run: bun turbo run build --filter=thestralui --filter=@thestralui/config --filter=@thestralui/vite-plugin
-
       # re-install the item from the generated registry and prove the install
       # output equals the committed (drift-checked) copy — the install path,
       # exercised end to end.
@@ -139,7 +138,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     timeout-minutes: 20
     env:
       NODE_OPTIONS: '--max-old-space-size=6144'
@@ -150,11 +149,6 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Install
-        uses: ./.github/actions/install
-        with:
-          packages-token: ${{ github.token }}
-
       - name: Restore Turbo cache
         if: runner.environment == 'github-hosted'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -164,8 +158,12 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-
 
-      - name: Build the packages the blank expo app consumes
-        run: bun turbo run build --filter=thestralui --filter=@thestralui/config --filter=@thestralui/metro-plugin
+      - name: Install
+        uses: ./.github/actions/install
+        with:
+          packages-token: ${{ github.token }}
+          workspace-focus: '@thestralui/registry-blank-expo'
+          workspace-types: 'true'
 
       - name: Install registry item into blank expo app
         run: |
