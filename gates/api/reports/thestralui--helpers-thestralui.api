@@ -3462,3 +3462,30 @@ webOnlyStylePropsView = webOnlyStylePropsView: {
     wordWrap: true;
 }
 withStaticProperties = withStaticProperties: <A extends Function, B extends Record<string, any>>(component: A, staticProps: B) => Combined<A, B>
+[./performance types] types/performance/index.d.ts
+FrameDrop = export type FrameDrop = {
+    kind: 'frame-drop';
+    startTime: number;
+    duration: number;
+    droppedFrames: number;
+};
+PerformanceSample = export type PerformanceSample = RenderTiming | StyleTiming | FrameDrop;
+RenderTiming = export type RenderTiming = {
+    kind: 'render';
+    label: string;
+    phase: Parameters<ProfilerOnRenderCallback>[1];
+    startTime: number;
+    commitTime: number;
+    duration: number;
+};
+StyleTiming = export type StyleTiming = {
+    kind: 'style';
+    label: string;
+    startTime: number;
+    duration: number;
+};
+logPerformance = export declare function logPerformance(sample: PerformanceSample): void;
+measureStyle = export declare function measureStyle<T>(label: string, onMeasure: ((sample: StyleTiming) => void) | undefined, resolve: () => T): T;
+onRenderTiming = export declare function onRenderTiming(onMeasure: (sample: RenderTiming) => void): ProfilerOnRenderCallback;
+startFrameObserver = export declare function startFrameObserver(onDrop: (event: FrameDrop) => void, frameBudgetMs?: number): () => void;
+useMeasuredStyle = export declare function useMeasuredStyle(piece: StylePiece | null | undefined, label: string, onMeasure?: (event: StyleTiming) => void): TextStyle | undefined;

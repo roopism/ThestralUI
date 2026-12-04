@@ -8553,6 +8553,27 @@
         "valid-flat-values > reports shared grammar diagnostics on real source",
         "valid-flat-values > reports unknown values when strictPayloads is enabled"
       ],
+      "code/core/helpers-thestralui/tests/frames.test.ts": [
+        "accepts a 120 Hz budget and allows stopping from the callback",
+        "continues monitoring when the consumer throws",
+        "is inert without a cancellable animation scheduler",
+        "pauses in hidden documents and discards the background interval on resume",
+        "rejects invalid budgets before scheduling any frames",
+        "reports only missed frame budgets and counts consecutive missed frames"
+      ],
+      "code/core/helpers-thestralui/tests/timings.test.ts": [
+        "a disabled style probe calls only the resolver",
+        "isolates sink failures and propagates the original resolver exception",
+        "keeps resolving styles when the host has no monotonic clock",
+        "preserves React render work and the separate start and commit timestamps",
+        "times one synchronous style resolution and returns its original result",
+        "writes the selected signal to the development log only"
+      ],
+      "code/core/helpers-thestralui/tests/useMeasuredStyle.test.ts": [
+        "a React Profiler emits mount and update timings for the selected subtree",
+        "preserves style output and delivers one sample after each observed commit",
+        "sends no style samples for server or suspended renders"
+      ],
       "code/core/language-service/test/check.test.ts": [
         "checkStyleFiles > formats readable code frames",
         "checkStyleFiles > honors gitignore while walking a repository",
