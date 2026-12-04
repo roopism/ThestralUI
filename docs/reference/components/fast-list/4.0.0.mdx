@@ -61,3 +61,9 @@ Use `horizontal` with `dir="rtl"` for a route that starts at the right edge. Sup
 On web, the example marks each rendered row as a `listitem` inside a `list`. It sets `aria-posinset` to the one-based data index and `aria-setsize` to the total number of checkpoints. This gives the screen reader each row’s place in the full route as the mounted rows change.
 
 For pull-to-refresh on a vertical list, pass `onRefresh` and a controlled `refreshing` value. Set `refreshing` while the request is in flight and clear it when the request settles. A touch user on web can pull down from the top of the list.
+
+## FlatList benchmark
+
+FastList and React Native Web FlatList each took a median of 16.4 ms to lay out the first row in a production build on Linux arm64 with Chromium 159.0.8154.6. Each list missed a median of zero JavaScript frames during a two-second scroll. One FastList trial missed two frames.
+
+The benchmark rendered 1,000 fixed-height rows of 48 pixels in a 384-pixel viewport and verified that row 1,000 became visible on every trial. It alternated list order, discarded one warmup per list and measured three trials per list.
