@@ -34,7 +34,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 
 | State | Scenario |
 | --- | --- |
-| should fire onInteraction when switching tabs | [TabsOnInteraction.test.ts](../../code/kitchen-sink/e2e/TabsOnInteraction.test.ts) |
+| should fire onInteraction when switching tabs | [TabsOnInteraction.test.ts](../../code/test-app/e2e/TabsOnInteraction.test.ts) |
 
 ## Tokens
 
@@ -46,6 +46,5 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [TabsCustomDemo.tsx](../../code/demos/src/TabsCustomDemo.tsx)
-- Demo — [TabsAdvancedDemo.tsx](../../code/demos/src/TabsAdvancedDemo.tsx)
-- Test — [TabsOnInteraction.test.ts](../../code/kitchen-sink/e2e/TabsOnInteraction.test.ts)
+- Fixture — [TabsFixture.tsx](../../code/test-app/src/families/TabsFixture.tsx)
+- Test — [TabsOnInteraction.test.ts](../../code/test-app/e2e/TabsOnInteraction.test.ts)

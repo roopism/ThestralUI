@@ -1,8 +1,0 @@
-{
-  "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    "noEmit": true
-  },
-  // bento renders inside github.com/roopism/thestralUI, so it typechecks against the site's config
-  "include": ["src", "./site.config.ts"]
-}

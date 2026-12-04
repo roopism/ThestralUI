@@ -4,7 +4,6 @@ description: A toggle between two states.
 name: switch
 component: Switch
 package: switch
-demoName: Switch
 ---
 
 <YStack className="is-sticky" />
@@ -21,35 +20,6 @@ demoName: Switch
     <Tabs.Tab value="headless" label="No styles and no dependency on ThestralUI's styling">Headless</Tabs.Tab>
   </TooltipSimple>
 </Tabs.List>
-
-<HeroContainer showAnimationDriverControl>
-  <Tabs.Content value="styled" justifyContent="center" alignItems="center" width="100%">
-    <SwitchDemo />
-  </Tabs.Content>
-  <Tabs.Content value="unstyled" justifyContent="center" alignItems="center" width="100%">
-    <SwitchDemo />
-  </Tabs.Content>
-  <Tabs.Content value="headless" justifyContent="center" alignItems="center" width="100%">
-    <SwitchHeadlessDemo />
-  </Tabs.Content>
-</HeroContainer>
-
-<Tabs.Content value="styled">
-```tsx hero template=Switch
-
-```
-</Tabs.Content>
-<Tabs.Content value="unstyled">
-```tsx hero template=Switch
-
-```
-
-</Tabs.Content>
-  <Tabs.Content value="headless">
-```tsx hero template=SwitchHeadless
-
-```
-</Tabs.Content>
 
 
 
@@ -126,19 +96,11 @@ styled components.
 
 If you define a `checked` variant, it will apply those styles.
 
-```tsx template=Switch
-
-```
-
 </Tabs.Content>
 
 <Tabs.Content value="headless">
 
 Using the `useSwitch` API, you can make your own Switch from scratch.
-
-```tsx template=SwitchHeadless
-
-```
 
 </Tabs.Content>
 

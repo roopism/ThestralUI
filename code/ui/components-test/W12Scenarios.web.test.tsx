@@ -7,8 +7,8 @@ import {
   readScenarios,
   runScenario,
   type Target,
-} from '../../kitchen-sink/scenarios/contract'
-import * as fixtures from '../../kitchen-sink/src/usecases/W12Scenarios'
+} from '../../test-app/scenarios/contract'
+import * as fixtures from '../../test-app/src/usecases/W12Scenarios'
 
 const config = createThestralUI(getDefaultThestralUIConfig())
 class LayoutObserver {
@@ -26,7 +26,7 @@ afterAll(() => {
 afterAll(() => vi.unstubAllGlobals())
 afterEach(cleanup)
 
-for (const scenario of readScenarios(join(__dirname, '../../kitchen-sink/scenarios'))) {
+for (const scenario of readScenarios(join(__dirname, '../../test-app/scenarios'))) {
   test(scenario.id, async () => {
     const Fixture = fixtures[scenario.fixture as keyof typeof fixtures]
     const app = render(

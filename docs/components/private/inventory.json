@@ -7,7 +7,7 @@
     ],
     "doc": "docs/reference/components/empty/1.0.0.mdx",
     "stories": [
-      "code/demos/src/EmptyDemo.tsx"
+      "code/test-app/src/families/EmptyFixture.tsx"
     ],
     "tests": [
       "code/ui/components-test/Empty.web.test.tsx",

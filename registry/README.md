@@ -17,7 +17,7 @@ Nothing is hand-duplicated.
 registry/json/registry.json        ← shadcn registry index
 registry/json/r/button.json        ← shadcn registry-item (the copy-paste payload)
         │
-        ├─▶ downstream copies (demos, kitchen-sink, site, canary) — drift-checked
+        ├─▶ downstream copies (site, canary) — drift-checked
         └─▶ blank web + blank Expo apps — installed, built, interacted with in CI
 ```
 
@@ -49,7 +49,7 @@ reprefixes it; everything else is byte-identical. That is what makes the drift
 check exact: any other difference is drift.
 
 - skin → shipped registry copy: prefix stripped (`ButtonFrame`).
-- skin → demos copy: `DemoButtonFrame`; kitchen-sink: `KitchenSinkButtonFrame`; etc.
+- skin → site copy: `SiteButtonFrame`; canary: `CanaryButtonFrame`.
 
 ## Commands
 

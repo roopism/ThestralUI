@@ -45,7 +45,7 @@ The root reads the active background color. The title and description read the a
 
 ## Evidence
 
-- [Empty demo](../../../code/demos/src/EmptyDemo.tsx)
+- [Empty visual fixture](../../../code/test-app/src/families/EmptyFixture.tsx)
 - [Live example](../../site/empty-example.tsx)
 - [Web component tests](../../../code/ui/components-test/Empty.web.test.tsx)
 - [Native component tests](../../../code/ui/components-test/Empty.native.test.tsx)

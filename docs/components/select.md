@@ -50,7 +50,7 @@ Usage and composition examples appear in [3.0.0.mdx](../../docs/reference/compon
 | State | Scenario |
 | --- | --- |
 | renders the selected item label while closed | [Select.native.test.tsx](../../code/ui/components-test/Select.native.test.tsx) |
-| hover, scroll and keyboard re-render only the items that change | [SelectRenderBudget.test.tsx](../../code/kitchen-sink/tests/SelectRenderBudget.test.tsx) |
+| hover, scroll and keyboard re-render only the items that change | [SelectRenderBudget.test.tsx](../../code/test-app/tests/SelectRenderBudget.test.tsx) |
 
 ## Tokens
 
@@ -62,6 +62,6 @@ Token values come from the consumer’s ThestralUI configuration.
 
 ## Evidence
 
-- Demo — [SelectDemo.tsx](../../code/demos/src/SelectDemo.tsx)
+- Fixture — [SelectFixture.tsx](../../code/test-app/src/families/SelectFixture.tsx)
 - Test — [Select.native.test.tsx](../../code/ui/components-test/Select.native.test.tsx)
-- Test — [SelectRenderBudget.test.tsx](../../code/kitchen-sink/tests/SelectRenderBudget.test.tsx)
+- Test — [SelectRenderBudget.test.tsx](../../code/test-app/tests/SelectRenderBudget.test.tsx)
