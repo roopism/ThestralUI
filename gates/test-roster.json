@@ -7848,8 +7848,8 @@
         "static-resolve entry > resolves theme tokens for web element"
       ],
       "code/core/core-test/staticResolveTestApp.test.ts": [
-        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > resolves test-app real-world component styles",
+        "test-app static-resolve benchmark & validation > test-app config loads successfully into static-resolve",
         "test-app static-resolve benchmark & validation > times a cold 1k-element resolveStatic batch"
       ],
       "code/core/core-test/styleNativeMappings.native.test.tsx": [
