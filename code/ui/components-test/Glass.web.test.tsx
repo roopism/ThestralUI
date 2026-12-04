@@ -78,6 +78,19 @@ afterEach(() => {
   env.blur = true
 })
 
+test('web Glass blurs the backdrop and tints it with the surface token', () => {
+  const { getByTestId, getByText } = renderGlass({ tint: 'background' })
+  const glass = getByTestId('glass')
+  expect(glass.parentElement).toBe(getByTestId('group'))
+  expect(getByTestId('group')).not.toHaveAttribute('spacing')
+  expect(declared(glass, 'backdrop-filter').join()).toContain('blur(24px)')
+  expect(declared(glass, 'background-color').length).toBeGreaterThan(0)
+  expect(declared(glass, 'background-color')).toEqual(['var(--background)'])
+  expect(themeColor(glass, '--background')).toBe('#d8c8e8')
+  expect(getByText('Now playing').parentElement).toBe(glass)
+  expect(glass).not.toHaveAttribute('role')
+})
+
 test('web Glass blurs the backdrop behind its children', () => {
   const { getByTestId, getByText } = renderGlass()
   const glass = getByTestId('glass')

@@ -15,6 +15,60 @@ const full = {
 
 afterEach(() => vi.unstubAllEnvs())
 
+test('Liquid Glass renders the native GlassView with token-resolved props', async () => {
+  const { tree, find, style, tintLayers } = await loadGlass(full, 'light', 'clear', {
+    tint: 'color/50',
+  })
+  const [outer] = find('GlassView')
+  expect(outer.props).toMatchObject({
+    glassEffectStyle: 'clear',
+    isInteractive: true,
+    colorScheme: 'light',
+  })
+  expect(outer.props.tintColor).toBeUndefined()
+  expect(style(tintLayers(outer)[0]).backgroundColor).toBe('rgba(0,0,0,0.5)')
+  expect(style(outer)).toMatchObject({ borderTopLeftRadius: expect.any(Number) })
+  expect(style(outer).paddingTop).toEqual(expect.any(Number))
+  expect(find('GlassView')).toHaveLength(2)
+  expect(find('GlassContainer')[0].props.spacing).toEqual(expect.any(Number))
+  expect(tree.root.findAll((node) => node.props.accessible === true)).toHaveLength(0)
+  await act(async () => tree.unmount())
+})
+
+test('without Liquid Glass it falls back to expo-blur with a token tint layer', async () => {
+  const { tree, find, style, tintLayers } = await loadGlass(
+    { BlurView: 'BlurView' },
+    'light',
+    'clear',
+    { tint: 'color/50' }
+  )
+  const [outer] = find('BlurView')
+  expect(outer.props).toMatchObject({
+    tint: 'systemUltraThinMaterialLight',
+    intensity: 50,
+  })
+  expect(find('GlassView')).toHaveLength(0)
+  expect(find('GlassContainer')).toHaveLength(0)
+  expect(tintLayers(outer)).toHaveLength(2)
+  expect(tintLayers(find('BlurView')[1])).toHaveLength(1)
+  expect(style(tintLayers(outer)[0]).backgroundColor).toBe('rgba(0,0,0,0.5)')
+  expect(style(tintLayers(find('BlurView')[1])[0]).backgroundColor).toBe(
+    'rgba(255,255,255,0.25)'
+  )
+  await act(async () => tree.unmount())
+})
+
+test('with neither module it renders the solid theme surface', async () => {
+  const { tree, find, style, frame } = await loadGlass({}, 'light', 'clear', {
+    tint: 'color/50',
+  })
+  expect(find('GlassView')).toHaveLength(0)
+  expect(find('BlurView')).toHaveLength(0)
+  expect(style(frame()).backgroundColor).toBeTruthy()
+  expect(style(frame()).backgroundColor).toBe('#fff')
+  await act(async () => tree.unmount())
+})
+
 test.each(materials)(
   'Liquid Glass paints $glassStyle tints in $theme',
   async ({ theme, glassStyle, ink, white }) => {

@@ -11130,17 +11130,49 @@
       "code/ui/components-test/FullscreenProps.web.test.tsx": [
         "fullscreen prop removal > does not register fullscreen as a stack or scroll-view variant"
       ],
+      "code/ui/components-test/Glass.android.test.tsx": [
+        "Android draws one 'clear' tint in 'dark'",
+        "Android draws one 'clear' tint in 'light'",
+        "Android draws one 'regular' tint in 'dark'",
+        "Android draws one 'regular' tint in 'light'",
+        "Android draws the solid 'dark' surfaces when blur is unavailable or transparency is reduced",
+        "Android draws the solid 'light' surfaces when blur is unavailable or transparency is reduced"
+      ],
       "code/ui/components-test/Glass.native.test.tsx": [
+        "Liquid Glass paints 'clear' tints in 'dark'",
+        "Liquid Glass paints 'clear' tints in 'light'",
+        "Liquid Glass paints 'regular' tints in 'dark'",
+        "Liquid Glass paints 'regular' tints in 'light'",
         "Liquid Glass renders the native GlassView with token-resolved props",
+        "Reduce Transparency restores the dark solid surfaces after blur",
         "Reduce Transparency swaps Liquid Glass for the solid surface and back",
         "a missing optional peer is detected safely by the real loader",
+        "expo-blur draws 'clear' with the 'dark' tint",
+        "expo-blur draws 'clear' with the 'light' tint",
+        "expo-blur draws 'regular' with the 'dark' tint",
+        "expo-blur draws 'regular' with the 'light' tint",
+        "iOS blur draws 'clear' with the 'dark' tint",
+        "iOS blur draws 'clear' with the 'light' tint",
+        "iOS blur draws 'regular' with the 'dark' tint",
+        "iOS blur draws 'regular' with the 'light' tint",
+        "with neither module it renders the solid dark surfaces",
+        "with neither module it renders the solid light surfaces",
         "with neither module it renders the solid theme surface",
         "without Liquid Glass it falls back to expo-blur with a token tint layer"
       ],
       "code/ui/components-test/Glass.web.test.tsx": [
+        "a light theme uses its custom solid surface when blur is unavailable",
+        "an explicit tint retains its theme token and alpha in dark",
+        "an explicit tint retains its theme token and alpha in light",
         "browsers without backdrop-filter get the solid surface",
+        "clear has a translucent white fill over an unamplified backdrop",
+        "clear keeps its white fill in a colored light theme",
         "prefers-reduced-transparency renders the solid surface and follows changes",
-        "web Glass blurs the backdrop and tints it with the surface token"
+        "reduced transparency draws the dark theme background",
+        "regular has a translucent white fill over an unamplified backdrop",
+        "regular keeps its white fill in a colored light theme",
+        "web Glass blurs the backdrop and tints it with the surface token",
+        "web Glass blurs the backdrop behind its children"
       ],
       "code/ui/components-test/HostPassthrough.native.test.tsx": [
         "'Button' points to its native host and detaches",

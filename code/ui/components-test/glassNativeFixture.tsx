@@ -1,4 +1,5 @@
 import { getDefaultThestralUIConfig } from '@thestralui/config-default'
+import type { GlassExtraProps } from '@thestralui/glass'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import TestRenderer, { act } from 'react-test-renderer'
 
@@ -34,7 +35,8 @@ const base = getDefaultThestralUIConfig()
 export async function loadGlass(
   natives?: Natives,
   theme: 'light' | 'dark' = 'light',
-  glassStyle?: 'clear' | 'regular'
+  glassStyle?: 'clear' | 'regular',
+  colors: Pick<GlassExtraProps, 'tint' | 'surface'> = { tint: 'ink/80', surface: 'ink' }
 ) {
   vi.resetModules()
   if (natives) {
@@ -60,8 +62,7 @@ export async function loadGlass(
           <Glass
             testID="outer"
             glassStyle={glassStyle}
-            tint="ink/80"
-            surface="ink"
+            {...colors}
             interactive
             borderRadius="6"
             padding="4"
