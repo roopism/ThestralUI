@@ -6,6 +6,9 @@ import {
   loadGlass,
   materialCases as materials,
 } from './glassNativeFixture'
+// The native accessibility fixture must be installed before the public entry loads.
+import { ThestralUIProvider, createThestralUI } from '@thestralui/core'
+import { Glass } from '@thestralui/glass'
 
 const full = {
   GlassView: 'GlassView',
@@ -59,9 +62,14 @@ test('without Liquid Glass it falls back to expo-blur with a token tint layer', 
 })
 
 test('with neither module it renders the solid theme surface', async () => {
-  const { tree, find, style, frame } = await loadGlass({}, 'light', 'clear', {
-    tint: 'color/50',
-  })
+  const { tree, find, style, frame } = await loadGlass(
+    undefined,
+    'light',
+    'clear',
+    { tint: 'color/50' },
+    { Glass, ThestralUIProvider, createThestralUI }
+  )
+  expect(tree.root.findAllByType(Glass)).toHaveLength(2)
   expect(find('GlassView')).toHaveLength(0)
   expect(find('BlurView')).toHaveLength(0)
   expect(style(frame()).backgroundColor).toBeTruthy()
@@ -195,13 +203,7 @@ test('a missing optional peer is detected safely by the real loader', async () =
   expect(find('BlurView')).toHaveLength(0)
   await act(async () => tree.unmount())
 
-  const entry = await loadGlass(
-    undefined,
-    'light',
-    'clear',
-    {},
-    () => import('@thestralui/glass')
-  )
+  const entry = await loadGlass(undefined, 'light', 'clear', {})
   expect(entry.style(entry.frame()).backgroundColor).toBeTruthy()
   await act(async () => entry.tree.unmount())
 })

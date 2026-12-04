@@ -31,23 +31,27 @@ vi.mock('react-native', async (load) => {
 type Natives = Partial<Record<'GlassView' | 'GlassContainer' | 'BlurView', string>>
 const base = getDefaultThestralUIConfig()
 
-// each case loads Glass afresh: availability is decided once, when the module loads
+// The native entry captures optional host components when its module loads.
 export async function loadGlass(
   natives?: Natives,
   theme: 'light' | 'dark' = 'light',
   glassStyle?: 'clear' | 'regular',
   colors: Pick<GlassExtraProps, 'tint' | 'surface'> = { tint: 'ink/80', surface: 'ink' },
-  loadEntry: () => Promise<Pick<typeof import('@thestralui/glass'), 'Glass'>> = () =>
-    import('../glass/src/Glass.native')
+  entry?: Pick<typeof import('@thestralui/glass'), 'Glass'> &
+    Pick<typeof import('@thestralui/core'), 'ThestralUIProvider' | 'createThestralUI'>
 ) {
   vi.resetModules()
   if (natives) {
-    vi.doMock('../glass/src/nativeModules', () => ({ loadGlassModules: () => natives }))
+    vi.doMock('../glass/dist/esm/nativeModules.native.js', () => ({
+      loadGlassModules: () => natives,
+    }))
   } else {
-    vi.doUnmock('../glass/src/nativeModules')
+    vi.doUnmock('../glass/dist/esm/nativeModules.native.js')
   }
-  const { ThestralUIProvider, createThestralUI } = await import('@thestralui/core')
-  const { Glass } = await loadEntry()
+  // Keep the provider and component in the same module instance after a reset.
+  const { ThestralUIProvider, createThestralUI } =
+    entry ?? (await import('@thestralui/core'))
+  const { Glass } = entry ?? (await import('@thestralui/glass'))
   const config = createThestralUI({
     ...base,
     themes: {
