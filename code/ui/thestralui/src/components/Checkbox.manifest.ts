@@ -2,7 +2,7 @@ import type { SkinManifest } from './registry-manifest'
 
 export const manifest = {
   description:
-    'v2-look Checkbox: token-based sizing, theme background/border/focus styling, disabled dimming, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.',
+    'v2-look Checkbox: token-based sizing, theme background/border/focus styling, a muted disabled fill with a visible outline, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.',
   categories: ['form'],
   tokens: [
     'background',
@@ -11,5 +11,6 @@ export const manifest = {
     'border-color-hover',
     'border-color-press',
     'outline-color',
+    'placeholder-color',
   ],
 } satisfies SkinManifest

@@ -7,7 +7,9 @@ export declare const dialogContentStyles: {
     readonly backgroundColor: 'background';
     readonly borderWidth: 1;
     readonly borderColor: 'border-color';
+    readonly maxWidth: '90%';
     readonly padding: '4';
+    readonly gap: '2';
     readonly borderRadius: '4';
     readonly elevate: true;
 };

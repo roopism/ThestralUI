@@ -33,8 +33,8 @@ export function ScrollViewRefCase() {
     }
   }
   return (
-    <YStack height={400} gap="2">
-      <XStack gap="2">
+    <YStack height={400} padding="4" gap="2">
+      <XStack gap="2" flexWrap="wrap">
         {commands.map(([id, label]) => (
           <Button key={id} id={id} testID={id} size="sm" onPress={() => execute(id)}>
             {label}

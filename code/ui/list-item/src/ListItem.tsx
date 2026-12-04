@@ -69,7 +69,6 @@ export const ListItemText = styled(SizableText, {
 export const ListItemSubtitle = styled(ListItemText, {
   context: ListItemContext,
   displayName: 'ListItemSubtitle',
-  opacity: 0.6,
   maxWidth: '100%',
 })
 

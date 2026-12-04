@@ -92,7 +92,8 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
 
     disabled: {
       true: {
-        opacity: 0.35,
+        borderColor: 'placeholder-color',
+        borderStyle: 'dashed',
       },
     },
 

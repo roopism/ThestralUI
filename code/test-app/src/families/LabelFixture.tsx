@@ -2,7 +2,7 @@ import { Input, Label, Switch, YStack } from 'thestralui'
 
 export function LabelFixture() {
   return (
-    <YStack gap="2">
+    <YStack width="100%" maxWidth={400} padding="4" gap="2">
       <Label htmlFor="entry-name">Name</Label>
       <Input id="entry-name" />
       <Label htmlFor="entry-notify">Notify on review</Label>

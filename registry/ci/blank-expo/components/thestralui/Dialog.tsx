@@ -25,7 +25,9 @@ export const dialogContentStyles = {
   backgroundColor: 'background',
   borderWidth: 1,
   borderColor: 'border-color',
+  maxWidth: '90%',
   padding: '4',
+  gap: '2',
   borderRadius: '4',
   elevate: true,
 } as const

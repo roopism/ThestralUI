@@ -57,6 +57,7 @@ const inputSkin = {
   fontFamily: 'body',
   lineHeight: isWeb ? 'sm' : undefined,
   color: 'color',
+  placeholderTextColor: 'placeholder-color',
   backgroundColor: 'background',
   borderColor: 'border-color hover:border-color-hover focus:border-color-focus',
   borderWidth: 1,

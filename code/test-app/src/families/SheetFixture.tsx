@@ -15,7 +15,7 @@ export function SheetFixture() {
       >
         <Sheet.Overlay />
         <Sheet.Handle />
-        <Sheet.Container p="4">
+        <Sheet.Container p="4" gap="2">
           <Sheet.Background />
           <Input aria-label="Sheet value" />
           <Button onPress={() => setOpen(false)}>Close</Button>

@@ -35,13 +35,13 @@ export function TabsFixture() {
           </Tabs.Tab>
         </Tabs.List>
         <Separator vertical={vertical} />
-        <Tabs.Content value="Profile">
+        <Tabs.Content p="2" value="Profile">
           <Text testID="settings-content-Profile">Profile</Text>
         </Tabs.Content>
-        <Tabs.Content value="Connections">
+        <Tabs.Content p="2" value="Connections">
           <Text testID="settings-content-Connections">Connections</Text>
         </Tabs.Content>
-        <Tabs.Content value="Notifications">
+        <Tabs.Content p="2" value="Notifications">
           <Text testID="settings-content-Notifications">Notifications</Text>
         </Tabs.Content>
       </Root>

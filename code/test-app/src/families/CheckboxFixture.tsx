@@ -30,7 +30,7 @@ export function CheckboxFixture() {
                 <Check />
               </Checkbox.Indicator>
             </Checkbox>
-            <Label htmlFor={id} opacity={disabled ? 0.5 : 1}>
+            <Label htmlFor={id} color={disabled ? 'placeholder-color' : 'color'}>
               {label}
             </Label>
           </XStack>

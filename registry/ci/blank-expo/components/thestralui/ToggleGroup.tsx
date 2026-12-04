@@ -1,7 +1,7 @@
 // Styled ToggleGroup = the unstyled @thestralui/ui ToggleGroup behavior + the
 // default v2-look skin on its Item (theme palette, border, hover/press/focus
-// color styling, the default active appearance) and the size table: a square
-// hit target, the control height plus the skin's 1px border.
+// color styling, the default active appearance) and the size table: a minimum
+// hit target that can grow with its label.
 // Single skin definition; the shadcn registry item is generated from this file.
 import {
   type ComponentSize,
@@ -17,11 +17,11 @@ import type * as React from 'react'
 export type ToggleGroupSize = ComponentSize | boolean
 
 const toggleGroupItemSize = {
-  xs: { width: 26, height: 26, borderRadius: 'sm' },
-  sm: { width: 34, height: 34, borderRadius: 'md' },
-  md: { width: 38, height: 38, borderRadius: 'md' },
-  lg: { width: 42, height: 42, borderRadius: 'md' },
-  xl: { width: 50, height: 50, borderRadius: 'lg' },
+  xs: { minWidth: 26, minHeight: 26, borderRadius: 'sm' },
+  sm: { minWidth: 34, minHeight: 34, borderRadius: 'md' },
+  md: { minWidth: 38, minHeight: 38, borderRadius: 'md' },
+  lg: { minWidth: 42, minHeight: 42, borderRadius: 'md' },
+  xl: { minWidth: 50, minHeight: 50, borderRadius: 'lg' },
 } as const
 
 export const ToggleGroupItem = styled(UiToggleGroup.Item, {
@@ -33,6 +33,7 @@ export const ToggleGroupItem = styled(UiToggleGroup.Item, {
   backgroundColor: 'background hover:background-hover press:background-press',
   borderColor: 'border-color hover:border-color-hover press:border-color-press',
   borderWidth: 1,
+  paddingInline: '2',
   outlineColor: 'focus-visible:outline-color',
   outlineWidth: 'focus-visible:2px',
   outlineStyle: 'focus-visible:solid',

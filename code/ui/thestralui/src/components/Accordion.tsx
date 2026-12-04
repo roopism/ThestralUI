@@ -15,6 +15,7 @@ import type * as React from 'react'
 export const AccordionTrigger = styled(UiAccordion.Trigger, {
   displayName: 'AccordionTrigger',
   cursor: 'pointer',
+  width: '100%',
   backgroundColor:
     'background hover:background-hover press:background-press focus:background-focus',
   padding: '4',

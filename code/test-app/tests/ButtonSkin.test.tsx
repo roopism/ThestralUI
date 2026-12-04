@@ -26,11 +26,25 @@ test('disables press and focus behavior', async ({ page }) => {
   await expect(button).toBeDisabled()
   await expect(button).toHaveAttribute('aria-disabled', 'true')
   await expect(button).toHaveAttribute('tabindex', '-1')
-  // A1 canonical `disabled` state (registry meta.states=['disabled','pressed']
-  // for button) styles the copied skin: the `variants: { disabled: { true } }`
-  // block dims the frame. proves the state modifier resolves to real styling,
-  // not just the behavior's aria/tabindex.
-  await expect(button).toHaveCSS('opacity', '0.35')
+  await expect(button).toHaveCSS('border-style', 'dashed')
+  await expect(button).toHaveCSS('opacity', '1')
+
+  const contrast = await button.evaluate((element) => {
+    const canvas = document.createElement('canvas').getContext('2d')!
+    const luminance = (color: string) => {
+      canvas.fillStyle = color
+      canvas.fillRect(0, 0, 1, 1)
+      const [r, g, b] = Array.from(canvas.getImageData(0, 0, 1, 1).data, (channel) => {
+        const unit = channel / 255
+        return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const ground = luminance(getComputedStyle(element).backgroundColor)
+    const ink = luminance(getComputedStyle(element.querySelector('span')!).color)
+    return (Math.max(ground, ink) + 0.05) / (Math.min(ground, ink) + 0.05)
+  })
+  expect(contrast).toBeGreaterThanOrEqual(4.5)
 
   await button.evaluate((element) => {
     ;(element as HTMLElement).click()
