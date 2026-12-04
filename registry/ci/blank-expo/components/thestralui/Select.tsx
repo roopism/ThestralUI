@@ -1,3 +1,5 @@
+'use client'
+
 // Styled Select = the unstyled @thestralui/ui Select behavior primitive + the
 // default v2-look skin, layered here in `thestralui`. Single skin definition; the
 // shadcn registry item is generated from this file. Default chevron/check icons
@@ -7,10 +9,10 @@
 //
 // Sizing is preset-based: `size` is one of xs sm md lg xl (default md), owned
 // inline here like every other skin.
+import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import {
   type ComponentSize,
   createStyledContext,
-  type GetProps,
   styled,
   withStaticProperties,
 } from '@thestralui/core'
@@ -78,7 +80,7 @@ const selectTextSizing = selectSizing((_inline, _block, _radius, fontSize) =>
 const nativeChevronStroke = (angle: number) =>
   `linear-gradient(${angle}deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px))`
 
-// A native select ignores line height, so match the trigger height explicitly.
+// Use the trigger height as a floor so larger text can expand the native select.
 const selectNativeSizing = selectSizing(
   (paddingInline, paddingBlock, radius, fontSize, height) => {
     const padding = Number(paddingInline) * 4
@@ -86,7 +88,7 @@ const selectNativeSizing = selectSizing(
     return {
       ...frameSize(paddingInline, paddingBlock, radius),
       ...textSize(fontSize),
-      height,
+      minHeight: height,
       paddingRight: padding + 20,
       backgroundPosition: `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`,
     }
@@ -100,7 +102,6 @@ const SelectNative = styled(SizableText, {
   borderColor: 'border-color disabled:border-color-disabled',
   borderWidth: 1,
   color: 'color disabled:placeholder-color',
-  outlineWidth: 0,
   userSelect: 'none',
   backgroundImage: `${nativeChevronStroke(45)}, ${nativeChevronStroke(-45)}`,
   backgroundRepeat: 'no-repeat',
@@ -112,7 +113,6 @@ const selectRow = {
   context: SelectContext,
   width: '100%',
   maxWidth: '100%',
-  overflow: 'hidden',
   flexWrap: 'nowrap',
   justifyContent: 'space-between',
   outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
@@ -134,9 +134,8 @@ export const SelectValue = styled(SelectBehavior.Value, {
   context: SelectContext,
   displayName: 'SelectValue',
   color: 'color disabled:placeholder-color',
-  ellipsis: true,
   ...selectTextSizing,
-})
+}).resolve(labelTruncation)
 
 const IconGlyph = styled(SizableText, {
   displayName: 'SelectIconGlyph',
@@ -173,6 +172,7 @@ export const SelectLabel = styled(SelectBehavior.Label, {
 export const SelectItem = styled(SelectBehavior.Item, {
   displayName: 'SelectItem',
   ...selectRow,
+  overflow: 'hidden',
   cursor: 'default',
   outlineOffset: -1,
   borderRadius: 6,
@@ -190,9 +190,8 @@ export const SelectItemText = styled(SelectBehavior.ItemText, {
   displayName: 'SelectItemText',
   color: 'color',
   userSelect: 'none',
-  ellipsis: true,
   ...selectTextSizing,
-})
+}).resolve(labelTruncation)
 
 export const SelectItemIndicator = styled(SelectBehavior.ItemIndicator, {
   displayName: 'SelectItemIndicator',

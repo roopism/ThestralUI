@@ -3,7 +3,7 @@
   "name": "checkbox",
   "type": "registry:ui",
   "title": "Checkbox",
-  "description": "v2-look Checkbox: token-based sizing, theme background/border/focus styling, disabled dimming, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.",
+  "description": "v2-look Checkbox: token-based sizing, theme background/border/focus styling, a muted disabled fill with a visible outline, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.",
   "files": [
     {
       "path": "components/thestralui/Checkbox.tsx",
@@ -27,7 +27,8 @@
       "border-color-disabled",
       "border-color-hover",
       "border-color-press",
-      "outline-color"
+      "outline-color",
+      "placeholder-color"
     ],
     "states": [
       "disabled",
