@@ -1,8 +1,8 @@
 import { FastList } from '@thestralui/fast-list'
 import { startFrameObserver } from '@thestralui/helpers-thestralui/performance'
 import { useEffect, useRef, useState } from 'react'
-import { Button, Text, View } from 'thestralui'
-import { FlatList } from './fastListBenchControl'
+import { Text, View } from 'thestralui'
+import { FlatList, Pressable, RowView } from './fastListBenchControl'
 
 const rows = Array.from({ length: 1000 }, (_, i) => `Row ${i + 1}`)
 const rowHeight = 48
@@ -63,7 +63,7 @@ function MeasureList({ kind, run }: Trial) {
       list.current = value
     },
     renderItem: ({ item, index }: { item: string; index: number }) => (
-      <View
+      <RowView
         style={{ height: rowHeight }}
         onLayout={
           index === 0
@@ -75,7 +75,7 @@ function MeasureList({ kind, run }: Trial) {
         }
       >
         <Text>{item}</Text>
-      </View>
+      </RowView>
     ),
   }
   return (
@@ -113,13 +113,15 @@ export function FastListBench() {
   return (
     <View>
       {(['FastList', 'FlatList'] as const).map((kind) => (
-        <Button
+        <Pressable
           key={kind}
+          accessibilityRole="button"
           accessibilityLabel={kind}
+          style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
           onPress={() => setTrial((last) => ({ kind, run: (last?.run ?? 0) + 1 }))}
         >
-          {kind}
-        </Button>
+          <Text>{kind}</Text>
+        </Pressable>
       ))}
       {trial && <MeasureList key={trial.run} {...trial} />}
     </View>

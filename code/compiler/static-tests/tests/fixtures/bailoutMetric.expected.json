@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "files": 288,
+    "files": 289,
     "failed": 0,
-    "found": 2847,
-    "lowered": 2249,
-    "flattened": 2244,
+    "found": 2852,
+    "lowered": 2254,
+    "flattened": 2249,
     "styled": 63,
     "bailed": 598
   },
