@@ -8,8 +8,14 @@ export function NativeFormTargetsCase() {
         <RadioGroup.Item value="walk" aria-label="Walk" />
       </RadioGroup>
       <Select native="web" defaultValue="home">
-        <Select.Trigger aria-label="Destination" />
-        <Select.Group width={16} height={16} maxHeight={16} padding={0}>
+        <Select.Trigger id="destination-label" aria-label="Destination" />
+        <Select.Group
+          aria-labelledby="destination-label"
+          width={16}
+          height={16}
+          maxHeight={16}
+          padding={0}
+        >
           <Select.Item value="home">
             <Select.ItemText>Home</Select.ItemText>
           </Select.Item>

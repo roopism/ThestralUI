@@ -14,6 +14,7 @@ import {
 import { FocusScopeController } from '@thestralui/focus-scope'
 import { registerFocusable } from '@thestralui/focusable'
 import { withStaticProperties } from '@thestralui/helpers'
+import { LabelFrame } from '@thestralui/label'
 import { useControllableState } from '@thestralui/use-controllable-state'
 import type { ControllableStateSetter } from '@thestralui/use-controllable-state'
 import * as React from 'react'
@@ -41,7 +42,6 @@ import {
 } from './selectionController'
 import type {
   SelectActiveChangeDetails,
-  SelectImplProps,
   SelectOpenChangeDetails,
   SelectProps,
   SelectScopedProps,
@@ -263,7 +263,7 @@ export const SelectGroup = createStyledHOC(
     const content = (() => {
       if (itemParentContext.shouldRenderWebNative) {
         return (
-          <label className="t_press_target t_input_target">
+          <LabelFrame display="inline-flex" className="t_press_target">
             <NativeSelect
               {...(StyledNativeSelect && {
                 render: StyledNativeSelect,
@@ -293,7 +293,7 @@ export const SelectGroup = createStyledHOC(
             >
               {props.children}
             </NativeSelect>
-          </label>
+          </LabelFrame>
         )
       }
       return (
@@ -308,7 +308,7 @@ export const SelectGroup = createStyledHOC(
     })()
 
     return (
-      <SelectGroupContextProvider scope={scope} id={groupId || ''}>
+      <SelectGroupContextProvider scope={scope} id={groupId}>
         {content}
       </SelectGroupContextProvider>
     )
@@ -359,10 +359,6 @@ export const SelectLabel = createStyledHOC(
 export const SelectSeparator = styled(View, {
   displayName: 'SelectSeparator',
 })
-
-const SelectSheetImpl = (props: SelectImplProps) => {
-  return <>{props.children}</>
-}
 
 /* -------------------------------------------------------------------------------------------------
  * Select
@@ -435,18 +431,16 @@ export const Select = withStaticProperties(SelectRoot, {
   FocusScope: FocusScopeController,
 })
 
-function useEmitter<A>() {
-  const listenersRef = React.useRef<Set<Function>>(new Set())
-  const emit = React.useCallback((value: A) => {
-    listenersRef.current.forEach((l) => l(value))
-  }, [])
-  const subscribe = React.useCallback((listener: (val: A) => void) => {
-    listenersRef.current.add(listener)
+function createEmitter<Value>() {
+  const listeners = new Set<(value: Value) => void>()
+  const emit = (value: Value) => listeners.forEach((listener) => listener(value))
+  const subscribe = (listener: (value: Value) => void) => {
+    listeners.add(listener)
     return () => {
-      listenersRef.current.delete(listener)
+      listeners.delete(listener)
     }
-  }, [])
-  return [emit, subscribe] as const
+  }
+  return { emit, subscribe }
 }
 
 function SelectInner(
@@ -484,7 +478,6 @@ function SelectInner(
   const nativeId = React.useId()
   const isAdapted = useAdaptIsActive(adaptScope)
   const [sheetViewportId, setSheetViewportId] = React.useState<string>()
-  const SelectImpl = isAdapted ? SelectSheetImpl : SelectInlineImpl
   const mode: SelectMode = multiple ? 'multiple' : 'single'
 
   const [valueState, requestValueChange] = useControllableState<
@@ -497,40 +490,19 @@ function SelectInner(
     transition: true,
   })
 
-  const value = React.useMemo(
-    () =>
-      mode === 'multiple'
-        ? selectedValuesFromSelection(mode, valueState)
-        : typeof valueState === 'string'
-          ? valueState
-          : '',
+  const selectedValues = React.useMemo(
+    () => selectedValuesFromSelection(mode, valueState),
     [mode, valueState]
   )
-  const selectedValues = React.useMemo(
-    () => selectedValuesFromSelection(mode, value),
-    [mode, value]
+  const value = multiple ? selectedValues : (selectedValues[0] ?? '')
+  const [registryVersion, rerenderRegistry] = React.useReducer(
+    (version) => version + 1,
+    0
   )
-
-  const [, rerenderRegistry] = React.useReducer((version) => version + 1, 0)
-  const registryRef = React.useRef<ReturnType<typeof createSelectItemRegistry> | null>(
-    null
+  const [registry] = React.useState(() => createSelectItemRegistry(rerenderRegistry))
+  const [controller] = React.useState(() =>
+    createSelectSelectionController({ mode, value, registry })
   )
-  if (!registryRef.current) {
-    registryRef.current = createSelectItemRegistry(rerenderRegistry)
-  }
-  const registry = registryRef.current
-
-  const controllerRef = React.useRef<ReturnType<
-    typeof createSelectSelectionController
-  > | null>(null)
-  if (!controllerRef.current) {
-    controllerRef.current = createSelectSelectionController({
-      mode,
-      value,
-      registry,
-    })
-  }
-  const controller = controllerRef.current
   controller.setMode(mode)
   controller.setValue(value)
 
@@ -554,9 +526,10 @@ function SelectInner(
   // null until first open so floating-ui starts from selectedIndex
   const activeIndexRef = React.useRef<number | null>(null)
 
-  const [emitActiveIndex, activeIndexSubscribe] = useEmitter<number | null>()
+  const [{ emit: emitActiveIndex, subscribe: activeIndexSubscribe }] = React.useState(
+    createEmitter<number | null>
+  )
 
-  const selectedIndexRef = React.useRef<number | null>(null)
   // a focus-driven scroll makes the browser re-dispatch mousemove under a
   // pointer that never moved; items compare against this to ignore it
   const lastPointerRef = React.useRef({ x: -1, y: -1 })
@@ -564,17 +537,11 @@ function SelectInner(
   const listRef = React.useRef<Array<HTMLElement | null>>([])
   const [valueNode, setValueNode] = React.useState<HTMLElement | null>(null)
   const selectedIndex = Math.max(0, controller.selectionAnchorIndex())
-  listContentRef.current = registry.getTypeaheadLabels()
-  // the registry re-renders this on every registration and node change, so
-  // the list ref (floating-ui's focus target array) mirrors it here
-  const itemNodes = registry.getNodes()
-  listRef.current.length = itemNodes.length
-  for (let i = 0; i < itemNodes.length; i++) listRef.current[i] = itemNodes[i]
-
-  // Intentionally dependency-less: selectedIndexRef mirrors every render for non-reactive reads.
-  useIsomorphicLayoutEffect(() => {
-    selectedIndexRef.current = selectedIndex
-  })
+  // Make the committed registry available before items run focus layout effects.
+  React.useInsertionEffect(() => {
+    listContentRef.current = registry.getTypeaheadLabels()
+    listRef.current = registry.getNodes()
+  }, [registry, registryVersion])
 
   const shouldRenderWebNative =
     isWeb &&
@@ -749,19 +716,12 @@ function SelectInner(
         renderValue={renderValue}
         lazyMount={lazyMount}
       >
-        {shouldRenderWebNative ? (
+        {shouldRenderWebNative || isAdapted ? (
           children
         ) : (
-          <SelectImpl
-            activeIndexRef={activeIndexRef}
-            listContentRef={listContentRef}
-            selectedIndexRef={selectedIndexRef}
-            {...props}
-            open={open}
-            value={value}
-          >
+          <SelectInlineImpl scope={scope} open={open} listContentRef={listContentRef}>
             {children}
-          </SelectImpl>
+          </SelectInlineImpl>
         )}
       </SelectProvider>
       {isWeb && !shouldRenderWebNative && name

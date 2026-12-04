@@ -1,61 +1,29 @@
-import { createStyledHOC, styled, View } from '@thestralui/core'
+import { createStyledHOC, styled, type ThestralUIElement, View } from '@thestralui/core'
 import { autoUpdate, useFloatingRaw as useFloating } from '@thestralui/floating'
 import { useComposedRefs } from '@thestralui/compose-refs'
-import type { ThestralUIElement } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
 import * as React from 'react'
 
 import { useSelectContext } from './context'
-import type {
-  SelectScopedProps,
-  SelectScrollButtonImplProps,
-  SelectScrollButtonProps,
-  SelectScrollButtonExtraProps,
-  SelectScrollButtonImplExtraProps,
-} from './types'
+import type { SelectScrollButtonProps, SelectScrollButtonExtraProps } from './types'
 
 export const SelectScrollButtonFrame = styled(View, {
   displayName: 'SelectScrollButton',
 })
 
 function createScrollButton(dir: 'up' | 'down', displayName: string) {
+  const scrollUp = dir === 'up'
   const Button = createStyledHOC(
     SelectScrollButtonFrame,
     (propsIn: SelectScrollButtonExtraProps, forwardedRef) => {
-      const props: SelectScopedProps<SelectScrollButtonProps> = propsIn
-      return (
-        <SelectScrollButtonImpl
-          partClassName={`is_${displayName}`}
-          {...props}
-          dir={dir}
-          ref={forwardedRef}
-        />
-      )
-    }
-  )
-  Button.displayName = displayName
-  return Button
-}
-
-export const SelectScrollUpButton = createScrollButton('up', 'SelectScrollUpButton')
-export const SelectScrollDownButton = createScrollButton('down', 'SelectScrollDownButton')
-
-const SelectScrollButtonImpl = React.memo(
-  createStyledHOC(
-    SelectScrollButtonFrame,
-    (propsIn: SelectScrollButtonImplExtraProps, forwardedRef) => {
-      const props: SelectScrollButtonImplProps = propsIn
       const {
         scope,
-        dir,
-        partClassName,
         className,
         onPointerEnter,
         onPointerLeave,
         ...frameProps
-      } = props
+      }: SelectScrollButtonProps = propsIn
       const context = useSelectContext(scope)
-      const scrollUp = dir === 'up'
       const floatingRef = context.floatingContext?.refs.floating
 
       const isVisible = scrollUp ? context.canScrollUp : context.canScrollDown
@@ -72,14 +40,11 @@ const SelectScrollButtonImpl = React.memo(
         whileElementsMounted: autoUpdate,
       })
 
-      const setFloatingRef = React.useCallback(
-        (node: ThestralUIElement | null) => {
-          refs.setFloating(node as HTMLElement | null)
-          if (arrowRef) arrowRef.current = node as HTMLDivElement | null
-        },
-        [refs.setFloating, arrowRef]
+      const composedRef = useComposedRefs<HTMLElement | ThestralUIElement | null>(
+        forwardedRef,
+        refs.setFloating,
+        arrowRef
       )
-      const composedRef = useComposedRefs(forwardedRef, setFloatingRef)
 
       const stopScroll = () => cancelAnimationFrame(frameRef.current)
       React.useEffect(() => stopScroll, [isVisible])
@@ -87,7 +52,7 @@ const SelectScrollButtonImpl = React.memo(
       return (
         <SelectScrollButtonFrame
           ref={composedRef}
-          className={`${partClassName} ${className || ''}`.trim()}
+          className={`is_${displayName} ${className || ''}`.trim()}
           aria-hidden
           {...frameProps}
           // keep hidden buttons measurable so placement reserves their actual height
@@ -97,7 +62,7 @@ const SelectScrollButtonImpl = React.memo(
           position={strategy}
           left={x || 0}
           top={y || 0}
-          width={`calc(${(floatingRef?.current?.offsetWidth ?? 0) - 2}px)`}
+          width={`${(floatingRef?.current?.offsetWidth ?? 0) - 2}px`}
           onPointerEnter={composeEventHandlers(onPointerEnter as any, () => {
             let prevNow = Date.now()
 
@@ -129,4 +94,9 @@ const SelectScrollButtonImpl = React.memo(
       )
     }
   )
-)
+  Button.displayName = displayName
+  return Button
+}
+
+export const SelectScrollUpButton = createScrollButton('up', 'SelectScrollUpButton')
+export const SelectScrollDownButton = createScrollButton('down', 'SelectScrollDownButton')

@@ -6,6 +6,7 @@ import {
   View,
   withStaticProperties,
 } from '@thestralui/core'
+import { LabelFrame } from '@thestralui/label'
 import type {
   RadioGroupContextValue,
   RadioGroupItemContextValue,
@@ -182,7 +183,9 @@ const RadioGroupItem = createStyledHOC(
     return (
       <RadioGroupItemContext.Provider value={providerValue}>
         {isWeb && native ? (
-          bubbleInput
+          <LabelFrame display="inline-flex" className="t_press_target">
+            {bubbleInput}
+          </LabelFrame>
         ) : (
           <>
             <RovingFocusGroup.Item {...rovingFocusGroupAttrs}>

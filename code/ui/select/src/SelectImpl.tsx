@@ -6,7 +6,6 @@ import {
   useFloatingRaw as useFloatingDom,
   useInteractions,
   useListNavigation,
-  useRole,
   useTypeahead,
   type FloatingInteractionContext,
   type SideObject,
@@ -28,7 +27,9 @@ import type {
   SelectOpenChangeDetails,
 } from './types'
 
-export const SelectInlineImpl = (props: SelectImplProps) => {
+export const SelectInlineImpl = (
+  props: Pick<SelectImplProps, 'children' | 'scope' | 'open' | 'listContentRef'>
+) => {
   const { scope, children, open = false, listContentRef } = props
 
   const selectContext = useSelectContext(scope)
@@ -201,7 +202,6 @@ export const SelectInlineImpl = (props: SelectImplProps) => {
   const interactionsProps = [
     useClick(interactionContext, { event: 'mousedown', keyboardHandlers: false }),
     // useDismiss removed - already handled by Dismissable in SelectContent
-    useRole(interactionContext, { role: 'listbox' }),
     useListNavigation(interactionContext, {
       listRef: listItemsRef,
       // items focus themselves from the active-index emitter, and the hook's

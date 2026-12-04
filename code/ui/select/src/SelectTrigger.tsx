@@ -4,11 +4,12 @@ import {
   createChangeEventDetails,
   createStyledHOC,
   styled,
+  Text,
   View,
   type GetProps,
-  type ThestralUIElement,
 } from '@thestralui/core'
 import { composeEventHandlers } from '@thestralui/helpers'
+import { LabelFrame } from '@thestralui/label'
 import * as React from 'react'
 
 import { useSelectContext, useSelectItemParentContext } from './context'
@@ -36,7 +37,9 @@ export const SelectTrigger = createStyledHOC(
     const context = useSelectContext(scope)
     const itemParentContext = useSelectItemParentContext(scope)
     const labelId = React.useId()
-    const [button, setButton] = React.useState<ThestralUIElement | null>(null)
+    const [button, setButton] = React.useState<React.ComponentRef<
+      typeof SelectTriggerFrame
+    > | null>(null)
     const composedRefs = useComposedRefs(
       forwardedRef,
       context.floatingContext?.refs.setReference as any,
@@ -49,15 +52,20 @@ export const SelectTrigger = createStyledHOC(
       const labelledBy =
         triggerProps['aria-labelledby'] ?? triggerProps.accessibilityLabelledBy
       return (
-        <label
-          className="t_select_label"
+        <LabelFrame
+          id={triggerProps.id === itemParentContext.id ? undefined : triggerProps.id}
+          position="absolute"
+          width={1}
+          height={1}
+          overflow="hidden"
+          clipPath="inset(50%)"
           htmlFor={itemParentContext.id}
           aria-labelledby={Array.isArray(labelledBy) ? labelledBy.join(' ') : labelledBy}
         >
           {triggerProps['aria-label'] ??
             triggerProps.accessibilityLabel ??
             triggerProps.children}
-        </label>
+        </LabelFrame>
       )
     }
 
@@ -130,12 +138,15 @@ export const SelectTrigger = createStyledHOC(
       // A combobox takes its name from a referenced label. Keep the reference
       // on the rendered contents so selected values and custom text stay live.
       children = (
-        <span id={labelId} style={{ display: 'contents' }}>
+        <Text id={labelId} display="contents">
           {children}
-        </span>
+        </Text>
       )
     }
-    const id = triggerProps.id ?? itemParentContext.id ?? (triggerProps.asChild ? labelId : undefined)
+    const id =
+      triggerProps.id ??
+      itemParentContext.id ??
+      (triggerProps.asChild ? labelId : undefined)
 
     return (
       <SelectTriggerFrame
@@ -146,7 +157,9 @@ export const SelectTrigger = createStyledHOC(
           isWeb &&
           !triggerProps['aria-label'] &&
           !(button as HTMLButtonElement | null)?.labels?.length
-            ? (triggerProps.asChild ? id : labelId)
+            ? triggerProps.asChild
+              ? id
+              : labelId
             : undefined
         }
         role="combobox"

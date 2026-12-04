@@ -37,7 +37,6 @@ export function useRadioGroup(params: UseRadioGroupParams) {
     native,
     accentColor,
     orientation,
-    ref,
   } = params
   const [value, setValue] = useControllableState({
     prop: valueProp,
@@ -122,16 +121,18 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
 
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
   const hasConsumerStoppedPropagationRef = useRef(false)
-  const ref = useRef<any>(null)
-  const composedRefs = useComposedRefs(refProp, (node) => setButton(node), ref)
+  const composedRefs = useComposedRefs<UseRadioItemParams['ref']>(refProp, setButton)
   const isArrowKeyPressedRef = useRef(false)
 
-  const isFormControl = isWeb ? (button ? Boolean(button.closest('form')) : true) : false
+  const isFormControl = isWeb && (!button || !!button.closest('form'))
 
   const checked = groupValue === value
 
   const labelId = useLabelContext(button)
-  const labelledBy = ariaLabelledby || labelId
+  const labelProps = {
+    'aria-label': params['aria-label'],
+    'aria-labelledby': ariaLabelledby || labelId,
+  }
 
   useEffect(() => {
     if (isWeb) {
@@ -174,6 +175,9 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
   }
 
   const isDisabled = disabled || itemDisabled
+  const selectItem = () => {
+    if (!checked) onChange?.(value)
+  }
 
   return {
     providerValue: {
@@ -195,8 +199,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
           native && {
             accentColor,
             id,
-            'aria-label': params['aria-label'],
-            'aria-labelledby': labelledBy,
+            ...labelProps,
           })}
       />
     ),
@@ -205,8 +208,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
       'data-state': getState(checked),
       'data-disabled': isDisabled ? '' : undefined,
       role: 'radio' as any,
-      'aria-label': params['aria-label'],
-      'aria-labelledby': labelledBy,
+      ...labelProps,
       'aria-checked': checked,
       'aria-required': required,
       disabled: isDisabled,
@@ -217,9 +219,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
       }),
       id,
       onPress: composeEventHandlers(onPress, (event: GestureResponderEvent) => {
-        if (!checked) {
-          onChange?.(value)
-        }
+        selectItem()
 
         if (isFormControl) {
           hasConsumerStoppedPropagationRef.current = event.isPropagationStopped()
@@ -237,11 +237,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
           (event) => {
             // react-native-web and native expose the key on nativeEvent.
             const { key } = event.nativeEvent
-            if (key === 'Enter' || key === ' ') {
-              if (!checked) {
-                onChange?.(value)
-              }
-            }
+            if (key === 'Enter' || key === ' ') selectItem()
           }
         ),
         onFocus: composeEventHandlers(
@@ -255,7 +251,7 @@ export const useRadioGroupItem = (params: UseRadioItemParams) => {
              * of updating `context.value`) so that the radio change event fires.
              */
             if (isArrowKeyPressedRef.current) {
-              ;(ref.current as HTMLButtonElement)?.click()
+              button?.click()
             }
           }
         ),
