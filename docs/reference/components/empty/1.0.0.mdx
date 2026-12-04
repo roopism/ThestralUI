@@ -1,0 +1,66 @@
+---
+title: Empty state
+description: Explain why a list or card has no content and offer a next step.
+name: empty
+component: Empty
+package: empty
+demoName: Empty
+---
+
+<IntroParagraph>
+  Use Empty when a collection has no items or a search has no matches. Give the
+  reason in the title and offer an action when the reader can change the result.
+</IntroParagraph>
+
+## Live example
+
+Clear the distance filter to reveal the matching trail.
+
+<div id="live-example">
+  <noscript>Enable JavaScript to try the example.</noscript>
+</div>
+<script type="module" src="/assets/examples/empty.js"></script>
+
+## Usage
+
+Import `Empty` from the private workspace package `@thestralui/empty`.
+
+```tsx
+import { Empty } from '@thestralui/empty'
+import { Button } from 'thestralui'
+
+export function SavedTrails({ browse }: { browse: () => void }) {
+  return (
+    <Empty size="sm">
+      <Empty.Title>No saved trails</Empty.Title>
+      <Empty.Description>Save a trail to keep its route handy.</Empty.Description>
+      <Empty.Actions>
+        <Button onPress={browse}>Browse trails</Button>
+      </Empty.Actions>
+    </Empty>
+  )
+}
+```
+
+## Layout and themes
+
+Use `size="sm"` for a compact card. When you omit `size`, Empty uses the
+configured default (`md` in the standard configuration). Text and spacing follow
+the selected size and the active theme, including light, dark, and named sub-themes. The centered text and action row wrap as the available width
+shrinks or the reader enlarges their text. Actions follow the writing direction.
+
+Render Empty in the body of a card or pass it as a React Native list's
+`ListEmptyComponent`. In an HTML list, wrap it in an `li`.
+
+## Slots and accessibility
+
+| Slot | Use |
+| --- | --- |
+| `Empty` | Groups the message and its actions. To name the web group, set `aria-labelledby` to the title's `id`. |
+| `Empty.Icon` | Holds an optional decorative icon or illustration. Put information the reader needs in the title or description. |
+| `Empty.Title` | Gives the reason for the empty state. It is a level-two heading on web and a heading for native screen readers. |
+| `Empty.Description` | Adds context or explains what the reader can do next. |
+| `Empty.Actions` | Centers buttons or links. Each action keeps its own accessible name and focus behavior. |
+
+On iOS and Android, the title, description, and controls remain separate
+screen-reader stops. Use a descriptive label for an action such as “Clear filter”.

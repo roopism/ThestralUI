@@ -18,6 +18,7 @@
     "test:w10:android": "TEST_NATIVE_PLATFORM=android THESTRALUI_TARGET=native vitest --run --config ../../packages/vite-plugin-internal/src/vite.config.ts ToastLiveRegion.android.test.tsx"
   },
   "devDependencies": {
+    "@thestralui/empty": "workspace:*",
     "@thestralui/fake-react-native": "workspace:*",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",

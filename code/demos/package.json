@@ -56,6 +56,7 @@
     "@thestralui/colors": "workspace:*",
     "@thestralui/context-menu": "workspace:*",
     "@thestralui/core": "workspace:*",
+    "@thestralui/empty": "workspace:*",
     "@thestralui/glass": "workspace:*",
     "@thestralui/image": "workspace:*",
     "@thestralui/input": "workspace:*",

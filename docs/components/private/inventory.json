@@ -1,0 +1,17 @@
+[
+  {
+    "id": "empty",
+    "owner": "thestral-ui",
+    "exports": [
+      "@thestralui/empty:Empty"
+    ],
+    "doc": "docs/reference/components/empty/1.0.0.mdx",
+    "stories": [
+      "code/demos/src/EmptyDemo.tsx"
+    ],
+    "tests": [
+      "code/ui/components-test/Empty.web.test.tsx",
+      "code/ui/components-test/Empty.native.test.tsx"
+    ]
+  }
+]
