@@ -11,7 +11,14 @@ import {
   diagnoseStyleValueProgram,
   type GrammarConfigView,
 } from '@thestralui/style-grammar/tooling'
-import { noForeignUi, noHostElements, noStyleOverrides, strictTokens } from './guard'
+import {
+  noForeignUi,
+  noGlassInList,
+  noHostElements,
+  noNestedGlass,
+  noStyleOverrides,
+  strictTokens,
+} from './guard'
 
 type RuleOption = {
   config: GrammarConfigView
@@ -109,7 +116,9 @@ export interface ThestralUIEslintRules {
 /** The app guard rules that `configs.app` turns on. */
 export interface ThestralUIGuardRules {
   'no-foreign-ui': Rule.RuleModule
+  'no-glass-in-list': Rule.RuleModule
   'no-host-elements': Rule.RuleModule
+  'no-nested-glass': Rule.RuleModule
   'no-style-overrides': Rule.RuleModule
   'strict-tokens': Rule.RuleModule
 }
@@ -124,7 +133,9 @@ export interface ThestralUIEslintPlugin {
 export const rules: ThestralUIEslintRules & ThestralUIGuardRules = {
   'valid-flat-values': validFlatValues,
   'no-foreign-ui': noForeignUi,
+  'no-glass-in-list': noGlassInList,
   'no-host-elements': noHostElements,
+  'no-nested-glass': noNestedGlass,
   'no-style-overrides': noStyleOverrides,
   'strict-tokens': strictTokens,
 }
@@ -139,7 +150,7 @@ const plugin: ThestralUIEslintPlugin = {
 export interface ThestralUIEslintConfig {
   name: string
   plugins: { thestralui: ThestralUIEslintPlugin }
-  rules: Record<string, 'error'>
+  rules: Record<string, 'error' | 'warn'>
 }
 
 /** Flat-config presets. `app` keeps product code on ThestralUI components and tokens. */
@@ -152,6 +163,8 @@ export const configs: { app: ThestralUIEslintConfig } = {
       'thestralui/no-host-elements': 'error',
       'thestralui/no-style-overrides': 'error',
       'thestralui/strict-tokens': 'error',
+      'thestralui/no-glass-in-list': 'warn',
+      'thestralui/no-nested-glass': 'warn',
     },
   },
 }

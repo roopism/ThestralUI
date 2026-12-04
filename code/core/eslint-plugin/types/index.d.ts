@@ -6,7 +6,9 @@ export interface ThestralUIEslintRules {
 /** The app guard rules that `configs.app` turns on. */
 export interface ThestralUIGuardRules {
 	"no-foreign-ui": Rule.RuleModule;
+	"no-glass-in-list": Rule.RuleModule;
 	"no-host-elements": Rule.RuleModule;
+	"no-nested-glass": Rule.RuleModule;
 	"no-style-overrides": Rule.RuleModule;
 	"strict-tokens": Rule.RuleModule;
 }
@@ -23,7 +25,7 @@ export interface ThestralUIEslintConfig {
 	plugins: {
 		thestralui: ThestralUIEslintPlugin;
 	};
-	rules: Record<string, "error">;
+	rules: Record<string, "error" | "warn">;
 }
 /** Flat-config presets. `app` keeps product code on ThestralUI components and tokens. */
 export declare const configs: {
