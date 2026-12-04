@@ -10,11 +10,11 @@ const site = import.meta.dir
 export async function buildSite(output = join(site, 'dist')) {
   const examples = readCatalog()
   const entryPoints = [
-    ...examples.map(({ id }) => ({
-      in: 'example:' + id,
-      out: 'examples/' + id,
+    ...examples.map(({ id }) => ({ in: 'example:' + id, out: 'examples/' + id })),
+    ...Array.from(new Bun.Glob('*-example.tsx').scanSync(site), (file) => ({
+      in: './' + file,
+      out: 'examples/' + file.replace(/-example\.tsx$/, ''),
     })),
-    { in: './fast-list-example.tsx', out: 'examples/fast-list' },
     { in: 'skeleton-demo.tsx', out: 'reference/skeleton' },
   ]
   const cache = join(site, '.thestralui')

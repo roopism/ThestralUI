@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@thestralui/breadcrumbs": "workspace:*",
+    "@thestralui/chip": "workspace:*",
     "@thestralui/fake-react-native": "workspace:*",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",

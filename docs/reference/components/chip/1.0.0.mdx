@@ -1,0 +1,98 @@
+---
+title: Chip and TagGroup
+description: Select, navigate and remove named items on web, iOS and Android.
+name: chip
+component: Chip
+package: chip
+---
+
+A `Chip` represents one choice. Use a `TagGroup` for a set of choices that
+share a selection state and wrap as space changes. Import them from the private
+workspace package `@thestralui/chip`.
+
+## Topic filters
+
+Select a topic to toggle it, or use its close button to remove it. With a
+chip focused, try the arrow keys and Delete.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to try the topic filters.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/chip.js" />
+
+## Group selection and removal
+
+Give each chip a unique, stable `value`. In multiple selection mode the
+group passes an array of selected values to `onValueChange`. The removal
+callback receives the value to remove from your list of children.
+
+```tsx
+import { useState } from 'react'
+import { Chip, TagGroup } from '@thestralui/chip'
+
+export function TopicFilters() {
+  const [topics, setTopics] = useState(['Design', 'Travel', 'Music'])
+  const [selected, setSelected] = useState(['Travel'])
+
+  return (
+    <TagGroup
+      aria-label="Topics"
+      type="multiple"
+      value={selected}
+      onValueChange={setSelected}
+      onRemove={(value) => setTopics((items) => items.filter((item) => item !== value))}
+    >
+      {topics.map((topic) => (
+        <Chip key={topic} value={topic} removeLabel={`Remove ${topic}`}>
+          {topic}
+        </Chip>
+      ))}
+    </TagGroup>
+  )
+}
+```
+
+Use `type="single"` for mutually exclusive choices. Its value is a string,
+and pressing the selected chip again clears it to `''`. For uncontrolled
+selection, supply `defaultValue` with the same shape.
+
+```tsx
+<TagGroup type="single" defaultValue="rail" aria-label="Travel mode">
+  <Chip value="rail">Rail</Chip>
+  <Chip value="bus">Bus</Chip>
+</TagGroup>
+```
+
+## Standalone chip
+
+Use `defaultSelected` to set a chip's initial state or supply `selected` and
+`onSelectedChange` to control it. Pass an icon element in `icon` and keep the
+label in the children so the selection button has a meaningful name.
+To show a close button, pass `onRemove` to the chip and have the callback
+remove it from your rendered content.
+
+```tsx
+import { Chip } from '@thestralui/chip'
+import { Text } from 'thestralui'
+
+<Chip defaultSelected icon={<Text>★</Text>}>
+  Starred
+</Chip>
+```
+
+## Accessibility and appearance
+
+Name the group for the choices it contains. Screen readers can inspect each
+chip's selection state and activate its remove button separately. Use
+`removeLabel` for a localized action name, such as “Remove Travel”.
+
+On the web, Tab enters the group. Arrow keys move between enabled chips,
+and Enter or Space toggles the focused chip. Backspace and Delete request
+removal when that chip supports it. Horizontal arrows follow the reading
+direction, including when `dir="rtl"` is set on the group.
+
+Set `size` on the group to size all its chips or on one chip for a local
+override. Colors follow the surrounding light, dark or nested theme.
+Set `disabled` on a group or a chip to disable selection and removal.

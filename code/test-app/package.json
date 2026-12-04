@@ -47,6 +47,7 @@
     "@thestralui/aspect-ratio": "workspace:*",
     "@thestralui/badge": "workspace:*",
     "@thestralui/breadcrumbs": "workspace:*",
+    "@thestralui/chip": "workspace:*",
     "@thestralui/config": "workspace:*",
     "@thestralui/constants": "workspace:*",
     "@thestralui/context-menu": "workspace:*",
