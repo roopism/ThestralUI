@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@expo/ui": "~58.0.20",
+    "@legendapp/list": "3.9.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/native": "8.0.0-alpha.51",
     "@react-navigation/native-stack": "8.0.0-alpha.59",
@@ -56,8 +57,10 @@
     "@thestralui/constants": "workspace:*",
     "@thestralui/core": "workspace:*",
     "@thestralui/demos": "workspace:*",
+    "@thestralui/fast-list": "workspace:*",
     "@thestralui/font-inter": "workspace:*",
     "@thestralui/get-token": "workspace:*",
+    "@thestralui/helpers-thestralui": "workspace:*",
     "@thestralui/input": "workspace:*",
     "@thestralui/local-icons": "workspace:*",
     "@thestralui/menu": "workspace:*",

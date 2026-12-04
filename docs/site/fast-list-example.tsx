@@ -1,0 +1,42 @@
+import { FastList } from '@thestralui/fast-list'
+import { useState } from 'react'
+import { Button, Text, YStack } from 'thestralui'
+import { mount } from './mount'
+
+const checkpoints = Array.from({ length: 64 }, (_, index) => `Checkpoint ${index + 1}`)
+
+function Route() {
+  const [horizontal, setHorizontal] = useState(false)
+  return (
+    <YStack w="100%" maxW={420} gap="3">
+      <Button onPress={() => setHorizontal(!horizontal)}>
+        {horizontal ? 'Show vertical route' : 'Show right-to-left route'}
+      </Button>
+      <YStack role="list" aria-label="Route checkpoints">
+        <FastList
+          key={horizontal ? 'rtl' : 'vertical'}
+          horizontal={horizontal}
+          dir={horizontal ? 'rtl' : 'ltr'}
+          style={{ height: horizontal ? 64 : 200, width: '100%' }}
+          estimatedItemSize={horizontal ? 128 : 40}
+          data={checkpoints}
+          keyExtractor={(name) => name}
+          renderItem={({ item }) => (
+            <YStack
+              role="listitem"
+              aria-label={item}
+              w={horizontal ? 128 : '100%'}
+              minH={horizontal ? 64 : 40}
+              justify="center"
+              px="2"
+            >
+              <Text>{item}</Text>
+            </YStack>
+          )}
+        />
+      </YStack>
+    </YStack>
+  )
+}
+
+mount(Route)

@@ -32,6 +32,47 @@ for (const contract of contracts) {
   })
 }
 
+test('FastList recycles rows as the live reference scrolls', async ({ page }) => {
+  await page.goto('/docs/components/fast-list/')
+  const preview = page.locator('#live-example')
+  const first = preview.getByText('Checkpoint 1', { exact: true })
+  const last = preview.getByText('Checkpoint 64', { exact: true })
+  await expect(first).toBeVisible()
+  await expect(last).toHaveCount(0)
+  await first.hover()
+  await page.mouse.wheel(0, 6000)
+  await expect(last).toBeInViewport()
+})
+
+test('horizontal RTL exposes every checkpoint while scrolling left', async ({ page }) => {
+  await page.goto('/docs/components/fast-list/')
+  const preview = page.locator('#live-example')
+  await preview.getByRole('button', { name: 'Show right-to-left route' }).click()
+  const checkpoint = (number: number) =>
+    preview.getByRole('listitem', { name: 'Checkpoint ' + number, exact: true })
+  const first = checkpoint(1)
+  const second = checkpoint(2)
+  await expect(first).toBeInViewport()
+  await expect(second).toBeInViewport()
+  const start = await first.boundingBox()
+  const next = await second.boundingBox()
+  const divider = await first
+    .locator('xpath=following::*[@aria-hidden="true"][1]')
+    .boundingBox()
+  expect(next!.x + next!.width).toBeLessThanOrEqual(divider!.x)
+  expect.soft(divider!.x + divider!.width).toBeLessThanOrEqual(start!.x)
+  await expect(first.getByText('Checkpoint 1', { exact: true })).toHaveCSS(
+    'direction',
+    'rtl'
+  )
+  await expect(checkpoint(64)).toHaveCount(0)
+  await first.hover()
+  for (let number = 2; number <= 64; number++) {
+    await page.mouse.wheel(-128, 0)
+    await expect(checkpoint(number)).toBeInViewport()
+  }
+})
+
 test('desktop navigation filters and opens component pages', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Main' }).getByText('Components').click()

@@ -51,6 +51,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   PublicAnimatedNumberCase: () =>
     require('./PublicAnimatedNumberCase').PublicAnimatedNumberCase,
   Benchmark: () => require('./Benchmark').Benchmark,
+  FastListBench: () => require('./FastListBench').FastListBench,
   ButtonCircular: () => require('./ButtonCircular').ButtonCircular,
   GroupDisabledStyleLatchCase: () =>
     require('./GroupDisabledStyleLatchCase').GroupDisabledStyleLatchCase,

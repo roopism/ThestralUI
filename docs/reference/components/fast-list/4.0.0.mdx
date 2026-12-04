@@ -1,0 +1,61 @@
+---
+title: FastList
+description: Recycle rows in long vertical and horizontal lists on native and web.
+name: fastList
+component: FastList
+package: fast-list
+---
+
+`FastList` uses Legend List to reuse row views as items enter the viewport. Give the list a bounded height and give each item a stable key. Store per-item state against that key so a recycled row displays the new item’s state.
+
+## Explore the route
+
+Scroll through 64 checkpoints, or switch to the horizontal route and scroll left from the first checkpoint.
+
+<div className="demo-panel">
+  <div id="live-example">
+    <noscript>Enable JavaScript to explore the route.</noscript>
+  </div>
+</div>
+<script type="module" src="/assets/examples/fast-list.js" />
+
+## Workspace setup
+
+Declare `@thestralui/fast-list` as `workspace:*` in the consuming app and install its optional recycler peer.
+
+```sh
+bun add @legendapp/list@3.9.2
+```
+
+## Usage
+
+```tsx
+import { FastList } from '@thestralui/fast-list'
+import { Text, YStack } from 'thestralui'
+
+const checkpoints = Array.from({ length: 64 }, (_, index) => `Checkpoint ${index + 1}`)
+
+export function Route() {
+  return (
+    <FastList
+      style={{ height: 200, width: '100%' }}
+      data={checkpoints}
+      keyExtractor={(name) => name}
+      estimatedItemSize={40}
+      renderItem={({ item }) => (
+        <YStack minH={40} justify="center">
+          <Text>{item}</Text>
+        </YStack>
+      )}
+    />
+  )
+}
+```
+
+`estimatedItemSize` is a starting estimate for the row height or horizontal item width. It defaults to size token `4`, with a fallback of 44. The recycler measures rendered items, so rows may grow with their content. For uniform rows, `getFixedItemSize` supplies their exact extent.
+
+Separators use the theme’s border color. Pass `ItemSeparatorComponent` to customize them, or `null` to remove them. Scroll indicators follow the theme on iOS and use the browser’s color scheme on web. Android draws its system indicator.
+
+Use `horizontal` with `dir="rtl"` for a route that starts at the right edge. Supply items in reading order and label each actionable row with its purpose. While a native screen reader is active, horizontal lists keep every row mounted so focus can reach offscreen items. Memory use then grows with the number of items.
+
+For pull-to-refresh on a vertical list, pass `onRefresh` and a controlled `refreshing` value. Set `refreshing` while the request is in flight and clear it when the request settles. A touch user on web can pull down from the top of the list.

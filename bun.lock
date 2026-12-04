@@ -1561,6 +1561,7 @@
       "version": "3.3.3",
       "dependencies": {
         "@expo/ui": "~58.0.20",
+        "@legendapp/list": "3.9.2",
         "@react-native-async-storage/async-storage": "2.2.0",
         "@react-navigation/native": "8.0.0-alpha.51",
         "@react-navigation/native-stack": "8.0.0-alpha.59",
@@ -1575,8 +1576,10 @@
         "@thestralui/constants": "workspace:*",
         "@thestralui/core": "workspace:*",
         "@thestralui/demos": "workspace:*",
+        "@thestralui/fast-list": "workspace:*",
         "@thestralui/font-inter": "workspace:*",
         "@thestralui/get-token": "workspace:*",
+        "@thestralui/helpers-thestralui": "workspace:*",
         "@thestralui/input": "workspace:*",
         "@thestralui/local-icons": "workspace:*",
         "@thestralui/menu": "workspace:*",
@@ -2749,6 +2752,28 @@
         "react-dom": "*",
       },
     },
+    "code/ui/fast-list": {
+      "name": "@thestralui/fast-list",
+      "version": "4.0.0",
+      "dependencies": {
+        "@thestralui/core": "workspace:*",
+        "@thestralui/react-native-types": "workspace:*",
+        "@thestralui/use-direction": "workspace:*",
+      },
+      "devDependencies": {
+        "@legendapp/list": "3.9.2",
+        "@thestralui/build": "workspace:*",
+        "react": "19.3.0",
+        "react-native": "0.88.0",
+      },
+      "peerDependencies": {
+        "@legendapp/list": "^3.9.2",
+        "react": ">=19",
+      },
+      "optionalPeers": [
+        "@legendapp/list",
+      ],
+    },
     "code/ui/field": {
       "name": "@thestralui/field",
       "version": "3.3.3",
@@ -3786,7 +3811,9 @@
       "name": "@thestralui/docs-site",
       "version": "4.0.0",
       "dependencies": {
+        "@legendapp/list": "3.9.2",
         "@thestralui/config": "workspace:*",
+        "@thestralui/fast-list": "workspace:*",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "thestralui": "workspace:*",
@@ -4504,6 +4531,8 @@
 
     "@jsonjoy.com/util": ["@jsonjoy.com/util@1.9.0", "", { "dependencies": { "@jsonjoy.com/buffers": "^1.0.0", "@jsonjoy.com/codegen": "^1.0.0" }, "peerDependencies": { "tslib": "2" } }, "sha512-pLuQo+VPRnN8hfPqUTLTHk126wuYdXVxE6aDmjSeV4NCAgyxWbiOIeNJVtID3h1Vzpoi9m4jXezf73I6LgabgQ=="],
 
+    "@legendapp/list": ["@legendapp/list@3.9.2", "", { "dependencies": { "use-sync-external-store": "^1.5.0" }, "peerDependencies": { "react": "*", "react-dom": "*", "react-native": "*" }, "optionalPeers": ["react-dom", "react-native"] }, "sha512-xIrVg6Oy1UKbYXQPc2yBfWEWBFT6T+dZ4WOSUUKmOXSkr9PhcTRjmg03vGDZJBvLoN592bzgWqAo61vKig5KLg=="],
+
     "@leichtgewicht/ip-codec": ["@leichtgewicht/ip-codec@2.0.5", "", {}, "sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw=="],
 
     "@manypkg/cli": ["@manypkg/cli@0.23.0", "", { "dependencies": { "@manypkg/get-packages": "^2.2.1", "detect-indent": "^6.0.0", "normalize-path": "^3.0.0", "p-limit": "^2.2.1", "package-json": "^10.0.1", "parse-github-url": "^1.0.2", "picocolors": "^1.1.0", "sembear": "^0.7.0", "semver": "^7.6.3", "tinyexec": "^0.3.1", "validate-npm-package-name": "^5.0.1" }, "bin": { "manypkg": "bin.js" } }, "sha512-9N0GuhUZhrDbOS2rer1/ZWaO8RvPOUI+kKTwlq74iQXomL+725E9Vfvl9U64FYwnLkQCxCmPZ9nBs/u8JwFnSw=="],
@@ -5167,6 +5196,8 @@
     "@thestralui/eslint-plugin": ["@thestralui/eslint-plugin@workspace:code/core/eslint-plugin"],
 
     "@thestralui/fake-react-native": ["@thestralui/fake-react-native@workspace:code/packages/fake-react-native"],
+
+    "@thestralui/fast-list": ["@thestralui/fast-list@workspace:code/ui/fast-list"],
 
     "@thestralui/field": ["@thestralui/field@workspace:code/ui/field"],
 

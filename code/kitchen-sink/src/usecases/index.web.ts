@@ -69,6 +69,7 @@ const loaders: Record<string, () => ComponentType<any>> = {
   ThemeMediaAnimationCase: () =>
     require('./ThemeMediaAnimationCase').ThemeMediaAnimationCase,
   Benchmark: () => require('./Benchmark').Benchmark,
+  FastListBench: () => require('./FastListBench').FastListBench,
   ButtonCircular: () => require('./ButtonCircular').ButtonCircular,
   ButtonCustom: () => require('./ButtonCustom').ButtonCustom,
   ButtonIconColor: () => require('./ButtonIconColor').ButtonIconColor,

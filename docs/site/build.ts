@@ -18,10 +18,13 @@ export async function buildSite(output = join(site, 'dist')) {
       readReferences(),
       build({
         absWorkingDir: site,
-        entryPoints: examples.map(({ id }) => ({
-          in: 'example:' + id,
-          out: 'examples/' + id,
-        })),
+        entryPoints: [
+          ...examples.map(({ id }) => ({
+            in: 'example:' + id,
+            out: 'examples/' + id,
+          })),
+          { in: './fast-list-example.tsx', out: 'examples/fast-list' },
+        ],
         outdir: assets,
         chunkNames: 'shared/[name]-[hash]',
         bundle: true,
