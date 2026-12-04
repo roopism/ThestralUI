@@ -660,7 +660,7 @@
     },
     "code/core/eslint-plugin": {
       "name": "@thestralui/eslint-plugin",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "dependencies": {
         "@thestralui/language-service": "workspace:*",
         "@thestralui/style-grammar": "workspace:*",
