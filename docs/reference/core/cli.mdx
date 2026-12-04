@@ -5,7 +5,7 @@ description: Command-line tools for building, checking, and managing ThestralUI 
 
 <IntroParagraph>
   The ThestralUI CLI provides a suite of command-line tools for optimizing components,
-  managing dependencies, adding fonts and icons, and more.
+  managing dependencies, generating themes and icons.
 </IntroParagraph>
 
 **Just starting out?** Skim this section, the CLI is not necessary to get going.
@@ -256,44 +256,7 @@ Names are PascalCase (`ChevronDown`) or the source's kebab-case file name
 different source icon, so a set can move between libraries without changing
 its imports: `icons add Search=magnifying-glass --from phosphor`. Library versions are pinned per CLI release. The generated
 components need `react-native-svg` and `@thestralui/helpers-icon`. See
-[Lucide Icons](/ui/lucide-icons) for usage.
-
-### add
-
-<Notice theme="green">
-  **ThestralUI Pro**: This command is available exclusively to ThestralUI Pro members.
-</Notice>
-
-Add pre-configured fonts and icons from ThestralUI's curated collections. This
-includes Google Fonts and Iconify icon packs.
-
-```bash
-# Add a font
-npx thestralui add font [packages-path]
-
-# Add an icon pack
-npx thestralui add icon [packages-path]
-```
-
-**Flags:**
-
-- `--debug`: Enable debug output
-- `--verbose`: Enable verbose debug output
-
-**Interactive selection:**
-
-The command will present an interactive menu where you can search and select
-from available fonts or icons:
-
-- **Fonts**: Browse Google Fonts with weight, style, and subset information
-- **Icons**: Browse Iconify collections with icon counts and license information
-
-**Default path:** If you don't provide a path, packages are installed to
-`./packages` in your current directory.
-
-**Requirements:** This feature requires
-[ThestralUI Pro](https://github.com/roopism/thestralUI) membership for access to the font and
-icon repositories.
+[Lucide Icons](/docs/components/lucide-icons) for usage.
 
 ### migrate
 
@@ -322,9 +285,7 @@ It covers the version baseline, a pinned install, the config and provider, the
 right bundler adapter, and the flat-value style grammar, and it ends by making
 the agent verify with `thestralui check` and a real run rather than a typecheck.
 
-Pair it with [migrate](#migrate) for projects already on v1 or v2, or copy the setup prompt directly:
-
-<CopyAgentSetupButton my="2" />
+Use [migrate](#migrate) for projects already on v1 or v2.
 
 ### upgrade
 
@@ -378,8 +339,8 @@ npx thestralui generate-prompt
 - Font families and configurations
 - Media queries and breakpoints
 
-**Use case:** Share this file with an AI assistant to get
-better suggestions that align with your design system.
+**Use case:** Use this file as a reference when writing components that need
+your project’s tokens, themes, and variants.
 
 ## Global flags
 
@@ -446,8 +407,3 @@ export default {
 The check command is strict about version consistency. If you have a specific
 reason for version mismatches (like testing), you can document them in your
 README.
-
-### Add command shows "Repository not found"
-
-The `add` command requires ThestralUI Takeout access. Visit
-[github.com/roopism/thestralUI](https://github.com/roopism/thestralUI) to learn more.

@@ -11,10 +11,12 @@ package: visually-hidden
   available to assistive technology.
 </IntroParagraph>
 
+[Try the live example](/components/visually-hidden/).
+
 <Highlights
   features={[
     'Visually hidden content available to assistive technology',
-    'Spacing preserved with the space prop',
+    'Absolute positioning keeps hidden text outside the layout flow',
   ]}
 />
 
@@ -40,18 +42,6 @@ export default () => (
 )
 ```
 
-When using with the `space` property, it will avoid double-spacing:
-
-```tsx
-import { H1, VisuallyHidden, YStack, html } from 'thestralui'
-
-export default () => (
-  <YStack space>
-    <H1>Title</H1>
-
-    <VisuallyHidden>
-      <html.span>Add annotations here</html.span>
-    </VisuallyHidden>
-  </YStack>
-)
-```
+By default the hidden content occupies no space between siblings. Set
+`preserveDimensions` to keep its width and height in the layout or `visible`
+to display it.

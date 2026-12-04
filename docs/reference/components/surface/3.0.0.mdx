@@ -10,6 +10,8 @@ component: Surface
   with a `level` prop and composable visual and interaction facets.
 </IntroParagraph>
 
+[Try the live example](/components/surface/).
+
 Nothing is on by default. A bare `<Surface />` renders no chrome and no
 interaction styling, and every facet is opt-in at the use site.
 
@@ -74,11 +76,13 @@ want variants of your own: a card panel with different defaults than a toolbar
 well, your own radius, or facets tuned to your design system. The copy is a plain
 component: change it freely and nothing in the framework cares.
 
-Copy it from the registry:
+From the repository root, copy the registry item to your app directory:
 
 ```bash
-npx shadcn add surface
+bun scripts/registry-install.ts surface ../my-app
 ```
+
+Install the dependencies printed by the command in your app.
 
 That installs `components/thestralui/Surface.tsx` plus its sibling
 `components/thestralui/facets.tsx`, which holds the shared facet definitions.
@@ -171,7 +175,7 @@ recolors them too. Fork the copy when you want a differently-shaped panel.
 ### Surface
 
 A `YStack` with a `level` prop and composable facets, plus all the
-[ThestralUI standard props](/docs/intro/props):
+[ThestralUI standard props](/docs/core/style-props):
 
 <PropsTable
   data={[

@@ -113,14 +113,7 @@ const RovingFocusGroupImpl = createRefComponent<
         () => flushSync(() => setIsTabbingBackOut(true)),
         []
       )}
-      onFocusableItemAdd={React.useCallback(
-        () => setFocusableItemsCount((prevCount) => prevCount + 1),
-        []
-      )}
-      onFocusableItemRemove={React.useCallback(
-        () => setFocusableItemsCount((prevCount) => prevCount - 1),
-        []
-      )}
+      setFocusableItemsCount={setFocusableItemsCount}
     >
       <Comp
         tabIndex={isTabbingBackOut || (hasMounted && focusableItemsCount === 0) ? -1 : 0}
@@ -208,14 +201,14 @@ const RovingFocusGroupItem = createRefComponent<
   const getItems = useCollection(__scopeRovingFocusGroup || ROVING_FOCUS_GROUP_CONTEXT)
   const skipNextFocusRequestRef = React.useRef(false)
 
-  const { onFocusableItemAdd, onFocusableItemRemove } = context
+  const { setFocusableItemsCount } = context
 
   React.useEffect(() => {
     if (focusable) {
-      onFocusableItemAdd()
-      return () => onFocusableItemRemove()
+      setFocusableItemsCount((count) => count + 1)
+      return () => setFocusableItemsCount((count) => count - 1)
     }
-  }, [focusable, onFocusableItemAdd, onFocusableItemRemove])
+  }, [focusable, setFocusableItemsCount])
 
   return (
     <Collection.ItemSlot
@@ -345,8 +338,7 @@ type RovingContextValue = RovingFocusGroupOptions & {
   onItemFocus(tabStopId: string, event: React.MouseEvent | React.FocusEvent): void
   setPendingFocusDetails(details: RovingFocusChangeDetails | null): void
   onItemShiftTab(): void
-  onFocusableItemAdd(): void
-  onFocusableItemRemove(): void
+  setFocusableItemsCount: React.Dispatch<React.SetStateAction<number>>
 }
 
 // const [RovingFocusProvider, useRovingFocusContext] =

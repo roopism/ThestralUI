@@ -10,6 +10,8 @@ package: alert-dialog
   AlertDialog asks users to confirm an action in a focused, accessible modal.
 </IntroParagraph>
 
+[Try the live example](/components/alert-dialog/).
+
 <Highlights
   features={[
     `Customizable, themeable default styling`,
@@ -18,7 +20,7 @@ package: alert-dialog
   ]}
 />
 
-AlertDialog is built on Dialog with stricter accessibility requirements, and [automatically stacks](/ui/z-index) above other content.
+AlertDialog is built on Dialog with stricter accessibility requirements, and [automatically stacks](/docs/components/z-index) above other content.
 
 ## Installation
 
@@ -53,7 +55,7 @@ export default () => (
 
 ### AlertDialog
 
-Contains every component for the AlertDialog. Shares all [Dialog Props](/ui/dialog#api-reference), except modal which is on by default. Adds:
+Contains every component for the AlertDialog. Shares all [Dialog Props](/docs/components/dialog#api-reference), except modal which is on by default. Adds:
 
 <PropsTable
   data={[
@@ -68,11 +70,11 @@ Contains every component for the AlertDialog. Shares all [Dialog Props](/ui/dial
 
 ### AlertDialog.Trigger
 
-Just [ThestralUI Props](/docs/intro/props).
+Just [ThestralUI Props](/docs/core/style-props).
 
 ### AlertDialog.Portal
 
-Renders AlertDialog into appropriate container. Beyond [ThestralUI Props](/docs/intro/props), adds:
+Renders AlertDialog into appropriate container. Beyond [ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -89,7 +91,7 @@ Renders AlertDialog into appropriate container. Beyond [ThestralUI Props](/docs/
 
 Main container for AlertDialog content, this is where you should apply animations.
 
-Beyond [ThestralUI Props](/docs/intro/props), adds:
+Beyond [ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -104,7 +106,7 @@ Beyond [ThestralUI Props](/docs/intro/props), adds:
 
 ### AlertDialog.Overlay
 
-Displays behind Content. Beyond [ThestralUI Props](/docs/intro/props), adds:
+Displays behind Content. Beyond [ThestralUI Props](/docs/core/style-props), adds:
 
 <PropsTable
   data={[
@@ -121,13 +123,13 @@ Displays behind Content. Beyond [ThestralUI Props](/docs/intro/props), adds:
 
 Required. Can wrap in VisuallyHidden to hide.
 
-Defaults to H2, see [Headings](/ui/headings).
+Defaults to H2, see [Headings](/docs/components/headings).
 
 ### AlertDialog.Description
 
 Required. Can wrap in VisuallyHidden to hide.
 
-Defaults to Paragraph, see [Paragraph](/ui/text#paragraph).
+Defaults to Paragraph, see [Paragraph](/docs/components/text#paragraph).
 
 ### AlertDialog.Cancel
 

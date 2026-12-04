@@ -11,6 +11,8 @@ package: menu
   a popover or platform-native menu.
 </IntroParagraph>
 
+[Try the live example](/components/menu/).
+
 <Highlights
   features={[
     'Full keyboard navigation',
@@ -20,7 +22,7 @@ package: menu
   ]}
 />
 
-Menu displays a list of actions or options in a floating panel triggered by a button. It supports nested submenus, keyboard navigation, native platform menus, and [automatically stacks](/ui/z-index) above other content.
+Menu displays a list of actions or options in a floating panel triggered by a button. It supports nested submenus, keyboard navigation, native platform menus, and [automatically stacks](/docs/components/z-index) above other content.
 
 ## Installation
 
@@ -261,7 +263,7 @@ an idle group does not open a menu. Each panel opens at its own trigger.
 </Menu.TriggerGroup>
 ```
 
-The container accepts [ThestralUI Props](/docs/intro/props) and `dir="ltr" | "rtl"`.
+The container accepts [ThestralUI Props](/docs/core/style-props) and `dir="ltr" | "rtl"`.
 It lays out triggers in a row. Left and right arrow keys move between enabled
 triggers and wrap at either end. While a menu is open, they switch to the next
 menu and focus its first item. Submenu opening and closing keys keep their
@@ -276,7 +278,7 @@ inside a menu panel.
 
 ### Menu.Trigger
 
-Trigger element for the menu. Accepts [ThestralUI Props](/docs/intro/props).
+Trigger element for the menu. Accepts [ThestralUI Props](/docs/core/style-props).
 
 <PropsTable
   data={[
@@ -853,7 +855,7 @@ When you hover over an item, it receives focus, which activates the `focus:` cla
 </Menu.Item>
 
 // customize the focus highlight
-<Menu.Item backgroundColor={{ focus: 'blue-5' }}>
+<Menu.Item backgroundColor={{ focus: 'color-5' }}>
   <Menu.ItemTitle>Custom Highlight</Menu.ItemTitle>
 </Menu.Item>
 ```
@@ -869,7 +871,7 @@ When you hover over an item, it receives focus, which activates the `focus:` cla
 </Menu.Item>
 
 // customize the focus highlight
-<Menu.Item backgroundColor="focus:blue-5">
+<Menu.Item backgroundColor="focus:color-5">
   <Menu.ItemTitle>Custom Highlight</Menu.ItemTitle>
 </Menu.Item>
 ```

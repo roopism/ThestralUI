@@ -407,9 +407,27 @@ which exports `addTheme`, `updateTheme`, and `replaceTheme`.
 
 ### addTheme
 
+```ts
+import { addTheme } from '@thestralui/theme'
+
+addTheme({ name: 'lavender', theme: { background: '#f6f2ff', color: '#292438' } })
+```
+
 ### updateTheme
 
+```ts
+import { updateTheme } from '@thestralui/theme'
+
+updateTheme({ name: 'lavender', theme: { color: '#211c30' } })
+```
+
 ### replaceTheme
+
+```ts
+import { replaceTheme } from '@thestralui/theme'
+
+replaceTheme({ name: 'lavender', theme: { background: '#292438', color: '#f6f2ff' } })
+```
 
 ### Notes
 

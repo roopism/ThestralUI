@@ -20,12 +20,12 @@ ArrowUpDown = ArrowUpDown: (props: IconProps) => JSX.Element
 ArrowUpLeft = ArrowUpLeft: (props: IconProps) => JSX.Element
 ArrowUpRight = ArrowUpRight: (props: IconProps) => JSX.Element
 Asterisk = Asterisk: (props: IconProps) => JSX.Element
-Automaton = Automaton: (props: IconProps) => JSX.Element
 Backpack = Backpack: (props: IconProps) => JSX.Element
 BadgeAlert = BadgeAlert: (props: IconProps) => JSX.Element
 Banana = Banana: (props: IconProps) => JSX.Element
 Bell = Bell: (props: IconProps) => JSX.Element
 BellDot = BellDot: (props: IconProps) => JSX.Element
+Bot = Bot: (props: IconProps) => JSX.Element
 Box = Box: (props: IconProps) => JSX.Element
 Boxes = Boxes: (props: IconProps) => JSX.Element
 Calendar = Calendar: (props: IconProps) => JSX.Element

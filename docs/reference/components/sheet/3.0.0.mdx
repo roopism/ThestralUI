@@ -11,6 +11,8 @@ package: sheet
   adaptive content from other overlay components.
 </IntroParagraph>
 
+[Try the live example](/components/sheet/).
+
 <Highlights
   features={[
     `Lightweight implementation with drag support`,
@@ -20,7 +22,7 @@ package: sheet
   ]}
 />
 
-Sheet is a bottom panel for mobile-friendly dialogs and action menus. It supports drag-to-dismiss, multiple snap points, and [automatically stacks](/ui/z-index) above other content.
+Sheet is a bottom panel for mobile-friendly dialogs and action menus. It supports drag-to-dismiss, multiple snap points, and [automatically stacks](/docs/components/z-index) above other content.
 
 ## Installation
 
@@ -32,7 +34,7 @@ npm install @thestralui/sheet
 
 <Notice theme="blue">
   For native apps, we recommend [setting up native
-  portals](/ui/portal#native-portal-setup-recommended) to preserve React
+  portals](/docs/components/portal#native-portal-setup-recommended) to preserve React
   context inside Sheet content.
 </Notice>
 
@@ -179,7 +181,7 @@ Contains every component for the sheet.
 
 ### Sheet.Overlay
 
-Displays behind the sheet content. Extends [YStack](/ui/stacks).
+Displays behind the sheet content. Extends [YStack](/docs/components/stacks).
 
 `Sheet.Overlay` must be a direct child of `Sheet`. It renders outside the animated
 content region so it stays fixed while the container moves.
@@ -191,7 +193,7 @@ the two supported patterns.
 ### Sheet.Container
 
 Contains the sheet content and layout props. Extends
-[YStack](/ui/stacks).
+[YStack](/docs/components/stacks).
 
 <PropsTable
   data={[
@@ -205,7 +207,7 @@ Contains the sheet content and layout props. Extends
 
 ### Sheet.Background
 
-The themed sheet surface. Extends [YStack](/ui/stacks).
+The themed sheet surface. Extends [YStack](/docs/components/stacks).
 
 Place it as the first child of `Sheet.Container`. By default it fills the
 container and extends past the bottom edge so spring overshoot does not reveal
@@ -228,7 +230,7 @@ and `shadow*` on `Sheet.Background`; keep layout props like
 Shows a handle above the container by default. On tap, it will cycle between
 `snapPoints`, but this can be overridden with `onPress`.
 
-Extends [XStack](/ui/stacks).
+Extends [XStack](/docs/components/stacks).
 
 In v3 the Handle ships no opacity of its own. The idle dim and the fade-in on
 open are aesthetics, so they live in the copied skin rather than the behavior
@@ -238,7 +240,7 @@ package. Set `opacity` (and an `open`-driven opacity if you want it) on your own
 ### Sheet.ScrollView
 
 Allows scrolling within Sheet. Extends
-[ScrollView](/ui/scroll-view).
+[ScrollView](/docs/components/scroll-view).
 
 ## Sheet.useAnimatedPosition
 

@@ -41,7 +41,7 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "c0b81f3c2739ab56ddbeb582d9de4b043c4818db68e5cac218ffce08a7c17af3",
+      "fingerprint": "8c025531f298439e7b01aedaea92b998d108f799639d775246cfc30f14de361c",
       "path": "code/core/font-fira-mono/css/800.css",
       "rule": "css-outside-thestralui-layer",
       "owner": "thestral-ui",

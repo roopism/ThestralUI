@@ -11,6 +11,8 @@ package: text
   ThestralUI style props across web and native.
 </IntroParagraph>
 
+[Try the live example](/components/text/).
+
 <Highlights
   features={[
     'Font-specific themes for spacing, weights, and sizes',
@@ -45,7 +47,7 @@ export default () => (
 
 ## Text
 
-Text in ThestralUI matches Text in react-native-web, with the added [ThestralUI props](/docs/intro/props).
+Text in ThestralUI matches Text in react-native-web, with the added [ThestralUI props](/docs/core/style-props).
 
 It explicitly does not inherit your theme color or other font properties, as it is meant to be plain and used for extension. Below, we show `SizableText` which extends Text, and `Paragraph` which extends SizableText. Generally, Paragraph is the useful component as it uses theme values, while you can extend Text if you want to derive your own design system.
 
@@ -88,7 +90,7 @@ So, if you've defined `small`, `medium` and `large` keys on each createFont cate
 <SizableText size="small" />
 ```
 
-[Source code for SizableText](https://github.com/roopism/thestralUI).
+[Source code for SizableText](https://github.com/thestralui/ThestralUI/tree/main/code/ui/text).
 
 ## Paragraph
 
@@ -121,7 +123,7 @@ import { Strong, Em, Span, Paragraph } from '@thestralui/text'
 export default () => (
   <Paragraph>
     This is <Strong>bold text</Strong>, this is <Em>italic text</Em>, and this is a{' '}
-    <Span color="blue-10">colored span</Span>.
+    <Span color="blue-600">colored span</Span>.
   </Paragraph>
 )
 ```
@@ -180,7 +182,7 @@ as well as `SizableText` and `Paragraph`. The `ellipsis` prop is a shorthand for
 
 ### Text
 
-The base text component from `@thestralui/core`. Accepts all [ThestralUI style props](/docs/intro/props) for text elements.
+The base text component from `@thestralui/core`. Accepts all [ThestralUI style props](/docs/core/style-props) for text elements.
 
 <PropsTable
   data={[

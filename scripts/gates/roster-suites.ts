@@ -20,6 +20,8 @@ export function rosterSuites(root = process.cwd()): Suite[] {
     [
       '--files',
       '--hidden',
+      '--no-ignore-parent',
+      '--no-ignore-global',
       '--no-require-git',
       '--glob',
       '!.git',

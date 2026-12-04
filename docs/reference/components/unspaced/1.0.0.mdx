@@ -1,31 +1,27 @@
 ---
-title: Unspaced
-description: Avoids spacing for children inside a spacing container.
-name: html
-component: Unspaced
+title: Migrating Unspaced
+description: Replace the legacy Unspaced wrapper with gap and ordinary children
+name: unspaced
 ---
 
-While the `space` property is deprecated, Unspaced lives on in a better form, one which is easily back-ported to add Unspaced support (as well as adding `gap` support).
-
-When using the `space` style prop, you may want some children to not be spaced.
-
-Use Unspaced:
+Earlier versions inserted spacer elements between children. ThestralUI v3
+uses the layout engine’s `gap` property. Remove the `Unspaced` wrapper and
+render its children directly.
 
 ```tsx
-import { Text, Unspaced, View } from '@thestralui/core'
+import { Text, View } from '@thestralui/core'
 
-export default () => (
-  <View position="relative" gap="4">
-    <View width={20} height={20} />
-    {/* space */}
-    <View width={20} height={20} />
-    {/* no */}
-    <Unspaced>
-      <Text position="absolute">Some absolute positioned text</Text>
-    </Unspaced>
-  </View>
-)
+export function AnnotatedItems() {
+  return (
+    <View position="relative" gap="4">
+      <Text>First item</Text>
+      <Text>Second item</Text>
+      <Text position="absolute" top={0} right={0}>Draft</Text>
+    </View>
+  )
+}
 ```
 
-If you want the item to be visually hidden as well as unspaced, see
-[VisuallyHidden](/docs/components/visually-hidden), which uses Unspaced but also hides the contents in an accessible manner.
+The absolutely positioned label sits outside the layout flow. For text that
+should only be announced by assistive technology, use
+[VisuallyHidden](/docs/components/visually-hidden/).

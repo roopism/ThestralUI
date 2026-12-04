@@ -937,14 +937,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "ba8f8431099c7bfde0110f1e54ef9d5960fc70d6b9101a7d9b71c9aac1ef736d",
-      "path": "docs/reference/components/thestralui-image/2.0.0.mdx",
-      "rule": "jsx-a11y/alt-text",
-      "owner": "thestral-ui",
-      "reason": "Published docs/components/thestralui-image/2.0.0 example retains this existing alt-text finding for review with its surrounding content. Missing `alt` attribute.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "e2833cfee18863da82d8f909102d4de56d3fbacac7c003d384dbe09362bd44c2",
       "path": "docs/reference/components/toast/1.11.3.mdx",
       "rule": "a11y-example-parse",
@@ -1182,22 +1174,6 @@
       "rule": "local/form-control-has-label",
       "owner": "thestral-ui",
       "reason": "Published docs/guides/how-to-upgrade example uses Checkbox without a statically verified name. Review the rendered control and associate its intended label.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "62a4f08158f9867b8f8f112158e290a87d834ed82dc2b421ba3deeba779fd735",
-      "path": "docs/reference/intro/installation.mdx",
-      "rule": "a11y-example-parse",
-      "owner": "thestral-ui",
-      "reason": "Published docs/intro/installation example is a partial code excerpt. Supply a parseable JSX example to check its accessibility. Parser diagnostic: An interface can only extend an identifier/qualified-name with optional type arguments..",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "c6a5ee39ced937be6a8edd233d97fed8b27678ff3d76d993a39220453e76aca9",
-      "path": "docs/reference/intro/installation.mdx",
-      "rule": "a11y-example-parse",
-      "owner": "thestral-ui",
-      "reason": "Published docs/intro/installation example is a partial code excerpt. Supply a parseable JSX example to check its accessibility. Parser diagnostic: An interface can only extend an identifier/qualified-name with optional type arguments..",
       "expires": "2027-03-01"
     },
     {

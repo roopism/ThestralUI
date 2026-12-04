@@ -35,9 +35,7 @@ design values is the recommended first checkpoint.**
 Record representative screens before editing. Finish with typecheck, build, report
 review, and the same browser/native interactions and screenshots. Defer Config v6,
 wholesale `html.*` conversion, and Tailwind adoption unless you chose them as
-separate work. The agent setup prompt makes this checkpoint explicit:
-
-<CopyAgentSetupButton type="upgrade" my="2" />
+separate work. Run `npx thestralui migrate --from v2` for the matching migration checklist.
 
 ## Required: migrate tokens and conditional styles
 
@@ -110,12 +108,8 @@ style objects. An explicit longhand wins the property it names when used with
 Remove `webContainerType` from `createThestralUI` settings. V3 has no global
 container-type compatibility setting.
 
-Plan for that review before starting a large migration. On the V2 Bento corpus,
-the codemod found 2,113 sites. It classified 1,681 as clean and left 412 of
-2,052 JSX sites plus 20 of 61 `styled()` configuration sites for a person to
-review. That is 432 sites, or 20.4% of the corpus. After the proposed conversion,
-63 of 208 files still contained legacy condition objects. A successful codemod
-run means the report was generated, not that the application is ready for V3.
+Budget time to review flagged sites. In particular, check nested conditions and custom
+variants after the conversion, then run the application with the migrated config.
 
 ## 1. Update packages
 
@@ -372,7 +366,7 @@ inspect contrast where those two used to be distinct.
 Palette-specific steps such as `blue9` are a separate migration. The default v6
 config does not define `blue-9` or any other palette step; it defines absolute
 Tailwind tokens such as `blue-500`. Either replace the old name with an absolute
-token, enter `theme="blue"` and use an adaptive `color-N` value from that theme,
+token, use an adaptive `color-N` value inside the default `accent` theme,
 or opt into 12-step scales with `createV6Config({ scales })`, which adds
 `blue-1` through `blue-12` to the base themes.
 
@@ -1314,7 +1308,7 @@ Sheet's bespoke `onAnimationComplete` prop is replaced by a sheet-shaped
 The sheet no longer fades itself. A fully-closed sheet is hidden with
 `display: 'none'` instead of by animating opacity to transparent, and there is no
 overlay fade baked in. If you relied on the built-in fade, drive it yourself with
-one of the two [overlay fade patterns](/ui/sheet#overlay-fades).
+one of the two [overlay fade patterns](/docs/components/sheet#overlay-fades).
 `unmountChildrenWhenHidden` semantics are unchanged.
 
 The stable-2.4.x `disableTransparencyHide` prop is renamed to
@@ -1376,7 +1370,7 @@ import { View as TailwindView } from '@thestralui/tailwind'
 </ThestralUIView>
 ```
 
-Read [Tailwind for ThestralUI](/blog/tailwind-mode) for current utility
+Read [Tailwind for ThestralUI](/docs/core/tailwind) for current utility
 coverage and known gaps.
 
 ## 17. Migrate createThestralUI defaultProps
@@ -1484,8 +1478,8 @@ and its `facets`.
 - `bordered` → `borderWidth` + `borderColor: 'border-color'`.
 - `circular` → `borderRadius: 100_000` (+ equal width/height for a circle).
 
-- For panels/wells/toolbars, copy the `Surface` fixture from the registry
-  (`npx shadcn add surface`). It is a `YStack` + a `level` variant (theme
+- For panels, wells, and toolbars, use [Surface](/docs/components/surface/)
+  or [copy its registry item](/docs/components/surface/#build-your-own). It is a `YStack` + a `level` variant (theme
   `level2-4`) + the composable facets `filled outlined elevated rounded
   interactive`, with nothing on by default:
 

@@ -2,8 +2,8 @@ import { memo, type JSX } from 'react'
 import { Svg, Path, Rect, type SvgProps } from 'react-native-svg'
 import { themed, type IconProps } from '@thestralui/helpers-icon'
 
-export const Automaton: (props: IconProps) => JSX.Element = themed(
-  memo(function Automaton(props: IconProps) {
+export const Bot: (props: IconProps) => JSX.Element = themed(
+  memo(function Bot(props: IconProps) {
     const {
       color = 'black',
       size = 24,
