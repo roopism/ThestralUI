@@ -34,10 +34,10 @@ jobs:
         run: bun run measure
       - name: Start the documentation site for its browser tests
         if: "!cancelled() && matrix.runner == 'playwright'"
-        working-directory: code/thestralui.dev
+        working-directory: docs/site
         run: |
-          bun run dev --port 8081 > "$RUNNER_TEMP/w07-site.log" 2>&1 &
-          curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://localhost:8081/ --output /dev/null
+          PORT=19650 bun run dev > "$RUNNER_TEMP/w07-site.log" 2>&1 &
+          curl --fail --retry 60 --retry-delay 2 --retry-connrefused http://127.0.0.1:19650/ --output /dev/null
       - run: bun scripts/gates/test-reports.gate.ts run "$TEST_RUNNER"
         if: "!cancelled()"
         env:
