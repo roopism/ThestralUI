@@ -84,7 +84,7 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
   borderStyle: 'solid',
   borderWidth: 1,
   cursor: 'web:pointer',
-  opacity: 'press:0.7 disabled:0.35',
+  opacity: 'press:0.7 disabled:1',
   outlineColor: 'focus-visible:outline-color disabled:border-color-disabled',
   outlineStyle: 'focus-visible:solid',
   outlineWidth: 'focus-visible:2px',
@@ -96,6 +96,8 @@ const ButtonFrameBase = styled(ButtonBehaviorFrame, {
     disabled: {
       true: {
         color: 'placeholder-color',
+        borderColor: 'border-color-disabled',
+        borderStyle: 'dashed',
       },
     },
 

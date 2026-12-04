@@ -78,8 +78,8 @@
           "border-color-disabled",
           "border-color-hover",
           "outline-color",
-          "color",
-          "placeholder-color"
+          "placeholder-color",
+          "color"
         ],
         "states": [
           "disabled",
@@ -111,7 +111,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "v2-look Checkbox: token-based sizing, theme background/border/focus styling, disabled dimming, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.",
+      "description": "v2-look Checkbox: token-based sizing, theme background/border/focus styling, a muted disabled fill with a visible outline, and a centered indicator over the unstyled @thestralui/ui Checkbox behavior.",
       "dependencies": [
         "@thestralui/checkbox",
         "@thestralui/core"
@@ -127,7 +127,8 @@
           "border-color-disabled",
           "border-color-hover",
           "border-color-press",
-          "outline-color"
+          "outline-color",
+          "placeholder-color"
         ],
         "states": [
           "disabled",
@@ -179,8 +180,8 @@
           "border-color-hover",
           "border-color-focus",
           "outline-color",
-          "color",
-          "placeholder-color"
+          "placeholder-color",
+          "color"
         ],
         "states": [
           "disabled"
@@ -549,16 +550,13 @@
         ],
         "tokens": [
           "background",
+          "background-hover",
+          "background-press",
           "border-color",
           "color",
-          "color-3",
-          "color-4",
-          "color-5",
-          "color-6",
-          "color-7",
           "color-8",
+          "color-9",
           "color-10",
-          "color-11",
           "color-11"
         ],
         "states": [

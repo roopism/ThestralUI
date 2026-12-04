@@ -781,7 +781,7 @@
     },
     "@thestralui/button#useButton": {
       "gzip": 33590,
-      "brotli": 34470,
+      "brotli": 34607,
       "probe": "function"
     },
     "@thestralui/button/package.json": {
@@ -1600,11 +1600,6 @@
       "brotli": 207,
       "probe": "function"
     },
-    "@thestralui/core#getPressLabelProps": {
-      "gzip": 2508,
-      "brotli": 2522,
-      "probe": "function"
-    },
     "@thestralui/core#GroupContext": {
       "gzip": 105,
       "brotli": 89,
@@ -1655,21 +1650,6 @@
       "brotli": 66,
       "probe": "number"
     },
-    "@thestralui/core#ThestralUI": {
-      "gzip": 91,
-      "brotli": 73,
-      "probe": "undefined"
-    },
-    "@thestralui/core#ThestralUIProvider": {
-      "gzip": 7372,
-      "brotli": 7523,
-      "probe": "function"
-    },
-    "@thestralui/core#ThestralUIRoot": {
-      "gzip": 3979,
-      "brotli": 4046,
-      "probe": "function"
-    },
     "@thestralui/core#Text": {
       "gzip": 33086,
       "brotli": 33970,
@@ -1683,6 +1663,21 @@
     "@thestralui/core#ThemeProvider": {
       "gzip": 3973,
       "brotli": 4043,
+      "probe": "function"
+    },
+    "@thestralui/core#ThestralUI": {
+      "gzip": 91,
+      "brotli": 73,
+      "probe": "undefined"
+    },
+    "@thestralui/core#ThestralUIProvider": {
+      "gzip": 7372,
+      "brotli": 7523,
+      "probe": "function"
+    },
+    "@thestralui/core#ThestralUIRoot": {
+      "gzip": 3979,
+      "brotli": 4046,
       "probe": "function"
     },
     "@thestralui/core#View": {
@@ -1868,6 +1863,11 @@
     "@thestralui/core#getPlatformDriver": {
       "gzip": 101,
       "brotli": 79,
+      "probe": "function"
+    },
+    "@thestralui/core#getPressLabelProps": {
+      "gzip": 2508,
+      "brotli": 2522,
       "probe": "function"
     },
     "@thestralui/core#getSetting": {
@@ -2531,11 +2531,6 @@
       "brotli": 129635,
       "probe": "function"
     },
-    "@thestralui/core/native#getPressLabelProps": {
-      "gzip": 132590,
-      "brotli": 131954,
-      "probe": "function"
-    },
     "@thestralui/core/native#GroupContext": {
       "gzip": 130379,
       "brotli": 129635,
@@ -2586,21 +2581,6 @@
       "brotli": 129633,
       "probe": "number"
     },
-    "@thestralui/core/native#ThestralUI": {
-      "gzip": 130379,
-      "brotli": 129637,
-      "probe": "undefined"
-    },
-    "@thestralui/core/native#ThestralUIProvider": {
-      "gzip": 130379,
-      "brotli": 129634,
-      "probe": "function"
-    },
-    "@thestralui/core/native#ThestralUIRoot": {
-      "gzip": 130379,
-      "brotli": 129635,
-      "probe": "function"
-    },
     "@thestralui/core/native#Text": {
       "gzip": 130379,
       "brotli": 129637,
@@ -2612,6 +2592,21 @@
       "probe": "function"
     },
     "@thestralui/core/native#ThemeProvider": {
+      "gzip": 130379,
+      "brotli": 129635,
+      "probe": "function"
+    },
+    "@thestralui/core/native#ThestralUI": {
+      "gzip": 130379,
+      "brotli": 129637,
+      "probe": "undefined"
+    },
+    "@thestralui/core/native#ThestralUIProvider": {
+      "gzip": 130379,
+      "brotli": 129634,
+      "probe": "function"
+    },
+    "@thestralui/core/native#ThestralUIRoot": {
       "gzip": 130379,
       "brotli": 129635,
       "probe": "function"
@@ -2804,6 +2799,11 @@
     "@thestralui/core/native#getPlatformDriver": {
       "gzip": 130380,
       "brotli": 129633,
+      "probe": "function"
+    },
+    "@thestralui/core/native#getPressLabelProps": {
+      "gzip": 132848,
+      "brotli": 132082,
       "probe": "function"
     },
     "@thestralui/core/native#getSetting": {
@@ -3410,11 +3410,6 @@
       "brotli": 86230,
       "probe": "function"
     },
-    "@thestralui/core/native-test#getPressLabelProps": {
-      "gzip": 89540,
-      "brotli": 88327,
-      "probe": "function"
-    },
     "@thestralui/core/native-test#GroupContext": {
       "gzip": 87513,
       "brotli": 86230,
@@ -3465,21 +3460,6 @@
       "brotli": 86230,
       "probe": "number"
     },
-    "@thestralui/core/native-test#ThestralUI": {
-      "gzip": 87513,
-      "brotli": 86227,
-      "probe": "undefined"
-    },
-    "@thestralui/core/native-test#ThestralUIProvider": {
-      "gzip": 87513,
-      "brotli": 86230,
-      "probe": "function"
-    },
-    "@thestralui/core/native-test#ThestralUIRoot": {
-      "gzip": 87513,
-      "brotli": 86230,
-      "probe": "function"
-    },
     "@thestralui/core/native-test#Text": {
       "gzip": 87513,
       "brotli": 86227,
@@ -3491,6 +3471,21 @@
       "probe": "function"
     },
     "@thestralui/core/native-test#ThemeProvider": {
+      "gzip": 87513,
+      "brotli": 86230,
+      "probe": "function"
+    },
+    "@thestralui/core/native-test#ThestralUI": {
+      "gzip": 87513,
+      "brotli": 86227,
+      "probe": "undefined"
+    },
+    "@thestralui/core/native-test#ThestralUIProvider": {
+      "gzip": 87513,
+      "brotli": 86230,
+      "probe": "function"
+    },
+    "@thestralui/core/native-test#ThestralUIRoot": {
       "gzip": 87513,
       "brotli": 86230,
       "probe": "function"
@@ -3683,6 +3678,11 @@
     "@thestralui/core/native-test#getPlatformDriver": {
       "gzip": 87513,
       "brotli": 86228,
+      "probe": "function"
+    },
+    "@thestralui/core/native-test#getPressLabelProps": {
+      "gzip": 89792,
+      "brotli": 88541,
       "probe": "function"
     },
     "@thestralui/core/native-test#getSetting": {
@@ -5575,12 +5575,12 @@
       "probe": "string"
     },
     "@thestralui/glass": {
-      "gzip": 35170,
-      "brotli": 36054
+      "gzip": 35433,
+      "brotli": 36354
     },
     "@thestralui/glass#Glass": {
-      "gzip": 35102,
-      "brotli": 36000,
+      "gzip": 35380,
+      "brotli": 36297,
       "probe": "function"
     },
     "@thestralui/glass/package.json": {
@@ -6273,7 +6273,7 @@
     },
     "@thestralui/list-item#useListItem": {
       "gzip": 36328,
-      "brotli": 37190,
+      "brotli": 37603,
       "probe": "function"
     },
     "@thestralui/list-item/package.json": {
@@ -8421,12 +8421,12 @@
       "probe": "function"
     },
     "@thestralui/sheet/keyboard-avoiding-view": {
-      "gzip": 34435,
-      "brotli": 35295
+      "gzip": 34604,
+      "brotli": 35435
     },
     "@thestralui/sheet/keyboard-avoiding-view#KeyboardAvoidingView": {
-      "gzip": 34368,
-      "brotli": 35265,
+      "gzip": 34534,
+      "brotli": 35465,
       "probe": "object"
     },
     "@thestralui/sheet/package.json": {
@@ -9598,7 +9598,7 @@
     },
     "@thestralui/text#wrapChildrenInText": {
       "gzip": 444,
-      "brotli": 429,
+      "brotli": 432,
       "probe": "function"
     },
     "@thestralui/text/package.json": {
@@ -11548,6 +11548,11 @@
       "brotli": 64,
       "probe": "boolean"
     },
+    "@thestralui/ui#isTeleportEnabled": {
+      "gzip": 248,
+      "brotli": 239,
+      "probe": "function"
+    },
     "@thestralui/ui#isThestralUIComponent": {
       "gzip": 107,
       "brotli": 86,
@@ -11556,11 +11561,6 @@
     "@thestralui/ui#isThestralUIElement": {
       "gzip": 146,
       "brotli": 123,
-      "probe": "function"
-    },
-    "@thestralui/ui#isTeleportEnabled": {
-      "gzip": 248,
-      "brotli": 239,
       "probe": "function"
     },
     "@thestralui/ui#isTouchable": {
@@ -11995,7 +11995,7 @@
     },
     "@thestralui/ui#useListItem": {
       "gzip": 36367,
-      "brotli": 37259,
+      "brotli": 37646,
       "probe": "function"
     },
     "@thestralui/ui#useMedia": {
@@ -12165,7 +12165,7 @@
     },
     "@thestralui/ui#wrapChildrenInText": {
       "gzip": 444,
-      "brotli": 429,
+      "brotli": 432,
       "probe": "function"
     },
     "@thestralui/ui/package.json": {
@@ -12444,21 +12444,6 @@
       "brotli": 66,
       "probe": "number"
     },
-    "@thestralui/web#ThestralUI": {
-      "gzip": 91,
-      "brotli": 73,
-      "probe": "undefined"
-    },
-    "@thestralui/web#ThestralUIProvider": {
-      "gzip": 5477,
-      "brotli": 5625,
-      "probe": "function"
-    },
-    "@thestralui/web#ThestralUIRoot": {
-      "gzip": 3970,
-      "brotli": 4051,
-      "probe": "function"
-    },
     "@thestralui/web#Text": {
       "gzip": 31251,
       "brotli": 32046,
@@ -12472,6 +12457,21 @@
     "@thestralui/web#ThemeProvider": {
       "gzip": 3967,
       "brotli": 4054,
+      "probe": "function"
+    },
+    "@thestralui/web#ThestralUI": {
+      "gzip": 91,
+      "brotli": 73,
+      "probe": "undefined"
+    },
+    "@thestralui/web#ThestralUIProvider": {
+      "gzip": 5477,
+      "brotli": 5625,
+      "probe": "function"
+    },
+    "@thestralui/web#ThestralUIRoot": {
+      "gzip": 3970,
+      "brotli": 4051,
       "probe": "function"
     },
     "@thestralui/web#View": {
@@ -13830,17 +13830,17 @@
     },
     "thestralui#Button": {
       "gzip": 35075,
-      "brotli": 35890,
+      "brotli": 36063,
       "probe": "function"
     },
     "thestralui#ButtonFrame": {
       "gzip": 35078,
-      "brotli": 35893,
+      "brotli": 36071,
       "probe": "object"
     },
     "thestralui#ButtonIcon": {
       "gzip": 35071,
-      "brotli": 35875,
+      "brotli": 36073,
       "probe": "function"
     },
     "thestralui#ButtonNestingContext": {
@@ -13850,7 +13850,7 @@
     },
     "thestralui#ButtonText": {
       "gzip": 35068,
-      "brotli": 35884,
+      "brotli": 36081,
       "probe": "object"
     },
     "thestralui#Card": {
@@ -14134,8 +14134,8 @@
       "probe": "function"
     },
     "thestralui#Glass": {
-      "gzip": 35079,
-      "brotli": 35940,
+      "gzip": 35358,
+      "brotli": 36275,
       "probe": "function"
     },
     "thestralui#Group": {
@@ -14209,8 +14209,8 @@
       "probe": "function"
     },
     "thestralui#KeyboardAvoidingView": {
-      "gzip": 34340,
-      "brotli": 35171,
+      "gzip": 34507,
+      "brotli": 35425,
       "probe": "object"
     },
     "thestralui#Label": {
@@ -14878,11 +14878,6 @@
       "brotli": 40333,
       "probe": "object"
     },
-    "thestralui#ThestralUIProvider": {
-      "gzip": 8150,
-      "brotli": 8332,
-      "probe": "function"
-    },
     "thestralui#Text": {
       "gzip": 34324,
       "brotli": 35166,
@@ -14901,6 +14896,11 @@
     "thestralui#ThemeUpdate": {
       "gzip": 9871,
       "brotli": 10160,
+      "probe": "function"
+    },
+    "thestralui#ThestralUIProvider": {
+      "gzip": 8150,
+      "brotli": 8332,
       "probe": "function"
     },
     "thestralui#Thumb": {
@@ -15308,6 +15308,11 @@
       "brotli": 64,
       "probe": "boolean"
     },
+    "thestralui#isTeleportEnabled": {
+      "gzip": 248,
+      "brotli": 239,
+      "probe": "function"
+    },
     "thestralui#isThestralUIComponent": {
       "gzip": 190,
       "brotli": 166,
@@ -15316,11 +15321,6 @@
     "thestralui#isThestralUIElement": {
       "gzip": 225,
       "brotli": 201,
-      "probe": "function"
-    },
-    "thestralui#isTeleportEnabled": {
-      "gzip": 248,
-      "brotli": 239,
       "probe": "function"
     },
     "thestralui#isTouchable": {
@@ -15650,7 +15650,7 @@
     },
     "thestralui#useButton": {
       "gzip": 33590,
-      "brotli": 34470,
+      "brotli": 34607,
       "probe": "function"
     },
     "thestralui#useClientValue": {
@@ -15770,7 +15770,7 @@
     },
     "thestralui#useListItem": {
       "gzip": 36328,
-      "brotli": 37190,
+      "brotli": 37576,
       "probe": "function"
     },
     "thestralui#useMedia": {
@@ -15945,7 +15945,7 @@
     },
     "thestralui#wrapChildrenInText": {
       "gzip": 444,
-      "brotli": 429,
+      "brotli": 432,
       "probe": "function"
     },
     "thestralui/accordion": {
@@ -15988,26 +15988,26 @@
     },
     "thestralui/button": {
       "gzip": 35094,
-      "brotli": 35936
+      "brotli": 36148
     },
     "thestralui/button#Button": {
       "gzip": 34995,
-      "brotli": 35771,
+      "brotli": 36031,
       "probe": "function"
     },
     "thestralui/button#ButtonFrame": {
       "gzip": 35001,
-      "brotli": 35766,
+      "brotli": 36056,
       "probe": "object"
     },
     "thestralui/button#ButtonIcon": {
       "gzip": 34998,
-      "brotli": 35771,
+      "brotli": 36085,
       "probe": "function"
     },
     "thestralui/button#ButtonText": {
       "gzip": 35000,
-      "brotli": 35777,
+      "brotli": 36086,
       "probe": "object"
     },
     "thestralui/card": {
@@ -16636,8 +16636,8 @@
       "probe": "function"
     },
     "thestralui/native#Glass": {
-      "gzip": 236753,
-      "brotli": 233600,
+      "gzip": 238675,
+      "brotli": 235128,
       "probe": "function"
     },
     "thestralui/native#Group": {
@@ -16711,8 +16711,8 @@
       "probe": "function"
     },
     "thestralui/native#KeyboardAvoidingView": {
-      "gzip": 236517,
-      "brotli": 233174,
+      "gzip": 238676,
+      "brotli": 235129,
       "probe": "object"
     },
     "thestralui/native#Label": {
@@ -17380,11 +17380,6 @@
       "brotli": 224456,
       "probe": "object"
     },
-    "thestralui/native#ThestralUIProvider": {
-      "gzip": 227004,
-      "brotli": 224456,
-      "probe": "function"
-    },
     "thestralui/native#Text": {
       "gzip": 227004,
       "brotli": 224454,
@@ -17403,6 +17398,11 @@
     "thestralui/native#ThemeUpdate": {
       "gzip": 227004,
       "brotli": 224455,
+      "probe": "function"
+    },
+    "thestralui/native#ThestralUIProvider": {
+      "gzip": 227004,
+      "brotli": 224456,
       "probe": "function"
     },
     "thestralui/native#Thumb": {
@@ -17815,17 +17815,17 @@
       "brotli": 224456,
       "probe": "boolean"
     },
+    "thestralui/native#isTeleportEnabled": {
+      "gzip": 227004,
+      "brotli": 224456,
+      "probe": "function"
+    },
     "thestralui/native#isThestralUIComponent": {
       "gzip": 227004,
       "brotli": 224456,
       "probe": "function"
     },
     "thestralui/native#isThestralUIElement": {
-      "gzip": 227004,
-      "brotli": 224456,
-      "probe": "function"
-    },
-    "thestralui/native#isTeleportEnabled": {
       "gzip": 227004,
       "brotli": 224456,
       "probe": "function"
@@ -18895,8 +18895,8 @@
       "probe": "function"
     },
     "thestralui/native-test#Glass": {
-      "gzip": 240818,
-      "brotli": 237062,
+      "gzip": 242258,
+      "brotli": 238611,
       "probe": "function"
     },
     "thestralui/native-test#Group": {
@@ -18970,8 +18970,8 @@
       "probe": "function"
     },
     "thestralui/native-test#KeyboardAvoidingView": {
-      "gzip": 240595,
-      "brotli": 237070,
+      "gzip": 242259,
+      "brotli": 238612,
       "probe": "object"
     },
     "thestralui/native-test#Label": {
@@ -19639,11 +19639,6 @@
       "brotli": 227740,
       "probe": "object"
     },
-    "thestralui/native-test#ThestralUIProvider": {
-      "gzip": 230363,
-      "brotli": 227742,
-      "probe": "function"
-    },
     "thestralui/native-test#Text": {
       "gzip": 230361,
       "brotli": 227738,
@@ -19662,6 +19657,11 @@
     "thestralui/native-test#ThemeUpdate": {
       "gzip": 230362,
       "brotli": 227740,
+      "probe": "function"
+    },
+    "thestralui/native-test#ThestralUIProvider": {
+      "gzip": 230363,
+      "brotli": 227742,
       "probe": "function"
     },
     "thestralui/native-test#Thumb": {
@@ -20074,17 +20074,17 @@
       "brotli": 227740,
       "probe": "boolean"
     },
+    "thestralui/native-test#isTeleportEnabled": {
+      "gzip": 230363,
+      "brotli": 227739,
+      "probe": "function"
+    },
     "thestralui/native-test#isThestralUIComponent": {
       "gzip": 230363,
       "brotli": 227739,
       "probe": "function"
     },
     "thestralui/native-test#isThestralUIElement": {
-      "gzip": 230363,
-      "brotli": 227739,
-      "probe": "function"
-    },
-    "thestralui/native-test#isTeleportEnabled": {
       "gzip": 230363,
       "brotli": 227739,
       "probe": "function"
@@ -20730,7 +20730,7 @@
     },
     "thestralui/package.json#dependencies": {
       "gzip": 548,
-      "brotli": 500,
+      "brotli": 548,
       "probe": "object"
     },
     "thestralui/package.json#description": {
@@ -22704,6 +22704,11 @@
       "brotli": 64,
       "probe": "boolean"
     },
+    "thestralui/unstyled#isTeleportEnabled": {
+      "gzip": 248,
+      "brotli": 239,
+      "probe": "function"
+    },
     "thestralui/unstyled#isThestralUIComponent": {
       "gzip": 107,
       "brotli": 86,
@@ -22712,11 +22717,6 @@
     "thestralui/unstyled#isThestralUIElement": {
       "gzip": 146,
       "brotli": 123,
-      "probe": "function"
-    },
-    "thestralui/unstyled#isTeleportEnabled": {
-      "gzip": 248,
-      "brotli": 239,
       "probe": "function"
     },
     "thestralui/unstyled#isTouchable": {
@@ -23151,7 +23151,7 @@
     },
     "thestralui/unstyled#useListItem": {
       "gzip": 36367,
-      "brotli": 37259,
+      "brotli": 37646,
       "probe": "function"
     },
     "thestralui/unstyled#useMedia": {
@@ -23321,7 +23321,7 @@
     },
     "thestralui/unstyled#wrapChildrenInText": {
       "gzip": 444,
-      "brotli": 429,
+      "brotli": 432,
       "probe": "function"
     },
     "thestralui/web": {
@@ -23460,17 +23460,17 @@
     },
     "thestralui/web#Button": {
       "gzip": 35075,
-      "brotli": 35890,
+      "brotli": 36063,
       "probe": "function"
     },
     "thestralui/web#ButtonFrame": {
       "gzip": 35078,
-      "brotli": 35893,
+      "brotli": 36071,
       "probe": "object"
     },
     "thestralui/web#ButtonIcon": {
       "gzip": 35071,
-      "brotli": 35875,
+      "brotli": 36073,
       "probe": "function"
     },
     "thestralui/web#ButtonNestingContext": {
@@ -23480,7 +23480,7 @@
     },
     "thestralui/web#ButtonText": {
       "gzip": 35068,
-      "brotli": 35884,
+      "brotli": 36081,
       "probe": "object"
     },
     "thestralui/web#Card": {
@@ -23764,8 +23764,8 @@
       "probe": "function"
     },
     "thestralui/web#Glass": {
-      "gzip": 35079,
-      "brotli": 35940,
+      "gzip": 35358,
+      "brotli": 36275,
       "probe": "function"
     },
     "thestralui/web#Group": {
@@ -23839,8 +23839,8 @@
       "probe": "function"
     },
     "thestralui/web#KeyboardAvoidingView": {
-      "gzip": 34340,
-      "brotli": 35171,
+      "gzip": 34507,
+      "brotli": 35425,
       "probe": "object"
     },
     "thestralui/web#Label": {
@@ -24508,11 +24508,6 @@
       "brotli": 40333,
       "probe": "object"
     },
-    "thestralui/web#ThestralUIProvider": {
-      "gzip": 8150,
-      "brotli": 8332,
-      "probe": "function"
-    },
     "thestralui/web#Text": {
       "gzip": 34324,
       "brotli": 35166,
@@ -24531,6 +24526,11 @@
     "thestralui/web#ThemeUpdate": {
       "gzip": 9871,
       "brotli": 10160,
+      "probe": "function"
+    },
+    "thestralui/web#ThestralUIProvider": {
+      "gzip": 8150,
+      "brotli": 8332,
       "probe": "function"
     },
     "thestralui/web#Thumb": {
@@ -24938,6 +24938,11 @@
       "brotli": 64,
       "probe": "boolean"
     },
+    "thestralui/web#isTeleportEnabled": {
+      "gzip": 248,
+      "brotli": 239,
+      "probe": "function"
+    },
     "thestralui/web#isThestralUIComponent": {
       "gzip": 190,
       "brotli": 166,
@@ -24946,11 +24951,6 @@
     "thestralui/web#isThestralUIElement": {
       "gzip": 225,
       "brotli": 201,
-      "probe": "function"
-    },
-    "thestralui/web#isTeleportEnabled": {
-      "gzip": 248,
-      "brotli": 239,
       "probe": "function"
     },
     "thestralui/web#isTouchable": {
@@ -25280,7 +25280,7 @@
     },
     "thestralui/web#useButton": {
       "gzip": 33590,
-      "brotli": 34470,
+      "brotli": 34607,
       "probe": "function"
     },
     "thestralui/web#useClientValue": {
@@ -25400,7 +25400,7 @@
     },
     "thestralui/web#useListItem": {
       "gzip": 36328,
-      "brotli": 37190,
+      "brotli": 37576,
       "probe": "function"
     },
     "thestralui/web#useMedia": {
@@ -25575,7 +25575,7 @@
     },
     "thestralui/web#wrapChildrenInText": {
       "gzip": 444,
-      "brotli": 429,
+      "brotli": 432,
       "probe": "function"
     }
   }
