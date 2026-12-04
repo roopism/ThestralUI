@@ -39,6 +39,7 @@
   "dependencies": {
     "@expo/ui": "~58.0.20",
     "@legendapp/list": "3.9.2",
+    "@thestralui/alert": "workspace:*",
     "@thestralui/animate-presence": "workspace:*",
     "@thestralui/animations-css": "workspace:*",
     "@thestralui/animations-motion": "workspace:*",

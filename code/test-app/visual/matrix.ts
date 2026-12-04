@@ -7,6 +7,7 @@ export const viewports = {
 
 export const families = {
   Accordion: 'test=AccordionFixture',
+  Alert: 'test=AlertFixture',
   AlertDialog: 'test=AlertDialogFixture',
   Anchor: 'test=StyledAnchor',
   AspectRatio: 'test=AspectRatioFixture',
