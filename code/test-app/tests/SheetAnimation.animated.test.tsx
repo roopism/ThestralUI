@@ -19,18 +19,19 @@ async function measureSheetAnimationDuration(
   // click trigger and measure how long until the frame's visual position stabilizes
   const duration = await page.evaluate(
     async ({ triggerId, frameId }: { triggerId: string; frameId: string }) => {
-      return new Promise<number>((resolve) => {
+      return new Promise<number>((resolve, reject) => {
         const trigger = document.querySelector(
           `[data-testid="${triggerId}"]`
         ) as HTMLElement
         if (!trigger) {
-          resolve(-1)
+          reject(new Error(`Missing Sheet trigger ${triggerId}`))
           return
         }
 
         const startTime = performance.now()
         let initialTop = -1
         let lastTop = -1
+        let lastChangeTime = startTime
         let stableCount = 0
         let hasMovedFromInitial = false
         let checkCount = 0
@@ -47,7 +48,7 @@ async function measureSheetAnimationDuration(
             if (checkCount < maxChecks) {
               requestAnimationFrame(checkAnimation)
             } else {
-              resolve(performance.now() - startTime)
+              reject(new Error(`Missing Sheet frame ${frameId}`))
             }
             return
           }
@@ -69,18 +70,24 @@ async function measureSheetAnimationDuration(
           if (hasMovedFromInitial && currentTop === lastTop) {
             stableCount++
             if (stableCount >= 3) {
-              resolve(performance.now() - startTime)
+              // Later frames confirm when the final position was first observed.
+              resolve(lastChangeTime - startTime)
               return
             }
           } else {
             stableCount = 0
             lastTop = currentTop
+            lastChangeTime = performance.now()
           }
 
           if (checkCount < maxChecks) {
             requestAnimationFrame(checkAnimation)
           } else {
-            resolve(performance.now() - startTime)
+            reject(
+              new Error(
+                `Sheet frame ${frameId} ${hasMovedFromInitial ? 'never settled' : 'never moved'}`
+              )
+            )
           }
         }
 

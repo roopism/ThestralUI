@@ -23793,38 +23793,6 @@
       "expires": "2027-03-01"
     },
     {
-      "fingerprint": "2cbf7a803c45c6f771bb2317a026f12268cc85f0a1658084eb181a4f26cf4644",
-      "path": "registry/ci/blank-expo/components/thestralui/Input.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Type '\"TextArea\"' is not assignable to type 'ThemeName | null | undefined'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "fe038709af55e516b32119bde680ba929e92d06d0fecdc5c20b135041f40be2e",
-      "path": "registry/ci/blank-expo/components/thestralui/Input.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Type '\"Input\"' is not assignable to type 'ThemeName | null | undefined'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "d839912836482fb097deb57943d066b30ce625088b2b38931812ed007a73ad30",
-      "path": "registry/ci/blank-web/components/thestralui/Input.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Type '\"Input\"' is not assignable to type 'ThemeName | null | undefined'.",
-      "expires": "2027-03-01"
-    },
-    {
-      "fingerprint": "eb0ef97ce52e3bf2888a8e8365ba88fb5c3cc652c2fdacf30fb41b8dd192d9e3",
-      "path": "registry/ci/blank-web/components/thestralui/Input.tsx",
-      "rule": "TS2322",
-      "owner": "thestral-ui",
-      "reason": "Existing package input requires strict migration. Type '\"TextArea\"' is not assignable to type 'ThemeName | null | undefined'.",
-      "expires": "2027-03-01"
-    },
-    {
       "fingerprint": "5b2036cfcac6aeb0f8f873502f7d5098421ed61c7a540cd7aa7506b2d805a85b",
       "path": "scripts/check-advisories.ts",
       "rule": "TS1375",
