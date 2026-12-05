@@ -195,7 +195,6 @@
       "code/ui/dismissable/dist/esm/Dismissable.mjs",
       "code/ui/focus-scope/dist/esm/FocusScope.mjs",
       "code/ui/focus-scope/dist/esm/FocusScopeController.mjs",
-      "code/ui/focusable/dist/esm/registerFocusable.mjs",
       "code/ui/group/dist/esm/Group.mjs",
       "code/ui/group/dist/esm/useIndexedChildren.mjs",
       "code/ui/input/dist/esm/Input.mjs",

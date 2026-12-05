@@ -7,12 +7,13 @@
 // bundleable — no react-native-svg pulled into the core package. Consumers can
 // pass their own icon components as children of the icon parts.
 //
-// Sizing is preset-based: `size` is one of xs sm md lg xl (default md), owned
-// inline here like every other skin.
+// Each named size projects the shared control sizing table into static variants.
+import { controlTextSize } from '@thestralui/helpers-thestralui/controlTextSize'
 import { labelTruncation } from '@thestralui/helpers-thestralui/labelTruncation'
 import {
   type ComponentSize,
   createStyledContext,
+  defaultSizing,
   isWeb,
   styled,
   withStaticProperties,
@@ -32,46 +33,28 @@ const SelectContext = createStyledContext<{ size?: SelectSize; disabled?: boolea
   disabled: undefined,
 })
 
-type SelectSizeRecipe = [
-  paddingInline: '2' | '3' | '4' | '6' | '8',
-  paddingBlock: '1' | '1.5' | '2' | '2.5',
-  borderRadius: 'sm' | 'md' | 'lg',
-  fontSize: 'xs' | 'sm' | 'base' | 'lg',
-]
+type SizeName = keyof typeof defaultSizing.sizes
+type Rung = (typeof defaultSizing.sizes)[SizeName]
 
-function frameSize(
-  paddingInline: SelectSizeRecipe[0],
-  paddingBlock: SelectSizeRecipe[1],
-  borderRadius: SelectSizeRecipe[2]
-) {
-  return { paddingInline, paddingBlock, borderRadius, gap: paddingBlock }
+function frameSize({ paddingInline, paddingBlock, radius }: Rung) {
+  return { paddingInline, paddingBlock, borderRadius: radius, gap: paddingBlock }
 }
 
-function selectSizing<Style extends object>(
-  style: (...recipe: SelectSizeRecipe) => Style
-) {
-  const md = style('4', '2', 'md', 'sm')
-  return {
-    variants: {
-      size: {
-        xs: style('2', '1', 'sm', 'xs'),
-        sm: style('3', '1.5', 'md', 'sm'),
-        md,
-        lg: style('6', '2', 'md', 'base'),
-        xl: style('8', '2.5', 'lg', 'lg'),
-        true: md,
-      },
-    },
-    defaultVariants: { size: 'md' },
-  } as const
+const defaults = { size: 'md' } as const
+
+function selectSizing<Style extends object>(style: (rung: Rung) => Style) {
+  const size = {} as Record<SizeName | 'true', Style>
+  for (const key of Object.keys(defaultSizing.sizes) as SizeName[]) {
+    size[key] = style(defaultSizing.sizes[key])
+  }
+  size.true = size.md
+  return { variants: { size }, defaultVariants: defaults }
 }
 
 const selectText = {
   context: SelectContext,
-  ...selectSizing((_inline, _block, _radius, fontSize) => ({
-    fontSize,
-    lineHeight: fontSize,
-  })),
+  variants: { size: controlTextSize },
+  defaultVariants: defaults,
 }
 
 // appearance: none drops the platform arrow, so the skin draws its own chevron:
@@ -81,19 +64,18 @@ const chevronStops =
   'transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)'
 
 // Text, padding and borders set the intrinsic height and let larger text reflow.
-const selectNativeSizing = selectSizing(
-  (paddingInline, paddingBlock, radius, fontSize) => {
-    const padding = Number(paddingInline) * 4
-    const center = padding + 8
-    return {
-      ...frameSize(paddingInline, paddingBlock, radius),
-      fontSize,
-      lineHeight: fontSize,
-      paddingRight: padding + 20,
-      backgroundPosition: `calc(100% - ${center - 0.25}px) 50%, calc(100% - ${center - 4.75}px) 50%`,
-    }
+const selectNativeSizing = selectSizing((rung) => {
+  const { fontSize } = rung
+  const padding = Number(rung.paddingInline) * 4
+
+  return {
+    ...frameSize(rung),
+    fontSize,
+    lineHeight: fontSize,
+    paddingRight: padding + 20,
+    backgroundPosition: `calc(100% - ${padding + 7.75}px) 50%, calc(100% - ${padding + 3.25}px) 50%`,
   }
-)
+})
 
 const SelectNative = styled(SizableText, {
   displayName: 'SelectNative',
@@ -177,11 +159,13 @@ export const SelectItem = styled(SelectBehavior.Item, {
   borderRadius: 6,
   backgroundColor: 'hover:background-hover press:background-press focus:background-focus',
   outlineWidth: 'focus-visible:1px',
-  ...selectSizing((paddingHorizontal, paddingVertical) => ({
-    gap: paddingVertical,
-    paddingHorizontal,
-    paddingVertical,
-  })),
+  ...selectSizing(
+    ({ paddingInline: paddingHorizontal, paddingBlock: paddingVertical }) => ({
+      gap: paddingVertical,
+      paddingHorizontal,
+      paddingVertical,
+    })
+  ),
 })
 
 export const SelectItemText = styled(SelectBehavior.ItemText, {

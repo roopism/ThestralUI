@@ -2,6 +2,7 @@ import { controlTextSize } from '@thestralui/helpers-thestralui/controlTextSize'
 import {
   type ComponentSize,
   createStyledContext,
+  defaultSizing,
   createStyledHOC,
   Text,
   styled,
@@ -17,13 +18,16 @@ const TabsContext = createStyledContext<{ size?: TabsSize; color?: string }>({
   color: undefined,
 })
 
-const tabsTabSize = {
-  xs: { paddingInline: '2', paddingBlock: '1', gap: '1' },
-  sm: { paddingInline: '3', paddingBlock: '1.5', gap: '1.5' },
-  md: { paddingInline: '4', paddingBlock: '2', gap: '2' },
-  lg: { paddingInline: '6', paddingBlock: '2', gap: '2' },
-  xl: { paddingInline: '8', paddingBlock: '2.5', gap: '2.5' },
-} as const
+type SizeName = keyof typeof defaultSizing.sizes
+type Rung = (typeof defaultSizing.sizes)[SizeName]
+function tabSize({ paddingInline, paddingBlock, gap }: Rung) {
+  return { paddingInline, paddingBlock, gap }
+}
+const tabsTabSize = {} as Record<SizeName | 'true', ReturnType<typeof tabSize>>
+for (const key of Object.keys(defaultSizing.sizes) as SizeName[]) {
+  tabsTabSize[key] = tabSize(defaultSizing.sizes[key])
+}
+tabsTabSize.true = tabsTabSize.md
 
 export const TabsFrame = styled(TabsBehavior, {
   displayName: 'Tabs',
@@ -57,10 +61,7 @@ const TabsTabFrame = styled(TabsBehavior.Tab, {
       },
     },
 
-    size: {
-      ...tabsTabSize,
-      true: tabsTabSize.md,
-    },
+    size: tabsTabSize,
 
     disabled: {
       true: {
