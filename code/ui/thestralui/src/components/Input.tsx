@@ -11,6 +11,7 @@ import {
   isWeb,
   styled,
   Theme,
+  type ThemeName,
 } from '@thestralui/core'
 import { Input as UiInput, TextArea as UiTextArea } from '@thestralui/input'
 
@@ -18,13 +19,10 @@ export type InputSize = ComponentSize | boolean
 
 type NamedSize = keyof typeof defaultSizing.sizes
 
-function fieldPreset(size: unknown) {
-  const key = size === true ? 'md' : size
-  return typeof key === 'string' ? defaultSizing.sizes[key as NamedSize] : undefined
-}
-
 const fieldSize = styled.dynamic<NamedSize | boolean>((value) => {
-  const preset = fieldPreset(value)
+  const key = value === true ? 'md' : value
+  if (typeof key !== 'string') return
+  const preset = defaultSizing.sizes[key]
   if (!preset?.fontSize) return
   const { paddingInline, paddingBlock, radius, fontSize } = preset
   return {
@@ -57,17 +55,18 @@ const inputSkin = {
 } as const
 
 const customFieldBox =
-  /^(?:style|boxSizing|fontSize|p[xytrbl]?|b[trbl]?w)$|^padding|^border(?!.*(?:Color|Radius)$)|^\$|Style$/
+  /^(?:style|boxSizing|fontSize|h|w|height|width|blockSize|writingMode|p[xytrbl]?|b[trbl]?w)$|^padding|^border(?!.*(?:Color|Radius)$)|^\$|Style$/
 
 const InputFrame = styled(UiInput, {
   displayName: 'Input',
   className: 'is_Input',
   ...inputSkin,
 }).resolve((props, env) => {
-  // Native text fields can reserve more height than one specified line.
-  // Preserve intrinsic sizing for rows and author-defined boxes.
+  // Some system fonts reserve a taller line than the compact preset requests.
+  // An authored width can set the block axis under inherited vertical writing.
   if (
     !isWeb ||
+    props.size !== 'xs' ||
     props.multiline ||
     (props.rows ?? 0) > 1 ||
     (props.numberOfLines ?? 0) > 1 ||
@@ -77,9 +76,8 @@ const InputFrame = styled(UiInput, {
   for (const key in props) {
     if (customFieldBox.test(key)) return
   }
-  const padding = fieldPreset(props.size)?.paddingBlock
-  const inset = padding && env.tokens.space[padding]?.variable
-  if (inset) return { height: `calc(1lh + 2 * ${inset} + 2px)` }
+  const inset = env.tokens.space[defaultSizing.sizes.xs.paddingBlock]?.variable
+  if (inset) return { maxBlockSize: `calc(1lh + 2 * ${inset} + 2px)` }
 })
 
 const TextAreaFrame = styled(UiTextArea, {
@@ -88,9 +86,10 @@ const TextAreaFrame = styled(UiTextArea, {
   ...inputSkin,
 })
 
+// v5 provides field subthemes. Other configs can inherit the parent theme.
 export const Input = createStyledHOC(InputFrame, function Input(props, ref) {
   return (
-    <Theme name="Input">
+    <Theme name={'Input' as ThemeName}>
       <InputFrame ref={ref} {...props} />
     </Theme>
   )
@@ -98,7 +97,7 @@ export const Input = createStyledHOC(InputFrame, function Input(props, ref) {
 
 export const TextArea = createStyledHOC(TextAreaFrame, function TextArea(props, ref) {
   return (
-    <Theme name="TextArea">
+    <Theme name={'TextArea' as ThemeName}>
       <TextAreaFrame ref={ref} {...props} />
     </Theme>
   )
