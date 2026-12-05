@@ -37,8 +37,13 @@ import {
   animate as animateMotionValue,
   type AnimationOptions,
   type AnimationPlaybackControlsWithThen,
+  GroupAnimationWithThen,
+  keyframes,
   motionValue,
   type MotionValue,
+  MotionGlobalConfig,
+  NativeAnimation,
+  positionalKeys,
   useAnimate,
   useMotionValue,
   useMotionValueEvent,
@@ -115,6 +120,84 @@ function holdTransform(node: HTMLElement) {
 type TransitionAnimationOptions = AnimationOptions & {
   default?: ValueTransition
   [propertyName: string]: ValueTransition | undefined
+}
+
+const pixelLength = /^-?(?:\d*\.)?\d+px$/
+
+// Motion normally writes dimensions on a JS frame. A numeric tween can use
+// the document timeline while its MotionValue still owns retargets and stops.
+function startLayoutTween(
+  node: HTMLElement,
+  key: string,
+  target: unknown,
+  timing: ValueTransition,
+  startTime: number
+) {
+  if (
+    !(node instanceof HTMLElement) ||
+    typeof node.animate !== 'function' ||
+    typeof target !== 'string' ||
+    !pixelLength.test(target) ||
+    !timing.duration ||
+    timing.skipAnimations ||
+    MotionGlobalConfig.instantAnimations ||
+    MotionGlobalConfig.skipAnimations ||
+    MotionGlobalConfig.useManualTiming ||
+    MotionGlobalConfig.mix
+  )
+    return
+
+  const from = getComputedStyle(node)[key as keyof CSSStyleDeclaration]
+  if (typeof from !== 'string' || !pixelLength.test(from) || from === target) return
+
+  // The public DOM animator creates the VisualElement on first use.
+  if (!visualElementStore.has(node)) animateMotionValue(node, {})
+  const visual = visualElementStore.get(node)!
+  if (
+    visual.getProps().onUpdate ||
+    visual.shouldSkipAnimations ||
+    (visual.shouldReduceMotion && positionalKeys.has(key))
+  )
+    return
+
+  const value = visual.getValue(key, from)
+  const frames = [from, target]
+  const duration = timing.duration * 1000
+  const delay = (timing.delay ?? 0) * 1000
+  const ease = timing.ease ?? 'easeOut'
+  let control: NativeAnimation<string>
+  try {
+    control = new NativeAnimation({
+      element: node,
+      name: key,
+      keyframes: frames,
+      duration,
+      delay,
+      ease,
+    })
+    control.startTime = startTime
+  } catch (error) {
+    if (error instanceof TypeError) return
+    throw error
+  }
+  control.updateMotionValue = (final) => {
+    if (final !== undefined) {
+      value.set(final)
+      return
+    }
+    // Hand the current position and velocity to the next animation on interruption.
+    const elapsed = performance.now() - startTime - delay
+    const sample = keyframes({ keyframes: frames, duration, ease })
+    const previous = sample.next(elapsed - 10).value
+    const current = sample.next(elapsed).value
+    node.style[key] = current
+    value.setWithVelocity(previous, current, 10)
+  }
+  void value.start((complete) => {
+    void control.finished.then(complete)
+    return control
+  })
+  return control
 }
 
 const MotionValueStrategy = new WeakMap<MotionValue, AnimatedNumberStrategy>()
@@ -682,6 +765,7 @@ export function createAnimations<A extends AnimationsConfig>(
                 // numeric dimensions on a busy frame must not restart its clock.
                 const options = { ...animationOptions } as TransitionAnimationOptions
                 const startTime = performance.now()
+                const layouts: NativeAnimation<string>[] = []
                 for (const key in waapiDiff) {
                   if (!/^(?:min|max)?(?:height|width|inlineSize|blockSize)$/i.test(key))
                     continue
@@ -691,13 +775,23 @@ export function createAnimations<A extends AnimationsConfig>(
                     (animationOptions as ValueTransition)
                   if (timeline.type === 'tween') {
                     options[key] = { ...timeline, startTime }
+                    const layout = startLayoutTween(
+                      node,
+                      key,
+                      waapiDiff[key],
+                      timeline,
+                      startTime
+                    )
+                    if (layout) {
+                      layouts.push(layout)
+                      delete waapiDiff[key]
+                    }
                   }
                 }
-                startedControls = animateMotionValue(
-                  node,
-                  waapiDiff,
-                  options
-                ) as AnimationPlaybackControlsWithThen
+                const ordinary = animateMotionValue(node, waapiDiff, options)
+                startedControls = layouts.length
+                  ? new GroupAnimationWithThen([...layouts, ordinary])
+                  : ordinary
                 refs.current.controls = startedControls
               }
               refs.current.lastAnimateAt = Date.now()
