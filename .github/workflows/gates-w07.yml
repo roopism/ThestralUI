@@ -36,6 +36,18 @@ jobs:
         run: npm ci --ignore-scripts --prefix code/comparisons/tailwind-coverage
       - if: matrix.runner == 'playwright'
         run: bunx playwright install ${{ runner.environment == 'github-hosted' && '--with-deps' || '' }} chromium firefox webkit
+      - name: Keep compiler crash dumps out of the source checkout
+        if: matrix.runner == 'playwright' && runner.environment == 'self-hosted' && runner.os == 'Linux' && runner.arch == 'X64'
+        shell: bash
+        run: |
+          if [[ -e /sys/devices/system/cpu/cpu0/regs/identification/midr_el1 ]]; then
+            startup=$(mktemp "$RUNNER_TEMP/w07-shell-XXXXXXXX")
+            if [[ -r ${BASH_ENV:-} ]]; then
+              printf 'source %q\n' "$BASH_ENV" > "$startup"
+            fi
+            printf '%s\n' 'ulimit -c 0' >> "$startup"
+            printf 'BASH_ENV=%s\n' "$startup" >> "$GITHUB_ENV"
+          fi
       - name: Build the fixtures served by the browser suites
         if: matrix.runner == 'playwright'
         working-directory: code/tests/zero-runtime
