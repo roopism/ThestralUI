@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,6 +11,45 @@ const graph = () =>
       'utf8'
     )
   )
+
+async function sampleWidthTransition(page: Page, box: Locator) {
+  const sample = await box.evaluateHandle((node) => {
+    const result = {
+      target: node,
+      transition: null as Animation | null,
+      midpoint: Number.NaN,
+    }
+    node.addEventListener('transitionrun', () => {
+      const transition = node
+        .getAnimations()
+        .find(
+          (animation) =>
+            animation instanceof CSSTransition && animation.transitionProperty === 'width'
+        )
+      if (!transition || result.transition) return
+      result.transition = transition
+      // Read the emitted spring at 120 ms and restore its live timeline in the same task.
+      const liveTime = transition.currentTime
+      transition.currentTime = 120
+      result.midpoint = Number.parseFloat(getComputedStyle(node).width)
+      transition.currentTime = liveTime
+    })
+    return result
+  })
+
+  await page.click('[data-testid="transition-toggle"]')
+  await expect
+    .poll(
+      () =>
+        sample.evaluate(({ transition, target }) => [
+          transition?.playState,
+          getComputedStyle(target).width,
+        ]),
+      { timeout: 2000 }
+    )
+    .toEqual(['finished', '200px'])
+  return sample.evaluate(({ midpoint }) => midpoint)
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/.thestralui/rules/transition.html')
@@ -35,13 +74,7 @@ test('a configured transition preset resolves to CSS and interpolates', async ({
   )
   expect(await box.evaluate((node) => getComputedStyle(node).width)).toBe('50px')
 
-  await page.click('[data-testid="transition-toggle"]')
-  // partway through a 334ms transition. a class swap with no transition would
-  // already read the settled width here
-  await page.waitForTimeout(120)
-  const midFlight = await box.evaluate((node) =>
-    Number.parseFloat(getComputedStyle(node).width)
-  )
+  const midFlight = await sampleWidthTransition(page, box)
   expect(midFlight).toBeGreaterThan(50)
   expect(midFlight).toBeLessThan(200)
 
@@ -69,12 +102,7 @@ test('a preset lowers from every place it can be written', async ({ page }) => {
   expect(await duration('call-site-box')).toBe('0.282s')
 
   const definition = page.locator('[data-testid="definition-box"]')
-  await page.click('[data-testid="transition-toggle"]')
-  // 120ms into `lazy`'s 889ms settle. without the transition this reads 200 already
-  await page.waitForTimeout(120)
-  const midFlight = await definition.evaluate((node) =>
-    Number.parseFloat(getComputedStyle(node).width)
-  )
+  const midFlight = await sampleWidthTransition(page, definition)
   expect(midFlight).toBeGreaterThan(50)
   expect(midFlight).toBeLessThan(200)
 
