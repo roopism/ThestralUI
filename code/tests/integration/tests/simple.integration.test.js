@@ -12,6 +12,10 @@ const prodPort = 5009
 const hydratePort = 5010
 
 const test = base.extend({
+  developmentPort: async ({ browserName: _browserName }, run) => {
+    await startDevServer()
+    await run(devPort)
+  },
   productionVite: async ({ page: _page }, run) => {
     await stopDevServer()
     const previous = process.env.NODE_ENV
@@ -150,7 +154,6 @@ function restoreNodeEnv(previous) {
   else process.env.NODE_ENV = previous
 }
 
-// Charge cold startup to the first selected development test.
 async function startDevServer() {
   if (development) return
 
@@ -158,7 +161,13 @@ async function startDevServer() {
   process.env.NODE_ENV = 'development'
   const { createServer } = await import('vite')
   development.server = await createServer({
-    server: { host, port: devPort, strictPort: true },
+    server: {
+      host,
+      port: devPort,
+      strictPort: true,
+      // Transform the entry while Playwright starts the browser and its first page.
+      warmup: { clientFiles: ['./src/index.tsx'] },
+    },
   })
   await development.server.listen()
 }
@@ -175,10 +184,9 @@ async function stopDevServer() {
   }
 }
 
-// A filtered run can end after either development case.
 test.afterAll(stopDevServer)
 
-test(`loads dev mode no error or warning logs`, async ({ page }) => {
+test(`loads dev mode no error or warning logs`, async ({ developmentPort, page }) => {
   const receipts = []
   page.on('console', async (message) => {
     const values = await Promise.all(
@@ -188,8 +196,7 @@ test(`loads dev mode no error or warning logs`, async ({ page }) => {
       receipts.push(values[1])
     }
   })
-  await startDevServer()
-  await waitForContent(page, devPort)
+  await waitForContent(page, developmentPort)
   await expect.poll(() => receipts.length).toBe(3)
   await expect(page.locator('#receipt-flattened')).toHaveCSS('padding', '10px')
   await expect(page.locator('#receipt-runtime')).toHaveCSS(
@@ -238,14 +245,16 @@ test(`loads dev mode no error or warning logs`, async ({ page }) => {
   })
 })
 
-test(`updates passthrough candidates on add, remove, and re-add`, async ({ page }) => {
+test(`updates passthrough candidates on add, remove, and re-add`, async ({
+  developmentPort,
+  page,
+}) => {
   const fixturePath = path.resolve('src/HmrCandidate.jsx')
   const tokensPath = path.resolve('src/tokens.ts')
   const original = readFileSync(fixturePath, 'utf8')
   const originalTokens = readFileSync(tokensPath, 'utf8')
   try {
-    await startDevServer()
-    await page.goto(`http://${host}:${devPort}`)
+    await page.goto(`http://${host}:${developmentPort}`)
     await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
 
     writeFileSync(fixturePath, original.replace('grid-cols-[121px]', 'grid-cols-[137px]'))
