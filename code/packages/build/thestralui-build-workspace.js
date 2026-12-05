@@ -115,6 +115,12 @@ function getWorkspacePackages() {
         src: path.join(packageRoot, 'src'),
         args: packageArgs,
         script: packageArgs ? null : selectedScript,
+        retryableBuild:
+          packageArgs !== null ||
+          (packageJson.name === 'zero-runtime-fixture' &&
+            selectedCommand === 'vite build' &&
+            !packageJson.scripts.prebuild &&
+            !packageJson.scripts.postbuild),
         dependencies: Object.keys({
           ...packageJson.dependencies,
           ...packageJson.devDependencies,
@@ -155,19 +161,19 @@ function drainQueue() {
     const item = queue.shift()
     running++
 
-    const child = item.script
-      ? spawn('bun', ['run', item.script], {
-          cwd: item.root,
-          env: process.env,
-          stdio: 'inherit',
-        })
-      : spawn(process.execPath, [buildScript, ...item.args], {
-          cwd: item.root,
-          env: process.env,
-          // The declaration compiler inherits stdout. Wait for it to finish writing
-          // if its parent crashes before starting a replacement package build.
-          stdio: retryEmulatedBuild ? ['inherit', 'pipe', 'inherit'] : 'inherit',
-        })
+    const child = spawn(
+      item.script ? 'bun' : process.execPath,
+      item.script ? ['run', item.script] : [buildScript, ...item.args],
+      {
+        cwd: item.root,
+        env: process.env,
+        // Wait for inherited compiler output to close before restarting a crashed build.
+        stdio:
+          retryEmulatedBuild && item.retryableBuild
+            ? ['inherit', 'pipe', 'inherit']
+            : 'inherit',
+      }
+    )
     child.stdout?.pipe(process.stdout, { end: false })
     runningChildren.add(child)
 
@@ -182,7 +188,7 @@ function onBuildExit(item, child, code, signal) {
 
   if (
     retryEmulatedBuild &&
-    !item.script &&
+    item.retryableBuild &&
     !shuttingDown &&
     signal === 'SIGSEGV' &&
     !retriedBuilds.has(item.name)
