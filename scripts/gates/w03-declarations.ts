@@ -72,6 +72,10 @@ export async function withPackedPackages<T>(
         reject(Error('Package worker disconnected before finishing'))
       )
       worker.once('message', (result) => {
+        // The reply follows every pack and extraction. Release the worker and its
+        // inherited stderr without waiting for another child-exit notification.
+        worker.kill()
+        worker.unref()
         if (result === true) done()
         else reject(Error(String(result)))
       })
