@@ -1022,11 +1022,11 @@ test.describe('Toast Position Swipe Directions', () => {
 
       // create toast
       await page.click('[data-testid="toast-default"]')
-      await page.waitForSelector('[role="status"]')
-      await page.waitForTimeout(300)
 
-      // swipe in the auto-detected direction
-      const box = await getToastBoundingBox(page)
+      // Start the swipe on the card once its entrance leaves it steady and hittable.
+      const toast = page.getByRole('status')
+      await toast.hover({ trial: true })
+      const box = await toast.boundingBox()
       expect(box).toBeTruthy()
 
       await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
