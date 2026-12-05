@@ -10,6 +10,10 @@ export async function runReceiptCommand(command, args, options) {
     const { stdout } = await result
     return { ok: true, output: stdout }
   } catch (error) {
-    return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` }
+    return {
+      ok: false,
+      output: `${error.stdout ?? ''}${error.stderr ?? ''}`,
+      signal: error.signal,
+    }
   }
 }
