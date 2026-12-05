@@ -31,6 +31,8 @@ for (const name of fixtures) {
   test(`${name} renders without errors`, async ({ page }) => {
     const errors = collectErrors(page)
     await page.goto(`/?test=${name}&animationDriver=css`, { waitUntil: 'networkidle' })
+    // Firefox can report network idle while the deferred app script is still running.
+    await page.waitForLoadState('load')
     await checkFixture(page, name, errors)
   })
 }
