@@ -7844,7 +7844,9 @@
       ],
       "code/core/core-test/pressTarget.native.test.tsx": [
         "a slotted native pressable keeps its larger edge and the measured minimum",
-        "recomputes each hit inset after layout and retains larger caller insets"
+        "gives actionable hosts a button role while preserving native control semantics",
+        "recomputes each hit inset after layout and retains larger caller insets",
+        "rounds Android touch insets outward to complete physical pixels"
       ],
       "code/core/core-test/programEligibility.native.test.tsx": [
         "a clause on a legacy transform part drops",
