@@ -1,8 +1,10 @@
 name: Build iOS Test Container App
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  merge_group:
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
     inputs:
       configuration:
@@ -11,18 +13,19 @@ on:
         options: [Debug, Release]
         default: Debug
 
+concurrency:
+  group: build-ios-test-app-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build:
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, a107-studio]
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON || '"macos-26"') }}
     defaults:
       run:
-        shell: studio-shell {0}
+        shell: native-shell {0}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

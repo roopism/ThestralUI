@@ -1,32 +1,26 @@
 name: Native Tests (Detox)
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  merge_group:
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: test-native-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   android-and-bundles:
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/test-android-and-bundles.yml
-    secrets:
-      KV_STORE_REDIS_REST_URL: ${{ secrets.KV_STORE_REDIS_REST_URL }}
-      KV_STORE_REDIS_REST_TOKEN: ${{ secrets.KV_STORE_REDIS_REST_TOKEN }}
 
   validate-ios-detox-shards:
     name: Validate iOS Detox Shards
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, a107-studio]
-    defaults:
-      run:
-        shell: studio-shell {0}
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     outputs:
       shards: ${{ steps.plan-shards.outputs.shards }}
     steps:
@@ -37,21 +31,15 @@ jobs:
           set-safe-directory: false
           fetch-depth: 1
 
-      - name: Register the runner shell
-        shell: bash
-        run: echo "$GITHUB_WORKSPACE/.github/scripts" >> "$GITHUB_PATH"
       - name: Validate shard coverage
         id: plan-shards
         run: node .github/scripts/check-ios-detox-shards.mjs --github-output
 
   build:
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, a107-studio]
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON || '"macos-26"') }}
     defaults:
       run:
-        shell: studio-shell {0}
+        shell: native-shell {0}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -64,19 +52,16 @@ jobs:
   test:
     name: Detox (${{ matrix.runtime }}, ${{ matrix.ios_device.slug }}, ${{ matrix.shard.name }})
     needs: [build, validate-ios-detox-shards]
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, a107-studio]
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON || '"macos-26"') }}
     defaults:
       run:
-        shell: studio-shell {0}
+        shell: native-shell {0}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         runtime: [iOS-26-2, iOS-27-0]
-        ios_device: ${{ github.ref == 'refs/heads/main' && fromJSON('[{"name":"iPhone 17","slug":"iphone-17"},{"name":"iPhone 17 Pro Max","slug":"iphone-17-pro-max"}]') || fromJSON('[{"name":"iPhone 17","slug":"iphone-17"}]') }}
+        ios_device: ${{ fromJSON('[{"name":"iPhone 17","slug":"iphone-17"},{"name":"iPhone 17 Pro Max","slug":"iphone-17-pro-max"}]') }}
         shard: ${{ fromJSON(needs.validate-ios-detox-shards.outputs.shards) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

@@ -7,30 +7,22 @@ name: Registry
 # app. see registry/README.md.
 
 on:
-  workflow_dispatch:
   pull_request:
-  push:
-    paths-ignore:
-      - 'assets/**'
-      - '.vscode/**'
-    branches:
-      - main
-      - v3
-      - 'v3-*'
-      - 'v3/**'
-
+  merge_group:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * *'
 permissions:
   contents: read
 
 concurrency:
-  group: registry-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: registry-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # fast, no workspace build needed — pure source reads (the generator reads the
   # A1 state vocabulary from style-grammar's committed src/states.ts).
   generate:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     permissions:
       contents: read
       packages: read
@@ -64,7 +56,6 @@ jobs:
         run: bun ./scripts/generate-registry.ts drift || true
 
   web:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     permissions:
       contents: read
       packages: read
@@ -134,7 +125,6 @@ jobs:
         timeout-minutes: 15
 
   expo:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     permissions:
       contents: read
       packages: read
@@ -179,3 +169,7 @@ jobs:
         working-directory: registry/ci/blank-expo
         run: bun run build:app
         timeout-minutes: 20
+
+  full-ci:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/ci-full.yml

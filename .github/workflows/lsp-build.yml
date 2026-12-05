@@ -50,8 +50,6 @@ on:
       - '.github/workflows/lsp-build.yml'
     branches:
       - main
-      - v3
-      - 'v3-*'
 
 permissions:
   contents: read
@@ -104,6 +102,7 @@ jobs:
           rustup target add ${{ matrix.target }}
 
       - name: Cache cargo
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
@@ -115,7 +114,7 @@ jobs:
           restore-keys: lsp-${{ matrix.target }}-
 
       - name: Cache cargo-zigbuild
-        if: matrix.zig
+        if: matrix.zig && runner.environment == 'github-hosted'
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ~/.cargo/bin/cargo-zigbuild
@@ -266,6 +265,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:

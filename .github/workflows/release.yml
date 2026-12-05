@@ -49,7 +49,7 @@ jobs:
           tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/v3-beta" --jq '.object.sha')
           [[ "$tip" == "$GITHUB_SHA" ]]
           run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yaml/runs" \
-            -f branch=v3-beta -f event=push -f head_sha="$GITHUB_SHA" -f per_page=1)
+            -f branch=v3-beta -f event=workflow_dispatch -f head_sha="$GITHUB_SHA" -f per_page=1)
           jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] |
             .head_sha == $sha and .status == "completed" and .conclusion == "success"' <<<"$run"
           echo "version=3.0.0-beta.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
@@ -73,6 +73,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Install dependencies
         env:
@@ -196,6 +197,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Install dependencies
         env:
@@ -258,6 +260,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Verify manual evidence for the merged release tree
         env:
@@ -331,6 +334,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Install dependencies
         env:
@@ -430,6 +434,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Cache canary builds
         if: runner.environment == 'github-hosted'

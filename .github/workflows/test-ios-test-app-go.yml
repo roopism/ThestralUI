@@ -1,9 +1,15 @@
 name: Test iOS Test App Go (Maestro)
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  merge_group:
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: test-ios-test-app-go-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -11,13 +17,10 @@ permissions:
 jobs:
   test:
     name: Maestro (${{ matrix.ios_device.slug }})
-    if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, a107-studio]
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON || '"macos-26"') }}
     defaults:
       run:
-        shell: studio-shell {0}
+        shell: native-shell {0}
     timeout-minutes: 45
     strategy:
       fail-fast: false
