@@ -46,6 +46,7 @@ const {
 
 const jsOnly = !!process.env.JS_ONLY
 const skipJS = !!(process.env.SKIP_JS || false)
+const esbuildServiceLosses = new WeakSet()
 
 // write file only if contents changed to avoid triggering watchers
 async function writeIfUnchanged(filePath, contents) {
@@ -764,6 +765,14 @@ if (shouldClean || shouldCleanBuildOnly) {
           }
         }
         console.error(error)
+        if (
+          esbuildServiceLosses.has(error) &&
+          process.argv.includes('--report-esbuild-service-loss') &&
+          process.send
+        ) {
+          process.send('esbuild-service-lost', () => process.exit(1))
+          return
+        }
         process.exit(1)
       })
   }
@@ -1393,7 +1402,9 @@ async function buildJs(allFiles, distBuild) {
   ])
 
   void esbuild.stop()
-  const failure = results.find((result) => result.status === 'rejected')
+  const rejected = results.filter((result) => result.status === 'rejected')
+  const failure =
+    rejected.find((result) => !esbuildServiceLosses.has(result.reason)) || rejected[0]
   if (failure) {
     throw failure.reason
   }
@@ -1518,6 +1529,18 @@ async function esbuildWriteIfChanged(
   try {
     built = await esbuild.build(buildSettings)
   } catch (err) {
+    // esbuild returns a plain Error when its response channel closes. Compiler
+    // and plugin diagnostics include errors and warnings, even for the same text.
+    if (
+      err?.constructor === Error &&
+      !('errors' in err) &&
+      !('warnings' in err) &&
+      /^The service (?:was stopped|is no longer running)(?:: write EPIPE)?$/.test(
+        err.message
+      )
+    ) {
+      esbuildServiceLosses.add(err)
+    }
     printEsbuildError(err)
     throw err
   }
