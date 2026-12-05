@@ -3,13 +3,26 @@ import { gzipSync } from 'node:zlib'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { expect, test } from '@playwright/test'
+import { expect, test as base } from '@playwright/test'
 import waitPort from 'wait-port'
 
 const host = '127.0.0.1'
 const devPort = 5008
 const prodPort = 5009
 const hydratePort = 5010
+
+const test = base.extend({
+  productionVite: async ({ page: _page }, run) => {
+    await stopDevServer()
+    const previous = process.env.NODE_ENV
+    process.env.NODE_ENV = 'production'
+    try {
+      await run(await import('vite'))
+    } finally {
+      restoreNodeEnv(previous)
+    }
+  },
+})
 
 test.describe.configure({ mode: 'serial' })
 
@@ -130,129 +143,128 @@ async function waitForContent(page, port) {
   )
 }
 
-test.describe(() => {
-  const originalNodeEnv = process.env.NODE_ENV
-  let server
+let development
 
-  // Charge cold startup to the first selected development test.
-  async function startDevServer() {
-    if (server) return
+function restoreNodeEnv(previous) {
+  if (previous === undefined) delete process.env.NODE_ENV
+  else process.env.NODE_ENV = previous
+}
 
-    process.env.NODE_ENV = 'development'
-    const { createServer } = await import('vite')
-    server = await createServer({ server: { host, port: devPort, strictPort: true } })
-    await server.listen()
+// Charge cold startup to the first selected development test.
+async function startDevServer() {
+  if (development) return
+
+  development = { originalNodeEnv: process.env.NODE_ENV }
+  process.env.NODE_ENV = 'development'
+  const { createServer } = await import('vite')
+  development.server = await createServer({
+    server: { host, port: devPort, strictPort: true },
+  })
+  await development.server.listen()
+}
+
+async function stopDevServer() {
+  if (!development) return
+
+  const { server, originalNodeEnv } = development
+  try {
+    await server?.close()
+  } finally {
+    restoreNodeEnv(originalNodeEnv)
+    development = undefined
   }
+}
 
-  test.afterAll(async () => {
-    try {
-      await server?.close()
-    } finally {
-      if (originalNodeEnv === undefined) delete process.env.NODE_ENV
-      else process.env.NODE_ENV = originalNodeEnv
+// A filtered run can end after either development case.
+test.afterAll(stopDevServer)
+
+test(`loads dev mode no error or warning logs`, async ({ page }) => {
+  const receipts = []
+  page.on('console', async (message) => {
+    const values = await Promise.all(
+      message.args().map(async (argument) => await argument.jsonValue())
+    )
+    if (values[0] === '🔹 ThestralUI style receipt' || values[0] === 'receipt') {
+      receipts.push(values[1])
     }
   })
+  await startDevServer()
+  await waitForContent(page, devPort)
+  await expect.poll(() => receipts.length).toBe(3)
+  await expect(page.locator('#receipt-flattened')).toHaveCSS('padding', '10px')
+  await expect(page.locator('#receipt-runtime')).toHaveCSS(
+    'background-color',
+    'rgb(255, 0, 0)'
+  )
+  await expect(page.locator('#receipt-dropped')).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)'
+  )
 
-  test(`loads dev mode no error or warning logs`, async ({ page }) => {
-    const receipts = []
-    page.on('console', async (message) => {
-      const values = await Promise.all(
-        message.args().map(async (argument) => await argument.jsonValue())
-      )
-      if (values[0] === '🔹 ThestralUI style receipt' || values[0] === 'receipt') {
-        receipts.push(values[1])
-      }
-    })
-    await startDevServer()
-    await waitForContent(page, devPort)
-    await expect.poll(() => receipts.length).toBe(3)
-    await expect(page.locator('#receipt-flattened')).toHaveCSS('padding', '10px')
-    await expect(page.locator('#receipt-runtime')).toHaveCSS(
-      'background-color',
-      'rgb(255, 0, 0)'
-    )
-    await expect(page.locator('#receipt-dropped')).toHaveCSS(
-      'background-color',
-      'rgba(0, 0, 0, 0)'
-    )
-
-    const flattened = receipts.find(
-      (receipt) =>
-        receipt.component === 'View' &&
-        receipt.styles.some((style) => style.prop === 'padding')
-    )
-    expect(flattened.tiers).toEqual(['lowered', 'flattened'])
-    expect(flattened.styles).toEqual([
-      {
-        prop: 'padding',
-        tier: 'flattened',
-        why: 'The compiler emitted this prop on the flattened host element.',
-      },
-    ])
-
-    const runtime = receipts.find((receipt) =>
-      receipt.styles.some((style) => style.runtime)
-    )
-    expect(runtime.tiers).toEqual(['bailed'])
-    expect(runtime.styles[0]).toEqual({
-      prop: 'backgroundColor',
-      tier: 'bailed',
-      runtime: true,
-      why: 'disableOptimization keeps the component on the runtime path. The ThestralUI runtime resolved this prop.',
-    })
-
-    const dropped = receipts.find((receipt) =>
-      receipt.styles.some((style) => style.dropped)
-    )
-    expect(dropped.tiers).toEqual(['lowered', 'flattened'])
-    expect(dropped.styles[0]).toEqual({
-      prop: 'backgroundColor',
+  const flattened = receipts.find(
+    (receipt) =>
+      receipt.component === 'View' &&
+      receipt.styles.some((style) => style.prop === 'padding')
+  )
+  expect(flattened.tiers).toEqual(['lowered', 'flattened'])
+  expect(flattened.styles).toEqual([
+    {
+      prop: 'padding',
       tier: 'flattened',
-      dropped: true,
-      why: 'No web style output was produced for this prop.',
-    })
+      why: 'The compiler emitted this prop on the flattened host element.',
+    },
+  ])
+
+  const runtime = receipts.find((receipt) =>
+    receipt.styles.some((style) => style.runtime)
+  )
+  expect(runtime.tiers).toEqual(['bailed'])
+  expect(runtime.styles[0]).toEqual({
+    prop: 'backgroundColor',
+    tier: 'bailed',
+    runtime: true,
+    why: 'disableOptimization keeps the component on the runtime path. The ThestralUI runtime resolved this prop.',
   })
 
-  test(`updates passthrough candidates on add, remove, and re-add`, async ({ page }) => {
-    const fixturePath = path.resolve('src/HmrCandidate.jsx')
-    const tokensPath = path.resolve('src/tokens.ts')
-    const original = readFileSync(fixturePath, 'utf8')
-    const originalTokens = readFileSync(tokensPath, 'utf8')
-    try {
-      await startDevServer()
-      await page.goto(`http://${host}:${devPort}`)
-      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
-        'grid-template-columns',
-        '121px'
-      )
-
-      writeFileSync(
-        fixturePath,
-        original.replace('grid-cols-[121px]', 'grid-cols-[137px]')
-      )
-      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
-        'grid-template-columns',
-        '137px'
-      )
-
-      writeFileSync(fixturePath, original.replace(' grid-cols-[121px]', ''))
-      await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', 'none')
-
-      writeFileSync(fixturePath, original)
-      await expect(page.locator('#hybrid-hmr')).toHaveCSS(
-        'grid-template-columns',
-        '121px'
-      )
-
-      writeFileSync(tokensPath, originalTokens.replace('  4: 44,', '  4: 48,'))
-      await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '21px')
-      writeFileSync(tokensPath, originalTokens)
-      await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '18px')
-    } finally {
-      writeFileSync(fixturePath, original)
-      writeFileSync(tokensPath, originalTokens)
-    }
+  const dropped = receipts.find((receipt) =>
+    receipt.styles.some((style) => style.dropped)
+  )
+  expect(dropped.tiers).toEqual(['lowered', 'flattened'])
+  expect(dropped.styles[0]).toEqual({
+    prop: 'backgroundColor',
+    tier: 'flattened',
+    dropped: true,
+    why: 'No web style output was produced for this prop.',
   })
+})
+
+test(`updates passthrough candidates on add, remove, and re-add`, async ({ page }) => {
+  const fixturePath = path.resolve('src/HmrCandidate.jsx')
+  const tokensPath = path.resolve('src/tokens.ts')
+  const original = readFileSync(fixturePath, 'utf8')
+  const originalTokens = readFileSync(tokensPath, 'utf8')
+  try {
+    await startDevServer()
+    await page.goto(`http://${host}:${devPort}`)
+    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
+
+    writeFileSync(fixturePath, original.replace('grid-cols-[121px]', 'grid-cols-[137px]'))
+    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '137px')
+
+    writeFileSync(fixturePath, original.replace(' grid-cols-[121px]', ''))
+    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', 'none')
+
+    writeFileSync(fixturePath, original)
+    await expect(page.locator('#hybrid-hmr')).toHaveCSS('grid-template-columns', '121px')
+
+    writeFileSync(tokensPath, originalTokens.replace('  4: 44,', '  4: 48,'))
+    await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '21px')
+    writeFileSync(tokensPath, originalTokens)
+    await expect(page.locator('#hybrid-cascade')).toHaveCSS('padding', '18px')
+  } finally {
+    writeFileSync(fixturePath, original)
+    writeFileSync(tokensPath, originalTokens)
+  }
 })
 
 test.fixme(
@@ -285,10 +297,10 @@ async function checkProductionPreview(page, port) {
   }
 }
 
-test(`builds to prod same thing`, async ({ page }) => {
+test(`builds to prod same thing`, async ({ page, productionVite }) => {
   // the same app built through the regular @thestralui/vite-plugin: the CSS difference
   // below is exactly what @thestralui/tailwind/vite's official Tailwind engine adds
-  const { build } = await import('vite')
+  const { build } = productionVite
   await build({
     configFile: 'vite.config.thestralui.mts',
     build: { outDir: 'dist-thestralui' },
@@ -347,8 +359,9 @@ test(`builds to prod same thing`, async ({ page }) => {
 
 test('builds SSR without virtual CSS and hydrates it with the hybrid client', async ({
   page,
+  productionVite,
 }) => {
-  const { createBuilder } = await import('vite')
+  const { createBuilder } = productionVite
   const builder = await createBuilder({
     builder: { sharedConfigBuild: true },
     environments: { ssr: { build: { ssr: 'src/ssr.tsx', outDir: 'dist-ssr' } } },
