@@ -28,7 +28,7 @@ import { TextInputHost } from './textInputHost'
 import { ResetPresence, usePresence } from '@thestralui/use-presence'
 import normalizeColor from '@react-native/normalize-colors'
 import React, { useMemo, useRef } from 'react'
-import type { SharedValue } from 'react-native-reanimated'
+import type { AnimationObject, SharedValue } from 'react-native-reanimated'
 import Animated_, {
   cancelAnimation,
   Easing,
@@ -113,6 +113,8 @@ type AnimationSnapshot = {
    * directly (a key appearing from nothing has nothing to animate from).
    */
   seeds: Record<string, unknown>
+  webTimings?: Record<string, AnimationObject<number>>
+  webSeeds?: Record<string, number>
   removedKeys: Record<string, boolean>
   removeTransform: boolean
   clearValue: '' | null
@@ -632,6 +634,113 @@ const applyAnimation = <T extends number | string>(
   return animatedValue as T
 }
 
+const dimensionKeys = [
+  'height',
+  'width',
+  'minHeight',
+  'maxHeight',
+  'minWidth',
+  'maxWidth',
+] as const
+type WebDimension = {
+  host: HTMLElement
+  target: number
+  player: Animation
+  descriptor: AnimationObject<number>
+}
+type WebDimensions = Partial<Record<(typeof dimensionKeys)[number], WebDimension>>
+
+// A browser can resume on a frame after a tween's deadline. Another frame
+// callback may read layout before Reanimated has written that frame's value.
+// Let the document timeline own numeric layout tweens from the actual commit.
+// The mapper samples that same timeline for interruptions and completion.
+function commitWebDimensions(
+  host: unknown,
+  snapshot: AnimationSnapshot,
+  resolved: ResolvedTransition,
+  active: WebDimensions
+) {
+  if (
+    !isWeb ||
+    !host ||
+    typeof HTMLElement === 'undefined' ||
+    !(host instanceof HTMLElement) ||
+    !host.animate
+  )
+    return snapshot
+  const timings: Record<string, AnimationObject<number>> = {}
+  const seeds: Record<string, number> = {}
+  for (const key of dimensionKeys) {
+    const previous = active[key]
+    const target = snapshot.animated[key]
+    if (!previous && (typeof target !== 'number' || snapshot.seeds[key] === undefined))
+      continue
+    const { timing, delayMs = 0 } = getTransitionForKey(resolved, key) ?? {}
+    const eligible =
+      typeof target === 'number' &&
+      timing?.kind === 'timing' &&
+      timing.durationMs > 0 &&
+      easingToBezier(timing.easing)
+    if (eligible && previous?.host === host && previous.target === target) {
+      timings[key] = previous.descriptor
+      continue
+    }
+    if (!previous && !eligible) continue
+    const painted = getComputedStyle(host)[key]
+    const from = painted.endsWith('px') ? parseFloat(painted) : NaN
+    if (previous) {
+      if (previous.player.playState !== 'idle' && Number.isFinite(from)) {
+        seeds[key] = from
+      }
+      previous.player.cancel()
+      delete active[key]
+    }
+    if (
+      !eligible ||
+      typeof target !== 'number' ||
+      !Number.isFinite(from) ||
+      target === from
+    )
+      continue
+    const now = performance.now()
+    const descriptor = withTiming(target) as unknown as AnimationObject<number>
+    if (typeof descriptor.onStart !== 'function') continue
+    // The decorated descriptor resolves Reanimated's system or app-wide
+    // reduced-motion setting on start, including ReducedMotionConfig overrides.
+    descriptor.onStart(descriptor, from, now, null)
+    if (descriptor.reduceMotion) continue
+    let player: Animation
+    try {
+      player = host.animate([{ [key]: from + 'px' }, { [key]: target + 'px' }], {
+        duration: timing.durationMs,
+        delay: Math.max(0, delayMs),
+        easing: timing.easing,
+        fill: 'forwards',
+      })
+    } catch (error) {
+      // WAAPI can reject a serialized easing that the numeric driver accepts.
+      if (error instanceof TypeError) continue
+      throw error
+    }
+    host.style[key] = from + 'px'
+    player.startTime = now
+    descriptor.onStart = () => {}
+    descriptor.onFrame = (frame) => {
+      if (player.playState === 'finished' || player.playState === 'idle') {
+        frame.current = target
+        player.cancel()
+        return true
+      }
+      const progress = player.effect!.getComputedTiming().progress ?? 0
+      frame.current = from + (target - from) * progress
+      return false
+    }
+    active[key] = { host, target, player, descriptor }
+    timings[key] = descriptor
+  }
+  return { ...snapshot, webTimings: timings, webSeeds: seeds }
+}
+
 const animateSnapshotValue = (
   key: string,
   implicitKey: string,
@@ -650,7 +759,9 @@ const animateSnapshotValue = (
   markEnterKeyDone: (key: string, cycleId: number) => void,
   markUpdateKeyDone: (key: string, cycleId: number, finished: boolean) => void,
   validateStartAsColor = false,
-  publishTo?: SharedValue<number>
+  publishTo?: SharedValue<number>,
+  webTiming?: AnimationObject<number>,
+  webSeed?: number
 ): number | string => {
   'worklet'
 
@@ -680,13 +791,18 @@ const animateSnapshotValue = (
     }
   }
 
+  if (webTiming) return { ...webTiming, callback } as unknown as number
+
   return applyAnimation(
     targetValue,
     config,
     callback,
-    previouslyEmitted
-      ? undefined
-      : ((seedValue ?? getImplicitDefault(implicitKey, targetValue)) as number | string),
+    webSeed ??
+      (previouslyEmitted
+        ? undefined
+        : ((seedValue ?? getImplicitDefault(implicitKey, targetValue)) as
+            | number
+            | string)),
     validateStartAsColor,
     publishTo
   )
@@ -1623,6 +1739,14 @@ export function createAnimations<A extends AnimationsConfig>(
       // The first emitter snapshot can already contain the browser's real media-query state
       // while the first render still contains mediaQueryDefaultActive for hydration. Publish
       // that render behind the latch, but do not let it replace the fresher runtime snapshot.
+      const dimensions = useRef<WebDimensions>({})
+      useIsomorphicLayoutEffect(() => {
+        if (!isWeb) return
+        const active = dimensions.current
+        return () => {
+          for (const timing of Object.values(active)) timing.player.cancel()
+        }
+      }, [])
       const publishedSnapshotRef = useRef<object | null>(null)
       useIsomorphicLayoutEffect(() => {
         const renderChanged = publishedSnapshotRef.current !== renderSnapshot.value
@@ -1643,13 +1767,22 @@ export function createAnimations<A extends AnimationsConfig>(
                 ...getRemovedAnimatedKeys(renderSnapshot.keys, emitterKeys),
               }
             : renderSnapshot.value.removedKeys
-          renderSnapshotRef.value = {
+          const snapshot = {
             ...renderSnapshot.value,
             removedKeys,
             removeTransform: Object.keys(removedKeys).some((key) =>
               key.startsWith('transform:')
             ),
           }
+          renderSnapshotRef.value =
+            isWeb && (droppingLatch || !emitterSnapshotRef.value)
+              ? commitWebDimensions(
+                  stateRef.current.host,
+                  snapshot,
+                  resolvedTransition,
+                  dimensions.current
+                )
+              : snapshot
           publishedSnapshotRef.current = renderSnapshot.value
         }
 
@@ -1781,7 +1914,14 @@ export function createAnimations<A extends AnimationsConfig>(
           lastPaintedRef.current,
           emittedDerivesLeading
         )
-        emitterSnapshotRef.value = snapshot.value
+        emitterSnapshotRef.value = isWeb
+          ? commitWebDimensions(
+              stateRef.current.host,
+              snapshot.value,
+              emittedResolved,
+              dimensions.current
+            )
+          : snapshot.value
         emitterKeysRef.current = snapshot.keys
         lastPaintedRef.current = snapshot.painted
 
@@ -2012,6 +2152,8 @@ export function createAnimations<A extends AnimationsConfig>(
               result[key] = targetValue
               continue
             }
+            const webSeed = snapshot.webSeeds?.[key]
+            if (webSeed !== undefined) delete snapshot.webSeeds![key]
             result[key] = animateSnapshotValue(
               key,
               key,
@@ -2030,7 +2172,9 @@ export function createAnimations<A extends AnimationsConfig>(
               markEnterKeyDone,
               markUpdateKeyDone,
               !!COLOR_STYLE_KEYS[key],
-              key === 'fontSize' ? fontSizeShared : undefined
+              key === 'fontSize' ? fontSizeShared : undefined,
+              snapshot.webTimings?.[key],
+              webSeed
             )
           }
 

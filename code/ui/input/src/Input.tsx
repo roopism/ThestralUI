@@ -1,9 +1,55 @@
 import { createStyledHOC, type GetProps, View, styled } from '@thestralui/core'
-import { registerFocusable } from '@thestralui/focusable'
 import { useWebRef } from '@thestralui/element'
 import React from 'react'
 import { resolveMultilineInputSize, styledBody } from './shared'
 import type { InputExtraProps } from './types'
+
+// Keep platform-specific settings off the DOM host.
+const nativeProps = new Set([
+  'keyboardAppearance',
+  'returnKeyType',
+  'submitBehavior',
+  'blurOnSubmit',
+  'caretHidden',
+  'contextMenuHidden',
+  'selectTextOnFocus',
+  'secureTextEntry',
+  'maxFontSizeMultiplier',
+  'allowFontScaling',
+  'multiline',
+  'keyboardType',
+  'autoFocusNative',
+  'textContentType',
+  'onEndEditing',
+  'onContentSizeChange',
+  'onScroll',
+  'onKeyPress',
+  'clearButtonMode',
+  'clearTextOnFocus',
+  'enablesReturnKeyAutomatically',
+  'dataDetectorTypes',
+  'scrollEnabled',
+  'passwordRules',
+  'rejectResponderTermination',
+  'spellCheck',
+  'lineBreakStrategyIOS',
+  'lineBreakModeIOS',
+  'smartInsertDelete',
+  'inputAccessoryViewID',
+  'inputAccessoryViewButtonLabel',
+  'disableKeyboardShortcuts',
+  'underlineColorAndroid',
+  'importantForAutofill',
+  'disableFullscreenUI',
+  'inlineImageLeft',
+  'inlineImagePadding',
+  'returnKeyLabel',
+  'textBreakStrategy',
+  'textAlignVertical',
+  'verticalAlign',
+  'showSoftInputOnFocus',
+  'numberOfLines',
+])
 
 const StyledInput = styled(View, styledBody[0], styledBody[1]).resolve(
   resolveMultilineInputSize
@@ -19,90 +65,27 @@ export const Input = createStyledHOC(
     props: Omit<GetProps<typeof StyledInput>, keyof InputExtraProps> & InputExtraProps,
     _forwardedRef
   ) => {
-    const {
-      disabled,
-      id,
-      onChangeText,
-      onSubmitEditing,
-      onSelectionChange,
-      selection,
-      rows,
+    const { onChangeText, onSubmitEditing, onSelectionChange, selection, ...hostProps } =
+      props
+    const { autoCapitalize, autoCorrect } = hostProps
 
-      // Native-only props (ignored on web)
-      keyboardAppearance,
-      returnKeyType,
-      submitBehavior,
-      blurOnSubmit,
-      caretHidden,
-      contextMenuHidden,
-      selectTextOnFocus,
-      secureTextEntry,
-      maxFontSizeMultiplier,
-      allowFontScaling,
-      multiline,
-      keyboardType,
-      autoCapitalize: autoCapitalizeProp,
-      autoCorrect: autoCorrectProp,
-      autoFocusNative,
-      textContentType,
-      onEndEditing,
-      onContentSizeChange,
-      onScroll,
-      onKeyPress,
-
-      // iOS-only props (ignored on web)
-      clearButtonMode,
-      clearTextOnFocus,
-      enablesReturnKeyAutomatically,
-      dataDetectorTypes,
-      scrollEnabled,
-      passwordRules,
-      rejectResponderTermination,
-      spellCheck,
-      lineBreakStrategyIOS,
-      lineBreakModeIOS,
-      smartInsertDelete,
-      inputAccessoryViewID,
-      inputAccessoryViewButtonLabel,
-      disableKeyboardShortcuts,
-
-      // Android-only props (ignored on web)
-      underlineColorAndroid,
-      importantForAutofill,
-      disableFullscreenUI,
-      inlineImageLeft,
-      inlineImagePadding,
-      returnKeyLabel,
-      textBreakStrategy,
-      textAlignVertical,
-      verticalAlign,
-      showSoftInputOnFocus,
-      numberOfLines,
-
-      ...rest
-    } = props
+    for (const key in hostProps) {
+      if (nativeProps.has(key)) delete hostProps[key as keyof typeof hostProps]
+    }
 
     const { ref, composedRef } = useWebRef<HTMLInputElement>(_forwardedRef)
     // convert native-style values to web equivalents
-    const autoCorrect =
-      autoCorrectProp === true
-        ? 'on'
-        : autoCorrectProp === false
-          ? 'off'
-          : autoCorrectProp
-    const autoCapitalize =
-      autoCapitalizeProp === 'sentences' || autoCapitalizeProp === 'words'
-        ? 'on'
-        : autoCapitalizeProp === 'none' || autoCapitalizeProp === 'characters'
-          ? 'off'
-          : autoCapitalizeProp
+    if (typeof autoCorrect === 'boolean')
+      hostProps.autoCorrect = autoCorrect ? 'on' : 'off'
+    if (autoCapitalize === 'sentences' || autoCapitalize === 'words')
+      hostProps.autoCapitalize = 'on'
+    else if (autoCapitalize === 'none' || autoCapitalize === 'characters')
+      hostProps.autoCapitalize = 'off'
 
     // Handle selection changes
     React.useEffect(() => {
-      if (!onSelectionChange) return
-
       const node = ref.current
-      if (!node) return
+      if (!node || !onSelectionChange) return
 
       const handleSelectionChange = () => {
         onSelectionChange({
@@ -126,46 +109,29 @@ export const Input = createStyledHOC(
       }
     }, [selection?.start, selection?.end])
 
-    // Register focusable
-    React.useEffect(() => {
-      if (!id || disabled) return
-      return registerFocusable(id, {
-        focusAndSelect: () => ref.current?.focus(),
-        focus: () => ref.current?.focus(),
-      })
-    }, [id, disabled])
-
-    // Handle keyboard submit
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter' && onSubmitEditing) {
-        // consume the submit key like RN-web's TextInput, so a submit that moves
-        // focus (closing a sheet restores it to the trigger) cannot also press it
-        if (e.currentTarget.tagName === 'INPUT') e.preventDefault()
-        onSubmitEditing({
-          nativeEvent: { text: (e.target as HTMLInputElement).value },
-        })
+    if (onSubmitEditing) {
+      hostProps.onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+          // A submit action may transfer focus, so consume the original key.
+          if (e.currentTarget.tagName === 'INPUT') e.preventDefault()
+          onSubmitEditing({ nativeEvent: { text: (e.target as HTMLInputElement).value } })
+        }
+        props.onKeyDown?.(e)
       }
-      rest.onKeyDown?.(e)
+    }
+    if (onChangeText) {
+      hostProps.onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        onChangeText(e.target.value)
+        props.onChange?.(e)
+      }
     }
 
-    // Handle change with onChangeText support
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      onChangeText?.(e.target.value)
-      rest.onChange?.(e)
-    }
-
-    const finalProps = {
-      ...rest,
-      disabled,
-      id,
-      rows,
-      autoCorrect,
-      autoCapitalize,
-      onKeyDown: onSubmitEditing ? handleKeyDown : rest.onKeyDown,
-      onChange: onChangeText ? handleChange : rest.onChange,
-    } as any
-
-    return <StyledInput ref={composedRef} {...finalProps} />
+    return (
+      <StyledInput
+        ref={composedRef as typeof _forwardedRef}
+        {...(hostProps as GetProps<typeof StyledInput>)}
+      />
+    )
   }
 )
 

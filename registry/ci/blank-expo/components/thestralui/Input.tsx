@@ -6,6 +6,7 @@
 import {
   type ComponentSize,
   createStyledHOC,
+  defaultSizing,
   type GetProps,
   isWeb,
   styled,
@@ -15,28 +16,25 @@ import { Input as UiInput, TextArea as UiTextArea } from '@thestralui/input'
 
 export type InputSize = ComponentSize | boolean
 
-function fieldSize(
-  paddingInline: '2' | '3' | '4' | '6' | '8',
-  paddingBlock: '1' | '1.5' | '2' | '2.5',
-  borderRadius: 'sm' | 'md' | 'lg',
-  fontSize: 'xs' | 'sm' | 'base' | 'lg'
-) {
+type NamedSize = keyof typeof defaultSizing.sizes
+
+function fieldPreset(size: unknown) {
+  const key = size === true ? 'md' : size
+  return typeof key === 'string' ? defaultSizing.sizes[key as NamedSize] : undefined
+}
+
+const fieldSize = styled.dynamic<NamedSize | boolean>((value) => {
+  const preset = fieldPreset(value)
+  if (!preset?.fontSize) return
+  const { paddingInline, paddingBlock, radius, fontSize } = preset
   return {
     paddingInline,
     paddingBlock,
-    borderRadius,
+    borderRadius: radius,
     fontSize,
     lineHeight: isWeb ? fontSize : undefined,
   }
-}
-
-const inputSize = {
-  xs: fieldSize('2', '1', 'sm', 'xs'),
-  sm: fieldSize('3', '1.5', 'md', 'sm'),
-  md: fieldSize('4', '2', 'md', 'sm'),
-  lg: fieldSize('6', '2', 'md', 'base'),
-  xl: fieldSize('8', '2.5', 'lg', 'lg'),
-} as const
+})
 
 const inputSkin = {
   fontFamily: 'body',
@@ -51,20 +49,37 @@ const inputSkin = {
   outlineWidth: 'focus-visible:2px',
   outlineStyle: 'focus-visible:solid',
   variants: {
-    size: {
-      ...inputSize,
-      true: inputSize.md,
-    },
+    size: fieldSize,
   },
   defaultVariants: {
     size: 'md',
   },
 } as const
 
+const customFieldBox =
+  /^(?:style|boxSizing|fontSize|p[xytrbl]?|b[trbl]?w)$|^padding|^border(?!.*(?:Color|Radius)$)|^\$|Style$/
+
 const InputFrame = styled(UiInput, {
   displayName: 'Input',
   className: 'is_Input',
   ...inputSkin,
+}).resolve((props, env) => {
+  // Native text fields can reserve more height than one specified line.
+  // Preserve intrinsic sizing for rows and author-defined boxes.
+  if (
+    !isWeb ||
+    props.multiline ||
+    (props.rows ?? 0) > 1 ||
+    (props.numberOfLines ?? 0) > 1 ||
+    (props.className && props.className !== 'is_Input')
+  )
+    return
+  for (const key in props) {
+    if (customFieldBox.test(key)) return
+  }
+  const padding = fieldPreset(props.size)?.paddingBlock
+  const inset = padding && env.tokens.space[padding]?.variable
+  if (inset) return { height: `calc(1lh + 2 * ${inset} + 2px)` }
 })
 
 const TextAreaFrame = styled(UiTextArea, {
