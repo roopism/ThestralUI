@@ -1,8 +1,8 @@
 name: W13 native timing budgets
 on:
   push:
+    branches: [main]
   pull_request:
-  merge_group:
   workflow_call:
     inputs:
       for_aggregate:
@@ -20,15 +20,18 @@ on:
         type: choice
         options: [low-end, browser]
         default: low-end
+defaults:
+  run:
+    shell: studio-shell {0}
 permissions:
   contents: read
-concurrency:
-  group: gates-w13-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
   policy:
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, a107-studio]
     outputs:
       pending: ${{ steps.policy.outputs.pending }}
     steps:
@@ -36,50 +39,69 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version-file: package.json
+          set-safe-directory: false
+      - shell: bash
+        run: echo "$GITHUB_WORKSPACE/.github/scripts" >> "$GITHUB_PATH"
       - name: Check the trusted reference
         run: bun scripts/gates/native-timing.gate.ts --check-reference
         env:
-          W13_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
+          W13_BASE_REF: ${{ github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
       - id: policy
         run: |
           echo "pending=$(jq '.reference == "PENDING-HOST-MEASUREMENT"' code/test-app/perf/low-end-budget.json)" >> "$GITHUB_OUTPUT"
   gates:
     needs: policy
-    if: needs.policy.outputs.pending == 'true' && !inputs.for_aggregate
-    uses: ./.github/workflows/gates-template.yml
-    with:
-      script: gates:w13
+    if: >-
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) &&
+      needs.policy.outputs.pending == 'true' && !inputs.for_aggregate
+    runs-on: [self-hosted, a107-studio]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          set-safe-directory: false
+      - uses: ./.github/actions/studio-install
+      - run: bun run gates:w13
   measurement:
     needs: [policy, gates]
-    if: ${{ !cancelled() && needs.policy.result == 'success' && (needs.gates.result == 'success' || needs.gates.result == 'skipped') && (github.event_name == 'workflow_dispatch' || (inputs.for_aggregate && needs.policy.outputs.pending == 'false')) }}
+    if: >-
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) &&
+      !cancelled() && needs.policy.result == 'success' &&
+      (needs.gates.result == 'success' || needs.gates.result == 'skipped') &&
+      (github.event_name == 'workflow_dispatch' || needs.policy.outputs.pending == 'false')
     outputs:
       artifact: ${{ steps.receipt.outputs.artifact }}
       parent: ${{ steps.receipt.outputs.parent }}
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MACOS_RUNS_ON && (vars.W13_TIMING_RUNS_ON || '["self-hosted","macOS","w13-timing"]') || '"macos-26"') }}
+    runs-on: [self-hosted, a107-studio]
     environment: w13-timing
     concurrency: w13-exclusive-timing
     timeout-minutes: 150
     env:
+      W13_EMULATOR_PORT: '5624'
       PROFILE: ${{ inputs.profile || 'low-end' }}
       PENDING: ${{ needs.policy.outputs.pending }}
-      W13_PARENT_REF: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
-      W08_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
+      W13_PARENT_REF: ${{ github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
+      W08_BASE_REF: ${{ github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'HEAD^1' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/install
+          set-safe-directory: false
+      - uses: ./.github/actions/studio-install
       - name: Reserve evidence directory
         run: echo "W13_EVIDENCE_DIR=$RUNNER_TEMP/w13-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Prepare the low-end Android image
+        if: env.PROFILE == 'low-end'
+        run: source .github/scripts/studio-android-tools.sh 'system-images;android-36;default;arm64-v8a'
       - name: Measure
-        shell: bash
         run: |
           if [[ "$PROFILE" == browser ]]; then
-            bunx playwright install chromium --only-shell
+            bunx --no-install playwright install chromium --only-shell
           fi
           args=()
           if [[ "$PENDING" == true && "$PROFILE" == low-end ]]; then args+=(--recalibrate); fi

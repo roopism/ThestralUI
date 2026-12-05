@@ -94,7 +94,8 @@ async function qualify(evidence: string) {
   mkdirSync(reports, { recursive: true })
   for (const file of ['detox', 'device', ...journeys])
     rmSync(join(reports, file + '.json'), { force: true })
-  const derived = mkdtempSync(join(tmpdir(), 'thestralui-w12-ios-build-'))
+  const scratch = mkdtempSync(join(tmpdir(), 'thestralui-w12-ios-build-'))
+  const derived = process.env.DERIVED_DATA || scratch
   const env = {
     ...process.env,
     EXPO_NO_TELEMETRY: '1',
@@ -108,12 +109,13 @@ async function qualify(evidence: string) {
     execFileSync(cmd, args, { cwd: testApp, env: { ...env, ...extra }, stdio: 'inherit' })
   const output = (cmd: string, args: string[]) =>
     execFileSync(cmd, args, { cwd: testApp, env, encoding: 'utf8' }).trim()
-  const sim: Sim = (...args) => output('xcrun', ['simctl', ...args])
+  const simSet = process.env.SIM_SET ? ['--set', process.env.SIM_SET] : []
+  const sim: Sim = (...args) => output('xcrun', ['simctl', ...simSet, ...args])
   const name = 'thestralui-w12-' + randomUUID()
   let udid: string | undefined
   const ios = join(testApp, 'ios')
   const generated = !existsSync(ios)
-  const maestroHome = join(derived, 'maestro-home')
+  const maestroHome = join(scratch, 'maestro-home')
   mkdirSync(maestroHome)
   const maestroEnv = {
     JAVA_TOOL_OPTIONS: [
@@ -271,7 +273,7 @@ async function qualify(evidence: string) {
     try {
       if (udid) sim('delete', udid)
     } finally {
-      rmSync(derived, { recursive: true, force: true })
+      rmSync(scratch, { recursive: true, force: true })
       if (generated) rmSync(ios, { recursive: true, force: true })
     }
   }

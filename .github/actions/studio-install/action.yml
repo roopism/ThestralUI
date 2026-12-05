@@ -1,0 +1,14 @@
+name: Install on the Mac Studio
+description: Build the workspace with the runner's local toolchain and caches.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "$GITHUB_WORKSPACE/.github/scripts" >> "$GITHUB_PATH"
+    - shell: studio-shell {0}
+      run: |
+        test "$(node --version)" = "v$(cat .node-version)"
+        test "bun@$(bun --version)" = "$(node -p 'require("./package.json").packageManager')"
+        bun install --frozen-lockfile --ignore-scripts
+        bun run build:js
+        bun install --frozen-lockfile

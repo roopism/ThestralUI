@@ -88,10 +88,14 @@ async function smoke(platform: string, device: string, dir: string) {
   assertInstalledPackagesAreIsolated(dir, installed, process.cwd())
   const maestro = process.env.W12_MAESTRO_BIN
   assert(maestro, 'Missing verified W12_MAESTRO_BIN')
+  const simctl = [
+    'simctl',
+    ...(process.env.SIM_SET ? ['--set', process.env.SIM_SET] : []),
+  ]
   if (platform === 'ios') {
     const inventory: {
       devices: Record<string, { udid: string; state: string; name: string }[]>
-    } = JSON.parse(output('xcrun', ['simctl', 'list', 'devices', '-j']))
+    } = JSON.parse(output('xcrun', [...simctl, 'list', 'devices', '-j']))
     assert(
       Object.values(inventory.devices)
         .flat()
@@ -113,6 +117,7 @@ async function smoke(platform: string, device: string, dir: string) {
   }
   command('bun', ['run', 'expo', 'prebuild', '--platform', platform, '--no-install'])
   if (platform === 'ios') {
+    const derived = process.env.DERIVED_DATA || join(dir, 'build')
     command('pod', ['install'], join(dir, 'ios'))
     command('xcodebuild', [
       '-workspace',
@@ -124,13 +129,13 @@ async function smoke(platform: string, device: string, dir: string) {
       '-destination',
       'id=' + device,
       '-derivedDataPath',
-      join(dir, 'build'),
+      derived,
     ])
     command('xcrun', [
-      'simctl',
+      ...simctl,
       'install',
       device,
-      'build/Build/Products/Release-iphonesimulator/W12Consumer.app',
+      join(derived, 'Build/Products/Release-iphonesimulator/W12Consumer.app'),
     ])
   } else {
     command(
