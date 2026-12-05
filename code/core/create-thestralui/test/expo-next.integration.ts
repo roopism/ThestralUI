@@ -1,11 +1,33 @@
 /// <reference types="bun" />
 import assert from 'node:assert/strict'
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { starterArchiveOverrides } from './starter-archives'
 import { createStarterSource, readManifest } from './starter-fixture'
+
+// The negative cases need the real exit status and the diagnostic from the same process.
+function captureBun(args: string[], cwd: string, env: NodeJS.ProcessEnv, input?: string) {
+  return new Promise<{ status: number; stdout: string; stderr: string }>(
+    (resolve, reject) => {
+      const child = execFile(
+        'bun',
+        args,
+        { cwd, env, encoding: 'utf8' },
+        (error, stdout, stderr) => {
+          const status = error ? error.code : 0
+          if (typeof status !== 'number' || error?.signal) {
+            reject(error)
+            return
+          }
+          resolve({ status, stdout, stderr })
+        }
+      )
+      child.stdin?.end(input)
+    }
+  )
+}
 
 const temp = mkdtempSync(join(tmpdir(), 'expo-next-scaffold-'))
 try {
@@ -68,15 +90,11 @@ try {
     'apps/expo/App.tsx',
     'packages/design/FieldNotes.tsx',
   ]) {
-    const guard = spawnSync(
-      'bun',
+    const guard = await captureBun(
       ['x', '--no-install', 'eslint', '--stdin', '--stdin-filename', file],
-      {
-        ...options,
-        stdio: 'pipe',
-        encoding: 'utf8',
-        input: 'export const Example = () => <div />',
-      }
+      project,
+      options.env,
+      'export const Example = () => <div />'
     )
     assert.equal(guard.status, 1)
     assert.match(guard.stdout, /thestralui\/no-host-elements/)
@@ -90,11 +108,7 @@ try {
     ['apps/next', 'build'],
     ['apps/expo', 'build:web'],
   ]) {
-    const rejected = spawnSync('bun', ['run', '--cwd', dir, script], {
-      ...options,
-      stdio: 'pipe',
-      encoding: 'utf8',
-    })
+    const rejected = await captureBun(['run', '--cwd', dir, script], project, options.env)
     assert.equal(rejected.status, 1)
     assert.match(
       rejected.stdout + rejected.stderr,
