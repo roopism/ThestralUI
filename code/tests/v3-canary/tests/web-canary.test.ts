@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
+import { fork, spawn, type ChildProcess } from 'node:child_process'
+import { once } from 'node:events'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
 const devPort = Number(process.env.THESTRALUI_CANARY_PORT ?? 5188)
@@ -38,13 +38,20 @@ async function waitForURL(url: string, child?: ChildProcess) {
   throw new Error(`Timed out waiting for ${url}\n${formatChildLogs(child)}`)
 }
 
-function start(script: 'web:dev' | 'web:preview') {
-  const child = spawn('bun', ['run', script], {
+function start(mode: 'development' | 'production') {
+  const options = {
     cwd: root,
     detached: true,
-    env: { ...process.env, CI: '1' },
-    stdio: 'pipe',
-  })
+    env: { ...process.env, CI: '1', NODE_ENV: mode },
+  }
+  const child =
+    mode === 'development'
+      ? spawn('bun', ['run', 'web:dev'], { ...options, stdio: 'pipe' })
+      : fork(join(root, 'build-app.mjs'), ['--preview'], {
+          ...options,
+          silent: true,
+          execArgv: [],
+        })
   const logs = { stderr: '', stdout: '' }
   childLogs.set(child, logs)
   child.stdout?.on('data', (chunk) => {
@@ -57,7 +64,7 @@ function start(script: 'web:dev' | 'web:preview') {
 }
 
 async function stop(child: ChildProcess | undefined) {
-  if (!child?.pid || child.exitCode !== null) return
+  if (!child?.pid || child.exitCode !== null || child.signalCode !== null) return
 
   process.kill(-child.pid, 'SIGTERM')
   await new Promise<void>((resolve) => {
@@ -156,7 +163,7 @@ test.describe.serial('v3 integrated canary', () => {
     let server: ChildProcess | undefined
 
     try {
-      server = start('web:dev')
+      server = start('development')
       await waitForURL(devUrl, server)
       const failures = await assertCanary(page, devUrl, server)
 
@@ -183,23 +190,10 @@ test.describe.serial('v3 integrated canary', () => {
   test('builds production and hydrates real SSR markup without browser failures', async ({
     page,
   }) => {
-    execFileSync('bun', ['run', 'web:build:app'], { cwd: root, stdio: 'inherit' })
-
-    const serverEntry = join(root, 'dist-ssr/ssr.mjs')
-    const serverModule = await import(
-      `${pathToFileURL(serverEntry).href}?g0=${Date.now()}`
-    )
-    const markup = serverModule.render()
-    const htmlPath = join(root, 'dist/index.html')
-    const html = await readFile(htmlPath, 'utf8')
-    await writeFile(
-      htmlPath,
-      html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
-    )
-
-    let server: ChildProcess | undefined
+    const server = start('production')
     try {
-      server = start('web:preview')
+      const [ready] = await Promise.race([once(server, 'message'), once(server, 'exit')])
+      expect(ready, formatChildLogs(server)).toBe('ready')
       await waitForURL(previewUrl, server)
       await assertCanary(page, previewUrl, server)
     } finally {
