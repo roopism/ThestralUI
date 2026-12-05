@@ -3,22 +3,11 @@ import { ANIMATION_DRIVERS } from './tests/test-utils'
 
 const port = process.env.PORT || '9000'
 const browserChannel = process.env.PLAYWRIGHT_CHANNEL
-const chromiumUse = browserChannel
-  ? {
-      channel: browserChannel,
-      launchOptions: {
-        args: ['--use-angle=metal'],
-      },
-    }
-  : undefined
-const animatedChromiumUse =
-  chromiumUse ??
-  ({
-    channel: 'chromium',
-    launchOptions: {
-      args: ['--use-angle=metal'],
-    },
-  } as const)
+const chromiumUse = {
+  channel: browserChannel || 'chromium',
+  launchOptions:
+    process.platform === 'darwin' ? { args: ['--use-angle=metal'] } : undefined,
+}
 
 // Support both single-driver mode (via env var) and multi-driver parallel mode
 const singleDriver = process.env.THESTRALUI_TEST_ANIMATION_DRIVER
@@ -54,7 +43,7 @@ export default defineConfig({
       name: 'default',
       testIgnore: '**/*.animated.test.{ts,tsx}',
       metadata: { animationDriver: 'css' },
-      ...(chromiumUse && { use: chromiumUse }),
+      ...(browserChannel && { use: chromiumUse }),
     },
     ...(['firefox', 'webkit'] as const).map((browserName) => ({
       name: browserName === 'webkit' ? 'behavior-webkit' : browserName,
@@ -97,7 +86,7 @@ export default defineConfig({
     ...drivers.map((driver) => ({
       name: `animated-${driver}`,
       testMatch: '**/*.animated.test.{ts,tsx}',
-      use: animatedChromiumUse,
+      use: chromiumUse,
       metadata: { animationDriver: driver },
     })),
   ],

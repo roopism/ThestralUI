@@ -461,7 +461,13 @@ test.describe('SheetScrollableDrag - RNGH Web Equivalent', () => {
     await page.waitForTimeout(600)
 
     const frame = page.getByTestId('sheet-scrollable-drag-frame')
-    await expect(frame).toBeVisible({ timeout: 5000 })
+    await Promise.all([
+      expect(frame).toBeVisible({ timeout: 5000 }),
+      expect(page.getByTestId('sheet-scrollable-drag-transition-end')).toHaveText(
+        'Transition end: open finished',
+        { timeout: 5000 }
+      ),
+    ])
 
     const scrollview = page.getByTestId('sheet-scrollable-drag-scrollview')
     const scrollviewBox = await scrollview.boundingBox()

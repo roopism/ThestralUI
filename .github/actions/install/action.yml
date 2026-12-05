@@ -75,15 +75,19 @@ runs:
         WORKSPACE_FOCUS: ${{ inputs.workspace-focus }}
         WORKSPACE_TYPES: ${{ inputs.workspace-types }}
       run: |
-        # A retried compiler crash under x64 emulation can leave a large core dump in the checkout.
+        build_limits=()
         if [[ "$RUNNER_ENVIRONMENT" == self-hosted && "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 &&
               -e /sys/devices/system/cpu/cpu0/regs/identification/midr_el1 ]]; then
+          # Emulated jobs share the host with browser tests and other package builds.
+          build_limits=(--concurrency 2)
+          export GOMAXPROCS=2 RAYON_NUM_THREADS=2
+          # A retried compiler crash can leave a large core dump in the checkout.
           ulimit -c 0
         fi
         if [[ -z "$WORKSPACE_FOCUS" ]]; then
-          bun run build:js
+          bun run build:js "${build_limits[@]}"
         else
-          args=(run build "--filter=${WORKSPACE_FOCUS}...")
+          args=(run build "--filter=${WORKSPACE_FOCUS}..." "${build_limits[@]}")
           if [[ "$WORKSPACE_TYPES" != true ]]; then args+=(-- --skip-types); fi
           bunx turbo "${args[@]}"
         fi
