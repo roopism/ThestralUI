@@ -190,7 +190,7 @@ function startLayoutTween(
     const sample = keyframes({ keyframes: frames, duration, ease })
     const previous = sample.next(elapsed - 10).value
     const current = sample.next(elapsed).value
-    node.style[key] = current
+    assignInlineStyles(node, { [key]: current })
     value.setWithVelocity(previous, current, 10)
   }
   void value.start((complete) => {
