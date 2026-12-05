@@ -161,27 +161,36 @@ function drainQueue() {
     const item = queue.shift()
     running++
 
-    const child = spawn(
-      item.script ? 'bun' : process.execPath,
-      item.script ? ['run', item.script] : [buildScript, ...item.args],
-      {
-        cwd: item.root,
-        env: process.env,
-        // Wait for inherited compiler output to close before restarting a crashed build.
-        stdio:
-          retryEmulatedBuild && item.retryableBuild
-            ? ['inherit', 'pipe', 'inherit']
-            : 'inherit',
-      }
-    )
+    const command = item.script ? ['run', item.script] : [buildScript, ...item.args]
+    // Wait for inherited compiler output to close before restarting a crashed build.
+    const stdio = [
+      'inherit',
+      retryEmulatedBuild && item.retryableBuild ? 'pipe' : 'inherit',
+      'inherit',
+    ]
+    if (retryEmulatedBuild && item.args) {
+      stdio.push('ipc')
+      command.splice(1, 0, '--report-esbuild-service-loss')
+    }
+    const child = spawn(item.script ? 'bun' : process.execPath, command, {
+      cwd: item.root,
+      env: process.env,
+      stdio,
+    })
     child.stdout?.pipe(process.stdout, { end: false })
     runningChildren.add(child)
 
-    child.once('close', onBuildExit.bind(null, item, child))
+    let serviceLost = false
+    child.on('message', (message) => {
+      if (message === 'esbuild-service-lost') serviceLost = true
+    })
+    child.once('close', (code, signal) =>
+      onBuildExit(item, child, code, signal, serviceLost)
+    )
   }
 }
 
-function onBuildExit(item, child, code, signal) {
+function onBuildExit(item, child, code, signal, serviceLost) {
   runningChildren.delete(child)
   running--
   queuedRoots.delete(item.root)
@@ -190,10 +199,12 @@ function onBuildExit(item, child, code, signal) {
     retryEmulatedBuild &&
     item.retryableBuild &&
     !shuttingDown &&
-    signal === 'SIGSEGV' &&
+    (signal === 'SIGSEGV' || (serviceLost && code === 1)) &&
     !retriedBuilds.has(item.name)
   ) {
-    console.warn(`retrying ${item.name} after SIGSEGV in the emulated build`)
+    console.warn(
+      `retrying ${item.name} after ${signal || 'esbuild service loss'} in the emulated build`
+    )
     retriedBuilds.add(item.name)
     enqueue(item)
     return
