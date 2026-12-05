@@ -12,6 +12,11 @@ allprojects { project ->
             }
             project.android {
                 testBuildType 'release'
+                // Retain the app classes loaded by the separate Detox instrumentation APK.
+                buildTypes.release.proguardFiles(
+                    new File(root, 'node_modules/detox/android/detox/proguard-rules-app.pro'),
+                    new File(sources, 'instrumentation.pro')
+                )
                 defaultConfig { testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }
                 // Only the instrumented release fixture opens the reversed local Detox WebSocket.
                 sourceSets.release {

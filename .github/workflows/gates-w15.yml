@@ -1,17 +1,29 @@
 name: W15 behaviour contracts
-on: [push, pull_request, merge_group]
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: gates-w15-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  changes:
+    name: W15 changes
+    uses: ./.github/workflows/ci-code-changes.yml
+
   gates:
+    needs: changes
     uses: ./.github/workflows/gates-template.yml
     with:
       script: gates:w15
+      run-gates: ${{ needs.changes.outputs.code == 'true' }}
   browsers:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     container: ${{ ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || !contains(fromJSON(vars.LINUX_RUNS_ON || '[]'), 'self-hosted')) && 'mcr.microsoft.com/playwright:v1.65.2-noble' || '' }}
     steps:

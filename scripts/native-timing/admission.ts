@@ -223,7 +223,10 @@ export function groupLeftovers(ps: string, leader: number) {
 export async function reserved<T>(
   dir: string,
   run: () => Promise<T>,
-  lock = '/tmp/thestralui-w13-timing.lock'
+  // Every checkout on the Studio shares one fixed reservation path.
+  lock = existsSync('/Users/AI-Test/bs-test/a107/tmp')
+    ? '/Users/AI-Test/bs-test/a107/tmp/thestralui-w13-timing.lock'
+    : '/tmp/thestralui-w13-timing.lock'
 ) {
   mkdirSync(dir, { recursive: false })
   const claim = {

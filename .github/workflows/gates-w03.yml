@@ -1,10 +1,14 @@
 name: W03 quality gates
-on: [push, pull_request, merge_group]
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: gates-w03-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   gates:

@@ -1,7 +1,7 @@
 // watches one v3-beta sha all the way to a fully published npm beta.
 //
 // two things make the naive checks wrong:
-// - a v3-beta push cuts a beta only when the Checks workflow goes green, so
+// - a beta release requires a successful Checks dispatch at the v3-beta tip, so
 //   watching Checks alone tells you nothing about whether the beta exists.
 // - the Release job publishes ~166 packages one at a time, and `thestralui`
 //   itself lands early. its dist-tag flipping means the cut STARTED, not that
@@ -67,7 +67,7 @@ const checksRuns = () => {
   const out = run([
     'gh',
     'api',
-    `repos/${repo}/actions/workflows/checks.yaml/runs?head_sha=${fullSha}&per_page=20`,
+    `repos/${repo}/actions/workflows/checks.yaml/runs?event=workflow_dispatch&branch=v3-beta&head_sha=${fullSha}&per_page=20`,
     '--jq',
     '[.workflow_runs[] | {id, status, conclusion, event}]',
   ])
@@ -110,7 +110,7 @@ while (Date.now() < deadline) {
   }
 
   if (!checksGreenAt) {
-    const checks = (checksRuns() ?? []).filter((r) => r.event === 'push')
+    const checks = checksRuns() ?? []
     const failed = checks.find((r) => r.conclusion && bad.has(r.conclusion))
     if (failed) {
       console.error(

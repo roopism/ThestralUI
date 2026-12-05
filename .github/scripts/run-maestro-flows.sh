@@ -52,6 +52,9 @@ if [ -n "${CI:-}" ]; then
 fi
 
 maestro_cmd=(maestro)
+if [ -n "${MAESTRO_PLATFORM:-}" ]; then
+  maestro_cmd+=(--platform "$MAESTRO_PLATFORM")
+fi
 if [ -n "$MAESTRO_DEVICE_ID" ]; then
   maestro_cmd+=(--device "$MAESTRO_DEVICE_ID")
 fi
@@ -112,7 +115,8 @@ run_flow_with_timeout() {
   set -m
   if [ -n "${CI:-}" ]; then
     bun "$gate" capture "$report" || return 1
-    "${maestro_cmd[@]}" test "$flow" --no-ansi --format junit --output "$report" &
+    "${maestro_cmd[@]}" test "$flow" --no-ansi --format junit --output "$report" \
+      --debug-output "$reports/$name/debug" --test-output-dir "$reports/$name/artifacts" &
   else
     "${maestro_cmd[@]}" test "$flow" --no-ansi &
   fi

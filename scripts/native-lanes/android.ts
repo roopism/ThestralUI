@@ -9,6 +9,7 @@ import {
   openSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
@@ -235,9 +236,24 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
 
   const home = mkdtempSync(join(tmpdir(), 'thestralui-' + id + '-'))
   const name = home.split('/').at(-1)!
+  const consolePort = process.env.STUDIO_ANDROID_CONSOLE_PORT
+  if (consolePort) {
+    const port = Number(consolePort)
+    assert(Number.isInteger(port) && port >= 5554 && port <= 5682 && port % 2 === 0)
+    Object.assign(env, {
+      HOME: home,
+      CFFIXED_USER_HOME: home,
+      ANDROID_EMULATOR_HOME: home,
+    })
+  }
   const bootEnv = { ...env, ANDROID_AVD_HOME: home, DETOX_AVD_NAME: name }
   const avd = join(home, name + '.avd')
   try {
+    const adbKey = process.env.STUDIO_W12_ADB_KEY
+    if (consolePort && adbKey) {
+      symlinkSync(adbKey, join(home, 'adbkey'))
+      symlinkSync(adbKey + '.pub', join(home, 'adbkey.pub'))
+    }
     execFileSync(
       join(cmdTools, 'avdmanager'),
       [
@@ -281,6 +297,8 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
       [
         '-avd',
         name,
+        ...(consolePort ? ['-port', consolePort] : []),
+        ...(id === 'low-end' ? ['-lowram'] : []),
         '-no-window',
         '-no-audio',
         '-no-snapshot',
@@ -300,9 +318,20 @@ export async function androidLane(id: string, evidence: string, hardwareOnly = f
       child.once('error', () => res())
     })
     const serialForName = () => {
-      for (const [, serial] of read(adb, ['devices']).matchAll(
-        /^(emulator-\d+)\s+device$/gm
-      )) {
+      const list = read(adb, ['devices'])
+      if (consolePort) {
+        for (const row of list
+          .split('\n')
+          .slice(1)
+          .filter((line) => line.trim())) {
+          assert.equal(
+            row.trim().split(/\s+/)[0],
+            'emulator-' + consolePort,
+            'Unexpected ADB transport'
+          )
+        }
+      }
+      for (const [, serial] of list.matchAll(/^(emulator-\d+)\s+device$/gm)) {
         const response = spawnSync(adb, ['-s', serial, 'emu', 'avd', 'name'], {
           env,
           timeout: 3000,

@@ -1,36 +1,19 @@
 name: Checks
 
 on:
-  workflow_dispatch:
   pull_request:
   merge_group:
-  push:
-    paths-ignore:
-      - 'assets/**'
-      - '.vscode/**'
-    branches:
-      - main
-      - v2
-      - 'v2-*'
-      - v3
-      - 'v3-*'
-      # a single * stops at a slash, so v3-* never matched v3/<topic> branches
-      # and every push to one ran with no lint, typecheck, unit tests or size gate
-      - 'v3/**'
-
+  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 
-# a stable release accepts only the current main sha, so an older main run can
-# never approve it. cancel obsolete work instead of letting one hung dependency
-# install hold every newer check behind github's concurrency slot.
 concurrency:
-  group: checks-${{ github.ref }}
+  group: checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   checks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     timeout-minutes: 15
     steps:
@@ -74,7 +57,6 @@ jobs:
         run: node code/comparisons/check-styled-view-size.mts
 
   grammar-conformance:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     # @thestralui/style-grammar owns what a flat value means, and the Rust LSP's
     # tables and conformance vectors are GENERATED from it. This job is what
     # makes that true rather than aspirational: it fails when the generated
@@ -111,7 +93,6 @@ jobs:
   # pinned: playwright 1.60 has no chromium build for the ubuntu-26.04 image
   # that ubuntu-latest moved to, and the browser cache is shared across jobs
   playwright-browsers:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     timeout-minutes: 20
     concurrency:
@@ -143,6 +124,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version-file: 'package.json'
+          no-cache: ${{ runner.environment == 'self-hosted' }}
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -150,7 +132,6 @@ jobs:
         timeout-minutes: 10
 
   unit-tests:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (vars.MACOS_RUNS_ON || vars.LINUX_RUNS_ON) || '"ubuntu-24.04"') }}
     timeout-minutes: 30
     env:
@@ -197,7 +178,6 @@ jobs:
 
   workspace-browser-tests:
     needs: playwright-browsers
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     timeout-minutes: 30
     env:
@@ -237,91 +217,20 @@ jobs:
           bun run --cwd code/tests/next-turbopack test:integration
 
   changes:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta'
-    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
-    timeout-minutes: 10
-    outputs:
-      integration-relevant: ${{ steps.turbo-check.outputs.relevant }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version-file: 'package.json'
-
-      # turbo reads workspace graph from package.json files — no bun install needed
-      # TODO: turbo ls --affected is broken in <=2.8.20 (ignores git refs, false positives
-      # on root config changes — vercel/turborepo#11144, #10869). fix landed in 2.8.21
-      # canaries (PR #12424). once stable, simplify this to: turbo ls --affected
-      - name: Install turbo
-        run: |
-          npm install --prefix "$RUNNER_TEMP/turbo" turbo@2
-          echo "$RUNNER_TEMP/turbo/node_modules/.bin" >> "$GITHUB_PATH"
-
-      - name: Check if test-app dependency tree changed
-        id: turbo-check
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="${{ github.event.pull_request.base.sha }}"
-
-            if [ "$BASE_REF" = "v3-beta" ] || [[ "$BASE_REF" == v3-* ]] || [[ "$HEAD_REF" == v3-* ]]; then
-              echo "relevant=true" >> $GITHUB_OUTPUT
-              echo "::notice::Test-app integration forced for v3 PR ($HEAD_REF -> $BASE_REF)"
-              exit 0
-            fi
-          elif [ "$GITHUB_REF_NAME" = "v3-beta" ]; then
-            echo "relevant=true" >> $GITHUB_OUTPUT
-            echo "::notice::Test-app integration forced for v3-beta push"
-            exit 0
-          else
-            BASE="HEAD~1"
-          fi
-
-          # get all package directories in test-app's transitive dependency tree
-          # turbo ls resolves the real workspace dependency graph — no manual list needed
-          DEP_DIRS=$(turbo ls --filter='@thestralui/test-app...' 2>/dev/null | awk 'NR>1 && NF>0 {print $2}' | grep '/')
-
-          if [ -z "$DEP_DIRS" ]; then
-            echo "relevant=true" >> $GITHUB_OUTPUT
-            echo "::warning::Could not resolve dependency tree, running tests as fallback"
-            exit 0
-          fi
-
-          # build a single regex from all dependency directories + root config files
-          PATTERN=$(echo "$DEP_DIRS" | paste -sd'|' -)
-          FULL_PATTERN="^($PATTERN)/|^(package\.json|bun\.lock|turbo\.json)$|^\.github/(workflows/checks\.yaml$|actions/install/)"
-
-          CHANGED=$(git diff --name-only "$BASE" HEAD)
-
-          if echo "$CHANGED" | grep -qE "$FULL_PATTERN"; then
-            MATCHED=$(echo "$CHANGED" | grep -E "$FULL_PATTERN" | head -5)
-            echo "relevant=true" >> $GITHUB_OUTPUT
-            echo "::notice::Integration tests needed. Changed dependency files: $(echo "$MATCHED" | tr '\n' ', ')"
-          else
-            echo "relevant=false" >> $GITHUB_OUTPUT
-            echo "::notice::Integration tests skipped — no changes in test-app dependency tree"
-          fi
+    name: Integration changes
+    uses: ./.github/workflows/ci-code-changes.yml
 
   integration-tests:
+    name: integration shard ${{ matrix.shard }}/12
     needs: [changes, playwright-browsers]
-    if: >-
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta') &&
-      needs.changes.outputs.integration-relevant == 'true'
-    # gate is turbo's actual workspace dependency graph — no manual path list to maintain
+    if: needs.changes.outputs.code == 'true'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 12
       matrix:
-        shard: [1/4, 2/4, 3/4, 4/4]
-        project_pattern: ['^default ', '^animated-']
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     env:
       NODE_OPTIONS: '--max-old-space-size=6144'
     steps:
@@ -365,8 +274,8 @@ jobs:
       - name: Run test-app web + render-count tests (shard ${{ matrix.shard }})
         run: |
           cd code/test-app && NODE_ENV=test npx playwright test \
-            --shard=${{ matrix.shard }} \
-            --grep='${{ matrix.project_pattern }}' \
+            --shard=${{ matrix.shard }}/12 \
+            --grep='^(default |animated-)' \
             --project=default \
             --project=animated-css \
             --project=animated-reanimated \
@@ -388,9 +297,7 @@ jobs:
   # mirror, off the chromium tests. One runner handles all 30 webkit tests.
   integration-tests-webkit:
     needs: [changes, playwright-browsers]
-    if: >-
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta') &&
-      needs.changes.outputs.integration-relevant == 'true'
+    if: needs.changes.outputs.code == 'true'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     timeout-minutes: 30
     env:
@@ -460,6 +367,26 @@ jobs:
             --project=webkit-sheet
         timeout-minutes: 20
 
+  integration-verdict:
+    name: Integration
+    if: always()
+    needs: [changes, integration-tests, integration-tests-webkit, v3-zero-runtime]
+    runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
+    steps:
+      - env:
+          SCOPE: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          CHROMIUM: ${{ needs.integration-tests.result }}
+          WEBKIT: ${{ needs.integration-tests-webkit.result }}
+          FIXTURES: ${{ needs.v3-zero-runtime.result }}
+        run: |
+          [[ "$SCOPE" == success ]]
+          case "$CODE" in
+            true) [[ "$CHROMIUM" == success && "$WEBKIT" == success && "$FIXTURES" == success ]] ;;
+            false) [[ "$CHROMIUM" == skipped && "$WEBKIT" == skipped && "$FIXTURES" == skipped ]] ;;
+            *) exit 1 ;;
+          esac
+
   # The zero-runtime fixture and starter were kept out of CI while the fixture
   # was still moving. One runner each: the Metro receipts read the plan cache's
   # options hash off the project's own sources, so a second integration building
@@ -467,11 +394,8 @@ jobs:
   # motionDriverConversion and safeAreaVariables.native measure real time and go
   # unreliable under CPU contention. Separate runners keep both apart.
   v3-zero-runtime:
-    needs: playwright-browsers
-    if: >-
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'v3-beta') &&
-      ((github.event_name == 'push' && startsWith(github.ref_name, 'v3')) ||
-      (github.event_name == 'pull_request' && (github.base_ref == 'v3-beta' || startsWith(github.base_ref, 'v3-') || startsWith(github.head_ref, 'v3-'))))
+    needs: [changes, playwright-browsers]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ${{ fromJSON((github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNS_ON || '"ubuntu-24.04"') }}
     # ~8 minutes of bundling on a fast machine, and a CI runner has two cores
     timeout-minutes: 60
